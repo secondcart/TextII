@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -16,6 +16,7 @@ assert 'Dependency Sets → SetOperations' in root_text
 assert 'Dependency SetOperations → SetFamilies' in root_text
 assert 'Dependency SetFamilies → PowersetsProducts' in root_text
 assert 'Dependency PowersetsProducts → Relations' in root_text
+assert 'Dependency Relations → EquivalenceRelations' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -25,10 +26,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 hints = 0
 for name in worlds:
@@ -66,7 +67,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -141,5 +142,11 @@ for i, lemma in [(18, 'dvdRelRefl'), (19, 'dvdRelTrans'), (20, 'dvdRelNotSymm'),
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics10, lemma
 assert len(list((root/'Game/Levels/Relations').glob('L*.lean'))) == 29
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/Relations').glob('L*.lean'))
+topics11 = (root/'Game/Topics/EquivalenceRelations.lean').read_text(encoding='utf-8')
+for i, lemma in [(4, 'modRelRefl'), (5, 'modRelSymm'), (6, 'modRelTrans'), (7, 'modRelEquiv'), (10, 'classEqOfCommon'), (11, 'classEqIff'), (13, 'classNonempty'), (14, 'classOverlap'), (15, 'classCover'), (16, 'classesPartition'), (17, 'sameBlockRefl'), (18, 'sameBlockSymm'), (19, 'sameBlockTrans'), (20, 'partitionEquiv'), (21, 'relationRoundTrip'), (22, 'blockClassEq'), (23, 'partitionRoundTrip'), (26, 'class4Description'), (27, 'mod4Remainder'), (28, 'mod4RemainderCases'), (29, 'mod4Four'), (30, 'mod4Distinct'), (31, 'mod4Classes'), (32, 'blockRelIff'), (33, 'blockPairs')]:
+    example = expected[224+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics11, lemma
+assert len(list((root/'Game/Levels/EquivalenceRelations').glob('L*.lean'))) == 33
+assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/EquivalenceRelations').glob('L*.lean'))
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')

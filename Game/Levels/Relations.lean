@@ -31,4 +31,4 @@ import Game.Levels.Relations.L29_EvenDiffEquivalencePrep
 World "Relations"
 Title "二項関係"
 Introduction "第10回：二項関係。順序対の集合と命題関数を対応させ、反射性・対称性・反対称性・推移性を定義から調べます。整数の整除と差が偶数となる関係を比較し、証人と反例を自分で選びましょう。"
-Conclusion "第10回をクリアしました。次のテーマは同値関係と商集合です（この版には未収録）。"
+Conclusion "第10回をクリアしました。次は第11回「同値関係と商集合」に進みましょう。"

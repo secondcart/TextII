@@ -8,6 +8,7 @@ import Game.Topics.SetOperations
 import Game.Topics.SetFamilies
 import Game.Topics.PowersetsProducts
 import Game.Topics.Relations
+import Game.Topics.EquivalenceRelations
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -1674,3 +1675,325 @@ example : TextII.RelRefl TextII.evenDiff ∧ TextII.RelSymm TextII.evenDiff ∧ 
   constructor
   exact TextII.evenDiffSymm
   exact TextII.evenDiffTrans
+
+-- World 11 / 1. 前回の復習：三つの性質から同値関係へ
+example : Equivalence TextII.evenDiff := by
+  constructor
+  exact TextII.evenDiffRefl
+  exact fun {a b} hab => TextII.evenDiffSymm a b hab
+  exact fun {a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc
+
+-- World 11 / 2. 3を法とする合同：成立
+example : TextII.modRel 3 1 4 := by
+  unfold TextII.modRel
+  refine ⟨-1, ?_⟩
+  norm_num
+
+-- World 11 / 3. 3を法とする合同：不成立
+example : ¬ TextII.modRel 3 1 2 := by
+  intro h
+  rcases h with ⟨k, hk⟩
+  omega
+
+-- World 11 / 4. 任意の法についての反射性
+example (d : ℤ) : TextII.RelRefl (TextII.modRel d) := by
+  intro m
+  unfold TextII.modRel
+  refine ⟨0, ?_⟩
+  ring
+
+-- World 11 / 5. 任意の法についての対称性
+example (d : ℤ) : TextII.RelSymm (TextII.modRel d) := by
+  intro m n hmn
+  rcases hmn with ⟨k, hk⟩
+  unfold TextII.modRel
+  refine ⟨-k, ?_⟩
+  nlinarith only [hk]
+
+-- World 11 / 6. 任意の法についての推移性
+example (d : ℤ) : TextII.RelTrans (TextII.modRel d) := by
+  intro m n p hmn hnp
+  rcases hmn with ⟨k, hk⟩
+  rcases hnp with ⟨l, hl⟩
+  unfold TextII.modRel
+  refine ⟨k + l, ?_⟩
+  nlinarith only [hk, hl]
+
+-- World 11 / 7. 合同関係は同値関係
+example (d : ℤ) : Equivalence (TextII.modRel d) := by
+  constructor
+  exact TextII.modRelRefl d
+  exact fun {m n} hmn => TextII.modRelSymm d m n hmn
+  exact fun {m n p} hmn hnp => TextII.modRelTrans d m n p hmn hnp
+
+-- World 11 / 8. 同値類への所属の定義
+example {α : Type*} (R : α → α → Prop) (a x : α) : x ∈ TextII.eqClass R a ↔ R x a := by
+  rfl
+
+-- World 11 / 9. 代表元自身は同値類に属する
+example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a : α) : a ∈ TextII.eqClass R a := by
+  change R a a
+  exact h.refl a
+
+-- World 11 / 10. 命題11.4(1)：共通の元を持つ同値類は一致
+example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (hc : ∃ x : α, x ∈ TextII.eqClass R a ∧ x ∈ TextII.eqClass R b) : TextII.eqClass R a = TextII.eqClass R b := by
+  rcases hc with ⟨x, hxa, hxb⟩
+  change R x a at hxa
+  change R x b at hxb
+  have hax : R a x := h.symm hxa
+  have hab : R a b := h.trans hax hxb
+  apply Set.ext
+  intro y
+  change R y a ↔ R y b
+  constructor
+  intro hya
+  exact h.trans hya hab
+  intro hyb
+  exact h.trans hyb (h.symm hab)
+
+-- World 11 / 11. 命題11.4(2)：同値性と同値類の等号
+example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) : R a b ↔ TextII.eqClass R a = TextII.eqClass R b := by
+  constructor
+  intro hab
+  apply TextII.classEqOfCommon h a b
+  refine ⟨a, ?_, ?_⟩
+  exact h.refl a
+  exact hab
+  intro heq
+  have ha : a ∈ TextII.eqClass R a := h.refl a
+  rw [heq] at ha
+  exact ha
+
+-- World 11 / 12. 合同な整数の同値類は等しい
+example : TextII.eqClass (TextII.modRel 3) 3 = TextII.eqClass (TextII.modRel 3) 0 := by
+  apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp
+  refine ⟨1, ?_⟩
+  norm_num
+
+-- World 11 / 13. 分割の準備：各同値類は空でない
+example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S : Set α) (hS : S ∈ TextII.classes R) : ∃ x, x ∈ S := by
+  rcases hS with ⟨a, heq⟩
+  subst S
+  exact ⟨a, h.refl a⟩
+
+-- World 11 / 14. 分割の準備：交わるブロックは一致する
+example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S T : Set α) (hS : S ∈ TextII.classes R) (hT : T ∈ TextII.classes R) (x : α) (hxS : x ∈ S) (hxT : x ∈ T) : S = T := by
+  rcases hS with ⟨a, ha⟩
+  subst S
+  rcases hT with ⟨b, hb⟩
+  subst T
+  exact TextII.classEqOfCommon h a b ⟨x, hxS, hxT⟩
+
+-- World 11 / 15. 分割の準備：同値類で全体を覆う
+example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (x : α) : ∃ S ∈ TextII.classes R, x ∈ S := by
+  refine ⟨TextII.eqClass R x, ?_, ?_⟩
+  exact ⟨x, rfl⟩
+  exact h.refl x
+
+-- World 11 / 16. 定理11.6前半：同値関係から分割を作る
+example {α : Type*} {R : α → α → Prop} (h : Equivalence R) : TextII.IsPartition (TextII.classes R) := by
+  unfold TextII.IsPartition
+  constructor
+  intro S hS
+  exact TextII.classNonempty h S hS
+  constructor
+  intro S hS T hT x hxS hxT
+  exact TextII.classOverlap h S T hS hT x hxS hxT
+  intro x
+  exact TextII.classCover h x
+
+-- World 11 / 17. 分割から作る関係：反射性
+example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.RelRefl (TextII.sameBlock P) := by
+  intro a
+  rcases hP.2.2 a with ⟨S, hS, ha⟩
+  exact ⟨S, hS, ha, ha⟩
+
+-- World 11 / 18. 分割から作る関係：対称性
+example {α : Type*} (P : Set (Set α)) : TextII.RelSymm (TextII.sameBlock P) := by
+  intro a b hab
+  rcases hab with ⟨S, hS, ha, hb⟩
+  exact ⟨S, hS, hb, ha⟩
+
+-- World 11 / 19. 分割から作る関係：推移性
+example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.RelTrans (TextII.sameBlock P) := by
+  intro a b c hab hbc
+  rcases hab with ⟨S, hS, ha, hb⟩
+  rcases hbc with ⟨T, hT, hbT, hc⟩
+  have hST : S = T := hP.2.1 S hS T hT b hb hbT
+  rw [← hST] at hc
+  exact ⟨S, hS, ha, hc⟩
+
+-- World 11 / 20. 定理11.6後半：分割から同値関係を作る
+example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivalence (TextII.sameBlock P) := by
+  constructor
+  exact TextII.sameBlockRefl hP
+  exact fun {a b} hab => TextII.sameBlockSymm P a b hab
+  exact fun {a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc
+
+-- World 11 / 21. 定理11.6：同値関係を一往復して復元する
+example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) : TextII.sameBlock (TextII.classes R) a b ↔ R a b := by
+  constructor
+  intro hab
+  rcases hab with ⟨S, hS, ha, hb⟩
+  rcases hS with ⟨c, heq⟩
+  subst S
+  change R a c at ha
+  change R b c at hb
+  exact h.trans ha (h.symm hb)
+  intro hab
+  exact ⟨TextII.eqClass R b, ⟨b, rfl⟩, hab, h.refl b⟩
+
+-- World 11 / 22. 分割の復元の準備：ブロックと同値類の一致
+example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α) (hS : S ∈ P) (a : α) (ha : a ∈ S) : TextII.eqClass (TextII.sameBlock P) a = S := by
+  apply Set.ext
+  intro x
+  change TextII.sameBlock P x a ↔ x ∈ S
+  constructor
+  intro hx
+  rcases hx with ⟨T, hT, hxT, haT⟩
+  have hTS : T = S := hP.2.1 T hT S hS a haT ha
+  rw [← hTS]
+  exact hxT
+  intro hx
+  exact ⟨S, hS, hx, ha⟩
+
+-- World 11 / 23. 定理11.6：分割を一往復して復元する
+example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.classes (TextII.sameBlock P) = P := by
+  apply Set.ext
+  intro S
+  constructor
+  intro hS
+  rcases hS with ⟨a, heq⟩
+  subst S
+  rcases hP.2.2 a with ⟨T, hT, ha⟩
+  rw [TextII.blockClassEq hP T hT a ha]
+  exact hT
+  intro hS
+  rcases hP.1 S hS with ⟨a, ha⟩
+  refine ⟨a, ?_⟩
+  rw [TextII.blockClassEq hP S hS a ha]
+
+-- World 11 / 24. 商型：同値な代表元は等しい
+example : TextII.q3 1 = TextII.q3 4 := by
+  change Quotient.mk (TextII.modSetoid 3) 1 = Quotient.mk (TextII.modSetoid 3) 4
+  apply Quotient.sound
+  change TextII.modRel 3 1 4
+  refine ⟨-1, ?_⟩
+  norm_num
+
+-- World 11 / 25. 商型：同値でない代表元は異なる
+example : TextII.q3 1 ≠ TextII.q3 2 := by
+  intro h
+  change Quotient.mk (TextII.modSetoid 3) 1 = Quotient.mk (TextII.modSetoid 3) 2 at h
+  have hr : TextII.modRel 3 1 2 := Quotient.exact h
+  rcases hr with ⟨k, hk⟩
+  omega
+
+-- World 11 / 26. 演習11.8-A：法4の同値類の具体的な形
+example (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := by
+  apply Set.ext
+  intro x
+  change (∃ k : ℤ, x - r = 4 * k) ↔ (∃ k : ℤ, x = 4 * k + r)
+  constructor
+  intro h
+  rcases h with ⟨k, hk⟩
+  refine ⟨k, ?_⟩
+  omega
+  intro h
+  rcases h with ⟨k, hk⟩
+  refine ⟨k, ?_⟩
+  omega
+
+-- World 11 / 27. 演習11.8-B準備：整数は剰余と合同
+example (n : ℤ) : TextII.modRel 4 n (n % 4) := by
+  refine ⟨n / 4, ?_⟩
+  omega
+
+-- World 11 / 28. 演習11.8-B準備：剰余は四通り
+example (n : ℤ) : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 := by
+  omega
+
+-- World 11 / 29. 演習11.8-B：同値類は四つの候補に限られる
+example (n : ℤ) : TextII.class4 n = TextII.class4 0 ∨ TextII.class4 n = TextII.class4 1 ∨ TextII.class4 n = TextII.class4 2 ∨ TextII.class4 n = TextII.class4 3 := by
+  have heq : TextII.class4 n = TextII.class4 (n % 4) := (TextII.classEqIff (TextII.modRelEquiv 4) n (n % 4)).mp (TextII.mod4Remainder n)
+  have hr := TextII.mod4RemainderCases n
+  rcases hr with h0 | h1 | h2 | h3
+  left
+  rw [h0] at heq
+  exact heq
+  right
+  left
+  rw [h1] at heq
+  exact heq
+  right
+  right
+  left
+  rw [h2] at heq
+  exact heq
+  right
+  right
+  right
+  rw [h3] at heq
+  exact heq
+
+-- World 11 / 30. 演習11.8-C：四つの同値類は互いに異なる
+example (r s : ℤ) (hr0 : 0 ≤ r) (hr4 : r < 4) (hs0 : 0 ≤ s) (hs4 : s < 4) (hne : r ≠ s) : TextII.class4 r ≠ TextII.class4 s := by
+  intro heq
+  have hr : TextII.modRel 4 r s := (TextII.classEqIff (TextII.modRelEquiv 4) r s).mpr heq
+  rcases hr with ⟨k, hk⟩
+  omega
+
+-- World 11 / 31. 演習11.8総仕上げ：商集合を列挙する
+example : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1, TextII.class4 2, TextII.class4 3} : Set (Set ℤ)) := by
+  apply Set.ext
+  intro S
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  constructor
+  intro hS
+  rcases hS with ⟨n, heq⟩
+  subst S
+  exact TextII.mod4Four n
+  intro hS
+  rcases hS with h0 | h1 | h2 | h3
+  subst S
+  exact ⟨0, rfl⟩
+  subst S
+  exact ⟨1, rfl⟩
+  subst S
+  exact ⟨2, rfl⟩
+  subst S
+  exact ⟨3, rfl⟩
+
+-- World 11 / 32. 演習11.9準備：二つのブロックへの所属条件
+example (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBlock ∧ b ∈ TextII.oddBlock) ∨ (a ∈ TextII.evenBlock ∧ b ∈ TextII.evenBlock) := by
+  constructor
+  intro h
+  rcases h with ⟨S, hS, ha, hb⟩
+  simp only [TextII.blocks, Set.mem_insert_iff, Set.mem_singleton_iff] at hS
+  rcases hS with hS | hS
+  subst S
+  left
+  exact ⟨ha, hb⟩
+  subst S
+  right
+  exact ⟨ha, hb⟩
+  intro h
+  rcases h with ⟨ha, hb⟩ | ⟨ha, hb⟩
+  refine ⟨TextII.oddBlock, ?_, ha, hb⟩
+  change TextII.oddBlock = TextII.oddBlock ∨ TextII.oddBlock = TextII.evenBlock
+  left
+  rfl
+  refine ⟨TextII.evenBlock, ?_, ha, hb⟩
+  change TextII.evenBlock = TextII.oddBlock ∨ TextII.evenBlock = TextII.evenBlock
+  right
+  rfl
+
+-- World 11 / 33. 演習11.9：分割が定める関係を列挙する
+example : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
+  apply Set.ext
+  intro p
+  rcases p with ⟨a, b⟩
+  change TextII.sameBlock TextII.blocks a b ↔ (a, b) ∈ ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ))
+  rw [TextII.blockRelIff]
+  simp only [TextII.oddBlock, TextII.evenBlock, Set.mem_insert_iff, Set.mem_singleton_iff, TextII.pairEqIff]
+  omega

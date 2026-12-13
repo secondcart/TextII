@@ -8,11 +8,12 @@ import Game.Levels.SetOperations
 import Game.Levels.SetFamilies
 import Game.Levels.PowersetsProducts
 import Game.Levels.Relations
+import Game.Levels.EquivalenceRelations
 
 Title "Lean 4で学ぶ集合・論理・数学基礎"
 Introduction "
 ### このゲームについて
-『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜10回（命題と真理値、否定・連言・選言、含意と同値、量化記号、恒真式と推論、集合と要素、集合演算、集合族と添字、冪集合と直積、二項関係）を収録しています。
+『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜11回（命題と真理値、否定・連言・選言、含意と同値、量化記号、恒真式と推論、集合と要素、集合演算、集合族と添字、冪集合と直積、二項関係、同値関係と商集合）を収録しています。
 
 前作で学んだ `intro`、`exact`、`constructor`、`rcases`、`use` などの操作を復習しながら、数学の表現の意味を丁寧に考えます。前作の学習を推奨しますが、別の教科書を持っていなくても、このゲームの説明を読んで進められます。
 
@@ -20,7 +21,7 @@ Introduction "
 `⊢` の右がゴール、上が変数や仮定です。Typewriterでタクティクを1行ずつ実行します。複数ゴールは先頭から順番に証明します。ヒントの変数名は実際の画面に合わせてください。
 Execute は実行、Retry はやり直し、Next hint は次のヒントです。最後にクリア表示を確認しましょう。
 "
-Conclusion "第1〜10回をクリアしました。二項関係の性質を定義から証明し、同値関係と商集合の学習に進みましょう。"
+Conclusion "第1〜11回をクリアしました。同値関係、分割、商集合を学びました。次は順序関係に進みましょう。"
 Info "Chatには説明とヒント、TacticsとTheoremsには利用可能な操作や定理が表示されます。前作と同様、Typewriterで一手ずつ証明を進めましょう。"
 Languages "en"
 CaptionShort "命題・論理・集合をLean 4で学ぶ"
@@ -35,5 +36,6 @@ Dependency Sets → SetOperations
 Dependency SetOperations → SetFamilies
 Dependency SetFamilies → PowersetsProducts
 Dependency PowersetsProducts → Relations
+Dependency Relations → EquivalenceRelations
 
 MakeGame
