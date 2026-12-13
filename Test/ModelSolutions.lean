@@ -2,6 +2,7 @@ import Game.Topics.Propositions
 import Game.Topics.Connectives
 import Game.Topics.Implications
 import Game.Topics.Quantifiers
+import Game.Topics.Inference
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -552,3 +553,147 @@ example (a : TextII.PosNat → ℝ) (L : ℝ) :
   rcases hconv ε hpos with ⟨N, hN⟩
   rcases hfail N with ⟨n, hge, hbad⟩
   exact (not_lt.mpr hbad) (hN n hge)
+
+-- 第5ワールド：恒真式と推論
+
+example (P : Prop) : P ∨ ¬ P := by
+  classical
+  by_cases hp : P
+  left
+  exact hp
+  right
+  exact hp
+
+example : TextII.implicationBool true true = true ∧
+    TextII.implicationBool true false = false ∧
+    TextII.implicationBool false true = true ∧
+    TextII.implicationBool false false = true := by
+  constructor
+  decide
+  constructor
+  decide
+  constructor
+  decide
+  decide
+
+example : ¬ (∀ P Q : Prop, P → Q) := by
+  intro h
+  apply h True False
+  exact True.intro
+
+example (P Q : Prop) : (¬ P ∨ Q) → (P → Q) := by
+  intro h hp
+  rcases h with hnp | hq
+  exfalso
+  apply hnp
+  exact hp
+  exact hq
+
+example (P : Prop) : (¬ ¬ P) ↔ P := by
+  classical
+  constructor
+  intro h
+  by_contra hp
+  exact h hp
+  intro hp hnp
+  exact hnp hp
+
+example (P Q : Prop) : (¬ P ∨ ¬ Q) → ¬ (P ∧ Q) := by
+  intro h hpq
+  rcases hpq with ⟨hp, hq⟩
+  rcases h with hnp | hnq
+  exact hnp hp
+  exact hnq hq
+
+example (P Q : Prop) : (¬ (P ∨ Q)) ↔ (¬ P ∧ ¬ Q) := by
+  constructor
+  intro h
+  constructor
+  intro hp
+  apply h
+  left
+  exact hp
+  intro hq
+  apply h
+  right
+  exact hq
+  intro h hpq
+  rcases hpq with hp | hq
+  exact h.1 hp
+  exact h.2 hq
+
+example (P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) := by
+  constructor
+  intro h
+  exact ⟨h.mp, h.mpr⟩
+  intro h
+  exact ⟨h.1, h.2⟩
+
+example (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
+  apply hpq
+  exact hp
+
+example (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
+  apply hpq at hp
+  exact hp
+
+example (P Q : Prop) (hp : P) (hpq : P → Q) : P ∧ Q := by
+  have hq : Q := hpq hp
+  constructor
+  exact hp
+  exact hq
+
+example (P Q : Prop) : (P ∧ (P → Q)) → Q := by
+  intro h
+  rcases h with ⟨hp, hpq⟩
+  exact hpq hp
+
+example (P Q : Prop) (hpq : P → Q) (hnq : ¬ Q) : ¬ P := by
+  intro hp
+  apply hnq
+  apply hpq
+  exact hp
+
+example : ¬ (∀ P Q : Prop, (P → Q) → Q → P) := by
+  intro h
+  have hpq : False → True := fun _ => True.intro
+  exact h False True hpq True.intro
+
+example : ∃ x : ℤ, x + 1 = 3 := by
+  refine ⟨2, ?_⟩
+  norm_num
+
+example {α : Type*} (P : Prop) (R : α → Prop) (u v : α)
+    (hu : P → R u) (hv : ¬ P → R v) : ∃ x : α, R x := by
+  classical
+  by_cases hp : P
+  exact ⟨u, hu hp⟩
+  exact ⟨v, hv hp⟩
+
+example (P : Prop) [Decidable P] : P ∨ ¬ P := by
+  by_cases hp : P
+  left
+  exact hp
+  right
+  exact hp
+
+example (p q : Bool) : TextII.implicationTable p q = (!p || q) := by
+  cases p
+  cases q
+  decide
+  decide
+  cases q
+  decide
+  decide
+
+example (P Q : Prop) : (P → Q) ↔ (¬ P ∨ Q) := by
+  exact TextII.impAsOr P Q
+
+example (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
+  exact hpq hp
+
+example : ¬ (∀ P Q : Prop, (P → Q) → ¬ P → ¬ Q) := by
+  intro h
+  have hpq : False → True := fun _ => True.intro
+  have hnp : ¬ False := fun hf => hf
+  exact h False True hpq hnp True.intro

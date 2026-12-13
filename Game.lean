@@ -2,11 +2,12 @@ import Game.Levels.Propositions
 import Game.Levels.Connectives
 import Game.Levels.Implications
 import Game.Levels.Quantifiers
+import Game.Levels.Inference
 
 Title "Lean 4で学ぶ集合・論理・数学基礎"
 Introduction "
 ### このゲームについて
-『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜4回（命題と真理値、否定・連言・選言、含意と同値、量化記号）を収録しています。
+『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜5回（命題と真理値、否定・連言・選言、含意と同値、量化記号、恒真式と推論）を収録しています。
 
 前作で学んだ `intro`、`exact`、`constructor`、`rcases`、`use` などの操作を復習しながら、数学の表現の意味を丁寧に考えます。前作の学習を推奨しますが、別の教科書を持っていなくても、このゲームの説明を読んで進められます。
 
@@ -14,7 +15,7 @@ Introduction "
 `⊢` の右がゴール、上が変数や仮定です。Typewriterでタクティクを1行ずつ実行します。複数ゴールは先頭から順番に証明します。ヒントの変数名は実際の画面に合わせてください。
 Execute は実行、Retry はやり直し、Next hint は次のヒントです。最後にクリア表示を確認しましょう。
 "
-Conclusion "第1〜4回をクリアしました。命題と論理記号、量化の範囲と順序、変数の依存関係を説明できるようにしましょう。"
+Conclusion "第1〜5回をクリアしました。命題、量化、推論規則、古典論理と構成的な証明の違いを説明できるようにしましょう。"
 Info "Chatには説明とヒント、TacticsとTheoremsには利用可能な操作や定理が表示されます。前作と同様、Typewriterで一手ずつ証明を進めましょう。"
 Languages "en"
 CaptionShort "命題・論理・集合をLean 4で学ぶ"
@@ -23,5 +24,6 @@ CaptionLong "数学の命題と変数の意味を読み解き、証明する日�
 Dependency Propositions → Connectives
 Dependency Connectives → Implications
 Dependency Implications → Quantifiers
+Dependency Quantifiers → Inference
 
 MakeGame
