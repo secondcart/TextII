@@ -1,0 +1,820 @@
+msgid ""
+msgstr "Project-Id-Version: Game v4.36.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13\n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-SearchPath-0: ."
+
+#. §0: `intro`
+#. §1: `exact`
+#. §2: `constructor`
+#. §3: `rcases`
+#. §4: `use`
+#. §5: `⊢`
+#: Game.lean:4
+msgid "### このゲームについて\n"
+"『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1回「命題と真理値」のみを収録しています。\n"
+"\n"
+"前作で学んだ §0、§1、§2、§3、§4 などの操作を復習しながら、数学の表現の意味を丁寧に考えます。前作の学習を推奨しますが、別の教科書を持っていなくても、このゲームの説明を読んで進められます。\n"
+"\n"
+"### 証明画面の使い方\n"
+"§5 の右がゴール、上が変数や仮定です。Typewriterでタクティクを1行ずつ実行します。複数ゴールは先頭から順番に証明します。ヒントの変数名は実際の画面に合わせてください。\n"
+"Execute は実行、Retry はやり直し、Next hint は次のヒントです。最後にクリア表示を確認しましょう。"
+msgstr ""
+
+#. §0: `2 + 3 = 5`
+#. §1: `Prop`
+#. §2: `true`
+#. §3: `false`
+#. §4: `Bool`
+#. §5: `True`
+#. §6: `False`
+#. §7: `decide P : Bool`
+#. §8: `∧`
+#. §9: `decide`
+#. §10: `decide P`
+#: Game/Levels/Propositions/L03_PropAndBool.lean:7
+msgid "### 命題と計算結果\n"
+"§0 は §1 の命題です。§2 と §3 は §4 型のデータです。大文字の §5、§6 とは異なります。\n"
+"判定可能な命題 P に対し、式 §7 は真偽の判定結果を返します。すべての命題に実行可能な判定方法があるわけではありません。\n"
+"ここでは二つの判定結果を等式として確認します。ゴール全体は §8 で結ばれた命題です。タクティクの §9 は、判定可能なゴールが真と計算できる場合に証明を作ります。式の §10 と役割を区別してください。"
+msgstr ""
+
+#. §0: `Prop`
+#. §1: `(2 : ℕ) + 3 = 5`
+#. §2: `(2 : ℕ)`
+#. §3: `norm_num`
+#: Game/Levels/Propositions/L01_TrueArithmetic.lean:7
+msgid "### 命題と証明\n"
+"数学では、対象や意味が定まった、真偽を問える主張を命題といいます。古典数学では命題の真偽が定まることと、その真偽を私たちが知っていることを区別します。\n"
+"Leanの §0 は命題の型です。§1 は自然数の等式という命題であり、ゴールの右側に表示されています。§2 は2を自然数として扱う指定です。\n"
+"前作で使った §3 で数値計算を確かめましょう。"
+msgstr ""
+
+#. §0: `SquareNonnegative : ℝ → Prop`
+#. §1: `def SquareNonnegative (x : ℝ) : Prop := 0 ≤ x ^ 2`
+#. §2: `SquareNonnegative (-3) : Prop`
+#. §3: `unfold`
+#: Game/Levels/Propositions/L05_PredicateAtValue.lean:7
+msgid "### 命題関数\n"
+"§0 は実数を受け取り、命題を返す関数です。定義は §1 です。\n"
+"関数そのものと、その値 §2 を区別します。今回は -3 を指定した命題を証明します。§3 で定義を開くと、通常の不等式になります。"
+msgstr ""
+
+#. §0: `Prop`
+#. §1: `Bool`
+#. §2: `Prop`
+#: Game/Levels/Propositions.lean:20
+msgid "### 第1回：命題と真理値\n"
+"前作では命題をどう証明するか学びました。今回は命題そのものの意味を考えます。命題関数、自由変数、束縛変数を区別して読み、Leanで表します。\n"
+"\n"
+"- 第1〜4問：命題・真偽・§0 と §1・反例\n"
+"- 第5〜8問：命題関数と代入、変数の固定、全称量化\n"
+"- 第9〜11問：自由変数・束縛変数・変数名の変更\n"
+"- 第12〜13問：命題変数と命題関数の違い\n"
+"- 第14〜16問：確認演習\n"
+"\n"
+"すべての命題について計算で真偽が決まるわけではありません。また、証明の対象である式は、宣言された変数を含んでも §2 になり得ます。値や意味が不明な自然言語の文をそのまま証明することはできません。\n"
+"\n"
+"問題ごとに、ゴールと仮定を読み、証明方針を考え、Typewriterで一手ずつ入力してください。紙の課題は自分で考えるための補足で、クリア判定には含みません。"
+msgstr ""
+
+#. §0: `norm_num`
+#. §1: `True : Prop`
+#. §2: `False : Prop`
+#. §3: `True`
+#: Game/Levels/Propositions/L01_TrueArithmetic.lean:21
+msgid "### 紙の証明\n"
+"2に3を加えると5なので、等式は成立します。\n"
+"§0 はこの計算を証明として組み立てます。命題を書くことと、その命題の証明を与えることは別の操作です。\n"
+"§1 は特定の真な命題、§2 は特定の偽な命題です。真な命題がすべて文字どおり §3 という式になるわけではありません。"
+msgstr ""
+
+#. §0: `norm_num`
+#: Game/Levels/Propositions/L05_PredicateAtValue.lean:17
+msgid "(-3) の2乗は9です。§0 で不等式を確かめましょう。"
+msgstr ""
+
+#. §0: `ℝ → Prop`
+#. §1: `Prop`
+#. §2: `unfold`
+#: Game/Levels/Propositions/L05_PredicateAtValue.lean:23
+msgid "-3を代入すると 0 ≤ (-3)² = 9 です。したがって命題は真です。\n"
+"関数は §0、値を入れた結果は §1 です。§2 はその命題が何を要求しているかを明らかにする操作です。"
+msgstr ""
+
+#. §0: `decide`
+#. §1: `x + 1 = 4`
+#: Game/Levels/Propositions/L14_PrimeEleven.lean:19
+msgid "11は1より大きく、正の約数は1と11のみなので素数です。§0 はLeanの素数性の判定手続きから証明を作ります。\n"
+"紙の課題：§1 は x の値や量化が指定されていなければ閉じた命題ではありません。例えば実数3を代入すると真、実数2を代入すると偽になります。"
+msgstr ""
+
+#. §0: `norm_num`
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:22
+msgid "1² > 1 は成り立ちません。§0 で否定を証明しましょう。"
+msgstr ""
+
+#. §0: `decide`
+#: Game/Levels/Propositions/L03_PropAndBool.lean:19
+msgid "1つ目は真な等式の判定です。タクティク §0 で確認できます。"
+msgstr ""
+
+#. §0: `omega`
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:23
+msgid "2 = 2 * k + 1 は自然数 k では不可能です。§0 で矛盾を示します。"
+msgstr ""
+
+#. §0: `1000 ≥ 100`
+#: Game/Levels/Propositions/L16_RationalWitness.lean:21
+msgid "3/2 は整数の比であり有理数です。また (3/2)² = 9/4 なので、条件を満たす有理数が存在します。-3/2 も条件を満たしますが、一つ示せば十分です。\n"
+"紙の課題：この整数は十分大きい、という文は、指す整数と十分大きいという基準を明確にする必要があります。例えば §0 のように具体化すれば真偽を問えます。\n"
+"このワールドでは命題、命題関数、自由変数、束縛変数を区別しました。"
+msgstr ""
+
+#. §0: `refine ⟨(3 / 2 : ℚ), ?_⟩`
+#: Game/Levels/Propositions/L16_RationalWitness.lean:14
+msgid "3/2 は有理数です。§0 で証人を指定しましょう。"
+msgstr ""
+
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:27
+msgid "3² = 9 > 1 ですが、1² = 1 なので 1² > 1 は偽です。\n"
+"命題関数は入力ごとに命題を返します。ある入力で真であることから、すべての入力で真だとは言えません。"
+msgstr ""
+
+#. §0: `norm_num`
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:18
+msgid "3² > 1 を §0 で確認します。"
+msgstr ""
+
+#. §0: `intro`
+#. §1: `rcases`
+#. §2: `omega`
+#: Game/Levels/Propositions/L02_FalseEven.lean:24
+msgid "7が偶数だとすると整数 k があり、7 = k + k = 2k です。しかし7は2で割り切れません。矛盾です。\n"
+"§0 は否定の仮定を導入し、§1 は存在の証人と条件を取り出し、§2 は整数の線形算術で不可能性を確認しました。証明できないから偽なのではなく、否定を証明したので偽と分かります。"
+msgstr ""
+
+#: Game.lean:15
+msgid "Chatには説明とヒント、TacticsとTheoremsには利用可能な操作や定理が表示されます。前作と同様、Typewriterで一手ずつ証明を進めましょう。"
+msgstr ""
+
+#: Game.lean:3
+msgid "Lean 4で学ぶ集合・論理・数学基礎"
+msgstr ""
+
+#. §0: `h.1`
+#. §1: `h.2`
+#: Game/Levels/Propositions/L12_PropositionalVariables.lean:21
+msgid "P と Q がともに成り立つなら P は成り立ちます。§0 は連言の証明 h から左側の証明を取り出す記法です。§1 なら右側です。\n"
+"P は命題そのものを表す変数であり、h はその連言の証明です。"
+msgstr ""
+
+#: Game/Levels/Propositions/L03_PropAndBool.lean:5
+msgid "PropとBoolを区別する"
+msgstr ""
+
+#: Game/Levels/Propositions/L03_PropAndBool.lean:14
+msgid "PropとBoolを区別する。表示された命題を証明してください。"
+msgstr ""
+
+#. §0: `use y + 1`
+#: Game/Levels/Propositions/L09_FreeAndBound.lean:17
+msgid "y より1だけ大きい数を選びます。§0 と入力してください。"
+msgstr ""
+
+#. §0: `intro h`
+#: Game/Levels/Propositions/L12_PropositionalVariables.lean:14
+msgid "§0 で P と Q がともに成り立つという仮定を受け取ります。"
+msgstr ""
+
+#. §0: `intro h`
+#. §1: `P x ∧ Q x`
+#: Game/Levels/Propositions/L13_PredicateVariables.lean:15
+msgid "§0 で §1 の証明を受け取ります。"
+msgstr ""
+
+#. §0: `intro h`
+#. §1: `False`
+#: Game/Levels/Propositions/L02_FalseEven.lean:14
+msgid "§0 で7が偶数だと仮定します。ゴールは §1 です。"
+msgstr ""
+
+#. §0: `intro h`
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:15
+msgid "§0 ですべての素数が奇数だと仮定します。"
+msgstr ""
+
+#. §0: `exact sq_nonneg «{x}»`
+#: Game/Levels/Propositions/L08_UniversalPredicate.lean:18
+msgid "§0 でその実数の平方の非負性を示しましょう。"
+msgstr ""
+
+#. §0: `constructor`
+#: Game/Levels/Propositions/L03_PropAndBool.lean:17
+msgid "§0 で二つの等式に分けましょう。"
+msgstr ""
+
+#. §0: `constructor`
+#: Game/Levels/Propositions/L10_RenameBound.lean:15
+msgid "§0 で二方向の含意に分けます。"
+msgstr ""
+
+#. §0: `intro x`
+#: Game/Levels/Propositions/L08_UniversalPredicate.lean:14
+msgid "§0 で任意の実数 x を仮定欄に導入します。"
+msgstr ""
+
+#. §0: `intro x`
+#: Game/Levels/Propositions/L10_RenameBound.lean:25
+msgid "§0 で任意の実数 x を取ります。"
+msgstr ""
+
+#. §0: `exact sq_nonneg «{x}»`
+#: Game/Levels/Propositions/L07_FixedVariable.lean:16
+msgid "§0 で任意の実数の平方が非負であるという既知の定理を使います。"
+msgstr ""
+
+#. §0: `intro x`
+#: Game/Levels/Propositions/L15_PositiveSquarePlusOne.lean:14
+msgid "§0 で任意の実数を取ります。"
+msgstr ""
+
+#. §0: `exact «{h}» «{x}»`
+#: Game/Levels/Propositions/L10_RenameBound.lean:27
+msgid "§0 で右側の仮定を x に適用します。"
+msgstr ""
+
+#. §0: `unfold SquareNonnegative`
+#: Game/Levels/Propositions/L05_PredicateAtValue.lean:15
+msgid "§0 で名前を定義の内容に置き換えましょう。"
+msgstr ""
+
+#. §0: `rcases «{ho}» with ⟨k, hk⟩`
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:21
+msgid "§0 で奇数の定義から自然数 k と等式を得ます。"
+msgstr ""
+
+#. §0: `unfold HasGreater`
+#: Game/Levels/Propositions/L09_FreeAndBound.lean:15
+msgid "§0 で存在命題を表示しましょう。"
+msgstr ""
+
+#. §0: `unfold SquareNonnegative`
+#: Game/Levels/Propositions/L08_UniversalPredicate.lean:16
+msgid "§0 で定義を展開します。"
+msgstr ""
+
+#. §0: `exact «{h}».1`
+#. §1: `P x`
+#: Game/Levels/Propositions/L13_PredicateVariables.lean:17
+msgid "§0 で左側 §1 の証明を取り出します。"
+msgstr ""
+
+#. §0: `exact «{h}» «{t}»`
+#: Game/Levels/Propositions/L10_RenameBound.lean:21
+msgid "§0 で左側の仮定を t に適用します。"
+msgstr ""
+
+#. §0: `nlinarith [sq_nonneg «{x}»]`
+#: Game/Levels/Propositions/L15_PositiveSquarePlusOne.lean:16
+msgid "§0 で平方の非負性を使い、不等式を示します。"
+msgstr ""
+
+#. §0: `rcases «{h}» with ⟨k, hk⟩`
+#: Game/Levels/Propositions/L02_FalseEven.lean:16
+msgid "§0 で整数と等式を取り出しましょう。"
+msgstr ""
+
+#. §0: `constructor`
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:14
+msgid "§0 で真である場合と偽である場合の二つのゴールに分けます。"
+msgstr ""
+
+#. §0: `intro h`
+#: Game/Levels/Propositions/L11_VariableCapture.lean:14
+msgid "§0 で自分自身より大きい実数が存在すると仮定します。"
+msgstr ""
+
+#. §0: `rcases «{h}» with ⟨y, hy⟩`
+#: Game/Levels/Propositions/L11_VariableCapture.lean:16
+msgid "§0 で証人 y と不等式を取り出します。"
+msgstr ""
+
+#. §0: `exact «{h}».1`
+#: Game/Levels/Propositions/L12_PropositionalVariables.lean:16
+msgid "§0 で連言の左側の証明を使いましょう。"
+msgstr ""
+
+#. §0: `unfold SquareNonnegative`
+#: Game/Levels/Propositions/L07_FixedVariable.lean:14
+msgid "§0 で非負性を表す不等式にします。"
+msgstr ""
+
+#. §0: `have hp : Nat.Prime 2 := by exact Nat.prime_two`
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:17
+msgid "§0 と1行で入力して、2の素数性を確認します。"
+msgstr ""
+
+#. §0: `HasGreater (y : ℝ) : Prop := ∃ x : ℝ, x > y`
+#. §1: `∃`
+#: Game/Levels/Propositions/L09_FreeAndBound.lean:7
+msgid "§0 と定義します。\n"
+"この定義の右辺では x が §1 に束縛され、y は自由に現れます（定義全体では引数 y として宣言済みです）。今回は y がすでに文脈にあるので、それより大きい実数を一つ選びます。\n"
+"具体的な数を全員に共通して選ぶ必要はありません。y に応じた証人を選べます。"
+msgstr ""
+
+#. §0: `SquareNonnegative x`
+#: Game/Topics/Propositions.lean:5
+msgid "§0 は x の平方が0以上という命題です。"
+msgstr ""
+
+#. §0: `SquareGreaterThanOne x`
+#: Game/Topics/Propositions.lean:10
+msgid "§0 は x の平方が1より大きいという命題です。"
+msgstr ""
+
+#. §0: `SquareGreaterThanOne (x : ℝ) : Prop`
+#. §1: `x ^ 2 > 1`
+#. §2: `∧`
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:7
+msgid "§0 は §1 と定義されています。3を入れると真ですが、1を入れると偽です。\n"
+"変数の値をまだ指定していない式に、単独の真偽を割り当てることはできません。今回は二つの入力に対する主張を §2 でつないでいます。"
+msgstr ""
+
+#. §0: `HasGreater y`
+#. §1: `∃ x : ℝ, x > y`
+#: Game/Topics/Propositions.lean:15
+msgid "§0 は §1 を表します。"
+msgstr ""
+
+#. §0: `Even (7 : ℤ)`
+#. §1: `¬ Even (7 : ℤ)`
+#. §2: `¬ P`
+#. §3: `P → False`
+#. §4: `k`
+#. §5: `7 = k + k`
+#: Game/Levels/Propositions/L02_FalseEven.lean:7
+msgid "§0 は7が偶数であるという命題です。偽であっても命題です。Leanでその偽性を示すには、否定 §1 を証明します。\n"
+"§2 は §3 の意味です。整数の偶数性は、ある整数 §4 について §5 となることです。仮定からその整数を取り出し、矛盾を導きましょう。"
+msgstr ""
+
+#. §0: `Even n`
+#: Game/Doc/Propositions.lean:39
+msgid "§0 はある k が存在して n = k + k となる命題です。"
+msgstr ""
+
+#. §0: `∀ x : ℝ, SquareNonnegative x`
+#. §1: `∀`
+#. §2: `∀`
+#: Game/Levels/Propositions/L08_UniversalPredicate.lean:7
+msgid "§0 はすべての実数 x について平方が非負だという命題です。x は §1 の作用範囲内で束縛されています。\n"
+"前のレベルでは変数が最初から仮定欄にありました。今回はゴールに §2 があるので、まず任意の実数を受け取ります。"
+msgstr ""
+
+#. §0: `P Q : Prop`
+#. §1: `P ∧ Q`
+#. §2: `→`
+#. §3: `P`
+#: Game/Levels/Propositions/L12_PropositionalVariables.lean:7
+msgid "§0 は二つの命題を表す変数の宣言です。§1 は P と Q がともに成り立つという命題、§2 は含意です。\n"
+"§3 の真偽を具体的に決める必要はありません。連言の証明を受け取れば、その左側の証明を取り出せます。"
+msgstr ""
+
+#. §0: `intro x`
+#: Game/Doc/Propositions.lean:10
+msgid "§0 は全称命題の任意の対象を導入します。含意や否定では仮定を受け取ります。"
+msgstr ""
+
+#. §0: `norm_num`
+#: Game/Doc/Propositions.lean:8
+msgid "§0 は具体的な数値の計算を証明として確かめます。"
+msgstr ""
+
+#. §0: `decide`
+#: Game/Doc/Propositions.lean:18
+msgid "§0 は判定可能なゴールを計算し、真であれば証明します。任意の命題を判定するものではありません。"
+msgstr ""
+
+#. §0: `«{hy}»`
+#. §1: `linarith`
+#: Game/Levels/Propositions/L11_VariableCapture.lean:18
+msgid "§0 は同じ実数どうしの厳密な大小関係です。§1 で矛盾を示しましょう。"
+msgstr ""
+
+#. §0: `nlinarith`
+#: Game/Doc/Propositions.lean:30
+msgid "§0 は多項式を含む等式・不等式に対し、非線形の算術推論も行います。角括弧で追加の証明を渡せます。"
+msgstr ""
+
+#. §0: `refine ⟨t, ?_⟩`
+#. §1: `?_`
+#: Game/Doc/Propositions.lean:32
+msgid "§0 は存在の証人 t を与え、条件の証明をゴールとして残します。§1 は未完成の証明部分です。"
+msgstr ""
+
+#. §0: `rcases h with ⟨x, hx⟩`
+#: Game/Doc/Propositions.lean:12
+msgid "§0 は存在の証明から証人と条件の証明を取り出します。"
+msgstr ""
+
+#. §0: `use t`
+#: Game/Doc/Propositions.lean:26
+msgid "§0 は存在命題の証人として t を選びます。条件の証明が残る場合は続けて示します。"
+msgstr ""
+
+#. §0: `unfold 名前`
+#: Game/Doc/Propositions.lean:24
+msgid "§0 は定義を展開して、意味を明示します。"
+msgstr ""
+
+#. §0: `sq_nonneg x`
+#. §1: `0 ≤ x ^ 2`
+#: Game/Doc/Propositions.lean:37
+msgid "§0 は実数 x に対し §1 を証明します。"
+msgstr ""
+
+#. §0: `ℚ`
+#. §1: `refine ⟨(3 / 2 : ℚ), ?_⟩`
+#. §2: `?_`
+#. §3: `use`
+#: Game/Levels/Propositions/L16_RationalWitness.lean:7
+msgid "§0 は有理数全体です。条件を満たす有理数を一つ選べば存在命題を証明できます。分数を含むので整数の割り算と混同しないようにしましょう。\n"
+"今回は §1 で証人を指定し、残る等式を明示的なゴールにします。§2 はこれから証明する部分です。これは §3 と同じく存在の証人を与える方法ですが、ここでは残った条件を別の手で確かめるために使います。"
+msgstr ""
+
+#. §0: `exact hp`
+#: Game/Doc/Propositions.lean:22
+msgid "§0 は現在のゴールと一致する証明 hp を使います。"
+msgstr ""
+
+#. §0: `2 + 3 = 5`
+#. §1: `2 + 3 = 6`
+#. §2: `true`
+#. §3: `false`
+#. §4: `True`
+#. §5: `false`
+#. §6: `2 + 3 = 5`
+#. §7: `decide ((2 : ℕ) + 3 = 5)`
+#. §8: `Prop`
+#. §9: `Bool`
+#. §10: `Prop`
+#. §11: `Bool`
+#: Game/Levels/Propositions/L03_PropAndBool.lean:26
+msgid "§0 は真、§1 は偽です。それぞれの判定結果は §2 と §3 になります。\n"
+"紙で考える課題：§4、§5、§6、§7 の型を区別してください。順に §8、§9、§10、§11 です。最後の式は証明そのものではありません。"
+msgstr ""
+
+#. §0: `have h : P := by ...`
+#. §1: `have h : P := hp`
+#: Game/Doc/Propositions.lean:20
+msgid "§0 は短い補助命題を証明して名前 h を付けます。§1 なら既存の証明 hp を使います。"
+msgstr ""
+
+#. §0: `linarith`
+#: Game/Doc/Propositions.lean:28
+msgid "§0 は線形な等式・不等式の組合せで結論や矛盾を示します。"
+msgstr ""
+
+#. §0: `Nat.Prime n`
+#: Game/Doc/Propositions.lean:43
+msgid "§0 は自然数 n が素数であるという命題です。"
+msgstr ""
+
+#. §0: `Odd n`
+#: Game/Doc/Propositions.lean:41
+msgid "§0 は自然数 n についてある k が存在して n = 2 * k + 1 となる命題です。"
+msgstr ""
+
+#. §0: `Nat.prime_two`
+#. §1: `exact Nat.prime_two`
+#: Game/Doc/Propositions.lean:35
+msgid "§0 は自然数2が素数であるという定理です。§1 のように使います。"
+msgstr ""
+
+#. §0: `omega`
+#: Game/Doc/Propositions.lean:14
+msgid "§0 は自然数・整数の線形算術を用いて等式や不等式を示します。"
+msgstr ""
+
+#. §0: `constructor`
+#: Game/Doc/Propositions.lean:16
+msgid "§0 は連言や同値を二つのゴールに分けます。先頭から順に解きます。"
+msgstr ""
+
+#: Game/Levels/Propositions/L14_PrimeEleven.lean:7
+msgid "ここから三つは確認演習です。「11は素数である」は真偽が定まる文で、命題です。\n"
+"自然数の素数性は具体的な数について計算で判定できます。前のレベルで学んだ判定タクティクを思い出してください。紙でも11の正の約数を考えましょう。"
+msgstr ""
+
+#. §0: `nlinarith`
+#. §1: `nlinarith [sq_nonneg x]`
+#: Game/Levels/Propositions/L15_PositiveSquarePlusOne.lean:7
+msgid "すべての実数について、平方に1を加えた数が正であることを証明します。平方が非負であることを利用しましょう。\n"
+"§0 は多項式の等式や不等式を扱える自動証明タクティクです。§1 の角括弧は追加で用いる証明を指定しています。"
+msgstr ""
+
+#. §0: `h 2 hp`
+#. §1: `have`
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:30
+msgid "すべての素数が奇数だと仮定すると、素数2も奇数になるはずです。しかし2は偶数であり奇数ではありません。よって元の全称命題は偽です。\n"
+"§0 は、全称命題の対象を2に指定して、含意の仮定である素数性の証明を渡す操作です。§1 は得た証明に名前を付けます。"
+msgstr ""
+
+#. §0: `∃ z : ℝ, z > y`
+#: Game/Levels/Propositions/L11_VariableCapture.lean:23
+msgid "どんな実数も自分自身より大きくはありません。したがってこの存在命題は偽です。\n"
+"安全な名前変更の例は §0 です。元から自由だった y をそのまま残しています。名前を変える際は、変数がどの量化記号に束縛されるかを確認しましょう。"
+msgstr ""
+
+#. §0: `P Q : ℝ → Prop`
+#. §1: `P x : Prop`
+#. §2: `P x`
+#. §3: `Q x`
+#: Game/Levels/Propositions/L13_PredicateVariables.lean:7
+msgid "今度は §0 です。P、Q は実数を受け取って命題を返します。P 単独は命題ではありませんが、§1 は文脈 x の下の命題です。\n"
+"前の問題と証明方法は似ています。ただし連言を作るのは P と Q ではなく §2 と §3 です。"
+msgstr ""
+
+#. §0: `«{h}»`
+#. §1: `«{hp}»`
+#. §2: `have ho : Odd (2 : ℕ) := «{h}» 2 «{hp}»`
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:19
+msgid "仮定 §0 に2と §1 を与えます。§2 と書きましょう。"
+msgstr ""
+
+#. §0: `x : ℝ`
+#. §1: `SquareNonnegative x`
+#. §2: `Prop`
+#. §3: `sq_nonneg x`
+#: Game/Levels/Propositions/L07_FixedVariable.lean:7
+msgid "仮定欄に §0 が宣言されています。数学で「実数 x を任意に一つ取る」と述べた状況です。\n"
+"x の値は具体的に分かりませんが、§1 はその文脈で §2 の式です。x は証明では任意の実数として扱います。定義を開いた後、平方の非負性 §3 を使えます。"
+msgstr ""
+
+#. §0: `∀ x : ℝ, x ^ 2 > y`
+#: Game/Levels/Propositions/L15_PositiveSquarePlusOne.lean:21
+msgid "任意の実数 x について x² ≥ 0 なので x² + 1 ≥ 1 > 0 です。\n"
+"紙の課題：§0 では y が自由に残ります。例えば y = -1 なら真、y = 0 なら x = 0 が反例です。y の指定なしでは閉じた命題ではありません。"
+msgstr ""
+
+#. §0: `intro x`
+#: Game/Levels/Propositions/L08_UniversalPredicate.lean:23
+msgid "任意の実数 x を取ると、平方の非負性から 0 ≤ x² です。x の選び方に特別な条件がないため、全称命題が成立します。\n"
+"§0 は、具体的な値を勝手に選ぶ操作ではありません。"
+msgstr ""
+
+#. §0: `use`
+#. §1: `linarith`
+#: Game/Levels/Propositions/L09_FreeAndBound.lean:25
+msgid "任意の実数 y に対し x = y + 1 とすれば、x > y です。よってそのような x が存在します。\n"
+"§0 は存在の証人を選びます。§1 は線形な等式・不等式の計算から結論を示します。y が自由に現れる部分式と、y を引数として宣言した命題を区別しましょう。"
+msgstr ""
+
+#: Game/Levels/Propositions/L02_FalseEven.lean:5
+msgid "偽な命題：7は偶数ではない"
+msgstr ""
+
+#: Game/Levels/Propositions/L02_FalseEven.lean:12
+msgid "偽な命題：7は偶数ではない。表示された命題を証明してください。"
+msgstr ""
+
+#. §0: `unfold SquareGreaterThanOne`
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:16
+msgid "先頭のゴールで §0 を実行しましょう。"
+msgstr ""
+
+#: Game/Levels/Propositions/L08_UniversalPredicate.lean:5
+msgid "全称量化で変数を束縛する"
+msgstr ""
+
+#: Game/Levels/Propositions/L08_UniversalPredicate.lean:12
+msgid "全称量化で変数を束縛する。表示された命題を証明してください。"
+msgstr ""
+
+#. §0: `∃ x : ℝ, x > y`
+#. §1: `∃ y : ℝ, y > y`
+#: Game/Levels/Propositions/L11_VariableCapture.lean:7
+msgid "前に扱った §0 では、y は自由に残っています。ここで x を不用意に y に変更すると §1 になります。\n"
+"後者では左右の y がともに存在量化に束縛され、同じ実数を指します。この誤った名前変更を変数捕獲と呼びます。元の式とは別の主張です。後者が偽であることを証明しましょう。"
+msgstr ""
+
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:5
+msgid "反例：「すべての素数は奇数である」を否定する"
+msgstr ""
+
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:13
+msgid "反例：「すべての素数は奇数である」を否定する。表示された命題を証明してください。"
+msgstr ""
+
+#. §0: `intro t`
+#: Game/Levels/Propositions/L10_RenameBound.lean:19
+msgid "右側を示すため、§0 で任意の実数 t を取ります。"
+msgstr ""
+
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:5
+msgid "同じ命題関数でも真偽は変わる"
+msgstr ""
+
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:12
+msgid "同じ命題関数でも真偽は変わる。表示された命題を証明してください。"
+msgstr ""
+
+#: Game/Levels/Propositions.lean:19
+msgid "命題と真理値"
+msgstr ""
+
+#: Game.lean:17
+msgid "命題・論理・集合をLean 4で学ぶ"
+msgstr ""
+
+#: Game/Levels/Propositions/L12_PropositionalVariables.lean:5
+msgid "命題変数PとQ"
+msgstr ""
+
+#: Game/Levels/Propositions/L12_PropositionalVariables.lean:12
+msgid "命題変数PとQ。表示された命題を証明してください。"
+msgstr ""
+
+#: Game/Levels/Propositions/L13_PredicateVariables.lean:5
+msgid "命題関数PとQ"
+msgstr ""
+
+#: Game/Levels/Propositions/L13_PredicateVariables.lean:12
+msgid "命題関数PとQ。表示された命題を証明してください。"
+msgstr ""
+
+#: Game/Levels/Propositions/L05_PredicateAtValue.lean:5
+msgid "命題関数に値を代入する"
+msgstr ""
+
+#: Game/Levels/Propositions/L05_PredicateAtValue.lean:13
+msgid "命題関数に値を代入する。表示された命題を証明してください。"
+msgstr ""
+
+#: Game/Levels/Propositions/L11_VariableCapture.lean:5
+msgid "変数捕獲：名前を変えると意味が変わる例"
+msgstr ""
+
+#: Game/Levels/Propositions/L11_VariableCapture.lean:12
+msgid "変数捕獲：名前を変えると意味が変わる例。表示された命題を証明してください。"
+msgstr ""
+
+#. §0: `P : Prop`
+#. §1: `P : ℝ → Prop`
+#. §2: `→`
+#. §3: `↔`
+#: Game/Levels/Propositions/L13_PredicateVariables.lean:22
+msgid "実数 x を固定すれば、P x と Q x は命題なので、連言の左側を取り出せます。\n"
+"§0 と §1 は異なる型です。§2 は型の間に置けば関数型を、命題の間に置けば含意を表します。§3 は二つの命題の論理的同値を表す命題です。"
+msgstr ""
+
+#. §0: `sq_nonneg x`
+#. §1: `intro x`
+#: Game/Levels/Propositions/L07_FixedVariable.lean:21
+msgid "実数 x を固定すれば平方 x² は0以上です。§0 はこの事実の証明です。\n"
+"ここで x はすでに文脈にあるので §1 は不要です。証明全体は任意の実数について成り立つ形に一般化されています。"
+msgstr ""
+
+#: Game/Levels/Propositions/L07_FixedVariable.lean:5
+msgid "実数xを固定した命題"
+msgstr ""
+
+#: Game/Levels/Propositions/L07_FixedVariable.lean:12
+msgid "実数xを固定した命題。表示された命題を証明してください。"
+msgstr ""
+
+#: Game/Levels/Propositions/L10_RenameBound.lean:32
+msgid "左側が成り立つとすれば任意の t に対して非負性が得られます。逆も同様です。\n"
+"これは束縛変数の名前だけが異なる例で、Leanでは両側は定義上同じ命題です。あえて二方向を示して、全称仮定をどのように使うか確認しました。自由変数を巻き込まない名前変更であることが重要です。"
+msgstr ""
+
+#. §0: `intro h`
+#: Game/Levels/Propositions/L10_RenameBound.lean:17
+msgid "左側の全称命題を §0 で仮定します。"
+msgstr ""
+
+#. §0: `norm_num`
+#: Game/Levels/Propositions/L01_TrueArithmetic.lean:16
+msgid "数値だけの等式です。§0 で両辺を計算しましょう。"
+msgstr ""
+
+#: Game.lean:18
+msgid "数学の命題と変数の意味を読み解き、証明する日本語の学習ゲームです。"
+msgstr ""
+
+#. §0: `omega`
+#: Game/Levels/Propositions/L02_FalseEven.lean:18
+msgid "整数を2回足して7にはなりません。§0 は整数の線形算術からこの矛盾を示せます。"
+msgstr ""
+
+#. §0: `↔`
+#: Game/Levels/Propositions/L10_RenameBound.lean:7
+msgid "束縛変数の名前が x でも t でも、範囲や使い方が同じなら主張は同じです。このような名前変更をアルファ変換と呼びます。\n"
+"今回は §0 の両方向を明示的に証明します。平方の非負性をもう一度証明する必要はありません。各方向の全称仮定を使いましょう。Typewriterでは先頭のゴールから順に解きます。"
+msgstr ""
+
+#: Game/Levels/Propositions/L10_RenameBound.lean:5
+msgid "束縛変数の名前を変えてもよい"
+msgstr ""
+
+#: Game/Levels/Propositions/L10_RenameBound.lean:12
+msgid "束縛変数の名前を変えてもよい。表示された命題を証明してください。"
+msgstr ""
+
+#. §0: `unfold SquareGreaterThanOne`
+#: Game/Levels/Propositions/L06_DifferentInputs.lean:20
+msgid "次のゴールも §0 で開きます。否定の中の定義も展開されます。"
+msgstr ""
+
+#. §0: `false`
+#. §1: `decide`
+#: Game/Levels/Propositions/L03_PropAndBool.lean:21
+msgid "次は偽な等式の判定結果が §0 であることです。§1 を実行しましょう。"
+msgstr ""
+
+#. §0: `linarith`
+#: Game/Levels/Propositions/L09_FreeAndBound.lean:19
+msgid "残った不等式 y + 1 > y を §0 で証明します。"
+msgstr ""
+
+#. §0: `norm_num`
+#: Game/Levels/Propositions/L16_RationalWitness.lean:16
+msgid "残った等式 (3/2)² = 9/4 を §0 で確かめます。"
+msgstr ""
+
+#: Game/Levels/Propositions/L14_PrimeEleven.lean:5
+msgid "演習：11は素数である"
+msgstr ""
+
+#: Game/Levels/Propositions/L14_PrimeEleven.lean:12
+msgid "演習：11は素数である。表示された命題を証明してください。"
+msgstr ""
+
+#: Game/Levels/Propositions/L15_PositiveSquarePlusOne.lean:5
+msgid "演習：すべての実数で平方＋1は正"
+msgstr ""
+
+#: Game/Levels/Propositions/L15_PositiveSquarePlusOne.lean:12
+msgid "演習：すべての実数で平方＋1は正。表示された命題を証明してください。"
+msgstr ""
+
+#: Game/Levels/Propositions/L16_RationalWitness.lean:5
+msgid "演習：平方が9/4になる有理数が存在する"
+msgstr ""
+
+#: Game/Levels/Propositions/L16_RationalWitness.lean:12
+msgid "演習：平方が9/4になる有理数が存在する。表示された命題を証明してください。"
+msgstr ""
+
+#: Game/Levels/Propositions/L01_TrueArithmetic.lean:5
+msgid "真な命題：2 + 3 = 5"
+msgstr ""
+
+#: Game/Levels/Propositions/L01_TrueArithmetic.lean:14
+msgid "真な命題：2 + 3 = 5。表示された命題を証明してください。"
+msgstr ""
+
+#. §0: `Prop`
+#. §1: `Bool`
+#: Game/Levels/Propositions.lean:34
+msgid "第1回をクリアしました。命題と命題関数、§0 と §1、自由変数と束縛変数を区別できるか振り返りましょう。\n"
+"次の学習テーマは否定・連言・選言です（この版には未収録）。"
+msgstr ""
+
+#: Game.lean:14
+msgid "第1回をクリアしました。証明コードだけでなく、命題の意味と変数の範囲も説明できるようにしましょう。"
+msgstr ""
+
+#. §0: `Nat.Prime n`
+#. §1: `Odd n`
+#. §2: `n = 2 * k + 1`
+#. §3: `Nat.prime_two`
+#: Game/Levels/Propositions/L04_PrimeCounterexample.lean:7
+msgid "素数は1より大きく、正の約数が1と自分自身だけの自然数です。2は素数ですが奇数ではありません。\n"
+"§0 は n が素数、§1 は n が奇数という命題です。自然数の奇数は §2（k は自然数）と表せます。\n"
+"全称命題の偽性は、一つの反例で示せます。今回は2を使いましょう。§3 は2の素数性を証明する既知の定理です。"
+msgstr ""
+
+#: Game/Levels/Propositions/L09_FreeAndBound.lean:5
+msgid "自由変数yと束縛変数x"
+msgstr ""
+
+#: Game/Levels/Propositions/L09_FreeAndBound.lean:13
+msgid "自由変数yと束縛変数x。表示された命題を証明してください。"
+msgstr ""
+
+#. §0: `decide`
+#: Game/Levels/Propositions/L14_PrimeEleven.lean:14
+msgid "計算で判定できる命題です。§0 を使いましょう。"
+msgstr ""
+
+#. §0: `intro h`
+#: Game/Levels/Propositions/L10_RenameBound.lean:23
+msgid "逆方向です。§0 で右側の命題を仮定します。"
+msgstr ""

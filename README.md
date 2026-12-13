@@ -1,0 +1,60 @@
+# Lean 4で学ぶ集合・論理・数学基礎（TextII）
+
+[TextI（前作）](https://github.com/secondcart/TextI) の続編として、数学科新入生向けの第1ワールド「命題と真理値」を収録したゲームソースです。全16問。数学的な意味とLeanの操作を対応づけることを重視します。前作を学んでからの利用を推奨します。別の教科書は不要です。
+
+## 学習範囲
+
+| レベル | 内容 | 対応節 |
+|---|---|---|
+| 1 | 真な命題：2 + 3 = 5 | 1.1 |
+| 2 | 偽な命題：7は偶数ではない | 1.1 |
+| 3 | PropとBoolを区別する | 1.1 |
+| 4 | 反例：「すべての素数は奇数である」を否定する | 1.1 |
+| 5 | 命題関数に値を代入する | 1.2 |
+| 6 | 同じ命題関数でも真偽は変わる | 1.2 |
+| 7 | 実数xを固定した命題 | 1.2 |
+| 8 | 全称量化で変数を束縛する | 1.2 |
+| 9 | 自由変数yと束縛変数x | 1.2 |
+| 10 | 束縛変数の名前を変えてもよい | 1.2 |
+| 11 | 変数捕獲：名前を変えると意味が変わる例 | 1.2 |
+| 12 | 命題変数PとQ | 1.3 |
+| 13 | 命題関数PとQ | 1.3 |
+| 14 | 演習：11は素数である | 1.4 |
+| 15 | 演習：すべての実数で平方＋1は正 | 1.4 |
+| 16 | 演習：平方が9/4になる有理数が存在する | 1.4 |
+
+## WSL2でのビルド
+
+前作と同じ Lean v4.36.0 を指定しています。elan を導入済みの環境を想定します。ZIPを展開して `TextII` ディレクトリに移動し、以下を実行します。
+
+```bash
+lake update -R --keep-toolchain
+lake exe cache get
+python3 scripts/check_project.py
+lake build
+lake env lean Test/ModelSolutions.lean
+lake build GameServer
+python3 scripts/patch_gamedata_compat.py
+```
+
+生成された `lake-manifest.json` は再現性のため新規リポジトリにコミットすることを推奨します。依存関係のダウンロードにはネット接続が必要です。ローカル起動には前作と同じ leangame クライアント／サーバーを利用できます。クライアントの設定・起動方法はその環境に従い、このディレクトリをゲームとして登録してください。
+
+## GitHub Actions・公開
+
+1. 前作とは別の空のGitHubリポジトリ（例: `secondcart/TextII`）を作成する。
+2. 展開したソースをコミットし、mainにpushする。
+3. Actions の `build-and-deploy` が成功することを確認する。`build-for-server-import` に含まれる `game.zip` がビルド済みの成果物。
+4. 前作と同じく https://adam.math.hhu.de/import で新しいリポジトリをインポートする。
+5. 公開後、第1ワールドの全ステージをTypewriterで確認する。公開URLはインポートが成功してから確認する。
+
+この配布ZIPはソースであり、ビルド済みgame.zipではありません。Leanのコンパイル、GameServerでの動作確認は未実施です。
+
+## 開発用資料
+
+- `docs/curriculum.md`：章との対応、教育設計、検証範囲
+- `docs/solutions.md`：全問の模範解答
+- `Test/ModelSolutions.lean`：模範解答を一括で型検査するファイル
+- `scripts/check_project.py`：静的な整合性チェック
+- `scripts/patch_gamedata_compat.py`：theorems/lemmas互換処理
+
+次のワールドを作る場合は `Game/Levels` に追加し、`Game.lean` の import と `Dependency` を更新します。前作のソースには変更を加えていません。
