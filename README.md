@@ -1,6 +1,6 @@
 # Lean 4で学ぶ集合・論理・数学基礎（TextII）
 
-[TextI（前作）](https://github.com/secondcart/TextI) の続編として、数学科新入生向けの第1ワールド「命題と真理値」を収録したゲームソースです。全16問。数学的な意味とLeanの操作を対応づけることを重視します。前作を学んでからの利用を推奨します。別の教科書は不要です。
+[TextI（前作）](https://github.com/secondcart/TextI) の続編として、数学科新入生向けの第1ワールド「命題と真理値」と第2ワールド「否定・連言・選言」を収録したゲームソースです。全32問。数学的な意味とLeanの操作を対応づけることを重視します。前作を学んでからの利用を推奨します。別の教科書は不要です。
 
 ## 学習範囲
 
@@ -58,3 +58,7 @@ python3 scripts/patch_gamedata_compat.py
 - `scripts/patch_gamedata_compat.py`：theorems/lemmas互換処理
 
 次のワールドを作る場合は `Game/Levels` に追加し、`Game.lean` の import と `Dependency` を更新します。前作のソースには変更を加えていません。
+
+## 第2ワールド：否定・連言・選言
+
+全16問。学習順序・真理値表・模範解答は [docs/world02.md](docs/world02.md) を参照してください。前回のメモリ対策を維持し、WSL2では `LEAN_NUM_THREADS=1 lake build` を推奨します。

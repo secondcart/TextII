@@ -1,4 +1,5 @@
 import Game.Topics.Propositions
+import Game.Topics.Connectives
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -98,3 +99,154 @@ example : ∀ x : ℝ, x ^ 2 + 1 > 0 := by
 example : ∃ x : ℚ, x ^ 2 = 9 / 4 := by
   refine ⟨(3 / 2 : ℚ), ?_⟩
   norm_num
+
+example (P : Prop) : ¬ (P ∧ ¬ P) := by
+  change (P ∧ ¬ P) → False
+  intro h
+  rcases h with ⟨hp, hnp⟩
+  apply hnp
+  exact hp
+
+example (x : ℝ) (h₀ : x > 0) (h₁ : x < 1) : TextII.inside x := by
+  unfold TextII.inside
+  constructor
+  exact h₀
+  exact h₁
+
+example (P Q : Prop) (h : P ∧ Q) : P ∨ Q := by
+  rcases h with ⟨hp, hq⟩
+  left
+  exact hp
+
+example (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by
+  rcases h with hp | hq
+  right
+  exact hp
+  left
+  exact hq
+
+example : Even (6 : ℤ) ∧ (3 ∣ (6 : ℤ)) ∧ (Even (6 : ℤ) ∨ 3 ∣ (6 : ℤ)) := by
+  constructor
+  refine ⟨3, ?_⟩
+  norm_num
+  constructor
+  refine ⟨2, ?_⟩
+  norm_num
+  left
+  refine ⟨3, ?_⟩
+  norm_num
+
+example (P : Prop) : P ∨ ¬ P := by
+  by_cases hp : P
+  left
+  exact hp
+  right
+  exact hp
+
+example (P Q : Prop) : ¬ (P ∧ Q) ↔ (¬ P ∨ ¬ Q) := by
+  constructor
+  intro h
+  by_cases hp : P
+  right
+  intro hq
+  apply h
+  constructor
+  exact hp
+  exact hq
+  left
+  exact hp
+  intro h hpq
+  rcases hpq with ⟨hp, hq⟩
+  rcases h with hnp | hnq
+  apply hnp
+  exact hp
+  apply hnq
+  exact hq
+
+example (P Q : Prop) : ¬ (P ∨ Q) ↔ (¬ P ∧ ¬ Q) := by
+  constructor
+  intro h
+  constructor
+  intro hp
+  apply h
+  left
+  exact hp
+  intro hq
+  apply h
+  right
+  exact hq
+  intro h
+  rcases h with ⟨hnp, hnq⟩
+  intro hpq
+  rcases hpq with hp | hq
+  apply hnp
+  exact hp
+  apply hnq
+  exact hq
+
+example (P Q : Prop) : ¬ (P ∧ Q) ↔ (¬ P ∨ ¬ Q) := by
+  by_cases hp : P
+  by_cases hq : Q
+  simp [hp, hq]
+  simp [hp, hq]
+  by_cases hq : Q
+  simp [hp, hq]
+  simp [hp, hq]
+
+example (x : ℝ) : ¬ (x > 0 ∧ x < 1) ↔ (x ≤ 0 ∨ x ≥ 1) := by
+  rw [TextII.deMorganAnd (x > 0) (x < 1)]
+  rw [not_lt, not_lt]
+
+example : ¬ (Even (2 : ℤ) ∧ 3 ∣ (2 : ℤ)) ∧ ¬ (¬ Even (2 : ℤ) ∧ ¬ (3 ∣ (2 : ℤ))) := by
+  constructor
+  intro h
+  rcases h with ⟨he, h3⟩
+  rcases h3 with ⟨k, hk⟩
+  omega
+  intro h
+  rcases h with ⟨hne, hn3⟩
+  apply hne
+  refine ⟨1, ?_⟩
+  norm_num
+
+example (n : ℤ) (he : Even n) (h3 : 3 ∣ n) : Even n ∧ 3 ∣ n := by
+  constructor
+  exact he
+  exact h3
+
+example (n : ℤ) (h : Even n ∧ 3 ∣ n) : Even n ∨ 3 ∣ n := by
+  rcases h with ⟨he, h3⟩
+  right
+  exact h3
+
+example (n : ℤ) : ¬ (Even n ∨ 3 ∣ n) ↔ (¬ Even n ∧ ¬ (3 ∣ n)) := by
+  exact TextII.deMorganOr (Even n) (3 ∣ n)
+
+example (n : ℤ) : ¬ (Even n ∧ 3 ∣ n) ↔ (¬ Even n ∨ ¬ (3 ∣ n)) := by
+  exact TextII.deMorganAnd (Even n) (3 ∣ n)
+
+example (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by
+  constructor
+  intro h
+  rcases h with ⟨hp, hqr⟩
+  rcases hqr with hq | hr
+  left
+  constructor
+  exact hp
+  exact hq
+  right
+  constructor
+  exact hp
+  exact hr
+  intro h
+  rcases h with hpq | hpr
+  rcases hpq with ⟨hp, hq⟩
+  constructor
+  exact hp
+  left
+  exact hq
+  rcases hpr with ⟨hp, hr⟩
+  constructor
+  exact hp
+  right
+  exact hr
