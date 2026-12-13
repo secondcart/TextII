@@ -1,0 +1,36 @@
+import Game.Topics.SetFamilies
+
+World "SetFamilies"
+Level 26
+Title "演習8.3(2)：半無限区間の共通部分は空"
+
+Introduction "B_n = [n,∞) の共通部分は空です。すべての n に対して n ≤ x が成り立つと仮定し、x より大きな添字を選んで矛盾を導きます。"
+
+/-- 演習8.3(2)：半無限区間の共通部分は空。表示された命題を証明してください。 -/
+Statement : (⋂ n, TextII.rayFamily n) = (∅ : Set ℝ) := by
+  Hint "`ext x` で外延性を使います。"
+  ext x
+  Hint "`rw [Set.mem_iInter]` で全称量化にします。"
+  rw [Set.mem_iInter]
+  Hint "`change (∀ n, x ∈ TextII.rayFamily n) ↔ False` で空集合を展開します。"
+  change (∀ n, x ∈ TextII.rayFamily n) ↔ False
+  Hint "`constructor` で二方向に分けます。"
+  constructor
+  Hint "`intro hall` で全区間への所属を仮定します。"
+  intro hall
+  Hint "`rcases TextII.existsPositiveIndexGt x with ⟨n, hn⟩` で x より大きい添字を選びます。"
+  rcases TextII.existsPositiveIndexGt x with ⟨n, hn⟩
+  Hint "`have hx := hall n` でその区間への所属を得ます。"
+  have hx := hall n
+  Hint "`change (n.val : ℝ) ≤ x at hx` で半無限区間を展開します。"
+  change (n.val : ℝ) ≤ x at hx
+  Hint "`linarith` で x < n と n ≤ x の矛盾を示します。"
+  linarith
+  Hint "逆方向です。`intro hf`。"
+  intro hf
+  Hint "`exact False.elim {hf}` を使います。"
+  exact False.elim hf
+
+NewDefinition Set.Ici TextII.rayFamily
+
+Conclusion "Archimedes性で選んだ添字は、全称命題に対する反例です。前問の存在の証人との違いを確認しましょう。"
