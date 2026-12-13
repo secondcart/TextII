@@ -3,6 +3,8 @@ import Game.Topics.Connectives
 import Game.Topics.Implications
 import Game.Topics.Quantifiers
 import Game.Topics.Inference
+import Game.Topics.Sets
+import Game.Topics.SetOperations
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -697,3 +699,340 @@ example : ¬ (∀ P Q : Prop, (P → Q) → ¬ P → ¬ Q) := by
   have hpq : False → True := fun _ => True.intro
   have hnp : ¬ False := fun hf => hf
   exact h False True hpq hnp True.intro
+
+-- 第6ワールド：集合と要素
+
+example : (1 : ℤ) ∈ ({1, 2, 3} : Set ℤ) := by
+  change (1 : ℤ) = 1 ∨ 1 = 2 ∨ 1 = 3
+  left
+  rfl
+
+example : (4 : ℤ) ∉ ({1, 2, 3} : Set ℤ) := by
+  change ¬ ((4 : ℤ) = 1 ∨ 4 = 2 ∨ 4 = 3)
+  intro h
+  rcases h with h1 | h2 | h3
+  norm_num at h1
+  norm_num at h2
+  norm_num at h3
+
+example : (1 : ℝ) ∈ TextII.squareBelowFour := by
+  change (1 : ℝ) ^ 2 < 4
+  norm_num
+
+example (x : ℝ) (hx : x ∈ TextII.squareBelowFour) : x ^ 2 < 4 := by
+  change x ^ 2 < 4 at hx
+  exact hx
+
+example : ({1, 2, 3} : Set ℤ) = {3, 2, 1} := by
+  ext x
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  constructor
+  intro h
+  rcases h with h1 | h2 | h3
+  exact Or.inr (Or.inr h1)
+  exact Or.inr (Or.inl h2)
+  exact Or.inl h3
+  intro h
+  rcases h with h3 | h2 | h1
+  exact Or.inr (Or.inr h3)
+  exact Or.inr (Or.inl h2)
+  exact Or.inl h1
+
+example : ({1, 1, 2, 3} : Set ℤ) = {1, 2, 3} := by
+  ext x
+  change (x = 1 ∨ x = 1 ∨ x = 2 ∨ x = 3) ↔ (x = 1 ∨ x = 2 ∨ x = 3)
+  simp only [← or_assoc, or_self]
+
+example {α : Type*} (A B : Set α) : (A ⊆ B) ↔ (∀ x : α, x ∈ A → x ∈ B) := by
+  constructor
+  intro h
+  intro x hx
+  exact h hx
+  intro h
+  intro x hx
+  exact h x hx
+
+example : ({1} : Set ℤ) ⊆ {1, 2} := by
+  intro x hx
+  have heq : x = 1 := Set.mem_singleton_iff.mp hx
+  subst x
+  simp
+
+example {α : Type*} (A B C : Set α) (hAB : A ⊆ B) (hBC : B ⊆ C) : A ⊆ C := by
+  intro x hx
+  have hxB : x ∈ B := hAB hx
+  apply hBC
+  exact hxB
+
+example {α : Type*} (A B : Set α) : A = B ↔ A ⊆ B ∧ B ⊆ A := by
+  constructor
+  intro h
+  subst B
+  constructor
+  intro x hx
+  exact hx
+  intro x hx
+  exact hx
+  intro h
+  rcases h with ⟨hAB, hBA⟩
+  ext x
+  constructor
+  intro hx
+  exact hAB hx
+  intro hx
+  exact hBA hx
+
+example {α : Type*} (A B : Set α) (hAB : A ⊆ B) (hBA : B ⊆ A) : A = B := by
+  exact Set.Subset.antisymm hAB hBA
+
+example : TextII.squareBelowFour = Set.Ioo (-2 : ℝ) 2 := by
+  ext x
+  change x ^ 2 < 4 ↔ -2 < x ∧ x < 2
+  constructor
+  intro hx
+  constructor
+  by_contra hn
+  have h : x ≤ -2 := le_of_not_gt hn
+  nlinarith [sq_nonneg (x + 2)]
+  by_contra hn
+  have h : 2 ≤ x := le_of_not_gt hn
+  nlinarith [sq_nonneg (x - 2)]
+  intro h
+  rcases h with ⟨hl, hr⟩
+  nlinarith [mul_pos (sub_pos.mpr hr) (sub_pos.mpr hl)]
+
+example {α : Type*} (A : Set α) : (∅ : Set α) ⊆ A := by
+  intro x hx
+  change False at hx
+  exact False.elim hx
+
+example {α : Type*} (E F : Set α) (hE : ∀ x : α, x ∉ E) (hF : ∀ x : α, x ∉ F) : E = F := by
+  apply (TextII.eqIffSubsetBoth E F).mpr
+  constructor
+  intro x hx
+  exact False.elim (hE x hx)
+  intro x hx
+  exact False.elim (hF x hx)
+
+example : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
+  simp
+
+example : TextII.Obj.num 1 ∈ TextII.mixedC := by
+  simp [TextII.mixedC]
+
+example : TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedC := by
+  simp [TextII.mixedC]
+
+example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC := by
+  simp [TextII.mixedC]
+
+example : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.mixedC := by
+  intro x hx
+  rw [Set.mem_singleton_iff] at hx
+  subst x
+  simp [TextII.mixedC]
+
+example : TextII.Obj.num 1 ∈ TextII.mixedA := by
+  simp [TextII.mixedA]
+
+example : TextII.Obj.single (TextII.Obj.num 1) ∉ TextII.mixedA := by
+  simp [TextII.mixedA]
+
+example : ({TextII.Obj.num 1} : Set TextII.Obj) ⊆ TextII.mixedA := by
+  intro x hx
+  rw [Set.mem_singleton_iff] at hx
+  subst x
+  simp [TextII.mixedA]
+
+example : (∅ : Set TextII.Obj) ⊆ TextII.mixedA := by
+  exact TextII.emptySubset TextII.mixedA
+
+example : TextII.Obj.empty ∉ TextII.mixedA := by
+  simp [TextII.mixedA]
+
+-- 第7ワールド：集合演算
+
+example {α : Type*} (A B : Set α) (x : α) : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B := by
+  rfl
+
+example {α : Type*} (A B : Set α) (x : α) : x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B := by
+  rfl
+
+example {α : Type*} (A B : Set α) (x : α) (hx : x ∈ A) : x ∈ A ∪ B := by
+  change x ∈ A ∨ x ∈ B
+  left
+  exact hx
+
+example {α : Type*} (A B : Set α) (x : α) (ha : x ∈ A) (hb : x ∈ B) : x ∈ A ∩ B := by
+  change x ∈ A ∧ x ∈ B
+  constructor
+  exact ha
+  exact hb
+
+example {α : Type*} (A B : Set α) (x : α) (hx : x ∈ A ∩ B) : x ∈ A := by
+  change x ∈ A ∧ x ∈ B at hx
+  rcases hx with ⟨ha, hb⟩
+  exact ha
+
+example {α : Type*} (A B : Set α) : A ∩ B ⊆ A := by
+  intro x hx
+  rcases hx with ⟨ha, hb⟩
+  exact ha
+
+example {α : Type*} (A B : Set α) : A ⊆ A ∪ B := by
+  intro x hx
+  left
+  exact hx
+
+example {α : Type*} (A B : Set α) (x : α) : x ∈ A \ B ↔ x ∈ A ∧ x ∉ B := by
+  rfl
+
+example {α : Type*} (A B : Set α) : A \ B ⊆ A := by
+  intro x hx
+  rcases hx with ⟨ha, hnb⟩
+  exact ha
+
+example {α : Type*} (A : Set α) (x : α) : x ∈ Aᶜ ↔ x ∉ A := by
+  rfl
+
+example {α : Type*} (A : Set α) : (Set.univ : Set α) \ A = Aᶜ := by
+  ext x
+  change (True ∧ x ∉ A) ↔ x ∉ A
+  constructor
+  intro h
+  exact h.2
+  intro h
+  exact ⟨True.intro, h⟩
+
+example {α : Type*} (U A B : Set α) : U \ (A ∪ B) = (U \ A) ∩ (U \ B) := by
+  ext x
+  change (x ∈ U ∧ ¬ (x ∈ A ∨ x ∈ B)) ↔ ((x ∈ U ∧ x ∉ A) ∧ (x ∈ U ∧ x ∉ B))
+  constructor
+  intro h
+  rcases h with ⟨hu, hn⟩
+  constructor
+  refine ⟨hu, ?_⟩
+  intro ha
+  exact hn (Or.inl ha)
+  refine ⟨hu, ?_⟩
+  intro hb
+  exact hn (Or.inr hb)
+  intro h
+  rcases h with ⟨⟨hu, hna⟩, ⟨_, hnb⟩⟩
+  refine ⟨hu, ?_⟩
+  intro hab
+  rcases hab with ha | hb
+  exact hna ha
+  exact hnb hb
+
+example {α : Type*} (U A B : Set α) : U \ (A ∩ B) = (U \ A) ∪ (U \ B) := by
+  classical
+  ext x
+  change (x ∈ U ∧ ¬ (x ∈ A ∧ x ∈ B)) ↔ ((x ∈ U ∧ x ∉ A) ∨ (x ∈ U ∧ x ∉ B))
+  constructor
+  intro h
+  rcases h with ⟨hu, hn⟩
+  by_cases ha : x ∈ A
+  right
+  refine ⟨hu, ?_⟩
+  intro hb
+  exact hn ⟨ha, hb⟩
+  left
+  exact ⟨hu, ha⟩
+  intro h
+  rcases h with ⟨hu, hna⟩ | ⟨hu, hnb⟩
+  refine ⟨hu, ?_⟩
+  intro hab
+  exact hna hab.1
+  refine ⟨hu, ?_⟩
+  intro hab
+  exact hnb hab.2
+
+example {α : Type*} (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ ∧ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ := by
+  constructor
+  ext x
+  change (¬ (x ∈ A ∨ x ∈ B)) ↔ (x ∉ A ∧ x ∉ B)
+  exact TextII.deMorganOr (x ∈ A) (x ∈ B)
+  ext x
+  change (¬ (x ∈ A ∧ x ∈ B)) ↔ (x ∉ A ∨ x ∉ B)
+  exact TextII.deMorganAnd (x ∈ A) (x ∈ B)
+
+example {α : Type*} (A B C : Set α) : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by
+  ext x
+  change (x ∈ A ∧ (x ∈ B ∨ x ∈ C)) ↔ ((x ∈ A ∧ x ∈ B) ∨ (x ∈ A ∧ x ∈ C))
+  constructor
+  intro h
+  rcases h with ⟨ha, hbc⟩
+  rcases hbc with hb | hc
+  left
+  exact ⟨ha, hb⟩
+  right
+  exact ⟨ha, hc⟩
+  intro h
+  rcases h with ⟨ha, hb⟩ | ⟨ha, hc⟩
+  exact ⟨ha, Or.inl hb⟩
+  exact ⟨ha, Or.inr hc⟩
+
+example {α : Type*} (A B C : Set α) : A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) := by
+  ext x
+  change (x ∈ A ∨ (x ∈ B ∧ x ∈ C)) ↔ ((x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∨ x ∈ C))
+  constructor
+  intro h
+  rcases h with ha | ⟨hb, hc⟩
+  exact ⟨Or.inl ha, Or.inl ha⟩
+  exact ⟨Or.inr hb, Or.inr hc⟩
+  intro h
+  rcases h with ⟨hab, hac⟩
+  rcases hab with ha | hb
+  exact Or.inl ha
+  rcases hac with ha | hc
+  exact Or.inl ha
+  exact Or.inr ⟨hb, hc⟩
+
+example {α : Type*} (A B : Set α) (x : α) : x ∈ TextII.symDiffLocal A B ↔ (x ∈ A ∧ x ∉ B) ∨ (x ∈ B ∧ x ∉ A) := by
+  rfl
+
+example {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = ∅ ↔ A = B := by
+  classical
+  constructor
+  intro h
+  ext x
+  constructor
+  intro ha
+  by_contra hnb
+  have hx : x ∈ TextII.symDiffLocal A B := Or.inl ⟨ha, hnb⟩
+  rw [h] at hx
+  change False at hx
+  exact hx
+  intro hb
+  by_contra hna
+  have hx : x ∈ TextII.symDiffLocal A B := Or.inr ⟨hb, hna⟩
+  rw [h] at hx
+  change False at hx
+  exact hx
+  intro h
+  subst B
+  ext x
+  change ((x ∈ A ∧ x ∉ A) ∨ (x ∈ A ∧ x ∉ A)) ↔ False
+  constructor
+  intro hx
+  rcases hx with ⟨ha, hna⟩ | ⟨ha, hna⟩
+  exact hna ha
+  exact hna ha
+  intro hf
+  exact False.elim hf
+
+example {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
+  ext x
+  change (x ∈ A ∧ ¬ (x ∈ B ∨ x ∈ C)) ↔ ((x ∈ A ∧ x ∉ B) ∧ (x ∈ A ∧ x ∉ C))
+  rw [TextII.deMorganOr (x ∈ B) (x ∈ C)]
+  constructor
+  intro h
+  rcases h with ⟨ha, hnb, hnc⟩
+  exact ⟨⟨ha, hnb⟩, ⟨ha, hnc⟩⟩
+  intro h
+  rcases h with ⟨⟨ha, hnb⟩, ⟨_, hnc⟩⟩
+  exact ⟨ha, hnb, hnc⟩
+
+example {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
+  exact TextII.relativeDeMorganUnion A B C

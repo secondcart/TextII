@@ -4,13 +4,15 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
 assert 'Dependency Connectives → Implications' in root_text
 assert 'Dependency Implications → Quantifiers' in root_text
 assert 'Dependency Quantifiers → Inference' in root_text
+assert 'Dependency Inference → Sets' in root_text
+assert 'Dependency Sets → SetOperations' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -53,8 +55,12 @@ for name in worlds:
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
             first=tactic.strip().split()[0]
             assert first in active['Tactic'], (file,first,'not yet unlocked')
-            if first=='have' and ':= by exact ' in tactic:
-                assert 'exact' in active['Tactic'], file
+            # Check tactic names inside term proofs too (e.g. ⟨1, rfl⟩).
+            nested = re.findall(r'(?<![\w.])rfl(?![\w.])', tactic)
+            nested += re.findall(r'\bby\s+([\w]+)', tactic)
+            nested += re.findall(r'<;>\s*([\w]+)', tactic)
+            for name2 in nested:
+                assert name2 in active['Tactic'], (file, name2, 'nested tactic not yet unlocked')
             for lemma in registered['Theorem']:
                 if re.search(r'(?<![\w.])'+re.escape(lemma)+r'(?![\w])', tactic):
                     assert lemma in active['Theorem'], (file,lemma)
@@ -87,5 +93,16 @@ topics5 = (root/'Game/Topics/Inference.lean').read_text(encoding='utf-8')
 for i, lemma in [(1, 'excludedMiddle'), (5, 'doubleNeg'), (9, 'modusPonens'), (13, 'modusTollens'), (17, 'decidableExcludedMiddle')]:
     example = expected[74+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics5, lemma
+topics6 = (root/'Game/Topics/Sets.lean').read_text(encoding='utf-8')
+for i, lemma in [(10, 'eqIffSubsetBoth'), (13, 'emptySubset')]:
+    example = expected[95+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics6, lemma
+topics7 = (root/'Game/Topics/SetOperations.lean').read_text(encoding='utf-8')
+for i, lemma in [(12,'relativeDeMorganUnion'), (13,'relativeDeMorganInter'), (15,'interDistribUnion'), (16,'unionDistribInter'), (18,'symDiffEmptyIff')]:
+    example = expected[119+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics7, lemma
+# Ensure no new tactic is first unlocked in World 07. Explicit world order is acyclic;
+# this lexical check is not GameServer's elaborated dependency analysis.
+assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/SetOperations').glob('L*.lean'))
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')
