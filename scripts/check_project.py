@@ -4,11 +4,12 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
 assert 'Dependency Connectives → Implications' in root_text
+assert 'Dependency Implications → Quantifiers' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -54,7 +55,7 @@ for name in worlds:
             if first=='have' and ':= by exact ' in tactic:
                 assert 'exact' in active['Tactic'], file
             for lemma in registered['Theorem']:
-                if lemma in tactic:
+                if re.search(r'(?<![\w.])'+re.escape(lemma)+r'(?![\w])', tactic):
                     assert lemma in active['Theorem'], (file,lemma)
             for definition in registered['Definition']:
                 if first=='unfold' and definition in tactic:
@@ -77,5 +78,9 @@ topics3 = (root/'Game/Topics/Implications.lean').read_text(encoding='utf-8')
 for i, lemma in [(3,'impAsOr'),(4,'negImp'),(5,'contraIff'),(7,'evenOfFour'),(12,'evenOfSquare')]:
     example = expected[32+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics3, lemma
+topics4 = (root/'Game/Topics/Quantifiers.lean').read_text(encoding='utf-8')
+for i, lemma in [(12,'notBForall'),(13,'notBExists'),(19,'notAll'),(20,'notExists')]:
+    example = expected[49+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics4, lemma
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')

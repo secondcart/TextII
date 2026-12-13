@@ -1,6 +1,7 @@
 import Game.Topics.Propositions
 import Game.Topics.Connectives
 import Game.Topics.Implications
+import Game.Topics.Quantifiers
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -383,3 +384,171 @@ example : (Odd (2 : ℤ) → Even (3 : ℤ)) ∧ ¬ Even (3 : ℤ) := by
   norm_num
   rw [Int.even_iff]
   norm_num
+
+example : ∀ x : ℝ, 0 ≤ x ^ 2 := by
+  intro x
+  exact sq_nonneg x
+
+example {α : Type*} (A : Set α) (P : α → Prop) (h : ∀ x ∈ A, P x) (a : α) (ha : a ∈ A) : P a := by
+  apply h
+  exact ha
+
+example : ∃ x : ℝ, x ^ 2 = 9 := by
+  refine ⟨3, ?_⟩
+  norm_num
+
+example {α : Type*} (A : Set α) (P Q : α → Prop) (h : ∃ x ∈ A, P x ∧ Q x) : ∃ x ∈ A, P x := by
+  rcases h with ⟨x, hxA, hp, hq⟩
+  refine ⟨x, ?_⟩
+  exact ⟨hxA, hp⟩
+
+example : ∃! x : ℝ, 2 * x = 6 := by
+  refine ⟨3, ?_, ?_⟩
+  norm_num
+  intro y hy
+  linarith
+
+example : ∀ x ∈ ({x : ℝ | 0 < x}), 0 ≤ x := by
+  intro x hx
+  change 0 < x at hx
+  exact le_of_lt hx
+
+example : ∃ x ∈ ({x : ℝ | 0 < x}), x ^ 2 = 4 := by
+  refine ⟨2, ?_, ?_⟩
+  change 0 < (2 : ℝ)
+  norm_num
+  norm_num
+
+example : ∀ x : ℝ, ∃ y : ℝ, y > x := by
+  intro x
+  use x + 1
+  linarith
+
+example : ¬ (∃ y : ℝ, ∀ x : ℝ, y > x) := by
+  intro h
+  rcases h with ⟨y, hy⟩
+  have hbad : y > y + 1 := hy (y + 1)
+  linarith
+
+example {α β : Type*} (P : α → β → Prop) : (∀ x : α, ∀ y : β, P x y) ↔ (∀ y : β, ∀ x : α, P x y) := by
+  constructor
+  intro h y x
+  exact h x y
+  intro h x y
+  exact h y x
+
+example {α β : Type*} (P : α → β → Prop) : (∃ x : α, ∃ y : β, P x y) ↔ (∃ y : β, ∃ x : α, P x y) := by
+  constructor
+  intro h
+  rcases h with ⟨x, y, hp⟩
+  exact ⟨y, x, hp⟩
+  intro h
+  rcases h with ⟨y, x, hp⟩
+  exact ⟨x, y, hp⟩
+
+example {α : Type*} (A : Set α) (P : α → Prop) : (¬ (∀ x ∈ A, P x)) ↔ (∃ x ∈ A, ¬ P x) := by
+  constructor
+  intro h
+  by_contra hnone
+  apply h
+  intro x hx
+  by_contra hpx
+  exact hnone ⟨x, hx, hpx⟩
+  intro h hall
+  rcases h with ⟨x, hx, hpx⟩
+  exact hpx (hall x hx)
+
+example {α : Type*} (A : Set α) (P : α → Prop) : (¬ (∃ x ∈ A, P x)) ↔ (∀ x ∈ A, ¬ P x) := by
+  constructor
+  intro h x hx hp
+  exact h ⟨x, hx, hp⟩
+  intro h hex
+  rcases hex with ⟨x, hx, hp⟩
+  exact h x hx hp
+
+example {α : Type*} (P : α → Prop) : ∀ x ∈ (∅ : Set α), P x := by
+  intro x hx
+  exfalso
+  change False at hx
+  exact hx
+
+example {α : Type*} (P : α → Prop) : ¬ (∃ x ∈ (∅ : Set α), P x) := by
+  intro h
+  rcases h with ⟨x, hx, hp⟩
+  change False at hx
+  exact hx
+
+example {α β : Type*} (A : Set α) (B : Set β) (P : α → β → Prop) : (¬ (∀ x ∈ A, ∃ y ∈ B, P x y)) ↔ (∃ x ∈ A, ∀ y ∈ B, ¬ P x y) := by
+  rw [TextII.notBForall]
+  simp only [TextII.notBExists]
+
+example : ∀ x : ℝ, ∃ y : ℝ, x + y = 0 := by
+  intro x
+  refine ⟨-x, ?_⟩
+  ring
+
+example : ¬ (∃ x : ℝ, ∀ y : ℝ, x + y ≠ 0) := by
+  intro h
+  rcases h with ⟨x, hx⟩
+  apply hx (-x)
+  ring
+
+example {α : Type*} (P : α → Prop) : (¬ (∀ x : α, P x)) ↔ (∃ x : α, ¬ P x) := by
+  constructor
+  intro h
+  by_contra hnone
+  apply h
+  intro x
+  by_contra hx
+  exact hnone ⟨x, hx⟩
+  intro h hall
+  rcases h with ⟨x, hx⟩
+  exact hx (hall x)
+
+example {α : Type*} (P : α → Prop) : (¬ (∃ x : α, P x)) ↔ (∀ x : α, ¬ P x) := by
+  constructor
+  intro h x hx
+  exact h ⟨x, hx⟩
+  intro h hex
+  rcases hex with ⟨x, hx⟩
+  exact h x hx
+
+example : (¬ (∀ x : ℝ, 0 ≤ x ^ 2)) ↔ (∃ x : ℝ, x ^ 2 < 0) := by
+  rw [TextII.notAll]
+  simp only [not_le]
+
+example : (¬ (∃ n : TextII.PosNat, ∀ m : TextII.PosNat, m.val ≤ n.val)) ↔ (∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val) := by
+  rw [TextII.notExists]
+  simp only [TextII.notAll, not_le]
+
+example : ∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val := by
+  intro n
+  have hm : 0 < n.val + 1 := Nat.zero_lt_succ n.val
+  refine ⟨⟨n.val + 1, hm⟩, ?_⟩
+  change n.val + 1 > n.val
+  omega
+
+example {α : Type*} (P : α → Prop) (h : ¬ (∀ x : α, P x)) : ∃ x : α, ¬ P x := by
+  push Not at h
+  exact h
+
+example (a : TextII.PosNat → ℝ) (L : ℝ) :
+    (¬ (∀ ε : ℝ, 0 < ε → ∃ N : TextII.PosNat,
+      ∀ n : TextII.PosNat, n.val ≥ N.val → |a n - L| < ε)) ↔
+    (∃ ε : ℝ, 0 < ε ∧ ∀ N : TextII.PosNat,
+      ∃ n : TextII.PosNat, n.val ≥ N.val ∧ |a n - L| ≥ ε) := by
+  constructor
+  intro h
+  rcases (TextII.notAll _).mp h with ⟨ε, hε⟩
+  rcases (TextII.negImp _ _).mp hε with ⟨hpos, hN⟩
+  refine ⟨ε, hpos, ?_⟩
+  intro N
+  have hn := (TextII.notExists _).mp hN N
+  rcases (TextII.notAll _).mp hn with ⟨n, hn'⟩
+  rcases (TextII.negImp _ _).mp hn' with ⟨hge, hbad⟩
+  exact ⟨n, hge, (not_lt).mp hbad⟩
+  intro h hconv
+  rcases h with ⟨ε, hpos, hfail⟩
+  rcases hconv ε hpos with ⟨N, hN⟩
+  rcases hfail N with ⟨n, hge, hbad⟩
+  exact (not_lt.mpr hbad) (hN n hge)
