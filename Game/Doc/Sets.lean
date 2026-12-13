@@ -32,3 +32,6 @@ TheoremDoc False.elim as "False.elim"
 TheoremDoc Set.empty_subset as "Set.empty_subset"
 /-- 両端を含まない開区間です。 -/
 DefinitionDoc Set.Ioo as "Set.Ioo"
+
+/-- 集合の外延性を一段だけ適用し、各元の所属条件の同値から集合の等号を導きます。 -/
+TheoremDoc Set.ext as "Set.ext"

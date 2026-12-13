@@ -38,7 +38,7 @@ Statement : ({1, 2, 3} : Set ℤ) = {3, 2, 1} := by
   exact Or.inl h1
 
 NewTactic ext
-NewTheorem Set.mem_insert_iff Set.mem_singleton_iff Or.inl Or.inr
+NewTheorem Set.mem_insert_iff Set.mem_singleton_iff Or.inl Or.inr Set.ext
 
 Conclusion "
 順序を入れ替えても所属条件は同値です。`Or.inl` は左の証明から選言を、`Or.inr` は右の証明から選言を構成します。

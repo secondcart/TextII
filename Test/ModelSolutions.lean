@@ -5,6 +5,8 @@ import Game.Topics.Quantifiers
 import Game.Topics.Inference
 import Game.Topics.Sets
 import Game.Topics.SetOperations
+import Game.Topics.SetFamilies
+import Game.Topics.PowersetsProducts
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -1036,3 +1038,428 @@ example {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := b
 
 example {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
   exact TextII.relativeDeMorganUnion A B C
+
+-- 第8ワールド：集合族と添字
+
+example : (2 : ℝ) ∈ TextII.singletonFamily 2 := by
+  change (2 : ℝ) ∈ ({2} : Set ℝ)
+  exact Set.mem_singleton_iff.mpr rfl
+
+example {α ι : Type*} (A : ι → Set α) (x : α) : x ∈ (⋃ i, A i) ↔ ∃ i, x ∈ A i := by
+  exact Set.mem_iUnion
+
+example {α ι : Type*} (A : ι → Set α) (x : α) : x ∈ (⋂ i, A i) ↔ ∀ i, x ∈ A i := by
+  exact Set.mem_iInter
+
+example {α ι : Type*} (A : ι → Set α) (x : α) (j : ι) (hj : x ∈ A j) : x ∈ (⋃ i, A i) := by
+  rw [Set.mem_iUnion]
+  exact ⟨j, hj⟩
+
+example {α ι : Type*} (A : ι → Set α) (x : α) (hx : x ∈ (⋃ i, A i)) : ∃ j : ι, x ∈ A j := by
+  rw [Set.mem_iUnion] at hx
+  rcases hx with ⟨j, hj⟩
+  exact ⟨j, hj⟩
+
+example {α ι : Type*} (A : ι → Set α) (x : α) (h : ∀ i, x ∈ A i) : x ∈ (⋂ i, A i) := by
+  rw [Set.mem_iInter]
+  intro i
+  exact h i
+
+example {α ι : Type*} (A : ι → Set α) (x : α) (j : ι) (hx : x ∈ (⋂ i, A i)) : x ∈ A j := by
+  rw [Set.mem_iInter] at hx
+  exact hx j
+
+example {α ι : Type*} (A : ι → Set α) (j : ι) : A j ⊆ (⋃ i, A i) := by
+  intro x hx
+  rw [Set.mem_iUnion]
+  exact ⟨j, hx⟩
+
+example {α ι : Type*} (A : ι → Set α) (j : ι) : (⋂ i, A i) ⊆ A j := by
+  intro x hx
+  rw [Set.mem_iInter] at hx
+  exact hx j
+
+example {α ι : Type*} [IsEmpty ι] (A : ι → Set α) : (⋃ i, A i) = ∅ := by
+  ext x
+  rw [Set.mem_iUnion]
+  change (∃ i, x ∈ A i) ↔ False
+  constructor
+  intro h
+  rcases h with ⟨i, hi⟩
+  exact IsEmpty.false i
+  intro hf
+  exact False.elim hf
+
+example {α ι : Type*} [IsEmpty ι] (A : ι → Set α) : (⋂ i, A i) = Set.univ := by
+  ext x
+  rw [Set.mem_iInter]
+  change (∀ i, x ∈ A i) ↔ True
+  constructor
+  intro h
+  exact True.intro
+  intro h
+  intro i
+  exact False.elim (IsEmpty.false i)
+
+example {α ι : Type*} [IsEmpty ι] (U : Set α) (A : ι → Set α) : TextII.relUnion U A = ∅ := by
+  ext x
+  change (x ∈ U ∧ ∃ i, x ∈ A i) ↔ False
+  constructor
+  intro h
+  rcases h with ⟨hu, i, hi⟩
+  exact IsEmpty.false i
+  intro hf
+  exact False.elim hf
+
+example {α ι : Type*} [IsEmpty ι] (U : Set α) (A : ι → Set α) : TextII.relInter U A = U := by
+  ext x
+  change (x ∈ U ∧ ∀ i, x ∈ A i) ↔ x ∈ U
+  constructor
+  intro h
+  exact h.1
+  intro hu
+  refine ⟨hu, ?_⟩
+  intro i
+  exact False.elim (IsEmpty.false i)
+
+example (x : ℝ) : ∃ n : ℕ, x < (n : ℝ) := by
+  exact exists_nat_gt x
+
+example (x : ℝ) : ∃ n : TextII.PositiveIndex, x < (n.val : ℝ) := by
+  rcases exists_nat_gt x with ⟨k, hk⟩
+  have hpos : 0 < k + 1 := Nat.zero_lt_succ k
+  refine ⟨⟨k + 1, hpos⟩, ?_⟩
+  change x < ((k + 1 : ℕ) : ℝ)
+  rw [Nat.cast_succ]
+  linarith
+
+example (n : TextII.PositiveIndex) : 0 < (n.val : ℝ) := by
+  exact Nat.cast_pos.mpr n.property
+
+example (n : TextII.PositiveIndex) : 0 < TextII.radius n := by
+  change 0 < 1 / (n.val : ℝ)
+  have hn : 0 < (n.val : ℝ) := TextII.indexCastPos n
+  apply div_pos
+  norm_num
+  exact hn
+
+example (r : ℝ) (hr : 0 < r) : ∃ n : TextII.PositiveIndex, TextII.radius n < r := by
+  rcases TextII.existsPositiveIndexGt (1 / r) with ⟨n, hn⟩
+  have hnpos : 0 < (n.val : ℝ) := TextII.indexCastPos n
+  have hmul : 1 < (n.val : ℝ) * r := (div_lt_iff₀ hr).mp hn
+  refine ⟨n, ?_⟩
+  change 1 / (n.val : ℝ) < r
+  apply (div_lt_iff₀ hnpos).mpr
+  rw [mul_comm r (n.val : ℝ)]
+  exact hmul
+
+example : (⋂ n, TextII.centeredOpen n) = ({0} : Set ℝ) := by
+  ext x
+  rw [Set.mem_iInter, Set.mem_singleton_iff]
+  constructor
+  intro hall
+  by_contra hne
+  have hp : 0 < |x| := abs_pos.mpr hne
+  rcases TextII.existsRadiusLt |x| hp with ⟨n, hn⟩
+  have hx := hall n
+  change -TextII.radius n < x ∧ x < TextII.radius n at hx
+  have habs : |x| < TextII.radius n := abs_lt.mpr hx
+  linarith
+  intro hx
+  subst x
+  intro n
+  change -TextII.radius n < 0 ∧ 0 < TextII.radius n
+  have hp := TextII.radiusPos n
+  constructor
+  linarith
+  exact hp
+
+example : (⋂ n, TextII.positiveOpen n) = (∅ : Set ℝ) := by
+  ext x
+  rw [Set.mem_iInter]
+  change (∀ n, x ∈ TextII.positiveOpen n) ↔ False
+  constructor
+  intro hall
+  rcases TextII.existsPositiveIndexGt 0 with ⟨k, hk⟩
+  have h1 := hall k
+  change 0 < x ∧ x < TextII.radius k at h1
+  rcases TextII.existsRadiusLt x h1.1 with ⟨n, hn⟩
+  have hx := hall n
+  change 0 < x ∧ x < TextII.radius n at hx
+  linarith [hx.2]
+  intro hf
+  exact False.elim hf
+
+example {α ι : Type*} (A : ι → Set α) : (⋃ i, A i)ᶜ = ⋂ i, (A i)ᶜ := by
+  ext x
+  change (¬ (x ∈ (⋃ i, A i))) ↔ x ∈ (⋂ i, (A i)ᶜ)
+  rw [Set.mem_iUnion, Set.mem_iInter]
+  change (¬ (∃ i, x ∈ A i)) ↔ ∀ i, x ∉ A i
+  constructor
+  intro h
+  intro i hi
+  exact h ⟨i, hi⟩
+  intro h hex
+  rcases hex with ⟨i, hi⟩
+  exact h i hi
+
+example {α ι : Type*} (A : ι → Set α) : (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ := by
+  ext x
+  change (¬ (x ∈ (⋂ i, A i))) ↔ x ∈ (⋃ i, (A i)ᶜ)
+  rw [Set.mem_iInter, Set.mem_iUnion]
+  change (¬ (∀ i, x ∈ A i)) ↔ ∃ i, x ∉ A i
+  exact TextII.notAll (fun i => x ∈ A i)
+
+example {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relUnion U A = TextII.relInter U (fun i => U \ A i) := by
+  ext x
+  change (x ∈ U ∧ ¬ (x ∈ U ∧ ∃ i, x ∈ A i)) ↔ (x ∈ U ∧ ∀ i, x ∈ U ∧ x ∉ A i)
+  constructor
+  intro h
+  rcases h with ⟨hu, hn⟩
+  refine ⟨hu, ?_⟩
+  intro i
+  refine ⟨hu, ?_⟩
+  intro hi
+  exact hn ⟨hu, ⟨i, hi⟩⟩
+  intro h
+  rcases h with ⟨hu, hall⟩
+  refine ⟨hu, ?_⟩
+  intro hex
+  rcases hex with ⟨_, i, hi⟩
+  exact (hall i).2 hi
+
+example {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relInter U A = TextII.relUnion U (fun i => U \ A i) := by
+  ext x
+  change (x ∈ U ∧ ¬ (x ∈ U ∧ ∀ i, x ∈ A i)) ↔ (x ∈ U ∧ ∃ i, x ∈ U ∧ x ∉ A i)
+  constructor
+  intro h
+  rcases h with ⟨hu, hn⟩
+  refine ⟨hu, ?_⟩
+  have hbad : ¬ (∀ i, x ∈ A i) := fun hall => hn ⟨hu, hall⟩
+  rcases (TextII.notAll (fun i => x ∈ A i)).mp hbad with ⟨i, hi⟩
+  exact ⟨i, hu, hi⟩
+  intro h
+  rcases h with ⟨hu, i, _, hi⟩
+  refine ⟨hu, ?_⟩
+  intro hall
+  exact hi (hall.2 i)
+
+example : (⋃ n, TextII.closedFamily n) = (Set.univ : Set ℝ) := by
+  ext x
+  rw [Set.mem_iUnion]
+  change (∃ n, x ∈ TextII.closedFamily n) ↔ True
+  constructor
+  intro h
+  exact True.intro
+  intro h
+  rcases TextII.existsPositiveIndexGt |x| with ⟨n, hn⟩
+  refine ⟨n, ?_⟩
+  change -(n.val : ℝ) ≤ x ∧ x ≤ (n.val : ℝ)
+  have hb := abs_lt.mp hn
+  constructor
+  exact le_of_lt hb.1
+  exact le_of_lt hb.2
+
+example : (⋂ n, TextII.rayFamily n) = (∅ : Set ℝ) := by
+  ext x
+  rw [Set.mem_iInter]
+  change (∀ n, x ∈ TextII.rayFamily n) ↔ False
+  constructor
+  intro hall
+  rcases TextII.existsPositiveIndexGt x with ⟨n, hn⟩
+  have hx := hall n
+  change (n.val : ℝ) ≤ x at hx
+  linarith
+  intro hf
+  exact False.elim hf
+
+example : (⋃ n, (TextII.centeredOpen n)ᶜ) = ({0} : Set ℝ)ᶜ := by
+  rw [← TextII.complIInter TextII.centeredOpen]
+  rw [TextII.centeredOpenInter]
+
+-- World 09 / 1. 冪集合の定義
+example {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by
+  rfl
+
+-- World 09 / 2. 空集合は冪集合の元
+example {α : Type*} (A : Set α) : (∅ : Set α) ∈ Set.powerset A := by
+  change (∅ : Set α) ⊆ A
+  exact Set.empty_subset A
+
+-- World 09 / 3. 集合自身は冪集合の元
+example {α : Type*} (A : Set α) : A ∈ Set.powerset A := by
+  change A ⊆ A
+  intro x hx
+  exact hx
+
+-- World 09 / 4. 一点集合が冪集合に属する条件
+example {α : Type*} (A : Set α) (a : α) : ({a} : Set α) ∈ Set.powerset A ↔ a ∈ A := by
+  change ({a} : Set α) ⊆ A ↔ a ∈ A
+  constructor
+  intro h
+  apply h
+  exact Set.mem_singleton_iff.mpr rfl
+  intro ha
+  intro x hx
+  have heq : x = a := Set.mem_singleton_iff.mp hx
+  subst x
+  exact ha
+
+-- World 09 / 5. 空集合の冪集合は一点集合
+example {α : Type*} : Set.powerset (∅ : Set α) = ({∅} : Set (Set α)) := by
+  apply Set.ext
+  intro B
+  change B ⊆ (∅ : Set α) ↔ B = ∅
+  constructor
+  intro hB
+  exact Set.Subset.antisymm hB (Set.empty_subset B)
+  intro hB
+  subst B
+  exact Set.empty_subset (∅ : Set α)
+
+-- World 09 / 6. 冪集合の包含
+example {α : Type*} (A B : Set α) (hAB : A ⊆ B) : Set.powerset A ⊆ Set.powerset B := by
+  intro S hS
+  change S ⊆ A at hS
+  change S ⊆ B
+  intro x hx
+  have hxA : x ∈ A := hS hx
+  exact hAB hxA
+
+-- World 09 / 7. 有限集合の要素数
+example : ({1, 1, 2, 3} : Finset ℕ).card = 3 := by
+  decide
+
+-- World 09 / 8. 二つの元を持つ集合の冪集合
+example : TextII.two.powerset = ({∅, {1}, {2}, {1, 2}} : Finset (Finset ℕ)) := by
+  decide
+
+-- World 09 / 9. 二つの元から作る部分集合の個数
+example : TextII.two.powerset.card = 4 := by
+  decide
+
+-- World 09 / 10. 命題9.3：冪集合の要素数
+example {α : Type*} (A : Finset α) : A.powerset.card = 2 ^ A.card := by
+  exact Finset.card_powerset A
+
+-- World 09 / 11. 順序対の二つの成分
+example : ((3, true) : ℕ × Bool).1 = 3 ∧ ((3, true) : ℕ × Bool).2 = true := by
+  constructor
+  rfl
+  rfl
+
+-- World 09 / 12. 順序対の等号と成分の等号
+example {α β : Type*} (a c : α) (b d : β) : ((a, b) : α × β) = (c, d) ↔ a = c ∧ b = d := by
+  constructor
+  intro h
+  constructor
+  exact congrArg (fun p : α × β => p.1) h
+  exact congrArg (fun p : α × β => p.2) h
+  intro h
+  rcases h with ⟨hac, hbd⟩
+  subst c
+  subst d
+  rfl
+
+-- World 09 / 13. 順序対は順番を区別する
+example : ((1, 2) : ℕ × ℕ) ≠ (2, 1) := by
+  intro h
+  have hbad : (1 : ℕ) = 2 := congrArg (fun p : ℕ × ℕ => p.1) h
+  norm_num at hbad
+
+-- World 09 / 14. 補足：Kuratowski の構成と第一成分
+example {α : Type*} (a b : α) (S : Set α) (hS : S ∈ TextII.kuratowski a b) : a ∈ S := by
+  change S = ({a} : Set α) ∨ S = ({a, b} : Set α) at hS
+  rcases hS with h1 | h2
+  subst S
+  exact Set.mem_singleton_iff.mpr rfl
+  subst S
+  change a = a ∨ a = b
+  left
+  rfl
+
+-- World 09 / 15. 直積の定義
+example {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) : (a, b) ∈ Set.prod A B ↔ a ∈ A ∧ b ∈ B := by
+  rfl
+
+-- World 09 / 16. 直積への所属を証明する
+example {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) (ha : a ∈ A) (hb : b ∈ B) : (a, b) ∈ Set.prod A B := by
+  change a ∈ A ∧ b ∈ B
+  constructor
+  exact ha
+  exact hb
+
+-- World 09 / 17. 直積から第一成分の所属を取り出す
+example {α β : Type*} (A : Set α) (B : Set β) (p : α × β) (hp : p ∈ Set.prod A B) : p.1 ∈ A := by
+  change p.1 ∈ A ∧ p.2 ∈ B at hp
+  exact hp.1
+
+-- World 09 / 18. 直積と存在量化
+example {α β : Type*} (A : Set α) (B : Set β) (z : α × β) : z ∈ Set.prod A B ↔ ∃ a ∈ A, ∃ b ∈ B, z = (a, b) := by
+  constructor
+  intro hz
+  rcases z with ⟨a, b⟩
+  change a ∈ A ∧ b ∈ B at hz
+  exact ⟨a, hz.1, b, hz.2, rfl⟩
+  intro h
+  rcases h with ⟨a, ha, b, hb, heq⟩
+  subst z
+  exact ⟨ha, hb⟩
+
+-- World 09 / 19. 直積は一般に交換できない
+example : Set.prod ({1} : Set ℕ) ({2} : Set ℕ) ≠ Set.prod ({2} : Set ℕ) ({1} : Set ℕ) := by
+  intro h
+  have hp : ((1, 2) : ℕ × ℕ) ∈ Set.prod ({1} : Set ℕ) ({2} : Set ℕ) := ⟨Set.mem_singleton_iff.mpr rfl, Set.mem_singleton_iff.mpr rfl⟩
+  rw [h] at hp
+  change (1 : ℕ) ∈ ({2} : Set ℕ) ∧ (2 : ℕ) ∈ ({1} : Set ℕ) at hp
+  have hbad : (1 : ℕ) = 2 := Set.mem_singleton_iff.mp hp.1
+  norm_num at hbad
+
+-- World 09 / 20. 有限集合の直積の要素数
+example {α β : Type*} (A : Finset α) (B : Finset β) : (A.product B).card = A.card * B.card := by
+  exact Finset.card_product A B
+
+-- World 09 / 21. 演習9.6：三つの元の冪集合を列挙する
+example : TextII.letters.powerset = ({∅, {TextII.Letter.a}, {TextII.Letter.b}, {TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b}, {TextII.Letter.a, TextII.Letter.c}, {TextII.Letter.b, TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b, TextII.Letter.c}} : Finset (Finset TextII.Letter)) := by
+  decide
+
+-- World 09 / 22. 演習9.6：三つの元の冪集合の要素数
+example : TextII.letters.powerset.card = 8 := by
+  decide
+
+-- World 09 / 23. 発展：相異なる三元の冪集合の要素数
+example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).powerset.card = 8 := by
+  have hcard : ({a, b, c} : Finset α).card = 3 := Finset.card_triple_eq_three_iff.mpr ⟨hab, hac, hbc⟩
+  norm_num [TextII.powersetCard, hcard]
+
+-- World 09 / 24. 演習9.7(1)：A × B の列挙
+example : TextII.exerciseA.product TextII.exerciseB = ({(1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)} : Finset (ℕ × ℕ)) := by
+  decide
+
+-- World 09 / 25. 演習9.7(1)：B × A の列挙
+example : TextII.exerciseB.product TextII.exerciseA = ({(4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3)} : Finset (ℕ × ℕ)) := by
+  decide
+
+-- World 09 / 26. 演習9.7(1)：直積の要素数
+example : (TextII.exerciseA.product TextII.exerciseB).card = 6 := by
+  refine (Finset.card_product TextII.exerciseA TextII.exerciseB).trans ?_
+  decide
+
+-- World 09 / 27. 演習9.7(2)：B の冪集合を列挙する
+example : TextII.exerciseB.powerset = ({∅, {4}, {5}, {4, 5}} : Finset (Finset ℕ)) := by
+  decide
+
+-- World 09 / 28. 演習9.7(2)：B の冪集合の要素数
+example : TextII.exerciseB.powerset.card = 4 := by
+  decide
+
+-- World 09 / 29. 演習9.7(3)：空集合との直積
+example {α β : Type*} (A : Set α) : Set.prod A (∅ : Set β) = (∅ : Set (α × β)) := by
+  apply Set.ext
+  intro p
+  change (p.1 ∈ A ∧ False) ↔ False
+  constructor
+  intro h
+  exact h.2
+  intro hf
+  exact False.elim hf
