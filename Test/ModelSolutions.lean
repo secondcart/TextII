@@ -7,6 +7,7 @@ import Game.Topics.Sets
 import Game.Topics.SetOperations
 import Game.Topics.SetFamilies
 import Game.Topics.PowersetsProducts
+import Game.Topics.Relations
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -1463,3 +1464,213 @@ example {α β : Type*} (A : Set α) : Set.prod A (∅ : Set β) = (∅ : Set (�
   exact h.2
   intro hf
   exact False.elim hf
+
+-- World 10 / 1. 順序対の集合：大小関係の成立
+example : ((1, 2) : ℕ × ℕ) ∈ TextII.lessPairs := by
+  change (1 : ℕ) < 2
+  norm_num
+
+-- World 10 / 2. 順序を逆にすると関係は成立しない
+example : ((2, 1) : ℕ × ℕ) ∉ TextII.lessPairs := by
+  change ¬ ((2 : ℕ) < 1)
+  norm_num
+
+-- World 10 / 3. 有限集合上の関係は直積の部分集合
+example : TextII.smallLess ⊆ Set.prod TextII.smallSet TextII.smallSet := by
+  intro p hp
+  change p.1 ∈ TextII.smallSet ∧ p.2 ∈ TextII.smallSet ∧ p.1 < p.2 at hp
+  change p.1 ∈ TextII.smallSet ∧ p.2 ∈ TextII.smallSet
+  exact ⟨hp.1, hp.2.1⟩
+
+-- World 10 / 4. 命題関数としての二項関係
+example : TextII.lessRel 2 5 := by
+  unfold TextII.lessRel
+  norm_num
+
+-- World 10 / 5. 命題関数から順序対の集合へ
+example {α β : Type*} (R : α → β → Prop) (a : α) (b : β) : (a, b) ∈ TextII.setOfRelation R ↔ R a b := by
+  rfl
+
+-- World 10 / 6. 順序対の集合から命題関数へ
+example {α β : Type*} (S : Set (α × β)) (a : α) (b : β) : TextII.relationOfSet S a b ↔ (a, b) ∈ S := by
+  rfl
+
+-- World 10 / 7. 等号の反射性
+example {α : Type*} : TextII.RelRefl (fun a b : α => a = b) := by
+  unfold TextII.RelRefl
+  intro a
+  rfl
+
+-- World 10 / 8. 部分集合上の反射性
+example {α : Type*} (A : Set α) (R : α → α → Prop) (h : TextII.RelRefl R) : TextII.RelReflOn A R := by
+  unfold TextII.RelReflOn
+  intro a ha
+  unfold TextII.RelRefl at h
+  exact h a
+
+-- World 10 / 9. 等号の対称性
+example {α : Type*} : TextII.RelSymm (fun a b : α => a = b) := by
+  unfold TextII.RelSymm
+  intro a b hab
+  rw [hab]
+
+-- World 10 / 10. 等号の反対称性
+example {α : Type*} : TextII.RelAntisymm (fun a b : α => a = b) := by
+  unfold TextII.RelAntisymm
+  intro a b hab hba
+  exact hab
+
+-- World 10 / 11. 等号の推移性
+example {α : Type*} : TextII.RelTrans (fun a b : α => a = b) := by
+  unfold TextII.RelTrans
+  intro a b c hab hbc
+  rw [hab]
+  exact hbc
+
+-- World 10 / 12. 自然数の順序：反射性
+example : TextII.RelRefl TextII.leRel := by
+  unfold TextII.RelRefl
+  intro a
+  change a ≤ a
+  exact le_refl a
+
+-- World 10 / 13. 自然数の順序：対称性の反例
+example : ¬ TextII.RelSymm TextII.leRel := by
+  intro h
+  unfold TextII.RelSymm at h
+  have h12 : TextII.leRel 1 2 := Nat.le_succ 1
+  have h21 : TextII.leRel 2 1 := h 1 2 h12
+  change (2 : ℕ) ≤ 1 at h21
+  norm_num at h21
+
+-- World 10 / 14. 自然数の順序：反対称性
+example : TextII.RelAntisymm TextII.leRel := by
+  unfold TextII.RelAntisymm
+  intro a b hab hba
+  change a ≤ b at hab
+  change b ≤ a at hba
+  exact le_antisymm hab hba
+
+-- World 10 / 15. 自然数の順序：推移性
+example : TextII.RelTrans TextII.leRel := by
+  unfold TextII.RelTrans
+  intro a b c hab hbc
+  change a ≤ b at hab
+  change b ≤ c at hbc
+  change a ≤ c
+  exact le_trans hab hbc
+
+-- World 10 / 16. 整数の整除関係：成立
+example : TextII.dvdRel 2 6 := by
+  unfold TextII.dvdRel
+  refine ⟨3, ?_⟩
+  norm_num
+
+-- World 10 / 17. 整数の整除関係：不成立
+example : ¬ TextII.dvdRel 6 2 := by
+  intro h
+  rcases h with ⟨k, hk⟩
+  omega
+
+-- World 10 / 18. 整数の整除関係：反射性
+example : TextII.RelRefl TextII.dvdRel := by
+  unfold TextII.RelRefl
+  intro a
+  unfold TextII.dvdRel
+  refine ⟨1, ?_⟩
+  ring
+
+-- World 10 / 19. 整数の整除関係：推移性
+example : TextII.RelTrans TextII.dvdRel := by
+  unfold TextII.RelTrans
+  intro a b c hab hbc
+  rcases hab with ⟨k, hk⟩
+  rcases hbc with ⟨l, hl⟩
+  unfold TextII.dvdRel
+  refine ⟨k * l, ?_⟩
+  rw [hl, hk]
+  ring
+
+-- World 10 / 20. 整数の整除関係：対称性の反例
+example : ¬ TextII.RelSymm TextII.dvdRel := by
+  intro h
+  unfold TextII.RelSymm at h
+  have h12 : TextII.dvdRel 1 2 := ⟨2, rfl⟩
+  have h21 : TextII.dvdRel 2 1 := h 1 2 h12
+  rcases h21 with ⟨k, hk⟩
+  omega
+
+-- World 10 / 21. 整数の整除関係：反対称性の反例
+example : ¬ TextII.RelAntisymm TextII.dvdRel := by
+  intro h
+  unfold TextII.RelAntisymm at h
+  have h1 : TextII.dvdRel 1 (-1) := ⟨-1, rfl⟩
+  have h2 : TextII.dvdRel (-1) 1 := ⟨-1, rfl⟩
+  have hbad : (1 : ℤ) = -1 := h 1 (-1) h1 h2
+  norm_num at hbad
+
+-- World 10 / 22. 差が偶数となる関係：成立
+example : TextII.evenDiff 1 3 := by
+  unfold TextII.evenDiff
+  refine ⟨-1, ?_⟩
+  norm_num
+
+-- World 10 / 23. 演習10.2(1)：反射性
+example : TextII.RelRefl TextII.evenDiff := by
+  unfold TextII.RelRefl
+  intro a
+  unfold TextII.evenDiff
+  refine ⟨0, ?_⟩
+  ring
+
+-- World 10 / 24. 演習10.2(2)：対称性
+example : TextII.RelSymm TextII.evenDiff := by
+  unfold TextII.RelSymm
+  intro a b hab
+  rcases hab with ⟨k, hk⟩
+  unfold TextII.evenDiff
+  refine ⟨-k, ?_⟩
+  omega
+
+-- World 10 / 25. 演習10.2(3)：反対称性の反例
+example : ¬ TextII.RelAntisymm TextII.evenDiff := by
+  intro h
+  unfold TextII.RelAntisymm at h
+  have h02 : TextII.evenDiff 0 2 := ⟨-1, rfl⟩
+  have h20 : TextII.evenDiff 2 0 := ⟨1, rfl⟩
+  have hbad : (0 : ℤ) = 2 := h 0 2 h02 h20
+  norm_num at hbad
+
+-- World 10 / 26. 演習10.2(4)：推移性
+example : TextII.RelTrans TextII.evenDiff := by
+  unfold TextII.RelTrans
+  intro a b c hab hbc
+  rcases hab with ⟨k, hk⟩
+  rcases hbc with ⟨l, hl⟩
+  unfold TextII.evenDiff
+  refine ⟨k + l, ?_⟩
+  omega
+
+-- World 10 / 27. 補充演習：厳密な大小関係は反射的でない
+example : ¬ TextII.RelRefl TextII.lessRel := by
+  intro h
+  unfold TextII.RelRefl at h
+  have h0 : TextII.lessRel 0 0 := h 0
+  change (0 : ℤ) < 0 at h0
+  norm_num at h0
+
+-- World 10 / 28. 補充演習：厳密な大小関係の反対称性
+example : TextII.RelAntisymm TextII.lessRel := by
+  unfold TextII.RelAntisymm
+  intro a b hab hba
+  change a < b at hab
+  change b < a at hba
+  omega
+
+-- World 10 / 29. 総仕上げ：三つの性質を組み合わせる
+example : TextII.RelRefl TextII.evenDiff ∧ TextII.RelSymm TextII.evenDiff ∧ TextII.RelTrans TextII.evenDiff := by
+  constructor
+  exact TextII.evenDiffRefl
+  constructor
+  exact TextII.evenDiffSymm
+  exact TextII.evenDiffTrans

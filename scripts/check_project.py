@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -15,6 +15,7 @@ assert 'Dependency Inference → Sets' in root_text
 assert 'Dependency Sets → SetOperations' in root_text
 assert 'Dependency SetOperations → SetFamilies' in root_text
 assert 'Dependency SetFamilies → PowersetsProducts' in root_text
+assert 'Dependency PowersetsProducts → Relations' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -24,10 +25,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 hints = 0
 for name in worlds:
@@ -65,7 +66,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name == 'PowersetsProducts':
+            if name in ('PowersetsProducts','Relations'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -134,5 +135,11 @@ for i, lemma in [(10,'powersetCard'), (12,'pairEqIff')]:
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics9, lemma
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/PowersetsProducts').glob('L*.lean'))
 assert len(list((root/'Game/Levels/PowersetsProducts').glob('L*.lean'))) == 29
+topics10 = (root/'Game/Topics/Relations.lean').read_text(encoding='utf-8')
+for i, lemma in [(18, 'dvdRelRefl'), (19, 'dvdRelTrans'), (20, 'dvdRelNotSymm'), (21, 'dvdRelNotAntisymm'), (23, 'evenDiffRefl'), (24, 'evenDiffSymm'), (25, 'evenDiffNotAntisymm'), (26, 'evenDiffTrans')]:
+    example = expected[195+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics10, lemma
+assert len(list((root/'Game/Levels/Relations').glob('L*.lean'))) == 29
+assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/Relations').glob('L*.lean'))
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')
