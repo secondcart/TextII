@@ -1,5 +1,6 @@
 import Game.Topics.Propositions
 import Game.Topics.Connectives
+import Game.Topics.Implications
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -250,3 +251,135 @@ example (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by
   exact hp
   right
   exact hr
+
+example : (4 : ℤ) ∣ 3 → Even (3 : ℤ) := by
+  intro h
+  exfalso
+  norm_num at h
+
+example : ¬ Even (3 : ℤ) := by
+  rw [Int.even_iff]
+  norm_num
+
+example (P Q : Prop) : (P → Q) ↔ (¬ P ∨ Q) := by
+  constructor
+  intro h
+  by_cases hp : P
+  right
+  apply h
+  exact hp
+  left
+  exact hp
+  intro h hp
+  rcases h with hnp | hq
+  exfalso
+  apply hnp
+  exact hp
+  exact hq
+
+example (P Q : Prop) : ¬ (P → Q) ↔ (P ∧ ¬ Q) := by
+  rw [TextII.impAsOr P Q]
+  rw [TextII.deMorganOr (¬ P) Q]
+  rw [Classical.not_not]
+
+example (P Q : Prop) : (P → Q) ↔ (¬ Q → ¬ P) := by
+  constructor
+  intro h hnq hp
+  apply hnq
+  apply h
+  exact hp
+  intro h hp
+  by_contra hnq
+  apply h hnq
+  exact hp
+
+example : ¬ (∀ n : ℤ, Even n → 4 ∣ n) := by
+  intro h
+  have he : Even (2 : ℤ) := ⟨1, rfl⟩
+  have h4 : (4 : ℤ) ∣ 2 := h 2 he
+  norm_num at h4
+
+example : ∀ n : ℤ, 4 ∣ n → Even n := by
+  intro n h
+  rcases h with ⟨k, hk⟩
+  rw [even_iff_two_dvd]
+  use 2 * k
+  rw [hk]
+  ring
+
+example (P Q : Prop) (h : P ↔ Q) (hp : P) : Q := by
+  apply h.mp
+  exact hp
+
+example (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by
+  apply h.mpr
+  exact hq
+
+example (P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) := by
+  constructor
+  intro h
+  constructor
+  exact h.mp
+  exact h.mpr
+  intro h
+  rcases h with ⟨hpq, hqp⟩
+  constructor
+  exact hpq
+  exact hqp
+
+example (n : ℤ) : ¬ Even n → ¬ (4 ∣ n) := by
+  apply (TextII.contraIff (4 ∣ n) (Even n)).mp
+  exact TextII.evenOfFour n
+
+example (n : ℤ) : Even (n ^ 2) → Even n := by
+  apply (TextII.contraIff (Even (n ^ 2)) (Even n)).mpr
+  rw [Int.not_even_iff_odd, Int.not_even_iff_odd]
+  intro h
+  rcases h with ⟨k, hk⟩
+  use 2 * k ^ 2 + 2 * k
+  rw [hk]
+  ring
+
+example (n : ℤ) : ¬ Even (n ^ 2) → ¬ Even n := by
+  apply (TextII.contraIff (Even n) (Even (n ^ 2))).mp
+  rw [even_iff_two_dvd, even_iff_two_dvd]
+  intro h
+  rcases h with ⟨k, hk⟩
+  use 2 * k ^ 2
+  rw [hk]
+  ring
+
+example (n : ℤ) : 4 ∣ n → 4 ∣ n ^ 2 := by
+  intro h
+  rcases h with ⟨k, hk⟩
+  use 4 * k ^ 2
+  rw [hk]
+  ring
+
+example : ¬ (∀ n : ℤ, 4 ∣ n ^ 2 → 4 ∣ n) := by
+  intro h
+  have hs : (4 : ℤ) ∣ (2 : ℤ) ^ 2 := ⟨1, rfl⟩
+  have h4 : (4 : ℤ) ∣ 2 := h 2 hs
+  norm_num at h4
+
+example (n : ℤ) : Even n ↔ 4 ∣ n ^ 2 := by
+  constructor
+  intro h
+  rw [even_iff_two_dvd] at h
+  rcases h with ⟨k, hk⟩
+  use k ^ 2
+  rw [hk]
+  ring
+  intro h
+  apply TextII.evenOfSquare n
+  apply TextII.evenOfFour (n ^ 2)
+  exact h
+
+example : (Odd (2 : ℤ) → Even (3 : ℤ)) ∧ ¬ Even (3 : ℤ) := by
+  constructor
+  rw [TextII.impAsOr]
+  left
+  rw [Int.odd_iff]
+  norm_num
+  rw [Int.even_iff]
+  norm_num

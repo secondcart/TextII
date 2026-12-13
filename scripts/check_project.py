@@ -4,10 +4,11 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives']
+worlds = ['Propositions', 'Connectives', 'Implications']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
+assert 'Dependency Connectives → Implications' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -72,5 +73,9 @@ topics2 = (root/'Game/Topics/Connectives.lean').read_text(encoding='utf-8')
 for i, lemma in [(7,'deMorganAnd'),(8,'deMorganOr')]:
     example = expected[16+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics2, lemma
+topics3 = (root/'Game/Topics/Implications.lean').read_text(encoding='utf-8')
+for i, lemma in [(3,'impAsOr'),(4,'negImp'),(5,'contraIff'),(7,'evenOfFour'),(12,'evenOfSquare')]:
+    example = expected[32+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics3, lemma
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')
