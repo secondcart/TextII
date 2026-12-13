@@ -42,3 +42,15 @@ DefinitionDoc Even as "偶数（Even）"
 DefinitionDoc Odd as "奇数（Odd）"
 /-- `Nat.Prime n` は自然数 n が素数であるという命題です。 -/
 DefinitionDoc Nat.Prime as "素数（Nat.Prime）"
+
+/-- 同じものの等号など、反射律で閉じるゴールを証明します。 -/
+TacticDoc rfl
+
+/-- True は常に成り立つ命題です。True.intro はその証明です。 -/
+DefinitionDoc True as "真な命題（True）"
+
+/-- False は矛盾を表す命題です。Bool の false とは異なります。 -/
+DefinitionDoc False as "偽な命題（False）"
+
+/-- ¬ P は定義上 P → False です。 -/
+DefinitionDoc Not as "否定（Not）"
