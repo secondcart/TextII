@@ -9,6 +9,7 @@ import Game.Topics.SetFamilies
 import Game.Topics.PowersetsProducts
 import Game.Topics.Relations
 import Game.Topics.EquivalenceRelations
+import Game.Topics.OrderRelations
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -1997,3 +1998,362 @@ example : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (
   rw [TextII.blockRelIff]
   simp only [TextII.oddBlock, TextII.evenBlock, Set.mem_insert_iff, Set.mem_singleton_iff, TextII.pairEqIff]
   omega
+
+example {α : Type*} : TextII.IsPartialRel (fun S T : Set α => S ⊆ T) := by
+  unfold TextII.IsPartialRel
+  constructor
+  intro S x hx
+  exact hx
+  constructor
+  intro S T hST hTS
+  exact Set.Subset.antisymm hST hTS
+  intro S T V hST hTV x hx
+  have hxT : x ∈ T := hST hx
+  exact hTV hxT
+
+example : TextII.RelRefl TextII.dvdOrder := by
+  intro a
+  change a.val ∣ a.val
+  refine ⟨1, ?_⟩
+  ring
+
+example : TextII.RelAntisymm TextII.dvdOrder := by
+  intro a b hab hba
+  change a.val ∣ b.val at hab
+  change b.val ∣ a.val at hba
+  have h1 : a.val ≤ b.val := Nat.le_of_dvd b.property hab
+  have h2 : b.val ≤ a.val := Nat.le_of_dvd a.property hba
+  apply Subtype.ext
+  exact le_antisymm h1 h2
+
+example : TextII.RelTrans TextII.dvdOrder := by
+  intro a b c hab hbc
+  change a.val ∣ b.val at hab
+  change b.val ∣ c.val at hbc
+  change a.val ∣ c.val
+  rcases hab with ⟨k, hk⟩
+  rcases hbc with ⟨l, hl⟩
+  refine ⟨k * l, ?_⟩
+  rw [hl, hk]
+  ring
+
+example : TextII.IsPartialRel TextII.dvdOrder := by
+  constructor
+  exact TextII.dvdOrderRefl
+  constructor
+  exact TextII.dvdOrderAnti
+  exact TextII.dvdOrderTrans
+
+example : TextII.IsTotalRel (fun a b : ℝ => a ≤ b) := by
+  intro a b
+  exact le_total a b
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {m n : α} (hR : TextII.IsPartialRel R) (hm : TextII.GreatestIn R B m) (hn : TextII.GreatestIn R B n) : m = n := by
+  have hmn : R m n := hn.2 m hm.1
+  have hnm : R n m := hm.2 n hn.1
+  exact hR.2.1 m n hmn hnm
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {m n : α} (hR : TextII.IsPartialRel R) (hm : TextII.LeastIn R B m) (hn : TextII.LeastIn R B n) : m = n := by
+  have hmn : R m n := hm.2 n hn.1
+  have hnm : R n m := hn.2 m hm.1
+  exact hR.2.1 m n hmn hnm
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII.IsPartialRel R) (hm : TextII.GreatestIn R B m) : TextII.MaximalIn R B m := by
+  refine ⟨hm.1, ?_⟩
+  intro h
+  rcases h with ⟨b, hb, hmb, hne⟩
+  have hbm : R b m := hm.2 b hb
+  exact hne (hR.2.1 m b hmb hbm)
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII.IsPartialRel R) (hm : TextII.LeastIn R B m) : TextII.MinimalIn R B m := by
+  refine ⟨hm.1, ?_⟩
+  intro h
+  rcases h with ⟨b, hb, hbm, hne⟩
+  have hmb : R m b := hm.2 b hb
+  exact hne (hR.2.1 b m hbm hmb)
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII.IsPartialRel R) (ht : TextII.IsTotalRel R) (hm : TextII.MaximalIn R B m) : TextII.GreatestIn R B m := by
+  classical
+  refine ⟨hm.1, ?_⟩
+  intro b hb
+  rcases ht b m with hbm | hmb
+  exact hbm
+  by_cases heq : m = b
+  subst b
+  exact hR.1 m
+  exfalso
+  exact hm.2 ⟨b, hb, hmb, heq⟩
+
+example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : X \ {a} ∈ TextII.properSets X := by
+  change (X \ {a}) ⊆ X ∧ (X \ {a}) ≠ X
+  constructor
+  intro x hx
+  exact hx.1
+  intro heq
+  rw [← heq] at ha
+  exact ha.2 (Set.mem_singleton_iff.mpr rfl)
+
+example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.MaximalIn (fun S T : Set α => S ⊆ T) (TextII.properSets X) (X \ {a}) := by
+  classical
+  refine ⟨TextII.omitProper X a ha, ?_⟩
+  intro h
+  rcases h with ⟨T, hT, hsub, hne⟩
+  change T ⊆ X ∧ T ≠ X at hT
+  apply hne
+  apply Set.Subset.antisymm hsub
+  intro x hx
+  change x ∈ X ∧ x ∉ ({a} : Set α)
+  refine ⟨hT.1 hx, ?_⟩
+  intro hxa
+  have heq : x = a := Set.mem_singleton_iff.mp hxa
+  subst x
+  apply hT.2
+  apply Set.Subset.antisymm hT.1
+  intro y hy
+  by_cases hyEq : y = a
+  subst y
+  exact hx
+  apply hsub
+  exact ⟨hy, fun h => hyEq (Set.mem_singleton_iff.mp h)⟩
+
+example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {3}) := by
+  apply TextII.omitMaximal
+  norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]
+
+example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {2}) := by
+  apply TextII.omitMaximal
+  norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]
+
+example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {1}) := by
+  apply TextII.omitMaximal
+  norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]
+
+example {α : Type*} (X : Set α) (a b : α) (hne : a ≠ b) : ¬ ∃ T ∈ TextII.properSets X, X \ {a} ⊆ T ∧ X \ {b} ⊆ T := by
+  classical
+  intro h
+  rcases h with ⟨T, hT, haT, hbT⟩
+  change T ⊆ X ∧ T ≠ X at hT
+  apply hT.2
+  apply Set.Subset.antisymm hT.1
+  intro x hx
+  by_cases hxa : x = a
+  subst x
+  apply hbT
+  exact ⟨hx, fun h => hne (Set.mem_singleton_iff.mp h)⟩
+  apply haT
+  exact ⟨hx, fun h => hxa (Set.mem_singleton_iff.mp h)⟩
+
+example {α : Type*} (X : Set α) (a b : α) (ha : a ∈ X) (hb : b ∈ X) (hne : a ≠ b) : ¬ ∃ m, TextII.GreatestIn (fun S T : Set α => S ⊆ T) (TextII.properSets X) m := by
+  intro h
+  rcases h with ⟨m, hm⟩
+  apply TextII.noUpperOmissions X a b hne
+  refine ⟨m, hm.1, ?_, ?_⟩
+  exact hm.2 _ (TextII.omitProper X a ha)
+  exact hm.2 _ (TextII.omitProper X b hb)
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {s t : α} (hR : TextII.IsPartialRel R) (hs : TextII.SupIn R B s) (ht : TextII.SupIn R B t) : s = t := by
+  have hst : R s t := hs.2 t ht.1
+  have hts : R t s := ht.2 s hs.1
+  exact hR.2.1 s t hst hts
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {s t : α} (hR : TextII.IsPartialRel R) (hs : TextII.InfIn R B s) (ht : TextII.InfIn R B t) : s = t := by
+  have hst : R s t := ht.2 s hs.1
+  have hts : R t s := hs.2 t ht.1
+  exact hR.2.1 s t hst hts
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hm : TextII.GreatestIn R B m) : TextII.SupIn R B m := by
+  constructor
+  exact hm.2
+  intro u hu
+  exact hu m hm.1
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {s : α} (hs : TextII.SupIn R B s) (hmem : s ∈ B) : TextII.GreatestIn R B s := by
+  exact ⟨hmem, hs.1⟩
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hm : TextII.LeastIn R B m) : TextII.InfIn R B m := by
+  constructor
+  exact hm.2
+  intro l hl
+  exact hl m hm.1
+
+example {α : Type*} {R : α → α → Prop} {B : Set α} {s : α} (hs : TextII.InfIn R B s) (hmem : s ∈ B) : TextII.LeastIn R B s := by
+  exact ⟨hmem, hs.1⟩
+
+example (U : Set ℕ) : TextII.Upper (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 U ↔ (1 ∈ U ∧ 2 ∈ U) := by
+  constructor
+  intro h
+  have h1 : ({1} : Set ℕ) ⊆ U := h {1} (Or.inl rfl)
+  have h2 : ({2} : Set ℕ) ⊆ U := h {2} (Or.inr rfl)
+  constructor
+  exact h1 (Set.mem_singleton_iff.mpr rfl)
+  exact h2 (Set.mem_singleton_iff.mpr rfl)
+  intro h S hS x hx
+  change S = ({1} : Set ℕ) ∨ S = {2} at hS
+  rcases hS with heq | heq
+  subst S
+  have he : x = 1 := Set.mem_singleton_iff.mp hx
+  subst x
+  exact h.1
+  subst S
+  have he : x = 2 := Set.mem_singleton_iff.mp hx
+  subst x
+  exact h.2
+
+example : TextII.SupIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 ({1, 2} : Set ℕ) := by
+  constructor
+  apply (TextII.singletonUpperIff _).mpr
+  constructor
+  simp
+  simp
+  intro U hU x hx
+  have h := (TextII.singletonUpperIff U).mp hU
+  change x = 1 ∨ x = 2 at hx
+  rcases hx with heq | heq
+  subst x
+  exact h.1
+  subst x
+  exact h.2
+
+example (L : Set ℕ) : TextII.Lower (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 L ↔ L = ∅ := by
+  constructor
+  intro h
+  have h1 : L ⊆ ({1} : Set ℕ) := h {1} (Or.inl rfl)
+  have h2 : L ⊆ ({2} : Set ℕ) := h {2} (Or.inr rfl)
+  apply Set.Subset.antisymm
+  intro x hx
+  have he1 : x = 1 := Set.mem_singleton_iff.mp (h1 hx)
+  have he2 : x = 2 := Set.mem_singleton_iff.mp (h2 hx)
+  exfalso
+  omega
+  exact Set.empty_subset L
+  intro h
+  subst L
+  intro S hS
+  exact Set.empty_subset S
+
+example : TextII.InfIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 (∅ : Set ℕ) := by
+  constructor
+  exact (TextII.singletonLowerIff ∅).mpr rfl
+  intro L hL
+  have he : L = ∅ := (TextII.singletonLowerIff L).mp hL
+  subst L
+  exact Set.empty_subset ∅
+
+example (u : ℝ) (hu : u < 1) : ∃ x ∈ Set.Ioo (0 : ℝ) 1, u < x := by
+  have h0 : (0 : ℝ) ≤ max u 0 := le_max_right u 0
+  have h1 : u ≤ max u 0 := le_max_left u 0
+  have hz : (0 : ℝ) < 1 := zero_lt_one
+  have ht : max u 0 < 1 := max_lt_iff.mpr ⟨hu, hz⟩
+  refine ⟨(max u 0 + 1) / 2, ?_, ?_⟩
+  constructor
+  linarith
+  linarith
+  linarith
+
+example : TextII.SupIn (fun a b : ℝ => a ≤ b) (Set.Ioo 0 1) 1 := by
+  constructor
+  intro x hx
+  exact le_of_lt hx.2
+  intro u hu
+  by_contra h
+  have hu1 : u < 1 := lt_of_not_ge h
+  rcases TextII.intervalWitness u hu1 with ⟨x, hx, hux⟩
+  have hle : x ≤ u := hu x hx
+  linarith
+
+example (x : ℝ) (hx : x ∈ Set.Ioo (0 : ℝ) 1) : 1 - x ∈ Set.Ioo (0 : ℝ) 1 := by
+  have hx0 : 0 < x := hx.1
+  have hx1 : x < 1 := hx.2
+  constructor
+  linarith
+  linarith
+
+example : TextII.InfIn (fun a b : ℝ => a ≤ b) (Set.Ioo 0 1) 0 := by
+  constructor
+  intro x hx
+  exact le_of_lt hx.1
+  intro l hl
+  by_contra h
+  have hp : 0 < l := lt_of_not_ge h
+  have hu : 1 - l < (1 : ℝ) := sub_lt_self 1 hp
+  rcases TextII.intervalWitness (1 - l) hu with ⟨x, hx, hux⟩
+  have hy : 1 - x ∈ Set.Ioo (0 : ℝ) 1 := TextII.reflectInterval x hx
+  have hle : l ≤ 1 - x := hl _ hy
+  linarith
+
+example {α : Type*} (X : Set α) : TextII.GreatestIn (fun S T : Set α => S ⊆ T) (Set.powerset X) X := by
+  constructor
+  intro x hx
+  exact hx
+  intro S hS
+  exact hS
+
+example {α : Type*} (X : Set α) : TextII.LeastIn (fun S T : Set α => S ⊆ T) (Set.powerset X) ∅ := by
+  constructor
+  exact Set.empty_subset X
+  intro S hS
+  exact Set.empty_subset S
+
+example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : ({a} : Set α) ∈ Set.powerset X := by
+  intro x hx
+  have heq : x = a := Set.mem_singleton_iff.mp hx
+  subst x
+  exact ha
+
+example : ¬ (∀ S ∈ Set.powerset TextII.X2, ∀ T ∈ Set.powerset TextII.X2, S ⊆ T ∨ T ⊆ S) := by
+  intro h
+  have h1 : (1 : ℕ) ∈ TextII.X2 := Or.inl rfl
+  have h2 : (2 : ℕ) ∈ TextII.X2 := Or.inr rfl
+  have hs : ({1} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 1 h1
+  have ht : ({2} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 2 h2
+  rcases h _ hs _ ht with hst | hts
+  have he : (1 : ℕ) = 2 := Set.mem_singleton_iff.mp (hst (Set.mem_singleton_iff.mpr rfl))
+  omega
+  have he : (2 : ℕ) = 1 := Set.mem_singleton_iff.mp (hts (Set.mem_singleton_iff.mpr rfl))
+  omega
+
+example (u : ℕ) : 12 ∣ u ↔ (4 ∣ u ∧ 6 ∣ u) := by
+  have h : Nat.lcm 4 6 = 12 := rfl
+  rw [← h]
+  exact Nat.lcm_dvd_iff
+
+example (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46 u ↔ 12 ∣ u.val := by
+  constructor
+  intro h
+  have h4 : TextII.dvdOrder TextII.p4 u := h TextII.p4 (Or.inl rfl)
+  have h6 : TextII.dvdOrder TextII.p6 u := h TextII.p6 (Or.inr rfl)
+  apply (TextII.dvd12Iff u.val).mpr
+  exact ⟨h4, h6⟩
+  intro h b hb
+  have hd := (TextII.dvd12Iff u.val).mp h
+  change b = TextII.p4 ∨ b = TextII.p6 at hb
+  rcases hb with heq | heq
+  subst b
+  exact hd.1
+  subst b
+  exact hd.2
+
+example : TextII.SupIn TextII.dvdOrder TextII.B46 TextII.p12 := by
+  constructor
+  apply (TextII.upper46Iff TextII.p12).mpr
+  change (12 : ℕ) ∣ 12
+  decide
+  intro u hu
+  exact (TextII.upper46Iff u).mp hu
+
+example : TextII.p12 ∉ TextII.B46 := by
+  intro h
+  change TextII.p12 = TextII.p4 ∨ TextII.p12 = TextII.p6 at h
+  rcases h with heq | heq
+  have hn : (12 : ℕ) = 4 := congrArg Subtype.val heq
+  norm_num at hn
+  have hn : (12 : ℕ) = 6 := congrArg Subtype.val heq
+  norm_num at hn
+
+example : ¬ ∃ m, TextII.GreatestIn TextII.dvdOrder TextII.B46 m := by
+  intro h
+  rcases h with ⟨m, hm⟩
+  have hs : TextII.SupIn TextII.dvdOrder TextII.B46 m := TextII.greatestSup hm
+  have heq : m = TextII.p12 := TextII.supUnique TextII.dvdPartial hs TextII.sup46
+  subst m
+  exact TextII.p12NotMem hm.1

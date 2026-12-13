@@ -35,4 +35,4 @@ import Game.Levels.EquivalenceRelations.L33_BlockPairs
 World "EquivalenceRelations"
 Title "同値関係と商集合"
 Introduction "第11回：同値関係と商集合。異なる対象でも一定の基準で同一視できます。合同関係、同値類、分割、商型を学び、最後に法4の商集合と有限集合上の関係を列挙します。"
-Conclusion "第11回をクリアしました。次のテーマは順序関係です（この版には未収録）。"
+Conclusion "第11回をクリアしました。次は第12回「順序関係」に進みましょう。"

@@ -1,0 +1,19 @@
+import Game.Topics.OrderRelations
+
+World "OrderRelations"
+Level 6
+Title "実数の比較可能性"
+
+Introduction "全順序は半順序に比較可能性を加えたものです。IsTotalRel は比較可能性だけを表します。"
+
+/-- 実数の比較可能性。表示された命題を証明してください。 -/
+Statement : TextII.IsTotalRel (fun a b : ℝ => a ≤ b) := by
+  Hint "任意の実数を二つ取ります。"
+  intro a b
+  Hint "通常の実数の順序では少なくとも一方向に大小関係があります。"
+  exact le_total a b
+
+NewDefinition TextII.IsTotalRel
+NewTheorem le_total TextII.dvdPartial
+
+Conclusion "後でこの選言を場合分けします。"
