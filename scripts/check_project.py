@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -19,6 +19,7 @@ assert 'Dependency PowersetsProducts → Relations' in root_text
 assert 'Dependency Relations → EquivalenceRelations' in root_text
 assert 'Dependency EquivalenceRelations → OrderRelations' in root_text
 assert 'Dependency OrderRelations → Maps' in root_text
+assert 'Dependency Maps → Bijections' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -28,10 +29,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [*registered.values(), *new_names.values()] for n in group}
 hints = 0
@@ -70,7 +71,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -165,6 +166,12 @@ for i, lemma in [(4, 'graphUnique'), (6, 'finiteMapCard'), (13, 'squareRange'), 
     example = expected[298+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics13, lemma
 assert len(list((root/'Game/Levels/Maps').glob('L*.lean'))) == 34
-assert not any(re.search(r'(?<![\w.])funext(?![\w.])', line) for name in worlds[:-1] for p in (root/'Game/Levels'/name).glob('L*.lean') for line in p.read_text(encoding='utf-8').splitlines() if line.startswith('  ') and not line.startswith('  Hint ')), 'funext used before World 13'
+assert not any(re.search(r'(?<![\w.])funext(?![\w.])', line) for name in worlds[:worlds.index('Maps')] for p in (root/'Game/Levels'/name).glob('L*.lean') for line in p.read_text(encoding='utf-8').splitlines() if line.startswith('  ') and not line.startswith('  Hint ')), 'funext used before World 13'
+topics14 = (root/'Game/Topics/Bijections.lean').read_text(encoding='utf-8')
+for i, lemma in [(2, 'affineInjective'), (4, 'affineSurjective'), (5, 'surjIffRangeUniv'), (6, 'squareEqualValues'), (7, 'squareNotInjective'), (8, 'squareNotSurjective'), (9, 'affineBijective'), (10, 'bijectiveIffUnique'), (11, 'affineLeft'), (12, 'affineRight'), (14, 'inverseRight'), (15, 'inverseLeft'), (16, 'injectiveOfLeft'), (17, 'surjectiveOfRight'), (18, 'leftFromComp'), (19, 'rightFromComp'), (20, 'bijectiveIffInverse'), (21, 'inverseUnique'), (22, 'oneToTwoLeft'), (23, 'oneToTwoNotRight'), (24, 'doubleIntInjective'), (25, 'doubleIntNotSurjective'), (26, 'nonnegCodomainEqual'), (27, 'squareToNonnegNotInjective'), (28, 'squareToNonnegSurjective'), (29, 'squareOnNonnegInjective'), (30, 'squareOnNonnegSurjective'), (31, 'squareOnNonnegBijective')]:
+    example = expected[332+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics14, lemma
+assert len(list((root/'Game/Levels/Bijections').glob('L*.lean'))) == 32
+assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/Bijections').glob('L*.lean'))
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')

@@ -36,4 +36,4 @@ import Game.Levels.Maps.L34_DifferentCompositions
 World "Maps"
 Title "写像"
 Introduction "第13回：定義域・終域・対応を区別し、グラフ、像、制限、外延性、合成を学びます。"
-Conclusion "第13回をクリアしました。次のテーマは単射・全射・全単射です（この版には未収録）。"
+Conclusion "第13回をクリアしました。次は第14回「単射・全射・全単射」に進みましょう。"

@@ -11,6 +11,7 @@ import Game.Topics.Relations
 import Game.Topics.EquivalenceRelations
 import Game.Topics.OrderRelations
 import Game.Topics.Maps
+import Game.Topics.Bijections
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -2542,3 +2543,238 @@ example : TextII.addOne ∘ TextII.doubleMap ≠ TextII.doubleMap ∘ TextII.add
   have hv := congrArg (fun k : ℝ → ℝ => k 0) h
   change 2 * (0 : ℝ) + 1 = 2 * (0 + 1) at hv
   norm_num at hv
+
+-- 第14回 1. 単射の定義を読む
+example {α β : Type*} (f : α → β) (h : ∀ a b, f a = f b → a = b) : Function.Injective f := by
+  intro a b hab
+  exact h a b hab
+
+-- 第14回 2. 一次写像は単射
+example : Function.Injective TextII.affine := by
+  intro a b hab
+  change 2 * a + 1 = 2 * b + 1 at hab
+  linarith
+
+-- 第14回 3. 全射の定義を読む
+example {α β : Type*} (f : α → β) (h : ∀ y : β, ∃ x : α, f x = y) : Function.Surjective f := by
+  intro y
+  exact h y
+
+-- 第14回 4. 一次写像は全射
+example : Function.Surjective TextII.affine := by
+  intro y
+  refine ⟨(y - 1) / 2, ?_⟩
+  change 2 * ((y - 1) / 2) + 1 = y
+  ring
+
+-- 第14回 5. 全射と像が終域に一致すること
+example {α β : Type*} (f : α → β) : Function.Surjective f ↔ Set.range f = Set.univ := by
+  constructor
+  intro hf
+  apply Set.ext
+  intro y
+  change (∃ x, f x = y) ↔ True
+  constructor
+  intro hy
+  exact True.intro
+  intro hy
+  exact hf y
+  intro h
+  intro y
+  have hy : y ∈ (Set.univ : Set β) := True.intro
+  rw [← h] at hy
+  exact hy
+
+-- 第14回 6. 平方写像の二つの値
+example : TextII.squareMap 1 = TextII.squareMap (-1) := by
+  unfold TextII.squareMap
+  norm_num
+
+-- 第14回 7. 平方写像は単射でない
+example : ¬ Function.Injective TextII.squareMap := by
+  intro hf
+  have hbad : (1 : ℝ) = -1 := hf TextII.squareEqualValues
+  norm_num at hbad
+
+-- 第14回 8. 平方写像は全射でない
+example : ¬ Function.Surjective TextII.squareMap := by
+  intro hf
+  rcases hf (-1) with ⟨x, hx⟩
+  change x ^ 2 = -1 at hx
+  have hn : 0 ≤ x ^ 2 := sq_nonneg x
+  linarith
+
+-- 第14回 9. 一次写像は全単射
+example : Function.Bijective TextII.affine := by
+  constructor
+  exact TextII.affineInjective
+  exact TextII.affineSurjective
+
+-- 第14回 10. 全単射と入力の一意存在
+example {α β : Type*} (f : α → β) : Function.Bijective f ↔ ∀ y : β, ∃! x : α, f x = y := by
+  constructor
+  intro hf y
+  rcases hf with ⟨hi, hs⟩
+  rcases hs y with ⟨x, hx⟩
+  refine ⟨x, hx, ?_⟩
+  intro z hz
+  have heq : f z = f x := hz.trans hx.symm
+  exact hi heq
+  intro h
+  constructor
+  intro a b hab
+  rcases h (f a) with ⟨x, hx, huniq⟩
+  have ha : a = x := huniq a rfl
+  have hb : b = x := huniq b hab.symm
+  exact ha.trans hb.symm
+  intro y
+  rcases h y with ⟨x, hx, huniq⟩
+  exact ⟨x, hx⟩
+
+-- 第14回 11. 一次写像の逆：左から合成
+example : TextII.affineInv ∘ TextII.affine = id := by
+  funext x
+  change (2 * x + 1 - 1) / 2 = x
+  ring
+
+-- 第14回 12. 一次写像の逆：右から合成
+example : TextII.affine ∘ TextII.affineInv = id := by
+  funext y
+  change 2 * ((y - 1) / 2) + 1 = y
+  ring
+
+-- 第14回 13. 存在証明から証人を選ぶ
+example {α : Type*} (P : α → Prop) (h : ∃ x, P x) : P (Classical.choose h) := by
+  exact Classical.choose_spec h
+
+-- 第14回 14. 全射から構成した写像は右逆写像
+example {α β : Type*} (f : α → β) (hs : Function.Surjective f) (y : β) : f (TextII.inverseOfSurj f hs y) = y := by
+  unfold TextII.inverseOfSurj
+  exact Classical.choose_spec (hs y)
+
+-- 第14回 15. 単射性を使って左逆写像を得る
+example {α β : Type*} (f : α → β) (hi : Function.Injective f) (hs : Function.Surjective f) (x : α) : TextII.inverseOfSurj f hs (f x) = x := by
+  apply hi
+  exact TextII.inverseRight f hs (f x)
+
+-- 第14回 16. 左逆写像があれば単射
+example {α β : Type*} {f : α → β} {g : β → α} (hl : Function.LeftInverse g f) : Function.Injective f := by
+  intro a b hab
+  have heq : g (f a) = g (f b) := congrArg g hab
+  rw [hl a, hl b] at heq
+  exact heq
+
+-- 第14回 17. 右逆写像があれば全射
+example {α β : Type*} {f : α → β} {g : β → α} (hr : Function.RightInverse g f) : Function.Surjective f := by
+  intro y
+  refine ⟨g y, ?_⟩
+  exact hr y
+
+-- 第14回 18. 合成の等号から左逆写像の条件へ
+example {α β : Type*} {f : α → β} {g : β → α} (hl : g ∘ f = id) : Function.LeftInverse g f := by
+  intro x
+  exact congrArg (fun k : α → α => k x) hl
+
+-- 第14回 19. 合成の等号から右逆写像の条件へ
+example {α β : Type*} {f : α → β} {g : β → α} (hr : f ∘ g = id) : Function.RightInverse g f := by
+  intro y
+  exact congrArg (fun k : β → β => k y) hr
+
+-- 第14回 20. 定理14.3：全単射と逆写像の存在
+example {α β : Type*} (f : α → β) : Function.Bijective f ↔ ∃ g : β → α, g ∘ f = id ∧ f ∘ g = id := by
+  constructor
+  intro hf
+  rcases hf with ⟨hi, hs⟩
+  refine ⟨TextII.inverseOfSurj f hs, ?_, ?_⟩
+  funext x
+  exact TextII.inverseLeft f hi hs x
+  funext y
+  exact TextII.inverseRight f hs y
+  intro h
+  rcases h with ⟨g, hl, hr⟩
+  have hleft : Function.LeftInverse g f := TextII.leftFromComp hl
+  have hright : Function.RightInverse g f := TextII.rightFromComp hr
+  constructor
+  exact TextII.injectiveOfLeft hleft
+  exact TextII.surjectiveOfRight hright
+
+-- 第14回 21. 定理14.3：逆写像の一意性
+example {α β : Type*} (f : α → β) (g h : β → α) (hg : g ∘ f = id) (hh : f ∘ h = id) : g = h := by
+  funext y
+  have hl : Function.LeftInverse g f := TextII.leftFromComp hg
+  have hr : Function.RightInverse h f := TextII.rightFromComp hh
+  have heq : g (f (h y)) = h y := hl (h y)
+  rw [hr y] at heq
+  exact heq
+
+-- 第14回 22. 片側逆写像の反例：左の合成
+example : TextII.twoToOne ∘ TextII.oneToTwo = id := by
+  funext x
+  cases x
+  rfl
+
+-- 第14回 23. 片側逆写像の反例：右の合成は異なる
+example : TextII.oneToTwo ∘ TextII.twoToOne ≠ id := by
+  intro h
+  have hbad : false = true := congrArg (fun k : Bool → Bool => k true) h
+  cases hbad
+
+-- 第14回 24. 演習14.4(1)-A：整数の二倍は単射
+example : Function.Injective TextII.doubleInt := by
+  intro a b hab
+  change 2 * a = 2 * b at hab
+  omega
+
+-- 第14回 25. 演習14.4(1)-B：整数の二倍は全射でない
+example : ¬ Function.Surjective TextII.doubleInt := by
+  intro hf
+  rcases hf 1 with ⟨n, hn⟩
+  change 2 * n = 1 at hn
+  omega
+
+-- 第14回 26. 非負実数を終域とする平方写像の値
+example : TextII.squareToNonneg 1 = TextII.squareToNonneg (-1) := by
+  apply Subtype.ext
+  exact TextII.squareEqualValues
+
+-- 第14回 27. 演習14.4(2)-A：終域を変えても非単射
+example : ¬ Function.Injective TextII.squareToNonneg := by
+  intro hf
+  have hbad : (1 : ℝ) = -1 := hf TextII.nonnegCodomainEqual
+  norm_num at hbad
+
+-- 第14回 28. 演習14.4(2)-B：終域を変えると全射
+example : Function.Surjective TextII.squareToNonneg := by
+  intro y
+  refine ⟨Real.sqrt y.val, ?_⟩
+  apply Subtype.ext
+  change (Real.sqrt y.val) ^ 2 = y.val
+  exact Real.sq_sqrt y.property
+
+-- 第14回 29. 補充：非負実数上の平方は単射
+example : Function.Injective TextII.squareOnNonneg := by
+  intro a b hab
+  have hs : a.val ^ 2 = b.val ^ 2 := congrArg Subtype.val hab
+  have hr := congrArg Real.sqrt hs
+  rw [Real.sqrt_sq a.property, Real.sqrt_sq b.property] at hr
+  apply Subtype.ext
+  exact hr
+
+-- 第14回 30. 補充：非負実数上の平方は全射
+example : Function.Surjective TextII.squareOnNonneg := by
+  intro y
+  refine ⟨⟨Real.sqrt y.val, Real.sqrt_nonneg _⟩, ?_⟩
+  apply Subtype.ext
+  change (Real.sqrt y.val) ^ 2 = y.val
+  exact Real.sq_sqrt y.property
+
+-- 第14回 31. 補充：非負実数上の平方は全単射
+example : Function.Bijective TextII.squareOnNonneg := by
+  constructor
+  exact TextII.squareOnNonnegInjective
+  exact TextII.squareOnNonnegSurjective
+
+-- 第14回 32. 総仕上げ：平方写像の逆写像の存在
+example : ∃ g : TextII.NonnegReal → TextII.NonnegReal, g ∘ TextII.squareOnNonneg = id ∧ TextII.squareOnNonneg ∘ g = id := by
+  apply (TextII.bijectiveIffInverse TextII.squareOnNonneg).mp
+  exact TextII.squareOnNonnegBijective
