@@ -15,6 +15,7 @@ import Game.Topics.Bijections
 import Game.Topics.ImagesPreimages
 import Game.Topics.CompositionQuotients
 import Game.Topics.FiniteInfinite
+import Game.Topics.CardinalityBijections
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -3659,3 +3660,389 @@ example : ¬ Function.Surjective Nat.succ := by
   intro h
   rcases h 0 with ⟨a, ha⟩
   omega
+
+open Set
+
+-- 第18回 第1問：濃度の一致の定義
+example {α β : Type*} : TextII.SameSize α β ↔ Nonempty (α ≃ β) := by
+  rfl
+
+-- 第18回 第2問：全単射の存在と全単射性
+example {α β : Type*} : TextII.SameSize α β ↔ ∃ f : α → β, Function.Bijective f := by
+  constructor
+  intro h
+  rcases h with ⟨e⟩
+  exact ⟨e, e.bijective⟩
+  intro h
+  rcases h with ⟨f, hf⟩
+  exact ⟨Equiv.ofBijective f hf⟩
+
+-- 第18回 第3問：命題18.2：反射性
+example (α : Type*) : TextII.SameSize α α := by
+  exact ⟨Equiv.refl α⟩
+
+-- 第18回 第4問：命題18.2：対称性
+example {α β : Type*} (h : TextII.SameSize α β) : TextII.SameSize β α := by
+  rcases h with ⟨e⟩
+  exact ⟨e.symm⟩
+
+-- 第18回 第5問：命題18.2：推移性
+example {α β γ : Type*} (hab : TextII.SameSize α β) (hbc : TextII.SameSize β γ) : TextII.SameSize α γ := by
+  rcases hab with ⟨e⟩
+  rcases hbc with ⟨d⟩
+  exact ⟨e.trans d⟩
+
+-- 第18回 第6問：有限型：要素数の一致から濃度の一致
+example {α β : Type*} [Fintype α] [Fintype β] (h : Fintype.card α = Fintype.card β) : TextII.SameSize α β := by
+  refine ⟨(Fintype.equivFin α).trans ?_⟩
+  rw [h]
+  exact (Fintype.equivFin β).symm
+
+-- 第18回 第7問：有限型：濃度と要素数の一致
+example {α β : Type*} [Fintype α] [Fintype β] : TextII.SameSize α β ↔ Fintype.card α = Fintype.card β := by
+  constructor
+  intro h
+  rcases h with ⟨e⟩
+  exact Fintype.card_congr e
+  intro h
+  exact TextII.cardEqToSize h
+
+-- 第18回 第8問：単射を構造としてまとめる
+example {α β : Type*} (f : α → β) (hf : Function.Injective f) : TextII.SizeLE α β := by
+  exact ⟨TextII.embeddingOfInj f hf⟩
+
+-- 第18回 第9問：後続写像は単射を与える
+example : TextII.SizeLE ℕ ℕ := by
+  exact TextII.sizeLEOfInj Nat.succ TextII.succInjective
+
+-- 第18回 第10問：定理18.3：出発点の定義
+example {α β : Type*} (f : α → β) (g : β → α) (a : α) : a ∈ TextII.sbStage f g 0 ↔ a ∉ Set.range g := by
+  rfl
+
+-- 第18回 第11問：定理18.3：次の段階の定義
+example {α β : Type*} (f : α → β) (g : β → α) (n : ℕ) : TextII.sbStage f g (n + 1) = (g ∘ f) '' TextII.sbStage f g n := by
+  rfl
+
+-- 第18回 第12問：定理18.3：すべての段階の和集合
+example {α β : Type*} (f : α → β) (g : β → α) (a : α) : a ∈ TextII.sbStar f g ↔ ∃ n : ℕ, a ∈ TextII.sbStage f g n := by
+  change a ∈ (⋃ n : ℕ, TextII.sbStage f g n) ↔ ∃ n : ℕ, a ∈ TextII.sbStage f g n
+  exact Set.mem_iUnion
+
+-- 第18回 第13問：A* は合成写像について閉じている
+example {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∈ TextII.sbStar f g) : g (f a) ∈ TextII.sbStar f g := by
+  rcases (TextII.sbStarMem f g a).mp ha with ⟨n, hn⟩
+  apply (TextII.sbStarMem f g (g (f a))).mpr
+  refine ⟨n + 1, ?_⟩
+  change g (f a) ∈ (g ∘ f) '' TextII.sbStage f g n
+  exact ⟨a, hn, rfl⟩
+
+-- 第18回 第14問：A* の外では g の原像が存在する
+example {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∉ TextII.sbStar f g) : ∃ b : β, g b = a := by
+  classical
+  by_contra hr
+  apply ha
+  apply (TextII.sbStarMem f g a).mpr
+  refine ⟨0, ?_⟩
+  exact hr
+
+-- 第18回 第15問：条件分岐：A* の中での値
+example {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∈ TextII.sbStar f g) : TextII.sbMap f g a = f a := by
+  classical
+  unfold TextII.sbMap
+  rw [dif_pos ha]
+
+-- 第18回 第16問：条件分岐：A* の外での値
+example {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∉ TextII.sbStar f g) : g (TextII.sbMap f g a) = a := by
+  classical
+  unfold TextII.sbMap
+  rw [dif_neg ha]
+  exact Classical.choose_spec (TextII.sbOutsideRange f g a ha)
+
+-- 第18回 第17問：単射性の準備：両方とも中側
+example {α β : Type*} (f : α → β) (g : β → α) (hf : Function.Injective f) (a b : α) (ha : a ∈ TextII.sbStar f g) (hb : b ∈ TextII.sbStar f g) (heq : TextII.sbMap f g a = TextII.sbMap f g b) : a = b := by
+  rw [TextII.sbInside f g a ha, TextII.sbInside f g b hb] at heq
+  exact hf heq
+
+-- 第18回 第18問：単射性の準備：両方とも外側
+example {α β : Type*} (f : α → β) (g : β → α) (a b : α) (ha : a ∉ TextII.sbStar f g) (hb : b ∉ TextII.sbStar f g) (heq : TextII.sbMap f g a = TextII.sbMap f g b) : a = b := by
+  have h := congrArg g heq
+  rw [TextII.sbOutside f g a ha, TextII.sbOutside f g b hb] at h
+  exact h
+
+-- 第18回 第19問：単射性の核心：中側と外側の衝突はない
+example {α β : Type*} (f : α → β) (g : β → α) (a b : α) (ha : a ∈ TextII.sbStar f g) (hb : b ∉ TextII.sbStar f g) : TextII.sbMap f g a ≠ TextII.sbMap f g b := by
+  intro heq
+  rw [TextII.sbInside f g a ha] at heq
+  have hab : g (f a) = b := (congrArg g heq).trans (TextII.sbOutside f g b hb)
+  have hm := TextII.sbStarClosed f g a ha
+  rw [hab] at hm
+  exact hb hm
+
+-- 第18回 第20問：定理18.3：構成した写像は単射
+example {α β : Type*} (f : α → β) (g : β → α) (hf : Function.Injective f) : Function.Injective (TextII.sbMap f g) := by
+  classical
+  intro a b hab
+  by_cases ha : a ∈ TextII.sbStar f g
+  by_cases hb : b ∈ TextII.sbStar f g
+  exact TextII.sbBothInside f g hf a b ha hb hab
+  exact False.elim (TextII.sbMixed f g a b ha hb hab)
+  by_cases hb : b ∈ TextII.sbStar f g
+  exact False.elim (TextII.sbMixed f g b a hb ha hab.symm)
+  exact TextII.sbBothOutside f g a b ha hb hab
+
+-- 第18回 第21問：全射性の準備：後続段階から一つ戻る
+example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (n : ℕ) (hn : g b ∈ TextII.sbStage f g (n + 1)) : ∃ a : α, a ∈ TextII.sbStar f g ∧ f a = b := by
+  change g b ∈ (g ∘ f) '' TextII.sbStage f g n at hn
+  rcases hn with ⟨a, ha, heq⟩
+  refine ⟨a, ?_, ?_⟩
+  exact (TextII.sbStarMem f g a).mpr ⟨n, ha⟩
+  apply hg
+  exact heq
+
+-- 第18回 第22問：全射性の準備：g(b) が中側なら一つ戻れる
+example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∈ TextII.sbStar f g) : ∃ a : α, a ∈ TextII.sbStar f g ∧ f a = b := by
+  rcases (TextII.sbStarMem f g (g b)).mp hb with ⟨n, hn⟩
+  cases n
+  change g b ∉ Set.range g at hn
+  exact False.elim (hn ⟨b, rfl⟩)
+  exact TextII.sbStepBackSucc f g hg b _ hn
+
+-- 第18回 第23問：全射性の準備：g(b) が中側の場合
+example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∈ TextII.sbStar f g) : ∃ a : α, TextII.sbMap f g a = b := by
+  rcases TextII.sbStepBack f g hg b hb with ⟨a, ha, heq⟩
+  refine ⟨a, ?_⟩
+  rw [TextII.sbInside f g a ha]
+  exact heq
+
+-- 第18回 第24問：全射性の準備：g(b) が外側の場合
+example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∉ TextII.sbStar f g) : ∃ a : α, TextII.sbMap f g a = b := by
+  refine ⟨g b, ?_⟩
+  apply hg
+  exact TextII.sbOutside f g (g b) hb
+
+-- 第18回 第25問：定理18.3：構成した写像は全射
+example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) : Function.Surjective (TextII.sbMap f g) := by
+  classical
+  intro b
+  by_cases hb : g b ∈ TextII.sbStar f g
+  exact TextII.sbSurjInside f g hg b hb
+  exact TextII.sbSurjOutside f g hg b hb
+
+-- 第18回 第26問：定理18.3：Schröder–Bernsteinの定理
+example {α β : Type*} (f : α → β) (g : β → α) (hf : Function.Injective f) (hg : Function.Injective g) : ∃ h : α → β, Function.Bijective h := by
+  refine ⟨TextII.sbMap f g, ?_, ?_⟩
+  exact TextII.sbInjective f g hf
+  exact TextII.sbSurjective f g hg
+
+-- 第18回 第27問：自然数の例：A₀ は0だけ
+example : TextII.sbStage Nat.succ Nat.succ 0 = ({0} : Set ℕ) := by
+  apply Set.ext
+  intro a
+  change (¬ ∃ b : ℕ, Nat.succ b = a) ↔ a = 0
+  constructor
+  intro h
+  by_contra hn
+  apply h
+  exact ⟨a - 1, by omega⟩
+  intro h ha
+  rcases ha with ⟨b, hb⟩
+  omega
+
+-- 第18回 第28問：自然数の例：Aₙ₊₁ の形
+example (n : ℕ) (ih : TextII.sbStage Nat.succ Nat.succ n = ({2 * n} : Set ℕ)) : TextII.sbStage Nat.succ Nat.succ (n + 1) = ({2 * (n + 1)} : Set ℕ) := by
+  apply Set.ext
+  intro a
+  change (∃ x ∈ TextII.sbStage Nat.succ Nat.succ n, Nat.succ (Nat.succ x) = a) ↔ a = 2 * (n + 1)
+  rw [ih]
+  constructor
+  intro h
+  rcases h with ⟨x, hx, heq⟩
+  have hx' : x = 2 * n := Set.mem_singleton_iff.mp hx
+  omega
+  intro ha
+  refine ⟨2 * n, ?_, ?_⟩
+  exact Set.mem_singleton_iff.mpr rfl
+  omega
+
+-- 第18回 第29問：自然数の例：集合族を帰納法で求める
+example (n : ℕ) : TextII.sbStage Nat.succ Nat.succ n = ({2 * n} : Set ℕ) := by
+  exact Nat.rec (motive := fun k => TextII.sbStage Nat.succ Nat.succ k = ({2 * k} : Set ℕ)) TextII.succStageZero TextII.succStageStep n
+
+-- 第18回 第30問：自然数の例：A* の元は偶数
+example (a : ℕ) : a ∈ TextII.sbStar Nat.succ Nat.succ ↔ ∃ n : ℕ, a = 2 * n := by
+  constructor
+  intro ha
+  rcases (TextII.sbStarMem Nat.succ Nat.succ a).mp ha with ⟨n, hn⟩
+  rw [TextII.succStageExample n] at hn
+  exact ⟨n, Set.mem_singleton_iff.mp hn⟩
+  intro h
+  rcases h with ⟨n, hn⟩
+  apply (TextII.sbStarMem Nat.succ Nat.succ a).mpr
+  refine ⟨n, ?_⟩
+  rw [TextII.succStageExample n]
+  exact Set.mem_singleton_iff.mpr hn
+
+-- 第18回 第31問：自然数の例：奇数は A* の外側
+example (n : ℕ) : 2 * n + 1 ∉ TextII.sbStar Nat.succ Nat.succ := by
+  intro h
+  rcases (TextII.succStarEven (2 * n + 1)).mp h with ⟨k, hk⟩
+  omega
+
+-- 第18回 第32問：自然数の例：隣り合う二数を交換する
+example (n : ℕ) : TextII.sbMap Nat.succ Nat.succ (2 * n) = 2 * n + 1 ∧ TextII.sbMap Nat.succ Nat.succ (2 * n + 1) = 2 * n := by
+  have he : 2 * n ∈ TextII.sbStar Nat.succ Nat.succ := (TextII.succStarEven (2 * n)).mpr ⟨n, rfl⟩
+  have ho := TextII.succOddOutside n
+  constructor
+  exact TextII.sbInside Nat.succ Nat.succ (2 * n) he
+  have h := TextII.sbOutside Nat.succ Nat.succ (2 * n + 1) ho
+  omega
+
+-- 第18回 第33問：半開区間から閉区間への単射
+example : Function.Injective TextII.halfToClosed := by
+  intro a b hab
+  apply Subtype.ext
+  exact congrArg (fun x : TextII.ClosedInterval => x.val) hab
+
+-- 第18回 第34問：縮小写像の値が半開区間に属する
+example (x : TextII.ClosedInterval) : 0 ≤ x.val / 2 ∧ x.val / 2 < 1 := by
+  constructor
+  linarith [x.property.1]
+  linarith [x.property.2]
+
+-- 第18回 第35問：閉区間から半開区間への単射
+example : Function.Injective TextII.closedToHalf := by
+  intro a b hab
+  have h : a.val / 2 = b.val / 2 := congrArg Subtype.val hab
+  apply Subtype.ext
+  change a.val = b.val
+  linarith
+
+-- 第18回 第36問：半開区間と閉区間の濃度は等しい
+example : TextII.SameSize TextII.HalfInterval TextII.ClosedInterval := by
+  rcases TextII.schroederBernstein TextII.halfToClosed TextII.closedToHalf TextII.halfToClosedInj TextII.closedToHalfInj with ⟨h, hh⟩
+  exact ⟨Equiv.ofBijective h hh⟩
+
+-- 第18回 第37問：濃度の比較：反射性
+example (α : Type*) : TextII.SizeLE α α := by
+  apply TextII.sizeLEOfInj (id : α → α)
+  intro a b h
+  exact h
+
+-- 第18回 第38問：濃度の比較：推移性
+example {α β γ : Type*} (hab : TextII.SizeLE α β) (hbc : TextII.SizeLE β γ) : TextII.SizeLE α γ := by
+  rcases hab with ⟨f⟩
+  rcases hbc with ⟨g⟩
+  apply TextII.sizeLEOfInj (g ∘ f)
+  exact TextII.compInjective f g f.injective g.injective
+
+-- 第18回 第39問：濃度の比較：反対称性に対応する性質
+example {α β : Type*} (hab : TextII.SizeLE α β) (hba : TextII.SizeLE β α) : TextII.SameSize α β := by
+  rcases hab with ⟨f⟩
+  rcases hba with ⟨g⟩
+  rcases TextII.schroederBernstein f g f.injective g.injective with ⟨h, hh⟩
+  exact ⟨Equiv.ofBijective h hh⟩
+
+-- 第18回 第40問：濃度の一致なら二方向の単射が存在する
+example {α β : Type*} (h : TextII.SameSize α β) : TextII.SizeLE α β ∧ TextII.SizeLE β α := by
+  rcases h with ⟨e⟩
+  constructor
+  exact TextII.sizeLEOfInj e e.injective
+  exact TextII.sizeLEOfInj e.symm e.symm.injective
+
+-- 第18回 第41問：濃度の一致と二方向の大小
+example {α β : Type*} : TextII.SameSize α β ↔ TextII.SizeLE α β ∧ TextII.SizeLE β α := by
+  constructor
+  exact TextII.sameSizeToLE
+  intro h
+  exact TextII.sizeLEAntisymm h.1 h.2
+
+-- 第18回 第42問：有限型の大小：番号の包含写像
+example {m n : ℕ} (h : m ≤ n) : Function.Injective (TextII.finInclude h) := by
+  intro a b hab
+  apply Fin.ext
+  exact congrArg (fun x : Fin n => x.val) hab
+
+-- 第18回 第43問：有限型：要素数の大小から濃度の大小
+example {α β : Type*} [Fintype α] [Fintype β] (h : Fintype.card α ≤ Fintype.card β) : TextII.SizeLE α β := by
+  apply TextII.sizeLEOfInj (fun a : α => (Fintype.equivFin β).symm (TextII.finInclude h (Fintype.equivFin α a)))
+  intro a b hab
+  apply (Fintype.equivFin α).injective
+  apply TextII.finIncludeInj h
+  apply (Fintype.equivFin β).symm.injective
+  exact hab
+
+-- 第18回 第44問：有限型：濃度の大小と要素数の大小
+example {α β : Type*} [Fintype α] [Fintype β] : TextII.SizeLE α β ↔ Fintype.card α ≤ Fintype.card β := by
+  constructor
+  intro h
+  rcases h with ⟨f⟩
+  exact Fintype.card_le_of_injective f f.injective
+  intro h
+  exact TextII.cardLEToSize h
+
+-- 第18回 第45問：有限型：濃度の狭義不等式
+example {α β : Type*} [Fintype α] [Fintype β] : TextII.SizeLT α β ↔ Fintype.card α < Fintype.card β := by
+  unfold TextII.SizeLT
+  rw [TextII.sizeLEIffCardLE, TextII.sameSizeIffCardEq]
+  omega
+
+-- 第18回 第46問：演習18.5-A：正の自然数から整数への単射
+example : Function.Injective TextII.posToInt := by
+  intro a b hab
+  apply Subtype.ext
+  change (a.val : ℤ) = (b.val : ℤ) at hab
+  omega
+
+-- 第18回 第47問：演習18.5-B：符号化の値は正
+example (z : ℤ) : 0 < TextII.intCode z := by
+  by_cases hz : 0 ≤ z
+  unfold TextII.intCode
+  rw [if_pos hz]
+  omega
+  unfold TextII.intCode
+  rw [if_neg hz]
+  omega
+
+-- 第18回 第48問：演習18.5-B：整数の符号化は単射
+example : Function.Injective TextII.intCode := by
+  intro a b hab
+  by_cases ha : 0 ≤ a
+  by_cases hb : 0 ≤ b
+  simp only [TextII.intCode, if_pos ha, if_pos hb] at hab
+  omega
+  simp only [TextII.intCode, if_pos ha, if_neg hb] at hab
+  omega
+  by_cases hb : 0 ≤ b
+  simp only [TextII.intCode, if_neg ha, if_pos hb] at hab
+  omega
+  simp only [TextII.intCode, if_neg ha, if_neg hb] at hab
+  omega
+
+-- 第18回 第49問：演習18.5-B：型変換で値は失われない
+example (z : ℤ) : ((TextII.intCode z).toNat : ℤ) = TextII.intCode z := by
+  exact Int.toNat_of_nonneg (le_of_lt (TextII.intCodePos z))
+
+-- 第18回 第50問：演習18.5-B：自然数に変換しても正
+example (z : ℤ) : 0 < (TextII.intCode z).toNat := by
+  have hp := TextII.intCodePos z
+  have hc := TextII.intCodeCast z
+  omega
+
+-- 第18回 第51問：演習18.5-B：正の自然数の値を整数で読む
+example (z : ℤ) : ((TextII.intToPos z).val : ℤ) = TextII.intCode z := by
+  change ((TextII.intCode z).toNat : ℤ) = TextII.intCode z
+  exact TextII.intCodeCast z
+
+-- 第18回 第52問：演習18.5-B：整数から正の自然数への単射
+example : Function.Injective TextII.intToPos := by
+  intro a b hab
+  have h := congrArg (fun x : TextII.PosNat => (x.val : ℤ)) hab
+  change ((TextII.intToPos a).val : ℤ) = ((TextII.intToPos b).val : ℤ) at h
+  rw [TextII.intToPosCast a, TextII.intToPosCast b] at h
+  exact TextII.intCodeInj h
+
+-- 第18回 第53問：演習18.5：自然数と整数の濃度は等しい
+example : TextII.SameSize TextII.PosNat ℤ := by
+  apply TextII.sizeLEAntisymm
+  exact TextII.sizeLEOfInj TextII.posToInt TextII.posToIntInj
+  exact TextII.sizeLEOfInj TextII.intToPos TextII.intToPosInj

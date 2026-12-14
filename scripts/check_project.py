@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -23,6 +23,7 @@ assert 'Dependency Maps → Bijections' in root_text
 assert 'Dependency Bijections → ImagesPreimages' in root_text
 assert 'Dependency ImagesPreimages → CompositionQuotients' in root_text
 assert 'Dependency CompositionQuotients → FiniteInfinite' in root_text
+assert 'Dependency FiniteInfinite → CardinalityBijections' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -32,10 +33,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [*registered.values(), *new_names.values()] for n in group}
 hints = 0
@@ -78,7 +79,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -205,8 +206,20 @@ for i, lemma in [(6, 'removeForward'), (7, 'removeBackward'), (13, 'finSizeZero'
 assert len(list((root/'Game/Levels/FiniteInfinite').glob('L*.lean'))) == 45
 assert not re.search(r'^import Mathlib$', topics17, re.M)
 for t in ('letI', 'infer_instance'):
-    for name in worlds[:-1]:
+    for name in worlds[:worlds.index('FiniteInfinite')]:
         for p in (root/'Game/Levels'/name).glob('L*.lean'):
             assert not re.search(r'^  '+t+r'\b', p.read_text(encoding='utf-8'), re.M), (p,t)
+topics18 = (root/'Game/Topics/CardinalityBijections.lean').read_text(encoding='utf-8')
+for i, lemma in [(2, 'sameSizeIffBijective'), (3, 'sameSizeRefl'), (4, 'sameSizeSymm'), (5, 'sameSizeTrans'), (6, 'cardEqToSize'), (7, 'sameSizeIffCardEq'), (8, 'sizeLEOfInj'), (12, 'sbStarMem'), (13, 'sbStarClosed'), (14, 'sbOutsideRange'), (15, 'sbInside'), (16, 'sbOutside'), (17, 'sbBothInside'), (18, 'sbBothOutside'), (19, 'sbMixed'), (20, 'sbInjective'), (21, 'sbStepBackSucc'), (22, 'sbStepBack'), (23, 'sbSurjInside'), (24, 'sbSurjOutside'), (25, 'sbSurjective'), (26, 'schroederBernstein'), (27, 'succStageZero'), (28, 'succStageStep'), (29, 'succStageExample'), (30, 'succStarEven'), (31, 'succOddOutside'), (32, 'succPairSwap'), (33, 'halfToClosedInj'), (34, 'closedHalfBounds'), (35, 'closedToHalfInj'), (36, 'intervalSameSize'), (37, 'sizeLERefl'), (38, 'sizeLETrans'), (39, 'sizeLEAntisymm'), (40, 'sameSizeToLE'), (41, 'sizeIffMutual'), (42, 'finIncludeInj'), (43, 'cardLEToSize'), (44, 'sizeLEIffCardLE'), (45, 'sizeLTIffCardLT'), (46, 'posToIntInj'), (47, 'intCodePos'), (48, 'intCodeInj'), (49, 'intCodeCast'), (50, 'intCodeNatPos'), (51, 'intToPosCast'), (52, 'intToPosInj'), (53, 'exercise18_5')]:
+    example = expected[481+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics18, lemma
+assert len(list((root/'Game/Levels/CardinalityBijections').glob('L*.lean'))) == 53
+assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/CardinalityBijections').glob('L*.lean'))
+assert 'import Mathlib' not in topics18
+assert 'Function.Embedding.schroeder_bernstein' not in topics18
+# World 18: make the domain of projections explicit across distinct subtypes.
+for level_file, old_projection in [('L33_HalfToClosed.lean', 'Subtype.val'), ('L42_FinInclude.lean', 'Fin.val')]:
+    code = (root/'Game/Levels/CardinalityBijections'/level_file).read_text(encoding='utf-8')
+    assert f'  exact congrArg {old_projection} hab\n' not in code, (level_file, 'specify the output type of the inclusion map in congrArg')
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')
