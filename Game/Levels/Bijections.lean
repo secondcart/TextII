@@ -34,4 +34,4 @@ import Game.Levels.Bijections.L32_SquareInverseExists
 World "Bijections"
 Title "単射・全射・全単射"
 Introduction "第14回：単射と全射の定義、反例、逆写像の存在と一意性を学びます。"
-Conclusion "第14回をクリアしました。次のテーマは像と逆像です（この版には未収録）。"
+Conclusion "第14回をクリアしました。次は第15回「像と逆像」に進みましょう。"

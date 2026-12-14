@@ -12,6 +12,7 @@ import Game.Topics.EquivalenceRelations
 import Game.Topics.OrderRelations
 import Game.Topics.Maps
 import Game.Topics.Bijections
+import Game.Topics.ImagesPreimages
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -2778,3 +2779,393 @@ example : Function.Bijective TextII.squareOnNonneg := by
 example : ∃ g : TextII.NonnegReal → TextII.NonnegReal, g ∘ TextII.squareOnNonneg = id ∧ TextII.squareOnNonneg ∘ g = id := by
   apply (TextII.bijectiveIffInverse TextII.squareOnNonneg).mp
   exact TextII.squareOnNonnegBijective
+
+open Set
+
+-- 第15回 1. 像の所属条件
+example {α β : Type*} (f : α → β) (S : Set α) (y : β) : y ∈ f '' S ↔ ∃ x ∈ S, f x = y := by
+  rfl
+
+-- 第15回 2. 像への所属を証明する
+example {α β : Type*} (f : α → β) (S : Set α) (x : α) (hx : x ∈ S) : f x ∈ f '' S := by
+  change ∃ a ∈ S, f a = f x
+  refine ⟨x, ?_, ?_⟩
+  exact hx
+  rfl
+
+-- 第15回 3. 逆像の所属条件
+example {α β : Type*} (f : α → β) (T : Set β) (x : α) : x ∈ f ⁻¹' T ↔ f x ∈ T := by
+  rfl
+
+-- 第15回 4. 逆像への所属を証明する
+example {α β : Type*} (f : α → β) (T : Set β) (x : α) (hx : f x ∈ T) : x ∈ f ⁻¹' T := by
+  change f x ∈ T
+  exact hx
+
+-- 第15回 5. 逆写像による像と逆像
+example {α β : Type*} (f : α → β) (g : β → α) (hl : Function.LeftInverse g f) (hr : Function.RightInverse g f) (T : Set β) : f ⁻¹' T = g '' T := by
+  apply Set.ext
+  intro x
+  change f x ∈ T ↔ ∃ y ∈ T, g y = x
+  constructor
+  intro hx
+  refine ⟨f x, hx, ?_⟩
+  exact hl x
+  intro h
+  rcases h with ⟨y, hy, hgy⟩
+  rw [← hgy, hr y]
+  exact hy
+
+-- 第15回 6. 準備：非負の二数の積
+example (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
+  exact mul_nonneg ha hb
+
+-- 第15回 7. 準備：平方の上界から下側の境界
+example (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : -r ≤ x := by
+  by_contra hn
+  have hlt : x < -r := lt_of_not_ge hn
+  have h1 : 0 < -r - x := by linarith
+  have h2 : 0 < r - x := by linarith
+  have hp : 0 < (-r - x) * (r - x) := mul_pos h1 h2
+  nlinarith only [h, hp]
+
+-- 第15回 8. 準備：平方の上界から上側の境界
+example (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : x ≤ r := by
+  by_contra hn
+  have hlt : r < x := lt_of_not_ge hn
+  have h1 : 0 < x - r := by linarith
+  have h2 : 0 < x + r := by linarith
+  have hp : 0 < (x - r) * (x + r) := mul_pos h1 h2
+  nlinarith only [h, hp]
+
+-- 第15回 9. 平方の上界と区間の同値
+example (x r : ℝ) (hr : 0 ≤ r) : x ^ 2 ≤ r ^ 2 ↔ -r ≤ x ∧ x ≤ r := by
+  constructor
+  intro h
+  constructor
+  exact TextII.sqLeLower x r hr h
+  exact TextII.sqLeUpper x r hr h
+  intro h
+  rcases h with ⟨hl, hu⟩
+  have h1 : 0 ≤ x + r := by linarith
+  have h2 : 0 ≤ r - x := by linarith
+  have hp : 0 ≤ (x + r) * (r - x) := mul_nonneg h1 h2
+  nlinarith only [hp]
+
+-- 第15回 10. 平方の下界と二つの範囲の同値
+example (x r : ℝ) (hr : 0 ≤ r) : r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x := by
+  constructor
+  intro h
+  by_cases hl : x ≤ -r
+  exact Or.inl hl
+  right
+  by_contra hu
+  have hl' : -r < x := lt_of_not_ge hl
+  have hu' : x < r := lt_of_not_ge hu
+  have h1 : 0 < x + r := by linarith
+  have h2 : 0 < r - x := by linarith
+  have hp : 0 < (x + r) * (r - x) := mul_pos h1 h2
+  nlinarith only [h, hp]
+  intro h
+  rcases h with hl | hu
+  have h1 : 0 ≤ -r - x := by linarith
+  have h2 : 0 ≤ r - x := by linarith
+  have hp : 0 ≤ (-r - x) * (r - x) := mul_nonneg h1 h2
+  nlinarith only [hp]
+  have h1 : 0 ≤ x - r := by linarith
+  have h2 : 0 ≤ x + r := by linarith
+  have hp : 0 ≤ (x - r) * (x + r) := mul_nonneg h1 h2
+  nlinarith only [hp]
+
+-- 第15回 11. 準備：半径2の上界
+example (x : ℝ) : x ^ 2 ≤ 4 ↔ -2 ≤ x ∧ x ≤ 2 := by
+  have h := TextII.sqLeBound x 2 (by norm_num)
+  norm_num at h
+  exact h
+
+-- 第15回 12. 準備：半径1の下界
+example (x : ℝ) : 1 ≤ x ^ 2 ↔ x ≤ -1 ∨ 1 ≤ x := by
+  have h := TextII.boundLeSq x 1 (by norm_num)
+  have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
+  rw [hone] at h
+  exact h
+
+-- 第15回 13. 区間の像：負の平方根を選ぶ一般形
+example (r s : ℝ) (hr : 0 ≤ r) (hs : 0 ≤ s) (hsr : s ≤ r) : TextII.squareMap '' Set.Icc (-r) s = Set.Icc 0 (r ^ 2) := by
+  apply Set.ext
+  intro y
+  change (∃ x : ℝ, (-r ≤ x ∧ x ≤ s) ∧ x ^ 2 = y) ↔ (0 ≤ y ∧ y ≤ r ^ 2)
+  constructor
+  intro h
+  rcases h with ⟨x, ⟨hl, hu⟩, heq⟩
+  have hur : x ≤ r := by linarith
+  have hb : x ^ 2 ≤ r ^ 2 := (TextII.sqLeBound x r hr).mpr ⟨hl, hur⟩
+  have hn : 0 ≤ x ^ 2 := sq_nonneg x
+  constructor
+  nlinarith only [hn, heq]
+  nlinarith only [hb, heq]
+  intro h
+  rcases h with ⟨hy0, hyr⟩
+  have hroot : 0 ≤ Real.sqrt y := Real.sqrt_nonneg y
+  have hsq : (Real.sqrt y) ^ 2 = y := Real.sq_sqrt hy0
+  have hb : (-Real.sqrt y) ^ 2 ≤ r ^ 2 := by nlinarith only [hsq, hyr]
+  have hx := (TextII.sqLeBound (-Real.sqrt y) r hr).mp hb
+  refine ⟨-Real.sqrt y, ⟨hx.1, ?_⟩, ?_⟩
+  linarith only [hroot, hs]
+  nlinarith only [hsq]
+
+-- 第15回 14. 例15.1：区間 [-2,1] の像
+example : TextII.squareMap '' Set.Icc (-2 : ℝ) 1 = Set.Icc 0 4 := by
+  have h := TextII.squareImageInterval 2 1 (by norm_num) (by norm_num) (by norm_num)
+  norm_num at h
+  exact h
+
+-- 第15回 15. 例15.1：区間 [1,4] の逆像
+example : TextII.squareMap ⁻¹' Set.Icc (1 : ℝ) 4 = Set.Icc (-2 : ℝ) (-1) ∪ Set.Icc 1 2 := by
+  apply Set.ext
+  intro x
+  change (1 ≤ x ^ 2 ∧ x ^ 2 ≤ 4) ↔ (-2 ≤ x ∧ x ≤ -1) ∨ (1 ≤ x ∧ x ≤ 2)
+  rw [TextII.oneLeSq x, TextII.sqLeTwo x]
+  constructor
+  intro h
+  rcases h with ⟨h, hl, hu⟩
+  rcases h with hn | hp
+  exact Or.inl ⟨hl, hn⟩
+  exact Or.inr ⟨hp, hu⟩
+  intro h
+  rcases h with ⟨hl, hu⟩ | ⟨hl, hu⟩
+  refine ⟨Or.inl hu, hl, ?_⟩
+  linarith
+  refine ⟨Or.inr hl, ?_, hu⟩
+  linarith
+
+-- 第15回 16. 負の区間の逆像は空集合
+example : TextII.squareMap ⁻¹' Set.Icc (-4 : ℝ) (-1) = ∅ := by
+  apply Set.ext
+  intro x
+  change (-4 ≤ x ^ 2 ∧ x ^ 2 ≤ -1) ↔ False
+  constructor
+  intro h
+  linarith [h.2, sq_nonneg x]
+  intro h
+  exact False.elim h
+
+-- 第15回 17. 一点集合の逆像は二点になる
+example : TextII.squareMap ⁻¹' ({4} : Set ℝ) = ({-2, 2} : Set ℝ) := by
+  apply Set.ext
+  intro x
+  change x ^ 2 = 4 ↔ x ∈ ({-2, 2} : Set ℝ)
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  constructor
+  intro h
+  have h1 : x ^ 2 ≤ 4 := by nlinarith only [h]
+  have hb := (TextII.sqLeTwo x).mp h1
+  have h2 : (2 : ℝ) ^ 2 ≤ x ^ 2 := by nlinarith only [h]
+  have hc := (TextII.boundLeSq x 2 (by norm_num)).mp h2
+  rcases hc with hn | hp
+  left
+  linarith only [hb.1, hn]
+  right
+  linarith only [hb.2, hp]
+  intro h
+  rcases h with hn | hp
+  subst x
+  norm_num
+  subst x
+  norm_num
+
+-- 第15回 18. 命題15.2：和集合の逆像
+example {α β : Type*} (f : α → β) (C D : Set β) : f ⁻¹' (C ∪ D) = (f ⁻¹' C) ∪ (f ⁻¹' D) := by
+  apply Set.ext
+  intro x
+  change (f x ∈ C ∨ f x ∈ D) ↔ (f x ∈ C ∨ f x ∈ D)
+  rfl
+
+-- 第15回 19. 命題15.2：共通部分の逆像
+example {α β : Type*} (f : α → β) (C D : Set β) : f ⁻¹' (C ∩ D) = (f ⁻¹' C) ∩ (f ⁻¹' D) := by
+  apply Set.ext
+  intro x
+  change (f x ∈ C ∧ f x ∈ D) ↔ (f x ∈ C ∧ f x ∈ D)
+  rfl
+
+-- 第15回 20. 命題15.2：補集合の逆像
+example {α β : Type*} (f : α → β) (C : Set β) : f ⁻¹' Cᶜ = (f ⁻¹' C)ᶜ := by
+  apply Set.ext
+  intro x
+  change (¬ f x ∈ C) ↔ (¬ f x ∈ C)
+  rfl
+
+-- 第15回 21. 補足：差集合の逆像
+example {α β : Type*} (f : α → β) (C D : Set β) : f ⁻¹' (C \ D) = (f ⁻¹' C) \ (f ⁻¹' D) := by
+  apply Set.ext
+  intro x
+  change (f x ∈ C ∧ f x ∉ D) ↔ (f x ∈ C ∧ f x ∉ D)
+  rfl
+
+-- 第15回 22. 像と和集合
+example {α β : Type*} (f : α → β) (S T : Set α) : f '' (S ∪ T) = f '' S ∪ f '' T := by
+  apply Set.ext
+  intro y
+  change (∃ x, (x ∈ S ∨ x ∈ T) ∧ f x = y) ↔ (∃ s ∈ S, f s = y) ∨ (∃ t ∈ T, f t = y)
+  constructor
+  intro h
+  rcases h with ⟨x, hx, heq⟩
+  rcases hx with hs | ht
+  left
+  exact ⟨x, hs, heq⟩
+  right
+  exact ⟨x, ht, heq⟩
+  intro h
+  rcases h with ⟨s, hs, heq⟩ | ⟨t, ht, heq⟩
+  exact ⟨s, Or.inl hs, heq⟩
+  exact ⟨t, Or.inr ht, heq⟩
+
+-- 第15回 23. 像と共通部分：常に成立する包含
+example {α β : Type*} (f : α → β) (S T : Set α) : f '' (S ∩ T) ⊆ f '' S ∩ f '' T := by
+  intro y hy
+  rcases hy with ⟨x, hx, heq⟩
+  constructor
+  exact ⟨x, hx.1, heq⟩
+  exact ⟨x, hx.2, heq⟩
+
+-- 第15回 24. 単射なら共通部分の像で等号
+example {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set α) : f '' (S ∩ T) = f '' S ∩ f '' T := by
+  apply Set.Subset.antisymm
+  exact TextII.imageInterSubset f S T
+  intro y hy
+  rcases hy with ⟨⟨s, hs, hsy⟩, ⟨t, ht, hty⟩⟩
+  have heq : f s = f t := hsy.trans hty.symm
+  have hst : s = t := hf heq
+  subst t
+  exact ⟨s, ⟨hs, ht⟩, hsy⟩
+
+-- 第15回 25. 反例の準備：-1 の像に 1 が属する
+example : (1 : ℝ) ∈ TextII.squareMap '' ({-1} : Set ℝ) := by
+  refine ⟨-1, ?_, ?_⟩
+  rfl
+  change (-1 : ℝ) ^ 2 = 1
+  norm_num
+
+-- 第15回 26. 反例の準備：1 の像に 1 が属する
+example : (1 : ℝ) ∈ TextII.squareMap '' ({1} : Set ℝ) := by
+  refine ⟨1, ?_, ?_⟩
+  rfl
+  change (1 : ℝ) ^ 2 = 1
+  norm_num
+
+-- 第15回 27. 例15.3：共通部分の像の反例
+example : TextII.squareMap '' (({-1} : Set ℝ) ∩ {1}) ≠ TextII.squareMap '' ({-1} : Set ℝ) ∩ TextII.squareMap '' ({1} : Set ℝ) := by
+  intro h
+  have hy : (1 : ℝ) ∈ TextII.squareMap '' ({-1} : Set ℝ) ∩ TextII.squareMap '' ({1} : Set ℝ) := ⟨TextII.squareImageMinusOne, TextII.squareImageOne⟩
+  rw [← h] at hy
+  rcases hy with ⟨x, hx, heq⟩
+  have h1 : x = -1 := Set.mem_singleton_iff.mp hx.1
+  have h2 : x = 1 := Set.mem_singleton_iff.mp hx.2
+  linarith
+
+-- 第15回 28. 演習15.4-A：像の逆像への包含
+example {α β : Type*} (f : α → β) (S : Set α) : S ⊆ f ⁻¹' (f '' S) := by
+  intro x hx
+  change f x ∈ f '' S
+  exact TextII.imageIntro f S x hx
+
+-- 第15回 29. 演習15.4-B：等号が成立しない例
+example : TextII.squareMap ⁻¹' (TextII.squareMap '' ({1} : Set ℝ)) ≠ ({1} : Set ℝ) := by
+  intro h
+  have hx : (-1 : ℝ) ∈ TextII.squareMap ⁻¹' (TextII.squareMap '' ({1} : Set ℝ)) := ⟨1, rfl, TextII.squareEqualValues⟩
+  rw [h] at hx
+  have hbad : (-1 : ℝ) = 1 := Set.mem_singleton_iff.mp hx
+  norm_num at hbad
+
+-- 第15回 30. 単射なら像の逆像は元の集合
+example {α β : Type*} (f : α → β) (hf : Function.Injective f) (S : Set α) : f ⁻¹' (f '' S) = S := by
+  apply Set.Subset.antisymm
+  intro x hx
+  change f x ∈ f '' S at hx
+  rcases hx with ⟨s, hs, heq⟩
+  have he : s = x := hf heq
+  rw [← he]
+  exact hs
+  exact TextII.subsetPreimageImage f S
+
+-- 第15回 31. すべての像の逆像の等号から単射性
+example {α β : Type*} (f : α → β) (h : ∀ S : Set α, f ⁻¹' (f '' S) = S) : Function.Injective f := by
+  intro a b hab
+  have hb : b ∈ f ⁻¹' (f '' ({a} : Set α)) := ⟨a, rfl, hab⟩
+  rw [h {a}] at hb
+  exact (Set.mem_singleton_iff.mp hb).symm
+
+-- 第15回 32. 演習15.5-A：逆像の像からの包含
+example {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) ⊆ T := by
+  intro y hy
+  rcases hy with ⟨x, hx, heq⟩
+  change f x ∈ T at hx
+  rw [heq] at hx
+  exact hx
+
+-- 第15回 33. 演習15.5-B：区間 [-1,1] の逆像
+example : TextII.squareMap ⁻¹' Set.Icc (-1 : ℝ) 1 = Set.Icc (-1 : ℝ) 1 := by
+  apply Set.ext
+  intro x
+  change (-1 ≤ x ^ 2 ∧ x ^ 2 ≤ 1) ↔ (-1 ≤ x ∧ x ≤ 1)
+  have hb := TextII.sqLeBound x 1 (by norm_num)
+  have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
+  rw [hone] at hb
+  constructor
+  intro h
+  exact hb.mp h.2
+  intro h
+  constructor
+  linarith [sq_nonneg x]
+  exact hb.mpr h
+
+-- 第15回 34. 演習15.5-C：区間 [-1,1] の像
+example : TextII.squareMap '' Set.Icc (-1 : ℝ) 1 = Set.Icc 0 1 := by
+  have h := TextII.squareImageInterval 1 1 (by norm_num) (by norm_num) (by norm_num)
+  norm_num at h
+  exact h
+
+-- 第15回 35. 演習15.5-D：逆像の像の反例
+example : TextII.squareMap '' (TextII.squareMap ⁻¹' Set.Icc (-1 : ℝ) 1) ≠ Set.Icc (-1 : ℝ) 1 := by
+  rw [TextII.squarePreimageUnit, TextII.squareImageUnit]
+  intro h
+  have hx : (-1 : ℝ) ∈ Set.Icc (-1 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
+  rw [← h] at hx
+  change 0 ≤ (-1 : ℝ) ∧ (-1 : ℝ) ≤ 1 at hx
+  linarith only [hx.1]
+
+-- 第15回 36. 全射なら逆像の像は元の集合
+example {α β : Type*} (f : α → β) (hf : Function.Surjective f) (T : Set β) : f '' (f ⁻¹' T) = T := by
+  apply Set.Subset.antisymm
+  exact TextII.imagePreimageSubset f T
+  intro y hy
+  rcases hf y with ⟨x, heq⟩
+  refine ⟨x, ?_, heq⟩
+  change f x ∈ T
+  rw [heq]
+  exact hy
+
+-- 第15回 37. 補足：逆像の像は値域との共通部分
+example {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) = T ∩ Set.range f := by
+  apply Set.ext
+  intro y
+  constructor
+  intro h
+  rcases h with ⟨x, hx, heq⟩
+  constructor
+  change f x ∈ T at hx
+  rw [← heq]
+  exact hx
+  exact ⟨x, heq⟩
+  intro h
+  rcases h with ⟨hy, ⟨x, heq⟩⟩
+  refine ⟨x, ?_, heq⟩
+  change f x ∈ T
+  rw [heq]
+  exact hy
+
+-- 第15回 38. 総仕上げ：全単射なら二つの操作で元に戻る
+example {α β : Type*} (f : α → β) (hf : Function.Bijective f) (S : Set α) (T : Set β) : f ⁻¹' (f '' S) = S ∧ f '' (f ⁻¹' T) = T := by
+  constructor
+  exact TextII.preimageImageOfInjective f hf.1 S
+  exact TextII.imagePreimageOfSurjective f hf.2 T
