@@ -14,6 +14,7 @@ import Game.Topics.Maps
 import Game.Topics.Bijections
 import Game.Topics.ImagesPreimages
 import Game.Topics.CompositionQuotients
+import Game.Topics.FiniteInfinite
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -3389,3 +3390,272 @@ example {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToR
   constructor
   exact TextII.quotientToRangeInjective f
   exact TextII.quotientToRangeSurjective f
+
+-- 第17回 1. Fin n の元に含まれる範囲の証明
+example (n : ℕ) (i : Fin n) : i.val < n := by
+  exact i.isLt
+
+-- 第17回 2. Fin 0 に元は存在しない
+example : ¬ Nonempty (Fin 0) := by
+  intro h
+  rcases h with ⟨i⟩
+  have hi : i.val < 0 := i.isLt
+  omega
+
+-- 第17回 3. Fin n は有限型
+example (n : ℕ) : Finite (Fin n) := by
+  infer_instance
+
+-- 第17回 4. Fin n の要素数
+example (n : ℕ) : Fintype.card (Fin n) = n := by
+  simp only [Fintype.card_fin]
+
+-- 第17回 5. 有限性から番号付けを得る
+example {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
+  letI : Fintype α := Fintype.ofFinite α
+  refine ⟨Fintype.card α, ?_⟩
+  exact ⟨Fintype.equivFin α⟩
+
+-- 第17回 6. 対応する元を除く：順方向の値
+example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : e x.val ≠ e p := by
+  intro h
+  exact x.property (e.injective h)
+
+-- 第17回 7. 対応する元を除く：逆方向の値
+example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : e.symm y.val ≠ p := by
+  intro h
+  have heq : e (e.symm y.val) = e p := congrArg (fun x : α => e x) h
+  rw [e.apply_symm_apply] at heq
+  exact y.property heq
+
+-- 第17回 8. 対応する元を除く：全単射の構成
+example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : (TextII.removePair e p x).val = e x.val := by
+  rfl
+
+-- 第17回 9. 対応する元を除く：左逆写像
+example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : (TextII.removePair e p).symm (TextII.removePair e p x) = x := by
+  apply Subtype.ext
+  exact e.symm_apply_apply x.val
+
+-- 第17回 10. 対応する元を除く：右逆写像
+example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : TextII.removePair e p ((TextII.removePair e p).symm y) = y := by
+  apply Subtype.ext
+  exact e.apply_symm_apply y.val
+
+-- 第17回 11. 番号を一つ除いて詰め直す
+example (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x ≠ p}) := by
+  exact ⟨finSuccAboveEquiv p⟩
+
+-- 第17回 12. 帰納法の準備：一つ小さい全単射
+example (m n : ℕ) (e : Fin (m + 1) ≃ Fin (n + 1)) : Nonempty (Fin m ≃ Fin n) := by
+  exact ⟨TextII.smallerFinEquiv m n e⟩
+
+-- 第17回 13. 命題17.2：帰納法の基底段階
+example : ∀ n : ℕ, (Fin 0 ≃ Fin n) → 0 = n := by
+  intro n e
+  cases n
+  rfl
+  exact Fin.elim0 (e.symm 0)
+
+-- 第17回 14. 命題17.2：両方が後続の場合
+example (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (m + 1) ≃ Fin (n + 1)) : m + 1 = n + 1 := by
+  have h : m = n := ih n (TextII.smallerFinEquiv m n e)
+  exact congrArg Nat.succ h
+
+-- 第17回 15. 命題17.2：帰納段階
+example (m : ℕ) (ih : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n) : ∀ n : ℕ, (Fin (m + 1) ≃ Fin n) → m + 1 = n := by
+  intro n e
+  cases n
+  exact Fin.elim0 (e 0)
+  exact TextII.finSizeSuccSucc m _ ih e
+
+-- 第17回 16. 命題17.2：要素数の一意性
+example (m : ℕ) : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n := by
+  exact Nat.rec (motive := fun k => ∀ n : ℕ, (Fin k ≃ Fin n) → k = n) TextII.finSizeZero TextII.finSizeStep m
+
+-- 第17回 17. 二つの番号付けの個数は等しい
+example {α : Type*} (m n : ℕ) (u : Fin m ≃ α) (v : Fin n ≃ α) : m = n := by
+  exact TextII.finEquivSize m n (u.trans v.symm)
+
+-- 第17回 18. 既存定理による要素数の一致
+example {α β : Type*} [Fintype α] [Fintype β] (e : α ≃ β) : Fintype.card α = Fintype.card β := by
+  exact Fintype.card_congr e
+
+-- 第17回 19. 部分集合の包含写像は単射
+example {α : Type*} (S : Set α) : Function.Injective (TextII.inclusion S) := by
+  intro x y h
+  apply Subtype.ext
+  exact h
+
+-- 第17回 20. 命題17.4：有限集合の部分集合は有限
+example {α : Type*} [Finite α] (S : Set α) : Finite S := by
+  exact Finite.of_injective (TextII.inclusion S) (TextII.inclusionInjective S)
+
+-- 第17回 21. 部分集合の要素数は元の集合以下
+example {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ Fintype.card α := by
+  exact Fintype.card_le_of_injective (TextII.inclusion S) (TextII.inclusionInjective S)
+
+-- 第17回 22. 真部分集合の包含写像は全射でない
+example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjective (TextII.inclusion S) := by
+  intro hs
+  apply hS
+  apply Set.ext
+  intro x
+  constructor
+  intro hx
+  change True
+  exact True.intro
+  intro hx
+  rcases hs x with ⟨y, hy⟩
+  change y.val = x at hy
+  rw [← hy]
+  exact y.property
+
+-- 第17回 23. 真部分集合の要素数は真に小さい
+example {α : Type*} [Fintype α] (S : Set α) [Fintype S] (hS : S ≠ Set.univ) : Fintype.card S < Fintype.card α := by
+  exact Fintype.card_lt_of_injective_not_surjective (TextII.inclusion S) (TextII.inclusionInjective S) (TextII.inclusionNotSurj S hS)
+
+-- 第17回 24. 補題17.3：番号の部分集合の番号付け
+example (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ m ≤ n ∧ (T ≠ Set.univ → m < n) := by
+  letI : Finite T := TextII.subsetFinite T
+  letI : Fintype T := Fintype.ofFinite T
+  refine ⟨Fintype.card T, ⟨(Fintype.equivFin T).symm⟩, ?_, ?_⟩
+  have hle := TextII.subsetCardLe T
+  simp only [Fintype.card_fin] at hle
+  exact hle
+  intro hT
+  have hlt := TextII.subsetCardLt T hT
+  simp only [Fintype.card_fin] at hlt
+  exact hlt
+
+-- 第17回 25. 終域を像に変更した写像は全射
+example {α β : Type*} (f : α → β) : Function.Surjective (TextII.toRange f) := by
+  intro y
+  rcases y.property with ⟨a, ha⟩
+  refine ⟨a, ?_⟩
+  apply Subtype.ext
+  exact ha
+
+-- 第17回 26. 命題17.5：有限集合の像は有限
+example {α β : Type*} [Finite α] (f : α → β) : Finite (Set.range f) := by
+  exact Finite.of_surjective (TextII.toRange f) (TextII.toRangeSurjective f)
+
+-- 第17回 27. 命題17.6：有限集合は真部分集合と全単射にならない
+example {α : Type*} [Finite α] (S : Set α) (hS : S ≠ Set.univ) : ¬ Nonempty (α ≃ S) := by
+  intro h
+  rcases h with ⟨e⟩
+  letI : Fintype α := Fintype.ofFinite α
+  letI : Finite S := TextII.subsetFinite S
+  letI : Fintype S := Fintype.ofFinite S
+  have hlt := TextII.subsetCardLt S hS
+  have heq := Fintype.card_congr e
+  omega
+
+-- 第17回 28. 正の自然数を二倍する
+example (n : TextII.PosNat) : (TextII.doublePos n).val = 2 * n.val := by
+  rfl
+
+-- 第17回 29. 終域を正の偶数全体に変更する
+example (n : TextII.PosNat) : (TextII.doubleToEvens n).val.val = 2 * n.val := by
+  rfl
+
+-- 第17回 30. 例17.7：正の偶数への写像は単射
+example : Function.Injective TextII.doubleToEvens := by
+  intro a b hab
+  have heq : 2 * a.val = 2 * b.val := congrArg (fun y : TextII.positiveEvens => y.val.val) hab
+  apply Subtype.ext
+  change a.val = b.val
+  omega
+
+-- 第17回 31. 例17.7：正の偶数への写像は全射
+example : Function.Surjective TextII.doubleToEvens := by
+  intro y
+  rcases y.property with ⟨n, hn⟩
+  refine ⟨n, ?_⟩
+  apply Subtype.ext
+  apply Subtype.ext
+  change 2 * n.val = y.val.val
+  exact hn.symm
+
+-- 第17回 32. 例17.7：正の自然数と正の偶数の全単射
+example : Function.Bijective TextII.doubleToEvens := by
+  constructor
+  exact TextII.doubleEvensInjective
+  exact TextII.doubleEvensSurjective
+
+-- 第17回 33. 1 は正の偶数に属さない
+example : TextII.posOne ∉ TextII.positiveEvens := by
+  intro h
+  rcases h with ⟨n, hn⟩
+  change 1 = 2 * n.val at hn
+  omega
+
+-- 第17回 34. 正の偶数全体は真部分集合
+example : TextII.positiveEvens ≠ Set.univ := by
+  intro h
+  apply TextII.oneNotPositiveEven
+  rw [h]
+  exact Set.mem_univ TextII.posOne
+
+-- 第17回 35. Dedekind無限なら無限
+example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinite α := by
+  exact Infinite.of_injective_to_set hS e.injective
+
+-- 第17回 36. 正の自然数全体は無限である
+example : Infinite TextII.PosNat := by
+  exact Infinite.of_injective_to_set TextII.evensProper TextII.doubleToEvensBijective.1
+
+-- 第17回 37. 演習17.8-A：三元集合と二元集合
+example : ¬ Nonempty (Fin 3 ≃ Fin 2) := by
+  intro h
+  rcases h with ⟨e⟩
+  have heq : (3 : ℕ) = 2 := TextII.finEquivSize 3 2 e
+  norm_num at heq
+
+-- 第17回 38. 演習17.8-B：任意の相異なる三元の要素数
+example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).card = 3 ∧ ({a, b} : Finset α).card = 2 := by
+  constructor
+  exact Finset.card_triple_eq_three_iff.mpr ⟨hab, hac, hbc⟩
+  exact Finset.card_pair_eq_two_iff.mpr hab
+
+-- 第17回 39. 演習17.8-B：三元集合と二元集合の間に全単射はない
+example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ¬ Nonempty (↥({a, b, c} : Finset α) ≃ ↥({a, b} : Finset α)) := by
+  intro h
+  rcases h with ⟨e⟩
+  have heq := Fintype.card_congr e
+  simp only [Fintype.card_coe] at heq
+  have hc := TextII.triplePairCards a b c hab hac hbc
+  rcases hc with ⟨h3, h2⟩
+  omega
+
+-- 第17回 40. 演習17.9準備：像へ制限しても単射
+example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Function.Injective (TextII.toRange f) := by
+  intro a b hab
+  apply hf
+  exact congrArg (fun y : Set.range f => y.val) hab
+
+-- 第17回 41. 演習17.9準備：像への全単射を作る
+example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty (α ≃ Set.range f) := by
+  have hb : Function.Bijective (TextII.toRange f) := ⟨TextII.toRangeInjective f hf, TextII.toRangeSurjective f⟩
+  exact ⟨Equiv.ofBijective (TextII.toRange f) hb⟩
+
+-- 第17回 42. 演習17.9：有限集合上の単射は全射
+example {α : Type*} [Finite α] (f : α → α) (hf : Function.Injective f) : Function.Surjective f := by
+  apply (TextII.surjIffRangeUniv f).mpr
+  by_contra hn
+  exact TextII.noEquivProper (Set.range f) hn (TextII.toRangeEquiv f hf)
+
+-- 第17回 43. 演習17.9：Fin n への適用
+example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.Surjective f := by
+  exact TextII.finiteSelfSurjective f hf
+
+-- 第17回 44. 補充：自然数の後続写像は単射
+example : Function.Injective Nat.succ := by
+  intro a b hab
+  omega
+
+-- 第17回 45. 総仕上げ：自然数の後続写像は全射でない
+example : ¬ Function.Surjective Nat.succ := by
+  intro h
+  rcases h 0 with ⟨a, ha⟩
+  omega

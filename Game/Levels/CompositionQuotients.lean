@@ -36,4 +36,4 @@ import Game.Levels.CompositionQuotients.L34_QuotientRangeBij
 World "CompositionQuotients"
 Title "合成と単射・全射"
 Introduction "第16回：合成の単射性・全射性、商写像、代表元によらない写像の構成を学びます。"
-Conclusion "第16回をクリアしました。次のテーマは有限集合と無限集合です（この版には未収録）。"
+Conclusion "第16回をクリアしました。次は第17回「有限集合と無限集合」に進みましょう。"

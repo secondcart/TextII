@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -22,6 +22,7 @@ assert 'Dependency OrderRelations → Maps' in root_text
 assert 'Dependency Maps → Bijections' in root_text
 assert 'Dependency Bijections → ImagesPreimages' in root_text
 assert 'Dependency ImagesPreimages → CompositionQuotients' in root_text
+assert 'Dependency CompositionQuotients → FiniteInfinite' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -31,10 +32,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [*registered.values(), *new_names.values()] for n in group}
 hints = 0
@@ -77,7 +78,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -197,5 +198,15 @@ for i, lemma in [(2, 'compInjective'), (3, 'compSurjective'), (4, 'compBijective
 assert len(list((root/'Game/Levels/CompositionQuotients').glob('L*.lean'))) == 34
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/CompositionQuotients').glob('L*.lean'))
 assert 'import Mathlib' not in topics16
+topics17 = (root/'Game/Topics/FiniteInfinite.lean').read_text(encoding='utf-8')
+for i, lemma in [(6, 'removeForward'), (7, 'removeBackward'), (13, 'finSizeZero'), (14, 'finSizeSuccSucc'), (15, 'finSizeStep'), (16, 'finEquivSize'), (17, 'numberingUnique'), (19, 'inclusionInjective'), (20, 'subsetFinite'), (21, 'subsetCardLe'), (22, 'inclusionNotSurj'), (23, 'subsetCardLt'), (24, 'finSubsetNumbering'), (25, 'toRangeSurjective'), (26, 'rangeFinite'), (27, 'noEquivProper'), (30, 'doubleEvensInjective'), (31, 'doubleEvensSurjective'), (32, 'doubleToEvensBijective'), (33, 'oneNotPositiveEven'), (34, 'evensProper'), (35, 'dedekindInfinite'), (36, 'posNatInfinite'), (38, 'triplePairCards'), (39, 'triplePairNoEquiv'), (40, 'toRangeInjective'), (41, 'toRangeEquiv'), (42, 'finiteSelfSurjective'), (44, 'succInjective'), (45, 'succNotSurjective')]:
+    example = expected[436+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics17, lemma
+assert len(list((root/'Game/Levels/FiniteInfinite').glob('L*.lean'))) == 45
+assert not re.search(r'^import Mathlib$', topics17, re.M)
+for t in ('letI', 'infer_instance'):
+    for name in worlds[:-1]:
+        for p in (root/'Game/Levels'/name).glob('L*.lean'):
+            assert not re.search(r'^  '+t+r'\b', p.read_text(encoding='utf-8'), re.M), (p,t)
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')

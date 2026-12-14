@@ -1,0 +1,21 @@
+import Game.Topics.FiniteInfinite
+
+World "FiniteInfinite"
+Level 5
+Title "有限性から番号付けを得る"
+
+Introduction "有限であることと列挙データは違います。letI で局所的な型クラスの情報を追加できます。Nonempty (α ≃ β) は全単射が存在するという命題で、α ≃ β は全単射と逆写像を持つ構造の型です。"
+
+/-- 有限性から番号付けを得る。 -/
+Statement {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
+  Hint "有限性から Fintype を作り局所インスタンスとして登録します。"
+  letI : Fintype α := Fintype.ofFinite α
+  Hint "番号の個数として Fintype.card α を選びます。"
+  refine ⟨Fintype.card α, ?_⟩
+  Hint "既存の全単射を Nonempty の証人として与えます。"
+  exact ⟨Fintype.equivFin α⟩
+
+NewTactic «letI»
+NewDefinition Fintype.ofFinite Fintype.equivFin
+
+Conclusion "有限集合の定義に対応する番号付けを得ました。"
