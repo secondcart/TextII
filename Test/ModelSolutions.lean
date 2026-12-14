@@ -13,6 +13,7 @@ import Game.Topics.OrderRelations
 import Game.Topics.Maps
 import Game.Topics.Bijections
 import Game.Topics.ImagesPreimages
+import Game.Topics.CompositionQuotients
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -3169,3 +3170,222 @@ example {α β : Type*} (f : α → β) (hf : Function.Bijective f) (S : Set α)
   constructor
   exact TextII.preimageImageOfInjective f hf.1 S
   exact TextII.imagePreimageOfSurjective f hf.2 T
+
+-- 第16回 1. 合成写像の値の復習
+example {α β γ : Type*} (f : α → β) (g : β → γ) (a : α) : (g ∘ f) a = g (f a) := by
+  rfl
+
+-- 第16回 2. 命題16.1(1)：単射同士の合成
+example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f) := by
+  intro a b hab
+  change g (f a) = g (f b) at hab
+  have hmid : f a = f b := hg hab
+  apply hf
+  exact hmid
+
+-- 第16回 3. 命題16.1(2)：全射同士の合成
+example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Surjective f) (hg : Function.Surjective g) : Function.Surjective (g ∘ f) := by
+  intro c
+  rcases hg c with ⟨b, hb⟩
+  rcases hf b with ⟨a, ha⟩
+  refine ⟨a, ?_⟩
+  change g (f a) = c
+  rw [ha]
+  exact hb
+
+-- 第16回 4. 全単射同士の合成
+example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Bijective f) (hg : Function.Bijective g) : Function.Bijective (g ∘ f) := by
+  constructor
+  exact TextII.compInjective f g hf.1 hg.1
+  exact TextII.compSurjective f g hf.2 hg.2
+
+-- 第16回 5. 命題16.1(3)：合成が単射なら最初が単射
+example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Injective (g ∘ f)) : Function.Injective f := by
+  intro a b hab
+  have hcomp : (g ∘ f) a = (g ∘ f) b := congrArg g hab
+  apply h
+  exact hcomp
+
+-- 第16回 6. 命題16.1(4)：合成が全射なら最後が全射
+example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Surjective (g ∘ f)) : Function.Surjective g := by
+  intro c
+  rcases h c with ⟨a, ha⟩
+  refine ⟨f a, ?_⟩
+  exact ha
+
+-- 第16回 7. 演習16.2：合成が全単射の場合
+example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Bijective (g ∘ f)) : Function.Injective f ∧ Function.Surjective g := by
+  constructor
+  exact TextII.injectiveOfComp f g h.1
+  exact TextII.surjectiveOfComp f g h.2
+
+-- 第16回 8. 中間集合の反例：合成は全単射
+example : Function.Bijective (TextII.twoToOne ∘ TextII.oneToTwo) := by
+  constructor
+  intro a b hab
+  cases a
+  cases b
+  rfl
+  intro c
+  cases c
+  exact ⟨(), rfl⟩
+
+-- 第16回 9. 中間集合の反例：最初は非全射
+example : ¬ Function.Surjective TextII.oneToTwo := by
+  intro h
+  rcases h true with ⟨a, ha⟩
+  change false = true at ha
+  cases ha
+
+-- 第16回 10. 中間集合の反例：最後は非単射
+example : ¬ Function.Injective TextII.twoToOne := by
+  intro h
+  have heq : TextII.twoToOne false = TextII.twoToOne true := rfl
+  have hbad : false = true := h heq
+  cases hbad
+
+-- 第16回 11. 定義16.3：自然な射影
+example {α : Type*} (s : Setoid α) (a : α) : TextII.projection s a = Quotient.mk s a := by
+  rfl
+
+-- 第16回 12. 商写像は常に全射
+example {α : Type*} (s : Setoid α) : Function.Surjective (TextII.projection s) := by
+  intro q
+  refine Quotient.inductionOn q ?_
+  intro a
+  exact ⟨a, rfl⟩
+
+-- 第16回 13. Quotient.lift の計算規則
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : Quotient.lift (s := s) f h (Quotient.mk s a) = f a := by
+  rfl
+
+-- 第16回 14. 商型からの写像：代表元での値
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
+  rfl
+
+-- 第16回 15. 命題16.4：商集合を通る写像の存在
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : f = TextII.descend s f h ∘ TextII.projection s := by
+  funext a
+  rfl
+
+-- 第16回 16. 命題16.4：商集合を通る写像の一意性
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (H : Quotient s → β) (hH : f = H ∘ TextII.projection s) : H = TextII.descend s f h := by
+  funext q
+  rcases TextII.projectionSurjective s q with ⟨a, ha⟩
+  rw [← ha]
+  change H (TextII.projection s a) = f a
+  have hv : f a = H (TextII.projection s a) := congrArg (fun k : α → β => k a) hH
+  exact hv.symm
+
+-- 第16回 17. 命題16.4：写像の一意存在
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : ∃! F : Quotient s → β, f = F ∘ TextII.projection s := by
+  refine ⟨TextII.descend s f h, ?_, ?_⟩
+  exact TextII.factorExist s f h
+  intro H hH
+  exact TextII.factorUniqueness s f h H hH
+
+-- 第16回 18. 商集合を通る写像の全射性
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : Function.Surjective f) : Function.Surjective (TextII.descend s f h) := by
+  apply TextII.surjectiveOfComp (TextII.projection s) (TextII.descend s f h)
+  exact hf
+
+-- 第16回 19. 合同類への商写像
+example (d n : ℤ) : TextII.qmod d n = Quotient.mk (TextII.modSetoid d) n := by
+  rfl
+
+-- 第16回 20. 例16.5：法4の合同なら法2の合同
+example (a b : ℤ) (h : TextII.modRel 4 a b) : TextII.modRel 2 a b := by
+  rcases h with ⟨k, hk⟩
+  unfold TextII.modRel
+  refine ⟨2 * k, ?_⟩
+  rw [hk]
+  ring
+
+-- 第16回 21. 例16.5：法2の商型の等号
+example (a b : ℤ) (h : (TextII.modSetoid 4).r a b) : TextII.qmod 2 a = TextII.qmod 2 b := by
+  apply Quotient.sound
+  change TextII.modRel 2 a b
+  exact TextII.mod4To2Rel a b h
+
+-- 第16回 22. 例16.5：法4から法2への写像
+example (n : ℤ) : TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n := by
+  rfl
+
+-- 第16回 23. 法4から法2への写像は全射
+example : Function.Surjective TextII.mod4To2 := by
+  apply TextII.descendSurjective (TextII.modSetoid 4) (TextII.qmod 2) TextII.mod4To2Respect
+  exact TextII.projectionSurjective (TextII.modSetoid 2)
+
+-- 第16回 24. 反例の準備：法4で0と4は同値
+example : TextII.qmod 4 0 = TextII.qmod 4 4 := by
+  apply Quotient.sound
+  change TextII.modRel 4 0 4
+  refine ⟨-1, ?_⟩
+  norm_num
+
+-- 第16回 25. 反例の準備：法3で0と4は異なる
+example : TextII.qmod 3 0 ≠ TextII.qmod 3 4 := by
+  intro heq
+  have hr : TextII.modRel 3 0 4 := Quotient.exact heq
+  rcases hr with ⟨k, hk⟩
+  omega
+
+-- 第16回 26. 例16.5：指定された法4から法3への写像は存在しない
+example : ¬ ∃ F : TextII.Mod 4 → TextII.Mod 3, ∀ n : ℤ, F (TextII.qmod 4 n) = TextII.qmod 3 n := by
+  intro h
+  rcases h with ⟨F, hF⟩
+  apply TextII.q3ZeroNeFour
+  have heq := congrArg F TextII.q4ZeroEqFour
+  rw [hF 0, hF 4] at heq
+  exact heq
+
+-- 第16回 27. 演習16.6：商写像の単射性の特徴付け
+example {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s) ↔ ∀ a b : α, s.r a b → a = b := by
+  constructor
+  intro hi a b hab
+  apply hi
+  exact Quotient.sound hab
+  intro h a b hab
+  apply h a b
+  exact Quotient.exact hab
+
+-- 第16回 28. 補充：同じ値を取る入力の同値関係
+example {α β : Type*} (f : α → β) (a b : α) : (TextII.fiberSetoid f).r a b ↔ f a = f b := by
+  rfl
+
+-- 第16回 29. 補充：終域を像に変更する
+example {α β : Type*} (f : α → β) (a : α) : (TextII.toRange f a).val = f a := by
+  rfl
+
+-- 第16回 30. 補充：像への写像は代表元によらない
+example {α β : Type*} (f : α → β) (a b : α) (h : (TextII.fiberSetoid f).r a b) : TextII.toRange f a = TextII.toRange f b := by
+  apply Subtype.ext
+  exact h
+
+-- 第16回 31. 補充：商型から像への写像の値
+example {α β : Type*} (f : α → β) (a : α) : TextII.quotientToRange f (TextII.projection (TextII.fiberSetoid f) a) = TextII.toRange f a := by
+  rfl
+
+-- 第16回 32. 補充：商型から像への写像は単射
+example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
+  intro q r hqr
+  rcases TextII.projectionSurjective (TextII.fiberSetoid f) q with ⟨a, ha⟩
+  rcases TextII.projectionSurjective (TextII.fiberSetoid f) r with ⟨b, hb⟩
+  rw [← ha, ← hb] at hqr
+  rw [← ha, ← hb]
+  have heq : f a = f b := congrArg (fun y : Set.range f => y.val) hqr
+  exact Quotient.sound heq
+
+-- 第16回 33. 補充：商型から像への写像は全射
+example {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientToRange f) := by
+  intro y
+  rcases y.property with ⟨a, ha⟩
+  refine ⟨TextII.projection (TextII.fiberSetoid f) a, ?_⟩
+  apply Subtype.ext
+  exact ha
+
+-- 第16回 34. 総仕上げ：商集合と像の間の全単射
+example {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToRange f) := by
+  constructor
+  exact TextII.quotientToRangeInjective f
+  exact TextII.quotientToRangeSurjective f

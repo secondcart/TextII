@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -21,6 +21,7 @@ assert 'Dependency EquivalenceRelations → OrderRelations' in root_text
 assert 'Dependency OrderRelations → Maps' in root_text
 assert 'Dependency Maps → Bijections' in root_text
 assert 'Dependency Bijections → ImagesPreimages' in root_text
+assert 'Dependency ImagesPreimages → CompositionQuotients' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -30,10 +31,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [*registered.values(), *new_names.values()] for n in group}
 hints = 0
@@ -76,7 +77,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -189,5 +190,12 @@ assert 'import Mathlib\n' not in topics15
 for level_file, var, lemma in [('L12_OneLeSq.lean', 'h', 'boundLeSq'), ('L33_SquarePreimageUnit.lean', 'hb', 'sqLeBound')]:
     code = (root/'Game/Levels/ImagesPreimages'/level_file).read_text(encoding='utf-8')
     assert f'  norm_num at {var}\n' not in code, (level_file, 'avoid broad norm_num on symbolic square equivalence')
+topics16 = (root/'Game/Topics/CompositionQuotients.lean').read_text(encoding='utf-8')
+for i, lemma in [(2, 'compInjective'), (3, 'compSurjective'), (4, 'compBijective'), (5, 'injectiveOfComp'), (6, 'surjectiveOfComp'), (7, 'exercise16_2'), (8, 'middleCompBijective'), (9, 'oneToTwoNotSurjective'), (10, 'twoToOneNotInjective'), (12, 'projectionSurjective'), (14, 'descendOnRep'), (15, 'factorExist'), (16, 'factorUniqueness'), (17, 'factorUnique'), (18, 'descendSurjective'), (20, 'mod4To2Rel'), (21, 'mod4To2Respect'), (23, 'mod4To2Surjective'), (24, 'q4ZeroEqFour'), (25, 'q3ZeroNeFour'), (26, 'noMod4To3'), (27, 'exercise16_6'), (30, 'toRangeRespect'), (32, 'quotientToRangeInjective'), (33, 'quotientToRangeSurjective'), (34, 'quotientToRangeBijective')]:
+    example = expected[402+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics16, lemma
+assert len(list((root/'Game/Levels/CompositionQuotients').glob('L*.lean'))) == 34
+assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/CompositionQuotients').glob('L*.lean'))
+assert 'import Mathlib' not in topics16
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')

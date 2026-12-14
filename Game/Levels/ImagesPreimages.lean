@@ -40,4 +40,4 @@ import Game.Levels.ImagesPreimages.L38_RoundTrip
 World "ImagesPreimages"
 Title "像と逆像"
 Introduction "第15回：像と逆像の定義、集合演算、単射性・全射性との関係を証明します。"
-Conclusion "第15回をクリアしました。次のテーマは合成と単射・全射です（この版には未収録）。"
+Conclusion "第15回をクリアしました。次は第16回「合成と単射・全射」に進みましょう。"
