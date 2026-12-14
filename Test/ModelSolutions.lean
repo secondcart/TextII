@@ -10,6 +10,7 @@ import Game.Topics.PowersetsProducts
 import Game.Topics.Relations
 import Game.Topics.EquivalenceRelations
 import Game.Topics.OrderRelations
+import Game.Topics.Maps
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -2357,3 +2358,187 @@ example : ¬ ∃ m, TextII.GreatestIn TextII.dvdOrder TextII.B46 m := by
   have heq : m = TextII.p12 := TextII.supUnique TextII.dvdPartial hs TextII.sup46
   subst m
   exact TextII.p12NotMem hm.1
+
+/-! 第13ワールド：写像 -/
+
+example : TextII.squareMap 3 = 9 := by
+  unfold TextII.squareMap
+  norm_num
+
+example (x : ℝ) : TextII.squareMap (-x) = TextII.squareMap x := by
+  unfold TextII.squareMap
+  ring
+
+example {α β : Type*} (f : α → β) (a : α) (b : β) : (a, b) ∈ TextII.graphOf f ↔ f a = b := by
+  rfl
+
+example {α β : Type*} (f : α → β) (a : α) : ∃! b : β, (a, b) ∈ TextII.graphOf f := by
+  refine ⟨f a, ?_, ?_⟩
+  change f a = f a
+  rfl
+  intro b hb
+  change f a = b at hb
+  exact hb.symm
+
+example : Fintype.card (Fin 3) = 3 := by
+  simp only [Fintype.card_fin]
+
+example (m n : ℕ) : Fintype.card (Fin m → Fin n) = n ^ m := by
+  simp only [Fintype.card_fun, Fintype.card_fin]
+
+example : Fintype.card (Fin 2 → Fin 2) = 4 := by
+  exact TextII.finiteMapCard 2 2
+
+example (n : ℕ) (h : n % 2 = 0) : TextII.alternating n = 0 := by
+  unfold TextII.alternating
+  simp [h]
+
+example : TextII.triple 1 = 11 := by
+  unfold TextII.triple
+  decide
+
+example {α β : Type*} (f g : α → β) (h : ∀ x, f x = g x) : f = g := by
+  funext x
+  exact h x
+
+example {β : Type*} : ∃! f : Fin 0 → β, True := by
+  refine ⟨fun i => Fin.elim0 i, True.intro, ?_⟩
+  intro g hg
+  funext i
+  exact Fin.elim0 i
+
+example {α β : Type*} (f : α → β) (y : β) : y ∈ Set.range f ↔ ∃ x, f x = y := by
+  rfl
+
+example : Set.range TextII.squareMap = Set.Ici (0 : ℝ) := by
+  apply Set.ext
+  intro y
+  change (∃ x : ℝ, x ^ 2 = y) ↔ 0 ≤ y
+  constructor
+  intro hy
+  rcases hy with ⟨x, hx⟩
+  have hnonneg : 0 ≤ x ^ 2 := sq_nonneg x
+  rw [hx] at hnonneg
+  exact hnonneg
+  intro hy
+  refine ⟨Real.sqrt y, ?_⟩
+  exact Real.sq_sqrt hy
+
+example (x : ℝ) : (TextII.squareToNonneg x).val = TextII.squareMap x := by
+  rfl
+
+example : (fun x : ℝ => |x|) = (fun x : ℝ => Real.sqrt (x ^ 2)) := by
+  funext x
+  exact (Real.sqrt_sq_eq_abs x).symm
+
+example {α β : Type*} (f g : α → β) (h : f = g) (x : α) : f x = g x := by
+  exact congrArg (fun k : α → β => k x) h
+
+example {α : Type*} (x : α) : id x = x := by
+  rfl
+
+example {α β : Type*} (f : α → β) (S : Set α) (x : {x : α // x ∈ S}) : TextII.restrictTo f S x = f x.val := by
+  rfl
+
+example {α β : Type*} (f : α → β) (S : Set α) (y : β) : y ∈ Set.image f S ↔ ∃ x ∈ S, f x = y := by
+  rfl
+
+example {α β : Type*} (f : α → β) (S : Set α) : Set.range (TextII.restrictTo f S) = Set.image f S := by
+  apply Set.ext
+  intro y
+  change (∃ x : {x : α // x ∈ S}, f x.val = y) ↔ (∃ x ∈ S, f x = y)
+  constructor
+  intro h
+  rcases h with ⟨x, hx⟩
+  exact ⟨x.val, x.property, hx⟩
+  intro h
+  rcases h with ⟨x, hxS, hx⟩
+  exact ⟨⟨x, hxS⟩, hx⟩
+
+example {α β γ : Type*} (f : α → β) (g : β → γ) (x : α) : (g ∘ f) x = g (f x) := by
+  rfl
+
+example (x : ℝ) : (TextII.squareMap ∘ TextII.addOne) x = (x + 1) ^ 2 := by
+  rfl
+
+example (x : ℝ) : (TextII.addOne ∘ TextII.squareMap) x = x ^ 2 + 1 := by
+  rfl
+
+example : TextII.squareMap ∘ TextII.addOne ≠ TextII.addOne ∘ TextII.squareMap := by
+  intro h
+  have hval := congrArg (fun k : ℝ → ℝ => k 1) h
+  change ((1 : ℝ) + 1) ^ 2 = 1 ^ 2 + 1 at hval
+  norm_num at hval
+
+example {α β γ δ : Type*} (f : α → β) (g : β → γ) (h : γ → δ) : h ∘ (g ∘ f) = (h ∘ g) ∘ f := by
+  funext x
+  change h (g (f x)) = h (g (f x))
+  rfl
+
+example {α β : Type*} (f : α → β) : id ∘ f = f := by
+  funext x
+  rfl
+
+example {α β : Type*} (f : α → β) : f ∘ id = f := by
+  funext x
+  rfl
+
+example : Set.range TextII.shiftedSquare = Set.Ici (-1 : ℝ) := by
+  apply Set.ext
+  intro y
+  change (∃ x : ℝ, x ^ 2 - 1 = y) ↔ -1 ≤ y
+  constructor
+  intro hy
+  rcases hy with ⟨x, hx⟩
+  have hn : 0 ≤ x ^ 2 := sq_nonneg x
+  linarith
+  intro hy
+  have hnonneg : 0 ≤ y + 1 := by linarith
+  refine ⟨Real.sqrt (y + 1), ?_⟩
+  rw [Real.sq_sqrt hnonneg]
+  ring
+
+example : Set.range TextII.shiftedRestricted = Set.Ici (-1 : ℝ) := by
+  apply Set.ext
+  intro y
+  change (∃ x : TextII.NonnegReal, x.val ^ 2 - 1 = y) ↔ -1 ≤ y
+  constructor
+  intro hy
+  rcases hy with ⟨x, hx⟩
+  have hn : 0 ≤ x.val ^ 2 := sq_nonneg x.val
+  linarith
+  intro hy
+  have hnonneg : 0 ≤ y + 1 := by linarith
+  refine ⟨⟨Real.sqrt (y + 1), Real.sqrt_nonneg _⟩, ?_⟩
+  change (Real.sqrt (y + 1)) ^ 2 - 1 = y
+  rw [Real.sq_sqrt hnonneg]
+  ring
+
+example : ∃ a b : ℝ, a ≠ b ∧ TextII.shiftedSquare a = TextII.shiftedSquare b := by
+  refine ⟨1, -1, ?_, ?_⟩
+  norm_num
+  unfold TextII.shiftedSquare
+  norm_num
+
+example (a b : TextII.NonnegReal) (h : TextII.shiftedRestricted a = TextII.shiftedRestricted b) : a = b := by
+  change a.val ^ 2 - 1 = b.val ^ 2 - 1 at h
+  have hs : a.val ^ 2 = b.val ^ 2 := by linarith
+  have hroot := congrArg Real.sqrt hs
+  rw [Real.sqrt_sq a.property, Real.sqrt_sq b.property] at hroot
+  apply Subtype.ext
+  exact hroot
+
+example : TextII.addOne ∘ TextII.doubleMap = (fun x : ℝ => 2 * x + 1) := by
+  funext x
+  rfl
+
+example : TextII.doubleMap ∘ TextII.addOne = (fun x : ℝ => 2 * x + 2) := by
+  funext x
+  change 2 * (x + 1) = 2 * x + 2
+  ring
+
+example : TextII.addOne ∘ TextII.doubleMap ≠ TextII.doubleMap ∘ TextII.addOne := by
+  intro h
+  have hv := congrArg (fun k : ℝ → ℝ => k 0) h
+  change 2 * (0 : ℝ) + 1 = 2 * (0 + 1) at hv
+  norm_num at hv

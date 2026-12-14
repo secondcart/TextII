@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -18,6 +18,7 @@ assert 'Dependency SetFamilies → PowersetsProducts' in root_text
 assert 'Dependency PowersetsProducts → Relations' in root_text
 assert 'Dependency Relations → EquivalenceRelations' in root_text
 assert 'Dependency EquivalenceRelations → OrderRelations' in root_text
+assert 'Dependency OrderRelations → Maps' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -27,11 +28,12 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
+patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [*registered.values(), *new_names.values()] for n in group}
 hints = 0
 for name in worlds:
     world = root / 'Game/Levels' / (name + '.lean')
@@ -63,16 +65,18 @@ for name in worlds:
         steps=[]
         for kind, names in new_names.items():
             for n in names:
-                if re.search(r'(?<![\w.])'+re.escape(n)+r'(?![\w])', goal):
+                if patterns[n].search(goal):
                     assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
             first=tactic.strip().split()[0]
+            if first == 'have':
+                assert ':=' in tactic, (file, 'have requires := in a single-line proof', tactic)
             assert first in active['Tactic'], (file,first,'not yet unlocked')
             # Check tactic names inside term proofs too (e.g. ⟨1, rfl⟩).
             nested = re.findall(r'(?<![\w.])rfl(?![\w.])', tactic)
@@ -81,13 +85,13 @@ for name in worlds:
             for name2 in nested:
                 assert name2 in active['Tactic'], (file, name2, 'nested tactic not yet unlocked')
             for lemma in registered['Theorem']:
-                if re.search(r'(?<![\w.])'+re.escape(lemma)+r'(?![\w])', tactic):
+                if patterns[lemma].search(tactic):
                     assert lemma in active['Theorem'], (file,lemma)
             for definition in registered['Definition']:
                 if first=='unfold' and definition in tactic:
                     assert definition in active['Definition'], (file,definition)
             for definition in new_names['Definition']:
-                if re.search(r'(?<![\w.])'+re.escape(definition)+r'(?![\w])', tactic):
+                if patterns[definition].search(tactic):
                     assert definition in active['Definition'], (file, definition, 'new definition not yet unlocked')
             steps.append(tactic)
             hints+=1
@@ -156,5 +160,11 @@ for i, lemma in [(1, 'subsetPartial'), (2, 'dvdOrderRefl'), (3, 'dvdOrderAnti'),
 assert len(list((root/'Game/Levels/OrderRelations').glob('L*.lean'))) == 41
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/OrderRelations').glob('L*.lean'))
 assert not re.search(r'(?<![\w.])(?:Reflexive|Symmetric|Transitive)\s+\(', topics12), 'unqualified relation predicate'
+topics13 = (root/'Game/Topics/Maps.lean').read_text(encoding='utf-8')
+for i, lemma in [(4, 'graphUnique'), (6, 'finiteMapCard'), (13, 'squareRange'), (20, 'rangeRestrict'), (25, 'mapCompAssoc'), (26, 'mapIdComp'), (27, 'mapCompId'), (28, 'shiftedRange'), (29, 'shiftedRestrictedRange'), (30, 'shiftedCollision'), (31, 'restrictedNoCollision'), (32, 'addAfterDouble'), (33, 'doubleAfterAdd'), (34, 'differentCompositions')]:
+    example = expected[298+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics13, lemma
+assert len(list((root/'Game/Levels/Maps').glob('L*.lean'))) == 34
+assert not any(re.search(r'(?<![\w.])funext(?![\w.])', line) for name in worlds[:-1] for p in (root/'Game/Levels'/name).glob('L*.lean') for line in p.read_text(encoding='utf-8').splitlines() if line.startswith('  ') and not line.startswith('  Hint ')), 'funext used before World 13'
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')

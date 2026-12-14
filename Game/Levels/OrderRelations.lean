@@ -43,4 +43,4 @@ import Game.Levels.OrderRelations.L41_NoGreatest46
 World "OrderRelations"
 Title "順序関係"
 Introduction "第12回：半順序・全順序から最大元、極大元、上限、下限を学びます。包含関係と正の自然数の整除関係を中心に考えます。"
-Conclusion "第12回をクリアしました。次のテーマは写像です（この版には未収録）。"
+Conclusion "第12回をクリアしました。次は第13回「写像」に進みましょう。"
