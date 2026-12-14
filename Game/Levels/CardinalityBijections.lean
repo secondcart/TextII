@@ -55,4 +55,4 @@ import Game.Levels.CardinalityBijections.L53_Exercise185
 World "CardinalityBijections"
 Title "濃度と全単射"
 Introduction "第18回：濃度の一致と大小、Schröder–Bernstein の定理の構成的な証明、有限型との整合性、自然数と整数の濃度を学びます。Lean の証明には古典的選択を利用します。"
-Conclusion "第18回をクリアしました。次のテーマは可算集合です（この版には未収録）。"
+Conclusion "第18回をクリアしました。次は第19回「可算集合」に進みましょう。"

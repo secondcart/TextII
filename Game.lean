@@ -16,11 +16,12 @@ import Game.Levels.ImagesPreimages
 import Game.Levels.CompositionQuotients
 import Game.Levels.FiniteInfinite
 import Game.Levels.CardinalityBijections
+import Game.Levels.CountableSets
 
 Title "Lean 4で学ぶ集合・論理・数学基礎"
 Introduction "
 ### このゲームについて
-『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜18回（命題と真理値、否定・連言・選言、含意と同値、量化記号、恒真式と推論、集合と要素、集合演算、集合族と添字、冪集合と直積、二項関係、同値関係と商集合、順序関係、写像、単射・全射・全単射、像と逆像、合成と単射・全射、有限集合と無限集合、濃度と全単射）を収録しています。
+『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜19回（命題と真理値、否定・連言・選言、含意と同値、量化記号、恒真式と推論、集合と要素、集合演算、集合族と添字、冪集合と直積、二項関係、同値関係と商集合、順序関係、写像、単射・全射・全単射、像と逆像、合成と単射・全射、有限集合と無限集合、濃度と全単射、可算集合）を収録しています。
 
 前作で学んだ `intro`、`exact`、`constructor`、`rcases`、`use` などの操作を復習しながら、数学の表現の意味を丁寧に考えます。前作の学習を推奨しますが、別の教科書を持っていなくても、このゲームの説明を読んで進められます。
 
@@ -28,7 +29,7 @@ Introduction "
 `⊢` の右がゴール、上が変数や仮定です。Typewriterでタクティクを1行ずつ実行します。複数ゴールは先頭から順番に証明します。ヒントの変数名は実際の画面に合わせてください。
 Execute は実行、Retry はやり直し、Next hint は次のヒントです。最後にクリア表示を確認しましょう。
 "
-Conclusion "第1〜18回をクリアしました。濃度の比較とSchröder–Bernsteinの定理を学びました。次は可算集合に進みましょう。"
+Conclusion "第1〜19回をクリアしました。可算集合の基本性質と列挙を学びました。次は非可算集合に進みましょう。"
 Info "Chatには説明とヒント、TacticsとTheoremsには利用可能な操作や定理が表示されます。前作と同様、Typewriterで一手ずつ証明を進めましょう。"
 Languages "en"
 CaptionShort "命題・論理・集合をLean 4で学ぶ"
@@ -51,5 +52,6 @@ Dependency Bijections → ImagesPreimages
 Dependency ImagesPreimages → CompositionQuotients
 Dependency CompositionQuotients → FiniteInfinite
 Dependency FiniteInfinite → CardinalityBijections
+Dependency CardinalityBijections → CountableSets
 
 MakeGame
