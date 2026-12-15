@@ -5,9 +5,10 @@ import re
 from functools import lru_cache
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem','NaiveSetTheory','ZFCAxioms','ChoiceAxiom','NaturalConstruction','NumberConstruction','StructureIsomorphisms','BasicExercises']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem','NaiveSetTheory','ZFCAxioms','ChoiceAxiom','NaturalConstruction','NumberConstruction','StructureIsomorphisms','BasicExercises','AdvancedExercises']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
-assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
+actual_worlds = re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M)
+assert actual_worlds == worlds, f'Game.lean world imports differ from checker: missing={[w for w in worlds if w not in actual_worlds]}, unexpected={[w for w in actual_worlds if w not in worlds]}; check import order and commit Game.lean'
 assert 'Dependency Propositions → Connectives' in root_text
 assert 'Dependency Connectives → Implications' in root_text
 assert 'Dependency Implications → Quantifiers' in root_text
@@ -35,6 +36,7 @@ assert 'Dependency ChoiceAxiom → NaturalConstruction' in root_text
 assert 'Dependency NaturalConstruction → NumberConstruction' in root_text
 assert 'Dependency NumberConstruction → StructureIsomorphisms' in root_text
 assert 'Dependency StructureIsomorphisms → BasicExercises' in root_text
+assert 'Dependency BasicExercises → AdvancedExercises' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -44,10 +46,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean','ZFCAxioms.lean','ChoiceAxiom.lean','NaturalConstruction.lean','NumberConstruction.lean','StructureIsomorphisms.lean','BasicExercises.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean','ZFCAxioms.lean','ChoiceAxiom.lean','NaturalConstruction.lean','NumberConstruction.lean','StructureIsomorphisms.lean','BasicExercises.lean','AdvancedExercises.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean','ZFCAxioms.lean','ChoiceAxiom.lean','NaturalConstruction.lean','NumberConstruction.lean','StructureIsomorphisms.lean','BasicExercises.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean','ZFCAxioms.lean','ChoiceAxiom.lean','NaturalConstruction.lean','NumberConstruction.lean','StructureIsomorphisms.lean','BasicExercises.lean','AdvancedExercises.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [*registered.values(), *new_names.values()] for n in group}
 @lru_cache(maxsize=None)
@@ -94,7 +96,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections','CountableSets','UncountableSets','CantorTheorem','NaiveSetTheory','ZFCAxioms','ChoiceAxiom','NaturalConstruction','NumberConstruction','StructureIsomorphisms','BasicExercises'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections','CountableSets','UncountableSets','CantorTheorem','NaiveSetTheory','ZFCAxioms','ChoiceAxiom','NaturalConstruction','NumberConstruction','StructureIsomorphisms','BasicExercises','AdvancedExercises'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -320,5 +322,13 @@ assert re.findall(r'^import (.+)$', topics28, re.M) == ['Game.Topics.StructureIs
 assert not re.search(r'^\s*axiom\s+', topics28, re.M)
 # World 28 L05: the image notation must not disappear during generation.
 assert "f '' (S ∩ T) = f '' S ∩ f '' T := by" in expected[920+5-1], 'World 28 L05: missing image notation'
+topics29 = (root/'Game/Topics/AdvancedExercises.lean').read_text(encoding='utf-8')
+for i, lemma in [(1, 'productCross'), (2, 'diagonalTwoMembers'), (3, 'diagonalTwoMissing'), (4, 'productMapNotSurj'), (5, 'productMapUnitSurj'), (6, 'reviewDescendMk'), (7, 'descendInjForward'), (8, 'descendInjBackward'), (9, 'descendInjIff'), (10, 'descendSurjForward'), (11, 'descendSurjIff'), (12, 'descendRange'), (13, 'reviewRangeFiber'), (14, 'reviewQuotientRangeInj'), (15, 'reviewQuotientRangeSurj'), (16, 'reviewQuotientRangeBijective'), (17, 'quotientRangeEquivValue'), (18, 'listToFiniteSetSurj'), (19, 'reviewListCountable'), (20, 'reviewFinsetCountable'), (21, 'finiteSubsetRoundtrip'), (22, 'finiteSubsetToFinsetInj'), (23, 'finiteSubsetsCountable'), (24, 'lineToPlaneInj'), (25, 'reviewRatEnumeration'), (26, 'ratEnumSurj'), (27, 'ratIndexBetween'), (28, 'psiBitFalse'), (29, 'psiBitTrue'), (30, 'psiNeOfLt'), (31, 'psiInj'), (32, 'interleaveEven'), (33, 'interleaveOdd'), (34, 'interleaveInj'), (35, 'psiPairInj'), (36, 'planeToLineInj'), (37, 'planeLineSameSize')]:
+    example = expected[959+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics29, lemma
+assert len(list((root/'Game/Levels/AdvancedExercises').glob('L*.lean'))) == 37
+assert re.findall(r'^import (.+)$', topics29, re.M) == ['Game.Topics.BasicExercises', 'Mathlib.Data.Finset.Dedup', 'Mathlib.Data.Set.Finite.Basic', 'Mathlib.Algebra.Order.Archimedean.Basic']
+assert not re.search(r'^\s*axiom\s+', topics29, re.M)
+assert 'TextII.ternaryInj' in topics29 and 'TextII.schroederBernstein' in topics29
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')

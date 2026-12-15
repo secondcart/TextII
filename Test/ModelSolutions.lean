@@ -26,6 +26,7 @@ import Game.Topics.NaturalConstruction
 import Game.Topics.NumberConstruction
 import Game.Topics.StructureIsomorphisms
 import Game.Topics.BasicExercises
+import Game.Topics.AdvancedExercises
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -6469,3 +6470,207 @@ example : ¬ Monotone (fun n : ℤ => -n) := by
   have he := h h01
   change -(0 : ℤ) ≤ -1 at he
   norm_num at he
+
+example {α β : Type*} (S : Set α) (T : Set β) (a a' : α) (b b' : β) (h : (a,b) ∈ S ×ˢ T) (h' : (a',b') ∈ S ×ˢ T) : (a,b') ∈ S ×ˢ T := by
+  exact ⟨h.1, h'.2⟩
+
+example : (false,false) ∈ TextII.diagonalTwo ∧ (true,true) ∈ TextII.diagonalTwo := by
+  simp [TextII.diagonalTwo]
+
+example : (false,true) ∉ TextII.diagonalTwo := by
+  simp [TextII.diagonalTwo]
+
+example : ¬ Function.Surjective (TextII.productMap (α := Bool) (β := Bool)) := by
+  intro hf
+  rcases hf TextII.diagonalTwo with ⟨⟨S,T⟩, h⟩
+  change S ×ˢ T = TextII.diagonalTwo at h
+  rcases TextII.diagonalTwoMembers with ⟨h00,h11⟩
+  rw [← h] at h00 h11
+  have h01 := TextII.productCross S T false true false true h00 h11
+  rw [h] at h01
+  exact TextII.diagonalTwoMissing h01
+
+example (β : Type*) : Function.Surjective (TextII.productMap (α := Unit) (β := β)) := by
+  intro C
+  refine ⟨(Set.univ, {b : β | ((), b) ∈ C}), ?_⟩
+  apply Set.ext
+  intro p
+  rcases p with ⟨a,b⟩
+  cases a
+  change (() ∈ (Set.univ : Set Unit) ∧ ((),b) ∈ C) ↔ ((),b) ∈ C
+  simp
+
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
+  rfl
+
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : Function.Injective (TextII.descend s f h)) : ∀ a b : α, f a = f b → s.r a b := by
+  intro a b hab
+  have he : TextII.descend s f h (TextII.projection s a) = TextII.descend s f h (TextII.projection s b) := hab
+  have hq := hf he
+  exact Quotient.exact hq
+
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : ∀ a b : α, f a = f b → s.r a b) : Function.Injective (TextII.descend s f h) := by
+  intro x y hxy
+  rcases TextII.projectionSurjective s x with ⟨a,ha⟩
+  rcases TextII.projectionSurjective s y with ⟨b,hb⟩
+  rw [← ha, ← hb] at hxy
+  rw [← ha, ← hb]
+  change f a = f b at hxy
+  exact Quotient.sound (hf a b hxy)
+
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : Function.Injective (TextII.descend s f h) ↔ (∀ a b : α, f a = f b → s.r a b) := by
+  constructor
+  exact TextII.descendInjForward s f h
+  exact TextII.descendInjBackward s f h
+
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : Function.Surjective (TextII.descend s f h)) : Function.Surjective f := by
+  intro y
+  rcases hf y with ⟨x,hx⟩
+  rcases TextII.projectionSurjective s x with ⟨a,ha⟩
+  rw [← ha] at hx
+  exact ⟨a,hx⟩
+
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : Function.Surjective (TextII.descend s f h) ↔ Function.Surjective f := by
+  constructor
+  exact TextII.descendSurjForward s f h
+  exact TextII.descendSurjective s f h
+
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : Set.range (TextII.descend s f h) = Set.range f := by
+  ext y
+  constructor
+  intro hy
+  rcases hy with ⟨x,hx⟩
+  rcases TextII.projectionSurjective s x with ⟨a,ha⟩
+  rw [← ha] at hx
+  exact ⟨a,hx⟩
+  intro hy
+  rcases hy with ⟨a,ha⟩
+  exact ⟨TextII.projection s a,ha⟩
+
+example {α β : Type*} (f : α → β) (a b : α) (h : TextII.toRange f a = TextII.toRange f b) : (TextII.fiberSetoid f).r a b := by
+  exact congrArg (fun y : Set.range f => y.val) h
+
+example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
+  apply (TextII.descendInjIff (TextII.fiberSetoid f) (TextII.toRange f) (TextII.toRangeRespect f)).mpr
+  intro a b h
+  exact TextII.reviewRangeFiber f a b h
+
+example {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientToRange f) := by
+  apply (TextII.descendSurjIff (TextII.fiberSetoid f) (TextII.toRange f) (TextII.toRangeRespect f)).mpr
+  exact TextII.toRangeSurjective f
+
+example {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToRange f) := by
+  constructor
+  exact TextII.reviewQuotientRangeInj f
+  exact TextII.reviewQuotientRangeSurj f
+
+example {α β : Type*} (f : α → β) (a : α) : (TextII.quotientRangeEquiv f (TextII.projection (TextII.fiberSetoid f) a)).val = f a := by
+  rfl
+
+example (α : Type*) : Function.Surjective (TextII.listToFiniteSet (α := α)) := by
+  classical
+  intro S
+  refine ⟨S.toList, ?_⟩
+  change S.toList.toFinset = S
+  exact Finset.toList_toFinset S
+
+example (α : Type*) [Countable α] : Countable (List α) := by
+  infer_instance
+
+example (α : Type*) [Countable α] : Countable (Finset α) := by
+  letI : Countable (List α) := TextII.reviewListCountable α
+  exact (TextII.listToFiniteSetSurj α).countable
+
+example {α : Type*} (S : TextII.FiniteSubsets α) : (TextII.finiteSubsetToFinset S : Set α) = S.val := by
+  change (S.property.toFinset : Set α) = S.val
+  exact Set.Finite.coe_toFinset S.property
+
+example (α : Type*) : Function.Injective (TextII.finiteSubsetToFinset (α := α)) := by
+  intro S T h
+  apply Subtype.ext
+  have he : (TextII.finiteSubsetToFinset S : Set α) = (TextII.finiteSubsetToFinset T : Set α) := congrArg (fun U : Finset α => (U : Set α)) h
+  rw [TextII.finiteSubsetRoundtrip S, TextII.finiteSubsetRoundtrip T] at he
+  exact he
+
+example (α : Type*) [Countable α] : Countable (TextII.FiniteSubsets α) := by
+  letI : Countable (Finset α) := TextII.reviewFinsetCountable α
+  exact (TextII.finiteSubsetToFinsetInj α).countable
+
+example : Function.Injective TextII.lineToPlane := by
+  intro x y h
+  exact congrArg (fun p : ℝ × ℝ => p.1) h
+
+example : ∃ e : ℕ → ℚ, Function.Surjective e := by
+  exact (TextII.countableIffEnumeration ℚ).mp TextII.rationalsCountable
+
+example : Function.Surjective TextII.ratEnum := by
+  exact Classical.choose_spec TextII.reviewRatEnumeration
+
+example {x y : ℝ} (hxy : x < y) : ∃ n : ℕ, x < (TextII.ratEnum n : ℝ) ∧ (TextII.ratEnum n : ℝ) < y := by
+  rcases exists_rat_btwn hxy with ⟨q,hx,hy⟩
+  rcases TextII.ratEnumSurj q with ⟨n,hn⟩
+  refine ⟨n, ?_⟩
+  rw [hn]
+  exact ⟨hx,hy⟩
+
+example (x : ℝ) (n : ℕ) (h : ¬ (TextII.ratEnum n : ℝ) < x) : TextII.psi x n = false := by
+  simp [TextII.psi, h]
+
+example (x : ℝ) (n : ℕ) (h : (TextII.ratEnum n : ℝ) < x) : TextII.psi x n = true := by
+  simp [TextII.psi, h]
+
+example {x y : ℝ} (hxy : x < y) : TextII.psi x ≠ TextII.psi y := by
+  intro h
+  rcases TextII.ratIndexBetween hxy with ⟨n,hx,hy⟩
+  have hb : TextII.psi x n = TextII.psi y n := congrArg (fun s : TextII.BitSeq => s n) h
+  have h0 := TextII.psiBitFalse x n (not_lt_of_ge (le_of_lt hx))
+  have h1 := TextII.psiBitTrue y n hy
+  exact Bool.noConfusion (h0.symm.trans (hb.trans h1))
+
+example : Function.Injective TextII.psi := by
+  intro x y h
+  rcases lt_trichotomy x y with hlt | heq | hgt
+  exact False.elim (TextII.psiNeOfLt hlt h)
+  exact heq
+  exact False.elim (TextII.psiNeOfLt hgt h.symm)
+
+example (p : TextII.BitSeq × TextII.BitSeq) (n : ℕ) : TextII.interleave p (2 * n) = p.1 n := by
+  have hm : (2 * n) % 2 = 0 := by omega
+  have hd : (2 * n) / 2 = n := by omega
+  simp [TextII.interleave, hm, hd]
+
+example (p : TextII.BitSeq × TextII.BitSeq) (n : ℕ) : TextII.interleave p (2 * n + 1) = p.2 n := by
+  have hm : (2 * n + 1) % 2 = 1 := by omega
+  have hd : (2 * n + 1) / 2 = n := by omega
+  simp [TextII.interleave, hm, hd]
+
+example : Function.Injective TextII.interleave := by
+  intro p q h
+  apply Prod.ext
+  funext n
+  have he : TextII.interleave p (2 * n) = TextII.interleave q (2 * n) := congrArg (fun s : TextII.BitSeq => s (2 * n)) h
+  rw [TextII.interleaveEven p n, TextII.interleaveEven q n] at he
+  exact he
+  funext n
+  have he : TextII.interleave p (2 * n + 1) = TextII.interleave q (2 * n + 1) := congrArg (fun s : TextII.BitSeq => s (2 * n + 1)) h
+  rw [TextII.interleaveOdd p n, TextII.interleaveOdd q n] at he
+  exact he
+
+example : Function.Injective TextII.psiPair := by
+  intro p q h
+  apply Prod.ext
+  apply TextII.psiInj
+  exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.1) h
+  apply TextII.psiInj
+  exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.2) h
+
+example : Function.Injective TextII.planeToLine := by
+  intro p q h
+  apply TextII.psiPairInj
+  apply TextII.interleaveInj
+  apply TextII.ternaryInj
+  exact h
+
+example : Nonempty ((ℝ × ℝ) ≃ ℝ) := by
+  rcases TextII.schroederBernstein TextII.planeToLine TextII.lineToPlane TextII.planeToLineInj TextII.lineToPlaneInj with ⟨g,hg⟩
+  exact ⟨Equiv.ofBijective g hg⟩

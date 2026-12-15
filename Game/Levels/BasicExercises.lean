@@ -41,4 +41,4 @@ import Game.Levels.BasicExercises.L39_NegNotMonotone
 World "BasicExercises"
 Title "基本演習"
 Introduction "第28回：第II巻の総合演習。演習28.1〜28.11を通じて既習の定義と証明方法を自分で選びます。"
-Conclusion "第28回をクリアしました。次のテーマは第29章の発展演習です（この版には未収録）。"
+Conclusion "第28回をクリアしました。次は第29回「発展演習」に進みましょう。"
