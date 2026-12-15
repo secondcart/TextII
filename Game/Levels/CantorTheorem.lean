@@ -35,4 +35,4 @@ import Game.Levels.CantorTheorem.L33_NoReverseEmbedding
 World "CantorTheorem"
 Title "Cantorの定理"
 Introduction "第21回：対角集合を構成し、冪集合の濃度が元の集合より真に大きいことを証明します。"
-Conclusion "第21回をクリアしました。次のテーマは素朴な集合論の限界です（この版には未収録）。"
+Conclusion "第21回をクリアしました。次は第22回「素朴な集合論の限界」に進みましょう。"

@@ -19,6 +19,7 @@ import Game.Topics.CardinalityBijections
 import Game.Topics.CountableSets
 import Game.Topics.UncountableSets
 import Game.Topics.CantorTheorem
+import Game.Topics.NaiveSetTheory
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -4739,3 +4740,130 @@ example (α : Type*) : ¬ TextII.SizeLE (Set α) α := by
   intro h
   rcases h with ⟨e⟩
   exact TextII.cantorNoReverseInj e e.injective
+
+/-! 第22回：素朴な集合論の限界 -/
+
+example {α : Type*} (A : Set α) (P : α → Prop) (x : α) : x ∈ TextII.restrictSet A P ↔ x ∈ A ∧ P x := by
+  rfl
+
+example {α : Type*} (A : Set α) (P : α → Prop) : TextII.restrictSet A P ⊆ A := by
+  intro x hx
+  change x ∈ A ∧ P x at hx
+  exact hx.1
+
+example {α : Type*} (A : Set α) (P : α → Prop) (x : α) (hx : x ∈ A) (hp : P x) : x ∈ TextII.restrictSet A P := by
+  apply (TextII.memRestrictSet A P x).mpr
+  exact ⟨hx, hp⟩
+
+example : (2 : ℤ) ∈ TextII.nonnegativeSmallInts := by
+  change (-3 ≤ (2 : ℤ) ∧ 2 ≤ 3) ∧ 0 ≤ 2
+  norm_num
+
+example : (-2 : ℤ) ∉ TextII.nonnegativeSmallInts := by
+  change ¬ ((-3 ≤ (-2 : ℤ) ∧ -2 ≤ 3) ∧ 0 ≤ -2)
+  norm_num
+
+example : (4 : ℤ) ∉ TextII.nonnegativeSmallInts := by
+  change ¬ ((-3 ≤ (4 : ℤ) ∧ 4 ≤ 3) ∧ 0 ≤ 4)
+  norm_num
+
+example (x : ℤ) : x ∈ TextII.allNonnegativeInts ↔ 0 ≤ x := by
+  rfl
+
+example {α β : Type*} (f : α → β) (x : α) : (x, f x) ∈ TextII.graphOf f := by
+  rfl
+
+example {α β : Type*} (f : α → β) : TextII.graphOf f ∈ Set.powerset (Set.univ : Set (α × β)) := by
+  change TextII.graphOf f ⊆ (Set.univ : Set (α × β))
+  intro p hp
+  exact True.intro
+
+example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : E R R ↔ ¬ E R R := by
+  exact hR R
+
+example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : False := by
+  have h : E R R ↔ ¬ E R R := TextII.russellSelf E R hR
+  exact TextII.cantorNotIffNot (E R R) h
+
+example {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, TextII.RussellSpec E R := by
+  intro h
+  rcases h with ⟨R, hR⟩
+  exact TextII.russellContradiction E R hR
+
+example {U : Type*} (E : U → U → Prop) (h : TextII.Unrestricted E) : ∃ R : U, TextII.RussellSpec E R := by
+  exact h (fun x => ¬ E x x)
+
+example {U : Type*} (E : U → U → Prop) : ¬ TextII.Unrestricted E := by
+  intro h
+  have hex : ∃ R : U, TextII.RussellSpec E R := TextII.unrestrictedGivesRussell E h
+  exact TextII.noRussellObject E hex
+
+example {U : Type*} (E : U → U → Prop) (h : TextII.Unrestricted E) : ∃ V : U, ∀ x : U, E x V := by
+  rcases h (fun x => x = x) with ⟨V, hV⟩
+  refine ⟨V, ?_⟩
+  intro x
+  exact (hV x).mpr rfl
+
+example {U : Type*} (E : U → U → Prop) (A R x : U) (hR : TextII.BoundedRussellSpec E A R) : E x R ↔ E x A ∧ ¬ E x x := by
+  exact hR x
+
+example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : TextII.ObjectSubset E R A := by
+  intro x hx
+  have h : E x A ∧ ¬ E x x := (hR x).mp hx
+  exact h.1
+
+example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R R := by
+  intro hRR
+  have h : E R A ∧ ¬ E R R := (hR R).mp hRR
+  exact h.2 hRR
+
+example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) (hRA : E R A) : E R R ↔ ¬ E R R := by
+  constructor
+  intro hRR
+  have h : E R A ∧ ¬ E R R := (hR R).mp hRR
+  exact h.2
+  intro hnRR
+  have h : E R A ∧ ¬ E R R := ⟨hRA, hnRR⟩
+  exact (hR R).mpr h
+
+example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R A := by
+  intro hRA
+  have hi : E R R ↔ ¬ E R R := TextII.boundedRussellIff E A R hR hRA
+  exact TextII.cantorNotIffNot (E R R) hi
+
+example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : TextII.ObjectSubset E R A ∧ ¬ E R A := by
+  constructor
+  exact TextII.boundedRussellSubset E A R hR
+  exact TextII.boundedRussellNotMem E A R hR
+
+example : TextII.toyMem false true := by
+  change false = false ∧ true = true
+  exact ⟨rfl, rfl⟩
+
+example (x : Bool) : ¬ TextII.toyMem x x := by
+  cases x <;> simp [TextII.toyMem]
+
+example : TextII.BoundedRussellSpec TextII.toyMem true true := by
+  intro x
+  change TextII.toyMem x true ↔ TextII.toyMem x true ∧ ¬ TextII.toyMem x x
+  constructor
+  intro hx
+  exact ⟨hx, TextII.toyNoSelf x⟩
+  intro hx
+  exact hx.1
+
+example : TextII.ObjectSubset TextII.toyMem true true ∧ ¬ TextII.toyMem true true := by
+  exact TextII.boundedRussellBoth TextII.toyMem true true TextII.toyBounded
+
+example {U : Type*} (E : U → U → Prop) (hSep : ∀ A : U, ∃ R : U, TextII.BoundedRussellSpec E A R) : ¬ ∃ V : U, ∀ x : U, E x V := by
+  intro h
+  rcases h with ⟨V, hV⟩
+  rcases hSep V with ⟨R, hR⟩
+  have hn : ¬ E R V := TextII.boundedRussellNotMem E V R hR
+  exact hn (hV R)
+
+example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : False := by
+  have hi : E R R ↔ ¬ E R R := hR R
+  have hn : ¬ E R R := fun hp => (hi.mp hp) hp
+  have hp : E R R := hi.mpr hn
+  exact hn hp

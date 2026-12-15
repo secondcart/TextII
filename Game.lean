@@ -19,11 +19,12 @@ import Game.Levels.CardinalityBijections
 import Game.Levels.CountableSets
 import Game.Levels.UncountableSets
 import Game.Levels.CantorTheorem
+import Game.Levels.NaiveSetTheory
 
 Title "Lean 4で学ぶ集合・論理・数学基礎"
 Introduction "
 ### このゲームについて
-『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜21回（命題と真理値、否定・連言・選言、含意と同値、量化記号、恒真式と推論、集合と要素、集合演算、集合族と添字、冪集合と直積、二項関係、同値関係と商集合、順序関係、写像、単射・全射・全単射、像と逆像、合成と単射・全射、有限集合と無限集合、濃度と全単射、可算集合、非可算集合、Cantorの定理）を収録しています。
+『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜22回（命題と真理値、否定・連言・選言、含意と同値、量化記号、恒真式と推論、集合と要素、集合演算、集合族と添字、冪集合と直積、二項関係、同値関係と商集合、順序関係、写像、単射・全射・全単射、像と逆像、合成と単射・全射、有限集合と無限集合、濃度と全単射、可算集合、非可算集合、Cantorの定理、素朴な集合論の限界）を収録しています。
 
 前作で学んだ `intro`、`exact`、`constructor`、`rcases`、`use` などの操作を復習しながら、数学の表現の意味を丁寧に考えます。前作の学習を推奨しますが、別の教科書を持っていなくても、このゲームの説明を読んで進められます。
 
@@ -31,7 +32,7 @@ Introduction "
 `⊢` の右がゴール、上が変数や仮定です。Typewriterでタクティクを1行ずつ実行します。複数ゴールは先頭から順番に証明します。ヒントの変数名は実際の画面に合わせてください。
 Execute は実行、Retry はやり直し、Next hint は次のヒントです。最後にクリア表示を確認しましょう。
 "
-Conclusion "第1〜21回をクリアしました。Cantorの定理と無限の階層を学びました。次は素朴な集合論の限界に進みましょう。"
+Conclusion "第1〜22回をクリアしました。Russellの逆理と集合形成の限界を学びました。次はZFCの公理を眺めましょう。"
 Info "Chatには説明とヒント、TacticsとTheoremsには利用可能な操作や定理が表示されます。前作と同様、Typewriterで一手ずつ証明を進めましょう。"
 Languages "en"
 CaptionShort "命題・論理・集合をLean 4で学ぶ"
@@ -57,5 +58,6 @@ Dependency FiniteInfinite → CardinalityBijections
 Dependency CardinalityBijections → CountableSets
 Dependency CountableSets → UncountableSets
 Dependency UncountableSets → CantorTheorem
+Dependency CantorTheorem → NaiveSetTheory
 
 MakeGame
