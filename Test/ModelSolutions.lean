@@ -18,6 +18,7 @@ import Game.Topics.FiniteInfinite
 import Game.Topics.CardinalityBijections
 import Game.Topics.CountableSets
 import Game.Topics.UncountableSets
+import Game.Topics.CantorTheorem
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -4587,3 +4588,154 @@ example (f : ℕ → TextII.BitSeq) : TextII.bitsToSet (TextII.diagonal f) = {n 
 
 example : ¬ Countable (Set ℕ) := by
   exact TextII.notCountableOfInj TextII.bitsSetEquiv TextII.bitsSetEquiv.injective TextII.bitSeqNotCountable
+
+universe cantorU
+
+/-! 第21回：Cantorの定理 -/
+
+example {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by
+  rfl
+
+example {α : Type*} (A : Set α) : A ∈ Set.powerset A := by
+  change A ⊆ A
+  intro x hx
+  exact hx
+
+example {α : Type*} (f : α → Set α) (a : α) : a ∈ TextII.cantorDiagonal f ↔ a ∉ f a := by
+  rfl
+
+example (P : Prop) (h : P ↔ ¬ P) : ¬ P := by
+  intro hp
+  have hn : ¬ P := h.mp hp
+  exact hn hp
+
+example (P : Prop) : ¬ (P ↔ ¬ P) := by
+  intro h
+  have hn : ¬ P := TextII.cantorNegOfIff P h
+  have hp : P := h.mpr hn
+  exact hn hp
+
+example {α : Type*} (f : α → Set α) (a : α) : TextII.cantorDiagonal f ≠ f a := by
+  intro h
+  have hi : a ∈ TextII.cantorDiagonal f ↔ a ∉ f a := TextII.cantorMemDiagonal f a
+  rw [← h] at hi
+  exact TextII.cantorNotIffNot (a ∈ TextII.cantorDiagonal f) hi
+
+example {α : Type*} (f : α → Set α) : TextII.cantorDiagonal f ∉ Set.range f := by
+  intro h
+  rcases h with ⟨a, ha⟩
+  exact TextII.cantorDiagonalNe f a ha.symm
+
+example {α : Type*} (f : α → Set α) : ¬ Function.Surjective f := by
+  intro hf
+  rcases hf (TextII.cantorDiagonal f) with ⟨d, hd⟩
+  exact TextII.cantorDiagonalNe f d hd.symm
+
+example {α : Type*} (a : α) : a ∈ TextII.cantorSingleton a := by
+  change a ∈ ({a} : Set α)
+  exact Set.mem_singleton_iff.mpr rfl
+
+example {α : Type*} : Function.Injective (TextII.cantorSingleton (α := α)) := by
+  intro a b h
+  have ha : a ∈ TextII.cantorSingleton a := TextII.cantorSingletonMem a
+  rw [h] at ha
+  change a ∈ ({b} : Set α) at ha
+  exact Set.mem_singleton_iff.mp ha
+
+example (α : Type*) : TextII.SizeLE α (Set α) := by
+  exact ⟨TextII.cantorSingletonEmbedding α⟩
+
+example (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
+  intro h
+  rcases h with ⟨e⟩
+  exact TextII.cantorNoSurj e e.surjective
+
+example (α : Type*) : TextII.SizeLT α (Set α) := by
+  constructor
+  exact TextII.cantorSizeLE α
+  exact TextII.cantorNoEquiv α
+
+example : Nonempty (Set Empty) := by
+  exact ⟨(∅ : Set Empty)⟩
+
+example (S : Set Empty) : S = ∅ := by
+  apply Set.ext
+  intro x
+  cases x
+
+example : TextII.SizeLT Empty (Set Empty) := by
+  exact TextII.cantorStrict Empty
+
+example : TextII.cantorDiagonal TextII.cantorThreeMap = ({TextII.CantorThree.two} : Set TextII.CantorThree) := by
+  apply Set.ext
+  intro x
+  cases x <;> simp [TextII.cantorDiagonal, TextII.cantorThreeMap]
+
+example (x : TextII.CantorThree) : TextII.cantorDiagonal TextII.cantorThreeMap ≠ TextII.cantorThreeMap x := by
+  exact TextII.cantorDiagonalNe TextII.cantorThreeMap x
+
+example (α : Type*) : TextII.SizeLT (Set α) (Set (Set α)) := by
+  exact TextII.cantorStrict (Set α)
+
+example (α : Type*) : TextII.SizeLT (Set (Set α)) (Set (Set (Set α))) := by
+  exact TextII.cantorStrict (Set (Set α))
+
+example (α : Type cantorU) : ∃ β : Type cantorU, TextII.SizeLT α β := by
+  exact ⟨Set α, TextII.cantorStrict α⟩
+
+example : Function.Injective (TextII.cantorSingleton (α := Bool)) := by
+  exact TextII.cantorSingletonInj
+
+example : ¬ Nonempty (Bool ≃ Set Bool) := by
+  exact TextII.cantorNoEquiv Bool
+
+example : Fintype.card Bool = 2 := by
+  decide
+
+example : Fintype.card (Set Bool) = 4 := by
+  norm_num [Fintype.card_set, TextII.cantorTwoCard]
+
+example : ¬ Nonempty (Bool ≃ Set Bool) := by
+  intro h
+  rcases h with ⟨e⟩
+  have heq := Fintype.card_congr e
+  have h2 := TextII.cantorTwoCard
+  have h4 := TextII.cantorTwoPowerCard
+  omega
+
+example : TextII.cantorDiagonal TextII.cantorTwoMap = ({true} : Set Bool) := by
+  apply Set.ext
+  intro x
+  cases x <;> simp [TextII.cantorDiagonal, TextII.cantorTwoMap]
+
+example : TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap false ∧ TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap true := by
+  constructor
+  exact TextII.cantorDiagonalNe TextII.cantorTwoMap false
+  exact TextII.cantorDiagonalNe TextII.cantorTwoMap true
+
+example {α : Type*} (i : Set α → α) (x : α) (hx : ¬ ∃ S : Set α, i S = x) : TextII.cantorDecode i x = ∅ := by
+  classical
+  unfold TextII.cantorDecode
+  rw [dif_neg hx]
+
+example {α : Type*} (i : Set α → α) (hi : Function.Injective i) (S : Set α) : TextII.cantorDecode i (i S) = S := by
+  classical
+  have hex : ∃ T : Set α, i T = i S := ⟨S, rfl⟩
+  unfold TextII.cantorDecode
+  rw [dif_pos hex]
+  apply hi
+  exact Classical.choose_spec hex
+
+example {α : Type*} (i : Set α → α) (hi : Function.Injective i) : Function.Surjective (TextII.cantorDecode i) := by
+  intro S
+  exact ⟨i S, TextII.cantorDecodeEncode i hi S⟩
+
+example {α : Type*} (i : Set α → α) : ¬ Function.Injective i := by
+  intro hi
+  have hs := TextII.cantorDecodeSurj i hi
+  exact TextII.cantorNoSurj (TextII.cantorDecode i) hs
+
+example (α : Type*) : ¬ TextII.SizeLE (Set α) α := by
+  intro h
+  rcases h with ⟨e⟩
+  exact TextII.cantorNoReverseInj e e.injective

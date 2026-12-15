@@ -46,4 +46,4 @@ import Game.Levels.UncountableSets.L44_PowersetUncountable
 World "UncountableSets"
 Title "非可算集合"
 Introduction "第20回：対角線論法、三進級数の単射、実数・閉区間・無理数の非可算性を学びます。解析学の先取り部分は段階を分けて学習しましょう。"
-Conclusion "第20回をクリアしました。次のテーマはCantorの定理です（この版には未収録）。"
+Conclusion "第20回をクリアしました。次は第21回「Cantorの定理」に進みましょう。"
