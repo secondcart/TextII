@@ -23,6 +23,7 @@ import Game.Topics.NaiveSetTheory
 import Game.Topics.ZFCAxioms
 import Game.Topics.ChoiceAxiom
 import Game.Topics.NaturalConstruction
+import Game.Topics.NumberConstruction
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -5590,3 +5591,398 @@ example (n k : ℕ) (ih : TextII.addRec n k = n + k) : TextII.addRec n (Nat.succ
 
 example (n k : ℕ) : TextII.addRec n k = n + k := by
   exact Nat.rec (motive := fun j => TextII.addRec n j = n + j) (TextII.addRecEqZero n) (TextII.addRecEqStep n) k
+
+example : TextII.intRel (3, 1) (5, 3) := by
+  change 3 + 3 = 1 + 5
+  norm_num
+
+example (p : TextII.IntPair) : TextII.intRel p p := by
+  change p.1 + p.2 = p.2 + p.1
+  exact Nat.add_comm p.1 p.2
+
+example (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.intRel q p := by
+  change p.1 + q.2 = p.2 + q.1 at h
+  change q.1 + p.2 = q.2 + p.1
+  omega
+
+example (p q r : TextII.IntPair) (hpq : TextII.intRel p q) (hqr : TextII.intRel q r) : TextII.intRel p r := by
+  change p.1 + q.2 = p.2 + q.1 at hpq
+  change q.1 + r.2 = q.2 + r.1 at hqr
+  change p.1 + r.2 = p.2 + r.1
+  omega
+
+example (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.mkInt p = TextII.mkInt q := by
+  exact Quotient.sound h
+
+example (p q : TextII.IntPair) (h : TextII.mkInt p = TextII.mkInt q) : TextII.intRel p q := by
+  exact Quotient.exact h
+
+example : TextII.mkInt (3, 1) = TextII.mkInt (5, 3) := by
+  apply TextII.intMkEqOfRel
+  exact TextII.intPairExample
+
+example : TextII.mkInt (0, 3) = TextII.mkInt (2, 5) := by
+  apply TextII.intMkEqOfRel
+  change 0 + 5 = 3 + 2
+  norm_num
+
+example (p q p' q' : TextII.IntPair) (hp : TextII.intRel p p') (hq : TextII.intRel q q') : TextII.intRel (TextII.intAddPair p q) (TextII.intAddPair p' q') := by
+  change p.1 + p'.2 = p.2 + p'.1 at hp
+  change q.1 + q'.2 = q.2 + q'.1 at hq
+  change (p.1 + q.1) + (p'.2 + q'.2) = (p.2 + q.2) + (p'.1 + q'.1)
+  omega
+
+example : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkInt (7, 2) := by
+  rfl
+
+example : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkInt (5, 0) := by
+  rw [TextII.intAddMk]
+  apply TextII.intMkEqOfRel
+  change 7 + 0 = 2 + 5
+  norm_num
+
+example (p p' q : TextII.IntPair) (h : TextII.intRel p p') : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q) := by
+  change p.1 + p'.2 = p.2 + p'.1 at h
+  change (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2)
+  have hl : (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 + p'.2) * q.1 + (p.2 + p'.1) * q.2 := by ring
+  have hr : (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2) = (p.2 + p'.1) * q.1 + (p.1 + p'.2) * q.2 := by ring
+  rw [hl, hr, h]
+
+example (p q : TextII.IntPair) : TextII.intMulPair p q = TextII.intMulPair q p := by
+  apply Prod.ext
+  change p.1 * q.1 + p.2 * q.2 = q.1 * p.1 + q.2 * p.2
+  ring
+  change p.1 * q.2 + p.2 * q.1 = q.1 * p.2 + q.2 * p.1
+  ring
+
+example (p q p' q' : TextII.IntPair) (hp : TextII.intRel p p') (hq : TextII.intRel q q') : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q') := by
+  apply TextII.intRelTrans _ (TextII.intMulPair p' q) _
+  exact TextII.intMulLeft p p' q hp
+  rw [TextII.intMulPairComm p' q, TextII.intMulPairComm p' q']
+  exact TextII.intMulLeft q q' p' hq
+
+example : TextII.intMul (TextII.mkInt (3, 1)) (TextII.mkInt (0, 3)) = TextII.mkInt (3, 9) := by
+  rfl
+
+example (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.intRel (p.2, p.1) (q.2, q.1) := by
+  change p.1 + q.2 = p.2 + q.1 at h
+  change p.2 + q.1 = p.1 + q.2
+  exact h.symm
+
+example : TextII.intNeg (TextII.mkInt (3, 1)) = TextII.mkInt (1, 3) := by
+  rfl
+
+example (p : TextII.RatPair) : p.2.val ≠ 0 := by
+  exact p.2.property
+
+example (p : TextII.RatPair) : TextII.ratRel p p := by
+  change p.1 * p.2.val = p.2.val * p.1
+  ring
+
+example (p q : TextII.RatPair) (h : TextII.ratRel p q) : TextII.ratRel q p := by
+  change p.1 * q.2.val = p.2.val * q.1 at h
+  change q.1 * p.2.val = q.2.val * p.1
+  linear_combination -h
+
+example (p q r : TextII.RatPair) (hp : TextII.ratRel p q) (hq : TextII.ratRel q r) : TextII.ratRel p r := by
+  change p.1 * q.2.val = p.2.val * q.1 at hp
+  change q.1 * r.2.val = q.2.val * r.1 at hq
+  change p.1 * r.2.val = p.2.val * r.1
+  apply mul_right_cancel₀ q.2.property
+  linear_combination r.2.val * hp + p.2.val * hq
+
+example : TextII.mkRat (TextII.frac 1 2 (by norm_num)) = TextII.mkRat (TextII.frac 2 4 (by norm_num)) := by
+  apply Quotient.sound
+  change (1 : ℤ) * 4 = 2 * 2
+  norm_num
+
+example : TextII.rawRatRel (1, 1) (0, 0) := by
+  change (1 : ℤ) * 0 = 1 * 0
+  norm_num
+
+example : TextII.rawRatRel (0, 0) (2, 1) := by
+  change (0 : ℤ) * 1 = 0 * 2
+  norm_num
+
+example : ¬ TextII.RelTrans TextII.rawRatRel := by
+  intro h
+  have he := h (1, 1) (0, 0) (2, 1) TextII.rawRatFirst TextII.rawRatSecond
+  change (1 : ℤ) * 1 = 1 * 2 at he
+  norm_num at he
+
+example (p p' q : TextII.RatPair) (hp : TextII.ratRel p p') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q) := by
+  change p.1 * p'.2.val = p.2.val * p'.1 at hp
+  change (p.1 * q.2.val + p.2.val * q.1) * (p'.2.val * q.2.val) = (p.2.val * q.2.val) * (p'.1 * q.2.val + p'.2.val * q.1)
+  linear_combination (q.2.val ^ 2) * hp
+
+example (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p q') := by
+  change q.1 * q'.2.val = q.2.val * q'.1 at hq
+  change (p.1 * q.2.val + p.2.val * q.1) * (p.2.val * q'.2.val) = (p.2.val * q.2.val) * (p.1 * q'.2.val + p.2.val * q'.1)
+  linear_combination (p.2.val ^ 2) * hq
+
+example (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q') := by
+  apply TextII.ratRelTrans _ (TextII.ratAddPair p' q) _
+  exact TextII.ratAddLeft p p' q hp
+  exact TextII.ratAddRight p' q q' hq
+
+example (p p' q : TextII.RatPair) (hp : TextII.ratRel p p') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p' q) := by
+  change p.1 * p'.2.val = p.2.val * p'.1 at hp
+  change (p.1 * q.1) * (p'.2.val * q.2.val) = (p.2.val * q.2.val) * (p'.1 * q.1)
+  linear_combination (q.1 * q.2.val) * hp
+
+example (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p q') := by
+  change q.1 * q'.2.val = q.2.val * q'.1 at hq
+  change (p.1 * q.1) * (p.2.val * q'.2.val) = (p.2.val * q.2.val) * (p.1 * q'.1)
+  linear_combination (p.1 * p.2.val) * hq
+
+example (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p' q') := by
+  apply TextII.ratRelTrans _ (TextII.ratMulPair p' q) _
+  exact TextII.ratMulLeft p p' q hp
+  exact TextII.ratMulRight p' q q' hq
+
+example : TextII.ratAdd (TextII.mkRat (TextII.frac 1 2 (by norm_num))) (TextII.mkRat (TextII.frac 1 2 (by norm_num))) = TextII.mkRat (TextII.frac 1 1 (by norm_num)) := by
+  apply Quotient.sound
+  change (4 : ℤ) * 1 = 4 * 1
+  norm_num
+
+example : TextII.ratMul (TextII.mkRat (TextII.frac 1 2 (by norm_num))) (TextII.mkRat (TextII.frac 2 1 (by norm_num))) = TextII.mkRat (TextII.frac 1 1 (by norm_num)) := by
+  apply Quotient.sound
+  change (2 : ℤ) * 1 = 2 * 1
+  norm_num
+
+example (a : ℚ) : TextII.RatCauchy (fun _ => a) := by
+  intro ε hε
+  refine ⟨0, ?_⟩
+  intro m n hm hn
+  change |a - a| < ε
+  simp only [sub_self, abs_zero]
+  exact hε
+
+example (q : TextII.CauchySeq) : TextII.seqRel q q := by
+  intro ε hε
+  refine ⟨0, ?_⟩
+  intro n hn
+  simp only [sub_self, abs_zero]
+  exact hε
+
+example (q r : TextII.CauchySeq) (h : TextII.seqRel q r) : TextII.seqRel r q := by
+  intro ε hε
+  rcases h ε hε with ⟨N, hN⟩
+  refine ⟨N, ?_⟩
+  intro n hn
+  rw [abs_sub_comm (r.val n) (q.val n)]
+  exact hN n hn
+
+example (a b c ε : ℚ) (ha : |a - b| < ε / 2) (hb : |b - c| < ε / 2) : |a - c| < ε := by
+  have ht := abs_sub_le a b c
+  linarith
+
+example (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seqRel r s) : TextII.seqRel q s := by
+  intro ε hε
+  have hh : 0 < ε / 2 := by linarith
+  rcases hqr (ε / 2) hh with ⟨N₁, h₁⟩
+  rcases hrs (ε / 2) hh with ⟨N₂, h₂⟩
+  refine ⟨max N₁ N₂, ?_⟩
+  intro n hn
+  have ha := h₁ n (le_trans (le_max_left N₁ N₂) hn)
+  have hb := h₂ n (le_trans (le_max_right N₁ N₂) hn)
+  exact TextII.halfErrorBound (q.val n) (r.val n) (s.val n) ε ha hb
+
+example (q r : TextII.CauchySeq) (h : TextII.seqRel q r) : TextII.mkReal q = TextII.mkReal r := by
+  exact Quotient.sound h
+
+example (ε : ℚ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |TextII.recip n| < ε := by
+  rcases exists_nat_gt (1 / ε) with ⟨N, hN⟩
+  refine ⟨N, ?_⟩
+  intro n hn
+  have hc : (N : ℚ) ≤ (n : ℚ) := by exact_mod_cast hn
+  have hd : 0 < (n : ℚ) + 1 := by positivity
+  have hpos : 0 ≤ TextII.recip n := by unfold TextII.recip; positivity
+  rw [abs_of_nonneg hpos]
+  unfold TextII.recip
+  apply (div_lt_iff₀ hd).mpr
+  have he := (div_lt_iff₀ hε).mp hN
+  nlinarith [mul_nonneg hε.le (show 0 ≤ (n : ℚ) - (N : ℚ) by linarith)]
+
+example : TextII.RatCauchy TextII.nearOne := by
+  intro ε hε
+  rcases TextII.recipSmall (ε / 2) (by linarith) with ⟨N, hN⟩
+  refine ⟨N, ?_⟩
+  intro m n hm hn
+  have ha := hN m hm
+  have hb := hN n hn
+  have he : TextII.nearOne m - TextII.nearOne n = TextII.recip m - TextII.recip n := by unfold TextII.nearOne; ring
+  rw [he]
+  have ht := abs_sub_le (TextII.recip m) 0 (TextII.recip n)
+  rw [sub_zero, zero_sub, abs_neg] at ht
+  linarith
+
+example : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
+  intro ε hε
+  rcases TextII.recipSmall ε hε with ⟨N, hN⟩
+  refine ⟨N, ?_⟩
+  intro n hn
+  change |1 - (1 + TextII.recip n)| < ε
+  have he : 1 - (1 + TextII.recip n) = -TextII.recip n := by ring
+  rw [he, abs_neg]
+  exact hN n hn
+
+example : TextII.mkReal (TextII.constSeq 1) = TextII.mkReal TextII.nearOneSeq := by
+  exact TextII.seqMkEq _ _ TextII.nearOneRel
+
+example (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.constSeq q) (TextII.constSeq r) := by
+  intro h
+  have hd : q - r ≠ 0 := sub_ne_zero.mpr hne
+  have hp : 0 < |q - r| := abs_pos.mpr hd
+  rcases h |q - r| hp with ⟨N, hN⟩
+  have he := hN N (le_refl N)
+  change |q - r| < |q - r| at he
+  exact (lt_irrefl _) he
+
+example (r : ℚ) : (TextII.rationalCut r).Nonempty := by
+  refine ⟨r - 1, ?_⟩
+  change r - 1 < r
+  linarith
+
+example (r : ℚ) : ∃ x : ℚ, x ∉ TextII.rationalCut r := by
+  refine ⟨r, ?_⟩
+  change ¬ r < r
+  exact lt_irrefl r
+
+example (r : ℚ) : ∀ x ∈ TextII.rationalCut r, ∀ y : ℚ, y < x → y ∈ TextII.rationalCut r := by
+  intro x hx y hy
+  change x < r at hx
+  change y < r
+  exact lt_trans hy hx
+
+example (r : ℚ) : ∀ x ∈ TextII.rationalCut r, ∃ y ∈ TextII.rationalCut r, x < y := by
+  intro x hx
+  change x < r at hx
+  refine ⟨(x + r) / 2, ?_, ?_⟩
+  change (x + r) / 2 < r
+  linarith
+  linarith
+
+example (r : ℚ) : TextII.IsCut (TextII.rationalCut r) := by
+  exact ⟨TextII.rationalCutNonempty r, TextII.rationalCutProper r, TextII.rationalCutDownward r, TextII.rationalCutLarger r⟩
+
+example : ∀ x ∈ TextII.rationalCut 2, ∃ y ∈ TextII.rationalCut 2, x < y := by
+  exact TextII.rationalCutLarger 2
+
+example (r : ℚ) : ¬ TextII.IsCut {q : ℚ | q ≤ r} := by
+  intro h
+  have hr : r ∈ ({q : ℚ | q ≤ r} : Set ℚ) := le_refl r
+  rcases h.2.2.2 r hr with ⟨y, hy, hlt⟩
+  change y ≤ r at hy
+  exact (not_lt_of_ge hy) hlt
+
+example : TextII.sqrtCut.Nonempty := by
+  refine ⟨0, ?_⟩
+  change (0 : ℚ) ≤ 0 ∨ (0 : ℚ) ^ 2 < 2
+  left
+  exact le_refl 0
+
+example : ∃ x : ℚ, x ∉ TextII.sqrtCut := by
+  refine ⟨2, ?_⟩
+  change ¬ ((2 : ℚ) ≤ 0 ∨ (2 : ℚ) ^ 2 < 2)
+  norm_num
+
+example : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCut := by
+  intro x hx y hy
+  change x ≤ 0 ∨ x ^ 2 < 2 at hx
+  change y ≤ 0 ∨ y ^ 2 < 2
+  by_cases h : y ≤ 0
+  exact Or.inl h
+  right
+  have hx0 : 0 < x := by linarith
+  have hs := hx.resolve_left (not_le_of_gt hx0)
+  nlinarith [mul_pos (show 0 < x - y by linarith) (show 0 < x + y by linarith)]
+
+example (q : ℚ) (h : 0 < q) : TextII.sqrtStep q - q = (2 - q ^ 2) / (q + 2) := by
+  have hd : q + 2 ≠ 0 := by linarith
+  unfold TextII.sqrtStep
+  field_simp [hd] <;> ring
+
+example (q : ℚ) (h : 0 < q) : (TextII.sqrtStep q) ^ 2 - 2 = 2 * (q ^ 2 - 2) / (q + 2) ^ 2 := by
+  have hd : q + 2 ≠ 0 := by linarith
+  unfold TextII.sqrtStep
+  field_simp [hd] <;> ring
+
+example (q : ℚ) (h : 0 < q) (hs : q ^ 2 < 2) : q < TextII.sqrtStep q := by
+  have he := TextII.sqrtStepDiff q h
+  have hp : 0 < (2 - q ^ 2) / (q + 2) := div_pos (by linarith) (by linarith)
+  linarith
+
+example (q : ℚ) (h : 0 < q) (hs : q ^ 2 < 2) : (TextII.sqrtStep q) ^ 2 < 2 := by
+  have he := TextII.sqrtStepSquare q h
+  have hn : 2 * (q ^ 2 - 2) / (q + 2) ^ 2 < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)
+  linarith
+
+example : ∀ q ∈ TextII.sqrtCut, ∃ r ∈ TextII.sqrtCut, q < r := by
+  intro q hq
+  change q ≤ 0 ∨ q ^ 2 < 2 at hq
+  by_cases h : q ≤ 0
+  refine ⟨1, ?_, ?_⟩
+  change (1 : ℚ) ≤ 0 ∨ (1 : ℚ) ^ 2 < 2
+  norm_num
+  linarith
+  have hp : 0 < q := lt_of_not_ge h
+  have hs := hq.resolve_left h
+  refine ⟨TextII.sqrtStep q, ?_, ?_⟩
+  change TextII.sqrtStep q ≤ 0 ∨ (TextII.sqrtStep q) ^ 2 < 2
+  exact Or.inr (TextII.sqrtStepBelow q hp hs)
+  exact TextII.sqrtStepLarger q hp hs
+
+example : TextII.IsCut TextII.sqrtCut := by
+  exact ⟨TextII.sqrtCutNonempty, TextII.sqrtCutProper, TextII.sqrtCutDownward, TextII.sqrtCutLarger⟩
+
+example (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : ∀ x ∈ TextII.sqrtCut, x ≤ s := by
+  intro x hx
+  change x ≤ 0 ∨ x ^ 2 < 2 at hx
+  rcases hx with h | h
+  linarith
+  by_contra hn
+  have hlt : s < x := lt_of_not_ge hn
+  nlinarith [mul_pos (show 0 < x - s by linarith) (show 0 < x + s by linarith)]
+
+example (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : 0 < TextII.sqrtStep s ∧ TextII.sqrtStep s < s ∧ 2 < (TextII.sqrtStep s) ^ 2 := by
+  have hp : 0 < TextII.sqrtStep s := by unfold TextII.sqrtStep; positivity
+  have hd := TextII.sqrtStepDiff s hs
+  have hn : (2 - s ^ 2) / (s + 2) < 0 := div_neg_of_neg_of_pos (by linarith) (by linarith)
+  have he := TextII.sqrtStepSquare s hs
+  have hpos : 0 < 2 * (s ^ 2 - 2) / (s + 2) ^ 2 := div_pos (by linarith) (by positivity)
+  exact ⟨hp, by linarith, by linarith⟩
+
+example (hNoSquare : ∀ s : ℚ, s ^ 2 ≠ 2) : ¬ ∃ s : ℚ, IsLUB TextII.sqrtCut s := by
+  intro h
+  rcases h with ⟨s, hs⟩
+  have h1 : (1 : ℚ) ∈ TextII.sqrtCut := by change (1 : ℚ) ≤ 0 ∨ (1 : ℚ) ^ 2 < 2; norm_num
+  have hle : (1 : ℚ) ≤ s := hs.1 h1
+  have hp : 0 < s := by linarith
+  by_cases hlt : s ^ 2 < 2
+  have hm : TextII.sqrtStep s ∈ TextII.sqrtCut := Or.inr (TextII.sqrtStepBelow s hp hlt)
+  exact (not_lt_of_ge (hs.1 hm)) (TextII.sqrtStepLarger s hp hlt)
+  have hgt : 2 < s ^ 2 := lt_of_le_of_ne (le_of_not_gt hlt) (Ne.symm (hNoSquare s))
+  rcases TextII.sqrtStepAbove s hp hgt with ⟨hp', hlt', hsq'⟩
+  have hub : TextII.sqrtStep s ∈ upperBounds TextII.sqrtCut := TextII.sqrtCutUpper _ hp' hsq'
+  exact (not_lt_of_ge (hs.2 hub)) hlt'
+
+example : Function.Injective TextII.natToMyInt := by
+  intro n m h
+  have hr := TextII.intRelOfMkEq (n, 0) (m, 0) h
+  change n + 0 = 0 + m at hr
+  omega
+
+example : Function.Injective TextII.intToMyRat := by
+  intro a b h
+  change TextII.mkRat (TextII.frac a 1 (by norm_num)) = TextII.mkRat (TextII.frac b 1 (by norm_num)) at h
+  have hr : TextII.ratRel (TextII.frac a 1 (by norm_num)) (TextII.frac b 1 (by norm_num)) := Quotient.exact h
+  change a * 1 = 1 * b at hr
+  simp only [mul_one, one_mul] at hr
+  exact hr
+
+example : Function.Injective TextII.ratToMyReal := by
+  intro q r h
+  by_contra hne
+  have hr : TextII.seqRel (TextII.constSeq q) (TextII.constSeq r) := Quotient.exact h
+  exact TextII.constNotRel q r hne hr
