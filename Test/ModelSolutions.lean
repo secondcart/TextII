@@ -22,6 +22,7 @@ import Game.Topics.CantorTheorem
 import Game.Topics.NaiveSetTheory
 import Game.Topics.ZFCAxioms
 import Game.Topics.ChoiceAxiom
+import Game.Topics.NaturalConstruction
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -5347,3 +5348,245 @@ example {R : Type*} [CommRing R] [Nontrivial R] : ∃ M : Set R, Maximal TextII.
   change ∃ M : Set R, Maximal (fun X => X ∈ (TextII.properIdeals : Set (Set R))) M
   apply zorn_le₀ (TextII.properIdeals : Set (Set R))
   exact TextII.idealChainBound
+
+/-! 第25回：自然数を集合から作る -/
+
+example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x : U) : E x (s x) := by
+  apply (hs x x).mpr
+  right
+  rfl
+
+example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x y : U) (hy : E y x) : E y (s x) := by
+  apply (hs x y).mpr
+  left
+  exact hy
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.oneOf z s) ↔ x = z := by
+  change E x (s z) ↔ x = z
+  rw [hs z x]
+  have hn : ¬ E x z := hz x
+  simp [hn]
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.twoOf z s) ↔ x = z ∨ x = TextII.oneOf z s := by
+  change E x (s (TextII.oneOf z s)) ↔ x = z ∨ x = TextII.oneOf z s
+  rw [hs (TextII.oneOf z s) x]
+  rw [TextII.memOne E z s hz hs x]
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.threeOf z s) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s := by
+  change E x (s (TextII.twoOf z s)) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s
+  rw [hs (TextII.twoOf z s) x]
+  rw [TextII.memTwo E z s hz hs x]
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : E (TextII.oneOf z s) (TextII.twoOf z s) := by
+  change E (TextII.oneOf z s) (s (TextII.oneOf z s))
+  exact TextII.selfMemSucc E s hs (TextII.oneOf z s)
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : TextII.ObjectSubset E (TextII.oneOf z s) (TextII.twoOf z s) := by
+  intro x hx
+  exact TextII.memSuccOfMem E s hs (TextII.oneOf z s) x hx
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) : s z ∈ I ∧ s (s z) ∈ I := by
+  have h0 : z ∈ I := hI.1
+  have h1 : s z ∈ I := hI.2 z h0
+  have h2 : s (s z) ∈ I := hI.2 (s z) h1
+  exact ⟨h1, h2⟩
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (hNo : ∀ x : U, ¬ E x x) : TextII.threeOf z s ∉ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by
+  intro h
+  rw [Set.mem_insert_iff, Set.mem_insert_iff, Set.mem_singleton_iff] at h
+  apply hNo (TextII.threeOf z s)
+  apply (TextII.memThree E z s hz hs (TextII.threeOf z s)).mpr
+  rcases h with h0 | h1 | h2
+  exact Or.inl (Or.inl h0)
+  exact Or.inl (Or.inr h1)
+  exact Or.inr h2
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (hNo : ∀ x : U, ¬ E x x) : ¬ TextII.IsInductiveSet z s ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by
+  intro hI
+  have h2 : TextII.twoOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))))
+  have h3 : TextII.threeOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := hI.2 (TextII.twoOf z s) h2
+  exact TextII.threeNotMember E z s hz hs hNo h3
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) : I ∈ TextII.inductiveSubsets z s I := by
+  constructor
+  intro x hx
+  exact hx
+  exact hI
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (x : U) : x ∈ TextII.omegaOf z s I ↔ ∀ J : Set U, J ⊆ I → TextII.IsInductiveSet z s J → x ∈ J := by
+  constructor
+  intro hx J hJI hJ
+  exact Set.mem_sInter.mp hx J ⟨hJI, hJ⟩
+  intro hx
+  apply Set.mem_sInter.mpr
+  intro J hJ
+  exact hx J hJ.1 hJ.2
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) : z ∈ TextII.omegaOf z s I := by
+  apply (TextII.memOmega z s I z).mpr
+  intro J hJI hJ
+  exact hJ.1
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (x : U) (hx : x ∈ TextII.omegaOf z s I) : s x ∈ TextII.omegaOf z s I := by
+  apply (TextII.memOmega z s I (s x)).mpr
+  intro J hJI hJ
+  have hxJ : x ∈ J := (TextII.memOmega z s I x).mp hx J hJI hJ
+  exact hJ.2 x hxJ
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) : TextII.IsInductiveSet z s (TextII.omegaOf z s I) := by
+  constructor
+  exact TextII.omegaZero z s I
+  intro x hx
+  exact TextII.omegaSucc z s I x hx
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) : TextII.omegaOf z s I ⊆ I := by
+  intro x hx
+  exact Set.mem_sInter.mp hx I (TextII.inductiveCandidate z s I hI)
+
+example {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.IsInductiveSet z s (I ∩ K) := by
+  constructor
+  exact ⟨hI.1, hK.1⟩
+  intro x hx
+  change x ∈ I ∧ x ∈ K at hx
+  exact ⟨hI.2 x hx.1, hK.2 x hx.2⟩
+
+example {U : Type*} (I K : Set U) : I ∩ K ⊆ I := by
+  intro x hx
+  exact hx.1
+
+example {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.omegaOf z s I ⊆ K := by
+  intro x hx
+  have hSub : I ∩ K ⊆ I := TextII.natInterSubset I K
+  have hInd : TextII.IsInductiveSet z s (I ∩ K) := TextII.interInductive z s I K hI hK
+  have h : x ∈ I ∩ K := (TextII.memOmega z s I x).mp hx (I ∩ K) hSub hInd
+  exact h.2
+
+example {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.omegaOf z s I = TextII.omegaOf z s K := by
+  apply Set.Subset.antisymm
+  exact TextII.omegaSubsetAny z s I (TextII.omegaOf z s K) hI (TextII.omegaInductive z s K)
+  exact TextII.omegaSubsetAny z s K (TextII.omegaOf z s I) hK (TextII.omegaInductive z s I)
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (A : Set U) (hI : TextII.IsInductiveSet z s I) (hSub : A ⊆ TextII.omegaOf z s I) (hA : TextII.IsInductiveSet z s A) : A = TextII.omegaOf z s I := by
+  apply Set.Subset.antisymm
+  exact hSub
+  exact TextII.omegaSubsetAny z s I A hI hA
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (P : U → Prop) : TextII.omegaPredicate z s I P ⊆ TextII.omegaOf z s I := by
+  intro n hn
+  exact hn.1
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (P : U → Prop) (h0 : P z) (hStep : ∀ n ∈ TextII.omegaOf z s I, P n → P (s n)) : TextII.IsInductiveSet z s (TextII.omegaPredicate z s I P) := by
+  constructor
+  exact ⟨TextII.omegaZero z s I, h0⟩
+  intro n hn
+  exact ⟨TextII.omegaSucc z s I n hn.1, hStep n hn.1 hn.2⟩
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) (P : U → Prop) (h0 : P z) (hStep : ∀ n ∈ TextII.omegaOf z s I, P n → P (s n)) : ∀ n ∈ TextII.omegaOf z s I, P n := by
+  have heq : TextII.omegaPredicate z s I P = TextII.omegaOf z s I := TextII.omegaInductionSet z s I (TextII.omegaPredicate z s I P) hI (TextII.omegaPredicateSubset z s I P) (TextII.omegaPredicateInductive z s I P h0 hStep)
+  intro n hn
+  rw [← heq] at hn
+  exact hn.2
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hz : TextII.EmptySpec E z) : ∀ x : U, E x z → x ∈ TextII.omegaOf z s I := by
+  intro x hx
+  exact False.elim (hz x hx)
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hs : TextII.SuccMapSpec E s) (n : U) (hn : n ∈ TextII.omegaOf z s I) (ih : ∀ x : U, E x n → x ∈ TextII.omegaOf z s I) : ∀ x : U, E x (s n) → x ∈ TextII.omegaOf z s I := by
+  intro x hx
+  rcases (hs n x).mp hx with hm | heq
+  exact ih x hm
+  rw [heq]
+  exact hn
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) : ∀ n ∈ TextII.omegaOf z s I, ∀ x : U, E x n → x ∈ TextII.omegaOf z s I := by
+  apply TextII.omegaInduction z s I hI (fun n => ∀ x : U, E x n → x ∈ TextII.omegaOf z s I)
+  exact TextII.omegaMembersBase E z s I hz
+  exact TextII.omegaMembersStep E z s I hs
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (A : Set U) (hSub : A ⊆ TextII.positivePart z s I) : TextII.adjoinZero z A ⊆ TextII.omegaOf z s I := by
+  intro x hx
+  rcases hx with ha | heq
+  exact (hSub ha).1
+  rw [heq]
+  exact TextII.omegaZero z s I
+
+example {U : Type*} (z : U) (s : U → U) (A : Set U) (h1 : s z ∈ A) (hStep : ∀ n ∈ A, s n ∈ A) : TextII.IsInductiveSet z s (TextII.adjoinZero z A) := by
+  constructor
+  exact Or.inr rfl
+  intro n hn
+  rcases hn with ha | heq
+  exact Or.inl (hStep n ha)
+  rw [heq]
+  exact Or.inl h1
+
+example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) (A : Set U) (hSub : A ⊆ TextII.positivePart z s I) (h1 : s z ∈ A) (hStep : ∀ n ∈ A, s n ∈ A) : A = TextII.positivePart z s I := by
+  have heq : TextII.adjoinZero z A = TextII.omegaOf z s I := TextII.omegaInductionSet z s I (TextII.adjoinZero z A) hI (TextII.adjoinZeroSubset z s I A hSub) (TextII.adjoinZeroInductive z s A h1 hStep)
+  apply Set.Subset.antisymm
+  exact hSub
+  intro x hx
+  have hxO : x ∈ TextII.omegaOf z s I := hx.1
+  rw [← heq] at hxO
+  rcases hxO with ha | hz
+  exact ha
+  exact False.elim (hx.2 hz)
+
+example : TextII.EmptySpec TextII.natMem 0 := by
+  intro x hx
+  change x < 0 at hx
+  omega
+
+example : TextII.SuccMapSpec TextII.natMem Nat.succ := by
+  intro x y
+  change y < Nat.succ x ↔ y < x ∨ y = x
+  omega
+
+example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : s x ≠ z := by
+  intro h
+  have hx : E x (s x) := TextII.selfMemSucc E s hs x
+  rw [h] at hx
+  exact hz x hx
+
+example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x y : U) (h : s x = s y) (hne : x ≠ y) : E x y := by
+  have hx : E x (s x) := TextII.selfMemSucc E s hs x
+  rw [h] at hx
+  rcases (hs y x).mp hx with hm | heq
+  exact hm
+  exact False.elim (hne heq)
+
+example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hCycle : ∀ x y : U, ¬ (E x y ∧ E y x)) : Function.Injective s := by
+  intro x y h
+  classical
+  by_contra hn
+  have hxy : E x y := TextII.succEqualMem E s hs x y h hn
+  have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (fun heq => hn heq.symm)
+  exact hCycle x y ⟨hxy, hyx⟩
+
+example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : Function.Injective s := by
+  apply TextII.setSuccInjective E s hs
+  intro x y
+  exact TextII.noTwoCycle E hPair hFound x y
+
+example (n : ℕ) : Nat.succ n ≠ 0 := by
+  exact TextII.succNotZero TextII.natMem 0 Nat.succ TextII.natEmpty TextII.natSuccessor n
+
+example (m n : ℕ) (h : Nat.succ m = Nat.succ n) : m = n := by
+  exact TextII.succInjective h
+
+example (n : ℕ) : TextII.addRec n 0 = n := by
+  rfl
+
+example (n k : ℕ) : TextII.addRec n (Nat.succ k) = Nat.succ (TextII.addRec n k) := by
+  rfl
+
+example : TextII.addRec 2 2 = 4 := by
+  change TextII.addRec 2 (Nat.succ (Nat.succ 0)) = 4
+  rw [TextII.addRecSucc, TextII.addRecSucc, TextII.addRecZero]
+
+example (n : ℕ) : TextII.addRec n 0 = n + 0 := by
+  rw [TextII.addRecZero, Nat.add_zero]
+
+example (n k : ℕ) (ih : TextII.addRec n k = n + k) : TextII.addRec n (Nat.succ k) = n + Nat.succ k := by
+  rw [TextII.addRecSucc, Nat.add_succ, ih]
+
+example (n k : ℕ) : TextII.addRec n k = n + k := by
+  exact Nat.rec (motive := fun j => TextII.addRec n j = n + j) (TextII.addRecEqZero n) (TextII.addRecEqStep n) k

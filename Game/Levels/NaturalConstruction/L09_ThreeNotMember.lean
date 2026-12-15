@@ -1,0 +1,32 @@
+import Game.Topics.NaturalConstruction
+
+open Set
+
+World "NaturalConstruction"
+Level 9
+Title "3 は0、1、2のどれでもない"
+
+Introduction "0、1、2 は3に属します。3 がそのいずれかなら自己所属が生じます。正則性公理の帰結を仮定します。"
+
+/-- 3 は0、1、2のどれでもない。 -/
+Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (hNo : ∀ x : U, ¬ E x x) : TextII.threeOf z s ∉ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by
+  Hint "3 が三元集合に属すると仮定します。"
+  intro h
+  Hint "三元集合への所属を等号の選言に直します。"
+  rw [Set.mem_insert_iff, Set.mem_insert_iff, Set.mem_singleton_iff] at h
+  Hint "自己所属を示せば矛盾します。"
+  apply hNo (TextII.threeOf z s)
+  Hint "3 の所属条件を利用します。"
+  apply (TextII.memThree E z s hz hs (TextII.threeOf z s)).mpr
+  Hint "3 が0、1、2のいずれかに等しい場合に分けます。"
+  rcases h with h0 | h1 | h2
+  Hint "0に等しい場合です。"
+  exact Or.inl (Or.inl h0)
+  Hint "1に等しい場合です。"
+  exact Or.inl (Or.inr h1)
+  Hint "2に等しい場合です。"
+  exact Or.inr h2
+
+NewTheorem TextII.firstTwoMem
+
+Conclusion "3 は0、1、2のどれでもないを証明できました。"
