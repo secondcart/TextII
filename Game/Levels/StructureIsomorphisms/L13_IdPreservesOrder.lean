@@ -1,0 +1,25 @@
+import Game.Topics.StructureIsomorphisms
+
+open Set
+
+World "StructureIsomorphisms"
+Level 13
+Title "半順序の反例：正方向は順序を保つ"
+
+Introduction "半順序の反例：正方向は順序を保つ。定義と既習の定理を一つずつ使いましょう。"
+
+/-- 半順序の反例：正方向は順序を保つ。 -/
+Statement : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
+  Hint "二元と元の関係を取ります。"
+  intro x y hxy
+  Hint "等号だけの順序を展開します。"
+  change x = y at hxy
+  Hint "終域の関係を展開します。"
+  change x = y ∨ (x = false ∧ y = true)
+  Hint "等号の場合です。"
+  exact Or.inl hxy
+
+NewDefinition TextII.RelPreserving
+NewTheorem TextII.chainOrderTrans
+
+Conclusion "この問題をクリアしました。次の問題へ進みましょう。"

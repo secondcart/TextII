@@ -24,6 +24,7 @@ import Game.Topics.ZFCAxioms
 import Game.Topics.ChoiceAxiom
 import Game.Topics.NaturalConstruction
 import Game.Topics.NumberConstruction
+import Game.Topics.StructureIsomorphisms
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -5986,3 +5987,221 @@ example : Function.Injective TextII.ratToMyReal := by
   by_contra hne
   have hr : TextII.seqRel (TextII.constSeq q) (TextII.constSeq r) := Quotient.exact h
   exact TextII.constNotRel q r hne hr
+
+example (n : ℤ) : (n + 1) - 1 = n := by
+  omega
+
+example (n : ℤ) : (n - 1) + 1 = n := by
+  omega
+
+example : Function.Bijective TextII.shiftEquiv := by
+  constructor
+  exact TextII.shiftEquiv.injective
+  exact TextII.shiftEquiv.surjective
+
+example (n : ℤ) : TextII.shiftEquiv.symm (TextII.shiftEquiv n) = n ∧ TextII.shiftEquiv (TextII.shiftEquiv.symm n) = n := by
+  constructor
+  exact TextII.shiftEquiv.symm_apply_apply n
+  exact TextII.shiftEquiv.apply_symm_apply n
+
+example : ¬ TextII.PreservesAdd TextII.shiftEquiv := by
+  intro h
+  have h0 := h 0 0
+  change ((0 : ℤ) + 0) + 1 = (0 + 1) + (0 + 1) at h0
+  norm_num at h0
+
+example : Monotone TextII.shiftEquiv := by
+  intro x y hxy
+  change x + 1 ≤ y + 1
+  omega
+
+example (x y : ℤ) : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y := by
+  change x + 1 ≤ y + 1 ↔ x ≤ y
+  omega
+
+example (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x ≤ y := by
+  change TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y
+  exact TextII.shiftOrderIff x y
+
+example : TextII.RelRefl TextII.eqOrder ∧ TextII.RelAntisymm TextII.eqOrder ∧ TextII.RelTrans TextII.eqOrder := by
+  refine ⟨?_, ?_, ?_⟩
+  intro x
+  rfl
+  intro x y hxy hyx
+  exact hxy
+  intro x y z hxy hyz
+  exact Eq.trans hxy hyz
+
+example : TextII.RelRefl TextII.chainOrder := by
+  intro x
+  left
+  rfl
+
+example : TextII.RelAntisymm TextII.chainOrder := by
+  intro x y hxy hyx
+  rcases hxy with he | ⟨hx, hy⟩
+  exact he
+  rcases hyx with he | ⟨hyf, hxt⟩
+  exact he.symm
+  have hbad : false = true := hx.symm.trans hxt
+  cases hbad
+
+example : TextII.RelTrans TextII.chainOrder := by
+  intro x y z hxy hyz
+  rcases hxy with he | ⟨hx, hy⟩
+  subst x
+  exact hyz
+  rcases hyz with he | ⟨hyf, hz⟩
+  subst z
+  exact Or.inr ⟨hx, hy⟩
+  have hbad : true = false := hy.symm.trans hyf
+  cases hbad
+
+example : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
+  intro x y hxy
+  change x = y at hxy
+  change x = y ∨ (x = false ∧ y = true)
+  exact Or.inl hxy
+
+example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) := by
+  intro h
+  have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩
+  have hbad := h false true hft
+  change false = true at hbad
+  cases hbad
+
+example {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf : Function.Injective f) (hm : Monotone f) (x y : α) (hxy : f x ≤ f y) : x ≤ y := by
+  by_contra hn
+  have hyx : y < x := lt_of_not_ge hn
+  have hfyx : f y ≤ f x := hm (le_of_lt hyx)
+  have he : f x = f y := le_antisymm hxy hfyx
+  have heq : x = y := hf he
+  exact hn (le_of_eq heq)
+
+example {α β : Type*} [LinearOrder α] [PartialOrder β] (e : α ≃ β) (hm : Monotone e) : Monotone e.symm := by
+  intro u v huv
+  apply TextII.reflectsOrder e e.injective hm
+  rw [e.apply_symm_apply u, e.apply_symm_apply v]
+  exact huv
+
+example : Nonempty TextII.EvenInt := by
+  refine ⟨⟨6, ?_⟩⟩
+  refine ⟨3, ?_⟩
+  norm_num
+
+example (x y : TextII.EvenInt) : ∃ n : ℤ, x.val + y.val = 2 * n := by
+  rcases x.property with ⟨m, hm⟩
+  rcases y.property with ⟨n, hn⟩
+  refine ⟨m + n, ?_⟩
+  rw [hm, hn]
+  ring
+
+example : Function.Injective TextII.evenDouble := by
+  intro m n h
+  have hv := congrArg (fun z : TextII.EvenInt => z.val) h
+  change 2 * m = 2 * n at hv
+  omega
+
+example : Function.Surjective TextII.evenDouble := by
+  intro z
+  rcases z.property with ⟨n, hn⟩
+  refine ⟨n, ?_⟩
+  apply Subtype.ext
+  change 2 * n = z.val
+  exact hn.symm
+
+example : Function.Bijective TextII.evenDouble := by
+  constructor
+  exact TextII.evenDoubleInj
+  exact TextII.evenDoubleSurj
+
+example : TextII.PreservesAdd TextII.evenDouble := by
+  intro m n
+  apply Subtype.ext
+  change 2 * (m + n) = 2 * m + 2 * n
+  ring
+
+example {α β : Type*} [Add α] [Add β] (e : α ≃ β) (h : TextII.PreservesAdd e) : TextII.PreservesAdd e.symm := by
+  intro u v
+  apply e.injective
+  rw [h (e.symm u) (e.symm v)]
+  rw [e.apply_symm_apply (u + v), e.apply_symm_apply u, e.apply_symm_apply v]
+
+example : TextII.PreservesAdd TextII.evenEquiv.symm := by
+  apply TextII.inversePreservesAdd
+  change TextII.PreservesAdd TextII.evenDouble
+  exact TextII.evenDoubleAdd
+
+example (m n : ℤ) : TextII.evenAddEquiv (m + n) = TextII.evenAddEquiv m + TextII.evenAddEquiv n := by
+  exact TextII.evenAddEquiv.map_add m n
+
+example : ¬ (∀ m n : ℤ, (TextII.evenDouble (m * n)).val = (TextII.evenDouble m).val * (TextII.evenDouble n).val) := by
+  intro h
+  have he := h 1 1
+  change (2 : ℤ) * (1 * 1) = (2 * 1) * (2 * 1) at he
+  norm_num at he
+
+example : ¬ ∃ n : ℤ, (1 : ℤ) = 2 * n := by
+  intro h
+  rcases h with ⟨n, hn⟩
+  omega
+
+example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val) (y : TextII.EvenInt) : (f 1).val * y.val = y.val := by
+  rcases hs y with ⟨n, hn⟩
+  have he := hm 1 n
+  rw [one_mul, hn] at he
+  exact he.symm
+
+example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val) : False := by
+  have he := TextII.mulUnitImage f hs hm (TextII.evenDouble 1)
+  change (f 1).val * 2 = 2 at he
+  have hone : (f 1).val = 1 := by omega
+  have hev := (f 1).property
+  rw [hone] at hev
+  exact TextII.oneNotEven hev
+
+example : ¬ ∃ f : ℤ → TextII.EvenInt, Function.Bijective f ∧ ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val := by
+  intro h
+  rcases h with ⟨f, hf, hm⟩
+  exact TextII.noMulSurj f hf.2 hm
+
+example (n : TextII.PosNat) : TextII.posOne ≤ n := by
+  have hn := n.property
+  change 1 ≤ n.val
+  omega
+
+example {α β : Type*} [Preorder α] [Preorder β] (f : α → β) (hm : Monotone f) (hs : Function.Surjective f) (a : α) (ha : ∀ x : α, a ≤ x) (y : β) : f a ≤ y := by
+  rcases hs y with ⟨x, hx⟩
+  have hax : a ≤ x := ha x
+  have hfx : f a ≤ f x := hm hax
+  rw [hx] at hfx
+  exact hfx
+
+example (f : TextII.PosNat → ℤ) (hm : Monotone f) (hs : Function.Surjective f) : False := by
+  have h := TextII.monotoneImageLeast f hm hs TextII.posOne TextII.posOneLeast (f TextII.posOne - 1)
+  omega
+
+example : ¬ ∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f := by
+  intro h
+  rcases h with ⟨f, hf, hm⟩
+  exact TextII.noMonotoneSurj f hm hf.2
+
+example : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f) := by
+  constructor
+  exact TextII.exercise18_5
+  exact TextII.noOrderBijection
+
+example (α : Type*) [Add α] : TextII.AddIsoExists α α := by
+  exact ⟨AddEquiv.refl α⟩
+
+example {α β : Type*} [Add α] [Add β] (h : TextII.AddIsoExists α β) : TextII.AddIsoExists β α := by
+  rcases h with ⟨e⟩
+  exact ⟨e.symm⟩
+
+example {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExists α β) (h₂ : TextII.AddIsoExists β γ) : TextII.AddIsoExists α γ := by
+  rcases h₁ with ⟨e⟩
+  rcases h₂ with ⟨f⟩
+  exact ⟨e.trans f⟩
+
+example : TextII.AddIsoExists ℤ TextII.EvenInt := by
+  exact ⟨TextII.evenAddEquiv⟩

@@ -68,4 +68,4 @@ import Game.Levels.NumberConstruction.L66_RatToMyRealInj
 World "NumberConstruction"
 Title "整数・有理数・実数の構成"
 Introduction "第26回：同値関係と商型、代表元によらない演算、Cauchy列、Dedekind切断を学びます。"
-Conclusion "第26回をクリアしました。次のテーマは構造として数学を見るです（この版には未収録）。"
+Conclusion "第26回をクリアしました。次は第27回「構造として数学を見る」に進みましょう。"
