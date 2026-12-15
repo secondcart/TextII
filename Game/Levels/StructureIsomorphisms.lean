@@ -41,4 +41,4 @@ import Game.Levels.StructureIsomorphisms.L39_IntEvenAddIso
 World "StructureIsomorphisms"
 Title "構造として数学を見る"
 Introduction "第27回：全単射と同型、順序の保存と反映、加法同型、同型の不存在を学びます。"
-Conclusion "第27回をクリアしました。第II巻の本編を終えました。次のテーマは基本演習です（この版には未収録）。"
+Conclusion "第27回をクリアしました。第II巻の本編を終えました。次は第28回「基本演習」に進みましょう。"

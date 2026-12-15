@@ -25,6 +25,7 @@ import Game.Topics.ChoiceAxiom
 import Game.Topics.NaturalConstruction
 import Game.Topics.NumberConstruction
 import Game.Topics.StructureIsomorphisms
+import Game.Topics.BasicExercises
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -6205,3 +6206,266 @@ example {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExist
 
 example : TextII.AddIsoExists ℤ TextII.EvenInt := by
   exact ⟨TextII.evenAddEquiv⟩
+
+example {α : Type*} (A B C : Set α) : A ∩ (B \ C) = (A ∩ B) \ C := by
+  ext x
+  constructor
+  intro hx
+  rcases hx with ⟨ha, hb, hc⟩
+  exact ⟨⟨ha, hb⟩, hc⟩
+  intro hx
+  rcases hx with ⟨⟨ha, hb⟩, hc⟩
+  exact ⟨ha, hb, hc⟩
+
+example : ∀ x : ℝ, ∃ y : ℝ, x < y := by
+  intro x
+  use x + 1
+  linarith
+
+example : ∀ ε : ℝ, 0 < ε → ∃ y : ℝ, 0 < y ∧ y < ε := by
+  intro ε hε
+  refine ⟨ε / 2, ?_, ?_⟩
+  linarith
+  linarith
+
+example : (¬ ∃ x : ℚ, x ^ 2 = 2) ↔ (∀ x : ℚ, x ^ 2 ≠ 2) := by
+  constructor
+  intro h x hx
+  exact h ⟨x, hx⟩
+  intro h he
+  rcases he with ⟨x, hx⟩
+  exact h x hx
+
+example {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set α) : f '' (S ∩ T) = f '' S ∩ f '' T := by
+  apply Set.Subset.antisymm
+  exact TextII.imageInterSubset f S T
+  intro y hy
+  rcases hy with ⟨⟨s, hs, hsy⟩, ⟨t, ht, hty⟩⟩
+  have he : f s = f t := hsy.trans hty.symm
+  have hst : s = t := hf he
+  subst t
+  exact ⟨s, ⟨hs, ht⟩, hsy⟩
+
+example {α β : Type*} (f : α → β) (h : ∀ S T : Set α, f '' (S ∩ T) = f '' S ∩ f '' T) : Function.Injective f := by
+  intro a b hab
+  have ha : f a ∈ f '' ({a} : Set α) := ⟨a, Set.mem_singleton_iff.mpr rfl, rfl⟩
+  have hb : f a ∈ f '' ({b} : Set α) := ⟨b, Set.mem_singleton_iff.mpr rfl, hab.symm⟩
+  have hy : f a ∈ f '' ({a} : Set α) ∩ f '' ({b} : Set α) := ⟨ha, hb⟩
+  rw [← h ({a} : Set α) ({b} : Set α)] at hy
+  rcases hy with ⟨x, hx, _⟩
+  have hxa : x = a := Set.mem_singleton_iff.mp hx.1
+  have hxb : x = b := Set.mem_singleton_iff.mp hx.2
+  exact hxa.symm.trans hxb
+
+example {α β : Type*} (f : α → β) : (∀ S T : Set α, f '' (S ∩ T) = f '' S ∩ f '' T) ↔ Function.Injective f := by
+  constructor
+  exact TextII.injOfImageInter f
+  intro hf S T
+  exact TextII.reviewImageInterOfInj f hf S T
+
+example {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) ⊆ T := by
+  intro y hy
+  rcases hy with ⟨x, hx, hxy⟩
+  change f x ∈ T at hx
+  rw [hxy] at hx
+  exact hx
+
+example {α β : Type*} (f : α → β) (hf : Function.Surjective f) (T : Set β) : f '' (f ⁻¹' T) = T := by
+  apply Set.Subset.antisymm
+  exact TextII.reviewImagePreimageSubset f T
+  intro y hy
+  rcases hf y with ⟨x, hxy⟩
+  refine ⟨x, ?_, hxy⟩
+  change f x ∈ T
+  rw [hxy]
+  exact hy
+
+example {α β : Type*} (f : α → β) (h : ∀ T : Set β, f '' (f ⁻¹' T) = T) : Function.Surjective f := by
+  intro y
+  have hy : y ∈ (Set.univ : Set β) := Set.mem_univ y
+  rw [← h Set.univ] at hy
+  rcases hy with ⟨x, _, hxy⟩
+  exact ⟨x, hxy⟩
+
+example {α β : Type*} (f : α → β) : (∀ T : Set β, f '' (f ⁻¹' T) = T) ↔ Function.Surjective f := by
+  constructor
+  exact TextII.surjOfImagePreimage f
+  intro hf T
+  exact TextII.reviewImagePreimageOfSurj f hf T
+
+example {α : Type*} (r : α → α → Prop) (hr : Equivalence r) (a b : α) : TextII.eqClass r a = TextII.eqClass r b ↔ r a b := by
+  constructor
+  intro h
+  have ha : a ∈ TextII.eqClass r a := hr.refl a
+  rw [h] at ha
+  exact ha
+  intro hab
+  ext x
+  change r x a ↔ r x b
+  constructor
+  intro hxa
+  exact hr.trans hxa hab
+  intro hxb
+  exact hr.trans hxb (hr.symm hab)
+
+example (n : ℕ) (hn : 0 < n) (b : Bool) : 0 < TextII.parityValue n b := by
+  cases b
+  change 0 < 2 * n - 1
+  omega
+  change 0 < 2 * n
+  omega
+
+example (n : TextII.PosNat) : (TextII.parityMap (n, false)).val = 2 * n.val - 1 ∧ (TextII.parityMap (n, true)).val = 2 * n.val := by
+  constructor
+  rfl
+  rfl
+
+example (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (b c : Bool) (h : TextII.parityValue n b = TextII.parityValue m c) : n = m ∧ b = c := by
+  cases b <;> cases c
+  change 2 * n - 1 = 2 * m - 1 at h
+  exact ⟨by omega, rfl⟩
+  change 2 * n - 1 = 2 * m at h
+  omega
+  change 2 * n = 2 * m - 1 at h
+  omega
+  change 2 * n = 2 * m at h
+  exact ⟨by omega, rfl⟩
+
+example : Function.Injective TextII.parityMap := by
+  intro p q h
+  have hv := congrArg (fun k : TextII.PosNat => k.val) h
+  change TextII.parityValue p.1.val p.2 = TextII.parityValue q.1.val q.2 at hv
+  have he := TextII.parityValueInj p.1.val q.1.val p.1.property q.1.property p.2 q.2 hv
+  exact Prod.ext (Subtype.ext he.1) he.2
+
+example (y : TextII.PosNat) (h : y.val % 2 = 0) : ∃ p : TextII.PosNat × Bool, TextII.parityMap p = y := by
+  have hy := y.property
+  have hp : 0 < y.val / 2 := by omega
+  refine ⟨(⟨y.val / 2, hp⟩, true), ?_⟩
+  apply Subtype.ext
+  change 2 * (y.val / 2) = y.val
+  omega
+
+example (y : TextII.PosNat) (h : y.val % 2 ≠ 0) : ∃ p : TextII.PosNat × Bool, TextII.parityMap p = y := by
+  have hy := y.property
+  have hp : 0 < (y.val + 1) / 2 := by omega
+  refine ⟨(⟨(y.val + 1) / 2, hp⟩, false), ?_⟩
+  apply Subtype.ext
+  change 2 * ((y.val + 1) / 2) - 1 = y.val
+  omega
+
+example : Function.Surjective TextII.parityMap := by
+  intro y
+  by_cases h : y.val % 2 = 0
+  exact TextII.parityEvenPreimage y h
+  exact TextII.parityOddPreimage y h
+
+example : Function.Bijective TextII.parityMap := by
+  exact ⟨TextII.parityInj, TextII.paritySurj⟩
+
+example (n : ℕ) : Finite (Fin n → Bool) := by
+  infer_instance
+
+example : Countable TextII.BinaryWords := by
+  infer_instance
+
+example : TextII.binaryCode [false, true] = 5 := by
+  rfl
+
+example (b : Bool) (l : List Bool) : 0 < TextII.binaryCode (b :: l) := by
+  cases b
+  change 0 < 2 * TextII.binaryCode l + 1
+  omega
+  change 0 < 2 * TextII.binaryCode l + 2
+  omega
+
+example (b c : Bool) (l r : List Bool) (h : TextII.binaryCode (b :: l) = TextII.binaryCode (c :: r)) : b = c ∧ TextII.binaryCode l = TextII.binaryCode r := by
+  cases b <;> cases c
+  change 2 * TextII.binaryCode l + 1 = 2 * TextII.binaryCode r + 1 at h
+  exact ⟨rfl, by omega⟩
+  change 2 * TextII.binaryCode l + 1 = 2 * TextII.binaryCode r + 2 at h
+  omega
+  change 2 * TextII.binaryCode l + 2 = 2 * TextII.binaryCode r + 1 at h
+  omega
+  change 2 * TextII.binaryCode l + 2 = 2 * TextII.binaryCode r + 2 at h
+  exact ⟨rfl, by omega⟩
+
+example : ∀ r : List Bool, TextII.binaryCode [] = TextII.binaryCode r → ([] : List Bool) = r := by
+  intro r h
+  rcases r with _ | ⟨b, r⟩
+  rfl
+  have hp := TextII.binaryCodeConsPos b r
+  change 0 = TextII.binaryCode (b :: r) at h
+  omega
+
+example (b : Bool) (l : List Bool) (ih : ∀ r : List Bool, TextII.binaryCode l = TextII.binaryCode r → l = r) : ∀ r : List Bool, TextII.binaryCode (b :: l) = TextII.binaryCode r → b :: l = r := by
+  intro r h
+  rcases r with _ | ⟨c, r⟩
+  have hp := TextII.binaryCodeConsPos b l
+  change TextII.binaryCode (b :: l) = 0 at h
+  omega
+  rcases TextII.binaryCodeConsEq b c l r h with ⟨hbc, ht⟩
+  have hl := ih r ht
+  rw [hbc, hl]
+
+example : Function.Injective TextII.binaryCode := by
+  intro l r h
+  exact List.rec (motive := fun l => ∀ r : List Bool, TextII.binaryCode l = TextII.binaryCode r → l = r) TextII.binaryCodeNil TextII.binaryCodeStep l r h
+
+example : Countable (List Bool) := by
+  exact TextII.binaryCodeInj.countable
+
+example : Countable (List Bool) ∧ ¬ Countable TextII.BitSeq := by
+  constructor
+  exact TextII.binaryListsCountable
+  exact TextII.bitSeqNotCountable
+
+example (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
+  intro h
+  rcases h with ⟨e⟩
+  exact TextII.cantorNoSurj e e.surjective
+
+example {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R ↔ ¬ E x x := by
+  intro h
+  rcases h with ⟨R, hR⟩
+  have hself : E R R ↔ ¬ E R R := hR R
+  by_cases hmem : E R R
+  have hn : ¬ E R R := hself.mp hmem
+  exact hn hmem
+  have hp : E R R := hself.mpr hmem
+  exact hmem hp
+
+example : TextII.intAdd (TextII.mkInt (1, 4)) (TextII.mkInt (5, 2)) = TextII.mkInt (0, 0) := by
+  change TextII.mkInt (6, 6) = TextII.mkInt (0, 0)
+  apply Quotient.sound
+  change 6 + 0 = 6 + 0
+  norm_num
+
+example : TextII.intMul (TextII.mkInt (2, 3)) (TextII.mkInt (4, 1)) = TextII.mkInt (0, 3) := by
+  change TextII.mkInt (11, 14) = TextII.mkInt (0, 3)
+  apply Quotient.sound
+  change 11 + 3 = 14 + 0
+  norm_num
+
+example (n : ℤ) : -(-n) = n := by
+  ring
+
+example : Function.Bijective TextII.negEquiv := by
+  constructor
+  exact TextII.negEquiv.injective
+  exact TextII.negEquiv.surjective
+
+example : TextII.PreservesAdd TextII.negEquiv := by
+  intro m n
+  change -(m + n) = -m + -n
+  ring
+
+example (m n : ℤ) : TextII.negAddEquiv (m + n) = TextII.negAddEquiv m + TextII.negAddEquiv n := by
+  exact TextII.negAddEquiv.map_add m n
+
+example : ¬ Monotone (fun n : ℤ => -n) := by
+  intro h
+  have h01 : (0 : ℤ) ≤ 1 := by norm_num
+  have he := h h01
+  change -(0 : ℤ) ≤ -1 at he
+  norm_num at he
