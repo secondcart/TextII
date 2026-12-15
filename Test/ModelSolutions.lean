@@ -20,6 +20,7 @@ import Game.Topics.CountableSets
 import Game.Topics.UncountableSets
 import Game.Topics.CantorTheorem
 import Game.Topics.NaiveSetTheory
+import Game.Topics.ZFCAxioms
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -4867,3 +4868,223 @@ example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R)
   have hn : ¬ E R R := fun hp => (hi.mp hp) hp
   have hp : E R R := hi.mpr hn
   exact hn hp
+
+/-! 第23回：ZFCの公理を眺める -/
+
+example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (h : ∀ x : U, E x A ↔ E x B) : A = B := by
+  exact hExt A B h
+
+example {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = B := by
+  apply Set.ext
+  exact h
+
+example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (hA : TextII.EmptySpec E A) (hB : TextII.EmptySpec E B) : A = B := by
+  apply hExt A B
+  intro x
+  constructor
+  intro hx
+  exact False.elim (hA x hx)
+  intro hx
+  exact False.elim (hB x hx)
+
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a b : U) : ∃ C : U, E a C ∧ E b C := by
+  rcases hPair a b with ⟨C, hC⟩
+  refine ⟨C, ?_⟩
+  constructor
+  exact (hC a).mpr (Or.inl rfl)
+  exact (hC b).mpr (Or.inr rfl)
+
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a : U) : ∃ C : U, ∀ x : U, E x C ↔ x = a := by
+  rcases hPair a a with ⟨C, hC⟩
+  refine ⟨C, ?_⟩
+  intro x
+  constructor
+  intro hx
+  rcases (hC x).mp hx with ha | ha
+  exact ha
+  exact ha
+  intro hx
+  exact (hC x).mpr (Or.inl hx)
+
+example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x S) : E x A ∨ E x B := by
+  rcases (hS x).mp hx with ⟨D, hDC, hxD⟩
+  rcases (hC D).mp hDC with hDA | hDB
+  left
+  rw [hDA] at hxD
+  exact hxD
+  right
+  rw [hDB] at hxD
+  exact hxD
+
+example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x A ∨ E x B) : E x S := by
+  apply (hS x).mpr
+  rcases hx with hxA | hxB
+  refine ⟨A, ?_, hxA⟩
+  exact (hC A).mpr (Or.inl rfl)
+  refine ⟨B, ?_, hxB⟩
+  exact (hC B).mpr (Or.inr rfl)
+
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hUnion : TextII.UnionAxiom E) (A B : U) : ∃ S : U, ∀ x : U, E x S ↔ E x A ∨ E x B := by
+  rcases hPair A B with ⟨C, hC⟩
+  rcases hUnion C with ⟨S, hS⟩
+  refine ⟨S, ?_⟩
+  intro x
+  constructor
+  intro hx
+  exact TextII.binaryUnionForward E A B C S x hC hS hx
+  intro hx
+  exact TextII.binaryUnionBackward E A B C S x hC hS hx
+
+example {U : Type*} (E : U → U → Prop) (A : U) : TextII.ObjectSubset E A A := by
+  intro x hx
+  exact hx
+
+example {U : Type*} (E : U → U → Prop) (hPower : TextII.PowerAxiom E) (A : U) : ∃ P : U, (∀ B : U, E B P ↔ TextII.ObjectSubset E B A) ∧ E A P := by
+  rcases hPower A with ⟨P, hP⟩
+  refine ⟨P, hP, ?_⟩
+  apply (hP A).mpr
+  exact TextII.objectSubsetRefl E A
+
+example {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α, x ∈ B ↔ x ∈ A ∧ P x := by
+  refine ⟨TextII.restrictSet A P, ?_⟩
+  intro x
+  rfl
+
+example {U : Type*} (E : U → U → Prop) (P : U → Prop) (A : U) (hSep : TextII.SeparationFor E P) : ∃ B : U, TextII.ObjectSubset E B A ∧ (∀ x : U, E x B ↔ E x A ∧ P x) := by
+  rcases hSep A with ⟨B, hB⟩
+  refine ⟨B, ?_, hB⟩
+  intro x hx
+  exact ((hB x).mp hx).1
+
+example {U : Type*} (E : U → U → Prop) (hSep : TextII.SeparationFor E (fun x => ¬ E x x)) (A : U) : ∃ R : U, TextII.ObjectSubset E R A ∧ ¬ E R A := by
+  rcases hSep A with ⟨R, hR⟩
+  refine ⟨R, ?_⟩
+  exact TextII.boundedRussellBoth E A R hR
+
+example {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ E x B := by
+  exact hSep A
+
+example {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => ¬ E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ ¬ E x B := by
+  exact hSep A
+
+example {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
+  rcases hSep A with ⟨e, he⟩
+  refine ⟨e, ?_⟩
+  intro x hx
+  have hn : x ≠ x := ((he x).mp hx).2
+  exact hn rfl
+
+example {U : Type*} (x : U) : ∃! y : U, y = x := by
+  refine ⟨x, rfl, ?_⟩
+  intro y hy
+  exact hy
+
+example {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y : U, y = x := by
+  intro x hx
+  exact TextII.identityUnique x
+
+example {U : Type*} (E : U → U → Prop) (hRep : TextII.ReplacementFor E (fun x y => y = x)) (A : U) : ∃ B : U, ∀ y : U, E y B ↔ E y A := by
+  have h : ∀ x : U, E x A → ∃! y : U, y = x := TextII.identityUniqueOn E A
+  rcases hRep A h with ⟨B, hB⟩
+  refine ⟨B, ?_⟩
+  intro y
+  constructor
+  intro hy
+  rcases (hB y).mp hy with ⟨x, hx, hyx⟩
+  rw [hyx]
+  exact hx
+  intro hy
+  exact (hB y).mpr ⟨y, hy, rfl⟩
+
+example {α β : Type*} (A : Set α) (f : α → β) : ∃ B : Set β, ∀ y : β, y ∈ B ↔ ∃ x ∈ A, f x = y := by
+  refine ⟨f '' A, ?_⟩
+  intro y
+  rfl
+
+example {U : Type*} (E : U → U → Prop) (x s : U) (hs : TextII.SuccessorSpec E x s) : E x s := by
+  apply (hs x).mpr
+  right
+  rfl
+
+example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ e : U, TextII.EmptySpec E e := by
+  rcases hInf with ⟨I, e, he, heI, hStep⟩
+  exact ⟨e, he⟩
+
+example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ I e s : U, TextII.EmptySpec E e ∧ E e I ∧ E s I ∧ TextII.SuccessorSpec E e s := by
+  rcases hInf with ⟨I, e, he, heI, hStep⟩
+  rcases hStep e heI with ⟨s, hsI, hs⟩
+  exact ⟨I, e, s, he, heI, hsI, hs⟩
+
+example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
+  rcases hInf with ⟨I, e, he, heI, hStep⟩
+  exact TextII.emptyExistsFromSeparation E I hSep
+
+example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃! e : U, TextII.EmptySpec E e := by
+  rcases TextII.emptyViaInfinitySeparation E hInf hSep with ⟨e, he⟩
+  refine ⟨e, he, ?_⟩
+  intro b hb
+  exact TextII.emptyUnique E hExt b e hb he
+
+example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) : ∃ x : U, E x A ∧ ∀ y : U, E y x → ¬ E y A := by
+  exact hFound A hA
+
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x : U) : ¬ E x x := by
+  intro hxx
+  rcases TextII.singletonExists E hPair x with ⟨C, hC⟩
+  have hxC : E x C := (hC x).mpr rfl
+  rcases hFound C ⟨x, hxC⟩ with ⟨z, hzC, hz⟩
+  have hzx : z = x := (hC z).mp hzC
+  subst z
+  exact hz x hxx hxC
+
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x y : U) : ¬ (E x y ∧ E y x) := by
+  intro h
+  rcases h with ⟨hxy, hyx⟩
+  rcases hPair x y with ⟨C, hC⟩
+  have hxC : E x C := (hC x).mpr (Or.inl rfl)
+  have hyC : E y C := (hC y).mpr (Or.inr rfl)
+  rcases hFound C ⟨x, hxC⟩ with ⟨z, hzC, hz⟩
+  rcases (hC z).mp hzC with hzx | hzy
+  subst z
+  exact hz y hyx hyC
+  subst z
+  exact hz x hxy hxC
+
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : ¬ ∃ x y : U, E x y ∧ E y x := by
+  intro h
+  rcases h with ⟨x, y, hxy⟩
+  exact TextII.noTwoCycle E hPair hFound x y hxy
+
+example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) (hPred : ∀ x : U, E x A → ∃ y : U, E y A ∧ E y x) : False := by
+  rcases hFound A hA with ⟨x, hxA, hx⟩
+  rcases hPred x hxA with ⟨y, hyA, hyx⟩
+  exact hx y hyx hyA
+
+example {U : Type*} (E : U → U → Prop) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (X : U) (hX : ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : ∀ x : U, E x X → ∃ y : U, E y X ∧ E y x := by
+  intro x hx
+  rcases (hX x).mp hx with ⟨n, hn⟩
+  refine ⟨s (n + 1), ?_, ?_⟩
+  exact (hX (s (n + 1))).mpr ⟨n + 1, rfl⟩
+  rw [hn]
+  exact hStep n
+
+example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (hRange : ∃ X : U, ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : False := by
+  rcases hRange with ⟨X, hX⟩
+  have hs0 : E (s 0) X := (hX (s 0)).mpr ⟨0, rfl⟩
+  have hp : ∀ x : U, E x X → ∃ y : U, E y X ∧ E y x := TextII.descendingRangePred E s hStep X hX
+  exact TextII.foundationNoInternalPred E hFound X ⟨s 0, hs0⟩ hp
+
+example {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
+  refine ⟨?_⟩
+  intro a
+  exact TextII.chooseOne h
+
+example {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : Nonempty ((i : ι) → B i) := by
+  refine ⟨?_⟩
+  intro i
+  exact TextII.chooseOne (h i)
+
+example : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
+  refine ⟨fun n => n, ?_⟩
+  intro n
+  exact Or.inl rfl

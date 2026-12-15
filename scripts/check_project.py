@@ -5,7 +5,7 @@ import re
 from functools import lru_cache
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem','NaiveSetTheory']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem','NaiveSetTheory','ZFCAxioms']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -29,6 +29,7 @@ assert 'Dependency CardinalityBijections → CountableSets' in root_text
 assert 'Dependency CountableSets → UncountableSets' in root_text
 assert 'Dependency UncountableSets → CantorTheorem' in root_text
 assert 'Dependency CantorTheorem → NaiveSetTheory' in root_text
+assert 'Dependency NaiveSetTheory → ZFCAxioms' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -38,10 +39,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean','ZFCAxioms.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean','ZFCAxioms.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [*registered.values(), *new_names.values()] for n in group}
 @lru_cache(maxsize=None)
@@ -88,7 +89,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections','CountableSets','UncountableSets','CantorTheorem','NaiveSetTheory'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections','CountableSets','UncountableSets','CantorTheorem','NaiveSetTheory','ZFCAxioms'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -262,5 +263,13 @@ for i, lemma in [(1, 'memRestrictSet'), (2, 'restrictSetSubset'), (10, 'russellS
 assert len(list((root/'Game/Levels/NaiveSetTheory').glob('L*.lean'))) == 27
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/NaiveSetTheory').glob('L*.lean'))
 assert re.findall(r'^import (.+)$', topics22, re.M) == ['Game.Topics.CantorTheorem']
+topics23 = (root/'Game/Topics/ZFCAxioms.lean').read_text(encoding='utf-8')
+for i, lemma in [(1, 'equalOfSameMembers'), (3, 'emptyUnique'), (4, 'pairMembers'), (5, 'singletonExists'), (6, 'binaryUnionForward'), (7, 'binaryUnionBackward'), (8, 'binaryUnionExists'), (9, 'objectSubsetRefl'), (10, 'selfInPower'), (11, 'typedSeparation'), (12, 'separationSubset'), (13, 'separationRussell'), (14, 'interExists'), (15, 'diffExists'), (16, 'emptyExistsFromSeparation'), (17, 'identityUnique'), (18, 'identityUniqueOn'), (19, 'identityReplacement'), (21, 'successorSelfMem'), (22, 'infinityGivesEmpty'), (23, 'infinityFirstSuccessor'), (24, 'emptyViaInfinitySeparation'), (25, 'emptyExistsUnique'), (26, 'foundationWitness'), (27, 'noSelfMembership'), (28, 'noTwoCycle'), (29, 'noTwoCycleExists'), (30, 'foundationNoInternalPred'), (31, 'descendingRangePred'), (32, 'noDescendingWithRange'), (34, 'chooseAll'), (35, 'explicitChoice')]:
+    example = expected[694+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics23, lemma
+assert len(list((root/'Game/Levels/ZFCAxioms').glob('L*.lean'))) == 35
+assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/ZFCAxioms').glob('L*.lean'))
+assert re.findall(r'^import (.+)$', topics23, re.M) == ['Game.Topics.NaiveSetTheory']
+assert not re.search(r'^\s*axiom\s+', topics23, re.M), 'Do not add axioms to Lean'
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')
