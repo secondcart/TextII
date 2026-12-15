@@ -17,6 +17,7 @@ import Game.Topics.CompositionQuotients
 import Game.Topics.FiniteInfinite
 import Game.Topics.CardinalityBijections
 import Game.Topics.CountableSets
+import Game.Topics.UncountableSets
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -4381,3 +4382,208 @@ example : Function.Surjective (fun p : TextII.PosNat × ℕ => TextII.commonEnum
 
 example : Countable ℚ := by
   exact Function.Surjective.countable TextII.commonEnumerationSurj
+
+open scoped Topology BigOperators
+
+/-! 第20回：非可算集合 -/
+
+example (n : ℕ) : TextII.zeroSeq n = false := by
+  rfl
+
+example : TextII.alternatingSeq 0 = false ∧ TextII.alternatingSeq 1 = true := by
+  constructor
+  decide
+  decide
+
+example : Nonempty TextII.BitSeq := by
+  exact ⟨TextII.zeroSeq⟩
+
+example (b : Bool) : (!b) ≠ b := by
+  cases b <;> decide
+
+example (f : ℕ → TextII.BitSeq) (n : ℕ) : TextII.diagonal f n ≠ f n n := by
+  change (!(f n n)) ≠ f n n
+  exact TextII.flipNe (f n n)
+
+example (f : ℕ → TextII.BitSeq) (n : ℕ) : TextII.diagonal f ≠ f n := by
+  intro h
+  have hn : TextII.diagonal f n = f n n := congrArg (fun s : TextII.BitSeq => s n) h
+  exact TextII.exercise20_3 f n hn
+
+example (f : ℕ → TextII.BitSeq) : ¬ Function.Surjective f := by
+  intro hf
+  rcases hf (TextII.diagonal f) with ⟨n, hn⟩
+  exact TextII.diagonalNe f n hn.symm
+
+example : ¬ Countable TextII.BitSeq := by
+  intro hc
+  letI : Nonempty TextII.BitSeq := TextII.bitsNonempty
+  rcases (TextII.countableIffEnumeration TextII.BitSeq).mp hc with ⟨f, hf⟩
+  exact TextII.noSurjBitSeq f hf
+
+example {α β : Type*} (f : α → β) (hf : Function.Injective f) (ha : ¬ Countable α) : ¬ Countable β := by
+  intro hb
+  letI : Countable β := hb
+  exact ha (TextII.countableOfInj f hf)
+
+example (b : Bool) : 0 ≤ TextII.digit b ∧ TextII.digit b ≤ 1 := by
+  cases b <;> norm_num [TextII.digit]
+
+example : Summable (fun n : ℕ => (1 / 3 : ℝ)^n) := by
+  exact summable_geometric_of_lt_one (by norm_num) (by norm_num)
+
+example : Summable TextII.weight := by
+  exact Summable.mul_left (2 / 3 : ℝ) TextII.geoSummable
+
+example (n : ℕ) : 0 ≤ TextII.weight n := by
+  unfold TextII.weight
+  positivity
+
+example (s : TextII.BitSeq) (n : ℕ) : 0 ≤ TextII.bitTerm s n := by
+  exact mul_nonneg (TextII.weightNonneg n) (TextII.digitBounds (s n)).1
+
+example (s : TextII.BitSeq) (n : ℕ) : TextII.bitTerm s n ≤ TextII.weight n := by
+  have h := mul_le_mul_of_nonneg_left (TextII.digitBounds (s n)).2 (TextII.weightNonneg n)
+  rw [mul_one] at h
+  exact h
+
+example (s : TextII.BitSeq) : Summable (TextII.bitTerm s) := by
+  exact Summable.of_nonneg_of_le (TextII.termNonneg s) (TextII.termLe s) TextII.weightSummable
+
+example : (∑' n : ℕ, TextII.weight n) = 1 := by
+  change (∑' n : ℕ, (2 / 3 : ℝ) * (1 / 3 : ℝ)^n) = 1
+  rw [Summable.tsum_mul_left (2 / 3 : ℝ) TextII.geoSummable]
+  rw [tsum_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 3) (by norm_num : (1 / 3 : ℝ) < 1)]
+  norm_num
+
+example (s : TextII.BitSeq) : 0 ≤ TextII.ternary s ∧ TextII.ternary s ≤ 1 := by
+  constructor
+  exact tsum_nonneg (TextII.termNonneg s)
+  have h := Summable.tsum_le_tsum (TextII.termLe s) (TextII.termSummable s) TextII.weightSummable
+  rw [TextII.weightSum] at h
+  exact h
+
+example (s : TextII.BitSeq) (n : ℕ) : TextII.tailSeq s n = s (n + 1) := by
+  rfl
+
+example (s : TextII.BitSeq) (n : ℕ) : TextII.bitTerm s (n + 1) = (1 / 3 : ℝ) * TextII.bitTerm (TextII.tailSeq s) n := by
+  simp only [TextII.bitTerm, TextII.weight, TextII.tailSeq, pow_succ]
+  ring
+
+example (s : TextII.BitSeq) : (∑' n : ℕ, TextII.bitTerm s (n + 1)) = (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) := by
+  rw [tsum_congr (TextII.termShift s)]
+  exact Summable.tsum_mul_left (1 / 3 : ℝ) (TextII.termSummable (TextII.tailSeq s))
+
+example (s : TextII.BitSeq) : TextII.ternary s = (2 / 3 : ℝ) * TextII.digit (s 0) + (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) := by
+  change (∑' n : ℕ, TextII.bitTerm s n) = _
+  rw [Summable.tsum_eq_zero_add (TextII.termSummable s)]
+  rw [TextII.tailSum s]
+  simp [TextII.bitTerm, TextII.weight]
+
+example (s : TextII.BitSeq) (h : s 0 = false) : TextII.ternary s ≤ 1 / 3 := by
+  have hb := (TextII.ternaryBounds (TextII.tailSeq s)).2
+  rw [TextII.headTail s, h]
+  change (2 / 3 : ℝ) * 0 + (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) ≤ 1 / 3
+  linarith
+
+example (s : TextII.BitSeq) (h : s 0 = true) : 2 / 3 ≤ TextII.ternary s := by
+  have hb := (TextII.ternaryBounds (TextII.tailSeq s)).1
+  rw [TextII.headTail s, h]
+  change (2 / 3 : ℝ) ≤ (2 / 3 : ℝ) * 1 + (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s)
+  linarith
+
+example (a b : TextII.BitSeq) (ha : a 0 = false) (hb : b 0 = true) : TextII.ternary a ≠ TextII.ternary b := by
+  intro h
+  have h₁ := TextII.headZeroUpper a ha
+  have h₂ := TextII.headOneLower b hb
+  linarith
+
+example (a b : TextII.BitSeq) (h : TextII.ternary a = TextII.ternary b) : a 0 = b 0 := by
+  cases ha : a 0 <;> cases hb : b 0
+  rfl
+  exact False.elim (TextII.headMixed a b ha hb h)
+  exact False.elim (TextII.headMixed b a hb ha h.symm)
+  rfl
+
+example (a b : TextII.BitSeq) (h : TextII.ternary a = TextII.ternary b) : TextII.ternary (TextII.tailSeq a) = TextII.ternary (TextII.tailSeq b) := by
+  have hh := TextII.headEq a b h
+  rw [TextII.headTail a, TextII.headTail b, hh] at h
+  linarith
+
+example (n : ℕ) (ih : ∀ a b : TextII.BitSeq, TextII.ternary a = TextII.ternary b → a n = b n) : ∀ a b : TextII.BitSeq, TextII.ternary a = TextII.ternary b → a (n + 1) = b (n + 1) := by
+  intro a b h
+  have ht := TextII.tailEq a b h
+  exact ih (TextII.tailSeq a) (TextII.tailSeq b) ht
+
+example (n : ℕ) : ∀ a b : TextII.BitSeq, TextII.ternary a = TextII.ternary b → a n = b n := by
+  exact Nat.rec (motive := fun k => ∀ a b : TextII.BitSeq, TextII.ternary a = TextII.ternary b → a k = b k) TextII.headEq TextII.digitEqStep n
+
+example : Function.Injective TextII.ternary := by
+  intro a b h
+  funext n
+  exact TextII.digitEq n a b h
+
+example : ¬ Countable ℝ := by
+  exact TextII.notCountableOfInj TextII.ternary TextII.ternaryInj TextII.bitSeqNotCountable
+
+example : Function.Injective TextII.ternaryInterval := by
+  intro a b h
+  have heq : TextII.ternary a = TextII.ternary b := congrArg (fun x : ↥(Set.Icc (0 : ℝ) 1) => x.val) h
+  exact TextII.ternaryInj heq
+
+example : ¬ (Set.Icc (0 : ℝ) 1).Countable := by
+  exact TextII.notCountableOfInj TextII.ternaryInterval TextII.intervalInj TextII.bitSeqNotCountable
+
+example : Function.Injective (fun n : ℕ => (n : ℝ)) := by
+  intro a b h
+  change (a : ℝ) = (b : ℝ) at h
+  exact_mod_cast h
+
+example : TextII.SizeLT ℕ ℝ := by
+  constructor
+  exact TextII.sizeLEOfInj (fun n : ℕ => (n : ℝ)) TextII.natRealInj
+  intro h
+  rcases h with ⟨e⟩
+  exact TextII.realsNotCountable (TextII.countableOfInj e.symm e.symm.injective)
+
+example : TextII.rationalReals.Countable := by
+  letI : Countable ℚ := TextII.rationalsCountable
+  exact TextII.countableRange (fun q : ℚ => (q : ℝ))
+
+example : TextII.rationalReals ∪ TextII.irrationalReals = Set.univ := by
+  apply Set.ext
+  intro x
+  change (x ∈ TextII.rationalReals ∨ (True ∧ x ∉ TextII.rationalReals)) ↔ True
+  by_cases h : x ∈ TextII.rationalReals
+  simp [h]
+  simp [h]
+
+example : ¬ TextII.irrationalReals.Countable := by
+  intro h
+  have hu := Set.Countable.union TextII.rationalRealsCountable h
+  rw [TextII.rationalIrrationalUnion] at hu
+  exact TextII.realsNotCountable (Set.countable_univ_iff.mp hu)
+
+example (s : TextII.BitSeq) (n : ℕ) : n ∈ TextII.bitsToSet s ↔ s n = true := by
+  rfl
+
+example (s : TextII.BitSeq) : TextII.setToBits (TextII.bitsToSet s) = s := by
+  funext n
+  cases h : s n <;> simp [TextII.setToBits, TextII.bitsToSet, h]
+
+example (S : Set ℕ) : TextII.bitsToSet (TextII.setToBits S) = S := by
+  apply Set.ext
+  intro n
+  simp [TextII.bitsToSet, TextII.setToBits]
+
+example : TextII.SameSize TextII.BitSeq (Set ℕ) := by
+  exact ⟨TextII.bitsSetEquiv⟩
+
+example (f : ℕ → TextII.BitSeq) : TextII.bitsToSet (TextII.diagonal f) = {n | n ∉ TextII.bitsToSet (f n)} := by
+  apply Set.ext
+  intro n
+  change (!(f n n)) = true ↔ ¬ f n n = true
+  cases f n n <;> decide
+
+example : ¬ Countable (Set ℕ) := by
+  exact TextII.notCountableOfInj TextII.bitsSetEquiv TextII.bitsSetEquiv.injective TextII.bitSeqNotCountable

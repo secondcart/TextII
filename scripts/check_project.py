@@ -5,7 +5,7 @@ import re
 from functools import lru_cache
 
 root = Path(__file__).resolve().parents[1]
-worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets']
+worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 assert re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M) == worlds
 assert 'Dependency Propositions → Connectives' in root_text
@@ -26,6 +26,7 @@ assert 'Dependency ImagesPreimages → CompositionQuotients' in root_text
 assert 'Dependency CompositionQuotients → FiniteInfinite' in root_text
 assert 'Dependency FiniteInfinite → CardinalityBijections' in root_text
 assert 'Dependency CardinalityBijections → CountableSets' in root_text
+assert 'Dependency CountableSets → UncountableSets' in root_text
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 topics = ''
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -35,10 +36,10 @@ active = {kind: set() for kind in registered}
 expected = []
 # New World 08 declarations must not be used before their introduction.
 # This supplements, but does not replace, GameServer's elaborated dependency analysis.
-new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean'))
+new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
-    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean'))
+    other = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean') if p.name not in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean'))
     assert not names.intersection(re.findall(r'^'+kind+r'Doc ([^\s]+)', other, re.M)), (kind, 'duplicate new doc')
 patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [*registered.values(), *new_names.values()] for n in group}
 @lru_cache(maxsize=None)
@@ -75,8 +76,8 @@ for name in worlds:
         assert len(body)%2==0 and body, file
         steps=[]
         for kind, names in new_names.items():
-            for n in names:
-                if n in occurrences(goal):
+            for n in names.intersection(occurrences(goal)):
+                if True:
                     assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         if name == 'ImagesPreimages':
             # New notation hides the definition name from the lexical checker.
@@ -85,7 +86,7 @@ for name in worlds:
         for hint, tactic in zip(body[::2], body[1::2]):
             assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections','CountableSets'):
+            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections','CountableSets','UncountableSets'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
@@ -99,14 +100,14 @@ for name in worlds:
             nested += re.findall(r'<;>\s*([\w]+)', tactic)
             for name2 in nested:
                 assert name2 in active['Tactic'], (file, name2, 'nested tactic not yet unlocked')
-            for lemma in registered['Theorem']:
-                if lemma in occurrences(tactic):
+            for lemma in registered['Theorem'].intersection(occurrences(tactic)):
+                if True:
                     assert lemma in active['Theorem'], (file,lemma)
-            for definition in registered['Definition']:
-                if first=='unfold' and definition in occurrences(tactic):
+            for definition in registered['Definition'].intersection(occurrences(tactic)):
+                if first=='unfold':
                     assert definition in active['Definition'], (file,definition)
-            for definition in new_names['Definition']:
-                if definition in occurrences(tactic):
+            for definition in new_names['Definition'].intersection(occurrences(tactic)):
+                if True:
                     assert definition in active['Definition'], (file, definition, 'new definition not yet unlocked')
             steps.append(tactic)
             hints+=1
@@ -237,5 +238,12 @@ assert not re.search(r'^import Mathlib$', topics19, re.M)
 l44, = (root/'Game/Levels/CountableSets').glob('L44_*.lean')
 code = l44.read_text(encoding='utf-8')
 assert '  change (a : ℚ) = (b : ℚ) at h\n' in code, (l44, 'expose the cast equality before exact_mod_cast')
+topics20 = (root/'Game/Topics/UncountableSets.lean').read_text(encoding='utf-8')
+for i, lemma in [(3, 'bitsNonempty'), (4, 'flipNe'), (5, 'exercise20_3'), (6, 'diagonalNe'), (7, 'noSurjBitSeq'), (8, 'bitSeqNotCountable'), (9, 'notCountableOfInj'), (10, 'digitBounds'), (11, 'geoSummable'), (12, 'weightSummable'), (13, 'weightNonneg'), (14, 'termNonneg'), (15, 'termLe'), (16, 'termSummable'), (17, 'weightSum'), (18, 'ternaryBounds'), (20, 'termShift'), (21, 'tailSum'), (22, 'headTail'), (23, 'headZeroUpper'), (24, 'headOneLower'), (25, 'headMixed'), (26, 'headEq'), (27, 'tailEq'), (28, 'digitEqStep'), (29, 'digitEq'), (30, 'ternaryInj'), (31, 'realsNotCountable'), (32, 'intervalInj'), (33, 'intervalNotCountable'), (34, 'natRealInj'), (35, 'natRealStrict'), (36, 'rationalRealsCountable'), (37, 'rationalIrrationalUnion'), (38, 'exercise20_4'), (40, 'bitsRoundTrip'), (41, 'setRoundTrip'), (43, 'diagonalSet')]:
+    example = expected[590+i-1]
+    assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics20, lemma
+assert len(list((root/'Game/Levels/UncountableSets').glob('L*.lean'))) == 44
+assert not re.search(r'^import Mathlib$', topics20, re.M)
+assert 'Real.uncountable' not in topics20
 print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')

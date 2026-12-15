@@ -58,4 +58,4 @@ import Game.Levels.CountableSets.L56_CommonCountable
 World "CountableSets"
 Title "可算集合"
 Introduction "第19回：有限または可算無限、整数の番号付け、対角線、有理数、可算和を学びます。"
-Conclusion "第19回をクリアしました。次のテーマは非可算集合です（この版には未収録）。"
+Conclusion "第19回をクリアしました。次は第20回「非可算集合」に進みましょう。"
