@@ -1,0 +1,26 @@
+import Game.Topics.ChoiceAxiom
+
+open Set
+
+World "ChoiceAxiom"
+Level 35
+Title "鎖の合併：加法の閉性"
+
+Introduction "加法の閉性を示すには、別々のイデアルに属する二つの元を同じイデアルに入れる必要があります。ここで鎖の仮定が重要です。"
+
+/-- 鎖の合併：加法の閉性。 -/
+Statement {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (hC : IsChain (fun I J : Set R => I ≤ J) C) (a b : R) (ha : a ∈ ⋃₀ C) (hb : b ∈ ⋃₀ C) : a + b ∈ ⋃₀ C := by
+  Hint "a を含む族の元 I を取ります。"
+  rcases Set.mem_sUnion.mp ha with ⟨I, hI, haI⟩
+  Hint "b を含む族の元 J を取ります。"
+  rcases Set.mem_sUnion.mp hb with ⟨J, hJ, hbJ⟩
+  Hint "鎖の比較可能性を使います。"
+  rcases hC.total hI hJ with hIJ | hJI
+  Hint "I が J 以下なら a と b の両方が J に属します。"
+  exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).2.1 a b (hIJ haI) hbJ⟩
+  Hint "J が I 以下なら両方が I に属します。"
+  exact Set.mem_sUnion.mpr ⟨I, hI, (hP I hI).2.1 a b haI (hJI hbJ)⟩
+
+NewTheorem TextII.idealUnionZero
+
+Conclusion "鎖の合併：加法の閉性を証明できました。"

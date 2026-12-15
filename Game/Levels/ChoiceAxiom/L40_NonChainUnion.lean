@@ -1,0 +1,29 @@
+import Game.Topics.ChoiceAxiom
+
+open Set
+
+World "ChoiceAxiom"
+Level 40
+Title "反例：2の倍数と3の倍数の和集合はイデアルでない"
+
+Introduction "二つのイデアルの和集合が常にイデアルになるわけではありません。2の倍数と3の倍数の和集合は加法の閉性を満たしません。"
+
+/-- 反例：2の倍数と3の倍数の和集合はイデアルでない。 -/
+Statement : ¬ TextII.ProperIdeal (TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3) := by
+  Hint "和集合が真のイデアルであると仮定します。"
+  intro h
+  Hint "2 は2の倍数なので和集合に属します。"
+  have h2 : (2 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inl ⟨1, by norm_num⟩
+  Hint "3 は3の倍数なので和集合に属します。"
+  have h3 : (3 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inr ⟨1, by norm_num⟩
+  Hint "加法の閉性から2+3が和集合に属するはずです。"
+  have h5 := h.2.1 2 3 h2 h3
+  Hint "和集合への所属を整除の選言に書き換えます。"
+  change (2 : ℤ) ∣ (2 + 3) ∨ (3 : ℤ) ∣ (2 + 3) at h5
+  Hint "5 は2でも3でも割り切れないので矛盾です。"
+  norm_num at h5
+
+NewDefinition TextII.choiceMultiples
+NewTheorem TextII.idealUnionBound
+
+Conclusion "反例：2の倍数と3の倍数の和集合はイデアルでないを証明できました。"

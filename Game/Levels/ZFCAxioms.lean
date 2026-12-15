@@ -37,4 +37,4 @@ import Game.Levels.ZFCAxioms.L35_ExplicitChoice
 World "ZFCAxioms"
 Title "ZFCの公理を眺める"
 Introduction "第23回：公理を仮定として明記し、集合の存在・一意性と正則性を学びます。"
-Conclusion "第23回をクリアしました。次のテーマは選択公理です（この版には未収録）。"
+Conclusion "第23回をクリアしました。次は第24回「選択公理」に進みましょう。"

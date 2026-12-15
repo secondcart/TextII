@@ -21,6 +21,7 @@ import Game.Topics.UncountableSets
 import Game.Topics.CantorTheorem
 import Game.Topics.NaiveSetTheory
 import Game.Topics.ZFCAxioms
+import Game.Topics.ChoiceAxiom
 
 /-! ゲームの模範解答を通常の Lean で検証する。 -/
 
@@ -5088,3 +5089,261 @@ example : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
   refine ⟨fun n => n, ?_⟩
   intro n
   exact Or.inl rfl
+
+/-! 第24回：選択公理 -/
+
+example {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : c i ∈ A i := by
+  exact hc i
+
+example : TextII.IsChoiceFunction TextII.sampleChoiceFamily TextII.sampleChoiceValue := by
+  intro i
+  cases i
+  simp [TextII.sampleChoiceFamily, TextII.sampleChoiceValue]
+  simp [TextII.sampleChoiceFamily, TextII.sampleChoiceValue]
+
+example {ι α : Type*} (A : ι → Set α) (i : ι) (h : A i = ∅) : ¬ ∃ c : ι → α, TextII.IsChoiceFunction A c := by
+  intro he
+  rcases he with ⟨c, hc⟩
+  have hi : c i ∈ A i := hc i
+  rw [h] at hi
+  exact hi
+
+example {α : Type*} (A : Empty → Set α) : ∃ c : Empty → α, TextII.IsChoiceFunction A c := by
+  refine ⟨fun i => Empty.elim i, ?_⟩
+  intro i
+  exact Empty.elim i
+
+example {ι α : Type*} (A : ι → Set α) (h : ∀ i, (A i).Nonempty) : TextII.IsChoiceFunction A (TextII.chooseFrom A h) := by
+  intro i
+  exact Classical.choose_spec (h i)
+
+example {ι α : Type*} (A : ι → Set α) (h : ∀ i, (A i).Nonempty) : ∃ c : ι → α, TextII.IsChoiceFunction A c := by
+  refine ⟨TextII.chooseFrom A h, ?_⟩
+  exact TextII.chooseFromValid A h
+
+example {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : c i ∈ ⋃ j, A j := by
+  apply Set.mem_iUnion.mpr
+  exact ⟨i, hc i⟩
+
+example {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : (TextII.intoChoiceUnion A c hc i).val ∈ A i := by
+  change c i ∈ A i
+  exact hc i
+
+example {α : Type*} : ∀ A : Fin 0 → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin 0 → α, TextII.IsChoiceFunction A c := by
+  intro A hA
+  refine ⟨Fin.elim0, ?_⟩
+  intro i
+  exact Fin.elim0 i
+
+example {α : Type*} (n : ℕ) (A : Fin (n + 1) → Set α) (x : α) (c : Fin n → α) (hx : x ∈ A 0) (hc : TextII.IsChoiceFunction (fun i => A i.succ) c) : TextII.IsChoiceFunction A (Fin.cases x c) := by
+  intro i
+  refine Fin.cases (motive := fun k => Fin.cases x c k ∈ A k) ?_ ?_ i
+  rw [Fin.cases_zero]
+  exact hx
+  intro j
+  rw [Fin.cases_succ]
+  exact hc j
+
+example {α : Type*} (n : ℕ) (ih : ∀ A : Fin n → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin n → α, TextII.IsChoiceFunction A c) : ∀ A : Fin (n + 1) → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin (n + 1) → α, TextII.IsChoiceFunction A c := by
+  intro A hA
+  rcases hA 0 with ⟨x, hx⟩
+  rcases ih (fun i => A i.succ) (fun i => hA i.succ) with ⟨c, hc⟩
+  refine ⟨Fin.cases x c, ?_⟩
+  exact TextII.choiceConsValid n A x c hx hc
+
+example {α : Type*} (n : ℕ) : ∀ A : Fin n → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin n → α, TextII.IsChoiceFunction A c := by
+  exact Nat.rec (motive := fun k => ∀ A : Fin k → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin k → α, TextII.IsChoiceFunction A c) TextII.finiteChoiceZero TextII.finiteChoiceStep n
+
+example : TextII.HasLeastMembers (fun a b : ℕ => a ≤ b) := by
+  classical
+  intro S hS
+  refine ⟨Nat.find hS, Nat.find_spec hS, ?_⟩
+  intro x hx
+  exact Nat.find_min' hS hx
+
+example (a b : ℝ) (h : a ≤ b) : (a + b) / 2 ∈ Set.Icc a b := by
+  change a ≤ (a + b) / 2 ∧ (a + b) / 2 ≤ b
+  constructor
+  linarith
+  linarith
+
+example {α : Type*} (A : ℕ → Set α) (hA : ∀ n, (A n).Nonempty) : ∃ c : ℕ → α, TextII.IsChoiceFunction A c := by
+  exact TextII.choiceExists A hA
+
+example : TextII.IsChoiceFunction TextII.adjacentFamily (fun n => n) := by
+  intro n
+  change n ∈ ({n, n + 1} : Set ℕ)
+  exact Set.mem_insert_iff.mpr (Or.inl rfl)
+
+example : Function.Injective TextII.adjacentFamily := by
+  intro n m h
+  have hn : n ∈ TextII.adjacentFamily n := TextII.adjacentChoice n
+  have hm : m ∈ TextII.adjacentFamily m := TextII.adjacentChoice m
+  rw [h] at hn
+  rw [← h] at hm
+  change n ∈ ({m, m + 1} : Set ℕ) at hn
+  change m ∈ ({n, n + 1} : Set ℕ) at hm
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hn
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm
+  omega
+
+example : ¬ TextII.HasLeastMembers (fun a b : ℤ => a ≤ b) := by
+  intro hw
+  rcases hw (Set.univ : Set ℤ) ⟨0, Set.mem_univ 0⟩ with ⟨m, hm, hmin⟩
+  have hle : m ≤ m - 1 := hmin (m - 1) (Set.mem_univ (m - 1))
+  omega
+
+example (m : ℝ) (hm : m ∈ Set.Ioc (0 : ℝ) 1) : m / 2 ∈ Set.Ioc (0 : ℝ) 1 := by
+  change 0 < m ∧ m ≤ 1 at hm
+  change 0 < m / 2 ∧ m / 2 ≤ 1
+  constructor
+  linarith [hm.1]
+  linarith [hm.2]
+
+example : ¬ ∃ m ∈ Set.Ioc (0 : ℝ) 1, ∀ x ∈ Set.Ioc (0 : ℝ) 1, m ≤ x := by
+  intro he
+  rcases he with ⟨m, hm, hmin⟩
+  have hhalf : m / 2 ∈ Set.Ioc (0 : ℝ) 1 := TextII.positiveHalfMem m hm
+  have hle : m ≤ m / 2 := hmin (m / 2) hhalf
+  change 0 < m ∧ m ≤ 1 at hm
+  linarith [hm.1]
+
+example (m : TextII.ClosedInterval) (hm : 0 < m.val) : m.val / 2 ∈ Set.Icc (0 : ℝ) 1 := by
+  have hbound : (0 : ℝ) ≤ m.val ∧ m.val ≤ 1 := m.property
+  change 0 ≤ m.val / 2 ∧ m.val / 2 ≤ 1
+  constructor
+  linarith [hm]
+  linarith [hbound.2]
+
+example : ¬ TextII.HasLeastMembers (fun a b : TextII.ClosedInterval => a.val ≤ b.val) := by
+  intro hw
+  have h1 : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
+  have hne : ({x : TextII.ClosedInterval | 0 < x.val} : Set TextII.ClosedInterval).Nonempty := ⟨⟨1, h1⟩, (show (0 : ℝ) < 1 from by norm_num)⟩
+  rcases hw _ hne with ⟨m, hm, hmin⟩
+  change 0 < m.val at hm
+  have hhalf : m.val / 2 ∈ Set.Icc (0 : ℝ) 1 := TextII.unitIntervalHalfMem m hm
+  have hpos : (0 : ℝ) < m.val / 2 := by linarith
+  have hle : m.val ≤ m.val / 2 := hmin ⟨m.val / 2, hhalf⟩ hpos
+  linarith
+
+example : (∅ : Set (Fin 3)) ∈ TextII.properThree := by
+  change (∅ : Set (Fin 3)) ≠ Set.univ
+  intro h
+  have hx : (0 : Fin 3) ∈ (Set.univ : Set (Fin 3)) := Set.mem_univ 0
+  rw [← h] at hx
+  exact hx
+
+example (C : Set (Set (Fin 3))) (hC : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) (X Y : Set (Fin 3)) (hX : X ∈ C) (hY : Y ∈ C) : X ⊆ Y ∨ Y ⊆ X := by
+  exact hC.total hX hY
+
+example (C : Set (Set (Fin 3))) (hC : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) (M : Set (Fin 3)) (hM : Maximal (fun X => X ∈ C) M) : ∀ X ∈ C, X ⊆ M := by
+  intro X hX
+  rcases TextII.choiceChainComparable C hC X M hX hM.1 with hXM | hMX
+  exact hXM
+  exact hM.2 hX hMX
+
+example (C : Set (Set (Fin 3))) (hne : C.Nonempty) : ∃ M : Set (Fin 3), Maximal (fun X => X ∈ C) M := by
+  have hfin : C.Finite := Set.toFinite C
+  exact Set.Finite.exists_maximal hfin hne
+
+example (C : Set (Set (Fin 3))) (hSub : C ⊆ TextII.properThree) (hChain : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) : ∃ M ∈ TextII.properThree, ∀ X ∈ C, X ⊆ M := by
+  classical
+  by_cases hne : C.Nonempty
+  rcases TextII.finiteChainMaximal C hne with ⟨M, hM⟩
+  refine ⟨M, hSub hM.1, ?_⟩
+  exact TextII.chainMaximalUpper C hChain M hM
+  refine ⟨∅, TextII.properThreeEmpty, ?_⟩
+  intro X hX
+  exact False.elim (hne ⟨X, hX⟩)
+
+example : ∃ M : Set (Fin 3), Maximal (fun X => X ∈ TextII.properThree) M := by
+  apply zorn_le₀ TextII.properThree
+  exact TextII.properChainBound
+
+example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) (i : ι) : TextII.leastChoice r hw A hA i ∈ A i ∧ ∀ x ∈ A i, r (TextII.leastChoice r hw A hA i) x := by
+  exact Classical.choose_spec (hw (A i) (hA i))
+
+example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) : TextII.IsChoiceFunction A (TextII.leastChoice r hw A hA) := by
+  intro i
+  exact (TextII.leastChoiceSpec r hw A hA i).1
+
+example {α : Type*} (r : α → α → Prop) (hanti : TextII.RelAntisymm r) (S : Set α) (a b : α) (ha : a ∈ S) (hb : b ∈ S) (hminA : ∀ x ∈ S, r a x) (hminB : ∀ x ∈ S, r b x) : a = b := by
+  have hab : r a b := hminA b hb
+  have hba : r b a := hminB a ha
+  exact hanti a b hab hba
+
+example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) : ∃ c : ι → α, TextII.IsChoiceFunction A c := by
+  refine ⟨TextII.leastChoice r hw A hA, ?_⟩
+  exact TextII.leastChoiceValid r hw A hA
+
+example {R : Type*} [CommRing R] [Nontrivial R] : TextII.ProperIdeal ({0} : Set R) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  exact Set.mem_singleton_iff.mpr rfl
+  intro a b ha hb
+  have ha0 : a = 0 := Set.mem_singleton_iff.mp ha
+  have hb0 : b = 0 := Set.mem_singleton_iff.mp hb
+  apply Set.mem_singleton_iff.mpr
+  rw [ha0, hb0, add_zero]
+  intro r a ha
+  have ha0 : a = 0 := Set.mem_singleton_iff.mp ha
+  apply Set.mem_singleton_iff.mpr
+  rw [ha0, mul_zero]
+  intro h1
+  exact one_ne_zero (Set.mem_singleton_iff.mp h1)
+
+example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (hne : C.Nonempty) : (0 : R) ∈ ⋃₀ C := by
+  rcases hne with ⟨J, hJ⟩
+  exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).1⟩
+
+example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (hC : IsChain (fun I J : Set R => I ≤ J) C) (a b : R) (ha : a ∈ ⋃₀ C) (hb : b ∈ ⋃₀ C) : a + b ∈ ⋃₀ C := by
+  rcases Set.mem_sUnion.mp ha with ⟨I, hI, haI⟩
+  rcases Set.mem_sUnion.mp hb with ⟨J, hJ, hbJ⟩
+  rcases hC.total hI hJ with hIJ | hJI
+  exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).2.1 a b (hIJ haI) hbJ⟩
+  exact Set.mem_sUnion.mpr ⟨I, hI, (hP I hI).2.1 a b haI (hJI hbJ)⟩
+
+example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (r a : R) (ha : a ∈ ⋃₀ C) : r * a ∈ ⋃₀ C := by
+  rcases Set.mem_sUnion.mp ha with ⟨J, hJ, haJ⟩
+  exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).2.2.1 r a haJ⟩
+
+example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) : (1 : R) ∉ ⋃₀ C := by
+  intro h1
+  rcases Set.mem_sUnion.mp h1 with ⟨J, hJ, h1J⟩
+  exact (hP J hJ).2.2.2 h1J
+
+example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (hC : IsChain (fun I J : Set R => I ≤ J) C) (hne : C.Nonempty) : TextII.ProperIdeal (⋃₀ C) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  exact TextII.idealUnionZero C hP hne
+  intro a b ha hb
+  exact TextII.idealUnionAdd C hP hC a b ha hb
+  intro r a ha
+  exact TextII.idealUnionMul C hP r a ha
+  exact TextII.idealUnionNotOne C hP
+
+example {R : Type*} [CommRing R] (C : Set (Set R)) (J : Set R) (hJ : J ∈ C) : J ⊆ ⋃₀ C := by
+  intro a ha
+  exact Set.mem_sUnion.mpr ⟨J, hJ, ha⟩
+
+example : ¬ TextII.ProperIdeal (TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3) := by
+  intro h
+  have h2 : (2 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inl ⟨1, by norm_num⟩
+  have h3 : (3 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inr ⟨1, by norm_num⟩
+  have h5 := h.2.1 2 3 h2 h3
+  change (2 : ℤ) ∣ (2 + 3) ∨ (3 : ℤ) ∣ (2 + 3) at h5
+  norm_num at h5
+
+example {R : Type*} [CommRing R] [Nontrivial R] (C : Set (Set R)) (hSub : C ⊆ TextII.properIdeals) (hC : IsChain (fun I J : Set R => I ≤ J) C) : ∃ M ∈ TextII.properIdeals, ∀ J ∈ C, J ⊆ M := by
+  classical
+  by_cases hne : C.Nonempty
+  refine ⟨⋃₀ C, ?_, ?_⟩
+  exact TextII.chainUnionProper C (fun J hJ => hSub hJ) hC hne
+  intro J hJ
+  exact TextII.idealUnionBound C J hJ
+  refine ⟨({0} : Set R), TextII.zeroProperIdeal, ?_⟩
+  intro J hJ
+  exact False.elim (hne ⟨J, hJ⟩)
+
+example {R : Type*} [CommRing R] [Nontrivial R] : ∃ M : Set R, Maximal TextII.ProperIdeal M := by
+  change ∃ M : Set R, Maximal (fun X => X ∈ (TextII.properIdeals : Set (Set R))) M
+  apply zorn_le₀ (TextII.properIdeals : Set (Set R))
+  exact TextII.idealChainBound
