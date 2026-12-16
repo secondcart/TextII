@@ -14,7 +14,7 @@ Statement (β : Type*) : Function.Surjective (TextII.productMap (α := Unit) (β
   Hint (hidden := true) "入力例：`intro C`。変数名は画面に合わせてください。"
   intro C
   Hint "第一成分は唯一の元なので第二成分の条件を取り出します。"
-  Hint (hidden := true) "入力例：`refine ⟨(Set.univ, \\{b : β | ((), b) ∈ C}), ?_⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`refine ⟨(Set.univ, \{b : β | ((), b) ∈ C}), ?_⟩`。変数名は画面に合わせてください。"
   refine ⟨(Set.univ, {b : β | ((), b) ∈ C}), ?_⟩
   Hint "集合の外延性を使います。"
   Hint (hidden := true) "入力例：`apply Set.ext`。変数名は画面に合わせてください。"

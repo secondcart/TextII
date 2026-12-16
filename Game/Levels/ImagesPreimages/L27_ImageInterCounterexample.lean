@@ -14,7 +14,7 @@ Statement : TextII.squareMap '' (({-1} : Set ℝ) ∩ {1}) ≠ TextII.squareMap 
   Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
   intro h
   Hint (strict := true) "前二問の所属を組み合わせ、右辺の元 1 を得ます。"
-  Hint (hidden := true) "入力例：`have hy : (1 : ℝ) ∈ TextII.squareMap '' (\\{-1} : Set ℝ) ∩ TextII.squareMap '' (\\{1} : Set ℝ) := ⟨TextII.squareImageMinusOne, TextII.squareImageOne⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have hy : (1 : ℝ) ∈ TextII.squareMap '' (\{-1} : Set ℝ) ∩ TextII.squareMap '' (\{1} : Set ℝ) := ⟨TextII.squareImageMinusOne, TextII.squareImageOne⟩`。変数名は画面に合わせてください。"
   have hy : (1 : ℝ) ∈ TextII.squareMap '' ({-1} : Set ℝ) ∩ TextII.squareMap '' ({1} : Set ℝ) := ⟨TextII.squareImageMinusOne, TextII.squareImageOne⟩
   Hint "集合の等号を使って左辺の所属に書き換えます。"
   Hint (hidden := true) "入力例：`rw [← h] at hy`。変数名は画面に合わせてください。"

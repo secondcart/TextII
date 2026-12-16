@@ -14,16 +14,16 @@ Statement {α β : Type*} (f : α → β) (h : ∀ S T : Set α, f '' (S ∩ T) 
   Hint (hidden := true) "入力例：`intro a b hab`。変数名は画面に合わせてください。"
   intro a b hab
   Hint (strict := true) "aだけの集合の像に属する証明を作ります。"
-  Hint (hidden := true) "入力例：`have ha : f a ∈ f '' (\\{a} : Set α) := ⟨a, Set.mem_singleton_iff.mpr rfl, rfl⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have ha : f a ∈ f '' (\{a} : Set α) := ⟨a, Set.mem_singleton_iff.mpr rfl, rfl⟩`。変数名は画面に合わせてください。"
   have ha : f a ∈ f '' ({a} : Set α) := ⟨a, Set.mem_singleton_iff.mpr rfl, rfl⟩
   Hint (strict := true) "同じ値に写るためbだけの集合の像にも属します。"
-  Hint (hidden := true) "入力例：`have hb : f a ∈ f '' (\\{b} : Set α) := ⟨b, Set.mem_singleton_iff.mpr rfl, hab.symm⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have hb : f a ∈ f '' (\{b} : Set α) := ⟨b, Set.mem_singleton_iff.mpr rfl, hab.symm⟩`。変数名は画面に合わせてください。"
   have hb : f a ∈ f '' ({b} : Set α) := ⟨b, Set.mem_singleton_iff.mpr rfl, hab.symm⟩
   Hint (strict := true) "二つの像の共通部分に属することを示します。"
-  Hint (hidden := true) "入力例：`have hy : f a ∈ f '' (\\{a} : Set α) ∩ f '' (\\{b} : Set α) := ⟨ha, hb⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have hy : f a ∈ f '' (\{a} : Set α) ∩ f '' (\{b} : Set α) := ⟨ha, hb⟩`。変数名は画面に合わせてください。"
   have hy : f a ∈ f '' ({a} : Set α) ∩ f '' ({b} : Set α) := ⟨ha, hb⟩
   Hint "全称命題を一元集合に適用し、逆向きに書き換えます。"
-  Hint (hidden := true) "入力例：`rw [← h (\\{a} : Set α) (\\{b} : Set α)] at hy`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`rw [← h (\{a} : Set α) (\{b} : Set α)] at hy`。変数名は画面に合わせてください。"
   rw [← h ({a} : Set α) ({b} : Set α)] at hy
   Hint "共通部分に属する原像を取り出します。"
   Hint (hidden := true) "入力例：`rcases hy with ⟨x, hx, _⟩`。変数名は画面に合わせてください。"

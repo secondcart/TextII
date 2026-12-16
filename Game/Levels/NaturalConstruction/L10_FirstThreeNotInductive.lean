@@ -14,10 +14,10 @@ Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.
   Hint (hidden := true) "入力例：`intro hI`。変数名は画面に合わせてください。"
   intro hI
   Hint (strict := true) "2 は集合の元です。"
-  Hint (hidden := true) "入力例：`have h2 : TextII.twoOf z s ∈ (\\{z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))))`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have h2 : TextII.twoOf z s ∈ (\{z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))))`。変数名は画面に合わせてください。"
   have h2 : TextII.twoOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))))
   Hint (strict := true) "後者の閉性から3も属することになります。"
-  Hint (hidden := true) "入力例：`have h3 : TextII.threeOf z s ∈ (\\{z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := hI.2 (TextII.twoOf z s) h2`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have h3 : TextII.threeOf z s ∈ (\{z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := hI.2 (TextII.twoOf z s) h2`。変数名は画面に合わせてください。"
   have h3 : TextII.threeOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := hI.2 (TextII.twoOf z s) h2
   Hint "前問の非所属に矛盾します。"
   Hint (hidden := true) "入力例：`exact TextII.threeNotMember E z s hz hs hNo h3`。変数名は画面に合わせてください。"

@@ -17,7 +17,7 @@ Statement : ¬ TextII.HasLeastMembers (fun a b : TextII.ClosedInterval => a.val 
   Hint (hidden := true) "入力例：`have h1 : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩`。変数名は画面に合わせてください。"
   have h1 : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
   Hint (strict := true) "正の元だけを集めた部分集合は非空です。"
-  Hint (hidden := true) "入力例：`have hne : (\\{x : TextII.ClosedInterval | 0 < x.val} : Set TextII.ClosedInterval).Nonempty := ⟨⟨1, h1⟩, (show (0 : ℝ) < 1 from by norm_num)⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have hne : (\{x : TextII.ClosedInterval | 0 < x.val} : Set TextII.ClosedInterval).Nonempty := ⟨⟨1, h1⟩, (show (0 : ℝ) < 1 from by norm_num)⟩`。変数名は画面に合わせてください。"
   have hne : ({x : TextII.ClosedInterval | 0 < x.val} : Set TextII.ClosedInterval).Nonempty := ⟨⟨1, h1⟩, (show (0 : ℝ) < 1 from by norm_num)⟩
   Hint "この部分集合の最小元を取ります。"
   Hint (hidden := true) "入力例：`rcases hw _ hne with ⟨m, hm, hmin⟩`。変数名は画面に合わせてください。"

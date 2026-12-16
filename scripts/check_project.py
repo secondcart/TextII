@@ -94,6 +94,11 @@ for name in worlds:
             if "⁻¹'" in goal:
                 assert 'Set.preimage' in active['Definition'], (file, 'preimage not unlocked')
         for hint, hidden, tactic in zip(body[::3], body[1::3], body[2::3]):
+            # Escape literal braces once in interpolated Hint strings.
+            if hidden.startswith('  Hint (hidden := true) "入力例：`'):
+                code = tactic.strip().replace('\\', '\\\\').replace('"', '\\"').replace('{', r'\{')
+                assert hidden.startswith('  Hint (hidden := true) "入力例：`' + code + '`'), (
+                    file, 'hidden input differs from tactic or has incorrect escaping', hidden, tactic)
             assert hidden.startswith('  Hint (hidden := true) "') and hidden.endswith('"'), (file, hidden)
             assert hint.startswith(('  Hint "', '  Hint (strict := true) "')) and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)

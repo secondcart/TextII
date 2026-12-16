@@ -17,7 +17,7 @@ Statement : TextII.squareMap ⁻¹' ({4} : Set ℝ) = ({-2, 2} : Set ℝ) := by
   Hint (hidden := true) "入力例：`intro x`。変数名は画面に合わせてください。"
   intro x
   Hint "逆像と一点集合の所属を展開します。"
-  Hint (hidden := true) "入力例：`change x ^ 2 = 4 ↔ x ∈ (\\{-2, 2} : Set ℝ)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change x ^ 2 = 4 ↔ x ∈ (\{-2, 2} : Set ℝ)`。変数名は画面に合わせてください。"
   change x ^ 2 = 4 ↔ x ∈ ({-2, 2} : Set ℝ)
   Hint "二点集合の所属を二つの等号の選言に変換します。"
   Hint (hidden := true) "入力例：`rw [Set.mem_insert_iff, Set.mem_singleton_iff]`。変数名は画面に合わせてください。"

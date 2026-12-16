@@ -15,10 +15,10 @@ Statement (U : Set ℕ) : TextII.Upper (fun S T : Set ℕ => S ⊆ T) TextII.sin
   Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
   intro h
   Hint (strict := true) "一つ目の一点集合が U に含まれます。"
-  Hint (hidden := true) "入力例：`have h1 : (\\{1} : Set ℕ) ⊆ U := h \\{1} (Or.inl rfl)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have h1 : (\{1} : Set ℕ) ⊆ U := h \{1} (Or.inl rfl)`。変数名は画面に合わせてください。"
   have h1 : ({1} : Set ℕ) ⊆ U := h {1} (Or.inl rfl)
   Hint (strict := true) "二つ目の一点集合も含まれます。"
-  Hint (hidden := true) "入力例：`have h2 : (\\{2} : Set ℕ) ⊆ U := h \\{2} (Or.inr rfl)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have h2 : (\{2} : Set ℕ) ⊆ U := h \{2} (Or.inr rfl)`。変数名は画面に合わせてください。"
   have h2 : ({2} : Set ℕ) ⊆ U := h {2} (Or.inr rfl)
   Hint "1 と 2 の所属を個別に示します。"
   Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"
@@ -33,7 +33,7 @@ Statement (U : Set ℕ) : TextII.Upper (fun S T : Set ℕ => S ⊆ T) TextII.sin
   Hint (hidden := true) "入力例：`intro h S hS x hx`。変数名は画面に合わせてください。"
   intro h S hS x hx
   Hint "ブロックは二つの一点集合のどちらかです。"
-  Hint (hidden := true) "入力例：`change S = (\\{1} : Set ℕ) ∨ S = \\{2} at hS`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change S = (\{1} : Set ℕ) ∨ S = \{2} at hS`。変数名は画面に合わせてください。"
   change S = ({1} : Set ℕ) ∨ S = {2} at hS
   Hint "二つの候補に場合分けします。"
   Hint (hidden := true) "入力例：`rcases hS with heq | heq`。変数名は画面に合わせてください。"

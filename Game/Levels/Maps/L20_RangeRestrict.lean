@@ -15,7 +15,7 @@ Statement {α β : Type*} (f : α → β) (S : Set α) : Set.range (TextII.restr
   Hint (hidden := true) "入力例：`intro y`。変数名は画面に合わせてください。"
   intro y
   Hint "二つの所属条件を存在命題に直します。"
-  Hint (hidden := true) "入力例：`change (∃ x : \\{x : α // x ∈ S}, f x.val = y) ↔ (∃ x ∈ S, f x = y)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change (∃ x : \{x : α // x ∈ S}, f x.val = y) ↔ (∃ x ∈ S, f x = y)`。変数名は画面に合わせてください。"
   change (∃ x : {x : α // x ∈ S}, f x.val = y) ↔ (∃ x ∈ S, f x = y)
   Hint "両方向を証明します。"
   Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"

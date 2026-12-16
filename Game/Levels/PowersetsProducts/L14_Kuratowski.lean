@@ -9,7 +9,7 @@ Introduction "TextII.kuratowski a b は a の一点集合と a,b の集合を元
 /-- 補足：Kuratowski の構成と第一成分。表示された命題を証明してください。 -/
 Statement {α : Type*} (a b : α) (S : Set α) (hS : S ∈ TextII.kuratowski a b) : a ∈ S := by
   Hint "定義を展開し、S が二つの候補のどちらかであることを表します。"
-  Hint (hidden := true) "入力例：`change S = (\\{a} : Set α) ∨ S = (\\{a, b} : Set α) at hS`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change S = (\{a} : Set α) ∨ S = (\{a, b} : Set α) at hS`。変数名は画面に合わせてください。"
   change S = ({a} : Set α) ∨ S = ({a, b} : Set α) at hS
   Hint "S が a の一点集合の場合と a,b の集合の場合に分けます。"
   Hint (hidden := true) "入力例：`rcases hS with h1 | h2`。変数名は画面に合わせてください。"

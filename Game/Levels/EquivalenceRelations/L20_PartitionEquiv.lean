@@ -15,10 +15,10 @@ Statement {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivale
   Hint (hidden := true) "入力例：`exact TextII.sameBlockRefl hP`。変数名は画面に合わせてください。"
   exact TextII.sameBlockRefl hP
   Hint "同じブロックに属する関係の対称性を使います。"
-  Hint (hidden := true) "入力例：`exact fun \\{a b} hab => TextII.sameBlockSymm P a b hab`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`exact fun \{a b} hab => TextII.sameBlockSymm P a b hab`。変数名は画面に合わせてください。"
   exact fun {a b} hab => TextII.sameBlockSymm P a b hab
   Hint "分割の第二条件に基づく推移性を使います。"
-  Hint (hidden := true) "入力例：`exact fun \\{a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`exact fun \{a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc`。変数名は画面に合わせてください。"
   exact fun {a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc
 
 NewTheorem TextII.sameBlockRefl TextII.sameBlockSymm TextII.sameBlockTrans

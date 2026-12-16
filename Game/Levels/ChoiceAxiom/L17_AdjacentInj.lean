@@ -26,10 +26,10 @@ Statement : Function.Injective TextII.adjacentFamily := by
   Hint (hidden := true) "入力例：`rw [← h] at hm`。変数名は画面に合わせてください。"
   rw [← h] at hm
   Hint "所属を具体的な二元集合の形にします。"
-  Hint (hidden := true) "入力例：`change n ∈ (\\{m, m + 1} : Set ℕ) at hn`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change n ∈ (\{m, m + 1} : Set ℕ) at hn`。変数名は画面に合わせてください。"
   change n ∈ ({m, m + 1} : Set ℕ) at hn
   Hint "もう一方の所属も同様です。"
-  Hint (hidden := true) "入力例：`change m ∈ (\\{n, n + 1} : Set ℕ) at hm`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change m ∈ (\{n, n + 1} : Set ℕ) at hm`。変数名は画面に合わせてください。"
   change m ∈ ({n, n + 1} : Set ℕ) at hm
   Hint "自然数の等号の選言に直します。"
   Hint (hidden := true) "入力例：`rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hn`。変数名は画面に合わせてください。"

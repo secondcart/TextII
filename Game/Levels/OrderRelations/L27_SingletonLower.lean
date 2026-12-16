@@ -15,10 +15,10 @@ Statement (L : Set ℕ) : TextII.Lower (fun S T : Set ℕ => S ⊆ T) TextII.sin
   Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
   intro h
   Hint (strict := true) "L は第一の一点集合に含まれます。"
-  Hint (hidden := true) "入力例：`have h1 : L ⊆ (\\{1} : Set ℕ) := h \\{1} (Or.inl rfl)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have h1 : L ⊆ (\{1} : Set ℕ) := h \{1} (Or.inl rfl)`。変数名は画面に合わせてください。"
   have h1 : L ⊆ ({1} : Set ℕ) := h {1} (Or.inl rfl)
   Hint (strict := true) "第二の一点集合にも含まれます。"
-  Hint (hidden := true) "入力例：`have h2 : L ⊆ (\\{2} : Set ℕ) := h \\{2} (Or.inr rfl)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have h2 : L ⊆ (\{2} : Set ℕ) := h \{2} (Or.inr rfl)`。変数名は画面に合わせてください。"
   have h2 : L ⊆ ({2} : Set ℕ) := h {2} (Or.inr rfl)
   Hint "双方向の包含から等号を示します。"
   Hint (hidden := true) "入力例：`apply Set.Subset.antisymm`。変数名は画面に合わせてください。"

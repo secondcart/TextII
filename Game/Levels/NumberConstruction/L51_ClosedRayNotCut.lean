@@ -14,7 +14,7 @@ Statement (r : ℚ) : ¬ TextII.IsCut {q : ℚ | q ≤ r} := by
   Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
   intro h
   Hint (strict := true) "境目自身が集合に入っています。"
-  Hint (hidden := true) "入力例：`have hr : r ∈ (\\{q : ℚ | q ≤ r} : Set ℚ) := le_refl r`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have hr : r ∈ (\{q : ℚ | q ≤ r} : Set ℚ) := le_refl r`。変数名は画面に合わせてください。"
   have hr : r ∈ ({q : ℚ | q ≤ r} : Set ℚ) := le_refl r
   Hint "境目より大きい元が存在するはずです。"
   Hint (hidden := true) "入力例：`rcases h.2.2.2 r hr with ⟨y, hy, hlt⟩`。変数名は画面に合わせてください。"

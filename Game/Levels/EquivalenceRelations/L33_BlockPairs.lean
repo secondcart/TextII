@@ -18,7 +18,7 @@ Statement : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1),
   Hint (hidden := true) "入力例：`rcases p with ⟨a, b⟩`。変数名は画面に合わせてください。"
   rcases p with ⟨a, b⟩
   Hint "左辺の集合の所属を関係に翻訳します。右辺は問題の列挙集合です。"
-  Hint (hidden := true) "入力例：`change TextII.sameBlock TextII.blocks a b ↔ (a, b) ∈ (\\{(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ))`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change TextII.sameBlock TextII.blocks a b ↔ (a, b) ∈ (\{(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ))`。変数名は画面に合わせてください。"
   change TextII.sameBlock TextII.blocks a b ↔ (a, b) ∈ ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ))
   Hint "同じブロックに属する条件を前問の定理で展開します。"
   Hint (hidden := true) "入力例：`rw [TextII.blockRelIff]`。変数名は画面に合わせてください。"

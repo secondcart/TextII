@@ -18,7 +18,7 @@ Statement : Set.prod ({1} : Set ℕ) ({2} : Set ℕ) ≠ Set.prod ({2} : Set ℕ
   Hint (hidden := true) "入力例：`rw [h] at hp`。変数名は画面に合わせてください。"
   rw [h] at hp
   Hint "仮定 hp の直積の定義を展開します。"
-  Hint (hidden := true) "入力例：`change (1 : ℕ) ∈ (\\{2} : Set ℕ) ∧ (2 : ℕ) ∈ (\\{1} : Set ℕ) at hp`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change (1 : ℕ) ∈ (\{2} : Set ℕ) ∧ (2 : ℕ) ∈ (\{1} : Set ℕ) at hp`。変数名は画面に合わせてください。"
   change (1 : ℕ) ∈ ({2} : Set ℕ) ∧ (2 : ℕ) ∈ ({1} : Set ℕ) at hp
   Hint (strict := true) "第一成分が 2 の一点集合に属するなら 1 = 2 です。"
   Hint (hidden := true) "入力例：`have hbad : (1 : ℕ) = 2 := Set.mem_singleton_iff.mp hp.1`。変数名は画面に合わせてください。"

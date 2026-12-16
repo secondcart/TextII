@@ -33,7 +33,7 @@ Statement {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.MaximalIn (
   Hint (hidden := true) "入力例：`intro x hx`。変数名は画面に合わせてください。"
   intro x hx
   Hint "差集合の所属条件を展開します。"
-  Hint (hidden := true) "入力例：`change x ∈ X ∧ x ∉ (\\{a} : Set α)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change x ∈ X ∧ x ∉ (\{a} : Set α)`。変数名は画面に合わせてください。"
   change x ∈ X ∧ x ∉ ({a} : Set α)
   Hint "T は X の部分集合なので第一条件が成立します。"
   Hint (hidden := true) "入力例：`refine ⟨hT.1 hx, ?_⟩`。変数名は画面に合わせてください。"

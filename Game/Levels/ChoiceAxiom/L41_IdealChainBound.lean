@@ -29,7 +29,7 @@ Statement {R : Type*} [CommRing R] [Nontrivial R] (C : Set (Set R)) (hSub : C �
   Hint (hidden := true) "入力例：`exact TextII.idealUnionBound C J hJ`。変数名は画面に合わせてください。"
   exact TextII.idealUnionBound C J hJ
   Hint "空の場合は零イデアルを上界に選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨(\\{0} : Set R), TextII.zeroProperIdeal, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`refine ⟨(\{0} : Set R), TextII.zeroProperIdeal, ?_⟩`。変数名は画面に合わせてください。"
   refine ⟨({0} : Set R), TextII.zeroProperIdeal, ?_⟩
   Hint "鎖の元を取ったと仮定します。"
   Hint (hidden := true) "入力例：`intro J hJ`。変数名は画面に合わせてください。"

@@ -14,7 +14,7 @@ Statement : TextII.squareMap ⁻¹' (TextII.squareMap '' ({1} : Set ℝ)) ≠ ({
   Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
   intro h
   Hint (strict := true) "入力 1 を証人にすると -1 も像の逆像に属します。"
-  Hint (hidden := true) "入力例：`have hx : (-1 : ℝ) ∈ TextII.squareMap ⁻¹' (TextII.squareMap '' (\\{1} : Set ℝ)) := ⟨1, rfl, TextII.squareEqualValues⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have hx : (-1 : ℝ) ∈ TextII.squareMap ⁻¹' (TextII.squareMap '' (\{1} : Set ℝ)) := ⟨1, rfl, TextII.squareEqualValues⟩`。変数名は画面に合わせてください。"
   have hx : (-1 : ℝ) ∈ TextII.squareMap ⁻¹' (TextII.squareMap '' ({1} : Set ℝ)) := ⟨1, rfl, TextII.squareEqualValues⟩
   Hint "仮定した集合の等号で一点集合への所属に書き換えます。"
   Hint (hidden := true) "入力例：`rw [h] at hx`。変数名は画面に合わせてください。"

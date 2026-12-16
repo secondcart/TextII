@@ -14,10 +14,10 @@ Statement {α β : Type*} (f : α → β) (h : ∀ S : Set α, f ⁻¹' (f '' S)
   Hint (hidden := true) "入力例：`intro a b hab`。変数名は画面に合わせてください。"
   intro a b hab
   Hint (strict := true) "a を証人にすると b は a の一点集合の像の逆像に属します。"
-  Hint (hidden := true) "入力例：`have hb : b ∈ f ⁻¹' (f '' (\\{a} : Set α)) := ⟨a, rfl, hab⟩`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have hb : b ∈ f ⁻¹' (f '' (\{a} : Set α)) := ⟨a, rfl, hab⟩`。変数名は画面に合わせてください。"
   have hb : b ∈ f ⁻¹' (f '' ({a} : Set α)) := ⟨a, rfl, hab⟩
   Hint "すべての集合についての等号を a の一点集合に適用します。"
-  Hint (hidden := true) "入力例：`rw [h \\{a}] at hb`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`rw [h \{a}] at hb`。変数名は画面に合わせてください。"
   rw [h {a}] at hb
   Hint "b = a の向きを逆にして a = b を得ます。"
   Hint (hidden := true) "入力例：`exact (Set.mem_singleton_iff.mp hb).symm`。変数名は画面に合わせてください。"

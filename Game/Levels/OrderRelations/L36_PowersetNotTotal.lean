@@ -18,10 +18,10 @@ Statement : ¬ (∀ S ∈ Set.powerset TextII.X2, ∀ T ∈ Set.powerset TextII.
   Hint (hidden := true) "入力例：`have h2 : (2 : ℕ) ∈ TextII.X2 := Or.inr rfl`。変数名は画面に合わせてください。"
   have h2 : (2 : ℕ) ∈ TextII.X2 := Or.inr rfl
   Hint (strict := true) "1 の一点集合は X2 に含まれます。"
-  Hint (hidden := true) "入力例：`have hs : (\\{1} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 1 h1`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have hs : (\{1} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 1 h1`。変数名は画面に合わせてください。"
   have hs : ({1} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 1 h1
   Hint (strict := true) "2 の一点集合も X2 に含まれます。"
-  Hint (hidden := true) "入力例：`have ht : (\\{2} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 2 h2`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`have ht : (\{2} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 2 h2`。変数名は画面に合わせてください。"
   have ht : ({2} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 2 h2
   Hint "比較可能性を二つの一点集合に適用します。"
   Hint (hidden := true) "入力例：`rcases h _ hs _ ht with hst | hts`。変数名は画面に合わせてください。"

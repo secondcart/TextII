@@ -9,7 +9,7 @@ Introduction "真部分集合全体 properSets X を定義します。元 a を�
 /-- 一点を除いた集合は真部分集合。表示された命題を証明してください。 -/
 Statement {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : X \ {a} ∈ TextII.properSets X := by
   Hint "真部分集合の定義を展開します。"
-  Hint (hidden := true) "入力例：`change (X \\ \\{a}) ⊆ X ∧ (X \\ \\{a}) ≠ X`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change (X \\ \{a}) ⊆ X ∧ (X \\ \{a}) ≠ X`。変数名は画面に合わせてください。"
   change (X \ {a}) ⊆ X ∧ (X \ {a}) ≠ X
   Hint "包含と非等号を分けます。"
   Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"

@@ -14,7 +14,7 @@ Statement : TextII.IsChoiceFunction TextII.adjacentFamily (fun n => n) := by
   Hint (hidden := true) "入力例：`intro n`。変数名は画面に合わせてください。"
   intro n
   Hint "選択条件を具体的な集合への所属に変換します。"
-  Hint (hidden := true) "入力例：`change n ∈ (\\{n, n + 1} : Set ℕ)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change n ∈ (\{n, n + 1} : Set ℕ)`。変数名は画面に合わせてください。"
   change n ∈ ({n, n + 1} : Set ℕ)
   Hint "n は最初に挿入した元です。"
   Hint (hidden := true) "入力例：`exact Set.mem_insert_iff.mpr (Or.inl rfl)`。変数名は画面に合わせてください。"

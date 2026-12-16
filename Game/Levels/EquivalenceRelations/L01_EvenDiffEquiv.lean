@@ -15,10 +15,10 @@ Statement : Equivalence TextII.evenDiff := by
   Hint (hidden := true) "入力例：`exact TextII.evenDiffRefl`。変数名は画面に合わせてください。"
   exact TextII.evenDiffRefl
   Hint "前回証明した対称性を使います。"
-  Hint (hidden := true) "入力例：`exact fun \\{a b} hab => TextII.evenDiffSymm a b hab`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`exact fun \{a b} hab => TextII.evenDiffSymm a b hab`。変数名は画面に合わせてください。"
   exact fun {a b} hab => TextII.evenDiffSymm a b hab
   Hint "前回証明した推移性を使います。"
-  Hint (hidden := true) "入力例：`exact fun \\{a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`exact fun \{a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc`。変数名は画面に合わせてください。"
   exact fun {a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc
 
 NewDefinition Equivalence

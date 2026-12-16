@@ -15,10 +15,10 @@ Statement (d : ℤ) : Equivalence (TextII.modRel d) := by
   Hint (hidden := true) "入力例：`exact TextII.modRelRefl d`。変数名は画面に合わせてください。"
   exact TextII.modRelRefl d
   Hint "対称性の定理を適用します。"
-  Hint (hidden := true) "入力例：`exact fun \\{m n} hmn => TextII.modRelSymm d m n hmn`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`exact fun \{m n} hmn => TextII.modRelSymm d m n hmn`。変数名は画面に合わせてください。"
   exact fun {m n} hmn => TextII.modRelSymm d m n hmn
   Hint "推移性の定理を適用します。"
-  Hint (hidden := true) "入力例：`exact fun \\{m n p} hmn hnp => TextII.modRelTrans d m n p hmn hnp`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`exact fun \{m n p} hmn hnp => TextII.modRelTrans d m n p hmn hnp`。変数名は画面に合わせてください。"
   exact fun {m n p} hmn hnp => TextII.modRelTrans d m n p hmn hnp
 
 NewTheorem TextII.modRelRefl TextII.modRelSymm TextII.modRelTrans

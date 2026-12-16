@@ -22,7 +22,7 @@ Statement {α : Type*} : Function.Injective (TextII.cantorSingleton (α := α)) 
   Hint (hidden := true) "入力例：`rw [h] at ha`。変数名は画面に合わせてください。"
   rw [h] at ha
   Hint "写像の値を一元集合として明示します。"
-  Hint (hidden := true) "入力例：`change a ∈ (\\{b} : Set α) at ha`。変数名は画面に合わせてください。"
+  Hint (hidden := true) "入力例：`change a ∈ (\{b} : Set α) at ha`。変数名は画面に合わせてください。"
   change a ∈ ({b} : Set α) at ha
   Hint "一元集合の所属条件から入力の等号を得ます。"
   Hint (hidden := true) "入力例：`exact Set.mem_singleton_iff.mp ha`。変数名は画面に合わせてください。"
