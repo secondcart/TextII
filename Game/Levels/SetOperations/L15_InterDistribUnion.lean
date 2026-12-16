@@ -4,51 +4,57 @@ World "SetOperations"
 Level 15
 Title "分配法則：共通部分が外側"
 
-Introduction "命題7.3の第一式。連言が選言に分配されることを集合に適用します。"
+Introduction "
+分配法則の第一式。連言が選言に分配されることを集合に適用します。
 
-/-- 分配法則：共通部分が外側。表示された命題を証明してください。 -/
+任意の元を一つ選び、左右の集合への所属が同じ条件になるかを調べましょう。
+"
+
+/-- 分配法則：共通部分が外側。 -/
 Statement {α : Type*} (A B C : Set α) : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で所属条件を比較します。"
+  Hint (strict := true) "二集合の等式を、任意の元の所属条件の同値に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (x ∈ A ∧ (x ∈ B ∨ x ∈ C)) ↔ ((x ∈ A ∧ x ∈ B) ∨ (x ∈ A ∧ x ∈ C))` と展開します。"
-  change (x ∈ A ∧ (x ∈ B ∨ x ∈ C)) ↔ ((x ∈ A ∧ x ∈ B) ∨ (x ∈ A ∧ x ∈ C))
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "共通部分を「かつ」、和集合を「または」と読んで論理式に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [Set.mem_inter_iff, Set.mem_union]`"
+  simp only [Set.mem_inter_iff, Set.mem_union]
+  Hint (strict := true) "A への所属を二つの候補に配る向きと、共通の条件として取り出す向きに分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "順方向です。`intro h`。"
+  Hint (strict := true) "まず左側に入ると仮定します。最も外側は共通部分です。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨ha, hbc⟩` で連言を分解します。"
+  Hint (strict := true) "A への所属と、B か C に入るという条件を分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨ha, hbc⟩`"
   rcases h with ⟨ha, hbc⟩
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {hbc} with hb | hc` で選言を場合分けします。"
+  Hint (strict := true) "B に入る場合と C に入る場合で、右辺で選ぶ集合が変わります。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hbc} with hb | hc`"
   rcases hbc with hb | hc
-  Hint "選言の左側を示す。"
-  Hint (hidden := true) "B の場合は `left`。"
+  Hint (strict := true) "B に入る枝では、A と B の共通部分を選べます。"
+  Hint (hidden := true) (strict := true) "入力例　`left`"
   left
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact ⟨{ha}, {hb}⟩` で共通部分を示します。"
+  Hint (strict := true) "A に属する証明と、場合分けで得た {hb} を組にして、選んだ共通部分に入れましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{ha}, {hb}⟩`"
   exact ⟨ha, hb⟩
-  Hint "選言の右側を示す。"
-  Hint (hidden := true) "C の場合は `right`。"
+  Hint (strict := true) "C に入る枝では、A と C の共通部分を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`right`"
   right
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact ⟨{ha}, {hc}⟩` で共通部分を示します。"
+  -- 第8手と共通のヒント（変数名はゴールに合わせて表示）
   exact ⟨ha, hc⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h`。"
+  Hint (strict := true) "今度は、和集合になっている右辺から出発します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨ha, hb⟩ | ⟨ha, hc⟩` で二つの場合に分けます。"
+  Hint (strict := true) "どちらの共通部分に属するかで分け、それぞれ二つの所属を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨ha, hb⟩ | ⟨ha, hc⟩`"
   rcases h with ⟨ha, hb⟩ | ⟨ha, hc⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "B の場合は `exact ⟨{ha}, Or.inl {hb}⟩`。"
+  Hint (strict := true) "最初の枝では A に属し、B の側から内側の和集合に入れます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{ha}, Or.inl {hb}⟩`"
   exact ⟨ha, Or.inl hb⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "C の場合は `exact ⟨{ha}, Or.inr {hc}⟩`。"
+  Hint (strict := true) "次の枝では A への所属は変わらず、C から内側の和集合に入れます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{ha}, Or.inr {hc}⟩`"
   exact ⟨ha, Or.inr hc⟩
 
-Conclusion "第2ワールドの命題論理の分配法則と同じ構造です。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 定義上等しい具体的な式に読み替える。 Lean：`change (x ∈ A ∧ (x ∈ B ∨ x ∈ C)) ↔ ((x ∈ A ∧ x ∈ B) ∨ (x ∈ A ∧ x ∈ C))`\n3. 結論を構成する条件を個別に示す。 Lean：`constructor`\n4. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n5. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨ha, hbc⟩`\n6. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases hbc with hb | hc`\n7. 選言の左側を示す。 Lean：`left`\n8. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨ha, hb⟩`\n9. 選言の右側を示す。 Lean：`right`\n10. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨ha, hc⟩`\n11. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n12. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨ha, hb⟩ | ⟨ha, hc⟩`\n13. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨ha, Or.inl hb⟩`\n14. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨ha, Or.inr hc⟩`"
+Conclusion "
+### 紙の証明
+x が A に属し、さらに B または C に属するとします。B の場合には A と B の共通部分、C の場合には A と C の共通部分に属します。逆はどちらの場合も A への所属を取り出せます。
+"

@@ -4,25 +4,32 @@ open Set
 
 World "BasicExercises"
 Level 3
-Title "演習28.2(2)：より小さい正の実数の存在"
+Title "より小さい正の実数の存在"
 
-Introduction "存在する実数が正であるという条件も必要です。量化記号への翻訳を確認した後、証明に進みます。"
+Introduction "
+対象を先に固定するのか、条件を満たす対象を自分で選ぶのかを確認します。量化の順序が変わると、どの変数を選び方に使えるかも変わります。
 
-/-- 演習28.2(2)：より小さい正の実数の存在。 -/
+存在する実数が正であるという条件も必要です。量化記号への翻訳を確認した後、証明に進みます。
+"
+
+/-- より小さい正の実数の存在。 -/
 Statement : ∀ ε : ℝ, 0 < ε → ∃ y : ℝ, 0 < y ∧ y < ε := by
-  Hint "正の実数を取ります。"
-  Hint (hidden := true) "入力例：`intro ε hε`。変数名は画面に合わせてください。"
+  Hint (strict := true) "正の実数を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro ε hε`"
   intro ε hε
-  Hint "二つの不等式を満たす証人を選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨ε / 2, ?_, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二つの不等式を満たす証人を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{ε} / 2, ?_, ?_⟩`"
   refine ⟨ε / 2, ?_, ?_⟩
-  Hint "選んだ元が正であることを示します。"
-  Hint (hidden := true) "入力例：`linarith`。変数名は画面に合わせてください。"
+  Hint (strict := true) "選んだ元が正であることを示します。"
+  Hint (hidden := true) (strict := true) "入力例　`linarith`"
   linarith
-  Hint "元の正数より小さいことを示します。"
-  Hint (hidden := true) "入力例：`linarith`。変数名は画面に合わせてください。"
+  Hint (strict := true) "元の正数より小さいことを示します。"
+  Hint (hidden := true) (strict := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.reviewRealNoMaximum
 
-Conclusion "この問題をクリアしました。どの仮定をどこで使ったか振り返りましょう。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 正の実数を取ります。 Lean：`intro ε hε`\n2. 現在のゴールに対応する証明操作を行う。 二つの不等式を満たす証人を選びます。 Lean：`refine ⟨ε / 2, ?_, ?_⟩`\n3. 線形の等式・不等式から結論を導く。 選んだ元が正であることを示します。 Lean：`linarith`\n4. 線形の等式・不等式から結論を導く。 元の正数より小さいことを示します。 Lean：`linarith`"
+Conclusion "
+### 紙の証明
+正の実数 ε が与えられたら y = ε/2 と取る。正の数を 2 で割っても正であり、ε−y も ε/2 で正である。したがって 0 < y < ε の二条件が成り立つ。
+"

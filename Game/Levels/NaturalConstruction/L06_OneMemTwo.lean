@@ -4,19 +4,23 @@ open Set
 
 World "NaturalConstruction"
 Level 6
-Title "演習25.1(2)-A：1 は2の元"
+Title "1 は2の元"
 
-Introduction "演習25.1(2)-A：1 は2の元。仮定と証明目標を確認しましょう。"
+Introduction "
+空集合を 0 とし、集合 n に n 自身を新しい元として加えたものを後者 s(n) とします。所属と包含では、証明する条件がどう変わるでしょうか。
 
-/-- 演習25.1(2)-A：1 は2の元。 -/
+ここで示すのは `E (TextII.oneOf z s) (TextII.twoOf z s)` です。
+"
+
+/-- 1 は2の元。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : E (TextII.oneOf z s) (TextII.twoOf z s) := by
-  Hint "2 は1の後者です。"
-  Hint (hidden := true) "入力例：`change E (TextII.oneOf z s) (s (TextII.oneOf z s))`。変数名は画面に合わせてください。"
-  change E (TextII.oneOf z s) (s (TextII.oneOf z s))
-  Hint "集合自身はその後者に属します。"
-  Hint (hidden := true) "入力例：`exact TextII.selfMemSucc E s hs (TextII.oneOf z s)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "集合自身はその後者に属します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.selfMemSucc {E} {s} {hs} (TextII.oneOf {z} {s})`"
   exact TextII.selfMemSucc E s hs (TextII.oneOf z s)
 
 NewTheorem TextII.memThree
 
-Conclusion "演習25.1(2)-A：1 は2の元を証明できました。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 2 は1の後者です。 Lean：`change E (TextII.oneOf z s) (s (TextII.oneOf z s))`\n2. 得られた証明を現在の結論に適用する。 集合自身はその後者に属します。 Lean：`exact TextII.selfMemSucc E s hs (TextII.oneOf z s)`"
+Conclusion "
+### 紙の証明
+2 は 1 の後者である。後者を作るときにはもとの集合を一つの元として加えるので、1 は必ず 2 に属する。ここでは 1 そのものの所属を調べた。
+"

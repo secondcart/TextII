@@ -2,27 +2,28 @@ import Game.Topics.Inference
 
 World "Inference"
 Level 21
-Title "演習5.2(3)：前件否定の反例"
+Title "前件否定の反例"
 
 Introduction "
 P → Q と ¬P から ¬Q を導く前件否定は一般には誤りです。真理値表で P=偽、Q=真 の行を考えます。前提は両方真ですが結論 ¬Q は偽です。Lean では `¬ False` は `False → False` と定義上同じです。
 "
 
-/-- 演習5.2(3)：前件否定の反例。表示された命題を証明してください。 -/
+/-- 前件否定の反例。 -/
 Statement : ¬ (∀ P Q : Prop, (P → Q) → ¬ P → ¬ Q) := by
-  Hint "前件否定が任意の命題に成り立つと仮定します。。"
-  Hint (hidden := true) "前件否定が任意の命題に成り立つと仮定します。`intro h`。"
+  Hint (strict := true) "前提が偽なら結論も偽と推論できると仮定します。結論だけは真となる例を探しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "False → True の証明を  で作ります。"
-  Hint (hidden := true) "False → True の証明を `have hpq : False → True := fun _ => True.intro` で作ります。"
+  Hint (strict := true) "前提を偽、結論を真とした含意を用意します。結論は無条件に証明できます。"
+  Hint (hidden := true) (strict := true) "入力例　`have hpq : False → True := fun _ => True.intro`"
   have hpq : False → True := fun _ => True.intro
-  Hint (strict := true) "¬ False は False → False です。 で証明します。"
-  Hint (hidden := true) "¬ False は False → False です。`have hnp : ¬ False := fun hf => hf` で証明します。"
+  Hint (strict := true) "前提の否定も必要です。偽の証明を受け取れば、それ自体が矛盾になります。"
+  Hint (hidden := true) (strict := true) "入力例　`have hnp : ¬ False := fun hf => hf`"
   have hnp : ¬ False := fun hf => hf
-  Hint "P=False、Q=True を代入すると ¬ True が得られます。 で矛盾を得ます。"
-  Hint (hidden := true) "P=False、Q=True を代入すると ¬ True が得られます。`exact {h} False True {hpq} {hnp} True.intro` で矛盾を得ます。"
+  Hint (strict := true) "仮定をこの含意と前提の否定に使うと、真という命題が否定されます。真の証明を渡して矛盾を得ます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h} False True {hpq} {hnp} True.intro`"
   exact h False True hpq hnp True.intro
 
 Conclusion "
-後件肯定と前件否定は一般の推論規則としては妥当ではありません。特定の命題の逆や裏が成り立つことまで否定しているわけではありません。これで論理の章の学習は終了です。次は集合と要素へ進みます。
+### 紙の証明
+P を偽、Q を真とします。P → Q と ¬P はともに真ですが、¬Q は偽です。前提がすべて真で結論が偽になる例があるので、この推論は一般には使えません。
 "

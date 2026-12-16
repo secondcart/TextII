@@ -4,16 +4,23 @@ open Set
 
 World "CardinalityBijections"
 Level 3
-Title "命題18.2：反射性"
+Title "反射性"
 
-Introduction "恒等写像は全単射です。Equiv.refl は恒等写像を全単射としてまとめたものです。"
+Introduction "
+`SameSize α β` は二つの型に全単射が存在することです。全単射のデータと、それが存在するという命題を区別します。
 
-/-- 命題18.2：反射性。 -/
+恒等写像は全単射です。Equiv.refl は恒等写像を全単射としてまとめたものです。
+"
+
+/-- 反射性。 -/
 Statement (α : Type*) : TextII.SameSize α α := by
-  Hint "恒等全単射を証人として選びます。"
-  Hint (hidden := true) "入力例：`exact ⟨Equiv.refl α⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "恒等全単射を証人として選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Equiv.refl {α}⟩`"
   exact ⟨Equiv.refl α⟩
 
 NewTheorem TextII.sameSizeIffBijective
 
-Conclusion "ここで証明した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 恒等全単射を証人として選びます。 Lean：`exact ⟨Equiv.refl α⟩`"
+Conclusion "
+### 紙の証明
+どの元にもそれ自身を対応させる恒等写像を考える。その逆写像も恒等写像であるから、これは全単射である。よってどの集合も自分自身と同じ濃度を持つ。
+"

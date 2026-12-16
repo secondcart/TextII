@@ -6,20 +6,27 @@ World "StructureIsomorphisms"
 Level 6
 Title "同じ全単射は順序を保つ"
 
-Introduction "同じ全単射は順序を保つ。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+
+式を整理して `x + 1 ≤ y + 1` という形で考えてみましょう。
+"
 
 /-- 同じ全単射は順序を保つ。 -/
 Statement : Monotone TextII.shiftEquiv := by
-  Hint "大小関係を仮定します。"
-  Hint (hidden := true) "入力例：`intro x y hxy`。変数名は画面に合わせてください。"
+  Hint (strict := true) "大小関係を仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x y hxy`"
   intro x y hxy
-  Hint "1を足す写像の定義を展開します。"
-  Hint (hidden := true) "入力例：`change x + 1 ≤ y + 1`。変数名は画面に合わせてください。"
+  Hint (strict := true) "1を足す写像の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change {x} + 1 ≤ {y} + 1`"
   change x + 1 ≤ y + 1
-  Hint "両辺に同じ数を足しても順序は保たれます。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "両辺に同じ数を足しても順序は保たれます。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.shiftNotAdd
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 大小関係を仮定します。 Lean：`intro x y hxy`\n2. 定義上等しい具体的な式に読み替える。 1を足す写像の定義を展開します。 Lean：`change x + 1 ≤ y + 1`\n3. 整数・自然数の線形算術を確認する。 両辺に同じ数を足しても順序は保たれます。 Lean：`omega`"
+Conclusion "
+### 証明を振り返る
+x ≤ y の両辺に同じ 1 を足しても大小は変わりません。この平行移動は全単射であることに加えて順序も保ちます。
+"

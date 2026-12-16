@@ -4,35 +4,40 @@ World "SetFamilies"
 Level 12
 Title "全体集合 U を明示した空の和集合"
 
-Introduction "relUnion U A は U に属し、かつある添字の集合に属する元を集めます。教科書の全体集合を定義の中に保持します。"
+Introduction "
+relUnion U A は U に属し、かつある添字の集合に属する元を集めます。全体集合を定義の中に保持します。
+"
 
-/-- 全体集合 U を明示した空の和集合。表示された命題を証明してください。 -/
+/-- 全体集合 U を明示した空の和集合。 -/
 Statement {α ι : Type*} [IsEmpty ι] (U : Set α) (A : ι → Set α) : TextII.relUnion U A = ∅ := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で所属条件の同値にします。"
+  Hint (strict := true) "U という制限を付けても空の和集合に元が入れるか、元ごとに調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (x ∈ U ∧ ∃ i, x ∈ A i) ↔ False` で定義を展開します。"
+  Hint (strict := true) "左側は U への所属と添字の存在を両方要求し、右側は常に偽です。"
+  Hint (hidden := true) (strict := true) "入力例　`change ({x} ∈ {U} ∧ ∃ i, {x} ∈ {A} i) ↔ False`"
   change (x ∈ U ∧ ∃ i, x ∈ A i) ↔ False
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "左の条件が不可能であることと、逆向きの含意を分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で所属を仮定します。"
+  Hint (strict := true) "U に属し、さらに族のどれかに属する元があったと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hu, i, hi⟩` で存在する添字を取り出します。"
+  Hint (strict := true) "U への所属だけでは和集合に入れません。必要な添字を仮定から取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hu, i, hi⟩`"
   rcases h with ⟨hu, i, hi⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact IsEmpty.false {i}` で矛盾します。"
+  Hint (strict := true) "空の型の添字が得られました。U がどんな集合であってもこれは矛盾です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact IsEmpty.false {i}`"
   exact IsEmpty.false i
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro hf`。"
+  Hint (strict := true) "逆向きの前提は空集合への所属なので、偽を受け取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
   intro hf
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact False.elim {hf}` を使います。"
+  Hint (strict := true) "偽からは二つの条件の連言も従います。具体的な添字を探す必要はありません。"
+  Hint (hidden := true) (strict := true) "入力例　`exact False.elim {hf}`"
   exact False.elim hf
 
 NewDefinition TextII.relUnion
 
-Conclusion "U が何であっても、空の和集合は空集合です。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 定義上等しい具体的な式に読み替える。 Lean：`change (x ∈ U ∧ ∃ i, x ∈ A i) ↔ False`\n3. 結論を構成する条件を個別に示す。 Lean：`constructor`\n4. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n5. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨hu, i, hi⟩`\n6. 得られた証明を現在の結論に適用する。 Lean：`exact IsEmpty.false i`\n7. 仮定を置くか、任意の対象を固定する。 Lean：`intro hf`\n8. 得られた証明を現在の結論に適用する。 Lean：`exact False.elim hf`"
+Conclusion "
+### 証明を振り返る
+U に属する元があっても、その元を含む集合の添字がありません。二つの条件のうち存在条件が常に偽なので、相対的な和集合も空です。
+"

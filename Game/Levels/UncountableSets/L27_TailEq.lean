@@ -7,20 +7,27 @@ World "UncountableSets"
 Level 27
 Title "値の一致は尾部でも維持される"
 
-Introduction "値の一致は尾部でも維持される。\n\nこの問題の最初の方針：後で利用する中間結果を証明する。まず表示ヒントを参考に考え、入力が分からなければ Next hint を開きましょう。"
+Introduction "
+三進符号で先頭の桁が 0 なら値は左の三分の一、2 なら右の三分の一に入ります。二つの区間のすき間を使って先頭を読み取ります。
+
+途中で `a 0 = b 0` が分かると、どの条件に使えるでしょうか。
+"
 
 /-- 値の一致は尾部でも維持される。 -/
 Statement (a b : TextII.BitSeq) (h : TextII.ternary a = TextII.ternary b) : TextII.ternary (TextII.tailSeq a) = TextII.ternary (TextII.tailSeq b) := by
-  Hint (strict := true) "先頭が一致することを取り出します。"
-  Hint (hidden := true) "入力例：`have hh := TextII.headEq a b h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "値が等しいので最初の一桁が等しいと分かります。"
+  Hint (hidden := true) (strict := true) "入力例　`have hh := TextII.headEq {a} {b} {h}`"
   have hh := TextII.headEq a b h
-  Hint "級数を分解し、先頭の等号で書き換えます。"
-  Hint (hidden := true) "入力例：`rw [TextII.headTail a, TextII.headTail b, hh] at h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "両方の値を先頭と尾部に分け、先頭をそろえます。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.headTail {a}, TextII.headTail {b}, {hh}] at {h}`"
   rw [TextII.headTail a, TextII.headTail b, hh] at h
-  Hint "共通の先頭項を消去して尾部の等号を得ます。"
-  Hint (hidden := true) "入力例：`linarith`。変数名は画面に合わせてください。"
-  linarith
+  Hint (strict := true) "共通の先頭を消去する補題で尾部の等号を得ます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.codingCancelPrefix _ _ _ {h}`"
+  exact TextII.codingCancelPrefix _ _ _ h
 
-NewTheorem TextII.headEq
+NewTheorem TextII.headEq TextII.codingCancelPrefix
 
-Conclusion "証明完了。次の問題でも今回の考え方を利用します。\n\n### 証明の流れとLeanの対応\n1. 後で利用する中間結果を証明する。 先頭が一致することを取り出します。 Lean：`have hh := TextII.headEq a b h`\n2. 等式または同値を用いて書き換える。 級数を分解し、先頭の等号で書き換えます。 Lean：`rw [TextII.headTail a, TextII.headTail b, hh] at h`\n3. 線形の等式・不等式から結論を導く。 共通の先頭項を消去して尾部の等号を得ます。 Lean：`linarith`"
+Conclusion "
+### 証明を振り返る
+値が等しい二列では先頭の寄与が同じです。両辺からその寄与を引いて 3 倍すると、尾部の値も等しくなります。
+"

@@ -67,7 +67,7 @@ theorem dvdRelNotAntisymm : ¬ TextII.RelAntisymm TextII.dvdRel := by
   have hbad : (1 : ℤ) = -1 := h 1 (-1) h1 h2
   norm_num at hbad
 
-/-- 演習10.2(1)：反射性。 -/
+/-- 反射性。 -/
 theorem evenDiffRefl : TextII.RelRefl TextII.evenDiff := by
   unfold TextII.RelRefl
   intro a
@@ -75,7 +75,7 @@ theorem evenDiffRefl : TextII.RelRefl TextII.evenDiff := by
   refine ⟨0, ?_⟩
   ring
 
-/-- 演習10.2(2)：対称性。 -/
+/-- 対称性。 -/
 theorem evenDiffSymm : TextII.RelSymm TextII.evenDiff := by
   unfold TextII.RelSymm
   intro a b hab
@@ -84,7 +84,7 @@ theorem evenDiffSymm : TextII.RelSymm TextII.evenDiff := by
   refine ⟨-k, ?_⟩
   omega
 
-/-- 演習10.2(3)：反対称性の反例。 -/
+/-- 反対称性の反例。 -/
 theorem evenDiffNotAntisymm : ¬ TextII.RelAntisymm TextII.evenDiff := by
   intro h
   unfold TextII.RelAntisymm at h
@@ -93,7 +93,7 @@ theorem evenDiffNotAntisymm : ¬ TextII.RelAntisymm TextII.evenDiff := by
   have hbad : (0 : ℤ) = 2 := h 0 2 h02 h20
   norm_num at hbad
 
-/-- 演習10.2(4)：推移性。 -/
+/-- 推移性。 -/
 theorem evenDiffTrans : TextII.RelTrans TextII.evenDiff := by
   unfold TextII.RelTrans
   intro a b c hab hbc
@@ -149,11 +149,11 @@ TheoremDoc TextII.dvdRelTrans as "TextII.dvdRelTrans"
 TheoremDoc TextII.dvdRelNotSymm as "TextII.dvdRelNotSymm"
 /-- 整数の整除関係：反対称性の反例。 -/
 TheoremDoc TextII.dvdRelNotAntisymm as "TextII.dvdRelNotAntisymm"
-/-- 演習10.2(1)：反射性。 -/
+/-- 反射性。 -/
 TheoremDoc TextII.evenDiffRefl as "TextII.evenDiffRefl"
-/-- 演習10.2(2)：対称性。 -/
+/-- 対称性。 -/
 TheoremDoc TextII.evenDiffSymm as "TextII.evenDiffSymm"
-/-- 演習10.2(3)：反対称性の反例。 -/
+/-- 反対称性の反例。 -/
 TheoremDoc TextII.evenDiffNotAntisymm as "TextII.evenDiffNotAntisymm"
-/-- 演習10.2(4)：推移性。 -/
+/-- 推移性。 -/
 TheoremDoc TextII.evenDiffTrans as "TextII.evenDiffTrans"

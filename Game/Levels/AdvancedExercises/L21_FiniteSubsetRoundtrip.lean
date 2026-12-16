@@ -6,18 +6,22 @@ World "AdvancedExercises"
 Level 21
 Title "有限集合への変換で元の集合を復元する"
 
-Introduction "変換で所属情報が失われないことを確認します。"
+Introduction "
+有限部分集合は元を順に並べて有限列にできます。順番を忘れる写像が全射になることと、重複を除いた集合への対応が単射になることを使い分けます。
+
+変換で所属情報が失われないことを確認します。
+"
 
 /-- 有限集合への変換で元の集合を復元する。 -/
 Statement {α : Type*} (S : TextII.FiniteSubsets α) : (TextII.finiteSubsetToFinset S : Set α) = S.val := by
-  Hint "有限集合への変換の定義を展開します。"
-  Hint (hidden := true) "入力例：`change (S.property.toFinset : Set α) = S.val`。変数名は画面に合わせてください。"
-  change (S.property.toFinset : Set α) = S.val
-  Hint "往復変換の既存定理を適用します。"
-  Hint (hidden := true) "入力例：`exact Set.Finite.coe_toFinset S.property`。変数名は画面に合わせてください。"
+  Hint (strict := true) "往復変換の既存定理を適用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Set.Finite.coe_toFinset {S}.property`"
   exact Set.Finite.coe_toFinset S.property
 
 NewDefinition TextII.FiniteSubsets TextII.finiteSubsetToFinset
 NewTheorem TextII.reviewFinsetCountable Set.Finite.coe_toFinset
 
-Conclusion "この問題をクリアしました。証明の各段階で使った定義と定理を振り返りましょう。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 有限集合への変換の定義を展開します。 Lean：`change (S.property.toFinset : Set α) = S.val`\n2. 得られた証明を現在の結論に適用する。 往復変換の既存定理を適用します。 Lean：`exact Set.Finite.coe_toFinset S.property`"
+Conclusion "
+### 証明を振り返る
+有限部分集合を有限集合のデータに直し、再び集合として読んでも、各元の所属は変わりません。外延性からもとの集合が復元されます。
+"

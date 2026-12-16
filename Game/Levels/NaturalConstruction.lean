@@ -44,6 +44,12 @@ import Game.Levels.NaturalConstruction.L43_AddEqStep
 import Game.Levels.NaturalConstruction.L44_AddEq
 
 World "NaturalConstruction"
-Title "自然数を集合から作る"
-Introduction "第25回：集合論的な後者、最小の帰納的集合、数学的帰納法、Peano の性質と再帰による加法を学びます。"
-Conclusion "第25回をクリアしました。次は第26回「整数・有理数・実数の構成」に進みましょう。"
+Title "第25回　自然数を集合から作る"
+Introduction "
+集合論的な後者、最小の帰納的集合、数学的帰納法、Peano の性質と再帰による加法を学びます。
+"
+Conclusion "
+帰納法の基底と帰納段階は、性質を満たす元の集合が帰納的だという主張でした。
+
+次に学べるのは第26回「整数・有理数・実数の構成」です。
+"

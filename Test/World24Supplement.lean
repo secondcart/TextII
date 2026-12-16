@@ -13,7 +13,7 @@ theorem finiteChoiceInduction {α : Type*} (n : ℕ) :
   | zero => exact TextII.finiteChoiceZero
   | succ n ih => exact TextII.finiteChoiceStep n ih
 
--- Mathlib 標準のイデアルを使った命題24.4の別解。
+-- Mathlib のイデアルを使って極大イデアルの存在を示す別解。
 example (R : Type*) [CommRing R] [Nontrivial R] :
     ∃ I : Ideal R, I.IsMaximal := by
   exact Ideal.exists_maximal R

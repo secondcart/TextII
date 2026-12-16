@@ -4,37 +4,41 @@ open Set
 
 World "BasicExercises"
 Level 32
-Title "演習28.9：Russellの逆理を二つの場合に分ける"
+Title "Russellの逆理を二つの場合に分ける"
 
-Introduction "抽象的な所属関係 E を使います。Cantorの定理では全射性を否定し、ここでは対象の存在を否定します。"
+Introduction "
+抽象的な所属関係 E を使います。Cantorの定理では全射性を否定し、ここでは対象の存在を否定します。
+"
 
-/-- 演習28.9：Russellの逆理を二つの場合に分ける。 -/
+/-- Russellの逆理を二つの場合に分ける。 -/
 Statement {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R ↔ ¬ E x x := by
-  Hint "そのような対象が存在すると仮定します。"
-  Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "そのような対象が存在すると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "対象と所属条件を取り出します。"
-  Hint (hidden := true) "入力例：`rcases h with ⟨R, hR⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "対象と所属条件を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨R, hR⟩`"
   rcases h with ⟨R, hR⟩
-  Hint (strict := true) "自身を代入します。"
-  Hint (hidden := true) "入力例：`have hself : E R R ↔ ¬ E R R := hR R`。変数名は画面に合わせてください。"
+  Hint (strict := true) "自身を代入します。途中で使う `{E} {R} {R} ↔ ¬{E} {R} {R}` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hself : {E} {R} {R} ↔ ¬ {E} {R} {R} := {hR} {R}`"
   have hself : E R R ↔ ¬ E R R := hR R
   Hint (strict := true) "自己所属するかどうかで場合分けします。"
-  Hint (hidden := true) "入力例：`by_cases hmem : E R R`。変数名は画面に合わせてください。"
+  Hint (hidden := true) (strict := true) "入力例　`by_cases hmem : {E} {R} {R}`"
   by_cases hmem : E R R
-  Hint (strict := true) "順方向から非所属が得られます。"
-  Hint (hidden := true) "入力例：`have hn : ¬ E R R := hself.mp hmem`。変数名は画面に合わせてください。"
+  Hint (strict := true) "順方向から非所属が得られます。途中で使う `¬{E} {R} {R}` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hn : ¬ {E} {R} {R} := {hself}.mp {hmem}`"
   have hn : ¬ E R R := hself.mp hmem
-  Hint "所属と非所属が矛盾します。"
-  Hint (hidden := true) "入力例：`exact hn hmem`。変数名は画面に合わせてください。"
+  Hint (strict := true) "所属と非所属が矛盾します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hn} {hmem}`"
   exact hn hmem
-  Hint (strict := true) "逆方向から所属が得られます。"
-  Hint (hidden := true) "入力例：`have hp : E R R := hself.mpr hmem`。変数名は画面に合わせてください。"
+  Hint (strict := true) "逆方向から所属が得られます。途中で使う `{E} {R} {R}` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hp : {E} {R} {R} := {hself}.mpr {hmem}`"
   have hp : E R R := hself.mpr hmem
-  Hint "非所属と矛盾します。"
-  Hint (hidden := true) "入力例：`exact hmem hp`。変数名は画面に合わせてください。"
+  -- 第6手と共通のヒント（変数名はゴールに合わせて表示）
   exact hmem hp
 
 NewTheorem TextII.noPowerBijection
 
-Conclusion "この問題をクリアしました。どの仮定をどこで使ったか振り返りましょう。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 そのような対象が存在すると仮定します。 Lean：`intro h`\n2. 仮定を分解し、必要な証人や条件を取り出す。 対象と所属条件を取り出します。 Lean：`rcases h with ⟨R, hR⟩`\n3. 後で利用する中間結果を証明する。 自身を代入します。 Lean：`have hself : E R R ↔ ¬ E R R := hR R`\n4. 命題の真偽で場合分けする。 自己所属するかどうかで場合分けします。 Lean：`by_cases hmem : E R R`\n5. 後で利用する中間結果を証明する。 順方向から非所属が得られます。 Lean：`have hn : ¬ E R R := hself.mp hmem`\n6. 得られた証明を現在の結論に適用する。 所属と非所属が矛盾します。 Lean：`exact hn hmem`\n7. 後で利用する中間結果を証明する。 逆方向から所属が得られます。 Lean：`have hp : E R R := hself.mpr hmem`\n8. 得られた証明を現在の結論に適用する。 非所属と矛盾します。 Lean：`exact hmem hp`"
+Conclusion "
+### 紙の証明
+条件を満たす R があるとし、自分自身に属するかで分ける。属すれば定義から属さない。属さなければ定義の逆向きから属する。両方の場合で矛盾するから R は存在しない。
+"

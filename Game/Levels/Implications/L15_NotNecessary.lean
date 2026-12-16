@@ -2,27 +2,28 @@ import Game.Topics.Implications
 
 World "Implications"
 Level 15
-Title "演習3.7(1)②：必要条件ではない"
+Title "必要条件ではない"
 
 Introduction "
 必要性を確かめるには、矢印を逆にして考えます。n = 2 のとき n² = 4 ですが n は4の倍数ではありません。
 "
 
-/-- 演習3.7(1)②：必要条件ではない。表示された命題を証明してください。 -/
+/-- 必要条件ではない。 -/
 Statement : ¬ (∀ n : ℤ, 4 ∣ n ^ 2 → 4 ∣ n) := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で全称命題を仮定します。"
+  Hint (strict := true) "逆の含意も常に正しいと仮定し、二乗すると初めて 4 の倍数になる整数を探します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hs : (4 : ℤ) ∣ (2 : ℤ) ^ 2 := ⟨1, rfl⟩` で 4 ∣ 2² を示します。"
+  Hint (strict := true) "2 を選びます。二乗すると 4 なので、商 1 で割り切れます。"
+  Hint (hidden := true) (strict := true) "入力例　`have hs : (4 : ℤ) ∣ (2 : ℤ) ^ 2 := ⟨1, rfl⟩`"
   have hs : (4 : ℤ) ∣ (2 : ℤ) ^ 2 := ⟨1, rfl⟩
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have h4 : (4 : ℤ) ∣ 2 := {h} 2 {hs}` とします。"
+  Hint (strict := true) "仮定に 2 と今の割り切れる証明を渡すと、元の 2 まで 4 の倍数になります。"
+  Hint (hidden := true) (strict := true) "入力例　`have h4 : (4 : ℤ) ∣ 2 := {h} 2 {hs}`"
   have h4 : (4 : ℤ) ∣ 2 := h 2 hs
-  Hint "具体的な数値を計算する。"
-  Hint (hidden := true) "`norm_num at {h4}` で矛盾を示します。"
+  Hint (strict := true) "4 は 2 を割り切れません。得られた仮定を数値で検査します。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num at {h4}`"
   norm_num at h4
 
 Conclusion "
-4の倍数であることは平方が4の倍数となるための十分条件ですが、必要条件ではありません。具体的な反例で必要性を否定しました。
+### 紙の証明
+n = 2 とすると n² = 4 は 4 で割り切れますが、2 は 4 で割り切れません。「すべての整数で成立する」という主張を否定するには、これ一つで十分です。
 "

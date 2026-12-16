@@ -6,22 +6,29 @@ universe cantorU
 
 World "CantorTheorem"
 Level 28
-Title "演習21.2(2)-B：二つの像と異なる"
+Title "二つの像と異なる"
 
-Introduction "演習21.2(2)-B：二つの像と異なる。定義と仮定の意味を確認しながら証明しましょう。"
+Introduction "
+二元集合を Bool で表します。false と true の二つを、それぞれ含めるかどうかで部分集合を区別できます。
 
-/-- 演習21.2(2)-B：二つの像と異なる。 -/
+二つの不一致を別々に示します。
+"
+
+/-- 二つの像と異なる。 -/
 Statement : TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap false ∧ TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap true := by
-  Hint "二つの不一致を別々に示します。"
-  Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二つの不一致を別々に示します。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "一般定理を false に適用します。"
-  Hint (hidden := true) "入力例：`exact TextII.cantorDiagonalNe TextII.cantorTwoMap false`。変数名は画面に合わせてください。"
+  Hint (strict := true) "一般定理を false に適用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorTwoMap false`"
   exact TextII.cantorDiagonalNe TextII.cantorTwoMap false
-  Hint "同じ一般定理を true に適用します。"
-  Hint (hidden := true) "入力例：`exact TextII.cantorDiagonalNe TextII.cantorTwoMap true`。変数名は画面に合わせてください。"
+  Hint (strict := true) "同じ一般定理を true に適用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorTwoMap true`"
   exact TextII.cantorDiagonalNe TextII.cantorTwoMap true
 
 NewTheorem TextII.cantorExerciseNe
 
-Conclusion "演習21.2(2)-B：二つの像と異なるを確認しました。\n\n### 証明の流れとLeanの対応\n1. 結論を構成する条件を個別に示す。 二つの不一致を別々に示します。 Lean：`constructor`\n2. 得られた証明を現在の結論に適用する。 一般定理を false に適用します。 Lean：`exact TextII.cantorDiagonalNe TextII.cantorTwoMap false`\n3. 得られた証明を現在の結論に適用する。 同じ一般定理を true に適用します。 Lean：`exact TextII.cantorDiagonalNe TextII.cantorTwoMap true`"
+Conclusion "
+### 紙の証明
+対角集合は false の所属について false の像と異なり、true の所属について true の像と異なる。どちらの場合も所属の違う元を一つ示せるので集合は等しくない。
+"

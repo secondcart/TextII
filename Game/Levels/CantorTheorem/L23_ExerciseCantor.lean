@@ -6,15 +6,21 @@ universe cantorU
 
 World "CantorTheorem"
 Level 23
-Title "演習21.2(1)-B：Cantorの定理による証明"
+Title "Cantorの定理による証明"
 
-Introduction "演習21.2(1)-B：Cantorの定理による証明。定義と仮定の意味を確認しながら証明しましょう。"
+Introduction "
+二元集合を Bool で表します。false と true の二つを、それぞれ含めるかどうかで部分集合を区別できます。
 
-/-- 演習21.2(1)-B：Cantorの定理による証明。 -/
+否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
+"
+
+/-- Cantorの定理による証明。 -/
 Statement : ¬ Nonempty (Bool ≃ Set Bool) := by
-  Hint "全単射の不存在を Bool に特殊化します。"
-  Hint (hidden := true) "入力例：`exact TextII.cantorNoEquiv Bool`。変数名は画面に合わせてください。"
+  Hint (strict := true) "全単射の不存在を Bool に特殊化します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNoEquiv Bool`"
   exact TextII.cantorNoEquiv Bool
 
-
-Conclusion "演習21.2(1)-B：Cantorの定理による証明を確認しました。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 全単射の不存在を Bool に特殊化します。 Lean：`exact TextII.cantorNoEquiv Bool`"
+Conclusion "
+### 紙の証明
+Bool とその冪集合の間に全単射があれば、特に Bool から冪集合への全射がある。Cantor の定理はどの型にも適用でき、この全射の存在を否定する。
+"

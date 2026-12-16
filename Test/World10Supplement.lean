@@ -22,14 +22,18 @@ example : TextII.RelTrans TextII.dvdRel := by
     _ = (a * k) * l := by rw [hk]
     _ = a * (k * l) := by ring
 
-example : Reflexive (fun a b : ℕ => a ≤ b) := by
+-- 型クラスで同じ性質を表す。最初に constructor でクラスのフィールドを取り出す。
+example : Std.Refl (fun a b : ℕ => a ≤ b) := by
+  constructor
   intro a
   exact le_refl a
 
-example : Symmetric (fun a b : ℤ => a = b) := by
+example : Std.Symm (fun a b : ℤ => a = b) := by
+  constructor
   intro a b hab
   exact hab.symm
 
-example : Transitive (fun a b : ℕ => a ≤ b) := by
+example : IsTrans ℕ (fun a b : ℕ => a ≤ b) := by
+  constructor
   intro a b c hab hbc
   exact le_trans hab hbc

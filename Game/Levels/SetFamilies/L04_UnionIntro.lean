@@ -4,15 +4,22 @@ World "SetFamilies"
 Level 4
 Title "和集合への所属：添字を選ぶ"
 
-Introduction "既に x ∈ A j が分かっています。存在量化の証人として j を使いましょう。"
+Introduction "
+既に x ∈ A j が分かっています。存在量化の証人として j を使いましょう。
 
-/-- 和集合への所属：添字を選ぶ。表示された命題を証明してください。 -/
+ここで示すのは `x ∈ ⋃ i, A i` です。
+"
+
+/-- 和集合への所属：添字を選ぶ。 -/
 Statement {α ι : Type*} (A : ι → Set α) (x : α) (j : ι) (hj : x ∈ A j) : x ∈ (⋃ i, A i) := by
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [Set.mem_iUnion]` でゴールを存在量化に変えます。"
+  Hint (strict := true) "和集合に属するために、どの添字で所属を示せばよいか、まず存在命題に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iUnion]`"
   rw [Set.mem_iUnion]
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact ⟨{j}, {hj}⟩` で添字と所属の証明を組にします。"
+  Hint (strict := true) "すでに j 番目の集合に属しています。添字 j とその所属を一組にします。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{j}, {hj}⟩`"
   exact ⟨j, hj⟩
 
-Conclusion "一つの添字を与えれば和集合への所属が示せます。\n\n### 証明の流れとLeanの対応\n1. 等式または同値を用いて書き換える。 Lean：`rw [Set.mem_iUnion]`\n2. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨j, hj⟩`"
+Conclusion "
+### 紙の証明
+和集合に入るためには、少なくとも一つの添字についてその集合に入ればよい。すでに x が A(j) に属するので、存在を示す添字として j を使える。
+"

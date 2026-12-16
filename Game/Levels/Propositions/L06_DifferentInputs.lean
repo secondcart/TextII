@@ -9,27 +9,28 @@ Introduction "
 変数の値をまだ指定していない式に、単独の真偽を割り当てることはできません。今回は二つの入力に対する主張を `∧` でつないでいます。
 "
 
-/-- 同じ命題関数でも真偽は変わる。表示された命題を証明してください。 -/
+/-- 同じ命題関数でも真偽は変わる。 -/
 Statement : SquareGreaterThanOne 3 ∧ ¬ SquareGreaterThanOne 1 := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で真である場合と偽である場合の二つのゴールに分けます。"
+  Hint (strict := true) "二乗が 1 より大きい例と、大きくない例を一つずつ確かめます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "定義を展開する。"
-  Hint (hidden := true) "先頭のゴールで `unfold SquareGreaterThanOne` を実行しましょう。"
+  Hint (strict := true) "最初は 3 が入力です。述語を開いて、何を 1 と比べるか確かめます。"
+  Hint (hidden := true) (strict := true) "入力例　`unfold SquareGreaterThanOne`"
   unfold SquareGreaterThanOne
-  Hint "具体的な数値を計算する。"
-  Hint (hidden := true) "3² > 1 を `norm_num` で確認します。"
+  Hint (strict := true) "3 の二乗は 9 です。9 と 1 の大小を確かめましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
-  Hint "次のゴールも  で開きます。否定の中の定義も展開されます。"
-  Hint (hidden := true) "次のゴールも `unfold SquareGreaterThanOne` で開きます。否定の中の定義も展開されます。"
+  Hint (strict := true) "次は入力が 1 です。否定の内側の述語だけを不等式に戻しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`unfold SquareGreaterThanOne`"
   unfold SquareGreaterThanOne
-  Hint "1² > 1 は成り立ちません。 で否定を証明しましょう。"
-  Hint (hidden := true) "1² > 1 は成り立ちません。`norm_num` で否定を証明しましょう。"
+  Hint (strict := true) "1 の二乗はちょうど 1 です。等しい場合に厳密な不等式が成り立つでしょうか？"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition SquareGreaterThanOne
 
 Conclusion "
+### 紙の証明
 3² = 9 > 1 ですが、1² = 1 なので 1² > 1 は偽です。
 命題関数は入力ごとに命題を返します。ある入力で真であることから、すべての入力で真だとは言えません。
 "

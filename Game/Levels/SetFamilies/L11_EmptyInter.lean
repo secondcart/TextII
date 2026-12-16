@@ -4,36 +4,41 @@ World "SetFamilies"
 Level 11
 Title "空の添字型：共通部分は全体集合"
 
-Introduction "空の共通部分は空集合ではなく型全体です。満たすべき所属条件が一つもないため、任意の元が属します。"
+Introduction "
+空の共通部分は空集合ではなく型全体です。満たすべき所属条件が一つもないため、任意の元が属します。
+"
 
-/-- 空の添字型：共通部分は全体集合。表示された命題を証明してください。 -/
+/-- 空の添字型：共通部分は全体集合。 -/
 Statement {α ι : Type*} [IsEmpty ι] (A : ι → Set α) : (⋂ i, A i) = Set.univ := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で外延性を利用します。"
+  Hint (strict := true) "共通部分が全体集合になる理由を調べるため、元を一つ固定して左右の条件を比べます。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [Set.mem_iInter]` で全称量化にします。"
+  Hint (strict := true) "共通部分に入る条件は、どの添字についてもその集合に入ることです。全称命題に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iInter]`"
   rw [Set.mem_iInter]
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (∀ i, x ∈ A i) ↔ True` で全体集合を展開します。"
+  Hint (strict := true) "右側の全体集合にはどの元も入ります。所属条件を真と読み替えましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`change (∀ i, {x} ∈ {A} i) ↔ True`"
   change (∀ i, x ∈ A i) ↔ True
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "すべての添字での所属と真との同値を、二つの向きに分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で左辺を仮定します。"
+  Hint (strict := true) "すべての添字で所属が成り立つと仮定する側から始めます。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact True.intro` で True を示します。"
+  Hint (strict := true) "右の条件は常に真なので、仮定を使わずに示せます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact True.intro`"
   exact True.intro
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h`。"
+  Hint (strict := true) "逆方向です。いま考えている元は全体集合に属するとします。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro i` で任意の添字を取ると仮定します。"
+  Hint (strict := true) "全称命題を示すため、任意の添字を仮に受け取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro i`"
   intro i
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact False.elim (IsEmpty.false {i})` で矛盾から所属を導きます。"
+  Hint (strict := true) "添字の型は空です。添字を受け取った時点で矛盾するので、所属条件を破る添字はありません。"
+  Hint (hidden := true) (strict := true) "入力例　`exact False.elim (IsEmpty.false {i})`"
   exact False.elim (IsEmpty.false i)
 
-Conclusion "全称命題は反例が存在しないため成立します。Leanでは型全体が基準です。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 等式または同値を用いて書き換える。 Lean：`rw [Set.mem_iInter]`\n3. 定義上等しい具体的な式に読み替える。 Lean：`change (∀ i, x ∈ A i) ↔ True`\n4. 結論を構成する条件を個別に示す。 Lean：`constructor`\n5. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n6. 得られた証明を現在の結論に適用する。 Lean：`exact True.intro`\n7. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n8. 仮定を置くか、任意の対象を固定する。 Lean：`intro i`\n9. 得られた証明を現在の結論に適用する。 Lean：`exact False.elim (IsEmpty.false i)`"
+Conclusion "
+### 紙の証明
+任意の x について、共通部分への所属を否定するには、x を含まない集合の添字を一つ示す必要があります。添字が一つもないので、そのような反例は存在しません。どの x も条件を満たし、共通部分は全体集合です。
+"

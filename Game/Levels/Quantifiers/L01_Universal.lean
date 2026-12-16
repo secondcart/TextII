@@ -6,17 +6,20 @@ Title "任意の実数の平方は非負"
 
 Introduction "
 全称命題は特定の数を選ぶのではなく、任意の実数について証明します。
+
+ここで示すのは `∀ (x : ℝ), 0 ≤ x ^ 2` です。
 "
 
-/-- 任意の実数の平方は非負。表示された命題を証明してください。 -/
+/-- 任意の実数の平方は非負。 -/
 Statement : ∀ x : ℝ, 0 ≤ x ^ 2 := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x` で任意の実数を固定します。"
+  Hint (strict := true) "どの実数についても成り立つ主張です。符号を決めずに実数を一つ固定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x`"
   intro x
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "平方の非負性を表す `exact sq_nonneg {x}` を使います。"
+  Hint (strict := true) "その実数が負でも、二乗は 0 以上です。二乗の非負性を使いましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`exact sq_nonneg {x}`"
   exact sq_nonneg x
 
 Conclusion "
-x に特別な条件を課さず証明したため、すべての実数について成り立ちます。
+### 証明を振り返る
+実数 x が非負なら二乗も非負です。負なら −x が正で、x² = (−x)² です。どの実数もこのいずれかなので、平方の非負性はすべての実数について成立します。
 "

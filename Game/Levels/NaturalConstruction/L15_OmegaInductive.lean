@@ -6,23 +6,30 @@ World "NaturalConstruction"
 Level 15
 Title "ω 自身は帰納的集合"
 
-Introduction "ω 自身は帰納的集合。仮定と証明目標を確認しましょう。"
+Introduction "
+帰納的な集合 I を一つ固定し、その中の帰納的な部分集合すべてに共通する元を集めて ω とします。ω 自身も帰納的で、余分な元を持たないことを確認します。
+
+ここで示すのは `TextII.IsInductiveSet z s (TextII.omegaOf z s I)` です。
+"
 
 /-- ω 自身は帰納的集合。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) : TextII.IsInductiveSet z s (TextII.omegaOf z s I) := by
-  Hint "0の所属と後者への閉性を示します。"
-  Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"
+  Hint (strict := true) "0の所属と後者への閉性を示します。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "0の所属は証明済みです。"
-  Hint (hidden := true) "入力例：`exact TextII.omegaZero z s I`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `{z} ∈ TextII.omegaOf {z} {s} {I}` です。0の所属は証明済みです。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.omegaZero {z} {s} {I}`"
   exact TextII.omegaZero z s I
-  Hint "任意の ω の元を取ります。"
-  Hint (hidden := true) "入力例：`intro x hx`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の ω の元を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "後者についての閉性を適用します。"
-  Hint (hidden := true) "入力例：`exact TextII.omegaSucc z s I x hx`。変数名は画面に合わせてください。"
+  Hint (strict := true) "後者についての閉性を適用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.omegaSucc {z} {s} {I} {x} {hx}`"
   exact TextII.omegaSucc z s I x hx
 
 NewTheorem TextII.omegaSucc
 
-Conclusion "ω 自身は帰納的集合を証明できました。\n\n### 証明の流れとLeanの対応\n1. 結論を構成する条件を個別に示す。 0の所属と後者への閉性を示します。 Lean：`constructor`\n2. 得られた証明を現在の結論に適用する。 0の所属は証明済みです。 Lean：`exact TextII.omegaZero z s I`\n3. 仮定を置くか、任意の対象を固定する。 任意の ω の元を取ります。 Lean：`intro x hx`\n4. 得られた証明を現在の結論に適用する。 後者についての閉性を適用します。 Lean：`exact TextII.omegaSucc z s I x hx`"
+Conclusion "
+### 証明を振り返る
+0 が入ることと、後者を取っても外に出ないことを示せたので、共通部分として作った ω 自身が帰納的です。
+"

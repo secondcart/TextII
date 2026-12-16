@@ -4,18 +4,25 @@ World "SetOperations"
 Level 3
 Title "和集合への所属"
 
-Introduction "A に属することから和集合への所属を示します。B に属さないことを示す必要はありません。"
+Introduction "
+A に属することから和集合への所属を示します。B に属さないことを示す必要はありません。
 
-/-- 和集合への所属。表示された命題を証明してください。 -/
+式を整理して `x ∈ A ∨ x ∈ B` という形で考えてみましょう。
+"
+
+/-- 和集合への所属。 -/
 Statement {α : Type*} (A B : Set α) (x : α) (hx : x ∈ A) : x ∈ A ∪ B := by
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change {x} ∈ A ∨ {x} ∈ B` で所属条件を展開します。"
+  Hint (strict := true) "和集合への所属を、二つの所属の「または」に読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change {x} ∈ {A} ∨ {x} ∈ {B}`"
   change x ∈ A ∨ x ∈ B
-  Hint "選言の左側を示す。"
-  Hint (hidden := true) "`left` で選言の左側を示します。"
+  Hint (strict := true) "A に属することはすでに分かっているので、選言の左を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`left`"
   left
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hx}` で仮定を使います。"
+  Hint (strict := true) "仮定で与えられた A への所属を使います。B への所属を調べる必要はありません。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
   exact hx
 
-Conclusion "和集合への所属は、選言の一方を示せば十分です。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 Lean：`change x ∈ A ∨ x ∈ B`\n2. 選言の左側を示す。 Lean：`left`\n3. 得られた証明を現在の結論に適用する。 Lean：`exact hx`"
+Conclusion "
+### 証明を振り返る
+x が A に属する時点で、和集合の二つの入口のうち一つが使えます。B に入るかどうかで場合を分ける必要はありません。
+"

@@ -53,6 +53,10 @@ import Game.Levels.CardinalityBijections.L52_IntToPosInj
 import Game.Levels.CardinalityBijections.L53_Exercise185
 
 World "CardinalityBijections"
-Title "濃度と全単射"
-Introduction "第18回：濃度の一致と大小、Schröder–Bernstein の定理の構成的な証明、有限型との整合性、自然数と整数の濃度を学びます。Lean の証明には古典的選択を利用します。"
-Conclusion "第18回をクリアしました。次は第19回「可算集合」に進みましょう。"
+Title "第18回　濃度と全単射"
+Introduction "
+一方向ずつ単射が作れるとき、どの点でどちらの写像を使えば全単射になるでしょうか。出発点と、そこから一往復ずつ進んで得られる集合を調べます。証明には古典論理と選択を使います。
+"
+Conclusion "
+全単射を直接書けなくても、両向きの単射から濃度の一致を示せます。第19回で番号付けを学ぶか、第21回の Cantor の定理へ進めます。
+"

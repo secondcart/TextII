@@ -6,22 +6,28 @@ World "ImagesPreimages"
 Level 12
 Title "準備：半径1の下界"
 
-Introduction "平方が1以上となる範囲を準備します。"
+Introduction "
+平方の上界は原点からの距離の上限です。平方の下界を考えるときは、負の側の区間も残ることに注意してください。
+
+平方が1以上となる範囲を準備します。
+"
 
 /-- 準備：半径1の下界。 -/
 Statement (x : ℝ) : 1 ≤ x ^ 2 ↔ x ≤ -1 ∨ 1 ≤ x := by
-  Hint (strict := true) "一般定理に r=1 を代入します。"
-  Hint (hidden := true) "入力例：`have h := TextII.boundLeSq x 1 (by norm_num)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "一般定理に r=1 を代入します。途中で使う `1 ^ 2 ≤ {x} ^ 2 ↔ {x} ≤ -1 ∨ 1 ≤ {x}` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have h := TextII.boundLeSq {x} 1 (by norm_num)`"
   have h := TextII.boundLeSq x 1 (by norm_num)
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hone : (1 : ℝ) ^ 2 = 1 := by norm_num` で、定数の二乗だけを計算します。"
+  Hint (strict := true) "途中で使う `1 ^ 2 = 1` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hone : (1 : ℝ) ^ 2 = 1 := by norm_num`"
   have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [hone] at h` で、変数の二乗には触れずに 1 の二乗だけを書き換えます。"
+  Hint (strict := true) "等式または同値の一方を他方に置き換えて、既知の形に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{hone}] at {h}`"
   rw [hone] at h
-  Hint "得られた同値関係を使います。"
-  Hint (hidden := true) "入力例：`exact h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "得られた同値関係を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
   exact h
 
-
-Conclusion "次の逆像の計算で使います。\n\n### 証明の流れとLeanの対応\n1. 後で利用する中間結果を証明する。 一般定理に r=1 を代入します。 Lean：`have h := TextII.boundLeSq x 1 (by norm_num)`\n2. 後で利用する中間結果を証明する。 Lean：`have hone : (1 : ℝ) ^ 2 = 1 := by norm_num`\n3. 等式または同値を用いて書き換える。 Lean：`rw [hone] at h`\n4. 得られた証明を現在の結論に適用する。 得られた同値関係を使います。 Lean：`exact h`"
+Conclusion "
+### 証明を振り返る
+平方が 1 以上なら x は −1 以下または 1 以上です。平方が小さすぎる開区間の内側だけが除かれます。
+"

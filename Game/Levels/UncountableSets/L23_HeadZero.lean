@@ -1,3 +1,4 @@
+import Game.Doc.Support
 import Game.Topics.UncountableSets
 
 open Set
@@ -7,23 +8,27 @@ World "UncountableSets"
 Level 23
 Title "先頭が0なら値は1/3以下"
 
-Introduction "先頭が0なら値は1/3以下。\n\nこの問題の最初の方針：後で利用する中間結果を証明する。まず表示ヒントを参考に考え、入力が分からなければ Next hint を開きましょう。"
+Introduction "
+三進符号で先頭の桁が 0 なら値は左の三分の一、2 なら右の三分の一に入ります。二つの区間のすき間を使って先頭を読み取ります。
+
+区間の端の評価を適用します。尾部の上側の評価が残ります。
+"
 
 /-- 先頭が0なら値は1/3以下。 -/
 Statement (s : TextII.BitSeq) (h : s 0 = false) : TextII.ternary s ≤ 1 / 3 := by
-  Hint (strict := true) "尾部の値が1以下であることを取り出します。"
-  Hint (hidden := true) "入力例：`have hb := (TextII.ternaryBounds (TextII.tailSeq s)).2`。変数名は画面に合わせてください。"
-  have hb := (TextII.ternaryBounds (TextII.tailSeq s)).2
-  Hint "先頭と尾部に分解し、先頭を false に書き換えます。"
-  Hint (hidden := true) "入力例：`rw [TextII.headTail s, h]`。変数名は画面に合わせてください。"
-  rw [TextII.headTail s, h]
-  Hint "false の桁は実数0です。"
-  Hint (hidden := true) "入力例：`change (2 / 3 : ℝ) * 0 + (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) ≤ 1 / 3`。変数名は画面に合わせてください。"
-  change (2 / 3 : ℝ) * 0 + (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) ≤ 1 / 3
-  Hint "尾部の上界から線形不等式を示します。"
-  Hint (hidden := true) "入力例：`linarith`。変数名は画面に合わせてください。"
-  linarith
+  Hint (strict := true) "先頭の値に対応する分解式で書き換えましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.codingZeroPrefix {s} {h}]`"
+  rw [TextII.codingZeroPrefix s h]
+  Hint (strict := true) "区間の端の評価を適用します。尾部の上側の評価が残ります。"
+  Hint (hidden := true) (strict := true) "入力例　`apply TextII.codingLowerThird`"
+  apply TextII.codingLowerThird
+  Hint (strict := true) "尾部も 0–1 列です。与えられた評価から必要な側を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.ternaryBounds (TextII.tailSeq {s})).2`"
+  exact (TextII.ternaryBounds (TextII.tailSeq s)).2
 
-NewTheorem TextII.ternaryBounds TextII.headTail
+NewTheorem TextII.ternaryBounds TextII.headTail TextII.codingLowerThird TextII.codingZeroPrefix not_lt_of_ge
 
-Conclusion "証明完了。次の問題でも今回の考え方を利用します。\n\n### 証明の流れとLeanの対応\n1. 後で利用する中間結果を証明する。 尾部の値が1以下であることを取り出します。 Lean：`have hb := (TextII.ternaryBounds (TextII.tailSeq s)).2`\n2. 等式または同値を用いて書き換える。 先頭と尾部に分解し、先頭を false に書き換えます。 Lean：`rw [TextII.headTail s, h]`\n3. 定義上等しい具体的な式に読み替える。 false の桁は実数0です。 Lean：`change (2 / 3 : ℝ) * 0 + (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) ≤ 1 / 3`\n4. 線形の等式・不等式から結論を導く。 尾部の上界から線形不等式を示します。 Lean：`linarith`"
+Conclusion "
+### 証明を振り返る
+先頭が 0 のとき、その桁の寄与は 0 です。残りの列の値は 1 以下なので、全体はその 1/3 倍の 1/3 以下です。
+"

@@ -9,34 +9,29 @@ Introduction "
 今回は `↔` の両方向を明示的に証明します。平方の非負性をもう一度証明する必要はありません。各方向の全称仮定を使いましょう。Typewriterでは先頭のゴールから順に解きます。
 "
 
-/-- 束縛変数の名前を変えてもよい。表示された命題を証明してください。 -/
+/-- 束縛変数の名前を変えてもよい。 -/
 Statement : (∀ x : ℝ, 0 ≤ x ^ 2) ↔
     (∀ t : ℝ, 0 ≤ t ^ 2) := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向の含意に分けます。"
+  Hint (strict := true) "二つの全称命題から、それぞれ相手を導けるか示します。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "左側の全称命題を `intro h` で仮定します。"
+  Hint (strict := true) "片方の「すべての実数について二乗は非負」という主張を受け取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "右側を示すため、 で任意の実数 t を取ります。"
-  Hint (hidden := true) "右側を示すため、`intro t` で任意の実数 t を取ります。"
-  intro t
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {h} {t}` で左側の仮定を t に適用します。"
-  exact h t
-  Hint "逆方向です。 で右側の命題を仮定します。"
-  Hint (hidden := true) "逆方向です。`intro h` で右側の命題を仮定します。"
-  intro h
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x` で任意の実数 x を取ります。"
+  Hint (strict := true) "もう一方の全称命題で、調べたい実数を一つ固定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x`"
   intro x
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {h} {x}` で右側の仮定を x に適用します。"
+  Hint (strict := true) "先ほどの主張はどの実数にも使えます。いま選んだ実数を代入しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h} {x}`"
+  exact h x
+  -- 第2手と共通のヒント（変数名はゴールに合わせて表示）
+  intro h
+  -- 第3手と共通のヒント（変数名はゴールに合わせて表示）
+  intro x
+  -- 第4手と共通のヒント（変数名はゴールに合わせて表示）
   exact h x
 
-
-
 Conclusion "
-左側が成り立つとすれば任意の t に対して非負性が得られます。逆も同様です。
-これは束縛変数の名前だけが異なる例で、Leanでは両側は定義上同じ命題です。あえて二方向を示して、全称仮定をどのように使うか確認しました。自由変数を巻き込まない名前変更であることが重要です。
+### 証明を振り返る
+左の主張が成り立てば、どんな実数 t に対しても、その t を x の位置に入れて 0 ≤ t² が得られます。右から左も同じです。束縛されている文字を変えても、適用できる実数の範囲は変わりません。
 "

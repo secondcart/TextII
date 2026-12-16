@@ -1,96 +1,86 @@
 import Game.Topics.SetOperations
+open scoped Classical
 
 World "SetOperations"
 Level 18
 Title "対称差が空集合であるための必要十分条件"
 
-Introduction "対称差が空なら、A だけに属する元も B だけに属する元もありません。順方向では背理法で所属を示し、逆方向では等しい集合の差が空であることを示します。"
+Introduction "
+対称差が空なら、A だけに属する元も B だけに属する元もありません。順方向では背理法で所属を示し、逆方向では等しい集合の差が空であることを示します。選言の証明 h に対して `h.elim` に二つの枝の処理を順に渡せます。どちらの枝も所属とその否定の組 p なので、`p.2 p.1` で矛盾が出ます。
 
-/-- 対称差が空集合であるための必要十分条件。表示された命題を証明してください。 -/
+この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+"
+
+/-- 対称差が空集合であるための必要十分条件。 -/
 Statement {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = ∅ ↔ A = B := by
-  Hint "古典論理の決定可能性を利用できるようにする。"
-  Hint (hidden := true) "`classical` で任意の所属命題について背理法を使う準備をします。"
-  classical
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "一方だけに入る元がいなければ集合が等しいことと、等しいとき対称差が空になることを分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "順方向です。`intro h`。"
+  Hint (strict := true) "対称差には一つも元がないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で集合の外延性を使います。"
+  Hint (strict := true) "集合の等号を示すため、任意の元で A と B への所属を比較します。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で所属条件の同値を二方向に分けます。"
+  Hint (strict := true) "まず A から B へ、次に B から A へ所属を移します。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro ha` で A に属すると仮定します。"
+  Hint (strict := true) "A に入る元を考えます。"
+  Hint (hidden := true) (strict := true) "入力例　`intro ha`"
   intro ha
-  Hint "結論の否定を仮定して矛盾を導く。"
-  Hint (hidden := true) "`by_contra hnb` で B に属さないと仮定します。"
+  Hint (strict := true) "この元が B に入らないと仮定すると、一方だけに入ることになります。"
+  Hint (hidden := true) (strict := true) "入力例　`by_contra hnb`"
   by_contra hnb
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hx : x ∈ TextII.symDiffLocal A B := Or.inl ⟨{ha}, {hnb}⟩` で対称差の元を作ります。"
+  Hint (strict := true) "A に入り B に入らないので、対称差の左側から所属を示しておきます。"
+  Hint (hidden := true) (strict := true) "入力例　`have hx : {x} ∈ TextII.symDiffLocal {A} {B} := Or.inl ⟨{ha}, {hnb}⟩`"
   have hx : x ∈ TextII.symDiffLocal A B := Or.inl ⟨ha, hnb⟩
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [{h}] at {hx}` で対称差を空集合に置き換えます。"
+  Hint (strict := true) "対称差は空という仮定を使って、いま得た所属の行き先を書き換えます。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{h}] at {hx}`"
   rw [h] at hx
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change False at {hx}` で空集合への所属を展開します。"
-  change False at hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hx}` で矛盾を得ます。"
+  Hint (strict := true) "空集合に属することは不可能です。この所属が矛盾を与えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
   exact hx
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "もう一方の含意です。`intro hb`。"
+  Hint (strict := true) "逆方向です。今度は B に入る元から始めます。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hb`"
   intro hb
-  Hint "結論の否定を仮定して矛盾を導く。"
-  Hint (hidden := true) "`by_contra hna` で A に属さないと仮定します。"
+  Hint (strict := true) "A に入らないと仮定すれば、B だけに属する元になります。"
+  Hint (hidden := true) (strict := true) "入力例　`by_contra hna`"
   by_contra hna
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hx : x ∈ TextII.symDiffLocal A B := Or.inr ⟨{hb}, {hna}⟩` で対称差への所属を得ます。"
+  Hint (strict := true) "今度は対称差の右側の条件が成り立ちます。この元が対称差に入ることを記録します。"
+  Hint (hidden := true) (strict := true) "入力例　`have hx : {x} ∈ TextII.symDiffLocal {A} {B} := Or.inr ⟨{hb}, {hna}⟩`"
   have hx : x ∈ TextII.symDiffLocal A B := Or.inr ⟨hb, hna⟩
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [{h}] at {hx}` で空集合に置き換えます。"
+  Hint (strict := true) "対称差が空集合という等式を、先ほど得た所属に使いましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{h}] at {hx}`"
   rw [h] at hx
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change False at {hx}` で定義を展開します。"
-  change False at hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hx}` で矛盾を得ます。"
+  Hint (strict := true) "この場合も、空集合への所属そのものが矛盾になります。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
   exact hx
-  Hint "逆方向です。 で A = B を仮定します。"
-  Hint (hidden := true) "逆方向です。`intro h` で A = B を仮定します。"
+  Hint (strict := true) "残る向きでは、A と B が等しいと仮定して対称差を調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "等しい対象を置き換える。"
-  Hint (hidden := true) "`subst B` で B を A に置き換えます。"
+  Hint (strict := true) "B を等しい A で置き換えると、両側に同じ集合が現れます。"
+  Hint (hidden := true) (strict := true) "入力例　`subst {B}`"
   subst B
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で所属の同値を示します。"
+  Hint (strict := true) "対称差と空集合のどちらにも元がないことを、元ごとに比べます。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change ((x ∈ A ∧ x ∉ A) ∨ (x ∈ A ∧ x ∉ A)) ↔ False` と展開します。"
-  change ((x ∈ A ∧ x ∉ A) ∨ (x ∈ A ∧ x ∉ A)) ↔ False
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "対称差から空集合に移す向きと、空集合を出発点とする向きを分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hx` で対称差に属すると仮定します。"
+  Hint (strict := true) "同じ集合どうしの対称差に入ったと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hx`"
   intro hx
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {hx} with ⟨ha, hna⟩ | ⟨ha, hna⟩` で場合分けします。"
-  rcases hx with ⟨ha, hna⟩ | ⟨ha, hna⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hna} {ha}` で矛盾します。"
-  exact hna ha
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "もう一方も `exact {hna} {ha}`。"
-  exact hna ha
-  Hint "残る方向では  で False を仮定します。"
-  Hint (hidden := true) "残る方向では `intro hf` で False を仮定します。"
+  Hint (strict := true) "どちらの枝でも一つの組に A への所属とその否定があります。各枝の第二成分に第一成分を渡せば矛盾です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hx}.elim (fun h => h.2 h.1) (fun h => h.2 h.1)`"
+  exact hx.elim (fun h => h.2 h.1) (fun h => h.2 h.1)
+  Hint (strict := true) "最後は、仮に空集合に属したとします。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
   intro hf
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact False.elim {hf}` で矛盾から結論を得ます。"
+  Hint (strict := true) "その所属だけで矛盾なので、対称差への所属も従います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact False.elim {hf}`"
   exact False.elim hf
 
-Conclusion "対称差は二つの集合のずれを表します。rw は等号を根拠に書き換え、change は定義上同じ式に変えます。\n\n### 証明の流れとLeanの対応\n1. 古典論理の決定可能性を利用できるようにする。 Lean：`classical`\n2. 結論を構成する条件を個別に示す。 Lean：`constructor`\n3. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n4. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n5. 結論を構成する条件を個別に示す。 Lean：`constructor`\n6. 仮定を置くか、任意の対象を固定する。 Lean：`intro ha`\n7. 結論の否定を仮定して矛盾を導く。 Lean：`by_contra hnb`\n8. 後で利用する中間結果を証明する。 Lean：`have hx : x ∈ TextII.symDiffLocal A B := Or.inl ⟨ha, hnb⟩`\n9. 等式または同値を用いて書き換える。 Lean：`rw [h] at hx`\n10. 定義上等しい具体的な式に読み替える。 Lean：`change False at hx`\n11. 得られた証明を現在の結論に適用する。 Lean：`exact hx`\n12. 仮定を置くか、任意の対象を固定する。 Lean：`intro hb`\n13. 結論の否定を仮定して矛盾を導く。 Lean：`by_contra hna`\n14. 後で利用する中間結果を証明する。 Lean：`have hx : x ∈ TextII.symDiffLocal A B := Or.inr ⟨hb, hna⟩`\n15. 等式または同値を用いて書き換える。 Lean：`rw [h] at hx`\n16. 定義上等しい具体的な式に読み替える。 Lean：`change False at hx`\n17. 得られた証明を現在の結論に適用する。 Lean：`exact hx`\n18. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n19. 等しい対象を置き換える。 Lean：`subst B`\n20. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n21. 定義上等しい具体的な式に読み替える。 Lean：`change ((x ∈ A ∧ x ∉ A) ∨ (x ∈ A ∧ x ∉ A)) ↔ False`\n22. 結論を構成する条件を個別に示す。 Lean：`constructor`\n23. 仮定を置くか、任意の対象を固定する。 Lean：`intro hx`\n24. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases hx with ⟨ha, hna⟩ | ⟨ha, hna⟩`\n25. 得られた証明を現在の結論に適用する。 Lean：`exact hna ha`\n26. 得られた証明を現在の結論に適用する。 Lean：`exact hna ha`\n27. 仮定を置くか、任意の対象を固定する。 Lean：`intro hf`\n28. 得られた証明を現在の結論に適用する。 Lean：`exact False.elim hf`"
+Conclusion "
+### 紙の証明
+対称差が空なら、一方だけに属する元がありません。したがって両方向の包含が成り立ち、二集合は等しくなります。逆に等しい二集合で、一方だけに属する元はありません。
+"

@@ -2,26 +2,25 @@ import Game.Topics.Connectives
 
 World "Connectives"
 Level 12
-Title "演習2.4(1)：連言"
+Title "連言"
 
 Introduction "
-ここからは章末演習です。P(n) を n が偶数、Q(n) を n が3の倍数とします。まず P(n) ∧ Q(n) を日本語で読んでから証明しましょう。
+ここからはP(n) を n が偶数、Q(n) を n が3の倍数とします。まず P(n) ∧ Q(n) を日本語で読んでから証明しましょう。
 "
 
-/-- 演習2.4(1)：連言。表示された命題を証明してください。 -/
+/-- 連言。 -/
 Statement (n : ℤ) (he : Even n) (h3 : 3 ∣ n) : Even n ∧ 3 ∣ n := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "最も外側は ∧ です。`constructor` を使います。"
+  Hint (strict := true) "二つの仮定は結論の連言の左右に対応します。まず結論を分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "偶数性には `exact {he}` を使います。"
+  Hint (strict := true) "左の条件は n の偶数性です。偶数だという仮定を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {he}`"
   exact he
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "3の倍数性には `exact {h3}` を使います。"
+  Hint (strict := true) "右の条件は 3 が n を割り切ることです。残る仮定が使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h3}`"
   exact h3
 
-
-
 Conclusion "
-「n は偶数かつ3の倍数である」。両方を示す必要があります。
+### 紙の証明
+n が偶数である証明と、3 が n を割り切る証明を一組にすれば、両方が成立することを示せます。どちらを先に渡すかは連言の左右で決まります。
 "

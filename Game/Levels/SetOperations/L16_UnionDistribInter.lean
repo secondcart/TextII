@@ -4,51 +4,56 @@ World "SetOperations"
 Level 16
 Title "分配法則：和集合が外側"
 
-Introduction "命題7.3の第二式。講座の構成的な別証明を採用します。与えられた選言を分解すれば、一般の排中律を利用する必要はありません。"
+Introduction "
+分配法則の第二式。このゲームの構成的な別証明を採用します。与えられた選言を分解すれば、一般の排中律を利用する必要はありません。
+"
 
-/-- 分配法則：和集合が外側。表示された命題を証明してください。 -/
+/-- 分配法則：和集合が外側。 -/
 Statement {α : Type*} (A B C : Set α) : A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で所属条件を比較します。"
+  Hint (strict := true) "外側が和集合の分配法則です。任意の元を固定し、左右の所属条件を比べます。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (x ∈ A ∨ (x ∈ B ∧ x ∈ C)) ↔ ((x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∨ x ∈ C))` と展開します。"
-  change (x ∈ A ∨ (x ∈ B ∧ x ∈ C)) ↔ ((x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∨ x ∈ C))
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "和集合では一方の所属、共通部分では両方の所属を要求する論理式にします。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [Set.mem_inter_iff, Set.mem_union]`"
+  simp only [Set.mem_inter_iff, Set.mem_union]
+  Hint (strict := true) "片方の選言から二つの選言を作る向きと、その逆を分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "順方向です。`intro h`。"
+  Hint (strict := true) "A に属するか、B と C の両方に属すると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ha | ⟨hb, hc⟩` で場合分けします。"
+  Hint (strict := true) "A に入る場合と、B と C の共通部分に入る場合に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ha | ⟨hb, hc⟩`"
   rcases h with ha | ⟨hb, hc⟩
-  Hint "A に属すれば両方の和集合に属します。。"
-  Hint (hidden := true) "A に属すれば両方の和集合に属します。`exact ⟨Or.inl {ha}, Or.inl {ha}⟩`。"
+  Hint (strict := true) "A に入るなら、二つの和集合のいずれにも左側から入れます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Or.inl {ha}, Or.inl {ha}⟩`"
   exact ⟨Or.inl ha, Or.inl ha⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "B と C に属する場合は `exact ⟨Or.inr {hb}, Or.inr {hc}⟩`。"
+  Hint (strict := true) "B と C に入るなら、二つの和集合にそれぞれ右側から入れます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Or.inr {hb}, Or.inr {hc}⟩`"
   exact ⟨Or.inr hb, Or.inr hc⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h`。"
+  Hint (strict := true) "逆に、二つの和集合の両方に入ると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hab, hac⟩` で二つの選言を取り出します。"
+  Hint (strict := true) "A または B への所属と、A または C への所属を別々に取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hab, hac⟩`"
   rcases h with ⟨hab, hac⟩
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {hab} with ha | hb` で一つ目を場合分けします。"
+  Hint (strict := true) "最初の和集合に、A と B のどちらから入ったかを調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hab} with ha | hb`"
   rcases hab with ha | hb
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "A の場合は `exact Or.inl {ha}`。"
+  Hint (strict := true) "A から入った場合は、目標の和集合にも直接左側から入れます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Or.inl {ha}`"
   exact Or.inl ha
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "B の場合には二つ目も分解します。`rcases {hac} with ha | hc`。"
+  Hint (strict := true) "B から入った場合、さらに二つ目の和集合で A と C のどちらに属するかを調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hac} with ha | hc`"
   rcases hac with ha | hc
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "A の場合は `exact Or.inl {ha}`。"
+  Hint (strict := true) "ここで A への所属が得られれば、やはり左の候補を選べます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Or.inl {ha}`"
   exact Or.inl ha
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "B と C の場合は `exact Or.inr ⟨{hb}, {hc}⟩`。"
+  Hint (strict := true) "最後は B と C がそろいます。二つを組にして右の共通部分に入れます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Or.inr ⟨{hb}, {hc}⟩`"
   exact Or.inr ⟨hb, hc⟩
 
-Conclusion "二種類の分配法則が成立します。今回の証明では by_cases ではなく、すでに与えられた選言を rcases で分解しました。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 定義上等しい具体的な式に読み替える。 Lean：`change (x ∈ A ∨ (x ∈ B ∧ x ∈ C)) ↔ ((x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∨ x ∈ C))`\n3. 結論を構成する条件を個別に示す。 Lean：`constructor`\n4. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n5. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ha | ⟨hb, hc⟩`\n6. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨Or.inl ha, Or.inl ha⟩`\n7. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨Or.inr hb, Or.inr hc⟩`\n8. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n9. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨hab, hac⟩`\n10. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases hab with ha | hb`\n11. 得られた証明を現在の結論に適用する。 Lean：`exact Or.inl ha`\n12. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases hac with ha | hc`\n13. 得られた証明を現在の結論に適用する。 Lean：`exact Or.inl ha`\n14. 得られた証明を現在の結論に適用する。 Lean：`exact Or.inr ⟨hb, hc⟩`"
+Conclusion "
+### 紙の証明
+x が A に入れば二つの和集合の両方に入ります。B と C に入る場合も同じです。逆に両方の和集合に入るとき、A に入らないなら B と C の両方に入る必要があります。
+"

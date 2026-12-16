@@ -32,10 +32,8 @@ noncomputable def doubleMap (x : ℝ) : ℝ := 2 * x
 
 theorem graphUnique {α β : Type*} (f : α → β) (a : α) : ∃! b : β, (a, b) ∈ TextII.graphOf f := by
   refine ⟨f a, ?_, ?_⟩
-  change f a = f a
   rfl
   intro b hb
-  change f a = b at hb
   exact hb.symm
 
 theorem finiteMapCard (m n : ℕ) : Fintype.card (Fin m → Fin n) = n ^ m := by
@@ -58,7 +56,6 @@ theorem squareRange : Set.range TextII.squareMap = Set.Ici (0 : ℝ) := by
 theorem rangeRestrict {α β : Type*} (f : α → β) (S : Set α) : Set.range (TextII.restrictTo f S) = Set.image f S := by
   apply Set.ext
   intro y
-  change (∃ x : {x : α // x ∈ S}, f x.val = y) ↔ (∃ x ∈ S, f x = y)
   constructor
   intro h
   rcases h with ⟨x, hx⟩
@@ -69,7 +66,6 @@ theorem rangeRestrict {α β : Type*} (f : α → β) (S : Set α) : Set.range (
 
 theorem mapCompAssoc {α β γ δ : Type*} (f : α → β) (g : β → γ) (h : γ → δ) : h ∘ (g ∘ f) = (h ∘ g) ∘ f := by
   funext x
-  change h (g (f x)) = h (g (f x))
   rfl
 
 theorem mapIdComp {α β : Type*} (f : α → β) : id ∘ f = f := by
@@ -98,7 +94,7 @@ theorem shiftedRange : Set.range TextII.shiftedSquare = Set.Ici (-1 : ℝ) := by
 theorem shiftedRestrictedRange : Set.range TextII.shiftedRestricted = Set.Ici (-1 : ℝ) := by
   apply Set.ext
   intro y
-  change (∃ x : TextII.NonnegReal, x.val ^ 2 - 1 = y) ↔ -1 ≤ y
+  simp only [Set.mem_range, Set.mem_Ici, TextII.shiftedRestricted, TextII.shiftedSquare]
   constructor
   intro hy
   rcases hy with ⟨x, hx⟩
@@ -107,7 +103,6 @@ theorem shiftedRestrictedRange : Set.range TextII.shiftedRestricted = Set.Ici (-
   intro hy
   have hnonneg : 0 ≤ y + 1 := by linarith
   refine ⟨⟨Real.sqrt (y + 1), Real.sqrt_nonneg _⟩, ?_⟩
-  change (Real.sqrt (y + 1)) ^ 2 - 1 = y
   rw [Real.sq_sqrt hnonneg]
   ring
 
@@ -186,29 +181,29 @@ DefinitionDoc TextII.addOne as "TextII.addOne"
 TheoremDoc TextII.mapCompAssoc as "TextII.mapCompAssoc"
 /-- 恒等写像との合成：右で用いる定理。定義域の恒等写像を f の前に作用させます。 -/
 TheoremDoc TextII.mapIdComp as "TextII.mapIdComp"
-/-- 演習13.5-A：元の写像の像で用いる定義。f(x)=x²−1 の像を求めます。平方の非負性と、y+1 の平方根を証人に選ぶことが核心です。 -/
+/-- 元の写像の像で用いる定義。f(x)=x²−1 の像を求めます。平方の非負性と、y+1 の平方根を証人に選ぶことが核心です。 -/
 DefinitionDoc TextII.shiftedSquare as "TextII.shiftedSquare"
-/-- 演習13.5-A：元の写像の像で用いる定理。f(x)=x²−1 の像を求めます。平方の非負性と、y+1 の平方根を証人に選ぶことが核心です。 -/
+/-- 元の写像の像で用いる定理。f(x)=x²−1 の像を求めます。平方の非負性と、y+1 の平方根を証人に選ぶことが核心です。 -/
 TheoremDoc TextII.mapCompId as "TextII.mapCompId"
-/-- 演習13.5-B：制限した写像の像で用いる定義。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
+/-- 制限した写像の像で用いる定義。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
 DefinitionDoc TextII.shiftedRestricted as "TextII.shiftedRestricted"
-/-- 演習13.5-B：制限した写像の像で用いる定理。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
+/-- 制限した写像の像で用いる定理。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
 TheoremDoc Real.sqrt_nonneg as "Real.sqrt_nonneg"
-/-- 演習13.5-B：制限した写像の像で用いる定理。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
+/-- 制限した写像の像で用いる定理。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
 TheoremDoc TextII.shiftedRange as "TextII.shiftedRange"
-/-- 演習13.5-C：異なる入力が同じ値を取るで用いる定理。異なる二つの実数が同じ値を取る例を構成します。 -/
+/-- 異なる入力が同じ値を取るで用いる定理。異なる二つの実数が同じ値を取る例を構成します。 -/
 TheoremDoc TextII.shiftedRestrictedRange as "TextII.shiftedRestrictedRange"
-/-- 演習13.5-D：制限後は値の一致から入力の一致で用いる定理。一般には平方の等号から元の等号は従いません。ここでは入力が非負であることを使います。 -/
+/-- 制限後は値の一致から入力の一致で用いる定理。一般には平方の等号から元の等号は従いません。ここでは入力が非負であることを使います。 -/
 TheoremDoc Real.sqrt_sq as "Real.sqrt_sq"
-/-- 演習13.5-D：制限後は値の一致から入力の一致で用いる定理。一般には平方の等号から元の等号は従いません。ここでは入力が非負であることを使います。 -/
+/-- 制限後は値の一致から入力の一致で用いる定理。一般には平方の等号から元の等号は従いません。ここでは入力が非負であることを使います。 -/
 TheoremDoc TextII.shiftedCollision as "TextII.shiftedCollision"
-/-- 演習13.6-A：二倍してから足すで用いる定義。f(x)=2x、g(x)=x+1 とします。まず f、次に g を適用します。 -/
+/-- 二倍してから足すで用いる定義。f(x)=2x、g(x)=x+1 とします。まず f、次に g を適用します。 -/
 DefinitionDoc TextII.doubleMap as "TextII.doubleMap"
-/-- 演習13.6-A：二倍してから足すで用いる定理。f(x)=2x、g(x)=x+1 とします。まず f、次に g を適用します。 -/
+/-- 二倍してから足すで用いる定理。f(x)=2x、g(x)=x+1 とします。まず f、次に g を適用します。 -/
 TheoremDoc TextII.restrictedNoCollision as "TextII.restrictedNoCollision"
-/-- 演習13.6-B：足してから二倍するで用いる定理。今度は g、次に f を作用させます。 -/
+/-- 足してから二倍するで用いる定理。今度は g、次に f を作用させます。 -/
 TheoremDoc TextII.addAfterDouble as "TextII.addAfterDouble"
-/-- 演習13.6-C：二つの合成写像は異なるで用いる定理。全ての入力で一致することと、一つの反例があることを使い分けます。 -/
+/-- 二つの合成写像は異なるで用いる定理。全ての入力で一致することと、一つの反例があることを使い分けます。 -/
 TheoremDoc TextII.doubleAfterAdd as "TextII.doubleAfterAdd"
-/-- 演習13.6-C：二つの合成写像は異なるで用いる定理。全ての入力で一致することと、一つの反例があることを使い分けます。 -/
+/-- 二つの合成写像は異なるで用いる定理。全ての入力で一致することと、一つの反例があることを使い分けます。 -/
 TheoremDoc TextII.differentCompositions as "TextII.differentCompositions"

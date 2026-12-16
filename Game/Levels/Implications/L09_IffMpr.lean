@@ -8,17 +8,18 @@ Introduction "
 今度は h : P ↔ Q から `h.mpr : Q → P` を取り出します。左から右は mp、右から左は mpr です。
 "
 
-/-- 同値から逆方向を取り出す。表示された命題を証明してください。 -/
+/-- 同値から逆方向を取り出す。 -/
 Statement (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply {h}.mpr` でゴール P を Q にします。"
+  Hint (strict := true) "今回の結論は同値の左側 P です。右から左へ進む向きを選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {h}.mpr`"
   apply h.mpr
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hq}` で Q を示します。"
+  Hint (strict := true) "同値の右側 Q が、手元の仮定にあります。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hq}`"
   exact hq
 
 NewTheorem Iff.mpr
 
 Conclusion "
-同値を使うときは、いまのゴールと持っている仮定を見て、必要な方向を選択しましょう。
+### 紙の証明
+P と Q が同値という仮定には、P から Q と Q から P の二つの向きがある。今分かっているのは Q なので、後者の含意 `h.mpr` を Q の証明に適用して P を得る。
 "

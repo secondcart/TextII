@@ -7,15 +7,26 @@ World "UncountableSets"
 Level 11
 Title "幾何級数の収束"
 
-Introduction "Summable は級数が総和可能であることを表します。無限和の記号を書くだけでは、収束は保証されません。"
+Introduction "
+公比が 1/3 の等比級数を考えます。`Summable` は級数が総和可能であることを表します。公比が 0 以上 1 未満なら収束するという定理を使えます。
+"
 
 /-- 幾何級数の収束。 -/
 Statement : Summable (fun n : ℕ => (1 / 3 : ℝ)^n) := by
-  Hint "公比が0以上1未満であることを確認して幾何級数の定理を使います。"
-  Hint (hidden := true) "入力例：`exact summable_geometric_of_lt_one (by norm_num) (by norm_num)`。変数名は画面に合わせてください。"
-  exact summable_geometric_of_lt_one (by norm_num) (by norm_num)
+  Hint (strict := true) "各項は同じ数 1/3 の自然数乗です。等比級数の収束条件に帰着させます。"
+  Hint (hidden := true) (strict := true) "入力例　`apply TextII.geometricConverges`"
+  apply TextII.geometricConverges
+  Hint (strict := true) "まず公比は正なので 0 以上です。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  norm_num
+  Hint (strict := true) "次に 1/3 と 1 を比較します。分母を払えば 1 < 3 です。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  norm_num
 
 NewDefinition Summable
-NewTheorem summable_geometric_of_lt_one
+NewTheorem TextII.geometricConverges
 
-Conclusion "証明完了。次の問題でも今回の考え方を利用します。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 公比が0以上1未満であることを確認して幾何級数の定理を使います。 Lean：`exact summable_geometric_of_lt_one (by norm_num) (by norm_num)`"
+Conclusion "
+### 紙の証明
+公比 1/3 は 0 以上 1 未満です。したがって等比級数の収束定理から、初項 1、公比 1/3 の級数は収束します。
+"

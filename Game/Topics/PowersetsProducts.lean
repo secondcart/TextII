@@ -21,13 +21,13 @@ inductive Letter where
 /-- 三つの文字を元とする有限集合。 -/
 def letters : Finset Letter := {Letter.a, Letter.b, Letter.c}
 
-/-- 演習9.7の集合 A。 -/
+/-- この問題の集合 A。 -/
 def exerciseA : Finset ℕ := {1, 2, 3}
 
-/-- 演習9.7の集合 B。 -/
+/-- この問題の集合 B。 -/
 def exerciseB : Finset ℕ := {4, 5}
 
-/-- 命題9.3：冪集合の要素数。 -/
+/-- 冪集合の要素数。 -/
 theorem powersetCard {α : Type*} (A : Finset α) : A.powerset.card = 2 ^ A.card := by
   exact Finset.card_powerset A
 
@@ -66,9 +66,9 @@ DefinitionDoc Finset.product as "Finset.product"
 DefinitionDoc TextII.Letter as "TextII.Letter"
 /-- Letter の三つの元からなる有限集合。 -/
 DefinitionDoc TextII.letters as "TextII.letters"
-/-- 演習9.7の有限集合 A。 -/
+/-- この問題の有限集合 A。 -/
 DefinitionDoc TextII.exerciseA as "TextII.exerciseA"
-/-- 演習9.7の有限集合 B。 -/
+/-- この問題の有限集合 B。 -/
 DefinitionDoc TextII.exerciseB as "TextII.exerciseB"
 /-- 冪集合の要素数は 2 の元の集合の要素数乗。 -/
 TheoremDoc Finset.card_powerset as "Finset.card_powerset"
@@ -80,5 +80,11 @@ TheoremDoc TextII.pairEqIff as "TextII.pairEqIff"
 TheoremDoc Finset.card_product as "Finset.card_product"
 /-- 三元の列挙集合の要素数が3であることは、三元が相異なることと同値。 -/
 TheoremDoc Finset.card_triple_eq_three_iff as "Finset.card_triple_eq_three_iff"
-/-- 命題9.3：有限集合の冪集合の要素数。 -/
+/-- 有限集合の冪集合の要素数。 -/
 TheoremDoc TextII.powersetCard as "TextII.powersetCard"
+
+/-- 部分型の元の値が等しければ元が等しい。 -/
+TheoremDoc Subtype.ext as "Subtype.ext"
+
+/-- 順序対の各成分が等しければ順序対が等しい。 -/
+TheoremDoc Prod.ext as "Prod.ext"

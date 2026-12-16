@@ -7,17 +7,22 @@ World "UncountableSets"
 Level 21
 Title "尾部の級数の和"
 
-Introduction "尾部の級数の和。\n\nこの問題の最初の方針：等式または同値を用いて書き換える。まず表示ヒントを参考に考え、入力が分からなければ Next hint を開きましょう。"
+Introduction "
+前問で得た各項の関係を和に移します。比較する相手は、先頭を取り除いた新しい列の三進級数です。
+"
 
 /-- 尾部の級数の和。 -/
 Statement (s : TextII.BitSeq) : (∑' n : ℕ, TextII.bitTerm s (n + 1)) = (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) := by
-  Hint "項ごとの一致を無限和の等号に移します。"
-  Hint (hidden := true) "入力例：`rw [tsum_congr (TextII.termShift s)]`。変数名は画面に合わせてください。"
-  rw [tsum_congr (TextII.termShift s)]
-  Hint "尾部の級数も総和可能なので定数を外に出せます。"
-  Hint (hidden := true) "入力例：`exact Summable.tsum_mul_left (1 / 3 : ℝ) (TextII.termSummable (TextII.tailSeq s))`。変数名は画面に合わせてください。"
-  exact Summable.tsum_mul_left (1 / 3 : ℝ) (TextII.termSummable (TextII.tailSeq s))
+  Hint (strict := true) "尾部の級数が収束するので、和の等号を定数倍した各項の等号に帰着できます。"
+  Hint (hidden := true) (strict := true) "入力例　`apply TextII.scaleTotal (TextII.termSummable (TextII.tailSeq {s}))`"
+  apply TextII.scaleTotal (TextII.termSummable (TextII.tailSeq s))
+  Hint (strict := true) "添字をずらしたとき、同じ桁の寄与がちょうど 1/3 倍になることを使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.termShift {s}`"
+  exact TextII.termShift s
 
-NewTheorem tsum_congr TextII.termShift
+NewTheorem TextII.scaleTotal TextII.termShift
 
-Conclusion "証明完了。次の問題でも今回の考え方を利用します。\n\n### 証明の流れとLeanの対応\n1. 等式または同値を用いて書き換える。 項ごとの一致を無限和の等号に移します。 Lean：`rw [tsum_congr (TextII.termShift s)]`\n2. 得られた証明を現在の結論に適用する。 尾部の級数も総和可能なので定数を外に出せます。 Lean：`exact Summable.tsum_mul_left (1 / 3 : ℝ) (TextII.termSummable (TextII.tailSeq s))`"
+Conclusion "
+### 紙の証明
+尾部の三進級数は収束します。もとの第 n+1 項は尾部の第 n 項の 1/3 倍です。すべての項を足して係数を外に出すと、求める和は尾部の値の 1/3 倍になります。
+"

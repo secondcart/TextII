@@ -4,17 +4,36 @@ open Set
 
 World "NumberConstruction"
 Level 49
-Title "例26.2：四条件を組み合わせる"
+Title "四条件を組み合わせる"
 
-Introduction "例26.2：四条件を組み合わせる。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+有理数 r より小さい数の集合を考えます。切断の四条件は、空でないこと、全体でないこと、下に閉じること、最大元を持たないことです。
 
-/-- 例26.2：四条件を組み合わせる。 -/
+ここで示すのは `TextII.IsCut (TextII.rationalCut r)` です。
+"
+
+/-- 四条件を組み合わせる。 -/
 Statement (r : ℚ) : TextII.IsCut (TextII.rationalCut r) := by
-  Hint "四つの条件の証明をまとめます。"
-  Hint (hidden := true) "入力例：`exact ⟨TextII.rationalCutNonempty r, TextII.rationalCutProper r, TextII.rationalCutDownward r, TextII.rationalCutLarger r⟩`。変数名は画面に合わせてください。"
-  exact ⟨TextII.rationalCutNonempty r, TextII.rationalCutProper r, TextII.rationalCutDownward r, TextII.rationalCutLarger r⟩
+  Hint (strict := true) "切断の四条件に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨?_, ?_, ?_, ?_⟩`"
+  refine ⟨?_, ?_, ?_, ?_⟩
+  Hint (strict := true) "目標は `(TextII.rationalCut {r}).Nonempty` です。空でないことを示します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.rationalCutNonempty {r}`"
+  exact TextII.rationalCutNonempty r
+  Hint (strict := true) "全体ではないことを示します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.rationalCutProper {r}`"
+  exact TextII.rationalCutProper r
+  Hint (strict := true) "下方に閉じていることを使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.rationalCutDownward {r}`"
+  exact TextII.rationalCutDownward r
+  Hint (strict := true) "どの元にもそれより大きい元があり、最大元を持ちません。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.rationalCutLarger {r}`"
+  exact TextII.rationalCutLarger r
 
 NewDefinition TextII.IsCut
 NewTheorem TextII.rationalCutLarger
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 四つの条件の証明をまとめます。 Lean：`exact ⟨TextII.rationalCutNonempty r, TextII.rationalCutProper r, TextII.rationalCutDownward r, TextII.rationalCutLarger r⟩`"
+Conclusion "
+### 紙の証明
+r 未満の有理数の集合は r−1 を含むが r は含まない。より小さい元もやはり r 未満であり、任意の元と r の中点を取ればさらに大きい元が得られる。以上で切断の四条件がそろう。
+"

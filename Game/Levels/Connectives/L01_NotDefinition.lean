@@ -8,26 +8,27 @@ Introduction "
 `¬ P` は定義上 `P → False` です。否定を証明するには、その中身を仮定して `False` を示します。今回は P とその否定が同時に成り立たないことを証明します。`False` は命題で、`false` は Bool の値です。
 "
 
-/-- 否定の定義と矛盾。表示された命題を証明してください。 -/
+/-- 否定の定義と矛盾。 -/
 Statement (P : Prop) : ¬ (P ∧ ¬ P) := by
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (P ∧ ¬ P) → False` で否定の定義を明示します。"
+  Hint (strict := true) "連言の否定を、その連言から矛盾が従うという含意に読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change ({P} ∧ ¬ {P}) → False`"
   change (P ∧ ¬ P) → False
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で連言を仮定します。"
+  Hint (strict := true) "P とその否定が同時に成り立つと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hp, hnp⟩` で二つの仮定を取り出します。"
+  Hint (strict := true) "仮定の左側から P の証明を、右側から P を否定する証明を取り出しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hp, hnp⟩`"
   rcases h with ⟨hp, hnp⟩
-  Hint "は P → False です。 でゴールを P にします。"
-  Hint (hidden := true) "`{hnp} : ¬ P` は P → False です。`apply {hnp}` でゴールを P にします。"
+  Hint (strict := true) "P の否定は、P の証明を渡すと矛盾を返します。これを使って目標を P に変えます。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hnp}`"
   apply hnp
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で P を示します。"
+  Hint (strict := true) "必要な P は、さきほど連言の左側から得たものです。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
 
 NewTactic change apply
 
 Conclusion "
-否定が目標なら `intro`、否定の仮定がありゴールが False なら `apply` を考えます。最初の `change` は定義上同じ式への書き換えで、省略しても証明できます。
+### 証明を振り返る
+P と ¬P がともに成り立つとすると、P の証明を ¬P に渡して矛盾を得ます。Lean で ¬P を P → False と読むのは、この使い方を表しています。
 "

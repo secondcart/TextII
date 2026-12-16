@@ -4,17 +4,24 @@ open Set
 
 World "CountableSets"
 Level 30
-Title "定理19.4：自然数の組は可算無限"
+Title "自然数の組は可算無限"
 
-Introduction "定理19.4：自然数の組は可算無限。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+組 (a,b) の次は、b が正なら右隣の (a+1,b−1) です。b が 0 なら次の対角線の先頭に移ります。この規則で飛ばす番号がないか調べます。
 
-/-- 定理19.4：自然数の組は可算無限。 -/
+ここで示すのは `TextII.CountablyInfinite (ℕ × ℕ)` です。
+"
+
+/-- 自然数の組は可算無限。 -/
 Statement : TextII.CountablyInfinite (ℕ × ℕ) := by
-  Hint "対角線の全単射を逆向きに利用します。"
-  Hint (hidden := true) "入力例：`exact ⟨TextII.diagEquiv.symm⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "対角線の全単射を逆向きに利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.diagEquiv.symm⟩`"
   exact ⟨TextII.diagEquiv.symm⟩
 
 NewDefinition TextII.diagEquiv
 NewTheorem TextII.diagSurj
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 対角線の全単射を逆向きに利用します。 Lean：`exact ⟨TextII.diagEquiv.symm⟩`"
+Conclusion "
+### 紙の証明
+二つの座標の和が等しい組を一列に並べ、和の小さい列から順に番号を付ける。列内でも列をまたいでも重複がなく、次の番号に必ず進める。よって番号付けは全単射で、逆にたどれば全ての組を列挙できる。
+"

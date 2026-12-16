@@ -2,25 +2,32 @@ import Game.Topics.Maps
 
 World "Maps"
 Level 30
-Title "演習13.5-C：異なる入力が同じ値を取る"
+Title "異なる入力が同じ値を取る"
 
-Introduction "異なる二つの実数が同じ値を取る例を構成します。"
+Introduction "
+平方写像を下に 1 だけずらします。定義域を非負の実数に制限すると、負の入力を取り除いても像は変わらないでしょうか。
 
-/-- 演習13.5-C：異なる入力が同じ値を取る。表示された命題を証明してください。 -/
+異なる二つの実数が同じ値を取る例を構成します。
+"
+
+/-- 異なる入力が同じ値を取る。 -/
 Statement : ∃ a b : ℝ, a ≠ b ∧ TextII.shiftedSquare a = TextII.shiftedSquare b := by
-  Hint "入力として1と−1を選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨1, -1, ?_, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "入力として1と−1を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨1, -1, ?_, ?_⟩`"
   refine ⟨1, -1, ?_, ?_⟩
-  Hint "二つの入力は異なります。"
-  Hint (hidden := true) "入力例：`norm_num`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二つの入力は異なります。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
-  Hint "写像の定義を展開します。"
-  Hint (hidden := true) "入力例：`unfold TextII.shiftedSquare`。変数名は画面に合わせてください。"
+  Hint (strict := true) "写像の定義を展開します。"
+  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.shiftedSquare`"
   unfold TextII.shiftedSquare
-  Hint "出力はどちらも0です。"
-  Hint (hidden := true) "入力例：`norm_num`。変数名は画面に合わせてください。"
+  Hint (strict := true) "出力はどちらも0です。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.shiftedRestrictedRange
 
-Conclusion "次回の単射性の否定に対応します。\n\n### 証明の流れとLeanの対応\n1. 現在のゴールに対応する証明操作を行う。 入力として1と−1を選びます。 Lean：`refine ⟨1, -1, ?_, ?_⟩`\n2. 具体的な数値を計算する。 二つの入力は異なります。 Lean：`norm_num`\n3. 定義を展開する。 写像の定義を展開します。 Lean：`unfold TextII.shiftedSquare`\n4. 具体的な数値を計算する。 出力はどちらも0です。 Lean：`norm_num`"
+Conclusion "
+### 紙の証明
+異なる二つの入力 1 と −1 で、平方はどちらも 1 です。そこから 1 を引くと出力はともに 0 になります。よって実数全体の上では異なる入力の値が一致し得ます。
+"

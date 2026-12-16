@@ -4,22 +4,29 @@ open Set
 
 World "NumberConstruction"
 Level 8
-Title "演習26.3(1)-B：整数−3の二つの表現"
+Title "整数−3の二つの表現"
 
-Introduction "演習26.3(1)-B：整数−3の二つの表現。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+一つの整数を表す組は何通りもあります。組を取り替えても同じ結果になることを交差和で確かめてから、商型の等号に移ります。
 
-/-- 演習26.3(1)-B：整数−3の二つの表現。 -/
+ここで示すのは `TextII.mkInt (0, 3) = TextII.mkInt (2, 5)` です。
+"
+
+/-- 整数−3の二つの表現。 -/
 Statement : TextII.mkInt (0, 3) = TextII.mkInt (2, 5) := by
-  Hint "代表元の関係を示します。"
-  Hint (hidden := true) "入力例：`apply TextII.intMkEqOfRel`。変数名は画面に合わせてください。"
+  Hint (strict := true) "代表元の関係を示します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply TextII.intMkEqOfRel`"
   apply TextII.intMkEqOfRel
-  Hint "交差和を書きます。"
-  Hint (hidden := true) "入力例：`change 0 + 5 = 3 + 2`。変数名は画面に合わせてください。"
-  change 0 + 5 = 3 + 2
-  Hint "両辺を計算します。"
-  Hint (hidden := true) "入力例：`norm_num`。変数名は画面に合わせてください。"
+  Hint (strict := true) "交差和を書きます。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff]`"
+  rw [TextII.intRel_iff]
+  Hint (strict := true) "両辺を計算します。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.intExampleOne
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 代表元の関係を示します。 Lean：`apply TextII.intMkEqOfRel`\n2. 定義上等しい具体的な式に読み替える。 交差和を書きます。 Lean：`change 0 + 5 = 3 + 2`\n3. 具体的な数値を計算する。 両辺を計算します。 Lean：`norm_num`"
+Conclusion "
+### 紙の証明
+0−3 と 2−5 はともに −3 を表す。自然数の差を計算する代わりに、交差和 0+5 と 3+2 が等しいことを確かめれば、二つの組の同値性、したがって商型の等号が得られる。
+"

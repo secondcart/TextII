@@ -4,18 +4,25 @@ World "SetOperations"
 Level 7
 Title "元の集合は和集合の部分集合"
 
-Introduction "前問と対になる包含です。和集合には A の元がすべて含まれます。"
+Introduction "
+前問と対になる包含です。和集合には A の元がすべて含まれます。
 
-/-- 元の集合は和集合の部分集合。表示された命題を証明してください。 -/
+左側から任意の元を一つ取り、右側の所属条件を満たすことを確かめましょう。
+"
+
+/-- 元の集合は和集合の部分集合。 -/
 Statement {α : Type*} (A B : Set α) : A ⊆ A ∪ B := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x hx` で A の任意の元を取ります。"
+  Hint (strict := true) "A の任意の元を一つ取り、和集合へ移せることを示します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "選言の左側を示す。"
-  Hint (hidden := true) "`left` で和集合の左側を選びます。"
+  Hint (strict := true) "和集合に入るには A か B のどちらかでよいので、A の側を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`left`"
   left
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hx}` で所属を示します。"
+  Hint (strict := true) "元を選んだときに得た A への所属がそのまま使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
   exact hx
 
-Conclusion "和集合は元の集合より小さくなりません。等しくなる場合もあります。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 Lean：`intro x hx`\n2. 選言の左側を示す。 Lean：`left`\n3. 得られた証明を現在の結論に適用する。 Lean：`exact hx`"
+Conclusion "
+### 証明を振り返る
+A の元は必ず和集合に残ります。B にしか属さない元があれば和集合の方が真に大きくなり、B ⊆ A なら和集合は A と一致します。
+"

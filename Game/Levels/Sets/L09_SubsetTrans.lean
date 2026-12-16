@@ -8,21 +8,22 @@ Introduction "
 A の任意の元は B に属し、B の任意の元は C に属します。前ワールドの前件肯定を二回使います。
 "
 
-/-- 部分集合の推移性。表示された命題を証明してください。 -/
+/-- 部分集合の推移性。 -/
 Statement {α : Type*} (A B C : Set α) (hAB : A ⊆ B) (hBC : B ⊆ C) : A ⊆ C := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x hx` で A の任意の元を取ります。"
+  Hint (strict := true) "A に属する任意の元を固定し、同じ元を C まで追いましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hxB : {x} ∈ B := {hAB} {hx}` で B への所属を追加します。"
+  Hint (strict := true) "A から B への包含を使い、この元が B にも入ることを記録します。"
+  Hint (hidden := true) (strict := true) "入力例　`have hxB : {x} ∈ {B} := {hAB} {hx}`"
   have hxB : x ∈ B := hAB hx
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply {hBC}` で C への所属を B への所属に帰着します。"
+  Hint (strict := true) "B から C への包含を使えば、必要な条件は B への所属です。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hBC}`"
   apply hBC
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hxB}` で B への所属を使います。"
+  Hint (strict := true) "途中で得た B への所属がその条件を満たします。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hxB}`"
   exact hxB
 
 Conclusion "
-包含の推移性は含意の連鎖です。`have` で中間の事実を明示しました。
+### 証明を振り返る
+A のどの元もまず B に入り、さらに C に入ります。二つの包含を使う間、同じ元を追い続けることが推移性の理由です。
 "

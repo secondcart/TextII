@@ -8,17 +8,18 @@ Introduction "
 既に証明した TextII.contraIff と TextII.evenOfFour を組み合わせます。偶数でなければ4の倍数でない、という命題は4の倍数ならば偶数であるという命題の対偶です。
 "
 
-/-- 対偶の定理を具体的な整数に使う。表示された命題を証明してください。 -/
+/-- 対偶の定理を具体的な整数に使う。 -/
 Statement (n : ℤ) : ¬ Even n → ¬ (4 ∣ n) := by
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply (TextII.contraIff (4 ∣ n) (Even n)).mp` で元の命題に戻します。"
+  Hint (strict := true) "偶数でないことから 4 の倍数でないことを示すには、逆向きに両方を否定した元の含意を使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.contraIff (4 ∣ {n}) (Even {n})).mp`"
   apply (TextII.contraIff (4 ∣ n) (Even n)).mp
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact TextII.evenOfFour n` で証明済みの元の命題を利用します。"
+  Hint (strict := true) "4 の倍数なら偶数であることを、すでに任意の整数について証明しました。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.evenOfFour {n}`"
   exact TextII.evenOfFour n
 
 NewTheorem TextII.contraIff TextII.evenOfFour
 
 Conclusion "
-一般的な論理法則に具体的な命題を代入できました。証明済みの定理を組み合わせることで、同じ議論を繰り返さずに済みます。
+### 紙の証明
+n が 4 の倍数なら n = 4k = 2(2k) と書けるので偶数である。この含意の対偶を取ると、n が偶数でなければ 4 の倍数ではないという所望の命題を得る。
 "

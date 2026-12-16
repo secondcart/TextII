@@ -41,6 +41,12 @@ import Game.Levels.OrderRelations.L40_P12NotMem
 import Game.Levels.OrderRelations.L41_NoGreatest46
 
 World "OrderRelations"
-Title "順序関係"
-Introduction "第12回：半順序・全順序から最大元、極大元、上限、下限を学びます。包含関係と正の自然数の整除関係を中心に考えます。"
-Conclusion "第12回をクリアしました。次は第13回「写像」に進みましょう。"
+Title "第12回　順序関係"
+Introduction "
+半順序・全順序から最大元、極大元、上限、下限を学びます。包含関係と正の自然数の整除関係を中心に考えます。
+"
+Conclusion "
+比較できない二元があると、極大元が複数あっても最大元は存在しないことがあります。
+
+次に学べるのは第15回「像と逆像」、第27回「構造として数学を見る」です。
+"

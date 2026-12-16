@@ -4,26 +4,28 @@ World "SetFamilies"
 Level 22
 Title "無限個のDe Morgan：共通部分の補集合"
 
-Introduction "定理8.2の第二式。全称量化の否定から反例の存在を得ます。第4ワールドの TextII.notAll を再利用します。一般の全称量化の否定から反例を得る方向は古典論理に依存します。"
+Introduction "
+集合族の De Morgan の法則の第二式。全称量化の否定から反例の存在を得ます。第4ワールドの TextII.notAll を再利用します。一般の全称量化の否定から反例を得る方向は古典論理に依存します。
+"
 
-/-- 無限個のDe Morgan：共通部分の補集合。表示された命題を証明してください。 -/
+/-- 無限個のDe Morgan：共通部分の補集合。 -/
 Statement {α ι : Type*} (A : ι → Set α) : (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で所属条件を比較します。"
+  Hint (strict := true) "二つの集合への所属を、同じ元で比較します。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (¬ (x ∈ (⋂ i, A i))) ↔ x ∈ (⋃ i, (A i)ᶜ)` で左の補集合を展開します。"
-  change (¬ (x ∈ (⋂ i, A i))) ↔ x ∈ (⋃ i, (A i)ᶜ)
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [Set.mem_iInter, Set.mem_iUnion]` で量化記号にします。"
+  Hint (strict := true) "共通部分の補集合に入ることを、共通部分への所属の否定に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_compl_iff]`"
+  rw [Set.mem_compl_iff]
+  Hint (strict := true) "共通部分は全称、和集合は存在です。左に全称の否定が現れます。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iInter, Set.mem_iUnion]`"
   rw [Set.mem_iInter, Set.mem_iUnion]
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (¬ (∀ i, x ∈ A i)) ↔ ∃ i, x ∉ A i` と展開します。"
-  change (¬ (∀ i, x ∈ A i)) ↔ ∃ i, x ∉ A i
-  Hint "と同じ考え方で、条件を関数として指定して既習の量化の否定を使います。"
-  Hint (hidden := true) "`exact TextII.notAll _` と同じ考え方で、条件を関数として指定して既習の量化の否定を使います。"
+  Hint (strict := true) "すべての添字で所属するわけではないなら、所属しない添字が一つあります。全称の否定の同値を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.notAll (fun i => {x} ∈ {A} i)`"
   exact TextII.notAll (fun i => x ∈ A i)
 
 NewTheorem TextII.complIUnion
 
-Conclusion "集合版のDe Morganの法則は量化記号の否定に帰着されます。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 定義上等しい具体的な式に読み替える。 Lean：`change (¬ (x ∈ (⋂ i, A i))) ↔ x ∈ (⋃ i, (A i)ᶜ)`\n3. 等式または同値を用いて書き換える。 Lean：`rw [Set.mem_iInter, Set.mem_iUnion]`\n4. 定義上等しい具体的な式に読み替える。 Lean：`change (¬ (∀ i, x ∈ A i)) ↔ ∃ i, x ∉ A i`\n5. 得られた証明を現在の結論に適用する。 Lean：`exact TextII.notAll (fun i => x ∈ A i)`"
+Conclusion "
+### 証明を振り返る
+共通部分から外れるとは、少なくとも一つ、元を含まない集合があるということです。その添字で補集合に入るので、各補集合の和集合が得られます。
+"

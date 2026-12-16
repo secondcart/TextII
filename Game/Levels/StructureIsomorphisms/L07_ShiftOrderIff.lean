@@ -6,17 +6,24 @@ World "StructureIsomorphisms"
 Level 7
 Title "順序の保存と反映"
 
-Introduction "順序の保存と反映。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+
+式を整理して `x + 1 ≤ y + 1 ↔ x ≤ y` という形で考えてみましょう。
+"
 
 /-- 順序の保存と反映。 -/
 Statement (x y : ℤ) : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y := by
-  Hint "順序同型には両方向の含意が必要です。"
-  Hint (hidden := true) "入力例：`change x + 1 ≤ y + 1 ↔ x ≤ y`。変数名は画面に合わせてください。"
+  Hint (strict := true) "順序同型には両方向の含意が必要です。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change {x} + 1 ≤ {y} + 1 ↔ {x} ≤ {y}`"
   change x + 1 ≤ y + 1 ↔ x ≤ y
-  Hint "整数の順序を利用します。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "整数の順序を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.shiftMonotone
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 順序同型には両方向の含意が必要です。 Lean：`change x + 1 ≤ y + 1 ↔ x ≤ y`\n2. 整数・自然数の線形算術を確認する。 整数の順序を利用します。 Lean：`omega`"
+Conclusion "
+### 証明を振り返る
+変換後の不等式から両辺の 1 を引けば、もとの不等式に戻ります。順方向の保存と逆方向の反映がそろいました。
+"

@@ -38,6 +38,12 @@ import Game.Levels.ImagesPreimages.L37_ImagePreimageRange
 import Game.Levels.ImagesPreimages.L38_RoundTrip
 
 World "ImagesPreimages"
-Title "像と逆像"
-Introduction "第15回：像と逆像の定義、集合演算、単射性・全射性との関係を証明します。"
-Conclusion "第15回をクリアしました。次は第16回「合成と単射・全射」に進みましょう。"
+Title "第15回　像と逆像"
+Introduction "
+像と逆像の定義、集合演算、単射性・全射性との関係を証明します。
+"
+Conclusion "
+逆像では所属条件に関数を代入できました。像では原像を選ぶ必要があり、そこで単射性や全射性が効きました。
+
+次に学べるのは第26回「整数・有理数・実数の構成」です。
+"

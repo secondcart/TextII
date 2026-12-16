@@ -6,27 +6,34 @@ World "CountableSets"
 Level 48
 Title "依存する直積から和集合への全射"
 
-Introduction "依存する直積から和集合への全射。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+可算個の列挙を一つの表と見ます。行の番号と行の中の位置の組を一つの自然数で表せることを使います。
+
+終域の元を先に固定します。それに写る入力を具体的にどう選ぶかがポイントです。
+"
 
 /-- 依存する直積から和集合への全射。 -/
 Statement {α : Type*} (A : ℕ → Set α) : Function.Surjective (TextII.unionMap A) := by
-  Hint "和集合の任意の元を取ります。"
-  Hint (hidden := true) "入力例：`intro x`。変数名は画面に合わせてください。"
+  Hint (strict := true) "和集合の任意の元を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x`"
   intro x
-  Hint "xが所属する集合の添字を取り出します。"
-  Hint (hidden := true) "入力例：`rcases Set.mem_iUnion.mp x.property with ⟨n, hn⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "xが所属する集合の添字を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases Set.mem_iUnion.mp {x}.property with ⟨n, hn⟩`"
   rcases Set.mem_iUnion.mp x.property with ⟨n, hn⟩
-  Hint "添字とその集合の元を証人として選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨⟨n, ⟨x.val, hn⟩⟩, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "添字とその集合の元を証人として選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨⟨{n}, ⟨{x}.val, {hn}⟩⟩, ?_⟩`"
   refine ⟨⟨n, ⟨x.val, hn⟩⟩, ?_⟩
-  Hint "和集合の部分型の等号を値の等号に帰着します。"
-  Hint (hidden := true) "入力例：`apply Subtype.ext`。変数名は画面に合わせてください。"
+  Hint (strict := true) "和集合の部分型の等号を値の等号に帰着します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint "値は同じxです。"
-  Hint (hidden := true) "入力例：`rfl`。変数名は画面に合わせてください。"
+  Hint (strict := true) "値は同じxです。"
+  Hint (hidden := true) (strict := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.unionMap
 NewTheorem TextII.countableUnion
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 和集合の任意の元を取ります。 Lean：`intro x`\n2. 仮定を分解し、必要な証人や条件を取り出す。 xが所属する集合の添字を取り出します。 Lean：`rcases Set.mem_iUnion.mp x.property with ⟨n, hn⟩`\n3. 現在のゴールに対応する証明操作を行う。 添字とその集合の元を証人として選びます。 Lean：`refine ⟨⟨n, ⟨x.val, hn⟩⟩, ?_⟩`\n4. 結論を導く定理の前提を新たな目標とする。 和集合の部分型の等号を値の等号に帰着します。 Lean：`apply Subtype.ext`\n5. 両辺が定義上等しいことを確認する。 値は同じxです。 Lean：`rfl`"
+Conclusion "
+### 証明を振り返る
+和集合の元には所属先の添字が少なくとも一つあります。その添字と元を組にしてから添字を忘れれば、指定した元に戻ります。
+"

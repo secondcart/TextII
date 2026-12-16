@@ -6,18 +6,25 @@ World "NumberConstruction"
 Level 19
 Title "有理数の関係：反射性"
 
-Introduction "有理数の関係：反射性。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+分母は 0 でないという証明を持たせます。`rw [TextII.ratRel_iff]` で分数の同値性を交差積の等式に直し、非零条件をどこで使うかに注目しましょう。
+
+ここで示すのは `TextII.ratRel p p` です。
+"
 
 /-- 有理数の関係：反射性。 -/
 Statement (p : TextII.RatPair) : TextII.ratRel p p := by
-  Hint "交差積の等式に変換します。"
-  Hint (hidden := true) "入力例：`change p.1 * p.2.val = p.2.val * p.1`。変数名は画面に合わせてください。"
-  change p.1 * p.2.val = p.2.val * p.1
-  Hint "乗法の交換法則です。"
-  Hint (hidden := true) "入力例：`ring`。変数名は画面に合わせてください。"
+  Hint (strict := true) "交差積の等式に変換します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff]`"
+  rw [TextII.ratRel_iff]
+  Hint (strict := true) "乗法の交換法則です。"
+  Hint (hidden := true) (strict := true) "入力例　`ring`"
   ring
 
 NewDefinition TextII.ratRel
-NewTheorem TextII.fracDen
+NewTheorem TextII.fracDen TextII.ratRel_iff
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 交差積の等式に変換します。 Lean：`change p.1 * p.2.val = p.2.val * p.1`\n2. 環の演算規則で多項式の等式を確認する。 乗法の交換法則です。 Lean：`ring`"
+Conclusion "
+### 証明を振り返る
+同じ分数を二度使うと交差積の条件は、分子と分母を掛ける順序を交換した等式です。整数の乗法の交換法則から反射性が得られます。
+"

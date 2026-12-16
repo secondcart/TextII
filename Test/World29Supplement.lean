@@ -16,7 +16,12 @@ example {α β : Type*} (s : Setoid α) (f : α → β)
   change f a = f b at hab
   exact Quotient.sound (hf a b hab)
 
-#eval ([1,3,1,5] : List ℕ).toFinset
+-- 列には 1 が二度現れるが、集合で数えると 3 個になる。
+#eval ([1, 3, 1, 5] : List ℕ).toFinset.card
+
+example : ([1, 3, 1, 5] : List ℕ).toFinset = {1, 3, 5} := by
+  decide
+
 #check TextII.descendInjIff
 #check TextII.descendSurjIff
 #check TextII.finiteSubsetsCountable

@@ -5,32 +5,31 @@ Level 14
 Title "空集合の一意性"
 
 Introduction "
-E と F がともに元を持たないと仮定します。空集合の存在自体ではなく、同じ型の元からなる空集合の一意性を証明します。命題6.2を再利用します。
+E と F がともに元を持たないと仮定します。空集合の存在自体ではなく、同じ型の元からなる空集合の一意性を証明します。集合の相互包含による等号を再利用します。
 "
 
-/-- 空集合の一意性。表示された命題を証明してください。 -/
+/-- 空集合の一意性。 -/
 Statement {α : Type*} (E F : Set α) (hE : ∀ x : α, x ∉ E) (hF : ∀ x : α, x ∉ F) : E = F := by
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply (TextII.eqIffSubsetBoth E F).mpr` で等号を双方向の包含に帰着します。"
+  Hint (strict := true) "相手の集合に元がなくても示せる包含に注目します。双方向の包含から等号を得る向きを使いましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.eqIffSubsetBoth {E} {F}).mpr`"
   apply (TextII.eqIffSubsetBoth E F).mpr
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二つの包含を分けます。"
+  Hint (strict := true) "二つの包含に分けます。どちらも出発点に元がいないのが鍵です。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x hx` で E の元を仮定します。"
+  Hint (strict := true) "出発点の集合に属する元を仮に一つ取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "E には元がありません。`exact False.elim ({hE} {x} {hx})`。"
+  Hint (strict := true) "{E} には元がいないので、いまの所属と矛盾します。そこから相手への所属が従います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact False.elim ({hE} {x} {hx})`"
   exact False.elim (hE x hx)
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x hx` で F の元を仮定します。"
+  -- 第3手と共通のヒント（変数名はゴールに合わせて表示）
   intro x hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "F にも元がありません。`exact False.elim ({hF} {x} {hx})`。"
+  -- 第4手と共通のヒント（変数名はゴールに合わせて表示）
   exact False.elim (hF x hx)
 
 NewTheorem TextII.emptySubset Set.empty_subset
 
 Conclusion "
-双方向の包含を証明したので集合が一致します。第3ワールドの .mpr と第4ワールドの空集合の量化がつながります。
+### 証明を振り返る
+E にも F にも元がなければ、どの元についても両方の所属条件が偽です。したがって所属条件は一致し、外延性によって E = F です。
 "

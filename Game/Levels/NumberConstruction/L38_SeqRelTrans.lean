@@ -6,38 +6,45 @@ World "NumberConstruction"
 Level 38
 Title "Cauchy列の関係：推移性"
 
-Introduction "Cauchy列の関係：推移性。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+Cauchy 列では、十分先の任意の二項の距離をいくらでも小さくできます。二列の同値性では、同じ番号の二項を比較します。二つの誤差を足すときは先に許容幅を分けておきます。
+
+途中で `0 < ε / 2` が分かると、どの条件に使えるでしょうか。
+"
 
 /-- Cauchy列の関係：推移性。 -/
 Statement (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seqRel r s) : TextII.seqRel q s := by
-  Hint "正の誤差を取ります。"
-  Hint (hidden := true) "入力例：`intro ε hε`。変数名は画面に合わせてください。"
+  Hint (strict := true) "正の誤差を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro ε hε`"
   intro ε hε
-  Hint (strict := true) "半分も正です。"
-  Hint (hidden := true) "入力例：`have hh : 0 < ε / 2 := by linarith`。変数名は画面に合わせてください。"
+  Hint (strict := true) "途中で使う `0 < {ε} / 2` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hh : 0 < {ε} / 2 := by linarith`"
   have hh : 0 < ε / 2 := by linarith
-  Hint "第一の同値性を半分の誤差で使います。"
-  Hint (hidden := true) "入力例：`rcases hqr (ε / 2) hh with ⟨N₁, h₁⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第一の同値性を半分の誤差で使います。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hqr} ({ε} / 2) {hh} with ⟨N₁, h₁⟩`"
   rcases hqr (ε / 2) hh with ⟨N₁, h₁⟩
-  Hint "第二の同値性も同様に使います。"
-  Hint (hidden := true) "入力例：`rcases hrs (ε / 2) hh with ⟨N₂, h₂⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第二の同値性も同様に使います。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hrs} ({ε} / 2) {hh} with ⟨N₂, h₂⟩`"
   rcases hrs (ε / 2) hh with ⟨N₂, h₂⟩
-  Hint "両方を満たす最大の添字を選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨max N₁ N₂, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "両方を満たす最大の添字を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨max {N₁} {N₂}, ?_⟩`"
   refine ⟨max N₁ N₂, ?_⟩
-  Hint "十分先の項を取ります。"
-  Hint (hidden := true) "入力例：`intro n hn`。変数名は画面に合わせてください。"
+  Hint (strict := true) "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro n hn`"
   intro n hn
-  Hint (strict := true) "第一の評価を得ます。"
-  Hint (hidden := true) "入力例：`have ha := h₁ n (le_trans (le_max_left N₁ N₂) hn)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第一の評価を得ます。途中で使う `|↑{q} {n} - ↑{r} {n}| < {ε} / 2` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have ha := {h₁} {n} (le_trans (le_max_left {N₁} {N₂}) {hn})`"
   have ha := h₁ n (le_trans (le_max_left N₁ N₂) hn)
-  Hint (strict := true) "第二の評価を得ます。"
-  Hint (hidden := true) "入力例：`have hb := h₂ n (le_trans (le_max_right N₁ N₂) hn)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第二の評価を得ます。途中で使う `|↑{r} {n} - ↑{s} {n}| < {ε} / 2` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hb := {h₂} {n} (le_trans (le_max_right {N₁} {N₂}) {hn})`"
   have hb := h₂ n (le_trans (le_max_right N₁ N₂) hn)
-  Hint "二つの誤差を足します。"
-  Hint (hidden := true) "入力例：`exact TextII.halfErrorBound (q.val n) (r.val n) (s.val n) ε ha hb`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `|↑{q} {n} - ↑{s} {n}| < {ε}` です。二つの誤差を足します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.halfErrorBound ({q}.val {n}) ({r}.val {n}) ({s}.val {n}) {ε} {ha} {hb}`"
   exact TextII.halfErrorBound (q.val n) (r.val n) (s.val n) ε ha hb
 
 NewTheorem TextII.halfErrorBound
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 正の誤差を取ります。 Lean：`intro ε hε`\n2. 後で利用する中間結果を証明する。 半分も正です。 Lean：`have hh : 0 < ε / 2 := by linarith`\n3. 仮定を分解し、必要な証人や条件を取り出す。 第一の同値性を半分の誤差で使います。 Lean：`rcases hqr (ε / 2) hh with ⟨N₁, h₁⟩`\n4. 仮定を分解し、必要な証人や条件を取り出す。 第二の同値性も同様に使います。 Lean：`rcases hrs (ε / 2) hh with ⟨N₂, h₂⟩`\n5. 現在のゴールに対応する証明操作を行う。 両方を満たす最大の添字を選びます。 Lean：`refine ⟨max N₁ N₂, ?_⟩`\n6. 仮定を置くか、任意の対象を固定する。 十分先の項を取ります。 Lean：`intro n hn`\n7. 後で利用する中間結果を証明する。 第一の評価を得ます。 Lean：`have ha := h₁ n (le_trans (le_max_left N₁ N₂) hn)`\n8. 後で利用する中間結果を証明する。 第二の評価を得ます。 Lean：`have hb := h₂ n (le_trans (le_max_right N₁ N₂) hn)`\n9. 得られた証明を現在の結論に適用する。 二つの誤差を足します。 Lean：`exact TextII.halfErrorBound (q.val n) (r.val n) (s.val n) ε ha hb`"
+Conclusion "
+### 証明を振り返る
+二組の列にそれぞれ誤差 ε/2 を指定し、二つの境界の大きいほうから先を見ます。両方の評価が同時に使え、三角不等式で推移性が従います。
+"

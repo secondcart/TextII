@@ -8,26 +8,27 @@ Introduction "
 第22問で作った否定文は真です。正の自然数は値と正である証明の組なので、n+1 を選ぶには正であることも示します。
 "
 
-/-- 発展：自然数には最大元がない。表示された命題を証明してください。 -/
+/-- 発展：自然数には最大元がない。 -/
 Statement : ∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro n` で正の自然数を固定します。"
+  Hint (strict := true) "より大きい数を作るため、任意の正の自然数を一つ取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro n`"
   intro n
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hm : 0 < {n}.val + 1 := Nat.zero_lt_succ {n}.val` で次の自然数の正性を示します。"
+  Hint (strict := true) "元の値に 1 を足した数を使います。正の自然数の型に入れるため、先に正であることを示します。"
+  Hint (hidden := true) (strict := true) "入力例　`have hm : 0 < {n}.val + 1 := Nat.zero_lt_succ {n}.val`"
   have hm : 0 < n.val + 1 := Nat.zero_lt_succ n.val
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨⟨{n}.val + 1, {hm}⟩, ?_⟩` で正の自然数を証人として選びます。"
+  Hint (strict := true) "候補の値と正である証明を組にします。その候補を元の数と比べる条件が残ります。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨⟨{n}.val + 1, {hm}⟩, ?_⟩`"
   refine ⟨⟨n.val + 1, hm⟩, ?_⟩
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change {n}.val + 1 > {n}.val` で部分型の値の比較に直します。"
+  Hint (strict := true) "組の値だけを取り出すと、比べるのは元の値に 1 を足した数と元の値です。"
+  Hint (hidden := true) (strict := true) "入力例　`change {n}.val + 1 > {n}.val`"
   change n.val + 1 > n.val
-  Hint "整数・自然数の線形算術を確認する。"
-  Hint (hidden := true) "`omega` で自然数の不等式を証明します。"
+  Hint (strict := true) "自然数に 1 を加えると、元の数より必ず大きくなります。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewTheorem Nat.zero_lt_succ
 
 Conclusion "
-内側の ⟨値, 証明⟩ は部分型の元、外側の ⟨証人, 証明⟩ は存在命題を作ります。
+### 証明を振り返る
+正の自然数 n から n+1 を作ると、それも正で n より大きいので n は最大になれません。Lean では、候補が正である証明は候補自身に含め、n より大きい証明をその外に添えます。
 "

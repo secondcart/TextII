@@ -7,14 +7,21 @@ World "UncountableSets"
 Level 3
 Title "0–1無限列全体は空でない"
 
-Introduction "0–1無限列全体は空でない。\n\nこの問題の最初の方針：得られた証明を現在の結論に適用する。まず表示ヒントを参考に考え、入力が分からなければ Next hint を開きましょう。"
+Introduction "
+`BitSeq` は自然数から Bool への関数です。0 番目から順に false と true をそれぞれ 0 と 1 のように読んでください。
+
+ここで示すのは `Nonempty TextII.BitSeq` です。
+"
 
 /-- 0–1無限列全体は空でない。 -/
 Statement : Nonempty TextII.BitSeq := by
-  Hint "すべての成分が0の列を証人に選びます。"
-  Hint (hidden := true) "入力例：`exact ⟨TextII.zeroSeq⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "すべての成分が0の列を証人に選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.zeroSeq⟩`"
   exact ⟨TextII.zeroSeq⟩
 
 NewDefinition TextII.BitSeq
 
-Conclusion "証明完了。次の問題でも今回の考え方を利用します。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 すべての成分が0の列を証人に選びます。 Lean：`exact ⟨TextII.zeroSeq⟩`"
+Conclusion "
+### 証明を振り返る
+無限列の全体が空でないことには、一列を具体的に与えれば十分です。すべての成分を false とする零列が使えます。
+"

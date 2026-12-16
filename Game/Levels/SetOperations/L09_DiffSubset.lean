@@ -4,18 +4,25 @@ World "SetOperations"
 Level 9
 Title "差集合は元の集合の部分集合"
 
-Introduction "B に属さない条件を取り出しても、今回の目標には使う必要がありません。"
+Introduction "
+B に属さない条件を取り出しても、今回の目標には使う必要がありません。
 
-/-- 差集合は元の集合の部分集合。表示された命題を証明してください。 -/
+左側から任意の元を一つ取り、右側の所属条件を満たすことを確かめましょう。
+"
+
+/-- 差集合は元の集合の部分集合。 -/
 Statement {α : Type*} (A B : Set α) : A \ B ⊆ A := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x hx` で差集合の元を取ります。"
+  Hint (strict := true) "差集合に残った元を一つ取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {hx} with ⟨ha, hnb⟩` で所属・非所属を取り出します。"
+  Hint (strict := true) "仮定には A への所属と B への非所属が含まれています。二つに分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hx} with ⟨ha, hnb⟩`"
   rcases hx with ⟨ha, hnb⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {ha}` で A への所属を示します。"
+  Hint (strict := true) "A に入ることだけが目標です。取り出した第一条件で十分です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {ha}`"
   exact ha
 
-Conclusion "差集合の任意の元は A に属します。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 Lean：`intro x hx`\n2. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases hx with ⟨ha, hnb⟩`\n3. 得られた証明を現在の結論に適用する。 Lean：`exact ha`"
+Conclusion "
+### 証明を振り返る
+差集合を作るとき、A にあった元の一部は除かれますが、新しい元は加わりません。そこで差集合は常に A に含まれます。
+"

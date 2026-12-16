@@ -7,17 +7,22 @@ World "UncountableSets"
 Level 13
 Title "重みの非負性"
 
-Introduction "重みの非負性。\n\nこの問題の最初の方針：定義を展開する。まず表示ヒントを参考に考え、入力が分からなければ Next hint を開きましょう。"
+Introduction "
+桁を増やしたときに値が小さくならないことを確かめるため、重みの符号を調べます。`positivity` は積やべきの符号を因子の符号から確かめる操作です。
+"
 
 /-- 重みの非負性。 -/
 Statement (n : ℕ) : 0 ≤ TextII.weight n := by
-  Hint "重みの定義を展開します。"
-  Hint (hidden := true) "入力例：`unfold TextII.weight`。変数名は画面に合わせてください。"
+  Hint (strict := true) "重みを係数と公比のべきの積に戻しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.weight`"
   unfold TextII.weight
-  Hint "正の定数とその自然数べきからなる積なので非負です。"
-  Hint (hidden := true) "入力例：`positivity`。変数名は画面に合わせてください。"
+  Hint (strict := true) "2/3 も 1/3 も正です。正の数を何乗して掛け合わせても非負です。"
+  Hint (hidden := true) (strict := true) "入力例　`positivity`"
   positivity
 
 NewTactic «positivity»
 
-Conclusion "証明完了。次の問題でも今回の考え方を利用します。\n\n### 証明の流れとLeanの対応\n1. 定義を展開する。 重みの定義を展開します。 Lean：`unfold TextII.weight`\n2. 現在のゴールに対応する証明操作を行う。 正の定数とその自然数べきからなる積なので非負です。 Lean：`positivity`"
+Conclusion "
+### 紙の証明
+公比 1/3 は正なので、n = 0 の場合も含めて (1/3)ⁿ は正です。正の係数 2/3 を掛けた重みも正であり、特に 0 以上です。
+"

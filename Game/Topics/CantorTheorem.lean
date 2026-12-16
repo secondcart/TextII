@@ -45,14 +45,12 @@ def cantorSingleton {α : Type*} (a : α) : Set α :=
   {a}
 
 theorem cantorSingletonMem {α : Type*} (a : α) : a ∈ TextII.cantorSingleton a := by
-  change a ∈ ({a} : Set α)
   exact Set.mem_singleton_iff.mpr rfl
 
 theorem cantorSingletonInj {α : Type*} : Function.Injective (TextII.cantorSingleton (α := α)) := by
   intro a b h
   have ha : a ∈ TextII.cantorSingleton a := TextII.cantorSingletonMem a
   rw [h] at ha
-  change a ∈ ({b} : Set α) at ha
   exact Set.mem_singleton_iff.mp ha
 
 def cantorSingletonEmbedding (α : Type*) : α ↪ Set α where
@@ -131,13 +129,13 @@ noncomputable def cantorDecode {α : Type*} (i : Set α → α) (x : α) : Set �
 theorem cantorDecodeOutside {α : Type*} (i : Set α → α) (x : α) (hx : ¬ ∃ S : Set α, i S = x) : TextII.cantorDecode i x = ∅ := by
   classical
   unfold TextII.cantorDecode
-  rw [dif_neg hx]
+  rw [dite_eq_right hx]
 
 theorem cantorDecodeEncode {α : Type*} (i : Set α → α) (hi : Function.Injective i) (S : Set α) : TextII.cantorDecode i (i S) = S := by
   classical
   have hex : ∃ T : Set α, i T = i S := ⟨S, rfl⟩
   unfold TextII.cantorDecode
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   apply hi
   exact Classical.choose_spec hex
 
@@ -163,11 +161,11 @@ DefinitionDoc TextII.cantorDiagonal as "TextII.cantorDiagonal"
 DefinitionDoc TextII.cantorSingleton as "TextII.cantorSingleton"
 /-- 一元集合への写像とその単射性をまとめた Embedding です。 -/
 DefinitionDoc TextII.cantorSingletonEmbedding as "TextII.cantorSingletonEmbedding"
-/-- 教科書の三元集合を表す型です。one、two、three の三つの元を持ちます。 -/
+/-- 三元集合を表す型です。one、two、three の三つの元を持ちます。 -/
 DefinitionDoc TextII.CantorThree as "TextII.CantorThree"
 /-- one を one と two の集合へ、two を空集合へ、three を one と three の集合へ送ります。 -/
 DefinitionDoc TextII.cantorThreeMap as "TextII.cantorThreeMap"
-/-- 演習21.2(2)の写像。false を二元集合に、true を false だけの集合に送ります。 -/
+/-- この問題の写像。false を二元集合に、true を false だけの集合に送ります。 -/
 DefinitionDoc TextII.cantorTwoMap as "TextII.cantorTwoMap"
 /-- 部分集合の符号化 i に対し、原像があればそれを選び、なければ空集合を返す復号写像です。 -/
 DefinitionDoc TextII.cantorDecode as "TextII.cantorDecode"
@@ -183,7 +181,7 @@ TheoremDoc TextII.cantorNotIffNot as "TextII.cantorNotIffNot"
 TheoremDoc TextII.cantorDiagonalNe as "TextII.cantorDiagonalNe"
 /-- 対角集合は写像の像に含まれない。 -/
 TheoremDoc TextII.cantorMissingRange as "TextII.cantorMissingRange"
-/-- 定理21.1前半：冪集合への全射は存在しない。 -/
+/-- 冪集合への全射は存在しない。 -/
 TheoremDoc TextII.cantorNoSurj as "TextII.cantorNoSurj"
 /-- 自分自身は一元集合に属する。 -/
 TheoremDoc TextII.cantorSingletonMem as "TextII.cantorSingletonMem"
@@ -193,7 +191,7 @@ TheoremDoc TextII.cantorSingletonInj as "TextII.cantorSingletonInj"
 TheoremDoc TextII.cantorSizeLE as "TextII.cantorSizeLE"
 /-- 冪集合との全単射は存在しない。 -/
 TheoremDoc TextII.cantorNoEquiv as "TextII.cantorNoEquiv"
-/-- 定理21.1：Cantorの定理。 -/
+/-- Cantorの定理。 -/
 TheoremDoc TextII.cantorStrict as "TextII.cantorStrict"
 /-- 空集合の部分集合は空集合だけ。 -/
 TheoremDoc TextII.cantorEmptyPowerUnique as "TextII.cantorEmptyPowerUnique"
@@ -205,11 +203,11 @@ TheoremDoc TextII.cantorNoGreatestSize as "TextII.cantorNoGreatestSize"
 TheoremDoc TextII.cantorTwoCard as "TextII.cantorTwoCard"
 /-- 二元集合の冪集合の要素数は4。 -/
 TheoremDoc TextII.cantorTwoPowerCard as "TextII.cantorTwoPowerCard"
-/-- 演習21.2(1)-C：要素数による全単射の不存在。 -/
+/-- 要素数による全単射の不存在。 -/
 TheoremDoc TextII.cantorExerciseCard as "TextII.cantorExerciseCard"
-/-- 演習21.2(2)-A：対角集合を求める。 -/
+/-- 対角集合を求める。 -/
 TheoremDoc TextII.cantorExerciseDiagonal as "TextII.cantorExerciseDiagonal"
-/-- 演習21.2(2)-B：二つの像と異なる。 -/
+/-- 二つの像と異なる。 -/
 TheoremDoc TextII.cantorExerciseNe as "TextII.cantorExerciseNe"
 /-- 復号写像：原像がない場合。 -/
 TheoremDoc TextII.cantorDecodeOutside as "TextII.cantorDecodeOutside"

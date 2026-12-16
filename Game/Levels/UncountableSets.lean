@@ -44,6 +44,10 @@ import Game.Levels.UncountableSets.L43_DiagonalSet
 import Game.Levels.UncountableSets.L44_PowersetUncountable
 
 World "UncountableSets"
-Title "非可算集合"
-Introduction "第20回：対角線論法、三進級数の単射、実数・閉区間・無理数の非可算性を学びます。解析学の先取り部分は段階を分けて学習しましょう。"
-Conclusion "第20回をクリアしました。次は第21回「Cantorの定理」に進みましょう。"
+Title "第20回　非可算集合"
+Introduction "
+第1〜9問では二値列の列挙から漏れる列を作ります。第10〜30問では、三進小数の桁を 0 と 2 に限り、二値列を実数に移しても区別できることを示します。第11〜22問は、等比級数・比較判定法・和の分解について用意した補題を使い、各桁の寄与を調べます。第31問以降で実数、無理数、自然数の冪集合の大きさを比べます。
+"
+Conclusion "
+二値列の対角成分を反転すると、どの行とも異なる列ができました。第29回では二本の列を一本にまとめる方法を考えます。
+"

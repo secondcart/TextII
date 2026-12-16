@@ -1,50 +1,51 @@
-# 第23ワールド：ZFCの公理を眺める
+# 第23回　ZFCの公理を眺める
 
-第36回・Math215 第II巻 第23章（本文238〜245ページ、演習23.1）に対応。
+[学習ルート](curriculum.md)　｜　[教材トップ](../README.md)
 
-## 学習方針
+全35問。集合論の公理を仮定として明示し、どの結論に必要かを調べることが目標です。各問の解答は必要なときだけ開いてください。
 
-E : U → U → Prop は集合論の所属を抽象化した関係です。公理を新たな axiom として追加せず、定義した命題を定理の仮定として受け取ります。分出・置換の定義は高階論理の教材用表現であり、一階の公理図式そのものではありません。
+[通常の Lean で試す補充教材](../Test/World23Supplement.lean)
 
-空集合の存在と一意性を区別します。無限公理の今回の定式化には空集合の存在が含まれ、分出を使う経路は別解です。正則性から自己所属、二元循環、値全体の存在を仮定した無限降下の不存在を証明します。有限循環を表す集合の存在は別途必要です。chooseOne は Classical.choice を包んだ関数です。通常の Set α と ZFC の公理を同一視せず、ZFC のモデルの存在や無矛盾性を証明したとは考えません。
-
-演習23.1(1)の説明：分出は既にある集合 A の中から条件を満たす元を取り出す。無制限な内包は対象全体から無条件に集合を形成する。演習23.1(2)：条件を x が B に属する、または属さない、と指定する。演習23.1(3)：対の公理と正則性を使って二元循環を否定する。
-
-## 公理と定理の区別
-
-公理は理論の出発点、定義は条件や用語の意味、定理は公理などから導く結論です。EmptySpec は定義にすぎず、存在は分出または今回の無限公理、一意性は外延性から得ます。対の公理を繰り返すと Kuratowski の順序対を構成できます。対は順序対そのものではありません。
-
-無限公理で得た I は空集合を含み後者操作で閉じていますが、自然数全体そのものとは限りません。任意の有限循環を構成する元を集めた非空の対象 C が存在するとき、各元には C にも属する先行元があるため、第30問の定理が適用できます。有限循環の排除にはこの集合の存在も必要であり、任意の抽象関係に対する無条件の主張ではありません。
-
-## 確認テスト（講座の10問）
-
-1. 公理と定理の違いは何か。
-2. 空集合の一意性を保証する公理は何か。
-3. 二集合の和の存在を保証する公理の組み合わせは何か。
-4. 分出ではどこから元を取り出すか。
-5. 置換で各入力に要求される条件は何か。
-6. 無限公理はどのような集合の存在を保証するか。
-7. 正則性が非空集合について要求することは何か。
-8. 自己所属の不存在の証明で何を作ったか。
-9. 明示的な選択規則がある場合、選択公理は必要か。
-10. 今回の Lean コードが意味することは何か。
-
-解答：1. 公理は出発点、定理はそこから導く主張。2. 外延性。3. 対と和集合。4. 既存の集合。5. 出力の一意存在。6. 空集合を含み後者で閉じた集合。7. A と共通の元を持たない元が少なくとも一つ存在すること。8. 一元集合。9. 規則の正当性を証明できれば不要。10. 抽象的な公理に相当する仮定から定理を導いたものであり、ZFC の無矛盾性の証明ではない。
-
-## 1. 外延性公理を適用する
+## 第1問　外延性公理を適用する
 
 E は抽象的な所属関係です。Extensional E は外延性を表す命題で、定義しただけで成立するわけではありません。hExt を仮定として受け取ります。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (h : ∀ x : U, E x A ↔ E x B) : A = B := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+外延性公理を仮定すると、任意の対象について二集合への所属が同値であれば二集合は等しくなります。集合の等しさを所属だけで判定できます。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (h : ∀ x : U, E x A ↔ E x B) : A = B := by
   exact hExt A B h
 ```
 
-外延性公理を適用するを証明できました。
+</details>
 
-## 2. 通常のLeanの集合の外延性
+## 第2問　通常のLeanの集合の外延性
 
 通常の Set α の外延性は Lean 内で証明済みの定理です。抽象的な関係 E の外延性を仮定することとは区別します。
+
+```lean
+example {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = B := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+Lean の集合でも、各 x で二つの所属条件が同値なら外延性によって集合が一致します。抽象的な所属関係で仮定した原理の具体例です。
+
+### Lean での証明
 
 ```lean
 example {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = B := by
@@ -52,11 +53,24 @@ example {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = 
   exact h
 ```
 
-通常のLeanの集合の外延性を証明できました。
+</details>
 
-## 3. 外延性から空集合の一意性
+## 第3問　外延性から空集合の一意性
 
 EmptySpec E A は A が元を持たないという定義です。今回は空集合の存在ではなく、二つ存在するなら等しいことを証明します。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (hA : TextII.EmptySpec E A) (hB : TextII.EmptySpec E B) : A = B := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+二つの空集合のどちらにも元はありません。任意の元について所属条件はともに偽なので同値となり、外延性から空集合は一意です。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (hA : TextII.EmptySpec E A) (hB : TextII.EmptySpec E B) : A = B := by
@@ -69,11 +83,26 @@ example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : 
   exact False.elim (hB x hx)
 ```
 
-外延性から空集合の一意性を証明できました。
+</details>
 
-## 4. 対の公理：二つの元を集める
+## 第4問　対の公理：二つの元を集める
+
+E x A を「x は A に属する」と読みます。外延性は同じ元を持つ二つの対象を同一視し、対の公理は指定した二つの対象から集合を作ることを認めます。
 
 対の公理が作るのは順序対ではなく、a と b を元として持つ集合です。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a b : U) : ∃ C : U, E a C ∧ E b C := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+対の公理は、指定した二対象のどちらかに等しいものだけを元とする集合の存在を保証します。二対象が同じ場合も使えます。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a b : U) : ∃ C : U, E a C ∧ E b C := by
@@ -84,11 +113,26 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a b : U
   exact (hC b).mpr (Or.inr rfl)
 ```
 
-対の公理：二つの元を集めるを証明できました。
+</details>
 
-## 5. 対の公理から一元集合の存在
+## 第5問　対の公理から一元集合の存在
 
-対の公理から一元集合の存在。どの仮定が必要かを確認しながら証明しましょう。
+E x A を「x は A に属する」と読みます。外延性は同じ元を持つ二つの対象を同一視し、対の公理は指定した二つの対象から集合を作ることを認めます。
+
+同じ対象 a を二回指定します。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a : U) : ∃ C : U, ∀ x : U, E x C ↔ x = a := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 紙の証明
+対の公理で二つの対象を両方とも a に取ります。得られた C について、x が C に属することは x = a または x = a と同値です。どちらを選んでも条件は x = a なので、C は求める一元集合です。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a : U) : ∃ C : U, ∀ x : U, E x C ↔ x = a := by
@@ -97,18 +141,31 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a : U) 
   intro x
   constructor
   intro hx
-  rcases (hC x).mp hx with ha | ha
-  exact ha
-  exact ha
+  exact ((hC x).mp hx).elim id id
   intro hx
   exact (hC x).mpr (Or.inl hx)
 ```
 
-対の公理から一元集合の存在を証明できました。
+</details>
 
-## 6. 二つの集合の和：所属の順方向
+## 第6問　二つの集合の和：所属の順方向
 
-二つの集合の和：所属の順方向。どの仮定が必要かを確認しながら証明しましょう。
+A と B をまず一つの対にまとめてから、その元の中身を集めます。和集合と冪集合では、元を一段下りるのか、部分集合を一つの元と見るのかが違います。
+
+D は A または B です。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x S) : E x A ∨ E x B := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+対の和集合に入る元には、それを含む集合が対の中にあります。その集合は指定した二集合のいずれかなので、片方への所属が従います。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x S) : E x A ∨ E x B := by
@@ -122,11 +179,26 @@ example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z 
   exact hxD
 ```
 
-二つの集合の和：所属の順方向を証明できました。
+</details>
 
-## 7. 二つの集合の和：所属の逆方向
+## 第7問　二つの集合の和：所属の逆方向
 
-二つの集合の和：所属の逆方向。どの仮定が必要かを確認しながら証明しましょう。
+A と B をまず一つの対にまとめてから、その元の中身を集めます。和集合と冪集合では、元を一段下りるのか、部分集合を一つの元と見るのかが違います。
+
+和集合の所属を存在命題に帰着します。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x A ∨ E x B) : E x S := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+どちらか一方の集合に属すれば、その集合を対の中の証人として選べます。これで対の和集合への所属が得られます。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x A ∨ E x B) : E x S := by
@@ -138,11 +210,24 @@ example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z 
   exact (hC B).mpr (Or.inr rfl)
 ```
 
-二つの集合の和：所属の逆方向を証明できました。
+</details>
 
-## 8. 対と和集合の公理から二集合の和の存在
+## 第8問　対と和集合の公理から二集合の和の存在
 
 和集合公理は集合族に適用します。二集合の和を作るには、対の公理でまず集合族を作る必要があります。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hUnion : TextII.UnionAxiom E) (A B : U) : ∃ S : U, ∀ x : U, E x S ↔ E x A ∨ E x B := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+対の公理で二集合を一つにまとめ、和集合の公理でその元を集めます。所属条件を両向きに確認すると、求める二集合の和になります。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hUnion : TextII.UnionAxiom E) (A B : U) : ∃ S : U, ∀ x : U, E x S ↔ E x A ∨ E x B := by
@@ -157,11 +242,26 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hUnion 
   exact TextII.binaryUnionBackward E A B C S x hC hS hx
 ```
 
-対と和集合の公理から二集合の和の存在を証明できました。
+</details>
 
-## 9. 抽象的な部分集合の反射性
+## 第9問　抽象的な部分集合の反射性
 
-抽象的な部分集合の反射性。どの仮定が必要かを確認しながら証明しましょう。
+A と B をまず一つの対にまとめてから、その元の中身を集めます。和集合と冪集合では、元を一段下りるのか、部分集合を一つの元と見るのかが違います。
+
+ここで示すのは `TextII.ObjectSubset E A A` です。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (A : U) : TextII.ObjectSubset E A A := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+部分集合の定義で両側に同じ集合を置くと、任意の元について同じ所属命題からそれ自身を導くことになります。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A : U) : TextII.ObjectSubset E A A := by
@@ -169,11 +269,26 @@ example {U : Type*} (E : U → U → Prop) (A : U) : TextII.ObjectSubset E A A :
   exact hx
 ```
 
-抽象的な部分集合の反射性を証明できました。
+</details>
 
-## 10. 冪集合公理：集合自身は冪集合の元
+## 第10問　冪集合公理：集合自身は冪集合の元
 
-冪集合公理：集合自身は冪集合の元。どの仮定が必要かを確認しながら証明しましょう。
+A と B をまず一つの対にまとめてから、その元の中身を集めます。和集合と冪集合では、元を一段下りるのか、部分集合を一つの元と見るのかが違います。
+
+冪集合公理から P と所属条件を得ます。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hPower : TextII.PowerAxiom E) (A : U) : ∃ P : U, (∀ B : U, E B P ↔ TextII.ObjectSubset E B A) ∧ E A P := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+集合 A は自身の部分集合です。冪集合公理で得た対象の所属条件を A 自身に適用すれば、A がその元だと分かります。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hPower : TextII.PowerAxiom E) (A : U) : ∃ P : U, (∀ B : U, E B P ↔ TextII.ObjectSubset E B A) ∧ E A P := by
@@ -183,11 +298,24 @@ example {U : Type*} (E : U → U → Prop) (hPower : TextII.PowerAxiom E) (A : U
   exact TextII.objectSubsetRefl E A
 ```
 
-冪集合公理：集合自身は冪集合の元を証明できました。
+</details>
 
-## 11. 型付き集合における分出
+## 第11問　型付き集合における分出
 
 通常の Set α は述語であるため、部分集合を直接作れます。抽象的な所属関係では分出に相当する存在仮定が必要です。
+
+```lean
+example {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α, x ∈ B ↔ x ∈ A ∧ P x := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+Lean の型付き集合では、もとの集合への所属と述語を連言にした条件で、分出に対応する部分集合を指定できます。
+
+### Lean での証明
 
 ```lean
 example {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α, x ∈ B ↔ x ∈ A ∧ P x := by
@@ -196,11 +324,24 @@ example {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α
   rfl
 ```
 
-型付き集合における分出を証明できました。
+</details>
 
-## 12. 分出で作られた対象は出発点の部分集合
+## 第12問　分出で作られた対象は出発点の部分集合
 
 分出では出発点 A が不可欠です。SeparationFor は一つの述語に関する高階論理の教材用表現であり、一階の公理図式そのものではありません。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (P : U → Prop) (A : U) (hSep : TextII.SeparationFor E P) : ∃ B : U, TextII.ObjectSubset E B A ∧ (∀ x : U, E x B ↔ E x A ∧ P x) := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+分出の条件には出発点の集合への所属が含まれます。したがってどの述語で分出しても、得られる対象は元の集合の部分集合です。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (P : U → Prop) (A : U) (hSep : TextII.SeparationFor E P) : ∃ B : U, TextII.ObjectSubset E B A ∧ (∀ x : U, E x B ↔ E x A ∧ P x) := by
@@ -210,11 +351,24 @@ example {U : Type*} (E : U → U → Prop) (P : U → Prop) (A : U) (hSep : Text
   exact ((hB x).mp hx).1
 ```
 
-分出で作られた対象は出発点の部分集合を証明できました。
+</details>
 
-## 13. 演習23.1(1)：分出と無制限な内包の違い
+## 第13問　分出と無制限な内包の違い
 
-演習23.1(1)は説明問題です。分出は既存の集合 A の中から条件を満たす元を取り出します。無制限な内包は A を指定しません。
+この問題は説明問題です。分出は既存の集合 A の中から条件を満たす元を取り出します。無制限な内包は A を指定しません。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hSep : TextII.SeparationFor E (fun x => ¬ E x x)) (A : U) : ∃ R : U, TextII.ObjectSubset E R A ∧ ¬ E R A := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 紙の証明
+分出によって A の元のうち自分自身に属さないものを集めて R とする。出発点を A に限ったので R は A の部分集合である。もし R 自身も A の元なら自己所属がその否定と同値になり、矛盾する。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hSep : TextII.SeparationFor E (fun x => ¬ E x x)) (A : U) : ∃ R : U, TextII.ObjectSubset E R A ∧ ¬ E R A := by
@@ -223,33 +377,76 @@ example {U : Type*} (E : U → U → Prop) (hSep : TextII.SeparationFor E (fun x
   exact TextII.boundedRussellBoth E A R hR
 ```
 
-R の存在を否定したのではなく、R が A に属さないことを証明しました。これが分出と無制限な内包の違いです。
+</details>
 
-## 14. 演習23.1(2)-A：共通部分の存在
+## 第14問　共通部分の存在
 
 共通部分は A の中から B にも属する元を取り出した集合です。B は述語を指定するパラメータです。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ E x B := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 紙の証明
+A を分出の出発点とし、B に属するという条件で元を選ぶ。こうして得た C に x が属することは、x が A にも B にも属することと同値である。これが求める共通部分の条件である。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ E x B := by
   exact hSep A
 ```
 
-演習23.1(2)-A：共通部分の存在を証明できました。
+</details>
 
-## 15. 演習23.1(2)-B：差集合の存在
+## 第15問　差集合の存在
 
-演習23.1(2)-B：差集合の存在。どの仮定が必要かを確認しながら証明しましょう。
+分出では、出発点 A の元のうち条件を満たすものだけを残せます。どの集合を出発点にし、残したい元をどう選ぶか考えましょう。
+
+最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => ¬ E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ ¬ E x B := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 紙の証明
+A の中から B に属さない元を分出する。分出した集合に属するには、A の元であることと B の元でないことの両方が必要十分であり、これは差集合の所属条件に一致する。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => ¬ E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ ¬ E x B := by
   exact hSep A
 ```
 
-演習23.1(2)-B：差集合の存在を証明できました。
+</details>
 
-## 16. 分出から空集合の存在
+## 第16問　分出から空集合の存在
 
-分出から空集合の存在。どの仮定が必要かを確認しながら証明しましょう。
+分出では、出発点 A の元のうち条件を満たすものだけを残せます。どの集合を出発点にし、残したい元をどう選ぶか考えましょう。
+
+x が自分と異なるという条件で分出します。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+出発点の集合から x ≠ x を満たす元だけを分出します。どの元も自分自身に等しいので、できた集合には元がありません。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
@@ -260,11 +457,26 @@ example {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFor 
   exact hn rfl
 ```
 
-分出から空集合の存在を証明できました。
+</details>
 
-## 17. 置換の準備：恒等対応の一意存在
+## 第17問　置換の準備：恒等対応の一意存在
 
-置換の準備：恒等対応の一意存在。どの仮定が必要かを確認しながら証明しましょう。
+入力ごとに値がただ一つ決まる関係を考えます。置換は、ある集合の元に対応する値全体が再び集合になるという原理です。
+
+最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
+
+```lean
+example {U : Type*} (x : U) : ∃! y : U, y = x := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+x に対し y = x という条件を課すと、x 自身が答えであり、ほかの候補も x に等しくなります。これで存在と一意性がそろいます。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (x : U) : ∃! y : U, y = x := by
@@ -273,11 +485,26 @@ example {U : Type*} (x : U) : ∃! y : U, y = x := by
   exact hy
 ```
 
-置換の準備：恒等対応の一意存在を証明できました。
+</details>
 
-## 18. 置換の準備：各入力で一意に定まる
+## 第18問　置換の準備：各入力で一意に定まる
 
-置換の準備：各入力で一意に定まる。どの仮定が必要かを確認しながら証明しましょう。
+入力ごとに値がただ一つ決まる関係を考えます。置換は、ある集合の元に対応する値全体が再び集合になるという原理です。
+
+ここで示すのは `∀ (x : U), E x A → ∃! y, y = x` です。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y : U, y = x := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+任意の入力に対して恒等対応の出力は一つに決まります。したがって A の各元に制限しても、置換に必要な条件を満たします。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y : U, y = x := by
@@ -285,11 +512,24 @@ example {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y
   exact TextII.identityUnique x
 ```
 
-置換の準備：各入力で一意に定まるを証明できました。
+</details>
 
-## 19. 置換公理図式：恒等対応の値全体
+## 第19問　置換公理図式：恒等対応の値全体
 
 置換は入力ごとに一意な出力を集める原理です。異なる入力が同じ出力を取っても構いません。恒等対応は置換の仮定の使い方を学ぶための例です。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hRep : TextII.ReplacementFor E (fun x y => y = x)) (A : U) : ∃ B : U, ∀ y : U, E y B ↔ E y A := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+A の各元を自分自身に対応させると、出力全体の所属条件は A への所属と同値です。置換が保証する集合の中身を具体的に読めました。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hRep : TextII.ReplacementFor E (fun x y => y = x)) (A : U) : ∃ B : U, ∀ y : U, E y B ↔ E y A := by
@@ -306,11 +546,24 @@ example {U : Type*} (E : U → U → Prop) (hRep : TextII.ReplacementFor E (fun 
   exact (hB y).mpr ⟨y, hy, rfl⟩
 ```
 
-置換公理図式：恒等対応の値全体を証明できました。
+</details>
 
-## 20. 通常のLeanでの像の存在
+## 第20問　通常のLeanでの像の存在
 
 終域の型 β が既にあるため、通常の Lean の像は直接作れます。これは ZFC の置換公理図式そのものを証明したものではありません。
+
+```lean
+example {α β : Type*} (A : Set α) (f : α → β) : ∃ B : Set β, ∀ y : β, y ∈ B ↔ ∃ x ∈ A, f x = y := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+型付き集合で像を作るには、もとの集合にその値の原像があることを所属条件にします。これが写像の出力全体を集める操作です。
+
+### Lean での証明
 
 ```lean
 example {α β : Type*} (A : Set α) (f : α → β) : ∃ B : Set β, ∀ y : β, y ∈ B ↔ ∃ x ∈ A, f x = y := by
@@ -319,11 +572,26 @@ example {α β : Type*} (A : Set α) (f : α → β) : ∃ B : Set β, ∀ y : �
   rfl
 ```
 
-通常のLeanでの像の存在を証明できました。
+</details>
 
-## 21. 集合論的後者：元の集合自身が属する
+## 第21問　集合論的後者：元の集合自身が属する
 
-集合論的後者：元の集合自身が属する。どの仮定が必要かを確認しながら証明しましょう。
+空集合を含み、A を含めばその後者 A ∪ {A} も含む集合を考えます。無限公理が与える対象と、そこから分出する対象を区別します。
+
+後者の所属条件の逆方向を使います。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (x s : U) (hs : TextII.SuccessorSpec E x s) : E x s := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+集合 x の後者は x の元に加えて x 自身を元として持ちます。x が空でも、この新たな一元の所属は必ず成立します。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (x s : U) (hs : TextII.SuccessorSpec E x s) : E x s := by
@@ -332,11 +600,24 @@ example {U : Type*} (E : U → U → Prop) (x s : U) (hs : TextII.SuccessorSpec 
   rfl
 ```
 
-集合論的後者：元の集合自身が属するを証明できました。
+</details>
 
-## 22. 無限公理から空集合の存在
+## 第22問　無限公理から空集合の存在
 
 この定式化の無限公理は空集合の存在を内部に含みます。I が自然数全体そのものだとは主張していません。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ e : U, TextII.EmptySpec E e := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+ここでの無限公理は、帰納的な集合とその中の空集合の存在を一緒に保証します。そのうち空集合に関する部分を使いました。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ e : U, TextII.EmptySpec E e := by
@@ -344,11 +625,26 @@ example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃
   exact ⟨e, he⟩
 ```
 
-無限公理から空集合の存在を証明できました。
+</details>
 
-## 23. 無限公理：後者について閉じていること
+## 第23問　無限公理：後者について閉じていること
 
-無限公理：後者について閉じていること。どの仮定が必要かを確認しながら証明しましょう。
+空集合を含み、A を含めばその後者 A ∪ {A} も含む集合を考えます。無限公理が与える対象と、そこから分出する対象を区別します。
+
+空集合 e に後者の存在条件を適用します。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ I e s : U, TextII.EmptySpec E e ∧ E e I ∧ E s I ∧ TextII.SuccessorSpec E e s := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+帰納的な集合には空集合があり、各元の後者も入ります。空集合にこの閉性を一度適用すれば、最初の後者まで取り出せます。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ I e s : U, TextII.EmptySpec E e ∧ E e I ∧ E s I ∧ TextII.SuccessorSpec E e s := by
@@ -357,11 +653,24 @@ example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃
   exact ⟨I, e, s, he, heI, hsI, hs⟩
 ```
 
-無限公理：後者について閉じていることを証明できました。
+</details>
 
-## 24. 無限と分出から空集合を得る
+## 第24問　無限と分出から空集合を得る
 
-この無限公理の表現では分出を使わなくても空集合の存在が得られます。ここでは教科書の別の構成経路を確認します。
+この無限公理の表現では分出を使わなくても空集合の存在が得られます。ここでは別の構成経路を確認します。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+無限公理から分出の出発点になる集合を得ます。そこで決して真にならない条件を使えば、分出を通じても空集合を作れます。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
@@ -369,11 +678,26 @@ example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) (hSep
   exact TextII.emptyExistsFromSeparation E I hSep
 ```
 
-無限と分出から空集合を得るを証明できました。
+</details>
 
-## 25. 補充演習：空集合の一意存在
+## 第25問　補充演習：空集合の一意存在
 
-補充演習：空集合の一意存在。どの仮定が必要かを確認しながら証明しましょう。
+空集合を含み、A を含めばその後者 A ∪ {A} も含む集合を考えます。無限公理が与える対象と、そこから分出する対象を区別します。
+
+最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃! e : U, TextII.EmptySpec E e := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 紙の証明
+無限公理から集合を一つ取り、その中で x ≠ x を満たすものを分出する。該当する元はないので空集合が得られる。別の空集合があっても所属条件は同じだから、外延性によって一致する。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃! e : U, TextII.EmptySpec E e := by
@@ -383,22 +707,48 @@ example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (hInf :
   exact TextII.emptyUnique E hExt b e hb he
 ```
 
-補充演習：空集合の一意存在を証明できました。
+</details>
 
-## 26. 正則性公理：共通の元を持たない元
+## 第26問　正則性公理：共通の元を持たない元
 
 正則性は非空の A のすべての元についてではなく、A と共通の元を持たない元が少なくとも一つ存在するという条件です。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) : ∃ x : U, E x A ∧ ∀ y : U, E y x → ¬ E y A := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+正則性公理により、空でない A の中に A と元を共有しない x が取れます。x に属する対象を一つ取っても、それは A の外にあります。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) : ∃ x : U, E x A ∧ ∀ y : U, E y x → ¬ E y A := by
   exact hFound A hA
 ```
 
-正則性公理：共通の元を持たない元を証明できました。
+</details>
 
-## 27. 対と正則性から自己所属の不存在
+## 第27問　対と正則性から自己所属の不存在
 
 Russell の逆理には正則性は不要でした。今回は一般の自己所属の不存在を対と正則性の仮定から証明します。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x : U) : ¬ E x x := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+一点集合 {x} に正則性を使います。x が自分に属すれば、x と {x} は共通の元 x を持ってしまい、正則性に反します。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x : U) : ¬ E x x := by
@@ -407,15 +757,28 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound 
   have hxC : E x C := (hC x).mpr rfl
   rcases hFound C ⟨x, hxC⟩ with ⟨z, hzC, hz⟩
   have hzx : z = x := (hC z).mp hzC
-  subst z
+  rw [hzx] at hz
   exact hz x hxx hxC
 ```
 
-対と正則性から自己所属の不存在を証明できました。
+</details>
 
-## 28. 演習23.1(3)：二つの集合の所属循環は存在しない
+## 第28問　二つの集合の所属循環は存在しない
 
 正則性を二元集合 C に適用して、どちらの元も C と交わってしまうことから矛盾を導きます。x と y が異なるという仮定は不要です。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x y : U) : ¬ (E x y ∧ E y x) := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 紙の証明
+x と y が互いに相手に属すと仮定し、対の公理でこの二つからなる集合 C を作る。C のどちらの元も、相手を C と共有する。これは C と元を共有しない元を要求する正則性公理に反する。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x y : U) : ¬ (E x y ∧ E y x) := by
@@ -426,17 +789,32 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound 
   have hyC : E y C := (hC y).mpr (Or.inr rfl)
   rcases hFound C ⟨x, hxC⟩ with ⟨z, hzC, hz⟩
   rcases (hC z).mp hzC with hzx | hzy
-  subst z
+  rw [hzx] at hz
   exact hz y hyx hyC
-  subst z
+  rw [hzy] at hz
   exact hz x hxy hxC
 ```
 
-演習23.1(3)：二つの集合の所属循環は存在しないを証明できました。
+</details>
 
-## 29. 二元循環を持つ対象の不存在
+## 第29問　二元循環を持つ対象の不存在
 
-二元循環を持つ対象の不存在。どの仮定が必要かを確認しながら証明しましょう。
+正則性公理によれば、空でない集合 C には、C と元を一つも共有しない元があります。所属をたどって元の場所に戻れるとしたら、この性質と両立するでしょうか。
+
+否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : ¬ ∃ x y : U, E x y ∧ E y x := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+x と y が互いに属し合うと、対 {x, y} のどちらを選んでもその中に対の元が見つかります。正則性が求める元を選べないので矛盾です。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : ¬ ∃ x y : U, E x y ∧ E y x := by
@@ -445,11 +823,24 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound 
   exact TextII.noTwoCycle E hPair hFound x y hxy
 ```
 
-二元循環を持つ対象の不存在を証明できました。
+</details>
 
-## 30. 正則性：すべての元に内部の先行元があることは不可能
+## 第30問　正則性：すべての元に内部の先行元があることは不可能
 
 有限の循環を一つの集合にまとめられれば、どの元にもその集合内の先行元が存在します。この一般的な矛盾の形を証明します。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) (hPred : ∀ x : U, E x A → ∃ y : U, E y A ∧ E y x) : False := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+A のどの元にも A 内の先行元があるとすると、正則性で選んだ A と元を共有しない対象にも共通の元ができてしまいます。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) (hPred : ∀ x : U, E x A → ∃ y : U, E y A ∧ E y x) : False := by
@@ -458,11 +849,26 @@ example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (
   exact hx y hyx hyA
 ```
 
-正則性：すべての元に内部の先行元があることは不可能を証明できました。
+</details>
 
-## 31. 無限降下：列の値全体の内部に先行元が存在する
+## 第31問　無限降下：列の値全体の内部に先行元が存在する
 
-無限降下：列の値全体の内部に先行元が存在する。どの仮定が必要かを確認しながら証明しましょう。
+正則性公理によれば、空でない集合 C には、C と元を一つも共有しない元があります。所属をたどって元の場所に戻れるとしたら、この性質と両立するでしょうか。
+
+x が列の第 n 項に等しいことを得ます。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (X : U) (hX : ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : ∀ x : U, E x X → ∃ y : U, E y X ∧ E y x := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+列の値 x を第 n 項と書けば、次の項は x に属し、同時に列の値全体の中にもあります。したがってどの項にも内部の先行元があります。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (X : U) (hX : ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : ∀ x : U, E x X → ∃ y : U, E y X ∧ E y x := by
@@ -474,11 +880,24 @@ example {U : Type*} (E : U → U → Prop) (s : ℕ → U) (hStep : ∀ n : ℕ,
   exact hStep n
 ```
 
-無限降下：列の値全体の内部に先行元が存在するを証明できました。
+</details>
 
-## 32. 発展：値全体の存在を仮定した無限降下の排除
+## 第32問　発展：値全体の存在を仮定した無限降下の排除
 
 抽象的な E では、関数 s を与えただけで値全体が対象 X になるとは限りません。ここでは hRange を別途仮定し、置換から導出したとは主張しません。
+
+```lean
+example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (hRange : ∃ X : U, ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : False := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+列の値全体を集合にできれば、それは初項を含む非空集合です。どの項にも内部の先行元があるという性質は正則性と両立しません。
+
+### Lean での証明
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (hRange : ∃ X : U, ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : False := by
@@ -488,11 +907,24 @@ example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (
   exact TextII.foundationNoInternalPred E hFound X ⟨s 0, hs0⟩ hp
 ```
 
-発展：値全体の存在を仮定した無限降下の排除を証明できました。
+</details>
 
-## 33. 選択の原理：非空型から定数関数を作る
+## 第33問　選択の原理：非空型から定数関数を作る
 
 chooseOne h は Classical.choice h を包んだ学習用の定義です。今回は β から選んだ元をすべての入力に返す定数関数を構成します。この単純な非空性の命題は存在の分解によっても証明できます。次問では添字ごとに異なる型から同時に選びます。
+
+```lean
+example {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+終域に元が一つあれば、どの入力にもその同じ元を返す定数関数が作れます。入力ごとに別の選択をする必要はありません。
+
+### Lean での証明
 
 ```lean
 example {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
@@ -501,11 +933,24 @@ example {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
   exact TextII.chooseOne h
 ```
 
-選んだ一つの値を返す関数が作れました。新しい公理は宣言していません。
+</details>
 
-## 34. 選択の原理：非空型の族から同時に選ぶ
+## 第34問　選択の原理：非空型の族から同時に選ぶ
 
 添字ごとに型 B i が変わることを許した関数を作ります。chooseOne は Lean 自身の Classical.choice を使用します。ZFC の選択公理を直接証明したわけではありません。
+
+```lean
+example {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : Nonempty ((i : ι) → B i) := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+添字によって選ぶ値の型が異なっても、各型が非空なら一つずつ選んで依存関数にまとめられます。これが同時選択の形です。
+
+### Lean での証明
 
 ```lean
 example {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : Nonempty ((i : ι) → B i) := by
@@ -514,11 +959,26 @@ example {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : Nonempty (
   exact TextII.chooseOne (h i)
 ```
 
-選択の原理：非空型の族から同時に選ぶを証明できました。
+</details>
 
-## 35. 明示的な規則による選択
+## 第35問　明示的な規則による選択
 
-明示的な規則による選択。どの仮定が必要かを確認しながら証明しましょう。
+各添字に対して候補があることと、すべての添字に一斉に値を割り当てる一つの関数があることを、量化の順番で区別します。
+
+最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
+
+```lean
+example : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
+  -- ここから証明
+```
+
+<details>
+<summary>解説と模範解答を開く</summary>
+
+### 証明を振り返る
+n と n + 1 のどちらかを選ぶには、すべての n で n 自身を返せば十分です。この場合は選択関数を式で直接指定できます。
+
+### Lean での証明
 
 ```lean
 example : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
@@ -527,5 +987,4 @@ example : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
   exact Or.inl rfl
 ```
 
-明示的な規則がある場合、今回の証明に選択の原理は不要です。次章では選択公理の役割をさらに学びます。
-
+</details>

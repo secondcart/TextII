@@ -11,7 +11,7 @@ abbrev IntPair := ℕ × ℕ
 
 def intRel (p q : IntPair) : Prop := p.1 + q.2 = p.2 + q.1
 
-theorem intRel_iff (p q : IntPair) : intRel p q ↔ p.1 + q.2 = p.2 + q.1 := Iff.rfl
+theorem intRel_iff {p q : IntPair} : intRel p q ↔ p.1 + q.2 = p.2 + q.1 := Iff.rfl
 
 theorem intPairExample : TextII.intRel (3, 1) (5, 3) := by
   rw [TextII.intRel_iff]
@@ -52,15 +52,15 @@ theorem intExampleOne : TextII.mkInt (3, 1) = TextII.mkInt (5, 3) := by
 
 theorem intExampleTwo : TextII.mkInt (0, 3) = TextII.mkInt (2, 5) := by
   apply TextII.intMkEqOfRel
-  change 0 + 5 = 3 + 2
+  rw [TextII.intRel_iff]
   norm_num
 
 def intAddPair (p q : IntPair) : IntPair := (p.1 + q.1, p.2 + q.2)
 
 theorem intAddRespect (p q p' q' : TextII.IntPair) (hp : TextII.intRel p p') (hq : TextII.intRel q q') : TextII.intRel (TextII.intAddPair p q) (TextII.intAddPair p' q') := by
-  change p.1 + p'.2 = p.2 + p'.1 at hp
-  change q.1 + q'.2 = q.2 + q'.1 at hq
-  change (p.1 + q.1) + (p'.2 + q'.2) = (p.2 + q.2) + (p'.1 + q'.1)
+  rw [TextII.intRel_iff] at hp
+  rw [TextII.intRel_iff] at hq
+  simp only [TextII.intRel_iff, TextII.intAddPair]
   omega
 
 def intAdd (x y : MyInt) : MyInt :=
@@ -73,23 +73,28 @@ theorem intAddMk : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = T
 theorem intAddFive : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkInt (5, 0) := by
   rw [TextII.intAddMk]
   apply TextII.intMkEqOfRel
-  change 7 + 0 = 2 + 5
+  rw [TextII.intRel_iff]
   norm_num
 
 def intMulPair (p q : IntPair) : IntPair := (p.1 * q.1 + p.2 * q.2, p.1 * q.2 + p.2 * q.1)
 
+theorem intMul_balance (p p' q : IntPair) :
+    intRel (intMulPair p q) (intMulPair p' q) ↔
+      (p.1 + p'.2) * q.1 + (p.2 + p'.1) * q.2 =
+      (p.2 + p'.1) * q.1 + (p.1 + p'.2) * q.2 := by
+  simp only [intRel_iff, intMulPair]
+  ring_nf
+
 theorem intMulLeft (p p' q : TextII.IntPair) (h : TextII.intRel p p') : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q) := by
-  change p.1 + p'.2 = p.2 + p'.1 at h
-  change (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2)
-  have hl : (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 + p'.2) * q.1 + (p.2 + p'.1) * q.2 := by ring
-  have hr : (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2) = (p.2 + p'.1) * q.1 + (p.1 + p'.2) * q.2 := by ring
-  rw [hl, hr, h]
+  rw [TextII.intRel_iff] at h
+  rw [TextII.intMul_balance]
+  rw [h]
 
 theorem intMulPairComm (p q : TextII.IntPair) : TextII.intMulPair p q = TextII.intMulPair q p := by
   apply Prod.ext
-  change p.1 * q.1 + p.2 * q.2 = q.1 * p.1 + q.2 * p.2
+  simp only [TextII.intMulPair]
   ring
-  change p.1 * q.2 + p.2 * q.1 = q.1 * p.2 + q.2 * p.1
+  simp only [TextII.intMulPair]
   ring
 
 theorem intMulRespect (p q p' q' : TextII.IntPair) (hp : TextII.intRel p p') (hq : TextII.intRel q q') : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q') := by
@@ -106,8 +111,8 @@ theorem intMulMk : TextII.intMul (TextII.mkInt (3, 1)) (TextII.mkInt (0, 3)) = T
   rfl
 
 theorem intNegRespect (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.intRel (p.2, p.1) (q.2, q.1) := by
-  change p.1 + q.2 = p.2 + q.1 at h
-  change p.2 + q.1 = p.1 + q.2
+  rw [TextII.intRel_iff] at h
+  rw [TextII.intRel_iff]
   exact h.symm
 
 def intNeg (x : MyInt) : MyInt := Quotient.liftOn x
@@ -125,19 +130,21 @@ theorem fracDen (p : TextII.RatPair) : p.2.val ≠ 0 := by
 
 def ratRel (p q : RatPair) : Prop := p.1 * q.2.val = p.2.val * q.1
 
+theorem ratRel_iff {p q : RatPair} : ratRel p q ↔ p.1 * q.2.val = p.2.val * q.1 := Iff.rfl
+
 theorem ratRelRefl (p : TextII.RatPair) : TextII.ratRel p p := by
-  change p.1 * p.2.val = p.2.val * p.1
+  rw [TextII.ratRel_iff]
   ring
 
 theorem ratRelSymm (p q : TextII.RatPair) (h : TextII.ratRel p q) : TextII.ratRel q p := by
-  change p.1 * q.2.val = p.2.val * q.1 at h
-  change q.1 * p.2.val = q.2.val * p.1
+  rw [TextII.ratRel_iff] at h
+  rw [TextII.ratRel_iff]
   linear_combination -h
 
 theorem ratRelTrans (p q r : TextII.RatPair) (hp : TextII.ratRel p q) (hq : TextII.ratRel q r) : TextII.ratRel p r := by
-  change p.1 * q.2.val = p.2.val * q.1 at hp
-  change q.1 * r.2.val = q.2.val * r.1 at hq
-  change p.1 * r.2.val = p.2.val * r.1
+  rw [TextII.ratRel_iff] at hp
+  rw [TextII.ratRel_iff] at hq
+  rw [TextII.ratRel_iff]
   apply mul_right_cancel₀ q.2.property
   linear_combination r.2.val * hp + p.2.val * hq
 
@@ -177,13 +184,13 @@ def ratMulPair (p q : RatPair) : RatPair :=
   (p.1 * q.1, ⟨p.2.val * q.2.val, mul_ne_zero p.2.property q.2.property⟩)
 
 theorem ratAddLeft (p p' q : TextII.RatPair) (hp : TextII.ratRel p p') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q) := by
-  change p.1 * p'.2.val = p.2.val * p'.1 at hp
-  change (p.1 * q.2.val + p.2.val * q.1) * (p'.2.val * q.2.val) = (p.2.val * q.2.val) * (p'.1 * q.2.val + p'.2.val * q.1)
+  rw [TextII.ratRel_iff] at hp
+  simp only [TextII.ratRel_iff, TextII.ratAddPair]
   linear_combination (q.2.val ^ 2) * hp
 
 theorem ratAddRight (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p q') := by
-  change q.1 * q'.2.val = q.2.val * q'.1 at hq
-  change (p.1 * q.2.val + p.2.val * q.1) * (p.2.val * q'.2.val) = (p.2.val * q.2.val) * (p.1 * q'.2.val + p.2.val * q'.1)
+  rw [TextII.ratRel_iff] at hq
+  simp only [TextII.ratRel_iff, TextII.ratAddPair]
   linear_combination (p.2.val ^ 2) * hq
 
 theorem ratAddRespect (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q') := by
@@ -192,13 +199,13 @@ theorem ratAddRespect (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq
   exact TextII.ratAddRight p' q q' hq
 
 theorem ratMulLeft (p p' q : TextII.RatPair) (hp : TextII.ratRel p p') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p' q) := by
-  change p.1 * p'.2.val = p.2.val * p'.1 at hp
-  change (p.1 * q.1) * (p'.2.val * q.2.val) = (p.2.val * q.2.val) * (p'.1 * q.1)
+  rw [TextII.ratRel_iff] at hp
+  simp only [TextII.ratRel_iff, TextII.ratMulPair]
   linear_combination (q.1 * q.2.val) * hp
 
 theorem ratMulRight (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p q') := by
-  change q.1 * q'.2.val = q.2.val * q'.1 at hq
-  change (p.1 * q.1) * (p.2.val * q'.2.val) = (p.2.val * q.2.val) * (p.1 * q'.1)
+  rw [TextII.ratRel_iff] at hq
+  simp only [TextII.ratRel_iff, TextII.ratMulPair]
   linear_combination (p.1 * p.2.val) * hq
 
 theorem ratMulRespect (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p' q') := by
@@ -232,7 +239,6 @@ theorem constCauchy (a : ℚ) : TextII.RatCauchy (fun _ => a) := by
   intro ε hε
   refine ⟨0, ?_⟩
   intro m n hm hn
-  change |a - a| < ε
   simp only [sub_self, abs_zero]
   exact hε
 
@@ -332,7 +338,6 @@ theorem constNotRel (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.const
   have hp : 0 < |q - r| := abs_pos.mpr hd
   rcases h |q - r| hp with ⟨N, hN⟩
   have he := hN N (le_refl N)
-  change |q - r| < |q - r| at he
   exact (lt_irrefl _) he
 
 def IsCut (A : Set ℚ) : Prop := A.Nonempty ∧ (∃ x : ℚ, x ∉ A) ∧
@@ -347,13 +352,10 @@ theorem rationalCutNonempty (r : ℚ) : (TextII.rationalCut r).Nonempty := by
 
 theorem rationalCutProper (r : ℚ) : ∃ x : ℚ, x ∉ TextII.rationalCut r := by
   refine ⟨r, ?_⟩
-  change ¬ r < r
   exact lt_irrefl r
 
 theorem rationalCutDownward (r : ℚ) : ∀ x ∈ TextII.rationalCut r, ∀ y : ℚ, y < x → y ∈ TextII.rationalCut r := by
   intro x hx y hy
-  change x < r at hx
-  change y < r
   exact lt_trans hy hx
 
 theorem rationalCutLarger (r : ℚ) : ∀ x ∈ TextII.rationalCut r, ∃ y ∈ TextII.rationalCut r, x < y := by
@@ -365,7 +367,11 @@ theorem rationalCutLarger (r : ℚ) : ∀ x ∈ TextII.rationalCut r, ∃ y ∈ 
   linarith
 
 theorem rationalCutIsCut (r : ℚ) : TextII.IsCut (TextII.rationalCut r) := by
-  exact ⟨TextII.rationalCutNonempty r, TextII.rationalCutProper r, TextII.rationalCutDownward r, TextII.rationalCutLarger r⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  exact TextII.rationalCutNonempty r
+  exact TextII.rationalCutProper r
+  exact TextII.rationalCutDownward r
+  exact TextII.rationalCutLarger r
 
 theorem cutTwoLarger : ∀ x ∈ TextII.rationalCut 2, ∃ y ∈ TextII.rationalCut 2, x < y := by
   exact TextII.rationalCutLarger 2
@@ -374,26 +380,27 @@ theorem closedRayNotCut (r : ℚ) : ¬ TextII.IsCut {q : ℚ | q ≤ r} := by
   intro h
   have hr : r ∈ ({q : ℚ | q ≤ r} : Set ℚ) := le_refl r
   rcases h.2.2.2 r hr with ⟨y, hy, hlt⟩
-  change y ≤ r at hy
   exact (not_lt_of_ge hy) hlt
 
 def sqrtCut : Set ℚ := {q | q ≤ 0 ∨ q ^ 2 < 2}
 
+theorem mem_sqrtCut {x : ℚ} : x ∈ sqrtCut ↔ x ≤ 0 ∨ x ^ 2 < 2 := Iff.rfl
+
 theorem sqrtCutNonempty : TextII.sqrtCut.Nonempty := by
   refine ⟨0, ?_⟩
-  change (0 : ℚ) ≤ 0 ∨ (0 : ℚ) ^ 2 < 2
+  rw [TextII.mem_sqrtCut]
   left
   exact le_refl 0
 
 theorem sqrtCutProper : ∃ x : ℚ, x ∉ TextII.sqrtCut := by
   refine ⟨2, ?_⟩
-  change ¬ ((2 : ℚ) ≤ 0 ∨ (2 : ℚ) ^ 2 < 2)
+  rw [TextII.mem_sqrtCut]
   norm_num
 
 theorem sqrtCutDownward : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCut := by
   intro x hx y hy
-  change x ≤ 0 ∨ x ^ 2 < 2 at hx
-  change y ≤ 0 ∨ y ^ 2 < 2
+  rw [TextII.mem_sqrtCut] at hx
+  rw [TextII.mem_sqrtCut]
   by_cases h : y ≤ 0
   exact Or.inl h
   right
@@ -425,25 +432,29 @@ theorem sqrtStepBelow (q : ℚ) (h : 0 < q) (hs : q ^ 2 < 2) : (TextII.sqrtStep 
 
 theorem sqrtCutLarger : ∀ q ∈ TextII.sqrtCut, ∃ r ∈ TextII.sqrtCut, q < r := by
   intro q hq
-  change q ≤ 0 ∨ q ^ 2 < 2 at hq
+  rw [TextII.mem_sqrtCut] at hq
   by_cases h : q ≤ 0
   refine ⟨1, ?_, ?_⟩
-  change (1 : ℚ) ≤ 0 ∨ (1 : ℚ) ^ 2 < 2
+  rw [TextII.mem_sqrtCut]
   norm_num
   linarith
   have hp : 0 < q := lt_of_not_ge h
   have hs := hq.resolve_left h
   refine ⟨TextII.sqrtStep q, ?_, ?_⟩
-  change TextII.sqrtStep q ≤ 0 ∨ (TextII.sqrtStep q) ^ 2 < 2
+  rw [TextII.mem_sqrtCut]
   exact Or.inr (TextII.sqrtStepBelow q hp hs)
   exact TextII.sqrtStepLarger q hp hs
 
 theorem sqrtCutIsCut : TextII.IsCut TextII.sqrtCut := by
-  exact ⟨TextII.sqrtCutNonempty, TextII.sqrtCutProper, TextII.sqrtCutDownward, TextII.sqrtCutLarger⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  exact TextII.sqrtCutNonempty
+  exact TextII.sqrtCutProper
+  exact TextII.sqrtCutDownward
+  exact TextII.sqrtCutLarger
 
 theorem sqrtCutUpper (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : ∀ x ∈ TextII.sqrtCut, x ≤ s := by
   intro x hx
-  change x ≤ 0 ∨ x ^ 2 < 2 at hx
+  rw [TextII.mem_sqrtCut] at hx
   rcases hx with h | h
   linarith
   by_contra hn
@@ -484,7 +495,7 @@ def intToMyRat (a : ℤ) : MyRat := mkRat (frac a 1 (by norm_num))
 
 theorem intToMyRatInj : Function.Injective TextII.intToMyRat := by
   intro a b h
-  change TextII.mkRat (TextII.frac a 1 (by norm_num)) = TextII.mkRat (TextII.frac b 1 (by norm_num)) at h
+  unfold TextII.intToMyRat at h
   have hr : TextII.ratRel (TextII.frac a 1 (by norm_num)) (TextII.frac b 1 (by norm_num)) := Quotient.exact h
   change a * 1 = 1 * b at hr
   simp only [mul_one, one_mul] at hr
@@ -594,9 +605,9 @@ TheoremDoc TextII.intRelTrans as "TextII.intRelTrans"
 TheoremDoc TextII.intMkEqOfRel as "TextII.intMkEqOfRel"
 /-- 商型の等号から同値関係。 -/
 TheoremDoc TextII.intRelOfMkEq as "TextII.intRelOfMkEq"
-/-- 演習26.3(1)-A：整数2の二つの表現。 -/
+/-- 整数2の二つの表現。 -/
 TheoremDoc TextII.intExampleOne as "TextII.intExampleOne"
-/-- 演習26.3(1)-B：整数−3の二つの表現。 -/
+/-- 整数−3の二つの表現。 -/
 TheoremDoc TextII.intExampleTwo as "TextII.intExampleTwo"
 /-- 整数加法は代表元によらない。 -/
 TheoremDoc TextII.intAddRespect as "TextII.intAddRespect"
@@ -604,11 +615,11 @@ TheoremDoc TextII.intAddRespect as "TextII.intAddRespect"
 TheoremDoc TextII.intAddMk as "TextII.intAddMk"
 /-- 加法の結果を整数5として表す。 -/
 TheoremDoc TextII.intAddFive as "TextII.intAddFive"
-/-- 演習26.3(2)-A：第一代表元の取り替え。 -/
+/-- 第一代表元の取り替え。 -/
 TheoremDoc TextII.intMulLeft as "TextII.intMulLeft"
 /-- 代表元の乗法は可換。 -/
 TheoremDoc TextII.intMulPairComm as "TextII.intMulPairComm"
-/-- 演習26.3(2)-B：両方の代表元を取り替える。 -/
+/-- 両方の代表元を取り替える。 -/
 TheoremDoc TextII.intMulRespect as "TextII.intMulRespect"
 /-- 商型上の乗法の計算。 -/
 TheoremDoc TextII.intMulMk as "TextII.intMulMk"
@@ -624,13 +635,13 @@ TheoremDoc TextII.ratRelRefl as "TextII.ratRelRefl"
 TheoremDoc TextII.ratRelSymm as "TextII.ratRelSymm"
 /-- 有理数の関係：非零分母による消去。 -/
 TheoremDoc TextII.ratRelTrans as "TextII.ratRelTrans"
-/-- 演習26.3(3)-A：1/2と2/4の一致。 -/
+/-- 1/2と2/4の一致。 -/
 TheoremDoc TextII.halfEq as "TextII.halfEq"
 /-- 反例の準備：第一の関係。 -/
 TheoremDoc TextII.rawRatFirst as "TextII.rawRatFirst"
 /-- 反例の準備：第二の関係。 -/
 TheoremDoc TextII.rawRatSecond as "TextII.rawRatSecond"
-/-- 演習26.3(3)-B：分母零を許すと推移性が壊れる。 -/
+/-- 分母零を許すと推移性が壊れる。 -/
 TheoremDoc TextII.rawRatNotTrans as "TextII.rawRatNotTrans"
 /-- 発展：有理数の加法と第一代表元。 -/
 TheoremDoc TextII.ratAddLeft as "TextII.ratAddLeft"
@@ -662,13 +673,13 @@ TheoremDoc TextII.seqRelTrans as "TextII.seqRelTrans"
 TheoremDoc TextII.seqMkEq as "TextII.seqMkEq"
 /-- 逆数は任意の正の誤差より小さくなる。 -/
 TheoremDoc TextII.recipSmall as "TextII.recipSmall"
-/-- 例26.1：1に近づく列はCauchy列。 -/
+/-- 1に近づく列はCauchy列。 -/
 TheoremDoc TextII.nearOneCauchy as "TextII.nearOneCauchy"
-/-- 例26.1：定数列1と近似列は同値。 -/
+/-- 定数列1と近似列は同値。 -/
 TheoremDoc TextII.nearOneRel as "TextII.nearOneRel"
 /-- 異なるCauchy列が同じ実数を表す。 -/
 TheoremDoc TextII.nearOneSame as "TextII.nearOneSame"
-/-- 演習26.3(4)：異なる定数列は同値でない。 -/
+/-- 異なる定数列は同値でない。 -/
 TheoremDoc TextII.constNotRel as "TextII.constNotRel"
 /-- 有理数の切断：非空。 -/
 TheoremDoc TextII.rationalCutNonempty as "TextII.rationalCutNonempty"
@@ -678,17 +689,17 @@ TheoremDoc TextII.rationalCutProper as "TextII.rationalCutProper"
 TheoremDoc TextII.rationalCutDownward as "TextII.rationalCutDownward"
 /-- 有理数の切断：さらに大きい元。 -/
 TheoremDoc TextII.rationalCutLarger as "TextII.rationalCutLarger"
-/-- 例26.2：四条件を組み合わせる。 -/
+/-- 四条件を組み合わせる。 -/
 TheoremDoc TextII.rationalCutIsCut as "TextII.rationalCutIsCut"
-/-- 演習26.3(5)-A：2未満の集合に最大元がない。 -/
+/-- 2未満の集合に最大元がない。 -/
 TheoremDoc TextII.cutTwoLarger as "TextII.cutTwoLarger"
-/-- 演習26.3(5)-B：閉じた下方集合は切断でない。 -/
+/-- 閉じた下方集合は切断でない。 -/
 TheoremDoc TextII.closedRayNotCut as "TextII.closedRayNotCut"
 /-- 平方根の切断：非空。 -/
 TheoremDoc TextII.sqrtCutNonempty as "TextII.sqrtCutNonempty"
 /-- 平方根の切断：真部分集合。 -/
 TheoremDoc TextII.sqrtCutProper as "TextII.sqrtCutProper"
-/-- 演習26.3(6)：平方根の切断は下に閉じている。 -/
+/-- 平方根の切断は下に閉じている。 -/
 TheoremDoc TextII.sqrtCutDownward as "TextII.sqrtCutDownward"
 /-- 発展：更新式と元の差。 -/
 TheoremDoc TextII.sqrtStepDiff as "TextII.sqrtStepDiff"
@@ -720,8 +731,6 @@ TheoremDoc mul_right_cancel₀ as "mul_right_cancel₀"
 TheoremDoc abs_sub_le as "abs_sub_le"
 /-- 差の絶対値は順序を交換しても等しい。 -/
 TheoremDoc abs_sub_comm as "abs_sub_comm"
-/-- 順序対の各成分が等しければ順序対が等しい。 -/
-TheoremDoc Prod.ext as "Prod.ext"
 /-- 負の数を正の数で割ると負。 -/
 TheoremDoc div_neg_of_neg_of_pos as "div_neg_of_neg_of_pos"
 /-- 仮定の等式を指定された係数倍して足し、多項式として目標の等式と一致することを確認する。 -/
@@ -729,5 +738,14 @@ TacticDoc «linear_combination»
 /-- 非零分母の証明を用いて分母を払う。 -/
 TacticDoc «field_simp»
 
-/-- 形式的な差の同値性を自然数の等式に展開します。 -/
+/-- 自然数の組が表す形式的な差が等しい条件です。`rw [TextII.intRel_iff] at h` で仮定を交差和の等式に直せます。 -/
 TheoremDoc TextII.intRel_iff as "TextII.intRel_iff"
+
+/-- 分母の非零性を持つ組の同値性を交差積の等式に直します。 -/
+TheoremDoc TextII.ratRel_iff as "TextII.ratRel_iff"
+
+/-- 整数の積の定義を展開し、分配法則で q の二つの成分ごとにまとめた式です。左右で交差和が入れ替わります。 -/
+TheoremDoc TextII.intMul_balance as "TextII.intMul_balance"
+
+/-- 平方根を表す切断への所属を、非正か平方が 2 未満かという選言に直します。 -/
+TheoremDoc TextII.mem_sqrtCut as "TextII.mem_sqrtCut"

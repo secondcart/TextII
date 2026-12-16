@@ -16,3 +16,8 @@ TacticDoc simp
 TacticDoc rw
 /-- `not_lt` は線形順序における `¬ a < b ↔ b ≤ a` を表します。 -/
 TheoremDoc not_lt as "狭義不等式の否定（not_lt）"
+
+/-- 左側の証明から選言を構成します。 -/
+TheoremDoc Or.inl as "Or.inl"
+/-- 右側の証明から選言を構成します。 -/
+TheoremDoc Or.inr as "Or.inr"

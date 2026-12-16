@@ -8,13 +8,19 @@ World "CantorTheorem"
 Level 19
 Title "冪集合をもう一度取ると濃度は増える"
 
-Introduction "冪集合をもう一度取ると濃度は増える。定義と仮定の意味を確認しながら証明しましょう。"
+Introduction "
+型 α に仮定を置かない定理は、α 自体が冪集合のときにも適用できます。任意の候補より大きな濃度を一つ作りましょう。
+
+ここで示すのは `TextII.SizeLT (Set α) (Set (Set α))` です。
+"
 
 /-- 冪集合をもう一度取ると濃度は増える。 -/
 Statement (α : Type*) : TextII.SizeLT (Set α) (Set (Set α)) := by
-  Hint "Cantorの定理で元の型を Set α とします。"
-  Hint (hidden := true) "入力例：`exact TextII.cantorStrict (Set α)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "Cantorの定理で元の型を Set {α} とします。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorStrict (Set {α})`"
   exact TextII.cantorStrict (Set α)
 
-
-Conclusion "冪集合をもう一度取ると濃度は増えるを確認しました。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 Cantorの定理で元の型を Set α とします。 Lean：`exact TextII.cantorStrict (Set α)`"
+Conclusion "
+### 証明を振り返る
+冪集合もまた一つの集合なので、そこにもう一度 Cantor の定理を適用できます。部分集合の族を集めると、濃度はもう一段大きくなります。
+"

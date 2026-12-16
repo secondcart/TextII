@@ -6,17 +6,24 @@ World "NaiveSetTheory"
 Level 3
 Title "限定した集合に属することを証明する"
 
-Introduction "限定した集合に属することを証明する。仮定と目標の意味を一つずつ確かめましょう。"
+Introduction "
+まず調べる範囲 A があり、その中で条件 P を満たす元を集めます。元が入らない理由として、A の外にいる場合と P が偽の場合を区別しましょう。
+
+所属条件の同値の逆方向を使い、二つの条件を示す目標にします。
+"
 
 /-- 限定した集合に属することを証明する。 -/
 Statement {α : Type*} (A : Set α) (P : α → Prop) (x : α) (hx : x ∈ A) (hp : P x) : x ∈ TextII.restrictSet A P := by
-  Hint "所属条件の同値の逆方向を使い、二つの条件を示す目標にします。"
-  Hint (hidden := true) "入力例：`apply (TextII.memRestrictSet A P x).mpr`。変数名は画面に合わせてください。"
+  Hint (strict := true) "所属条件の同値の逆方向を使い、二つの条件を示す目標にします。"
+  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.memRestrictSet {A} {P} {x}).mpr`"
   apply (TextII.memRestrictSet A P x).mpr
-  Hint "A への所属と条件 P の証明を連言として組み立てます。"
-  Hint (hidden := true) "入力例：`exact ⟨hx, hp⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{A} への所属と条件 {P} の証明を連言として組み立てます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hx}, {hp}⟩`"
   exact ⟨hx, hp⟩
 
 NewTheorem TextII.memRestrictSet
 
-Conclusion "限定した集合に属することを証明するを証明できました。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 所属条件の同値の逆方向を使い、二つの条件を示す目標にします。 Lean：`apply (TextII.memRestrictSet A P x).mpr`\n2. 得られた証明を現在の結論に適用する。 A への所属と条件 P の証明を連言として組み立てます。 Lean：`exact ⟨hx, hp⟩`"
+Conclusion "
+### 証明を振り返る
+もとの集合への所属と追加の条件がそろえば、両者を組にして絞り込み後の所属を示せます。
+"

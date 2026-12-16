@@ -8,41 +8,40 @@ Introduction "
 2 は偶数ですが3の倍数ではありません。従って「偶数かつ3の倍数ではない」は真ですが、「偶数でも3の倍数でもない」は偽です。今回は前者と後者の否定を一緒に証明します。
 "
 
-/-- 反例：両方は成り立たないと両方とも成り立たない。表示された命題を証明してください。 -/
+/-- 反例：両方は成り立たないと両方とも成り立たない。 -/
 Statement : ¬ (Even (2 : ℤ) ∧ 3 ∣ (2 : ℤ)) ∧ ¬ (¬ Even (2 : ℤ) ∧ ¬ (3 ∣ (2 : ℤ))) := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二つの否定を分けます。"
+  Hint (strict := true) "2 は偶数ですが 3 の倍数ではありません。「両方真」と「両方偽」がともに不可能だと示します。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で偶数かつ3の倍数と仮定します。"
+  Hint (strict := true) "まず、2 が偶数であり、しかも 3 の倍数だと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨he, h3⟩` で仮定を分解します。"
+  Hint (strict := true) "矛盾の原因は 3 の倍数という条件です。偶数性と切り分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨he, h3⟩`"
   rcases h with ⟨he, h3⟩
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h3} with ⟨k, hk⟩` で 2 = 3 * k という等式を得ます。"
+  Hint (strict := true) "3 の倍数だという証明に含まれる整数の商を取り出しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h3} with ⟨k, hk⟩`"
   rcases h3 with ⟨k, hk⟩
-  Hint "そのような整数 k は存在しません。 を使います。"
-  Hint (hidden := true) "そのような整数 k は存在しません。`omega` を使います。"
+  Hint (strict := true) "2 が 3 と整数の積になることはありません。整数の等式を調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
-  Hint "次は「偶数でも3の倍数でもない」を否定します。 とします。"
-  Hint (hidden := true) "次は「偶数でも3の倍数でもない」を否定します。`intro h` とします。"
+  Hint (strict := true) "次は両方が偽と仮定します。今度は偶数性を使う番です。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hne, hn3⟩` で分けます。"
+  Hint (strict := true) "二つの否定のうち、2 が偶数でないという方に注目します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hne, hn3⟩`"
   rcases h with ⟨hne, hn3⟩
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply {hne}` で偶数性をゴールにします。"
+  Hint (strict := true) "偶数性の否定に反するため、2 が偶数だと示します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hne}`"
   apply hne
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨1, ?_⟩` で証人1を選びます。"
+  Hint (strict := true) "2 を同じ整数二つの和にするには、1 を選べば十分です。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨1, ?_⟩`"
   refine ⟨1, ?_⟩
-  Hint "具体的な数値を計算する。"
-  Hint (hidden := true) "`norm_num` で 2 = 1 + 1 を示します。"
+  Hint (strict := true) "1 を二つ足すと 2 に戻ります。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
-
-
 Conclusion "
-同じ n = 2 に対して二つの文章の真偽が異なるので、一般に同値ではありません。否定を括弧内に移す際は ∧ と ∨ を入れ替える必要があります。
+### 証明を振り返る
+2 は偶数であり、3 の倍数ではありません。よって「両方が真というわけではない」は真ですが、「両方が偽」は偽です。条件の一方だけが成り立つとき、二つの否定の違いが見えます。
 "

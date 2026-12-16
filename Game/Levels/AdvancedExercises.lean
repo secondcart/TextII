@@ -37,6 +37,12 @@ import Game.Levels.AdvancedExercises.L36_PlaneToLineInj
 import Game.Levels.AdvancedExercises.L37_PlaneLineSameSize
 
 World "AdvancedExercises"
-Title "発展演習"
-Introduction "第29回：演習29.1〜29.4。これまでに学んだ定理を組み合わせて難しい問題を解決します。初読では後回しにしても構いません。"
-Conclusion "第29回をクリアしました。直積、商型、有限部分集合、実数の濃度を復習しました。"
+Title "第29回　発展演習"
+Introduction "
+直積として書けない集合、商から像への写像、有限部分集合の番号付けを調べます。最後は実数を有理数との比較で二値列に変換して、平面と直線の濃度を比べます。
+"
+Conclusion "
+平面と直線の濃度を比べるために、比較列、交互配置、三進符号をつなぎました。これは点の対応についての結論で、距離や連続性の保存までは主張していません。
+
+ほかのテーマも学びたいときは、マップから開いている回を選んでください。
+"

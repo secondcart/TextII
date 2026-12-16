@@ -6,18 +6,25 @@ World "NaturalConstruction"
 Level 22
 Title "性質 P を満たす ω の元を集める"
 
-Introduction "性質 P を満たす ω の元を集める。仮定と証明目標を確認しましょう。"
+Introduction "
+性質 P の成り立つ自然数を集めます。基底と帰納段階を示せばこの集合が帰納的になるので、ω の最小性が使えます。
+
+左側から任意の元を一つ取り、右側の所属条件を満たすことを確かめましょう。
+"
 
 /-- 性質 P を満たす ω の元を集める。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (P : U → Prop) : TextII.omegaPredicate z s I P ⊆ TextII.omegaOf z s I := by
-  Hint "性質 P を満たす ω の元を取ります。"
-  Hint (hidden := true) "入力例：`intro n hn`。変数名は画面に合わせてください。"
+  Hint (strict := true) "性質 {P} を満たす ω の元を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro n hn`"
   intro n hn
-  Hint "定義の第一条件から ω に属します。"
-  Hint (hidden := true) "入力例：`exact hn.1`。変数名は画面に合わせてください。"
+  Hint (strict := true) "定義の第一条件から ω に属します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hn}.1`"
   exact hn.1
 
 NewDefinition TextII.omegaPredicate
 NewTheorem TextII.omegaInductionSet
 
-Conclusion "性質 P を満たす ω の元を集めるを証明できました。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 性質 P を満たす ω の元を取ります。 Lean：`intro n hn`\n2. 得られた証明を現在の結論に適用する。 定義の第一条件から ω に属します。 Lean：`exact hn.1`"
+Conclusion "
+### 証明を振り返る
+ω の元のうち P を満たすものを集めます。この集合への所属には、自然数であることと P が真であることの二つの情報が含まれます。
+"

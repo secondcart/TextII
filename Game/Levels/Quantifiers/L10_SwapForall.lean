@@ -8,24 +8,25 @@ Introduction "
 対象の範囲が互いに依存しない場合、同じ種類の量化記号は交換できます。P の引数順は変えません。
 "
 
-/-- 全称量化どうしの交換。表示された命題を証明してください。 -/
+/-- 全称量化どうしの交換。 -/
 Statement {α β : Type*} (P : α → β → Prop) : (∀ x : α, ∀ y : β, P x y) ↔ (∀ y : β, ∀ x : α, P x y) := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で2方向に分けます。"
+  Hint (strict := true) "二つの全称記号の順を入れ替え、どちらからも元の主張を得られるか調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "順方向です。 で仮定と新しい順序の変数を導入します。"
-  Hint (hidden := true) "順方向です。`intro h y x` で仮定と新しい順序の変数を導入します。"
+  Hint (strict := true) "左の全称命題を仮定し、右の記述どおりに y を先に、x を後に固定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h y x`"
   intro h y x
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "元の順序で仮定を適用します。`exact {h} {x} {y}`。"
+  Hint (strict := true) "仮定が要求する順序は x が先です。固定した順序を逆にして渡します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h} {x} {y}`"
   exact h x y
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h x y`。"
+  Hint (strict := true) "逆向きでは y が先の主張を受け取り、x、y の順に任意の元を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h x y`"
   intro h x y
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "仮定の順序に合わせて `exact {h} {y} {x}`。"
+  Hint (strict := true) "今の仮定には y を先に、x を後に与えれば、求める P x y が得られます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h} {y} {x}`"
   exact h y x
 
 Conclusion "
-量化の順番と P に引数を渡す順番を区別しましょう。
+### 証明を振り返る
+x と y の範囲はそれぞれ独立に決まっています。どちらから固定しても調べる組 (x,y) は同じです。量化の順序を替えても、P の第一引数は x のままです。
 "

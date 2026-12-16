@@ -6,21 +6,28 @@ World "CountableSets"
 Level 42
 Title "符号付き分数写像は全射"
 
-Introduction "符号付き分数写像は全射。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+有理数は整数の分子と正の分母の組で表せます。重複を許して並べるために必要なのは全射です。逆向きの単射には自然数をそのまま使えます。
+
+終域の元を先に固定します。それに写る入力を具体的にどう選ぶかがポイントです。
+"
 
 /-- 符号付き分数写像は全射。 -/
 Statement : Function.Surjective TextII.fraction := by
-  Hint "任意の有理数を取ります。"
-  Hint (hidden := true) "入力例：`intro r`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の有理数を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro r`"
   intro r
-  Hint "分子と正の分母を証人として選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨(r.num, ⟨r.den, r.den_pos⟩), ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "分子と正の分母を証人として選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨({r}.num, ⟨{r}.den, {r}.den_pos⟩), ?_⟩`"
   refine ⟨(r.num, ⟨r.den, r.den_pos⟩), ?_⟩
-  Hint "分数表示を復元します。"
-  Hint (hidden := true) "入力例：`exact Rat.num_div_den r`。変数名は画面に合わせてください。"
+  Hint (strict := true) "分数表示を復元します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Rat.num_div_den {r}`"
   exact Rat.num_div_den r
 
 NewDefinition TextII.fraction
 NewTheorem TextII.positiveRationalsCountable
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 任意の有理数を取ります。 Lean：`intro r`\n2. 現在のゴールに対応する証明操作を行う。 分子と正の分母を証人として選びます。 Lean：`refine ⟨(r.num, ⟨r.den, r.den_pos⟩), ?_⟩`\n3. 得られた証明を現在の結論に適用する。 分数表示を復元します。 Lean：`exact Rat.num_div_den r`"
+Conclusion "
+### 証明を振り返る
+分子に負の整数と 0 も許せば、分母を正に保ったまま任意の有理数を表せます。各有理数の分子と分母が原像です。
+"

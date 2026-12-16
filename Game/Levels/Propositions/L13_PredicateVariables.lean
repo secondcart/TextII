@@ -9,19 +9,18 @@ Introduction "
 前の問題と証明方法は似ています。ただし連言を作るのは P と Q ではなく `P x` と `Q x` です。
 "
 
-/-- 命題関数PとQ。表示された命題を証明してください。 -/
+/-- 命題関数PとQ。 -/
 Statement (P Q : ℝ → Prop) (x : ℝ) :
     (P x ∧ Q x) → P x := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で `P x ∧ Q x` の証明を受け取ります。"
+  Hint (strict := true) "x を固定すると P x と Q x はそれぞれ命題です。両方が成り立つという仮定を受け取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {h}.1` で左側 `P x` の証明を取り出します。"
+  Hint (strict := true) "必要なのはこの x についての P x です。連言の第一成分にあります。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h}.1`"
   exact h.1
 
-
-
 Conclusion "
+### 紙の証明
 実数 x を固定すれば、P x と Q x は命題なので、連言の左側を取り出せます。
 `P : Prop` と `P : ℝ → Prop` は異なる型です。`→` は型の間に置けば関数型を、命題の間に置けば含意を表します。`↔` は二つの命題の論理的同値を表す命題です。
 "

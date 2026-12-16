@@ -56,6 +56,10 @@ import Game.Levels.CountableSets.L55_CommonEnum
 import Game.Levels.CountableSets.L56_CommonCountable
 
 World "CountableSets"
-Title "可算集合"
-Introduction "第19回：有限または可算無限、整数の番号付け、対角線、有理数、可算和を学びます。"
-Conclusion "第19回をクリアしました。次は第20回「非可算集合」に進みましょう。"
+Title "第19回　可算集合"
+Introduction "
+有限または可算無限、整数の番号付け、対角線、有理数、可算和を学びます。
+"
+Conclusion "
+重複を許す列挙と、重複のない番号付けを使い分けました。第20回では、どんな列挙にも漏れがある例を作ります。
+"

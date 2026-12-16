@@ -29,6 +29,10 @@ import Game.Levels.Relations.L28_LessAntisymm
 import Game.Levels.Relations.L29_EvenDiffEquivalencePrep
 
 World "Relations"
-Title "二項関係"
-Introduction "第10回：二項関係。順序対の集合と命題関数を対応させ、反射性・対称性・反対称性・推移性を定義から調べます。整数の整除と差が偶数となる関係を比較し、証人と反例を自分で選びましょう。"
-Conclusion "第10回をクリアしました。次は第11回「同値関係と商集合」に進みましょう。"
+Title "第10回　二項関係"
+Introduction "
+順序対の集合と命題関数を対応させ、反射性・対称性・反対称性・推移性を定義から調べます。整数の整除と差が偶数となる関係を比較し、証人と反例を自分で選びましょう。
+"
+Conclusion "
+対称性と反対称性では同じ二つの仮定から何を結論するかが違います。同一視に関心があれば第11回、比較に関心があれば第12回へ進めます。
+"

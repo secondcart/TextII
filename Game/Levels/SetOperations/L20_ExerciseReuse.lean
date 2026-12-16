@@ -2,14 +2,19 @@ import Game.Topics.SetOperations
 
 World "SetOperations"
 Level 20
-Title "演習7.4の別解：一般の定理を再利用する"
+Title "一般の定理を再利用する"
 
-Introduction "前問と同じ命題を、今度は第12問の一般定理から導きます。相対補集合の全体集合 U に何を代入すればよいか考えてください。"
+Introduction "
+前問と同じ命題を、今度は第12問の一般定理から導きます。相対補集合の全体集合 U に何を代入すればよいか考えてください。
+"
 
-/-- 演習7.4の別解：一般の定理を再利用する。表示された命題を証明してください。 -/
+/-- 一般の定理を再利用する。 -/
 Statement {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact TextII.relativeDeMorganUnion A B C` で U,A,B に今回の A,B,C を代入します。"
+  Hint (strict := true) "相対補集合の De Morgan の法則で、基準の集合を A、そこから除く二集合を B と C にすれば、同じ等式が得られます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.relativeDeMorganUnion {A} {B} {C}`"
   exact TextII.relativeDeMorganUnion A B C
 
-Conclusion "同じ構造を見抜けば、すでに証明した定理を再利用できます。短い証明そのものより、再利用できる理由を理解することが大切です。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 Lean：`exact TextII.relativeDeMorganUnion A B C`"
+Conclusion "
+### 紙の証明
+全体集合を U とする相対補集合の公式で U に A、残る二集合に B と C を代入します。得られる等式が求める結論です。このように全称命題は具体的な場合にそのまま使えます。
+"

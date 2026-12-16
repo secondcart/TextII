@@ -8,15 +8,16 @@ Introduction "
 第9問と同じ命題を、あえて別の方法で解きます。`apply hpq at hp` は仮定 hp に含意 hpq を適用します。この単純な例では hp : P が hp : Q に置き換わり、ゴール Q は変わりません。
 "
 
-/-- 前件肯定：前向き推論。表示された命題を証明してください。 -/
+/-- 前件肯定：前向き推論。 -/
 Statement (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  Hint "仮定 hp を Q の証明に変えます。。"
-  Hint (hidden := true) "仮定 hp を Q の証明に変えます。`apply {hpq} at {hp}`。"
+  Hint (strict := true) "今度は手元の情報を先に進めます。P の証明を含意に通し、同じ名前の仮定の中身を Q に変えます。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hpq} at {hp}`"
   apply hpq at hp
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "今の hp は Q の証明です。`exact {hp}`。"
+  Hint (strict := true) "仮定の名前は同じでも、型はすでに Q です。現在の目標に使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
 
 Conclusion "
-`apply ... at` は仮定から結論へ進む前向き推論です。前の問題とゴール・仮定の変化を比較してください。元の P の証明を後でも使う場合は次の問題の `have` が適切です。
+### 証明を振り返る
+P の証明に含意を適用すると Q の証明に変わります。仮定欄で同じ名前が残っていても、それがどの命題の証明であるかは変わりました。
 "

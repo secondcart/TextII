@@ -9,21 +9,20 @@ Introduction "
 前のレベルでは変数が最初から仮定欄にありました。今回はゴールに `∀` があるので、まず任意の実数を受け取ります。
 "
 
-/-- 全称量化で変数を束縛する。表示された命題を証明してください。 -/
+/-- 全称量化で変数を束縛する。 -/
 Statement : ∀ x : ℝ, SquareNonnegative x := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x` で任意の実数 x を仮定欄に導入します。"
+  Hint (strict := true) "すべての実数に共通する性質を示すので、値を指定せず実数を一つ固定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x`"
   intro x
-  Hint "定義を展開する。"
-  Hint (hidden := true) "`unfold SquareNonnegative` で定義を展開します。"
+  Hint (strict := true) "選んだ実数についての述語を、0 と二乗を比べる不等式に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`unfold SquareNonnegative`"
   unfold SquareNonnegative
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact sq_nonneg {x}` でその実数の平方の非負性を示しましょう。"
+  Hint (strict := true) "固定した実数の符号にかかわらず、二乗の非負性が使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact sq_nonneg {x}`"
   exact sq_nonneg x
 
-
-
 Conclusion "
+### 証明を振り返る
 任意の実数 x を取ると、平方の非負性から 0 ≤ x² です。x の選び方に特別な条件がないため、全称命題が成立します。
 `intro x` は、具体的な値を勝手に選ぶ操作ではありません。
 "

@@ -1,72 +1,78 @@
+import Game.Doc.Support
 import Game.Topics.SetFamilies
 
 World "SetFamilies"
 Level 19
-Title "例8.1前半：原点を中心とする開区間の共通部分"
+Title "原点を中心とする開区間の共通部分"
 
-Introduction "A_n = (-1/n,1/n) の無限個の共通部分は {0} です。x ≠ 0 なら |x| より小さい半径を選べることを使います。逆方向ではすべての半径が正であることを使います。"
+Introduction "
+A_n = (-1/n,1/n) の無限個の共通部分は {0} です。x ≠ 0 なら |x| より小さい半径を選べることを使います。逆方向ではすべての半径が正であることを使います。
+"
 
-/-- 例8.1前半：原点を中心とする開区間の共通部分。表示された命題を証明してください。 -/
+/-- 原点を中心とする開区間の共通部分。 -/
 Statement : (⋂ n, TextII.centeredOpen n) = ({0} : Set ℝ) := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で所属条件を比較します。"
+  Hint (strict := true) "共通部分に残れる実数が 0 だけであることを、元ごとに確かめます。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [Set.mem_iInter, Set.mem_singleton_iff]` で全称量化と等号に変えます。"
+  Hint (strict := true) "左の所属をすべての添字についての主張に、右を 0 との等号に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iInter, Set.mem_singleton_iff]`"
   rw [Set.mem_iInter, Set.mem_singleton_iff]
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で両方向を証明します。"
+  Hint (strict := true) "どの区間にも入るなら 0 であることと、実際に 0 がどの区間にも入ることを分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hall` で全区間への所属を仮定します。"
+  Hint (strict := true) "まず、すべての半径の開区間に入っていると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hall`"
   intro hall
-  Hint "結論の否定を仮定して矛盾を導く。"
-  Hint (hidden := true) "`by_contra hne` で x ≠ 0 と仮定します。"
+  Hint (strict := true) "もし 0 からずれていれば、そのずれより小さい半径を取れるはずです。0 でないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`by_contra hne`"
   by_contra hne
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hp : 0 < |x| := abs_pos.mpr hne` で絶対値の正性を得ます。"
+  Hint (strict := true) "0 でないことから、原点までの距離を表す絶対値は正です。"
+  Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < |{x}| := abs_pos.mpr {hne}`"
   have hp : 0 < |x| := abs_pos.mpr hne
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases TextII.existsRadiusLt |x| hp with ⟨n, hn⟩` で半径が |x| より小さい添字を選びます。"
+  Hint (strict := true) "その正の距離より小さい半径を選び、対応する添字を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases TextII.existsRadiusLt |{x}| {hp} with ⟨n, hn⟩`"
   rcases TextII.existsRadiusLt |x| hp with ⟨n, hn⟩
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hx := hall n` でその区間への所属を得ます。"
+  Hint (strict := true) "全区間への所属を、いま選んだ小さな区間に適用します。"
+  Hint (hidden := true) (strict := true) "入力例　`have hx := {hall} {n}`"
   have hx := hall n
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change -TextII.radius n < x ∧ x < TextII.radius n at hx` で開区間の条件を展開します。"
-  change -TextII.radius n < x ∧ x < TextII.radius n at hx
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have habs : |x| < TextII.radius n := abs_lt.mpr hx` で絶対値の不等式にします。"
+  Hint (strict := true) "選んだ区間への所属を、左右の端点との二つの不等式に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.centeredOpen, Set.mem_Ioo] at {hx}`"
+  rw [TextII.centeredOpen, Set.mem_Ioo] at hx
+  Hint (strict := true) "両端が半径の正負なので、二つの不等式を絶対値が半径未満という一つの式にまとめられます。"
+  Hint (hidden := true) (strict := true) "入力例　`have habs : |{x}| < TextII.radius {n} := abs_lt.mpr {hx}`"
   have habs : |x| < TextII.radius n := abs_lt.mpr hx
-  Hint "線形の等式・不等式から結論を導く。"
-  Hint (hidden := true) "`linarith` で二つの逆向きの厳密不等式に矛盾します。"
+  Hint (strict := true) "半径は距離より小さく、距離も半径より小さいことになり、矛盾です。"
+  Hint (hidden := true) (strict := true) "入力例　`linarith`"
   linarith
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro hx`。"
+  Hint (strict := true) "逆向きでは、元が 0 に等しいと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hx`"
   intro hx
-  Hint "等しい対象を置き換える。"
-  Hint (hidden := true) "`subst x` で x を 0 に置き換えます。"
+  Hint (strict := true) "元を 0 で置き換え、区間の中心についての条件にします。"
+  Hint (hidden := true) (strict := true) "入力例　`subst {x}`"
   subst x
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro n` で任意の正の添字を取ります。"
+  Hint (strict := true) "すべての区間で示すため、添字を任意に固定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro n`"
   intro n
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change -TextII.radius n < 0 ∧ 0 < TextII.radius n` で区間の条件を展開します。"
-  change -TextII.radius n < 0 ∧ 0 < TextII.radius n
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have hp := TextII.radiusPos n` で半径の正性を得ます。"
+  Hint (strict := true) "0 が開区間に入る条件を、両端点との不等式に戻します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.centeredOpen, Set.mem_Ioo]`"
+  rw [TextII.centeredOpen, Set.mem_Ioo]
+  Hint (strict := true) "どんな添字を選んでも半径は正になることを用意します。"
+  Hint (hidden := true) (strict := true) "入力例　`have hp := TextII.radiusPos {n}`"
   have hp := TextII.radiusPos n
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二つの不等式に分けます。"
+  Hint (strict := true) "左端が 0 より小さいことと、右端が 0 より大きいことに分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "線形の等式・不等式から結論を導く。"
-  Hint (hidden := true) "`linarith` で負の半径が0より小さいことを示します。"
+  Hint (strict := true) "正の半径に負号を付けた左端は 0 より小さくなります。"
+  Hint (hidden := true) (strict := true) "入力例　`linarith`"
   linarith
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で半径の正性を示します。"
+  Hint (strict := true) "右端は半径そのものです。用意した正値性が使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
 
 NewDefinition TextII.centeredOpen
-NewTheorem abs_pos abs_lt TextII.existsRadiusLt
+NewTheorem abs_pos abs_lt TextII.existsRadiusLt Set.mem_Ioo
 
-Conclusion "有限個の共通部分が開区間でも、無限個の共通部分は一点集合になることがあります。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 等式または同値を用いて書き換える。 Lean：`rw [Set.mem_iInter, Set.mem_singleton_iff]`\n3. 結論を構成する条件を個別に示す。 Lean：`constructor`\n4. 仮定を置くか、任意の対象を固定する。 Lean：`intro hall`\n5. 結論の否定を仮定して矛盾を導く。 Lean：`by_contra hne`\n6. 後で利用する中間結果を証明する。 Lean：`have hp : 0 < |x| := abs_pos.mpr hne`\n7. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases TextII.existsRadiusLt |x| hp with ⟨n, hn⟩`\n8. 後で利用する中間結果を証明する。 Lean：`have hx := hall n`\n9. 定義上等しい具体的な式に読み替える。 Lean：`change -TextII.radius n < x ∧ x < TextII.radius n at hx`\n10. 後で利用する中間結果を証明する。 Lean：`have habs : |x| < TextII.radius n := abs_lt.mpr hx`\n11. 線形の等式・不等式から結論を導く。 Lean：`linarith`\n12. 仮定を置くか、任意の対象を固定する。 Lean：`intro hx`\n13. 等しい対象を置き換える。 Lean：`subst x`\n14. 仮定を置くか、任意の対象を固定する。 Lean：`intro n`\n15. 定義上等しい具体的な式に読み替える。 Lean：`change -TextII.radius n < 0 ∧ 0 < TextII.radius n`\n16. 後で利用する中間結果を証明する。 Lean：`have hp := TextII.radiusPos n`\n17. 結論を構成する条件を個別に示す。 Lean：`constructor`\n18. 線形の等式・不等式から結論を導く。 Lean：`linarith`\n19. 得られた証明を現在の結論に適用する。 Lean：`exact hp`"
+Conclusion "
+### 紙の証明
+0 はすべての開区間に入ります。一方、x ≠ 0 なら正の距離 ｜x｜ より小さな半径 1/n が取れます。その区間に x は入らないので、共通部分に残るのは 0 だけです。
+"

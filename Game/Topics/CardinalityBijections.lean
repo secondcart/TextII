@@ -59,14 +59,12 @@ def sbStage {α β : Type*} (f : α → β) (g : β → α) : ℕ → Set α
 def sbStar {α β : Type*} (f : α → β) (g : β → α) : Set α := ⋃ n : ℕ, sbStage f g n
 
 theorem sbStarMem {α β : Type*} (f : α → β) (g : β → α) (a : α) : a ∈ TextII.sbStar f g ↔ ∃ n : ℕ, a ∈ TextII.sbStage f g n := by
-  change a ∈ (⋃ n : ℕ, TextII.sbStage f g n) ↔ ∃ n : ℕ, a ∈ TextII.sbStage f g n
   exact Set.mem_iUnion
 
 theorem sbStarClosed {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∈ TextII.sbStar f g) : g (f a) ∈ TextII.sbStar f g := by
   rcases (TextII.sbStarMem f g a).mp ha with ⟨n, hn⟩
   apply (TextII.sbStarMem f g (g (f a))).mpr
   refine ⟨n + 1, ?_⟩
-  change g (f a) ∈ (g ∘ f) '' TextII.sbStage f g n
   exact ⟨a, hn, rfl⟩
 
 theorem sbOutsideRange {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∉ TextII.sbStar f g) : ∃ b : β, g b = a := by
@@ -84,12 +82,12 @@ noncomputable def sbMap {α β : Type*} (f : α → β) (g : β → α) (a : α)
 theorem sbInside {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∈ TextII.sbStar f g) : TextII.sbMap f g a = f a := by
   classical
   unfold TextII.sbMap
-  rw [dif_pos ha]
+  rw [dite_eq_left ha]
 
 theorem sbOutside {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∉ TextII.sbStar f g) : g (TextII.sbMap f g a) = a := by
   classical
   unfold TextII.sbMap
-  rw [dif_neg ha]
+  rw [dite_eq_right ha]
   exact Classical.choose_spec (TextII.sbOutsideRange f g a ha)
 
 theorem sbBothInside {α β : Type*} (f : α → β) (g : β → α) (hf : Function.Injective f) (a b : α) (ha : a ∈ TextII.sbStar f g) (hb : b ∈ TextII.sbStar f g) (heq : TextII.sbMap f g a = TextII.sbMap f g b) : a = b := by
@@ -121,7 +119,6 @@ theorem sbInjective {α β : Type*} (f : α → β) (g : β → α) (hf : Functi
   exact TextII.sbBothOutside f g a b ha hb hab
 
 theorem sbStepBackSucc {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (n : ℕ) (hn : g b ∈ TextII.sbStage f g (n + 1)) : ∃ a : α, a ∈ TextII.sbStar f g ∧ f a = b := by
-  change g b ∈ (g ∘ f) '' TextII.sbStage f g n at hn
   rcases hn with ⟨a, ha, heq⟩
   refine ⟨a, ?_, ?_⟩
   exact (TextII.sbStarMem f g a).mpr ⟨n, ha⟩
@@ -131,7 +128,6 @@ theorem sbStepBackSucc {α β : Type*} (f : α → β) (g : β → α) (hg : Fun
 theorem sbStepBack {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∈ TextII.sbStar f g) : ∃ a : α, a ∈ TextII.sbStar f g ∧ f a = b := by
   rcases (TextII.sbStarMem f g (g b)).mp hb with ⟨n, hn⟩
   cases n
-  change g b ∉ Set.range g at hn
   exact False.elim (hn ⟨b, rfl⟩)
   exact TextII.sbStepBackSucc f g hg b _ hn
 
@@ -174,7 +170,7 @@ theorem succStageZero : TextII.sbStage Nat.succ Nat.succ 0 = ({0} : Set ℕ) := 
 theorem succStageStep (n : ℕ) (ih : TextII.sbStage Nat.succ Nat.succ n = ({2 * n} : Set ℕ)) : TextII.sbStage Nat.succ Nat.succ (n + 1) = ({2 * (n + 1)} : Set ℕ) := by
   apply Set.ext
   intro a
-  change (∃ x ∈ TextII.sbStage Nat.succ Nat.succ n, Nat.succ (Nat.succ x) = a) ↔ a = 2 * (n + 1)
+  simp only [TextII.sbStage, Set.mem_image, Set.mem_singleton_iff, Function.comp_apply]
   rw [ih]
   constructor
   intro h
@@ -187,7 +183,10 @@ theorem succStageStep (n : ℕ) (ih : TextII.sbStage Nat.succ Nat.succ n = ({2 *
   omega
 
 theorem succStageExample (n : ℕ) : TextII.sbStage Nat.succ Nat.succ n = ({2 * n} : Set ℕ) := by
-  exact Nat.rec (motive := fun k => TextII.sbStage Nat.succ Nat.succ k = ({2 * k} : Set ℕ)) TextII.succStageZero TextII.succStageStep n
+  revert n
+  apply TextII.natInduction
+  exact TextII.succStageZero
+  exact TextII.succStageStep
 
 theorem succStarEven (a : ℕ) : a ∈ TextII.sbStar Nat.succ Nat.succ ↔ ∃ n : ℕ, a = 2 * n := by
   constructor
@@ -237,11 +236,10 @@ theorem closedToHalfInj : Function.Injective TextII.closedToHalf := by
   intro a b hab
   have h : a.val / 2 = b.val / 2 := congrArg Subtype.val hab
   apply Subtype.ext
-  change a.val = b.val
   linarith
 
 theorem intervalSameSize : TextII.SameSize TextII.HalfInterval TextII.ClosedInterval := by
-  rcases TextII.schroederBernstein TextII.halfToClosed TextII.closedToHalf TextII.halfToClosedInj TextII.closedToHalfInj with ⟨h, hh⟩
+  rcases TextII.schroederBernstein _ _ TextII.halfToClosedInj TextII.closedToHalfInj with ⟨h, hh⟩
   exact ⟨Equiv.ofBijective h hh⟩
 
 theorem sizeLERefl (α : Type*) : TextII.SizeLE α α := by
@@ -314,24 +312,24 @@ def intCode (z : ℤ) : ℤ := if 0 ≤ z then 2 * z + 1 else -2 * z
 theorem intCodePos (z : ℤ) : 0 < TextII.intCode z := by
   by_cases hz : 0 ≤ z
   unfold TextII.intCode
-  rw [if_pos hz]
+  rw [ite_eq_left hz]
   omega
   unfold TextII.intCode
-  rw [if_neg hz]
+  rw [ite_eq_right hz]
   omega
 
 theorem intCodeInj : Function.Injective TextII.intCode := by
   intro a b hab
   by_cases ha : 0 ≤ a
   by_cases hb : 0 ≤ b
-  simp only [TextII.intCode, if_pos ha, if_pos hb] at hab
+  simp only [TextII.intCode, ite_eq_left ha, ite_eq_left hb] at hab
   omega
-  simp only [TextII.intCode, if_pos ha, if_neg hb] at hab
+  simp only [TextII.intCode, ite_eq_left ha, ite_eq_right hb] at hab
   omega
   by_cases hb : 0 ≤ b
-  simp only [TextII.intCode, if_neg ha, if_pos hb] at hab
+  simp only [TextII.intCode, ite_eq_right ha, ite_eq_left hb] at hab
   omega
-  simp only [TextII.intCode, if_neg ha, if_neg hb] at hab
+  simp only [TextII.intCode, ite_eq_right ha, ite_eq_right hb] at hab
   omega
 
 theorem intCodeCast (z : ℤ) : ((TextII.intCode z).toNat : ℤ) = TextII.intCode z := by
@@ -345,13 +343,11 @@ theorem intCodeNatPos (z : ℤ) : 0 < (TextII.intCode z).toNat := by
 def intToPos (z : ℤ) : PosNat := ⟨(intCode z).toNat, intCodeNatPos z⟩
 
 theorem intToPosCast (z : ℤ) : ((TextII.intToPos z).val : ℤ) = TextII.intCode z := by
-  change ((TextII.intCode z).toNat : ℤ) = TextII.intCode z
   exact TextII.intCodeCast z
 
 theorem intToPosInj : Function.Injective TextII.intToPos := by
   intro a b hab
   have h := congrArg (fun x : TextII.PosNat => (x.val : ℤ)) hab
-  change ((TextII.intToPos a).val : ℤ) = ((TextII.intToPos b).val : ℤ) at h
   rw [TextII.intToPosCast a, TextII.intToPosCast b] at h
   exact TextII.intCodeInj h
 
@@ -413,10 +409,10 @@ TheoremDoc TextII.sbStarClosed as "TextII.sbStarClosed"
 /-- A₀ は A* の一部です。g の像に属さないと仮定すると A₀ に属するので矛盾します。 -/
 TheoremDoc TextII.sbOutsideRange as "TextII.sbOutsideRange"
 /-- 証明に依存する if の真の場合を展開する。 -/
-TheoremDoc dif_pos as "dif_pos"
+TheoremDoc dite_eq_left as "dite_eq_left"
 /-- 証明に依存する if の偽の場合を展開する。 -/
-TheoremDoc dif_neg as "dif_neg"
-/-- if ha : P then ... else ... は分岐内で条件の証明を利用できます。真の場合には dif_pos を使います。 -/
+TheoremDoc dite_eq_right as "dite_eq_right"
+/-- if ha : P then ... else ... は分岐内で条件の証明を利用できます。真の場合には dite_eq_left を使います。 -/
 TheoremDoc TextII.sbInside as "TextII.sbInside"
 /-- 偽の場合は g の原像を選びます。Classical.choose_spec により原像が条件を満たすことを得ます。 -/
 TheoremDoc TextII.sbOutside as "TextII.sbOutside"
@@ -440,15 +436,15 @@ TheoremDoc TextII.sbSurjOutside as "TextII.sbSurjOutside"
 TheoremDoc TextII.sbSurjective as "TextII.sbSurjective"
 /-- 構成した写像の単射性と全射性を組み合わせます。既存の Schröder–Bernstein の定理を使わず、集合族から証明しました。 -/
 TheoremDoc TextII.schroederBernstein as "TextII.schroederBernstein"
-/-- Lean の自然数は0始まりです。教科書の正の自然数の例を1だけずらしています。 -/
+/-- Lean の自然数は0始まりです。正の自然数の例を1だけずらしています。 -/
 TheoremDoc TextII.succStageZero as "TextII.succStageZero"
 /-- Aₙ が2nだけからなると仮定し、二回後続写像を適用した集合を求めます。 -/
 TheoremDoc TextII.succStageStep as "TextII.succStageStep"
-/-- 基底と帰納段階を Nat.rec に渡します。各段階が偶数2nだけからなることを証明します。 -/
+/-- 基底と帰納段階を 自然数の帰納法 に渡します。各段階が偶数2nだけからなることを証明します。 -/
 TheoremDoc TextII.succStageExample as "TextII.succStageExample"
 /-- 各段階が2nの一点集合であるため、その和集合は偶数全体です。 -/
 TheoremDoc TextII.succStarEven as "TextII.succStarEven"
-/-- 教科書では1と2、3と4を交換します。0始まりの Lean では2nと2n+1が交換されます。 -/
+/-- ここでは1と2、3と4を交換します。0始まりの Lean では2nと2n+1が交換されます。 -/
 TheoremDoc TextII.succPairSwap as "TextII.succPairSwap"
 /-- 半開区間の元は閉区間にも属します。包含写像の等号は値の等号を与えます。 -/
 TheoremDoc TextII.halfToClosedInj as "TextII.halfToClosedInj"
@@ -456,7 +452,7 @@ TheoremDoc TextII.halfToClosedInj as "TextII.halfToClosedInj"
 TheoremDoc TextII.closedHalfBounds as "TextII.closedHalfBounds"
 /-- 2で割った値が等しければ元の値が等しいことを利用します。 -/
 TheoremDoc TextII.closedToHalfInj as "TextII.closedToHalfInj"
-/-- 二方向の単射を構成したので定理18.3を適用できます。真部分集合でも濃度が等しいことがあります。 -/
+/-- 二方向の単射を構成したのでこの性質を適用できます。真部分集合でも濃度が等しいことがあります。 -/
 TheoremDoc TextII.intervalSameSize as "TextII.intervalSameSize"
 /-- 恒等写像の単射性を利用します。 -/
 TheoremDoc TextII.sizeLERefl as "TextII.sizeLERefl"
@@ -479,9 +475,9 @@ TheoremDoc TextII.sizeLTIffCardLT as "TextII.sizeLTIffCardLT"
 /-- 第4回で導入した PosNat を再利用します。自然数を整数へ変換しても異なる値は同一視されません。 -/
 TheoremDoc TextII.posToIntInj as "TextII.posToIntInj"
 /-- 通常の if の条件が成立するとき真の分岐を選ぶ。 -/
-TheoremDoc if_pos as "if_pos"
+TheoremDoc ite_eq_left as "ite_eq_left"
 /-- 通常の if の条件が不成立のとき偽の分岐を選ぶ。 -/
-TheoremDoc if_neg as "if_neg"
+TheoremDoc ite_eq_right as "ite_eq_right"
 /-- 非負整数は2z+1、負整数は-2zに送ります。どちらも正の整数になります。 -/
 TheoremDoc TextII.intCodePos as "TextII.intCodePos"
 /-- 同符号なら線形等式から入力の一致を導き、異符号なら奇数と偶数の一致から矛盾を導きます。 -/
@@ -496,7 +492,7 @@ TheoremDoc TextII.intCodeNatPos as "TextII.intCodeNatPos"
 TheoremDoc TextII.intToPosCast as "TextII.intToPosCast"
 /-- 符号化自体の単射性と、自然数への変換によって情報が失われないことを組み合わせます。 -/
 TheoremDoc TextII.intToPosInj as "TextII.intToPosInj"
-/-- 二方向の単射から濃度の一致を導きます。教科書の指定通り Schröder–Bernstein の定理を利用します。 -/
+/-- 二方向の単射から濃度の一致を導きます。指定通り Schröder–Bernstein の定理を利用します。 -/
 TheoremDoc TextII.exercise18_5 as "TextII.exercise18_5"
 /-- 奇数は後続写像の集合族の和集合に属さない。 -/
 TheoremDoc TextII.succOddOutside as "TextII.succOddOutside"

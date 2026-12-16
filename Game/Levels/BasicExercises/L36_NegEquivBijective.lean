@@ -4,23 +4,30 @@ open Set
 
 World "BasicExercises"
 Level 36
-Title "演習28.11-B：符号反転は全単射"
+Title "符号反転は全単射"
 
-Introduction "一つ前の問題の逆写像の性質で構成した Equiv を利用します。"
+Introduction "
+符号を反転すると、もう一度反転して元に戻せます。加法と順序については各々の定義に従って保存されるかを調べてください。
 
-/-- 演習28.11-B：符号反転は全単射。 -/
+一つ前の問題の逆写像の性質で構成した Equiv を利用します。
+"
+
+/-- 符号反転は全単射。 -/
 Statement : Function.Bijective TextII.negEquiv := by
-  Hint "単射性と全射性を取り出します。"
-  Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"
+  Hint (strict := true) "単射性と全射性を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "単射性です。"
-  Hint (hidden := true) "入力例：`exact TextII.negEquiv.injective`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `Function.Injective ⇑TextII.negEquiv` です。単射性です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.negEquiv.injective`"
   exact TextII.negEquiv.injective
-  Hint "全射性です。"
-  Hint (hidden := true) "入力例：`exact TextII.negEquiv.surjective`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `Function.Surjective ⇑TextII.negEquiv` です。全射性です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.negEquiv.surjective`"
   exact TextII.negEquiv.surjective
 
 NewDefinition TextII.negEquiv
 NewTheorem TextII.negInv
 
-Conclusion "この問題をクリアしました。どの仮定をどこで使ったか振り返りましょう。\n\n### 証明の流れとLeanの対応\n1. 結論を構成する条件を個別に示す。 単射性と全射性を取り出します。 Lean：`constructor`\n2. 得られた証明を現在の結論に適用する。 単射性です。 Lean：`exact TextII.negEquiv.injective`\n3. 得られた証明を現在の結論に適用する。 全射性です。 Lean：`exact TextII.negEquiv.surjective`"
+Conclusion "
+### 紙の証明
+符号反転を二度行うと元の整数に戻る。したがって符号反転自身が左逆写像でも右逆写像でもあり、単射性と全射性の両方が成立する。
+"

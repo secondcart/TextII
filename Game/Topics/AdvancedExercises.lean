@@ -38,7 +38,7 @@ theorem productMapUnitSurj (β : Type*) : Function.Surjective (TextII.productMap
   intro p
   rcases p with ⟨a,b⟩
   cases a
-  change (() ∈ (Set.univ : Set Unit) ∧ ((),b) ∈ C) ↔ ((),b) ∈ C
+  simp only [TextII.productMap, Set.mem_prod, Set.mem_ofPred_eq]
   simp
 
 theorem reviewDescendMk {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
@@ -56,7 +56,6 @@ theorem descendInjBackward {α β : Type*} (s : Setoid α) (f : α → β) (h : 
   rcases TextII.projectionSurjective s y with ⟨b,hb⟩
   rw [← ha, ← hb] at hxy
   rw [← ha, ← hb]
-  change f a = f b at hxy
   exact Quotient.sound (hf a b hxy)
 
 theorem descendInjIff {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : Function.Injective (TextII.descend s f h) ↔ (∀ a b : α, f a = f b → s.r a b) := by
@@ -118,7 +117,6 @@ theorem listToFiniteSetSurj (α : Type*) : Function.Surjective (TextII.listToFin
   classical
   intro S
   refine ⟨S.toList, ?_⟩
-  change S.toList.toFinset = S
   exact Finset.toList_toFinset S
 
 theorem reviewListCountable (α : Type*) [Countable α] : Countable (List α) := by
@@ -133,13 +131,12 @@ abbrev FiniteSubsets (α : Type*) := {S : Set α // S.Finite}
 noncomputable def finiteSubsetToFinset {α : Type*} (S : FiniteSubsets α) : Finset α := S.property.toFinset
 
 theorem finiteSubsetRoundtrip {α : Type*} (S : TextII.FiniteSubsets α) : (TextII.finiteSubsetToFinset S : Set α) = S.val := by
-  change (S.property.toFinset : Set α) = S.val
   exact Set.Finite.coe_toFinset S.property
 
 theorem finiteSubsetToFinsetInj (α : Type*) : Function.Injective (TextII.finiteSubsetToFinset (α := α)) := by
   intro S T h
   apply Subtype.ext
-  have he : (TextII.finiteSubsetToFinset S : Set α) = (TextII.finiteSubsetToFinset T : Set α) := congrArg (fun U : Finset α => (U : Set α)) h
+  have he := congrArg (fun U : Finset α => (U : Set α)) h
   rw [TextII.finiteSubsetRoundtrip S, TextII.finiteSubsetRoundtrip T] at he
   exact he
 
@@ -209,11 +206,11 @@ theorem interleaveInj : Function.Injective TextII.interleave := by
   intro p q h
   apply Prod.ext
   funext n
-  have he : TextII.interleave p (2 * n) = TextII.interleave q (2 * n) := congrArg (fun s : TextII.BitSeq => s (2 * n)) h
+  have he := congrFun h (2 * n)
   rw [TextII.interleaveEven p n, TextII.interleaveEven q n] at he
   exact he
   funext n
-  have he : TextII.interleave p (2 * n + 1) = TextII.interleave q (2 * n + 1) := congrArg (fun s : TextII.BitSeq => s (2 * n + 1)) h
+  have he := congrFun h (2 * n + 1)
   rw [TextII.interleaveOdd p n, TextII.interleaveOdd q n] at he
   exact he
 
@@ -237,7 +234,7 @@ theorem planeToLineInj : Function.Injective TextII.planeToLine := by
   exact h
 
 theorem planeLineSameSize : Nonempty ((ℝ × ℝ) ≃ ℝ) := by
-  rcases TextII.schroederBernstein TextII.planeToLine TextII.lineToPlane TextII.planeToLineInj TextII.lineToPlaneInj with ⟨g,hg⟩
+  rcases TextII.schroederBernstein _ _ TextII.planeToLineInj TextII.lineToPlaneInj with ⟨g,hg⟩
   exact ⟨Equiv.ofBijective g hg⟩
 
 end TextII
@@ -272,7 +269,7 @@ TheoremDoc TextII.productCross as "TextII.productCross"
 TheoremDoc TextII.diagonalTwoMembers as "TextII.diagonalTwoMembers"
 /-- 対角集合に交差する点はない。 -/
 TheoremDoc TextII.diagonalTwoMissing as "TextII.diagonalTwoMissing"
-/-- 演習29.1：直積を作る写像は一般には全射でない。 -/
+/-- 直積を作る写像は一般には全射でない。 -/
 TheoremDoc TextII.productMapNotSurj as "TextII.productMapNotSurj"
 /-- 片方が一元集合なら全射になる。 -/
 TheoremDoc TextII.productMapUnitSurj as "TextII.productMapUnitSurj"
@@ -282,11 +279,11 @@ TheoremDoc TextII.reviewDescendMk as "TextII.reviewDescendMk"
 TheoremDoc TextII.descendInjForward as "TextII.descendInjForward"
 /-- 同じ値なら同値という条件から単射性。 -/
 TheoremDoc TextII.descendInjBackward as "TextII.descendInjBackward"
-/-- 演習29.2(1)：商型上の単射性の必要十分条件。 -/
+/-- 商型上の単射性の必要十分条件。 -/
 TheoremDoc TextII.descendInjIff as "TextII.descendInjIff"
 /-- 商型上の全射性から元の全射性。 -/
 TheoremDoc TextII.descendSurjForward as "TextII.descendSurjForward"
-/-- 演習29.2(2)：商型上の全射性の必要十分条件。 -/
+/-- 商型上の全射性の必要十分条件。 -/
 TheoremDoc TextII.descendSurjIff as "TextII.descendSurjIff"
 /-- 商型を経由しても像は変わらない。 -/
 TheoremDoc TextII.descendRange as "TextII.descendRange"
@@ -296,7 +293,7 @@ TheoremDoc TextII.reviewRangeFiber as "TextII.reviewRangeFiber"
 TheoremDoc TextII.reviewQuotientRangeInj as "TextII.reviewQuotientRangeInj"
 /-- 全射条件を使って商型から像への全射を再構成。 -/
 TheoremDoc TextII.reviewQuotientRangeSurj as "TextII.reviewQuotientRangeSurj"
-/-- 補充演習42.1：商型から像への全単射。 -/
+/-- 商型から像への全単射。 -/
 TheoremDoc TextII.reviewQuotientRangeBijective as "TextII.reviewQuotientRangeBijective"
 /-- 商型と像の全単射は代表元の値を保つ。 -/
 TheoremDoc TextII.quotientRangeEquivValue as "TextII.quotientRangeEquivValue"
@@ -310,7 +307,7 @@ TheoremDoc TextII.reviewFinsetCountable as "TextII.reviewFinsetCountable"
 TheoremDoc TextII.finiteSubsetRoundtrip as "TextII.finiteSubsetRoundtrip"
 /-- 有限部分集合から有限集合への変換は単射。 -/
 TheoremDoc TextII.finiteSubsetToFinsetInj as "TextII.finiteSubsetToFinsetInj"
-/-- 演習29.3：有限部分集合全体は可算。 -/
+/-- 有限部分集合全体は可算。 -/
 TheoremDoc TextII.finiteSubsetsCountable as "TextII.finiteSubsetsCountable"
 /-- 実数直線から実数平面への単射。 -/
 TheoremDoc TextII.lineToPlaneInj as "TextII.lineToPlaneInj"
@@ -338,7 +335,7 @@ TheoremDoc TextII.interleaveInj as "TextII.interleaveInj"
 TheoremDoc TextII.psiPairInj as "TextII.psiPairInj"
 /-- 実数平面から実数直線への単射。 -/
 TheoremDoc TextII.planeToLineInj as "TextII.planeToLineInj"
-/-- 演習29.4：実数平面と実数直線の濃度は等しい。 -/
+/-- 実数平面と実数直線の濃度は等しい。 -/
 TheoremDoc TextII.planeLineSameSize as "TextII.planeLineSameSize"
 /-- 有限集合の元をリストに並べ、再び有限集合に戻すと元の集合になります。 -/
 TheoremDoc Finset.toList_toFinset as "Finset.toList_toFinset"

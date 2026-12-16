@@ -46,7 +46,7 @@ theorem evenOfFour : ∀ n : ℤ, 4 ∣ n → Even n := by
   rw [hk]
   ring
 
-/-- 演習3.6(1)：逆を対偶で証明する。 -/
+/-- 逆を対偶で証明する。 -/
 theorem evenOfSquare (n : ℤ) : Even (n ^ 2) → Even n := by
   apply (TextII.contraIff (Even (n ^ 2)) (Even n)).mpr
   rw [Int.not_even_iff_odd, Int.not_even_iff_odd]
@@ -66,5 +66,5 @@ TheoremDoc TextII.negImp as "含意の否定を導く（TextII.negImp）"
 TheoremDoc TextII.contraIff as "元の命題と対偶の同値（TextII.contraIff）"
 /-- 必要条件と十分条件：4の倍数ならば偶数を証明した定理です。 -/
 TheoremDoc TextII.evenOfFour as "必要条件と十分条件：4の倍数ならば偶数（TextII.evenOfFour）"
-/-- 演習3.6(1)：逆を対偶で証明するを証明した定理です。 -/
-TheoremDoc TextII.evenOfSquare as "演習3.6(1)：逆を対偶で証明する（TextII.evenOfSquare）"
+/-- 逆を対偶で証明するを証明した定理です。 -/
+TheoremDoc TextII.evenOfSquare as "逆を対偶で証明する（TextII.evenOfSquare）"

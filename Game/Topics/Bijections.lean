@@ -30,7 +30,6 @@ theorem surjIffRangeUniv {α β : Type*} (f : α → β) : Function.Surjective f
   intro hf
   apply Set.ext
   intro y
-  change (∃ x, f x = y) ↔ True
   constructor
   intro hy
   exact True.intro
@@ -179,7 +178,6 @@ theorem squareToNonnegSurjective : Function.Surjective TextII.squareToNonneg := 
   intro y
   refine ⟨Real.sqrt y.val, ?_⟩
   apply Subtype.ext
-  change (Real.sqrt y.val) ^ 2 = y.val
   exact Real.sq_sqrt y.property
 
 theorem squareOnNonnegInjective : Function.Injective TextII.squareOnNonneg := by
@@ -194,7 +192,6 @@ theorem squareOnNonnegSurjective : Function.Surjective TextII.squareOnNonneg := 
   intro y
   refine ⟨⟨Real.sqrt y.val, Real.sqrt_nonneg _⟩, ?_⟩
   apply Subtype.ext
-  change (Real.sqrt y.val) ^ 2 = y.val
   exact Real.sq_sqrt y.property
 
 theorem squareOnNonnegBijective : Function.Bijective TextII.squareOnNonneg := by
@@ -236,21 +233,21 @@ TheoremDoc Classical.choose_spec as "Classical.choose_spec"
 DefinitionDoc TextII.inverseOfSurj as "TextII.inverseOfSurj"
 /-- TextII.inverseRight：全射性で選んだ入力が元の入力と一致することを、単射性を使って示します。 -/
 TheoremDoc TextII.inverseRight as "TextII.inverseRight"
-/-- Function.LeftInverse：左逆写像の条件は任意の x について g (f x) = x です。講座の calc を一手ずつの書き換えに直しています。 -/
+/-- Function.LeftInverse：左逆写像の条件は任意の x について g (f x) = x です。このゲームの calc を一手ずつの書き換えに直しています。 -/
 DefinitionDoc Function.LeftInverse as "Function.LeftInverse"
-/-- TextII.inverseLeft：左逆写像の条件は任意の x について g (f x) = x です。講座の calc を一手ずつの書き換えに直しています。 -/
+/-- TextII.inverseLeft：左逆写像の条件は任意の x について g (f x) = x です。このゲームの calc を一手ずつの書き換えに直しています。 -/
 TheoremDoc TextII.inverseLeft as "TextII.inverseLeft"
 /-- Function.RightInverse：右逆写像の条件は任意の y について f (g y) = y です。 -/
 DefinitionDoc Function.RightInverse as "Function.RightInverse"
-/-- TextII.injectiveOfLeft：補助定理を組み合わせて、教科書の定理14.3の両方向を証明します。 -/
+/-- TextII.injectiveOfLeft：補助定理を組み合わせて、全単射と逆写像の対応の両方向を証明します。 -/
 TheoremDoc TextII.injectiveOfLeft as "TextII.injectiveOfLeft"
-/-- TextII.surjectiveOfRight：補助定理を組み合わせて、教科書の定理14.3の両方向を証明します。 -/
+/-- TextII.surjectiveOfRight：補助定理を組み合わせて、全単射と逆写像の対応の両方向を証明します。 -/
 TheoremDoc TextII.surjectiveOfRight as "TextII.surjectiveOfRight"
-/-- TextII.leftFromComp：補助定理を組み合わせて、教科書の定理14.3の両方向を証明します。 -/
+/-- TextII.leftFromComp：補助定理を組み合わせて、全単射と逆写像の対応の両方向を証明します。 -/
 TheoremDoc TextII.leftFromComp as "TextII.leftFromComp"
-/-- TextII.rightFromComp：補助定理を組み合わせて、教科書の定理14.3の両方向を証明します。 -/
+/-- TextII.rightFromComp：補助定理を組み合わせて、全単射と逆写像の対応の両方向を証明します。 -/
 TheoremDoc TextII.rightFromComp as "TextII.rightFromComp"
-/-- TextII.bijectiveIffInverse：左逆写像 g と右逆写像 h があれば、その二つは等しくなります。講座の合成による calc 証明と同じ推論を、点ごとの等式で行います。 -/
+/-- TextII.bijectiveIffInverse：左逆写像 g と右逆写像 h があれば、その二つは等しくなります。このゲームの合成による calc 証明と同じ推論を、点ごとの等式で行います。 -/
 TheoremDoc TextII.bijectiveIffInverse as "TextII.bijectiveIffInverse"
 /-- TextII.oneToTwo：Unit は一元型、Bool は二元型です。oneToTwo は false を返し、twoToOne は () を返します。 -/
 DefinitionDoc TextII.oneToTwo as "TextII.oneToTwo"
@@ -276,13 +273,16 @@ TheoremDoc TextII.squareToNonnegSurjective as "TextII.squareToNonnegSurjective"
 TheoremDoc TextII.squareOnNonnegInjective as "TextII.squareOnNonnegInjective"
 /-- TextII.squareOnNonnegSurjective：二つの性質を組み合わせて、非負実数上の平方写像が全単射であることを示します。 -/
 TheoremDoc TextII.squareOnNonnegSurjective as "TextII.squareOnNonnegSurjective"
-/-- TextII.squareOnNonnegBijective：非負実数上の平方写像について、定理14.3を再利用します。 -/
+/-- TextII.squareOnNonnegBijective：非負実数上の平方写像について、全単射と逆写像の対応を再利用します。 -/
 TheoremDoc TextII.squareOnNonnegBijective as "TextII.squareOnNonnegBijective"
-/-- TextII.affineLeft：非負実数上の平方写像について、定理14.3を再利用します。 -/
+/-- TextII.affineLeft：非負実数上の平方写像について、全単射と逆写像の対応を再利用します。 -/
 TheoremDoc TextII.affineLeft as "TextII.affineLeft"
-/-- TextII.affineRight：非負実数上の平方写像について、定理14.3を再利用します。 -/
+/-- TextII.affineRight：非負実数上の平方写像について、全単射と逆写像の対応を再利用します。 -/
 TheoremDoc TextII.affineRight as "TextII.affineRight"
-/-- TextII.oneToTwoLeft：非負実数上の平方写像について、定理14.3を再利用します。 -/
+/-- TextII.oneToTwoLeft：非負実数上の平方写像について、全単射と逆写像の対応を再利用します。 -/
 TheoremDoc TextII.oneToTwoLeft as "TextII.oneToTwoLeft"
-/-- TextII.oneToTwoNotRight：非負実数上の平方写像について、定理14.3を再利用します。 -/
+/-- TextII.oneToTwoNotRight：非負実数上の平方写像について、全単射と逆写像の対応を再利用します。 -/
 TheoremDoc TextII.oneToTwoNotRight as "TextII.oneToTwoNotRight"
+
+/-- 二つの因子が非負なら、その積も非負です。 -/
+TheoremDoc mul_nonneg as "mul_nonneg"

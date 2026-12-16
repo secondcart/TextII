@@ -6,23 +6,30 @@ World "CardinalityBijections"
 Level 41
 Title "濃度の一致と二方向の大小"
 
-Introduction "Schröder–Bernsteinの定理と逆方向を組み合わせます。"
+Introduction "
+濃度の大小を単射が存在する向きで読みます。両方向の単射を一つの全単射にまとめるときに先ほどの定理を使えます。
+
+Schröder–Bernsteinの定理と逆方向を組み合わせます。
+"
 
 /-- 濃度の一致と二方向の大小。 -/
 Statement {α β : Type*} : TextII.SameSize α β ↔ TextII.SizeLE α β ∧ TextII.SizeLE β α := by
-  Hint "同値を二方向に分けます。"
-  Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"
+  Hint (strict := true) "同値を二方向に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "濃度の一致から二方向の単射を得る定理を利用します。"
-  Hint (hidden := true) "入力例：`exact TextII.sameSizeToLE`。変数名は画面に合わせてください。"
+  Hint (strict := true) "濃度の一致から二方向の単射を得る定理を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sameSizeToLE`"
   exact TextII.sameSizeToLE
-  Hint "二方向の大小を仮定します。"
-  Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二方向の大小を仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "定理18.3の帰結を利用します。"
-  Hint (hidden := true) "入力例：`exact TextII.sizeLEAntisymm h.1 h.2`。変数名は画面に合わせてください。"
+  Hint (strict := true) "この性質の帰結を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sizeLEAntisymm {h}.1 {h}.2`"
   exact TextII.sizeLEAntisymm h.1 h.2
 
 NewTheorem TextII.sameSizeToLE
 
-Conclusion "ここで証明した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 結論を構成する条件を個別に示す。 同値を二方向に分けます。 Lean：`constructor`\n2. 得られた証明を現在の結論に適用する。 濃度の一致から二方向の単射を得る定理を利用します。 Lean：`exact TextII.sameSizeToLE`\n3. 仮定を置くか、任意の対象を固定する。 二方向の大小を仮定します。 Lean：`intro h`\n4. 得られた証明を現在の結論に適用する。 定理18.3の帰結を利用します。 Lean：`exact TextII.sizeLEAntisymm h.1 h.2`"
+Conclusion "
+### 証明を振り返る
+等濃から双方向の単射を得るには全単射と逆写像を使います。双方向の単射から等濃に戻る向きが Schröder–Bernstein の定理です。
+"

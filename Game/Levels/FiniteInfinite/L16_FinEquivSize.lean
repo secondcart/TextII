@@ -2,16 +2,31 @@ import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
 Level 16
-Title "命題17.2：要素数の一意性"
+Title "要素数の一意性"
 
-Introduction "P(m) を「任意の n について Fin m と Fin n が全単射なら m = n」とします。Nat.rec は基底段階と帰納段階から P(m) を証明する自然数の帰納原理です。ゲームでは一行入力のため既に証明した段階を組み合わせます。"
+Introduction "
+`revert m` で m をゴールの全称量化に戻してから、`apply TextII.natInduction` で二つの目標を作ります。基底と帰納段階には直前の補題を使えます。
+"
 
-/-- 命題17.2：要素数の一意性。 -/
+/-- 要素数の一意性。 -/
 Statement (m : ℕ) : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n := by
-  Hint "帰納原理 Nat.rec に命題、基底、帰納段階、m を渡します。"
-  Hint (hidden := true) "入力例：`exact Nat.rec (motive := fun k => ∀ n : ℕ, (Fin k ≃ Fin n) → k = n) TextII.finSizeZero TextII.finSizeStep m`。変数名は画面に合わせてください。"
-  exact Nat.rec (motive := fun k => ∀ n : ℕ, (Fin k ≃ Fin n) → k = n) TextII.finSizeZero TextII.finSizeStep m
+  Hint (strict := true) "帰納する変数 {m} をゴールに戻し、「すべての自然数について」という形にします。"
+  Hint (hidden := true) (strict := true) "入力例　`revert {m}`"
+  revert m
+  Hint (strict := true) "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply TextII.natInduction`"
+  apply TextII.natInduction
+  Hint (strict := true) "最初は添字が 0 の場合です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.finSizeZero`"
+  exact TextII.finSizeZero
+  Hint (strict := true) "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.finSizeStep`"
+  exact TextII.finSizeStep
 
-NewTheorem TextII.finSizeStep
+NewTheorem TextII.finSizeStep TextII.natInduction
+NewTactic «revert»
 
-Conclusion "要素数の一意性を数学的帰納法で証明しました。card_congr は使っていません。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 帰納原理 Nat.rec に命題、基底、帰納段階、m を渡します。 Lean：`exact Nat.rec (motive := fun k => ∀ n : ℕ, (Fin k ≃ Fin n) → k = n) TextII.finSizeZero TextII.finSizeStep m`"
+Conclusion "
+### 紙の証明
+m について帰納する。m = 0 なら空集合に対応する集合は空である。m+1 個のときは相手も空でなく、対応する一組を除けば m 個の場合に戻る。残りの個数が等しいので元の個数も等しい。
+"

@@ -54,7 +54,6 @@ def shiftOrderIso : ℤ ≃o ℤ where
     exact shiftOrderIff x y
 
 theorem shiftOrderIsoApply (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x ≤ y := by
-  change TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y
   exact TextII.shiftOrderIff x y
 
 def eqOrder (x y : Bool) : Prop := x = y
@@ -100,15 +99,12 @@ def RelPreserving {α β : Type*} (r : α → α → Prop) (s : β → β → Pr
 
 theorem idPreservesOrder : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
   intro x y hxy
-  change x = y at hxy
-  change x = y ∨ (x = false ∧ y = true)
   exact Or.inl hxy
 
 theorem idReverseNotPreserving : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) := by
   intro h
   have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩
   have hbad := h false true hft
-  change false = true at hbad
   cases hbad
 
 theorem reflectsOrder {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf : Function.Injective f) (hm : Monotone f) (x y : α) (hxy : f x ≤ f y) : x ≤ y := by
@@ -155,7 +151,6 @@ theorem evenDoubleSurj : Function.Surjective TextII.evenDouble := by
   rcases z.property with ⟨n, hn⟩
   refine ⟨n, ?_⟩
   apply Subtype.ext
-  change 2 * n = z.val
   exact hn.symm
 
 theorem evenDoubleBijective : Function.Bijective TextII.evenDouble := by
@@ -179,7 +174,6 @@ theorem inversePreservesAdd {α β : Type*} [Add α] [Add β] (e : α ≃ β) (h
 
 theorem evenInverseAdd : TextII.PreservesAdd TextII.evenEquiv.symm := by
   apply TextII.inversePreservesAdd
-  change TextII.PreservesAdd TextII.evenDouble
   exact TextII.evenDoubleAdd
 
 noncomputable def evenAddEquiv : ℤ ≃+ EvenInt where
@@ -298,7 +292,7 @@ TheoremDoc TextII.shiftRightInv as "TextII.shiftRightInv"
 TheoremDoc TextII.shiftBijective as "TextII.shiftBijective"
 /-- 逆写像との合成。 -/
 TheoremDoc TextII.shiftInverse as "TextII.shiftInverse"
-/-- 演習27.2(1)の具体例：全単射でも加法を保たない。 -/
+/-- 全単射でも加法を保たない。 -/
 TheoremDoc TextII.shiftNotAdd as "TextII.shiftNotAdd"
 /-- 同じ全単射は順序を保つ。 -/
 TheoremDoc TextII.shiftMonotone as "TextII.shiftMonotone"
@@ -330,17 +324,17 @@ TheoremDoc TextII.evenAddClosed as "TextII.evenAddClosed"
 TheoremDoc TextII.evenDoubleInj as "TextII.evenDoubleInj"
 /-- 整数から偶数全体への全射性。 -/
 TheoremDoc TextII.evenDoubleSurj as "TextII.evenDoubleSurj"
-/-- 例27.1：整数と偶数全体は同じ濃度。 -/
+/-- 整数と偶数全体は同じ濃度。 -/
 TheoremDoc TextII.evenDoubleBijective as "TextII.evenDoubleBijective"
-/-- 例27.1：2倍する写像は加法を保つ。 -/
+/-- 2倍する写像は加法を保つ。 -/
 TheoremDoc TextII.evenDoubleAdd as "TextII.evenDoubleAdd"
-/-- 演習27.2(3)：加法を保つ全単射の逆も加法を保つ。 -/
+/-- 加法を保つ全単射の逆も加法を保つ。 -/
 TheoremDoc TextII.inversePreservesAdd as "TextII.inversePreservesAdd"
 /-- 偶数から整数への逆写像も加法を保つ。 -/
 TheoremDoc TextII.evenInverseAdd as "TextII.evenInverseAdd"
 /-- AddEquivから加法の保存を取り出す。 -/
 TheoremDoc TextII.evenAddIsoMap as "TextII.evenAddIsoMap"
-/-- 演習27.2(2)：2倍する写像は乗法を保たない。 -/
+/-- 2倍する写像は乗法を保たない。 -/
 TheoremDoc TextII.doubleNotMul as "TextII.doubleNotMul"
 /-- 1は偶数ではない。 -/
 TheoremDoc TextII.oneNotEven as "TextII.oneNotEven"
@@ -354,7 +348,7 @@ TheoremDoc TextII.noMultiplicativeBijection as "TextII.noMultiplicativeBijection
 TheoremDoc TextII.posOneLeast as "TextII.posOneLeast"
 /-- 順序を保つ全射は最小元を最小元に送る。 -/
 TheoremDoc TextII.monotoneImageLeast as "TextII.monotoneImageLeast"
-/-- 演習27.2(4)：正の自然数から整数への順序保存全射はない。 -/
+/-- 正の自然数から整数への順序保存全射はない。 -/
 TheoremDoc TextII.noMonotoneSurj as "TextII.noMonotoneSurj"
 /-- 自然数と整数は通常の順序について同型でない。 -/
 TheoremDoc TextII.noOrderBijection as "TextII.noOrderBijection"

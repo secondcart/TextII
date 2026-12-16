@@ -4,15 +4,22 @@ World "SetFamilies"
 Level 7
 Title "共通部分の所属を特定の添字に適用する"
 
-Introduction "すべての集合に属しているので、指定された j に対応する集合にも属します。"
+Introduction "
+すべての集合に属しているので、指定された j に対応する集合にも属します。
 
-/-- 共通部分の所属を特定の添字に適用する。表示された命題を証明してください。 -/
+ここで示すのは `x ∈ A j` です。
+"
+
+/-- 共通部分の所属を特定の添字に適用する。 -/
 Statement {α ι : Type*} (A : ι → Set α) (x : α) (j : ι) (hx : x ∈ (⋂ i, A i)) : x ∈ A j := by
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [Set.mem_iInter] at {hx}` で仮定を全称命題に変えます。"
+  Hint (strict := true) "共通部分への所属を、すべての集合に入るという仮定に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iInter] at {hx}`"
   rw [Set.mem_iInter] at hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hx} {j}` で j を代入します。"
+  Hint (strict := true) "すべての添字についての主張から、j 番目の場合だけを取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hx} {j}`"
   exact hx j
 
-Conclusion "共通部分への所属から必要な添字の条件を取り出せます。\n\n### 証明の流れとLeanの対応\n1. 等式または同値を用いて書き換える。 Lean：`rw [Set.mem_iInter] at hx`\n2. 得られた証明を現在の結論に適用する。 Lean：`exact hx j`"
+Conclusion "
+### 紙の証明
+x が集合族の共通部分に属するということは、どの添字 i に対しても x が A(i) に入るということである。そこで i に j を代入するだけで求める所属が従う。
+"

@@ -4,53 +4,55 @@ World "SetFamilies"
 Level 24
 Title "全体集合 U に関するDe Morgan：第二式"
 
-Introduction "第一式と同様に全体集合 U を保持します。順方向では「すべての A i に属するわけではない」ことから反例の添字を得ます。"
+Introduction "
+第一式と同様に全体集合 U を保持します。順方向では「すべての A i に属するわけではない」ことから反例の添字を得ます。
+"
 
-/-- 全体集合 U に関するDe Morgan：第二式。表示された命題を証明してください。 -/
+/-- 全体集合 U に関するDe Morgan：第二式。 -/
 Statement {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relInter U A = TextII.relUnion U (fun i => U \ A i) := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で所属条件を比較します。"
+  Hint (strict := true) "U に属するという条件を保ちながら、左右の所属条件を比較します。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (x ∈ U ∧ ¬ (x ∈ U ∧ ∀ i, x ∈ A i)) ↔ (x ∈ U ∧ ∃ i, x ∈ U ∧ x ∉ A i)` と定義を展開します。"
-  change (x ∈ U ∧ ¬ (x ∈ U ∧ ∀ i, x ∈ A i)) ↔ (x ∈ U ∧ ∃ i, x ∈ U ∧ x ∉ A i)
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "全添字での所属が破れることと、ある添字で差集合に入ることを互いに導きます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で左辺を仮定します。"
+  Hint (strict := true) "まず U に属するが相対的な共通部分には入らないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hu, hn⟩` で二条件を取り出します。"
+  Hint (strict := true) "U への所属と、共通部分に入らないという条件に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hu, hn⟩`"
   rcases h with ⟨hu, hn⟩
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨{hu}, ?_⟩` で U への所属を渡します。"
+  Hint (strict := true) "相対的な和集合が要求する U への所属を先に満たします。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "`have` で全称命題の否定 hbad を得ます。`fun hall` は全称命題の証明を受け取り hn に渡す関数です。"
+  Hint (strict := true) "もし全添字で所属が成立すれば、U への所属と組にして共通部分に入れます。よって全称命題は偽です。"
+  Hint (hidden := true) (strict := true) "入力例　`have hbad : ¬ (∀ i, {x} ∈ {A} i) := fun hall => {hn} ⟨{hu}, hall⟩`"
   have hbad : ¬ (∀ i, x ∈ A i) := fun hall => hn ⟨hu, hall⟩
-  Hint "と同じ考え方で、条件を明示して反例の添字を取り出します。"
-  Hint (hidden := true) "`rcases (TextII.notAll _).mp hbad with ⟨i, hi⟩` と同じ考え方で、条件を明示して反例の添字を取り出します。"
+  Hint (strict := true) "全称の否定から、実際に所属が失敗する添字を一つ取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.notAll (fun i => {x} ∈ {A} i)).mp {hbad} with ⟨i, hi⟩`"
   rcases (TextII.notAll (fun i => x ∈ A i)).mp hbad with ⟨i, hi⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact ⟨{i}, {hu}, {hi}⟩` で相対和集合への所属を示します。"
+  Hint (strict := true) "その添字で U への所属と個別の非所属がそろうので、差集合に入ります。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{i}, {hu}, {hi}⟩`"
   exact ⟨i, hu, hi⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h`。"
+  Hint (strict := true) "今度は U の中でどれかの差集合に入っていると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hu, i, _, hi⟩` で反例を取り出します。"
+  Hint (strict := true) "U への所属は一つだけ残し、失敗する添字とその非所属を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hu, i, _, hi⟩`"
   rcases h with ⟨hu, i, _, hi⟩
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨{hu}, ?_⟩` で U への所属を渡します。"
+  Hint (strict := true) "残すのは相対的な共通部分には属さないという条件だけです。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hall` で相対共通部分への所属を仮定します。"
+  Hint (strict := true) "仮に相対的な共通部分に入れば、すべての添字で所属が成立します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hall`"
   intro hall
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hi} ({hall}.2 {i})` で矛盾します。"
+  Hint (strict := true) "先ほど見つけた添字だけを選ぶと、共通部分が要求する所属と非所属が衝突します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hi} ({hall}.2 {i})`"
   exact hi (hall.2 i)
 
 NewTheorem TextII.relativeComplUnion
 
-Conclusion "第二式も空の添字型を除外する必要はありません。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 定義上等しい具体的な式に読み替える。 Lean：`change (x ∈ U ∧ ¬ (x ∈ U ∧ ∀ i, x ∈ A i)) ↔ (x ∈ U ∧ ∃ i, x ∈ U ∧ x ∉ A i)`\n3. 結論を構成する条件を個別に示す。 Lean：`constructor`\n4. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n5. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨hu, hn⟩`\n6. 現在のゴールに対応する証明操作を行う。 Lean：`refine ⟨hu, ?_⟩`\n7. 後で利用する中間結果を証明する。 Lean：`have hbad : ¬ (∀ i, x ∈ A i) := fun hall => hn ⟨hu, hall⟩`\n8. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases (TextII.notAll (fun i => x ∈ A i)).mp hbad with ⟨i, hi⟩`\n9. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨i, hu, hi⟩`\n10. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n11. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨hu, i, _, hi⟩`\n12. 現在のゴールに対応する証明操作を行う。 Lean：`refine ⟨hu, ?_⟩`\n13. 仮定を置くか、任意の対象を固定する。 Lean：`intro hall`\n14. 得られた証明を現在の結論に適用する。 Lean：`exact hi (hall.2 i)`"
+Conclusion "
+### 証明を振り返る
+U に属し、すべての集合に属するわけではないということは、ある添字で U 内の補集合に入るということです。添字が空なら、どちらも空集合になります。
+"

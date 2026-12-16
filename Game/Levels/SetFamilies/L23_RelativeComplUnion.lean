@@ -4,59 +4,61 @@ World "SetFamilies"
 Level 23
 Title "全体集合 U に関するDe Morgan：第一式"
 
-Introduction "教科書の任意の全体集合 U を明示します。両辺に U への所属を残します。relUnion と relInter が U への所属を要求するので、各 A i ⊆ U を追加仮定にする必要はありません。"
+Introduction "
+任意の全体集合 U を明示します。両辺に U への所属を残します。relUnion と relInter が U への所属を要求するので、各 A i ⊆ U を追加仮定にする必要はありません。
+"
 
-/-- 全体集合 U に関するDe Morgan：第一式。表示された命題を証明してください。 -/
+/-- 全体集合 U に関するDe Morgan：第一式。 -/
 Statement {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relUnion U A = TextII.relInter U (fun i => U \ A i) := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で外延性を利用します。"
+  Hint (strict := true) "相対的な和集合と共通部分では、U に属する条件がどこに残るかを元ごとに調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (x ∈ U ∧ ¬ (x ∈ U ∧ ∃ i, x ∈ A i)) ↔ (x ∈ U ∧ ∀ i, x ∈ U ∧ x ∉ A i)` で両辺の定義を展開します。"
-  change (x ∈ U ∧ ¬ (x ∈ U ∧ ∃ i, x ∈ A i)) ↔ (x ∈ U ∧ ∀ i, x ∈ U ∧ x ∉ A i)
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "U の中で和集合から外れることと、各差集合すべてに入ることを互いに導きます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で左辺を仮定します。"
+  Hint (strict := true) "まず U の中で相対的な和集合から外れていると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hu, hn⟩` で U への所属と非所属を得ます。"
+  Hint (strict := true) "U への所属と、相対的な和集合への非所属を別々に取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hu, hn⟩`"
   rcases h with ⟨hu, hn⟩
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨{hu}, ?_⟩` で U への所属を渡します。"
+  Hint (strict := true) "右辺の外側にある U への所属を先に満たします。次はすべての添字に関する条件です。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro i` で任意の添字を取ります。"
+  Hint (strict := true) "どの差集合にも入ることを示すため、任意の添字を一つ固定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro i`"
   intro i
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨{hu}, ?_⟩` で各相対補集合にも U への所属を渡します。"
+  Hint (strict := true) "個々の差集合でも U への所属が必要です。これを使い、非所属だけを残します。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hi` で A i への所属を仮定します。"
+  Hint (strict := true) "固定した添字の集合に入ると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hi`"
   intro hi
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hn} ⟨{hu}, ⟨{i}, {hi}⟩⟩` で矛盾します。"
+  Hint (strict := true) "U への所属と、この添字での所属があれば、相対的な和集合に入れてしまいます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hn} ⟨{hu}, ⟨{i}, {hi}⟩⟩`"
   exact hn ⟨hu, ⟨i, hi⟩⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h`。"
+  Hint (strict := true) "逆に、U に属し、どの添字の差集合にも入るとします。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hu, hall⟩` で二つの条件を取り出します。"
+  Hint (strict := true) "U への所属と、任意の添字を与えると使える条件とを取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hu, hall⟩`"
   rcases h with ⟨hu, hall⟩
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨{hu}, ?_⟩` で U への所属を渡します。"
+  Hint (strict := true) "左の差集合に必要な U への所属は分かっています。残るのは相対的な和集合への非所属です。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hex` で相対和集合への所属を仮定します。"
+  Hint (strict := true) "仮に相対的な和集合へ入るとします。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hex`"
   intro hex
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {hex} with ⟨_, i, hi⟩` で添字を取り出します。"
+  Hint (strict := true) "U に属することは既知です。ここで必要なのは添字一つとその集合への所属です。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hex} with ⟨_, i, hi⟩`"
   rcases hex with ⟨_, i, hi⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact ({hall} {i}).2 {hi}` で矛盾を得ます。"
+  Hint (strict := true) "その添字で差集合の条件を使うと、第二成分がいまの所属を否定します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ({hall} {i}).2 {hi}`"
   exact (hall i).2 hi
 
 NewTheorem TextII.complIInter
 
-Conclusion "空の添字型の場合にも U への所属が保持されるため成立します。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 定義上等しい具体的な式に読み替える。 Lean：`change (x ∈ U ∧ ¬ (x ∈ U ∧ ∃ i, x ∈ A i)) ↔ (x ∈ U ∧ ∀ i, x ∈ U ∧ x ∉ A i)`\n3. 結論を構成する条件を個別に示す。 Lean：`constructor`\n4. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n5. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨hu, hn⟩`\n6. 現在のゴールに対応する証明操作を行う。 Lean：`refine ⟨hu, ?_⟩`\n7. 仮定を置くか、任意の対象を固定する。 Lean：`intro i`\n8. 現在のゴールに対応する証明操作を行う。 Lean：`refine ⟨hu, ?_⟩`\n9. 仮定を置くか、任意の対象を固定する。 Lean：`intro hi`\n10. 得られた証明を現在の結論に適用する。 Lean：`exact hn ⟨hu, ⟨i, hi⟩⟩`\n11. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n12. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨hu, hall⟩`\n13. 現在のゴールに対応する証明操作を行う。 Lean：`refine ⟨hu, ?_⟩`\n14. 仮定を置くか、任意の対象を固定する。 Lean：`intro hex`\n15. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases hex with ⟨_, i, hi⟩`\n16. 得られた証明を現在の結論に適用する。 Lean：`exact (hall i).2 hi`"
+Conclusion "
+### 証明を振り返る
+U 内で和集合から外れるには、どの添字でも元がその集合に入らないことが必要十分です。U への所属を外側に残すので、添字が空でも両辺は U になります。
+"

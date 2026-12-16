@@ -11,10 +11,10 @@ Leanの `Prop` は命題の型です。`(2 : ℕ) + 3 = 5` は自然数の等式
 前作で使った `norm_num` で数値計算を確かめましょう。`rfl` は、両辺が定義上同じ等号を証明します。今回の自然数の等式は `rfl` でも証明できます。否定 `¬ P` は `P → False` の意味です。
 "
 
-/-- 真な命題：2 + 3 = 5。表示された命題を証明してください。 -/
+/-- 真な命題：2 + 3 = 5。 -/
 Statement : (2 : ℕ) + 3 = 5 := by
-  Hint "数値だけの等式です。 で両辺を計算しましょう。"
-  Hint (hidden := true) "数値だけの等式です。`norm_num` で両辺を計算しましょう。"
+  Hint (strict := true) "左辺で 2 に 3 を足した数を、右辺の 5 と比べてみましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
 NewTactic norm_num rfl

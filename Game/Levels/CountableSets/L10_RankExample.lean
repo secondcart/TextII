@@ -6,15 +6,22 @@ World "CountableSets"
 Level 10
 Title "整数の番号付けの具体例"
 
-Introduction "整数の番号付けの具体例。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+正の整数 z に奇数 2z−1、0 以下の整数 z に偶数 −2z を割り当てます。番号 0, 1, 2, 3 に対応する整数を紙に並べてみましょう。
+
+まず手で候補を挙げてから、有限個の計算で予想を確かめます。
+"
 
 /-- 整数の番号付けの具体例。 -/
 Statement : TextII.intRank (-2) = 4 := by
-  Hint "定義を実際に計算して確認します。"
-  Hint (hidden := true) "入力例：`decide`。変数名は画面に合わせてください。"
+  Hint (strict := true) "定義を実際に計算して確認します。"
+  Hint (hidden := true) (strict := true) "入力例　`decide`"
   decide
 
 NewDefinition TextII.intRank
 NewTheorem TextII.intRankNonneg
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 決定可能な命題を計算で確認する。 定義を実際に計算して確認します。 Lean：`decide`"
+Conclusion "
+### 証明を振り返る
+−2 は正でない側の規則を使うので、番号は −2 × (−2) = 4 です。負の整数には正の偶数番号が割り当てられます。
+"

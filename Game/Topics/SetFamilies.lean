@@ -58,7 +58,7 @@ theorem existsRadiusLt (r : ℝ) (hr : 0 < r) : ∃ n : TextII.PositiveIndex, Te
   rw [mul_comm r (n.val : ℝ)]
   exact hmul
 
-/-- 例8.1前半：原点を中心とする開区間の共通部分。 -/
+/-- 原点を中心とする開区間の共通部分。 -/
 theorem centeredOpenInter : (⋂ n, TextII.centeredOpen n) = ({0} : Set ℝ) := by
   ext x
   rw [Set.mem_iInter, Set.mem_singleton_iff]
@@ -68,23 +68,22 @@ theorem centeredOpenInter : (⋂ n, TextII.centeredOpen n) = ({0} : Set ℝ) := 
   have hp : 0 < |x| := abs_pos.mpr hne
   rcases TextII.existsRadiusLt |x| hp with ⟨n, hn⟩
   have hx := hall n
-  change -TextII.radius n < x ∧ x < TextII.radius n at hx
+  rw [TextII.centeredOpen, Set.mem_Ioo] at hx
   have habs : |x| < TextII.radius n := abs_lt.mpr hx
   linarith
   intro hx
   subst x
   intro n
-  change -TextII.radius n < 0 ∧ 0 < TextII.radius n
+  rw [TextII.centeredOpen, Set.mem_Ioo]
   have hp := TextII.radiusPos n
   constructor
   linarith
   exact hp
 
-/-- 例8.1後半：正の開区間の共通部分は空。 -/
+/-- 正の開区間の共通部分は空。 -/
 theorem positiveOpenInter : (⋂ n, TextII.positiveOpen n) = (∅ : Set ℝ) := by
   ext x
   rw [Set.mem_iInter]
-  change (∀ n, x ∈ TextII.positiveOpen n) ↔ False
   constructor
   intro hall
   rcases TextII.existsPositiveIndexGt 0 with ⟨k, hk⟩
@@ -100,9 +99,8 @@ theorem positiveOpenInter : (⋂ n, TextII.positiveOpen n) = (∅ : Set ℝ) := 
 /-- 無限個のDe Morgan：和集合の補集合。 -/
 theorem complIUnion {α ι : Type*} (A : ι → Set α) : (⋃ i, A i)ᶜ = ⋂ i, (A i)ᶜ := by
   ext x
-  change (¬ (x ∈ (⋃ i, A i))) ↔ x ∈ (⋂ i, (A i)ᶜ)
+  rw [Set.mem_compl_iff]
   rw [Set.mem_iUnion, Set.mem_iInter]
-  change (¬ (∃ i, x ∈ A i)) ↔ ∀ i, x ∉ A i
   constructor
   intro h
   intro i hi
@@ -114,15 +112,13 @@ theorem complIUnion {α ι : Type*} (A : ι → Set α) : (⋃ i, A i)ᶜ = ⋂ 
 /-- 無限個のDe Morgan：共通部分の補集合。 -/
 theorem complIInter {α ι : Type*} (A : ι → Set α) : (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ := by
   ext x
-  change (¬ (x ∈ (⋂ i, A i))) ↔ x ∈ (⋃ i, (A i)ᶜ)
+  rw [Set.mem_compl_iff]
   rw [Set.mem_iInter, Set.mem_iUnion]
-  change (¬ (∀ i, x ∈ A i)) ↔ ∃ i, x ∉ A i
   exact TextII.notAll (fun i => x ∈ A i)
 
 /-- 全体集合 U に関するDe Morgan：第一式。 -/
 theorem relativeComplUnion {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relUnion U A = TextII.relInter U (fun i => U \ A i) := by
   ext x
-  change (x ∈ U ∧ ¬ (x ∈ U ∧ ∃ i, x ∈ A i)) ↔ (x ∈ U ∧ ∀ i, x ∈ U ∧ x ∉ A i)
   constructor
   intro h
   rcases h with ⟨hu, hn⟩
@@ -141,7 +137,6 @@ theorem relativeComplUnion {α ι : Type*} (U : Set α) (A : ι → Set α) : U 
 /-- 全体集合 U に関するDe Morgan：第二式。 -/
 theorem relativeComplInter {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relInter U A = TextII.relUnion U (fun i => U \ A i) := by
   ext x
-  change (x ∈ U ∧ ¬ (x ∈ U ∧ ∀ i, x ∈ A i)) ↔ (x ∈ U ∧ ∃ i, x ∈ U ∧ x ∉ A i)
   constructor
   intro h
   rcases h with ⟨hu, hn⟩
@@ -203,9 +198,9 @@ TheoremDoc abs_lt as "abs_lt"
 TheoremDoc TextII.existsRadiusLt as "TextII.existsRadiusLt"
 /-- 0 と 1/n の間の開区間。 -/
 DefinitionDoc TextII.positiveOpen as "TextII.positiveOpen"
-/-- 例8.1前半：原点を中心とする開区間の共通部分。 -/
+/-- 原点を中心とする開区間の共通部分。 -/
 TheoremDoc TextII.centeredOpenInter as "TextII.centeredOpenInter"
-/-- 例8.1後半：正の開区間の共通部分は空。 -/
+/-- 正の開区間の共通部分は空。 -/
 TheoremDoc TextII.positiveOpenInter as "TextII.positiveOpenInter"
 /-- 無限個のDe Morgan：和集合の補集合。 -/
 TheoremDoc TextII.complIUnion as "TextII.complIUnion"

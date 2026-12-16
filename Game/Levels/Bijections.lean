@@ -32,6 +32,10 @@ import Game.Levels.Bijections.L31_SquareOnNonnegBijective
 import Game.Levels.Bijections.L32_SquareInverseExists
 
 World "Bijections"
-Title "単射・全射・全単射"
-Introduction "第14回：単射と全射の定義、反例、逆写像の存在と一意性を学びます。"
-Conclusion "第14回をクリアしました。次は第15回「像と逆像」に進みましょう。"
+Title "第14回　単射・全射・全単射"
+Introduction "
+単射と全射の定義、反例、逆写像の存在と一意性を学びます。
+"
+Conclusion "
+単射性は同じ出力から入力が決まること、全射性はどの出力にも入力があることでした。第15回は集合への作用、第16回は合成と商への作用を扱います。
+"

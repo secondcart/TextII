@@ -4,17 +4,22 @@ World "Relations"
 Level 1
 Title "順序対の集合：大小関係の成立"
 
-Introduction "二項関係は直積の部分集合です。lessPairs は自然数全体で第一成分が第二成分より小さい順序対を集めます。教科書の有限集合上の関係とは範囲が異なります。"
+Introduction "
+二項関係は直積の部分集合です。lessPairs は自然数全体で第一成分が第二成分より小さい順序対を集めます。有限集合上の関係とは範囲が異なります。
+"
 
-/-- 順序対の集合：大小関係の成立。表示された命題を証明してください。 -/
+/-- 順序対の集合：大小関係の成立。 -/
 Statement : ((1, 2) : ℕ × ℕ) ∈ TextII.lessPairs := by
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (1 : ℕ) < 2` で所属条件を展開します。"
+  Hint (strict := true) "所属条件を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change (1 : ℕ) < 2`"
   change (1 : ℕ) < 2
-  Hint "具体的な数値を計算する。"
-  Hint (hidden := true) "具体的な不等式を `norm_num` で確認します。"
+  Hint (strict := true) "具体的な不等式を確認します。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.lessPairs
 
-Conclusion "順序対の所属を不等式へ翻訳できました。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 Lean：`change (1 : ℕ) < 2`\n2. 具体的な数値を計算する。 Lean：`norm_num`"
+Conclusion "
+### 証明を振り返る
+関係を順序対の集合として表すと、(1, 2) の所属は 1 < 2 と同じ意味です。左の数を第一成分に置きます。
+"

@@ -4,14 +4,21 @@ World "FiniteInfinite"
 Level 21
 Title "部分集合の要素数は元の集合以下"
 
-Introduction "Fintype α と Fintype S は両方の列挙データです。"
+Introduction "
+S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
+
+Fintype α と Fintype S は両方の列挙データです。
+"
 
 /-- 部分集合の要素数は元の集合以下。 -/
 Statement {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ Fintype.card α := by
-  Hint "包含写像の単射性から要素数を比較します。"
-  Hint (hidden := true) "入力例：`exact Fintype.card_le_of_injective (TextII.inclusion S) (TextII.inclusionInjective S)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "包含写像の単射性から要素数を比較します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Fintype.card_le_of_injective (TextII.inclusion {S}) (TextII.inclusionInjective {S})`"
   exact Fintype.card_le_of_injective (TextII.inclusion S) (TextII.inclusionInjective S)
 
 NewTheorem TextII.subsetFinite Fintype.card_le_of_injective
 
-Conclusion "部分集合の要素数は増えません。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 包含写像の単射性から要素数を比較します。 Lean：`exact Fintype.card_le_of_injective (TextII.inclusion S) (TextII.inclusionInjective S)`"
+Conclusion "
+### 証明を振り返る
+部分集合の元は、包含写像で元の集合の異なる元に対応します。有限の場合、この単射から要素数の不等式が従います。
+"

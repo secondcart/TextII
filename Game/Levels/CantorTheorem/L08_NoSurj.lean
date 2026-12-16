@@ -6,21 +6,27 @@ universe cantorU
 
 World "CantorTheorem"
 Level 8
-Title "定理21.1前半：冪集合への全射は存在しない"
+Title "冪集合への全射は存在しない"
 
-Introduction "任意の型と任意の写像について証明します。有限性、無限性、非空性、排中律は仮定していません。"
+Introduction "
+もし D がある f(a) と一致したら、a が D に入ることと入らないことが同値になります。まずこの論理的な矛盾を切り出しましょう。
 
-/-- 定理21.1前半：冪集合への全射は存在しない。 -/
+任意の型と任意の写像について証明します。有限性、無限性、非空性、排中律は仮定していません。
+"
+
+/-- 冪集合への全射は存在しない。 -/
 Statement {α : Type*} (f : α → Set α) : ¬ Function.Surjective f := by
-  Hint "全射であると仮定します。"
-  Hint (hidden := true) "入力例：`intro hf`。変数名は画面に合わせてください。"
+  Hint (strict := true) "全射であると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
   intro hf
-  Hint "全射なら対角集合にも原像 d が存在するはずです。"
-  Hint (hidden := true) "入力例：`rcases hf (TextII.cantorDiagonal f) with ⟨d, hd⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "全射なら対角集合にも原像 d が存在するはずです。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hf} (TextII.cantorDiagonal {f}) with ⟨d, hd⟩`"
   rcases hf (TextII.cantorDiagonal f) with ⟨d, hd⟩
-  Hint "対角集合は f d と一致しないため矛盾します。"
-  Hint (hidden := true) "入力例：`exact TextII.cantorDiagonalNe f d hd.symm`。変数名は画面に合わせてください。"
+  Hint (strict := true) "対角集合は {f} {d} と一致しないため矛盾します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorDiagonalNe {f} {d} {hd}.symm`"
   exact TextII.cantorDiagonalNe f d hd.symm
 
-
-Conclusion "定理21.1前半：冪集合への全射は存在しないを確認しました。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 全射であると仮定します。 Lean：`intro hf`\n2. 仮定を分解し、必要な証人や条件を取り出す。 全射なら対角集合にも原像 d が存在するはずです。 Lean：`rcases hf (TextII.cantorDiagonal f) with ⟨d, hd⟩`\n3. 得られた証明を現在の結論に適用する。 対角集合は f d と一致しないため矛盾します。 Lean：`exact TextII.cantorDiagonalNe f d hd.symm`"
+Conclusion "
+### 紙の証明
+f が全射なら、自分の像に入らない元を集めた対角集合 D にも原像 a がある。f(a) = D を定義に代入すれば、a ∈ D と a ∉ D が同値になる。どちらを仮定しても矛盾する。
+"

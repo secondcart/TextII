@@ -4,17 +4,24 @@ World "Maps"
 Level 26
 Title "恒等写像との合成：左"
 
-Introduction "終域の恒等写像を f の後に作用させます。"
+Introduction "
+`g ∘ f` は f を先に計算します。写像の等号を示すには、入力を一つ固定して出力が等しくなる理由を探します。
 
-/-- 恒等写像との合成：左。表示された命題を証明してください。 -/
+終域の恒等写像を f の後に作用させます。
+"
+
+/-- 恒等写像との合成：左。 -/
 Statement {α β : Type*} (f : α → β) : id ∘ f = f := by
-  Hint "任意の入力で値を比較します。"
-  Hint (hidden := true) "入力例：`funext x`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の入力で値を比較します。"
+  Hint (hidden := true) (strict := true) "入力例　`funext x`"
   funext x
-  Hint "id は f x をそのまま返します。"
-  Hint (hidden := true) "入力例：`rfl`。変数名は画面に合わせてください。"
+  Hint (strict := true) "id は {f} {x} をそのまま返します。"
+  Hint (hidden := true) (strict := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.mapCompAssoc
 
-Conclusion "元の写像と等しいです。\n\n### 証明の流れとLeanの対応\n1. 任意の入力での値の一致を示す。 任意の入力で値を比較します。 Lean：`funext x`\n2. 両辺が定義上等しいことを確認する。 id は f x をそのまま返します。 Lean：`rfl`"
+Conclusion "
+### 証明を振り返る
+f の出力を恒等写像に渡しても値は変わりません。したがって終域側の恒等写像を左から合成すると f が残ります。
+"

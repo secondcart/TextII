@@ -8,20 +8,21 @@ Introduction "
 集合 {x : ℝ | 0 < x} は正の実数全体です。全称量化では集合への所属を仮定し、そのとき条件が成り立つことを示します。
 "
 
-/-- 制限付き全称量化：正の実数。表示された命題を証明してください。 -/
+/-- 制限付き全称量化：正の実数。 -/
 Statement : ∀ x ∈ ({x : ℝ | 0 < x}), 0 ≤ x := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x hx` で任意の実数 x と所属条件を導入します。"
+  Hint (strict := true) "正の実数の集合に属する元を、その所属の仮定と一緒に取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "所属条件の意味を明示します。`change 0 < {x} at {hx}`。"
+  Hint (strict := true) "集合に入る条件を書き下すと、0 より大きいという不等式になります。"
+  Hint (hidden := true) (strict := true) "入力例　`change 0 < {x} at {hx}`"
   change 0 < x at hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "正なら非負です。`exact le_of_lt {hx}`。"
+  Hint (strict := true) "0 より大きいなら 0 以上でもあります。等号を許す形に弱めましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`exact le_of_lt {hx}`"
   exact le_of_lt hx
 
 NewTheorem le_of_lt
 
 Conclusion "
-全称量化で所属条件を仮定するのは、集合の外の対象について何も要求していないためです。
+### 証明を振り返る
+正の実数の集合に入る x は 0 < x を満たすので 0 ≤ x です。制限付き全称命題では、集合の外の元に対してこの結論を要求しません。
 "

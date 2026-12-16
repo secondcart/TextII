@@ -6,6 +6,9 @@ def modRel (d m n : ℤ) : Prop := ∃ k : ℤ, m - n = d * k
 
 def eqClass {α : Type*} (R : α → α → Prop) (a : α) : Set α := {x | R x a}
 
+theorem mem_eqClass {α : Type*} {R : α → α → Prop} {x a : α} :
+    x ∈ eqClass R a ↔ R x a := Iff.rfl
+
 def classes {α : Type*} (R : α → α → Prop) : Set (Set α) := {S | ∃ a : α, S = eqClass R a}
 
 def IsPartition {α : Type*} (P : Set (Set α)) : Prop :=
@@ -20,6 +23,8 @@ def class4 (r : ℤ) : Set ℤ := eqClass (modRel 4) r
 def oddBlock : Set ℕ := {1, 3}
 def evenBlock : Set ℕ := {2, 4}
 def blocks : Set (Set ℕ) := {oddBlock, evenBlock}
+
+theorem mem_blocks {S : Set ℕ} : S ∈ blocks ↔ S = oddBlock ∨ S = evenBlock := Iff.rfl
 
 /-- 任意の法についての反射性。 -/
 theorem modRelRefl (d : ℤ) : TextII.RelRefl (TextII.modRel d) := by
@@ -60,23 +65,23 @@ abbrev ModThree := Quotient (modSetoid 3)
 
 def q3 (a : ℤ) : ModThree := Quotient.mk (modSetoid 3) a
 
-/-- 命題11.4(1)：共通の元を持つ同値類は一致。 -/
+/-- 共通の元を持つ同値類は一致。 -/
 theorem classEqOfCommon {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (hc : ∃ x : α, x ∈ TextII.eqClass R a ∧ x ∈ TextII.eqClass R b) : TextII.eqClass R a = TextII.eqClass R b := by
   rcases hc with ⟨x, hxa, hxb⟩
-  change R x a at hxa
-  change R x b at hxb
+  simp only [TextII.mem_eqClass] at hxa
+  simp only [TextII.mem_eqClass] at hxb
   have hax : R a x := h.symm hxa
   have hab : R a b := h.trans hax hxb
   apply Set.ext
   intro y
-  change R y a ↔ R y b
+  simp only [TextII.mem_eqClass]
   constructor
   intro hya
   exact h.trans hya hab
   intro hyb
   exact h.trans hyb (h.symm hab)
 
-/-- 命題11.4(2)：同値性と同値類の等号。 -/
+/-- 同値性と同値類の等号。 -/
 theorem classEqIff {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) : R a b ↔ TextII.eqClass R a = TextII.eqClass R b := by
   constructor
   intro hab
@@ -109,7 +114,7 @@ theorem classCover {α : Type*} {R : α → α → Prop} (h : Equivalence R) (x 
   exact ⟨x, rfl⟩
   exact h.refl x
 
-/-- 定理11.6前半：同値関係から分割を作る。 -/
+/-- 同値関係から分割を作る。 -/
 theorem classesPartition {α : Type*} {R : α → α → Prop} (h : Equivalence R) : TextII.IsPartition (TextII.classes R) := by
   unfold TextII.IsPartition
   constructor
@@ -142,22 +147,22 @@ theorem sameBlockTrans {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition 
   rw [← hST] at hc
   exact ⟨S, hS, ha, hc⟩
 
-/-- 定理11.6後半：分割から同値関係を作る。 -/
+/-- 分割から同値関係を作る。 -/
 theorem partitionEquiv {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivalence (TextII.sameBlock P) := by
   constructor
   exact TextII.sameBlockRefl hP
   exact fun {a b} hab => TextII.sameBlockSymm P a b hab
   exact fun {a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc
 
-/-- 定理11.6：同値関係を一往復して復元する。 -/
+/-- 同値関係を一往復して復元する。 -/
 theorem relationRoundTrip {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) : TextII.sameBlock (TextII.classes R) a b ↔ R a b := by
   constructor
   intro hab
   rcases hab with ⟨S, hS, ha, hb⟩
   rcases hS with ⟨c, heq⟩
   subst S
-  change R a c at ha
-  change R b c at hb
+  simp only [TextII.mem_eqClass] at ha
+  simp only [TextII.mem_eqClass] at hb
   exact h.trans ha (h.symm hb)
   intro hab
   exact ⟨TextII.eqClass R b, ⟨b, rfl⟩, hab, h.refl b⟩
@@ -166,7 +171,7 @@ theorem relationRoundTrip {α : Type*} {R : α → α → Prop} (h : Equivalence
 theorem blockClassEq {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α) (hS : S ∈ P) (a : α) (ha : a ∈ S) : TextII.eqClass (TextII.sameBlock P) a = S := by
   apply Set.ext
   intro x
-  change TextII.sameBlock P x a ↔ x ∈ S
+  simp only [TextII.mem_eqClass]
   constructor
   intro hx
   rcases hx with ⟨T, hT, hxT, haT⟩
@@ -176,7 +181,7 @@ theorem blockClassEq {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P)
   intro hx
   exact ⟨S, hS, hx, ha⟩
 
-/-- 定理11.6：分割を一往復して復元する。 -/
+/-- 分割を一往復して復元する。 -/
 theorem partitionRoundTrip {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.classes (TextII.sameBlock P) = P := by
   apply Set.ext
   intro S
@@ -192,11 +197,11 @@ theorem partitionRoundTrip {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartit
   refine ⟨a, ?_⟩
   rw [TextII.blockClassEq hP S hS a ha]
 
-/-- 演習11.8-A：法4の同値類の具体的な形。 -/
+/-- 法4の同値類の具体的な形。 -/
 theorem class4Description (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := by
   apply Set.ext
   intro x
-  change (∃ k : ℤ, x - r = 4 * k) ↔ (∃ k : ℤ, x = 4 * k + r)
+  simp only [TextII.class4, TextII.mem_eqClass, TextII.modRel, Set.mem_ofPred_eq]
   constructor
   intro h
   rcases h with ⟨k, hk⟩
@@ -207,18 +212,19 @@ theorem class4Description (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, 
   refine ⟨k, ?_⟩
   omega
 
-/-- 演習11.8-B準備：整数は剰余と合同。 -/
+/-- 整数は剰余と合同。 -/
 theorem mod4Remainder (n : ℤ) : TextII.modRel 4 n (n % 4) := by
   refine ⟨n / 4, ?_⟩
   omega
 
-/-- 演習11.8-B準備：剰余は四通り。 -/
+/-- 剰余は四通り。 -/
 theorem mod4RemainderCases (n : ℤ) : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 := by
   omega
 
-/-- 演習11.8-B：同値類は四つの候補に限られる。 -/
+/-- 同値類は四つの候補に限られる。 -/
 theorem mod4Four (n : ℤ) : TextII.class4 n = TextII.class4 0 ∨ TextII.class4 n = TextII.class4 1 ∨ TextII.class4 n = TextII.class4 2 ∨ TextII.class4 n = TextII.class4 3 := by
-  have heq : TextII.class4 n = TextII.class4 (n % 4) := (TextII.classEqIff (TextII.modRelEquiv 4) n (n % 4)).mp (TextII.mod4Remainder n)
+  have hmod := TextII.mod4Remainder n
+  have heq := (TextII.classEqIff (TextII.modRelEquiv 4) _ _).mp hmod
   have hr := TextII.mod4RemainderCases n
   rcases hr with h0 | h1 | h2 | h3
   left
@@ -239,14 +245,14 @@ theorem mod4Four (n : ℤ) : TextII.class4 n = TextII.class4 0 ∨ TextII.class4
   rw [h3] at heq
   exact heq
 
-/-- 演習11.8-C：四つの同値類は互いに異なる。 -/
+/-- 四つの同値類は互いに異なる。 -/
 theorem mod4Distinct (r s : ℤ) (hr0 : 0 ≤ r) (hr4 : r < 4) (hs0 : 0 ≤ s) (hs4 : s < 4) (hne : r ≠ s) : TextII.class4 r ≠ TextII.class4 s := by
   intro heq
   have hr : TextII.modRel 4 r s := (TextII.classEqIff (TextII.modRelEquiv 4) r s).mpr heq
   rcases hr with ⟨k, hk⟩
   omega
 
-/-- 演習11.8総仕上げ：商集合を列挙する。 -/
+/-- 商集合を列挙する。 -/
 theorem mod4Classes : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1, TextII.class4 2, TextII.class4 3} : Set (Set ℤ)) := by
   apply Set.ext
   intro S
@@ -267,12 +273,12 @@ theorem mod4Classes : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, Text
   subst S
   exact ⟨3, rfl⟩
 
-/-- 演習11.9準備：二つのブロックへの所属条件。 -/
+/-- 二つのブロックへの所属条件。 -/
 theorem blockRelIff (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBlock ∧ b ∈ TextII.oddBlock) ∨ (a ∈ TextII.evenBlock ∧ b ∈ TextII.evenBlock) := by
   constructor
   intro h
   rcases h with ⟨S, hS, ha, hb⟩
-  simp only [TextII.blocks, Set.mem_insert_iff, Set.mem_singleton_iff] at hS
+  rw [TextII.mem_blocks] at hS
   rcases hS with hS | hS
   subst S
   left
@@ -283,22 +289,24 @@ theorem blockRelIff (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ 
   intro h
   rcases h with ⟨ha, hb⟩ | ⟨ha, hb⟩
   refine ⟨TextII.oddBlock, ?_, ha, hb⟩
-  change TextII.oddBlock = TextII.oddBlock ∨ TextII.oddBlock = TextII.evenBlock
+  rw [TextII.mem_blocks]
   left
   rfl
   refine ⟨TextII.evenBlock, ?_, ha, hb⟩
-  change TextII.evenBlock = TextII.oddBlock ∨ TextII.evenBlock = TextII.evenBlock
+  rw [TextII.mem_blocks]
   right
   rfl
 
-/-- 演習11.9：分割が定める関係を列挙する。 -/
+/-- 分割が定める関係を列挙する。 -/
 theorem blockPairs : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
   apply Set.ext
   intro p
   rcases p with ⟨a, b⟩
-  change TextII.sameBlock TextII.blocks a b ↔ (a, b) ∈ ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ))
+  rw [Set.mem_ofPred_eq]
   rw [TextII.blockRelIff]
-  simp only [TextII.oddBlock, TextII.evenBlock, Set.mem_insert_iff, Set.mem_singleton_iff, TextII.pairEqIff]
+  simp only [TextII.oddBlock, TextII.evenBlock]
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [TextII.pairEqIff]
   omega
 
 end TextII
@@ -345,9 +353,9 @@ TheoremDoc TextII.modRelSymm as "TextII.modRelSymm"
 TheoremDoc TextII.modRelTrans as "TextII.modRelTrans"
 /-- 合同関係は同値関係。 -/
 TheoremDoc TextII.modRelEquiv as "TextII.modRelEquiv"
-/-- 命題11.4(1)：共通の元を持つ同値類は一致。 -/
+/-- 共通の元を持つ同値類は一致。 -/
 TheoremDoc TextII.classEqOfCommon as "TextII.classEqOfCommon"
-/-- 命題11.4(2)：同値性と同値類の等号。 -/
+/-- 同値性と同値類の等号。 -/
 TheoremDoc TextII.classEqIff as "TextII.classEqIff"
 /-- 分割の準備：各同値類は空でない。 -/
 TheoremDoc TextII.classNonempty as "TextII.classNonempty"
@@ -355,7 +363,7 @@ TheoremDoc TextII.classNonempty as "TextII.classNonempty"
 TheoremDoc TextII.classOverlap as "TextII.classOverlap"
 /-- 分割の準備：同値類で全体を覆う。 -/
 TheoremDoc TextII.classCover as "TextII.classCover"
-/-- 定理11.6前半：同値関係から分割を作る。 -/
+/-- 同値関係から分割を作る。 -/
 TheoremDoc TextII.classesPartition as "TextII.classesPartition"
 /-- 分割から作る関係：反射性。 -/
 TheoremDoc TextII.sameBlockRefl as "TextII.sameBlockRefl"
@@ -363,27 +371,33 @@ TheoremDoc TextII.sameBlockRefl as "TextII.sameBlockRefl"
 TheoremDoc TextII.sameBlockSymm as "TextII.sameBlockSymm"
 /-- 分割から作る関係：推移性。 -/
 TheoremDoc TextII.sameBlockTrans as "TextII.sameBlockTrans"
-/-- 定理11.6後半：分割から同値関係を作る。 -/
+/-- 分割から同値関係を作る。 -/
 TheoremDoc TextII.partitionEquiv as "TextII.partitionEquiv"
-/-- 定理11.6：同値関係を一往復して復元する。 -/
+/-- 同値関係を一往復して復元する。 -/
 TheoremDoc TextII.relationRoundTrip as "TextII.relationRoundTrip"
 /-- 分割の復元の準備：ブロックと同値類の一致。 -/
 TheoremDoc TextII.blockClassEq as "TextII.blockClassEq"
-/-- 定理11.6：分割を一往復して復元する。 -/
+/-- 分割を一往復して復元する。 -/
 TheoremDoc TextII.partitionRoundTrip as "TextII.partitionRoundTrip"
-/-- 演習11.8-A：法4の同値類の具体的な形。 -/
+/-- 法4の同値類の具体的な形。 -/
 TheoremDoc TextII.class4Description as "TextII.class4Description"
-/-- 演習11.8-B準備：整数は剰余と合同。 -/
+/-- 整数は剰余と合同。 -/
 TheoremDoc TextII.mod4Remainder as "TextII.mod4Remainder"
-/-- 演習11.8-B準備：剰余は四通り。 -/
+/-- 剰余は四通り。 -/
 TheoremDoc TextII.mod4RemainderCases as "TextII.mod4RemainderCases"
-/-- 演習11.8-B：同値類は四つの候補に限られる。 -/
+/-- 同値類は四つの候補に限られる。 -/
 TheoremDoc TextII.mod4Four as "TextII.mod4Four"
-/-- 演習11.8-C：四つの同値類は互いに異なる。 -/
+/-- 四つの同値類は互いに異なる。 -/
 TheoremDoc TextII.mod4Distinct as "TextII.mod4Distinct"
-/-- 演習11.8総仕上げ：商集合を列挙する。 -/
+/-- 商集合を列挙する。 -/
 TheoremDoc TextII.mod4Classes as "TextII.mod4Classes"
-/-- 演習11.9準備：二つのブロックへの所属条件。 -/
+/-- 二つのブロックへの所属条件。 -/
 TheoremDoc TextII.blockRelIff as "TextII.blockRelIff"
-/-- 演習11.9：分割が定める関係を列挙する。 -/
+/-- 分割が定める関係を列挙する。 -/
 TheoremDoc TextII.blockPairs as "TextII.blockPairs"
+
+/-- `rw [TextII.mem_eqClass]` で同値類への所属を二項関係に直せます。複数の箇所なら `simp only [TextII.mem_eqClass]` が便利です。 -/
+TheoremDoc TextII.mem_eqClass as "TextII.mem_eqClass"
+
+/-- ブロック族への所属を二つの集合のどちらかに等しいという選言に直します。 -/
+TheoremDoc TextII.mem_blocks as "TextII.mem_blocks"

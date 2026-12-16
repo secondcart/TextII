@@ -16,7 +16,6 @@ theorem countableOfInj {α β : Type*} [Countable β] (f : α → β) (hf : Func
   exact TextII.compInjective f g hf hg
 
 theorem subsetCountable {α : Type*} [Countable α] (S : Set α) : S.Countable := by
-  change Countable ↥S
   exact TextII.countableOfInj (TextII.inclusion S) (TextII.inclusionInjective S)
 
 def CountablyInfinite (α : Type*) : Prop := TextII.SameSize ℕ α
@@ -51,49 +50,48 @@ def intRankZ (z : ℤ) : ℤ := if 0 < z then 2 * z - 1 else -2 * z
 theorem intRankNonneg (z : ℤ) : 0 ≤ TextII.intRankZ z := by
   by_cases hz : 0 < z
   unfold TextII.intRankZ
-  rw [if_pos hz]
+  rw [ite_eq_left hz]
   omega
   unfold TextII.intRankZ
-  rw [if_neg hz]
+  rw [ite_eq_right hz]
   omega
 
 def intRank (z : ℤ) : ℕ := (TextII.intRankZ z).toNat
 
 theorem intRankCast (z : ℤ) : (TextII.intRank z : ℤ) = TextII.intRankZ z := by
-  change ((TextII.intRankZ z).toNat : ℤ) = TextII.intRankZ z
+  unfold TextII.intRank
   exact Int.toNat_of_nonneg (TextII.intRankNonneg z)
 
 theorem intRankZInj : Function.Injective TextII.intRankZ := by
   intro a b hab
   by_cases ha : 0 < a
   by_cases hb : 0 < b
-  simp only [TextII.intRankZ, if_pos ha, if_pos hb] at hab
+  simp only [TextII.intRankZ, ite_eq_left ha, ite_eq_left hb] at hab
   omega
-  simp only [TextII.intRankZ, if_pos ha, if_neg hb] at hab
+  simp only [TextII.intRankZ, ite_eq_left ha, ite_eq_right hb] at hab
   omega
   by_cases hb : 0 < b
-  simp only [TextII.intRankZ, if_neg ha, if_pos hb] at hab
+  simp only [TextII.intRankZ, ite_eq_right ha, ite_eq_left hb] at hab
   omega
-  simp only [TextII.intRankZ, if_neg ha, if_neg hb] at hab
+  simp only [TextII.intRankZ, ite_eq_right ha, ite_eq_right hb] at hab
   omega
 
 theorem intRankInj : Function.Injective TextII.intRank := by
   intro a b hab
   have h := congrArg (fun n : ℕ => (n : ℤ)) hab
-  change (TextII.intRank a : ℤ) = (TextII.intRank b : ℤ) at h
   rw [TextII.intRankCast a, TextII.intRankCast b] at h
   exact TextII.intRankZInj h
 
 theorem intRankEven (k : ℕ) (hk : k % 2 = 0) : TextII.intRank (-((k / 2 : ℕ) : ℤ)) = k := by
   have hz : ¬ 0 < -((k / 2 : ℕ) : ℤ) := by omega
   have h := TextII.intRankCast (-((k / 2 : ℕ) : ℤ))
-  rw [TextII.intRankZ, if_neg hz] at h
+  rw [TextII.intRankZ, ite_eq_right hz] at h
   omega
 
 theorem intRankOdd (k : ℕ) (hk : k % 2 ≠ 0) : TextII.intRank (((k / 2 : ℕ) : ℤ) + 1) = k := by
   have hz : 0 < ((k / 2 : ℕ) : ℤ) + 1 := by omega
   have h := TextII.intRankCast (((k / 2 : ℕ) : ℤ) + 1)
-  rw [TextII.intRankZ, if_pos hz] at h
+  rw [TextII.intRankZ, ite_eq_left hz] at h
   omega
 
 theorem intRankSurj : Function.Surjective TextII.intRank := by
@@ -112,13 +110,16 @@ def tri : ℕ → ℕ
   | n + 1 => tri n + (n + 1)
 
 theorem triTwiceStep (n : ℕ) (ih : 2 * TextII.tri n = n * (n + 1)) : 2 * TextII.tri (n + 1) = (n + 1) * (n + 1 + 1) := by
-  change 2 * (TextII.tri n + (n + 1)) = (n + 1) * (n + 1 + 1)
+  rw [TextII.tri]
   have h : 2 * (TextII.tri n + (n + 1)) = 2 * TextII.tri n + 2 * (n + 1) := by ring
   rw [h, ih]
   ring
 
 theorem triTwice (n : ℕ) : 2 * TextII.tri n = n * (n + 1) := by
-  exact Nat.rec (motive := fun k => 2 * TextII.tri k = k * (k + 1)) rfl TextII.triTwiceStep n
+  revert n
+  apply TextII.natInduction
+  rfl
+  exact TextII.triTwiceStep
 
 theorem triMono : Monotone TextII.tri := by
   apply monotone_nat_of_le_succ
@@ -130,8 +131,8 @@ def diagCode (p : ℕ × ℕ) : ℕ := tri (p.1 + p.2) + p.1
 
 theorem diagSeparated (a b c d : ℕ) (h : a + b < c + d) : TextII.diagCode (a, b) < TextII.diagCode (c, d) := by
   have ht : TextII.tri (a + b + 1) ≤ TextII.tri (c + d) := TextII.triMono (by omega)
-  change TextII.tri (a + b) + (a + b + 1) ≤ TextII.tri (c + d) at ht
-  change TextII.tri (a + b) + a < TextII.tri (c + d) + c
+  rw [TextII.tri] at ht
+  simp only [TextII.diagCode]
   omega
 
 theorem diagSame (a b c d : ℕ) (h : TextII.diagCode (a, b) = TextII.diagCode (c, d)) : a + b = c + d := by
@@ -148,13 +149,11 @@ theorem diagInj : Function.Injective TextII.diagCode := by
   rcases p with ⟨a, b⟩
   rcases q with ⟨c, d⟩
   have hs := TextII.diagSame a b c d h
-  change TextII.tri (a + b) + a = TextII.tri (c + d) + c at h
+  simp only [TextII.diagCode] at h
   rw [hs] at h
   have ha : a = c := by omega
   have hb : b = d := by omega
-  subst c
-  subst d
-  rfl
+  rw [ha, hb]
 
 theorem diagNextRow (a k : ℕ) (h : TextII.diagCode (a, 0) = k) : TextII.diagCode (0, a + 1) = k + 1 := by
   change TextII.tri (a + 0) + a = k at h
@@ -177,8 +176,10 @@ theorem diagSurjStep (k : ℕ) (ih : ∃ p : ℕ × ℕ, TextII.diagCode p = k) 
   exact ⟨(a + 1, b), TextII.diagNextWithin a b k h⟩
 
 theorem diagSurj : Function.Surjective TextII.diagCode := by
-  intro k
-  exact Nat.rec (motive := fun n => ∃ p : ℕ × ℕ, TextII.diagCode p = n) ⟨(0, 0), rfl⟩ TextII.diagSurjStep k
+  unfold Function.Surjective
+  apply TextII.natInduction
+  exact ⟨(0, 0), rfl⟩
+  exact TextII.diagSurjStep
 
 noncomputable def diagEquiv : (ℕ × ℕ) ≃ ℕ := Equiv.ofBijective TextII.diagCode ⟨TextII.diagInj, TextII.diagSurj⟩
 
@@ -209,7 +210,6 @@ theorem countableFromEnumeration {α : Type*} (e : ℕ → α) (he : Function.Su
   exact Function.Injective.countable (TextII.firstIndexInj e he)
 
 theorem countableRange {α β : Type*} [Countable α] (f : α → β) : (Set.range f).Countable := by
-  change Countable ↥(Set.range f)
   exact Function.Surjective.countable (TextII.toRangeSurjective f)
 
 theorem countableIffEnumeration (α : Type*) [Nonempty α] : Countable α ↔ ∃ e : ℕ → α, Function.Surjective e := by
@@ -336,7 +336,7 @@ noncomputable def commonEnumeration (q : TextII.PosNat) (n : ℕ) : ℚ := (Text
 theorem commonEnumerationSurj : Function.Surjective (fun p : TextII.PosNat × ℕ => TextII.commonEnumeration p.1 p.2) := by
   intro r
   refine ⟨(⟨r.den, r.den_pos⟩, TextII.intEquiv r.num), ?_⟩
-  change (TextII.intEquiv.symm (TextII.intEquiv r.num) : ℚ) / (r.den : ℚ) = r
+  simp only [TextII.commonEnumeration]
   rw [TextII.intEquiv.symm_apply_apply]
   exact Rat.num_div_den r
 
@@ -404,7 +404,7 @@ TheoremDoc Rat.num_div_den as "Rat.num_div_den"
 TheoremDoc Set.countable_iUnion as "Set.countable_iUnion"
 /-- 全体集合の可算性と型の可算性は同値。 -/
 TheoremDoc Set.countable_univ_iff as "Set.countable_univ_iff"
-/-- 命題19.2：単射による可算性。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 単射による可算性。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.countableOfInj as "TextII.countableOfInj"
 /-- 可算集合の部分集合。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.subsetCountable as "TextII.subsetCountable"
@@ -412,7 +412,7 @@ TheoremDoc TextII.subsetCountable as "TextII.subsetCountable"
 TheoremDoc TextII.countablyInfiniteOfCountable as "TextII.countablyInfiniteOfCountable"
 /-- 可算無限なら可算。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.countablyInfiniteCountable as "TextII.countablyInfiniteCountable"
-/-- 教科書の可算性との整合性。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 可算性との整合性。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.countableIffFiniteOrCountablyInfinite as "TextII.countableIffFiniteOrCountablyInfinite"
 /-- 整数の番号は非負。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.intRankNonneg as "TextII.intRankNonneg"
@@ -428,7 +428,7 @@ TheoremDoc TextII.intRankEven as "TextII.intRankEven"
 TheoremDoc TextII.intRankOdd as "TextII.intRankOdd"
 /-- 整数の番号付けは全射。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.intRankSurj as "TextII.intRankSurj"
-/-- 命題19.3：整数は可算無限。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 整数は可算無限。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.integersCountablyInfinite as "TextII.integersCountablyInfinite"
 /-- 三角数の公式：帰納段階。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.triTwiceStep as "TextII.triTwiceStep"
@@ -450,7 +450,7 @@ TheoremDoc TextII.diagNextWithin as "TextII.diagNextWithin"
 TheoremDoc TextII.diagSurjStep as "TextII.diagSurjStep"
 /-- 対角線の番号付けは全射。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.diagSurj as "TextII.diagSurj"
-/-- 定理19.4：自然数の組は可算無限。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 自然数の組は可算無限。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.pairsCountablyInfinite as "TextII.pairsCountablyInfinite"
 /-- 最初の番号に対応する値。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.firstIndexSpec as "TextII.firstIndexSpec"
@@ -460,7 +460,7 @@ TheoremDoc TextII.firstIndexMin as "TextII.firstIndexMin"
 TheoremDoc TextII.firstIndexInj as "TextII.firstIndexInj"
 /-- 全射による列挙から可算性。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.countableFromEnumeration as "TextII.countableFromEnumeration"
-/-- 命題19.5：可算集合の像は可算。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 可算集合の像は可算。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.countableRange as "TextII.countableRange"
 /-- 非空集合の可算性と列挙。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.countableIffEnumeration as "TextII.countableIffEnumeration"
@@ -478,25 +478,25 @@ TheoremDoc TextII.fractionSurj as "TextII.fractionSurj"
 TheoremDoc TextII.rationalsCountable as "TextII.rationalsCountable"
 /-- 自然数から有理数への単射。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.natRatInj as "TextII.natRatInj"
-/-- 定理19.6：有理数は可算無限。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 有理数は可算無限。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.rationalsCountablyInfinite as "TextII.rationalsCountablyInfinite"
-/-- 定理19.7：可算個の可算集合の和。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 可算個の可算集合の和。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.countableUnion as "TextII.countableUnion"
 /-- 依存する直積から和集合への全射。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.unionMapSurj as "TextII.unionMapSurj"
-/-- 演習19.8-A：三元集合との直積の単射。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 三元集合との直積の単射。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.block3Inj as "TextII.block3Inj"
-/-- 演習19.8-B：三元集合との直積の全射。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 三元集合との直積の全射。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.block3Surj as "TextII.block3Surj"
-/-- 演習19.8-C：可算無限性。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 可算無限性。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.exercise19_8 as "TextII.exercise19_8"
-/-- 任意演習19.9-A：分母固定の集合は可算。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 分母固定の集合は可算。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.denominatorRowCountable as "TextII.denominatorRowCountable"
-/-- 任意演習19.9-B：すべての分母の和集合。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- すべての分母の和集合。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.denominatorUnion as "TextII.denominatorUnion"
-/-- 任意演習19.9-C：可算和による有理数の可算性。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 可算和による有理数の可算性。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.exercise19_9 as "TextII.exercise19_9"
-/-- 任意演習19.9-D：共通列挙規則の全射性。各段階で仮定とゴールの対応を確認しましょう。 -/
+/-- 共通列挙規則の全射性。各段階で仮定とゴールの対応を確認しましょう。 -/
 TheoremDoc TextII.commonEnumerationSurj as "TextII.commonEnumerationSurj"
 /-- 型変換を正規化して、仮定と目標の対応を確認する。 -/
 TacticDoc «exact_mod_cast»

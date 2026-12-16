@@ -4,19 +4,26 @@ open Set
 
 World "NaturalConstruction"
 Level 25
-Title "演習25.1(4)準備：0 の元はすべて ω に属する"
+Title "0 の元はすべて ω に属する"
 
-Introduction "演習25.1(4)準備：0 の元はすべて ω に属する。仮定と証明目標を確認しましょう。"
+Introduction "
+自然数を集合として作ったので、その中の元がどこに属するかを考えられます。後者の元を、前からあった元と今回加えた元に分けて考えてください。
 
-/-- 演習25.1(4)準備：0 の元はすべて ω に属する。 -/
+ここで示すのは `∀ (x : U), E x z → x ∈ TextII.omegaOf z s I` です。
+"
+
+/-- 0 の元はすべて ω に属する。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hz : TextII.EmptySpec E z) : ∀ x : U, E x z → x ∈ TextII.omegaOf z s I := by
-  Hint "0 の元を取ると仮定します。"
-  Hint (hidden := true) "入力例：`intro x hx`。変数名は画面に合わせてください。"
+  Hint (strict := true) "0 の元を取ると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "0 には元がないので矛盾から結論が従います。"
-  Hint (hidden := true) "入力例：`exact False.elim (hz x hx)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "0 には元がないので矛盾から結論が従います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact False.elim ({hz} {x} {hx})`"
   exact False.elim (hz x hx)
 
 NewTheorem TextII.omegaInduction
 
-Conclusion "演習25.1(4)準備：0 の元はすべて ω に属するを証明できました。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 0 の元を取ると仮定します。 Lean：`intro x hx`\n2. 得られた証明を現在の結論に適用する。 0 には元がないので矛盾から結論が従います。 Lean：`exact False.elim (hz x hx)`"
+Conclusion "
+### 紙の証明
+0 は空集合だからその元 x を仮定した時点で矛盾する。したがって 0 の元でありながら ω に属さない例はない。これで 0 について求める全称命題が成立する。
+"

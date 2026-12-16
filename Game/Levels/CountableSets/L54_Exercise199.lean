@@ -4,22 +4,29 @@ open Set
 
 World "CountableSets"
 Level 54
-Title "任意演習19.9-C：可算和による有理数の可算性"
+Title "可算和による有理数の可算性"
 
-Introduction "任意演習19.9-C：可算和による有理数の可算性。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+正の分母を一つ固定すると、分子は整数を順に並べれば尽くせます。分母の番号と分子の番号を合わせれば有理数全体を扱えます。
 
-/-- 任意演習19.9-C：可算和による有理数の可算性。 -/
+途中で `(⋃ i, TextII.denominatorRow i).Countable` が分かると、どの条件に使えるでしょうか。
+"
+
+/-- 可算和による有理数の可算性。 -/
 Statement : Countable ℚ := by
   Hint (strict := true) "正の分母を添字とする可算和を利用します。"
-  Hint (hidden := true) "入力例：`have h := TextII.countableUnion TextII.denominatorRow TextII.denominatorRowCountable`。変数名は画面に合わせてください。"
+  Hint (hidden := true) (strict := true) "入力例　`have h := TextII.countableUnion TextII.denominatorRow TextII.denominatorRowCountable`"
   have h := TextII.countableUnion TextII.denominatorRow TextII.denominatorRowCountable
-  Hint "和集合を全体集合に書き換えます。"
-  Hint (hidden := true) "入力例：`rw [TextII.denominatorUnion] at h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "和集合を全体集合に書き換えます。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.denominatorUnion] at {h}`"
   rw [TextII.denominatorUnion] at h
-  Hint "全体集合の可算性から型の可算性を得ます。"
-  Hint (hidden := true) "入力例：`exact Set.countable_univ_iff.mp h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "全体集合の可算性から型の可算性を得ます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Set.countable_univ_iff.mp {h}`"
   exact Set.countable_univ_iff.mp h
 
 NewTheorem Set.countable_univ_iff TextII.denominatorUnion
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 後で利用する中間結果を証明する。 正の分母を添字とする可算和を利用します。 Lean：`have h := TextII.countableUnion TextII.denominatorRow TextII.denominatorRowCountable`\n2. 等式または同値を用いて書き換える。 和集合を全体集合に書き換えます。 Lean：`rw [TextII.denominatorUnion] at h`\n3. 得られた証明を現在の結論に適用する。 全体集合の可算性から型の可算性を得ます。 Lean：`exact Set.countable_univ_iff.mp h`"
+Conclusion "
+### 紙の証明
+正の分母は可算個しかなく、分母を一つ固定した行も可算である。可算個の可算集合の和は可算だから、これらの行を合わせて得られる有理数全体は可算である。
+"

@@ -4,20 +4,27 @@ open Set
 
 World "CountableSets"
 Level 52
-Title "任意演習19.9-A：分母固定の集合は可算"
+Title "分母固定の集合は可算"
 
-Introduction "任意演習19.9-A：分母固定の集合は可算。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+正の分母を一つ固定すると、分子は整数を順に並べれば尽くせます。分母の番号と分子の番号を合わせれば有理数全体を扱えます。
 
-/-- 任意演習19.9-A：分母固定の集合は可算。 -/
+式を整理して `(range fun p => ↑p / ↑↑q).Countable` という形で考えてみましょう。
+"
+
+/-- 分母固定の集合は可算。 -/
 Statement (q : TextII.PosNat) : (TextII.denominatorRow q).Countable := by
-  Hint "分母固定の集合を写像の像に展開します。"
-  Hint (hidden := true) "入力例：`unfold TextII.denominatorRow`。変数名は画面に合わせてください。"
+  Hint (strict := true) "分母固定の集合を写像の像に展開します。"
+  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.denominatorRow`"
   unfold TextII.denominatorRow
-  Hint "整数の可算性と像の定理を利用します。"
-  Hint (hidden := true) "入力例：`exact TextII.countableRange (fun p : ℤ => (p : ℚ) / (q.val : ℚ))`。変数名は画面に合わせてください。"
+  Hint (strict := true) "整数の可算性と像の定理を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.countableRange (fun p : ℤ => (p : ℚ) / ({q}.val : ℚ))`"
   exact TextII.countableRange (fun p : ℤ => (p : ℚ) / (q.val : ℚ))
 
 NewDefinition TextII.denominatorRow
 NewTheorem TextII.exercise19_8
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 定義を展開する。 分母固定の集合を写像の像に展開します。 Lean：`unfold TextII.denominatorRow`\n2. 得られた証明を現在の結論に適用する。 整数の可算性と像の定理を利用します。 Lean：`exact TextII.countableRange (fun p : ℤ => (p : ℚ) / (q.val : ℚ))`"
+Conclusion "
+### 紙の証明
+正の分母 q を固定し、整数 z を z/q に送る。この写像の像が指定された行に等しい。整数全体は可算であり、可算集合の像も可算なので、この行は可算である。
+"

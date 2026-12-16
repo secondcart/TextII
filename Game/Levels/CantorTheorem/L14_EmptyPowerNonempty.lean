@@ -8,13 +8,19 @@ World "CantorTheorem"
 Level 14
 Title "空集合の冪集合は空ではない"
 
-Introduction "空集合の冪集合は空ではない。定義と仮定の意味を確認しながら証明しましょう。"
+Introduction "
+空の型から出る写像も考えられます。空の型の部分集合は空集合ただ一つです。その部分集合の集まりが空かどうか考えましょう。
+
+ここで示すのは `Nonempty (Set Empty)` です。
+"
 
 /-- 空集合の冪集合は空ではない。 -/
 Statement : Nonempty (Set Empty) := by
-  Hint "空集合自身が冪集合の一つの元です。"
-  Hint (hidden := true) "入力例：`exact ⟨(∅ : Set Empty)⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "空集合自身が冪集合の一つの元です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨(∅ : Set Empty)⟩`"
   exact ⟨(∅ : Set Empty)⟩
 
-
-Conclusion "空集合の冪集合は空ではないを確認しました。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 空集合自身が冪集合の一つの元です。 Lean：`exact ⟨(∅ : Set Empty)⟩`"
+Conclusion "
+### 証明を振り返る
+空集合の部分集合として空集合自身を選べます。出発点に元が一つもなくても、冪集合には少なくとも一つ元があります。
+"

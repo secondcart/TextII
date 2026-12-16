@@ -10,22 +10,22 @@ Introduction "
 全称命題の偽性は、一つの反例で示せます。今回は2を使いましょう。`Nat.prime_two` は2の素数性を証明する既知の定理です。
 "
 
-/-- 反例：「すべての素数は奇数である」を否定する。表示された命題を証明してください。 -/
+/-- 反例：「すべての素数は奇数である」を否定する。 -/
 Statement : ¬ (∀ n : ℕ, Nat.Prime n → Odd n) := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` ですべての素数が奇数だと仮定します。"
+  Hint (strict := true) "すべての素数が奇数だと仮定します。偶数でもある素数が一つ見つかれば十分です。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "と1行で入力して、2の素数性を確認します。"
-  Hint (hidden := true) "`have hp : Nat.Prime 2 := by exact Nat.prime_two` と1行で入力して、2の素数性を確認します。"
+  Hint (strict := true) "反例は 2 です。まず、2 が素数であることを既知の定理から確保しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hp : Nat.Prime 2 := by exact Nat.prime_two`"
   have hp : Nat.Prime 2 := by exact Nat.prime_two
-  Hint (strict := true) "仮定  に2と  を与えます。 と書きましょう。"
-  Hint (hidden := true) "仮定 `{h}` に2と `{hp}` を与えます。`have ho : Odd (2 : ℕ) := {h} 2 {hp}` と書きましょう。"
+  Hint (strict := true) "仮定はどの自然数にも使えます。2 を代入し、いま確かめた素数性を渡します。"
+  Hint (hidden := true) (strict := true) "入力例　`have ho : Odd (2 : ℕ) := {h} 2 {hp}`"
   have ho : Odd (2 : ℕ) := h 2 hp
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {ho} with ⟨k, hk⟩` で奇数の定義から自然数 k と等式を得ます。"
+  Hint (strict := true) "2 が奇数なら、ある自然数の二倍に 1 を足すと 2 になるはずです。その自然数を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {ho} with ⟨k, hk⟩`"
   rcases ho with ⟨k, hk⟩
-  Hint "2 = 2 * k + 1 は自然数 k では不可能です。 で矛盾を示します。"
-  Hint (hidden := true) "2 = 2 * k + 1 は自然数 k では不可能です。`omega` で矛盾を示します。"
+  Hint (strict := true) "等式から 1 を引くと、自然数の二倍が 1 になります。これは不可能です。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewTactic «have» exact
@@ -33,6 +33,7 @@ NewTheorem Nat.prime_two
 NewDefinition Odd Nat.Prime
 
 Conclusion "
+### 証明を振り返る
 すべての素数が奇数だと仮定すると、素数2も奇数になるはずです。しかし2は偶数であり奇数ではありません。よって元の全称命題は偽です。
 `h 2 hp` は、全称命題の対象を2に指定して、含意の仮定である素数性の証明を渡す操作です。`have` は得た証明に名前を付けます。
 "

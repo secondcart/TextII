@@ -10,10 +10,6 @@ TacticDoc subst
 TheoremDoc Set.mem_insert_iff as "Set.mem_insert_iff"
 /-- 一点集合への所属は唯一の要素との等号に同値です。 -/
 TheoremDoc Set.mem_singleton_iff as "Set.mem_singleton_iff"
-/-- 左側の証明から選言を構成します。 -/
-TheoremDoc Or.inl as "Or.inl"
-/-- 右側の証明から選言を構成します。 -/
-TheoremDoc Or.inr as "Or.inr"
 /-- 選言の結合律です。 -/
 TheoremDoc or_assoc as "or_assoc"
 /-- 同じ命題の選言は元の命題と同値です。 -/

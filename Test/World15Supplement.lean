@@ -12,7 +12,7 @@ example {α β : Type*} (f : α → β) (C D : Set β) :
 example {α β : Type*} (f : α → β) (C : Set β) :
     f ⁻¹' Cᶜ = (f ⁻¹' C)ᶜ := by rfl
 
--- 演習15.4の単射性の特徴付けを一つの同値にまとめる。
+-- 単射性と、任意の集合が像の逆像と一致することの同値を示す。
 example {α β : Type*} (f : α → β) :
     Function.Injective f ↔ ∀ S : Set α, f ⁻¹' (f '' S) = S := by
   constructor

@@ -55,9 +55,7 @@ theorem singletonExists {U : Type*} (E : U → U → Prop) (hPair : TextII.PairA
   intro x
   constructor
   intro hx
-  rcases (hC x).mp hx with ha | ha
-  exact ha
-  exact ha
+  exact ((hC x).mp hx).elim id id
   intro hx
   exact (hC x).mpr (Or.inl hx)
 
@@ -184,7 +182,7 @@ theorem noSelfMembership {U : Type*} (E : U → U → Prop) (hPair : TextII.Pair
   have hxC : E x C := (hC x).mpr rfl
   rcases hFound C ⟨x, hxC⟩ with ⟨z, hzC, hz⟩
   have hzx : z = x := (hC z).mp hzC
-  subst z
+  rw [hzx] at hz
   exact hz x hxx hxC
 
 theorem noTwoCycle {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x y : U) : ¬ (E x y ∧ E y x) := by
@@ -195,9 +193,9 @@ theorem noTwoCycle {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom 
   have hyC : E y C := (hC y).mpr (Or.inr rfl)
   rcases hFound C ⟨x, hxC⟩ with ⟨z, hzC, hz⟩
   rcases (hC z).mp hzC with hzx | hzy
-  subst z
+  rw [hzx] at hz
   exact hz y hyx hyC
-  subst z
+  rw [hzy] at hz
   exact hz x hxy hxC
 
 theorem noTwoCycleExists {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : ¬ ∃ x y : U, E x y ∧ E y x := by
@@ -280,11 +278,11 @@ TheoremDoc TextII.selfInPower as "TextII.selfInPower"
 TheoremDoc TextII.typedSeparation as "TextII.typedSeparation"
 /-- 分出で作られた対象は出発点の部分集合。 -/
 TheoremDoc TextII.separationSubset as "TextII.separationSubset"
-/-- 演習23.1(1)：分出と無制限な内包の違い。 -/
+/-- 分出と無制限な内包の違い。 -/
 TheoremDoc TextII.separationRussell as "TextII.separationRussell"
-/-- 演習23.1(2)-A：共通部分の存在。 -/
+/-- 共通部分の存在。 -/
 TheoremDoc TextII.interExists as "TextII.interExists"
-/-- 演習23.1(2)-B：差集合の存在。 -/
+/-- 差集合の存在。 -/
 TheoremDoc TextII.diffExists as "TextII.diffExists"
 /-- 分出から空集合の存在。 -/
 TheoremDoc TextII.emptyExistsFromSeparation as "TextII.emptyExistsFromSeparation"
@@ -308,7 +306,7 @@ TheoremDoc TextII.emptyExistsUnique as "TextII.emptyExistsUnique"
 TheoremDoc TextII.foundationWitness as "TextII.foundationWitness"
 /-- 対と正則性から自己所属の不存在。 -/
 TheoremDoc TextII.noSelfMembership as "TextII.noSelfMembership"
-/-- 演習23.1(3)：二つの集合の所属循環は存在しない。 -/
+/-- 二つの集合の所属循環は存在しない。 -/
 TheoremDoc TextII.noTwoCycle as "TextII.noTwoCycle"
 /-- 二元循環を持つ対象の不存在。 -/
 TheoremDoc TextII.noTwoCycleExists as "TextII.noTwoCycleExists"

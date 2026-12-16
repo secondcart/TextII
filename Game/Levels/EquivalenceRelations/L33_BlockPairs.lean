@@ -2,36 +2,45 @@ import Game.Topics.EquivalenceRelations
 
 World "EquivalenceRelations"
 Level 33
-Title "演習11.9：分割が定める関係を列挙する"
+Title "分割が定める関係を列挙する"
 
-Introduction "二つのブロックから各4個の順序対が得られます。前問の定理で所属を展開し、第9ワールドの順序対の等号の定理を使います。"
+Introduction "
+各ブロック内で順序対を作ります。同じ数を二度使う場合も数えます。長い列挙を再入力せず、`Set.mem_ofPred_eq` で左辺の条件だけを開きます。
+"
 
-/-- 演習11.9：分割が定める関係を列挙する。表示された命題を証明してください。 -/
+/-- 分割が定める関係を列挙する。 -/
 Statement : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
-  Hint "関係を表す集合の等号に外延性を適用します。"
-  Hint (hidden := true) "入力例：`apply Set.ext`。変数名は画面に合わせてください。"
+  Hint (strict := true) "関係を表す集合の等号に外延性を適用します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint "任意の順序対 p を取ります。"
-  Hint (hidden := true) "入力例：`intro p`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の順序対 p を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro p`"
   intro p
-  Hint "順序対を二つの成分に分けます。"
-  Hint (hidden := true) "入力例：`rcases p with ⟨a, b⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "順序対を二つの成分に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {p} with ⟨a, b⟩`"
   rcases p with ⟨a, b⟩
-  Hint "左辺の集合の所属を関係に翻訳します。右辺は問題の列挙集合です。"
-  Hint (hidden := true) "入力例：`change TextII.sameBlock TextII.blocks a b ↔ (a, b) ∈ (\{(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ))`。変数名は画面に合わせてください。"
-  change TextII.sameBlock TextII.blocks a b ↔ (a, b) ∈ ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ))
-  Hint "同じブロックに属する条件を前問の定理で展開します。"
-  Hint (hidden := true) "入力例：`rw [TextII.blockRelIff]`。変数名は画面に合わせてください。"
+  Hint (strict := true) "左辺だけを、順序対の二成分が同じブロックに入るという条件に戻します。右辺の列挙はそのままで構いません。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_ofPred_eq]`"
+  rw [Set.mem_ofPred_eq]
+  Hint (strict := true) "同じブロックに属する条件を前問の定理で展開します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.blockRelIff]`"
   rw [TextII.blockRelIff]
-  Hint "各所属を選言、順序対の等号を成分の等号の連言へ変換します。"
-  Hint (hidden := true) "入力例：`simp only [TextII.oddBlock, TextII.evenBlock, Set.mem_insert_iff, Set.mem_singleton_iff, TextII.pairEqIff]`。変数名は画面に合わせてください。"
-  simp only [TextII.oddBlock, TextII.evenBlock, Set.mem_insert_iff, Set.mem_singleton_iff, TextII.pairEqIff]
-  Hint "残った自然数の等号と論理式の組み合わせを確認します。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二つのブロックを、それぞれ二つの自然数からなる集合に戻します。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.oddBlock, TextII.evenBlock]`"
+  simp only [TextII.oddBlock, TextII.evenBlock]
+  Hint (strict := true) "列挙された集合への所属を、候補のどれかと等しいという選言にします。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [Set.mem_insert_iff, Set.mem_singleton_iff]`"
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  Hint (strict := true) "順序対の等号を第一成分と第二成分の等号に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.pairEqIff]`"
+  simp only [TextII.pairEqIff]
+  Hint (strict := true) "残った自然数の等号と論理式の組み合わせを確認します。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
-NewTheorem TextII.blockRelIff
+NewTheorem TextII.blockRelIff TextII.blockPairs
 
-NewTheorem TextII.blockPairs
-
-Conclusion "全8個の順序対が関係を満たすことと、それ以外がないことを一つの等号で示しました。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 関係を表す集合の等号に外延性を適用します。 Lean：`apply Set.ext`\n2. 仮定を置くか、任意の対象を固定する。 任意の順序対 p を取ります。 Lean：`intro p`\n3. 仮定を分解し、必要な証人や条件を取り出す。 順序対を二つの成分に分けます。 Lean：`rcases p with ⟨a, b⟩`\n4. 定義上等しい具体的な式に読み替える。 左辺の集合の所属を関係に翻訳します。右辺は問題の列挙集合です。 Lean：`change TextII.sameBlock TextII.blocks a b ↔ (a, b) ∈ ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ))`\n5. 等式または同値を用いて書き換える。 同じブロックに属する条件を前問の定理で展開します。 Lean：`rw [TextII.blockRelIff]`\n6. 指定された規則で式を簡約する。 各所属を選言、順序対の等号を成分の等号の連言へ変換します。 Lean：`simp only [TextII.oddBlock, TextII.evenBlock, Set.mem_insert_iff, Set.mem_singleton_iff, TextII.pairEqIff]`\n7. 整数・自然数の線形算術を確認する。 残った自然数の等号と論理式の組み合わせを確認します。 Lean：`omega`"
+Conclusion "
+### 紙の証明
+{1,3} からは (1,1), (1,3), (3,1), (3,3) が得られ、{2,4} からも同様に四組が得られます。二つの成分が同じブロックに属する条件はこの八組で尽き、各組は実際に条件を満たします。
+"

@@ -26,7 +26,6 @@ theorem memRestrictSet {α : Type*} (A : Set α) (P : α → Prop) (x : α) : x 
 
 theorem restrictSetSubset {α : Type*} (A : Set α) (P : α → Prop) : TextII.restrictSet A P ⊆ A := by
   intro x hx
-  change x ∈ A ∧ P x at hx
   exact hx.1
 
 theorem russellSelf {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : E R R ↔ ¬ E R R := by
@@ -92,7 +91,6 @@ theorem toyNoSelf (x : Bool) : ¬ TextII.toyMem x x := by
 
 theorem toyBounded : TextII.BoundedRussellSpec TextII.toyMem true true := by
   intro x
-  change TextII.toyMem x true ↔ TextII.toyMem x true ∧ ¬ TextII.toyMem x x
   constructor
   intro hx
   exact ⟨hx, TextII.toyNoSelf x⟩
@@ -144,7 +142,7 @@ TheoremDoc TextII.russellContradiction as "TextII.russellContradiction"
 TheoremDoc TextII.noRussellObject as "TextII.noRussellObject"
 /-- 無制限な内包からRussellの条件を得る。 -/
 TheoremDoc TextII.unrestrictedGivesRussell as "TextII.unrestrictedGivesRussell"
-/-- 演習22.1(1)：無制限な内包原理は成立しない。 -/
+/-- 無制限な内包原理は成立しない。 -/
 TheoremDoc TextII.unrestrictedImpossible as "TextII.unrestrictedImpossible"
 /-- 無制限な内包を仮定すると普遍集合が得られる。 -/
 TheoremDoc TextII.unrestrictedGivesUniversal as "TextII.unrestrictedGivesUniversal"
@@ -156,7 +154,7 @@ TheoremDoc TextII.boundedRussellSubset as "TextII.boundedRussellSubset"
 TheoremDoc TextII.boundedRussellNoSelf as "TextII.boundedRussellNoSelf"
 /-- 追加仮定の下で自己所属と否定が同値になる。 -/
 TheoremDoc TextII.boundedRussellIff as "TextII.boundedRussellIff"
-/-- 演習22.1(2)：R(A)はAの元ではない。 -/
+/-- R(A)はAの元ではない。 -/
 TheoremDoc TextII.boundedRussellNotMem as "TextII.boundedRussellNotMem"
 /-- 部分集合であることと元でないことは両立する。 -/
 TheoremDoc TextII.boundedRussellBoth as "TextII.boundedRussellBoth"

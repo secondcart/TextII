@@ -16,7 +16,7 @@ import Game.Levels.Connectives.L15_ExerciseNotAnd
 import Game.Levels.Connectives.L16_Distributivity
 
 World "Connectives"
-Title "否定・連言・選言"
+Title "第2回　否定・連言・選言"
 Introduction "
 ### 第2回：否定・連言・選言
 第1回で学んだ命題と命題関数を使い、論理記号の意味を学びます。
@@ -31,5 +31,7 @@ Introduction "
 Typewriter では `·` や `case` を使わず、先頭のゴールから順番に一手ずつ証明します。ヒントの変数名は実際の画面に合わせてください。紙の真理値表や日本語の読み方は、Leanによるクリア判定とは別に確認します。
 "
 Conclusion "
-第2回をクリアしました。両方がそろわないことと両方とも成り立たないことを区別し、De Morgan の二法則を説明できるか確認しましょう。次は第3回「含意と同値」に進みましょう。
+仮定を分ける場面と、ゴールを組み立てる場面で、同じ論理記号の読み方がどう変わったか説明してみましょう。
+
+次に学べるのは第3回「含意と同値」です。
 "

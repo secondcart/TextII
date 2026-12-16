@@ -41,7 +41,7 @@ theorem reviewImageInterOfInj {α β : Type*} (f : α → β) (hf : Function.Inj
   rcases hy with ⟨⟨s, hs, hsy⟩, ⟨t, ht, hty⟩⟩
   have he : f s = f t := hsy.trans hty.symm
   have hst : s = t := hf he
-  subst t
+  rw [← hst] at ht
   exact ⟨s, ⟨hs, ht⟩, hsy⟩
 
 theorem injOfImageInter {α β : Type*} (f : α → β) (h : ∀ S T : Set α, f '' (S ∩ T) = f '' S ∩ f '' T) : Function.Injective f := by
@@ -99,7 +99,6 @@ theorem reviewClassEqIff {α : Type*} (r : α → α → Prop) (hr : Equivalence
   exact ha
   intro hab
   ext x
-  change r x a ↔ r x b
   constructor
   intro hxa
   exact hr.trans hxa hab
@@ -137,7 +136,6 @@ theorem parityValueInj (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (b c : Bool) (h : T
 theorem parityInj : Function.Injective TextII.parityMap := by
   intro p q h
   have hv := congrArg (fun k : TextII.PosNat => k.val) h
-  change TextII.parityValue p.1.val p.2 = TextII.parityValue q.1.val q.2 at hv
   have he := TextII.parityValueInj p.1.val q.1.val p.1.property q.1.property p.2 q.2 hv
   exact Prod.ext (Subtype.ext he.1) he.2
 
@@ -190,14 +188,17 @@ theorem binaryCodeConsPos (b : Bool) (l : List Bool) : 0 < TextII.binaryCode (b 
 
 theorem binaryCodeConsEq (b c : Bool) (l r : List Bool) (h : TextII.binaryCode (b :: l) = TextII.binaryCode (c :: r)) : b = c ∧ TextII.binaryCode l = TextII.binaryCode r := by
   cases b <;> cases c
-  change 2 * TextII.binaryCode l + 1 = 2 * TextII.binaryCode r + 1 at h
+  simp [TextII.binaryCode] at h
   exact ⟨rfl, by omega⟩
-  change 2 * TextII.binaryCode l + 1 = 2 * TextII.binaryCode r + 2 at h
+  simp [TextII.binaryCode] at h
   omega
-  change 2 * TextII.binaryCode l + 2 = 2 * TextII.binaryCode r + 1 at h
+  simp [TextII.binaryCode] at h
   omega
-  change 2 * TextII.binaryCode l + 2 = 2 * TextII.binaryCode r + 2 at h
+  simp [TextII.binaryCode] at h
   exact ⟨rfl, by omega⟩
+
+theorem listInduction {α : Type*} {P : List α → Prop} (hn : P [])
+    (hs : ∀ b l, P l → P (b :: l)) : ∀ l, P l := List.rec hn hs
 
 theorem binaryCodeNil : ∀ r : List Bool, TextII.binaryCode [] = TextII.binaryCode r → ([] : List Bool) = r := by
   intro r h
@@ -218,8 +219,10 @@ theorem binaryCodeStep (b : Bool) (l : List Bool) (ih : ∀ r : List Bool, TextI
   rw [hbc, hl]
 
 theorem binaryCodeInj : Function.Injective TextII.binaryCode := by
-  intro l r h
-  exact List.rec (motive := fun l => ∀ r : List Bool, TextII.binaryCode l = TextII.binaryCode r → l = r) TextII.binaryCodeNil TextII.binaryCodeStep l r h
+  unfold Function.Injective
+  apply TextII.listInduction
+  exact TextII.binaryCodeNil
+  exact TextII.binaryCodeStep
 
 theorem binaryListsCountable : Countable (List Bool) := by
   exact TextII.binaryCodeInj.countable
@@ -286,7 +289,6 @@ theorem negNotMonotone : ¬ Monotone (fun n : ℤ => -n) := by
   intro h
   have h01 : (0 : ℤ) ≤ 1 := by norm_num
   have he := h h01
-  change -(0 : ℤ) ≤ -1 at he
   norm_num at he
 
 end TextII
@@ -297,55 +299,55 @@ DefinitionDoc TextII.parityValue as "TextII.parityValue"
 DefinitionDoc TextII.parityMap as "TextII.parityMap"
 /-- 長さとその長さの有限0–1列を組にした依存和型。 -/
 DefinitionDoc TextII.BinaryWords as "TextII.BinaryWords"
-/-- 有限0–1列の再帰的な自然数への符号化。教科書の辞書式列挙とは異なる。 -/
+/-- 有限0–1列の再帰的な自然数への符号化。辞書式列挙とは異なる。 -/
 DefinitionDoc TextII.binaryCode as "TextII.binaryCode"
 /-- 符号反転による全単射。逆写像も符号反転。 -/
 DefinitionDoc TextII.negEquiv as "TextII.negEquiv"
 /-- 符号反転による加法同型。 -/
 DefinitionDoc TextII.negAddEquiv as "TextII.negAddEquiv"
-/-- 演習28.1：集合演算と要素追跡。 -/
+/-- 集合演算と要素追跡。 -/
 TheoremDoc TextII.reviewInterDiff as "TextII.reviewInterDiff"
-/-- 演習28.2(1)：実数には最大元がない。 -/
+/-- 実数には最大元がない。 -/
 TheoremDoc TextII.reviewRealNoMaximum as "TextII.reviewRealNoMaximum"
-/-- 演習28.2(2)：より小さい正の実数の存在。 -/
+/-- より小さい正の実数の存在。 -/
 TheoremDoc TextII.reviewSmallerPositive as "TextII.reviewSmallerPositive"
-/-- 演習28.2(3)：有理数解の不存在の二つの表現。 -/
+/-- 有理数解の不存在の二つの表現。 -/
 TheoremDoc TextII.reviewRationalSquareLogical as "TextII.reviewRationalSquareLogical"
-/-- 演習28.3-A：単射なら像の共通部分の等式が成立。 -/
+/-- 単射なら像の共通部分の等式が成立。 -/
 TheoremDoc TextII.reviewImageInterOfInj as "TextII.reviewImageInterOfInj"
-/-- 演習28.3-B：像の等式から単射性。 -/
+/-- 像の等式から単射性。 -/
 TheoremDoc TextII.injOfImageInter as "TextII.injOfImageInter"
-/-- 演習28.3-C：像の共通部分と単射性の必要十分条件。 -/
+/-- 像の共通部分と単射性の必要十分条件。 -/
 TheoremDoc TextII.imageInterIffInjective as "TextII.imageInterIffInjective"
-/-- 演習28.4-A：像と逆像の包含。 -/
+/-- 像と逆像の包含。 -/
 TheoremDoc TextII.reviewImagePreimageSubset as "TextII.reviewImagePreimageSubset"
-/-- 演習28.4-B：全射なら等式が成立。 -/
+/-- 全射なら等式が成立。 -/
 TheoremDoc TextII.reviewImagePreimageOfSurj as "TextII.reviewImagePreimageOfSurj"
-/-- 演習28.4-C：像と逆像の等式から全射性。 -/
+/-- 像と逆像の等式から全射性。 -/
 TheoremDoc TextII.surjOfImagePreimage as "TextII.surjOfImagePreimage"
-/-- 演習28.4-D：像と逆像の等式と全射性の必要十分条件。 -/
+/-- 像と逆像の等式と全射性の必要十分条件。 -/
 TheoremDoc TextII.imagePreimageIffSurjective as "TextII.imagePreimageIffSurjective"
-/-- 演習28.5：同値類の等号と同値関係。 -/
+/-- 同値類の等号と同値関係。 -/
 TheoremDoc TextII.reviewClassEqIff as "TextII.reviewClassEqIff"
-/-- 演習28.6-A：番号が正である。 -/
+/-- 番号が正である。 -/
 TheoremDoc TextII.parityValuePos as "TextII.parityValuePos"
 /-- 奇数と偶数への振り分け。 -/
 TheoremDoc TextII.parityMapValues as "TextII.parityMapValues"
-/-- 演習28.6-B：番号から元の自然数とビットが決まる。 -/
+/-- 番号から元の自然数とビットが決まる。 -/
 TheoremDoc TextII.parityValueInj as "TextII.parityValueInj"
-/-- 演習28.6-C：単射性。 -/
+/-- 単射性。 -/
 TheoremDoc TextII.parityInj as "TextII.parityInj"
 /-- 偶数の原像を構成する。 -/
 TheoremDoc TextII.parityEvenPreimage as "TextII.parityEvenPreimage"
 /-- 奇数の原像を構成する。 -/
 TheoremDoc TextII.parityOddPreimage as "TextII.parityOddPreimage"
-/-- 演習28.6-D：全射性。 -/
+/-- 全射性。 -/
 TheoremDoc TextII.paritySurj as "TextII.paritySurj"
-/-- 演習28.6-E：具体的な全単射。 -/
+/-- 具体的な全単射。 -/
 TheoremDoc TextII.parityBijective as "TextII.parityBijective"
-/-- 演習28.7-A：長さを固定すると有限。 -/
+/-- 長さを固定すると有限。 -/
 TheoremDoc TextII.fixedLengthFinite as "TextII.fixedLengthFinite"
-/-- 演習28.7-B：有限0–1列全体は可算。 -/
+/-- 有限0–1列全体は可算。 -/
 TheoremDoc TextII.binaryWordsCountable as "TextII.binaryWordsCountable"
 /-- 有限列の符号化を計算する。 -/
 TheoremDoc TextII.binaryCodeExample as "TextII.binaryCodeExample"
@@ -359,25 +361,28 @@ TheoremDoc TextII.binaryCodeNil as "TextII.binaryCodeNil"
 TheoremDoc TextII.binaryCodeStep as "TextII.binaryCodeStep"
 /-- 有限列の符号化は単射。 -/
 TheoremDoc TextII.binaryCodeInj as "TextII.binaryCodeInj"
-/-- 演習28.7-C：具体的な符号化による可算性。 -/
+/-- 具体的な符号化による可算性。 -/
 TheoremDoc TextII.binaryListsCountable as "TextII.binaryListsCountable"
 /-- 有限列全体と無限列全体の違い。 -/
 TheoremDoc TextII.finiteInfiniteBits as "TextII.finiteInfiniteBits"
-/-- 演習28.8：Cantorの定理と全単射の不存在。 -/
+/-- Cantorの定理と全単射の不存在。 -/
 TheoremDoc TextII.noPowerBijection as "TextII.noPowerBijection"
-/-- 演習28.9：Russellの逆理を二つの場合に分ける。 -/
+/-- Russellの逆理を二つの場合に分ける。 -/
 TheoremDoc TextII.russellImpossible as "TextII.russellImpossible"
-/-- 演習28.10(1)：商型上の整数の加法。 -/
+/-- 商型上の整数の加法。 -/
 TheoremDoc TextII.intAddExercise as "TextII.intAddExercise"
-/-- 演習28.10(2)：商型上の整数の乗法。 -/
+/-- 商型上の整数の乗法。 -/
 TheoremDoc TextII.intMulExercise as "TextII.intMulExercise"
-/-- 演習28.11-A：符号の反転は自身が逆写像。 -/
+/-- 符号の反転は自身が逆写像。 -/
 TheoremDoc TextII.negInv as "TextII.negInv"
-/-- 演習28.11-B：符号反転は全単射。 -/
+/-- 符号反転は全単射。 -/
 TheoremDoc TextII.negEquivBijective as "TextII.negEquivBijective"
-/-- 演習28.11-C：符号反転は加法を保つ。 -/
+/-- 符号反転は加法を保つ。 -/
 TheoremDoc TextII.negPreservesAdd as "TextII.negPreservesAdd"
-/-- 演習28.11-D：符号反転による加法同型。 -/
+/-- 符号反転による加法同型。 -/
 TheoremDoc TextII.negAddIso as "TextII.negAddIso"
-/-- 演習28.11-E：符号反転は通常の順序を保たない。 -/
+/-- 符号反転は通常の順序を保たない。 -/
 TheoremDoc TextII.negNotMonotone as "TextII.negNotMonotone"
+
+/-- 空リストの場合と、先頭に元を付ける場合を示して、すべてのリストについて結論を得ます。 -/
+TheoremDoc TextII.listInduction as "TextII.listInduction"

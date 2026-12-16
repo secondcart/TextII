@@ -6,20 +6,27 @@ World "NumberConstruction"
 Level 30
 Title "発展：有理数の乗法と第二代表元"
 
-Introduction "発展：有理数の乗法と第二代表元。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+分数の演算を商型で定めるには、代表元を別の同値な組に替えても結果が同値になる必要があります。`TextII.ratRel_iff` を使い、片方ずつ替えます。
+
+式を整理して `p.1 * q.1 * (↑p.2 * ↑q'.2) = ↑p.2 * ↑q.2 * (p.1 * q'.1)` という形で考えてみましょう。
+"
 
 /-- 発展：有理数の乗法と第二代表元。 -/
 Statement (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p q') := by
-  Hint "仮定を展開します。"
-  Hint (hidden := true) "入力例：`change q.1 * q'.2.val = q.2.val * q'.1 at hq`。変数名は画面に合わせてください。"
-  change q.1 * q'.2.val = q.2.val * q'.1 at hq
-  Hint "目標を展開します。"
-  Hint (hidden := true) "入力例：`change (p.1 * q.1) * (p.2.val * q'.2.val) = (p.2.val * q.2.val) * (p.1 * q'.1)`。変数名は画面に合わせてください。"
-  change (p.1 * q.1) * (p.2.val * q'.2.val) = (p.2.val * q.2.val) * (p.1 * q'.1)
-  Hint "第一の分子と分母を掛けます。"
-  Hint (hidden := true) "入力例：`linear_combination (p.1 * p.2.val) * hq`。変数名は画面に合わせてください。"
+  Hint (strict := true) "仮定を展開します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff] at {hq}`"
+  rw [TextII.ratRel_iff] at hq
+  Hint (strict := true) "目標を展開します。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.ratRel_iff, TextII.ratMulPair]`"
+  simp only [TextII.ratRel_iff, TextII.ratMulPair]
+  Hint (strict := true) "第一の分子と分母を掛けます。"
+  Hint (hidden := true) (strict := true) "入力例　`linear_combination ({p}.1 * {p}.2.val) * {hq}`"
   linear_combination (p.1 * p.2.val) * hq
 
 NewTheorem TextII.ratMulLeft
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 仮定を展開します。 Lean：`change q.1 * q'.2.val = q.2.val * q'.1 at hq`\n2. 定義上等しい具体的な式に読み替える。 目標を展開します。 Lean：`change (p.1 * q.1) * (p.2.val * q'.2.val) = (p.2.val * q.2.val) * (p.1 * q'.1)`\n3. 現在のゴールに対応する証明操作を行う。 第一の分子と分母を掛けます。 Lean：`linear_combination (p.1 * p.2.val) * hq`"
+Conclusion "
+### 証明を振り返る
+第二の分数の表し方を変えても、積の交差積には第一の分数から同じ因子が現れます。第二の分数の同値性がそのまま使えます。
+"

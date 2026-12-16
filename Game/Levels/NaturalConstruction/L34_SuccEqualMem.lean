@@ -6,26 +6,31 @@ World "NaturalConstruction"
 Level 34
 Title "後者が等しく元が異なるなら所属が成立する"
 
-Introduction "後者が等しく元が異なるなら所属が成立する。仮定と証明目標を確認しましょう。"
+Introduction "
+後者が同じなら、x は自分の後者だけでなく y の後者にも属します。そこから x = y の場合を除くと何が残るでしょうか。
+"
 
 /-- 後者が等しく元が異なるなら所属が成立する。 -/
 Statement {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x y : U) (h : s x = s y) (hne : x ≠ y) : E x y := by
-  Hint (strict := true) "x は自身の後者に属します。"
-  Hint (hidden := true) "入力例：`have hx : E x (s x) := TextII.selfMemSucc E s hs x`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{x} は自身の後者に属します。途中で使う `{E} {x} ({s} {x})` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hx : {E} {x} ({s} {x}) := TextII.selfMemSucc {E} {s} {hs} {x}`"
   have hx : E x (s x) := TextII.selfMemSucc E s hs x
-  Hint "後者の等号を利用します。"
-  Hint (hidden := true) "入力例：`rw [h] at hx`。変数名は画面に合わせてください。"
+  Hint (strict := true) "後者の等号を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{h}] at {hx}`"
   rw [h] at hx
-  Hint "後者の所属条件を二つの場合に分けます。"
-  Hint (hidden := true) "入力例：`rcases (hs y x).mp hx with hm | heq`。変数名は画面に合わせてください。"
+  Hint (strict := true) "後者の所属条件を二つの場合に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases ({hs} {y} {x}).mp {hx} with hm | heq`"
   rcases (hs y x).mp hx with hm | heq
-  Hint "元の集合への所属なら結論です。"
-  Hint (hidden := true) "入力例：`exact hm`。変数名は画面に合わせてください。"
+  Hint (strict := true) "元の集合への所属なら結論です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hm}`"
   exact hm
-  Hint "x と y が等しい場合は仮定に矛盾します。"
-  Hint (hidden := true) "入力例：`exact False.elim (hne heq)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{x} と {y} が等しい場合は仮定に矛盾します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact False.elim ({hne} {heq})`"
   exact False.elim (hne heq)
 
 NewTheorem TextII.succNotZero
 
-Conclusion "後者が等しく元が異なるなら所属が成立するを証明できました。\n\n### 証明の流れとLeanの対応\n1. 後で利用する中間結果を証明する。 x は自身の後者に属します。 Lean：`have hx : E x (s x) := TextII.selfMemSucc E s hs x`\n2. 等式または同値を用いて書き換える。 後者の等号を利用します。 Lean：`rw [h] at hx`\n3. 仮定を分解し、必要な証人や条件を取り出す。 後者の所属条件を二つの場合に分けます。 Lean：`rcases (hs y x).mp hx with hm | heq`\n4. 得られた証明を現在の結論に適用する。 元の集合への所属なら結論です。 Lean：`exact hm`\n5. 得られた証明を現在の結論に適用する。 x と y が等しい場合は仮定に矛盾します。 Lean：`exact False.elim (hne heq)`"
+Conclusion "
+### 紙の証明
+x は s(x) の元であり、仮定より s(y) の元でもある。後者の定義から x は y の元であるか y 自身に等しい。後者の可能性は仮定で除かれるから、x は y の元である。
+"

@@ -8,18 +8,19 @@ Introduction "
 制限付き存在量化は所属条件と性質の連言です。仮定から証人と条件を取り出し、同じ証人を結論に使います。
 "
 
-/-- 存在命題から条件の一部を取り出す。表示された命題を証明してください。 -/
+/-- 存在命題から条件の一部を取り出す。 -/
 Statement {α : Type*} (A : Set α) (P Q : α → Prop) (h : ∃ x ∈ A, P x ∧ Q x) : ∃ x ∈ A, P x := by
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨x, hxA, hp, hq⟩` で証人と3条件を取り出します。"
+  Hint (strict := true) "仮定から、ある元とその所属、さらに二つの性質を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨x, hxA, hp, hq⟩`"
   rcases h with ⟨x, hxA, hp, hq⟩
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "同じ証人を選びます。`refine ⟨{x}, ?_⟩`。"
+  Hint (strict := true) "P を満たす候補には、すでに P と Q の両方を満たした同じ元を選べます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{x}, ?_⟩`"
   refine ⟨x, ?_⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "所属と P の両方を `exact ⟨{hxA}, {hp}⟩` で渡します。"
+  Hint (strict := true) "必要な情報は A への所属と P の証明です。Q の証明は使わずに済みます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hxA}, {hp}⟩`"
   exact ⟨hxA, hp⟩
 
 Conclusion "
-Q の証明は結論では要求されません。必要な情報だけを再利用できます。
+### 紙の証明
+仮定から、A に属し P と Q の両方を満たす元 x を一つ取る。この同じ元はもちろん P を満たしているので、求める存在命題の証人として x を使える。
 "

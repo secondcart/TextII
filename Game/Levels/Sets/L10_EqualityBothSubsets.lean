@@ -2,63 +2,60 @@ import Game.Topics.Sets
 
 World "Sets"
 Level 10
-Title "命題6.2：等号と双方向の包含"
+Title "等号と双方向の包含"
 
 Introduction "
 集合の等号を二つの包含関係に帰着させる重要命題です。順方向は等しい集合を置き換え、逆方向は外延性を利用します。
 "
 
-/-- 命題6.2：等号と双方向の包含。表示された命題を証明してください。 -/
+/-- 等号と双方向の包含。 -/
 Statement {α : Type*} (A B : Set α) : A = B ↔ A ⊆ B ∧ B ⊆ A := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で同値を分けます。"
+  Hint (strict := true) "集合が等しいときの包含と、包含から等号を得る向きに分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で等号を仮定します。"
+  Hint (strict := true) "前半は A と B が等しいと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "等しい対象を置き換える。"
-  Hint (hidden := true) "`subst B` で B を A に置換します。"
+  Hint (strict := true) "等しい二つの集合を一つの記号にそろえれば、包含の両端が同じになります。"
+  Hint (hidden := true) (strict := true) "入力例　`subst {B}`"
   subst B
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二つの包含を分けます。"
+  Hint (strict := true) "求める二つの包含は、今ではどちらも自分自身への包含です。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x hx` で任意の元を取ります。"
+  Hint (strict := true) "包含の出発点から元を一つ選び、その所属を受け取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hx}` で同じ所属を示します。"
+  Hint (strict := true) "同じ集合への所属を求めているので、いまの仮定だけで足ります。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
   exact hx
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "もう一方も `intro x hx`。"
+  -- 第5手と共通のヒント（変数名はゴールに合わせて表示）
   intro x hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hx}`。"
+  -- 第6手と共通のヒント（変数名はゴールに合わせて表示）
   exact hx
-  Hint "逆方向です。 で二つの包含を仮定します。"
-  Hint (hidden := true) "逆方向です。`intro h` で二つの包含を仮定します。"
+  Hint (strict := true) "逆に、両方向の包含がそろっていると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hAB, hBA⟩` で分解します。"
+  Hint (strict := true) "元を一方から他方に移す規則を二つに分けましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hAB, hBA⟩`"
   rcases h with ⟨hAB, hBA⟩
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で所属の同値を示す問題に変えます。"
+  Hint (strict := true) "任意の元を固定し、二集合への所属が同値になることを示します。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二つの含意を分けます。"
+  Hint (strict := true) "この同値を、所属を移す二方向の含意に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hx` で A に属すると仮定します。"
+  Hint (strict := true) "いま示す含意の出発点に元が属すると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hx`"
   intro hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hAB} {hx}` で B への所属を得ます。"
+  Hint (strict := true) "包含のうち、出発点から行き先へ進む {hAB} にその所属を渡しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hAB} {hx}`"
   exact hAB hx
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hx` で B に属すると仮定します。"
+  -- 第13手と共通のヒント（変数名はゴールに合わせて表示）
   intro hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hBA} {hx}` で A への所属を得ます。"
+  -- 第14手と共通のヒント（変数名はゴールに合わせて表示）
   exact hBA hx
 
 Conclusion "
-集合の等号は、すべての元について所属の同値を示すことで証明できます。この定理は後で再利用します。
+### 紙の証明
+A = B なら、どちらに属する元ももう一方に属します。逆に両方向の包含があれば任意の x について x ∈ A と x ∈ B は同値です。集合の外延性により A = B です。
 "

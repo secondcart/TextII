@@ -4,29 +4,28 @@ open Set
 
 World "NumberConstruction"
 Level 12
-Title "演習26.3(2)-A：第一代表元の取り替え"
+Title "第一代表元の取り替え"
 
-Introduction "積を含む等式では分配法則による整理と、同値関係の書き換えを分けます。"
+Introduction "
+積を一から書き下さずに済むよう、`TextII.intMul_balance` に分配法則の計算をまとめました。`rw [TextII.intRel_iff] at h` で用意した等式が、書き換えた目標のどこに現れるかを見てください。
+"
 
-/-- 演習26.3(2)-A：第一代表元の取り替え。 -/
+/-- 第一代表元の取り替え。 -/
 Statement (p p' q : TextII.IntPair) (h : TextII.intRel p p') : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q) := by
-  Hint "仮定を交差和にします。"
-  Hint (hidden := true) "入力例：`change p.1 + p'.2 = p.2 + p'.1 at h`。変数名は画面に合わせてください。"
-  change p.1 + p'.2 = p.2 + p'.1 at h
-  Hint "積の同値性を展開します。"
-  Hint (hidden := true) "入力例：`change (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2)`。変数名は画面に合わせてください。"
-  change (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2)
-  Hint (strict := true) "左辺を交差和の積として整理します。"
-  Hint (hidden := true) "入力例：`have hl : (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 + p'.2) * q.1 + (p.2 + p'.1) * q.2 := by ring`。変数名は画面に合わせてください。"
-  have hl : (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 + p'.2) * q.1 + (p.2 + p'.1) * q.2 := by ring
-  Hint (strict := true) "右辺も同じ形に整理します。"
-  Hint (hidden := true) "入力例：`have hr : (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2) = (p.2 + p'.1) * q.1 + (p.1 + p'.2) * q.2 := by ring`。変数名は画面に合わせてください。"
-  have hr : (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2) = (p.2 + p'.1) * q.1 + (p.1 + p'.2) * q.2 := by ring
-  Hint "両辺を整理した形に書き換えます。"
-  Hint (hidden := true) "入力例：`rw [hl, hr, h]`。変数名は画面に合わせてください。"
-  rw [hl, hr, h]
+  Hint (strict := true) "仮定を交差和にします。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff] at {h}`"
+  rw [TextII.intRel_iff] at h
+  Hint (strict := true) "分配法則で積の両辺を整理した補題を使い、仮定にある二つの交差和を見つけましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intMul_balance]`"
+  rw [TextII.intMul_balance]
+  Hint (strict := true) "第一因子の交差和が等しいので、片方をもう片方に置き換えると左右が一致します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{h}]`"
+  rw [h]
 
 NewDefinition TextII.intMulPair
-NewTheorem TextII.intAddFive
+NewTheorem TextII.intAddFive TextII.intMul_balance
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 仮定を交差和にします。 Lean：`change p.1 + p'.2 = p.2 + p'.1 at h`\n2. 定義上等しい具体的な式に読み替える。 積の同値性を展開します。 Lean：`change (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2)`\n3. 後で利用する中間結果を証明する。 左辺を交差和の積として整理します。 Lean：`have hl : (p.1 * q.1 + p.2 * q.2) + (p'.1 * q.2 + p'.2 * q.1) = (p.1 + p'.2) * q.1 + (p.2 + p'.1) * q.2 := by ring`\n4. 後で利用する中間結果を証明する。 右辺も同じ形に整理します。 Lean：`have hr : (p.1 * q.2 + p.2 * q.1) + (p'.1 * q.1 + p'.2 * q.2) = (p.2 + p'.1) * q.1 + (p.1 + p'.2) * q.2 := by ring`\n5. 等式または同値を用いて書き換える。 両辺を整理した形に書き換えます。 Lean：`rw [hl, hr, h]`"
+Conclusion "
+### 紙の証明
+p と p′ が同値なら二つの交差和は等しい。それらを A, B と書き、q = (c,d) とする。積どうしの同値条件は展開してまとめると Ac+Bd = Bc+Ad となる。A = B より両辺は一致する。
+"

@@ -6,34 +6,40 @@ World "ZFCAxioms"
 Level 6
 Title "二つの集合の和：所属の順方向"
 
-Introduction "二つの集合の和：所属の順方向。どの仮定が必要かを確認しながら証明しましょう。"
+Introduction "
+A と B をまず一つの対にまとめてから、その元の中身を集めます。和集合と冪集合では、元を一段下りるのか、部分集合を一つの元と見るのかが違います。
+
+D は A または B です。
+"
 
 /-- 二つの集合の和：所属の順方向。 -/
 Statement {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x S) : E x A ∨ E x B := by
-  Hint "和集合の所属条件から、x が属する対象 D を取り出します。"
-  Hint (hidden := true) "入力例：`rcases (hS x).mp hx with ⟨D, hDC, hxD⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "和集合の所属条件から、{x} が属する対象 D を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases ({hS} {x}).mp {hx} with ⟨D, hDC, hxD⟩`"
   rcases (hS x).mp hx with ⟨D, hDC, hxD⟩
-  Hint "D は A または B です。"
-  Hint (hidden := true) "入力例：`rcases (hC D).mp hDC with hDA | hDB`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{D} は {A} または {B} です。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases ({hC} {D}).mp {hDC} with hDA | hDB`"
   rcases (hC D).mp hDC with hDA | hDB
-  Hint "第一の場合は A への所属を示します。"
-  Hint (hidden := true) "入力例：`left`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第一の場合は {A} への所属を示します。"
+  Hint (hidden := true) (strict := true) "入力例　`left`"
   left
-  Hint "D を A に置き換えます。"
-  Hint (hidden := true) "入力例：`rw [hDA] at hxD`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{D} を {A} に置き換えます。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{hDA}] at {hxD}`"
   rw [hDA] at hxD
-  Hint "得られた所属を使います。"
-  Hint (hidden := true) "入力例：`exact hxD`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `{E} {x} {A}` です。得られた所属を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hxD}`"
   exact hxD
-  Hint "第二の場合は B への所属を示します。"
-  Hint (hidden := true) "入力例：`right`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第二の場合は {B} への所属を示します。"
+  Hint (hidden := true) (strict := true) "入力例　`right`"
   right
-  Hint "D を B に置き換えます。"
-  Hint (hidden := true) "入力例：`rw [hDB] at hxD`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{D} を {B} に置き換えます。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{hDB}] at {hxD}`"
   rw [hDB] at hxD
-  Hint "得られた所属を使います。"
-  Hint (hidden := true) "入力例：`exact hxD`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `{E} {x} {B}` です。得られた所属を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hxD}`"
   exact hxD
 
-
-Conclusion "二つの集合の和：所属の順方向を証明できました。\n\n### 証明の流れとLeanの対応\n1. 仮定を分解し、必要な証人や条件を取り出す。 和集合の所属条件から、x が属する対象 D を取り出します。 Lean：`rcases (hS x).mp hx with ⟨D, hDC, hxD⟩`\n2. 仮定を分解し、必要な証人や条件を取り出す。 D は A または B です。 Lean：`rcases (hC D).mp hDC with hDA | hDB`\n3. 選言の左側を示す。 第一の場合は A への所属を示します。 Lean：`left`\n4. 等式または同値を用いて書き換える。 D を A に置き換えます。 Lean：`rw [hDA] at hxD`\n5. 得られた証明を現在の結論に適用する。 得られた所属を使います。 Lean：`exact hxD`\n6. 選言の右側を示す。 第二の場合は B への所属を示します。 Lean：`right`\n7. 等式または同値を用いて書き換える。 D を B に置き換えます。 Lean：`rw [hDB] at hxD`\n8. 得られた証明を現在の結論に適用する。 得られた所属を使います。 Lean：`exact hxD`"
+Conclusion "
+### 証明を振り返る
+対の和集合に入る元には、それを含む集合が対の中にあります。その集合は指定した二集合のいずれかなので、片方への所属が従います。
+"

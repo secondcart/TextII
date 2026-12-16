@@ -8,65 +8,62 @@ Introduction "
 「両方が成り立つわけではない」は「少なくとも一方が成り立たない」と同値です。順方向では P の真偽で場合分けし、逆方向では与えられた選言を場合分けします。複数ゴールは Typewriter で先頭から順に解きます。
 "
 
-/-- De Morganの法則：連言の否定。表示された命題を証明してください。 -/
+/-- De Morganの法則：連言の否定。 -/
 Statement (P Q : Prop) : ¬ (P ∧ Q) ↔ (¬ P ∨ ¬ Q) := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で同値の二方向に分けます。"
+  Hint (strict := true) "「両方は成立しない」と「少なくとも一方が成立しない」を互いに導きます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で ¬ (P ∧ Q) を仮定します。"
+  Hint (strict := true) "まず P と Q の両立が不可能だと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "命題の真偽で場合分けする。"
-  Hint (hidden := true) "`by_cases hp : P` で P の真偽を分けます。"
+  Hint (strict := true) "どちらの否定を示せばよいか決めるため、P の真偽を調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`by_cases hp : {P}`"
   by_cases hp : P
-  Hint "P が成り立つので、右側の ¬ Q を  で選びます。"
-  Hint (hidden := true) "P が成り立つので、右側の ¬ Q を `right` で選びます。"
+  Hint (strict := true) "P は真と分かりました。両立を避けるには Q が偽である必要があります。"
+  Hint (hidden := true) (strict := true) "入力例　`right`"
   right
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hq` で Q を仮定します。"
+  Hint (strict := true) "Q まで成り立つと仮定し、矛盾を目指します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hq`"
   intro hq
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply {h}` でゴールを P ∧ Q にします。"
+  Hint (strict := true) "最初の仮定は P と Q の両立を禁じています。その両立を示せば矛盾です。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {h}`"
   apply h
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で P と Q に分けます。"
+  Hint (strict := true) "両立に必要な P と Q の証明を一つずつ用意します。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で P を示します。"
+  Hint (strict := true) "P は最初の場合分けで真と分かっています。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hq}` で Q を示します。"
+  Hint (strict := true) "Q は否定を示すためにいま仮定した命題です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hq}`"
   exact hq
-  Hint "P が成り立たない場合に移りました。 で ¬ P を選びます。"
-  Hint (hidden := true) "P が成り立たない場合に移りました。`left` で ¬ P を選びます。"
+  Hint (strict := true) "今度は P が偽の場合なので、左側の否定を選べます。"
+  Hint (hidden := true) (strict := true) "入力例　`left`"
   left
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で示します。"
+  Hint (strict := true) "P の否定は、この場合の仮定そのものです。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
-  Hint "逆方向です。 で ¬ P ∨ ¬ Q と P ∧ Q を仮定します。"
-  Hint (hidden := true) "逆方向です。`intro h hpq` で ¬ P ∨ ¬ Q と P ∧ Q を仮定します。"
+  Hint (strict := true) "逆向きでは、一方が偽なのに両方真であると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h hpq`"
   intro h hpq
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {hpq} with ⟨hp, hq⟩` で連言を分解します。"
+  Hint (strict := true) "両方真という連言から P と Q を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hpq} with ⟨hp, hq⟩`"
   rcases hpq with ⟨hp, hq⟩
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with hnp | hnq` で選言の場合分けをします。"
+  Hint (strict := true) "偽だと分かっているのが P と Q のどちらかで場合分けします。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with hnp | hnq`"
   rcases h with hnp | hnq
-  Hint "¬ P の場合です。 で P をゴールにします。"
-  Hint (hidden := true) "¬ P の場合です。`apply {hnp}` で P をゴールにします。"
+  -- 第17手と共通のヒント（変数名はゴールに合わせて表示）
   apply hnp
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で矛盾を示します。"
+  -- 第18手と共通のヒント（変数名はゴールに合わせて表示）
   exact hp
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "¬ Q の場合です。`apply {hnq}` を使います。"
+  Hint (strict := true) "否定の仮定 {hnq} を使うには、それが否定している命題を示せば十分です。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hnq}`"
   apply hnq
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hq}` で矛盾を示します。"
+  Hint (strict := true) "連言から取り出した {hq} が、ちょうどその命題の証明です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hq}`"
   exact hq
-
-
 
 Conclusion "
-連言を否定すると選言になります。順方向は任意の P についての古典的場合分けを用いました。逆方向は排中律を使わず証明できます。この証明と同じ内容の定理 `TextII.deMorganAnd` を後の応用問題で使います。
+### 証明を振り返る
+P と Q が両立しないとします。P が偽なら ¬P、P が真なら Q は偽なので ¬Q です。逆に少なくとも一方が偽なら、両方真とはなり得ません。順方向で P の真偽による場合分けを使いました。
 "

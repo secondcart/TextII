@@ -2,24 +2,30 @@ import Game.Topics.Bijections
 
 World "Bijections"
 Level 25
-Title "演習14.4(1)-B：整数の二倍は全射でない"
+Title "整数の二倍は全射でない"
 
-Introduction "同じ二倍の式でも、実数上と整数上では全射性が異なります。"
+Introduction "
+出力が重ならない写像でも、終域に届かない元があるかもしれません。反例にはそのような元が一つあれば十分です。
 
-/-- 演習14.4(1)-B：整数の二倍は全射でない。 -/
+同じ二倍の式でも、実数上と整数上では全射性が異なります。
+"
+
+/-- 整数の二倍は全射でない。 -/
 Statement : ¬ Function.Surjective TextII.doubleInt := by
-  Hint "全射だと仮定します。"
-  Hint (hidden := true) "入力例：`intro hf`。変数名は画面に合わせてください。"
+  Hint (strict := true) "全射だと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
   intro hf
-  Hint "出力 1 を選び、その入力 n が存在すると仮定します。"
-  Hint (hidden := true) "入力例：`rcases hf 1 with ⟨n, hn⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "出力 1 を選び、その入力 n が存在すると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hf} 1 with ⟨n, hn⟩`"
   rcases hf 1 with ⟨n, hn⟩
-  Hint "二倍写像の定義を展開します。"
-  Hint (hidden := true) "入力例：`change 2 * n = 1 at hn`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二倍写像の定義を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change 2 * {n} = 1 at {hn}`"
   change 2 * n = 1 at hn
-  Hint "整数の二倍は 1 にはなれません。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "整数の二倍は 1 にはなれません。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
-
-Conclusion "整数の二倍写像は単射ですが全射ではありません。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 全射だと仮定します。 Lean：`intro hf`\n2. 仮定を分解し、必要な証人や条件を取り出す。 出力 1 を選び、その入力 n が存在すると仮定します。 Lean：`rcases hf 1 with ⟨n, hn⟩`\n3. 定義上等しい具体的な式に読み替える。 二倍写像の定義を展開します。 Lean：`change 2 * n = 1 at hn`\n4. 整数・自然数の線形算術を確認する。 整数の二倍は 1 にはなれません。 Lean：`omega`"
+Conclusion "
+### 紙の証明
+もし全射なら整数 1 に対応する整数 n があり、2n = 1 です。左辺は偶数、右辺は奇数なので矛盾します。単射であることだけでは全射性は従いません。
+"

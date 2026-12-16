@@ -6,14 +6,21 @@ World "CountableSets"
 Level 43
 Title "有理数全体は可算"
 
-Introduction "有理数全体は可算。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+有理数は整数の分子と正の分母の組で表せます。重複を許して並べるために必要なのは全射です。逆向きの単射には自然数をそのまま使えます。
+
+ここで示すのは `Countable ℚ` です。
+"
 
 /-- 有理数全体は可算。 -/
 Statement : Countable ℚ := by
-  Hint "整数と正の自然数の直積からの全射を利用します。"
-  Hint (hidden := true) "入力例：`exact Function.Surjective.countable TextII.fractionSurj`。変数名は画面に合わせてください。"
+  Hint (strict := true) "整数と正の自然数の直積からの全射を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Function.Surjective.countable TextII.fractionSurj`"
   exact Function.Surjective.countable TextII.fractionSurj
 
 NewTheorem TextII.fractionSurj
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 整数と正の自然数の直積からの全射を利用します。 Lean：`exact Function.Surjective.countable TextII.fractionSurj`"
+Conclusion "
+### 証明を振り返る
+整数と正の自然数の組を列挙し、それぞれを分数にすれば有理数全体を尽くせます。同じ有理数が何回現れても構いません。
+"

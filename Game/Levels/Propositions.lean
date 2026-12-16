@@ -16,7 +16,7 @@ import Game.Levels.Propositions.L15_PositiveSquarePlusOne
 import Game.Levels.Propositions.L16_RationalWitness
 
 World "Propositions"
-Title "命題と真理値"
+Title "第1回　命題と真理値"
 Introduction "
 ### 第1回：命題と真理値
 前作では命題をどう証明するか学びました。今回は命題そのものの意味を考えます。命題関数、自由変数、束縛変数を区別して読み、Leanで表します。
@@ -32,6 +32,7 @@ Introduction "
 問題ごとに、ゴールと仮定を読み、証明方針を考え、Typewriterで一手ずつ入力してください。紙の課題は自分で考えるための補足で、クリア判定には含みません。
 "
 Conclusion "
-第1回をクリアしました。命題と命題関数、`Prop` と `Bool`、自由変数と束縛変数を区別できるか振り返りましょう。
-次は第2回「否定・連言・選言」に進みましょう。
+式の型が Prop なのか Bool なのか、どの変数がまだ自由なのかを確認しましょう。
+
+次に学べるのは第2回「否定・連言・選言」です。
 "

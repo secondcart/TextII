@@ -1,3 +1,4 @@
+import Game.Doc.Support
 import Game.Topics.UncountableSets
 
 open Set
@@ -7,17 +8,22 @@ World "UncountableSets"
 Level 20
 Title "添字を一つずらした項"
 
-Introduction "添字を一つずらした項。\n\nこの問題の最初の方針：指定された規則で式を簡約する。まず表示ヒントを参考に考え、入力が分からなければ Next hint を開きましょう。"
+Introduction "
+先頭を除いた列の第 n 成分は、もとの第 n+1 成分です。成分の値は同じでも、位置に応じて重みが変わります。
+"
 
 /-- 添字を一つずらした項。 -/
 Statement (s : TextII.BitSeq) (n : ℕ) : TextII.bitTerm s (n + 1) = (1 / 3 : ℝ) * TextII.bitTerm (TextII.tailSeq s) n := by
-  Hint "項・重み・尾部を展開し、べきの後続の公式を使います。"
-  Hint (hidden := true) "入力例：`simp only [TextII.bitTerm, TextII.weight, TextII.tailSeq, pow_succ]`。変数名は画面に合わせてください。"
+  Hint (strict := true) "桁・重み・尾部の定義を開き、指数 n+1 のべきを n 乗ともう一因子に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.bitTerm, TextII.weight, TextII.tailSeq, pow_succ]`"
   simp only [TextII.bitTerm, TextII.weight, TextII.tailSeq, pow_succ]
-  Hint "積の順番と括弧を整理します。"
-  Hint (hidden := true) "入力例：`ring`。変数名は画面に合わせてください。"
+  Hint (strict := true) "同じ桁に掛かる因子が左右にそろいました。積の順序と括弧を整理します。"
+  Hint (hidden := true) (strict := true) "入力例　`ring`"
   ring
 
-NewTheorem pow_succ
+NewTheorem pow_succ congrFun
 
-Conclusion "証明完了。次の問題でも今回の考え方を利用します。\n\n### 証明の流れとLeanの対応\n1. 指定された規則で式を簡約する。 項・重み・尾部を展開し、べきの後続の公式を使います。 Lean：`simp only [TextII.bitTerm, TextII.weight, TextII.tailSeq, pow_succ]`\n2. 環の演算規則で多項式の等式を確認する。 積の順番と括弧を整理します。 Lean：`ring`"
+Conclusion "
+### 紙の証明
+尾部の第 n 桁の重みは (2/3)(1/3)ⁿ です。元の列では同じ桁が一つ右にあり、重みはその 1/3 倍です。よって元の第 n+1 項は尾部の第 n 項の 1/3 倍です。
+"

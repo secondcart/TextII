@@ -5,16 +5,23 @@ open scoped Topology BigOperators
 
 World "UncountableSets"
 Level 31
-Title "定理20.2：実数は非可算"
+Title "実数は非可算"
 
-Introduction "定理20.2：実数は非可算。\n\nこの問題の最初の方針：得られた証明を現在の結論に適用する。まず表示ヒントを参考に考え、入力が分からなければ Next hint を開きましょう。"
+Introduction "
+二値列全体が非可算だと分かっています。実数や閉区間への単射を用意した今、もし終域が可算ならどうなるかを考えます。
 
-/-- 定理20.2：実数は非可算。 -/
+否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
+"
+
+/-- 実数は非可算。 -/
 Statement : ¬ Countable ℝ := by
-  Hint "非可算な0–1無限列全体から実数への単射を利用します。"
-  Hint (hidden := true) "入力例：`exact TextII.notCountableOfInj TextII.ternary TextII.ternaryInj TextII.bitSeqNotCountable`。変数名は画面に合わせてください。"
+  Hint (strict := true) "非可算な0–1無限列全体から実数への単射を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.notCountableOfInj TextII.ternary TextII.ternaryInj TextII.bitSeqNotCountable`"
   exact TextII.notCountableOfInj TextII.ternary TextII.ternaryInj TextII.bitSeqNotCountable
 
 NewTheorem TextII.bitSeqNotCountable TextII.notCountableOfInj TextII.ternaryInj
 
-Conclusion "定理20.2を証明しました。無限にも異なる濃度があります。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 非可算な0–1無限列全体から実数への単射を利用します。 Lean：`exact TextII.notCountableOfInj TextII.ternary TextII.ternaryInj TextII.bitSeqNotCountable`"
+Conclusion "
+### 紙の証明
+二値列全体から実数への三進符号は単射である。もし実数が可算なら、その単射の後に実数の番号付けを合成して二値列全体も可算になる。これは対角線論法で示した非可算性に反する。
+"

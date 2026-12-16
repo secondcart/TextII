@@ -4,16 +4,23 @@ open Set
 
 World "BasicExercises"
 Level 21
-Title "演習28.7-A：長さを固定すると有限"
+Title "長さを固定すると有限"
 
-Introduction "長さ0の列も一つ存在します。各位置には二つの値を選ぶことができます。"
+Introduction "
+有限列を長さごとに分類する方法と、空列に 0 を割り当てて一文字ずつ符号化する方法を比べます。空列と先頭がある列を区別しましょう。
 
-/-- 演習28.7-A：長さを固定すると有限。 -/
+長さ0の列も一つ存在します。各位置には二つの値を選ぶことができます。
+"
+
+/-- 長さを固定すると有限。 -/
 Statement (n : ℕ) : Finite (Fin n → Bool) := by
-  Hint "有限型から有限型への写像の有限性を利用します。"
-  Hint (hidden := true) "入力例：`infer_instance`。変数名は画面に合わせてください。"
+  Hint (strict := true) "有限型から有限型への写像の有限性を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`infer_instance`"
   infer_instance
 
 NewTheorem TextII.parityBijective
 
-Conclusion "この問題をクリアしました。どの仮定をどこで使ったか振り返りましょう。\n\n### 証明の流れとLeanの対応\n1. 現在のゴールに対応する証明操作を行う。 有限型から有限型への写像の有限性を利用します。 Lean：`infer_instance`"
+Conclusion "
+### 紙の証明
+長さ n の二値列では、各位置に対して二通りの選択肢がある。位置は有限個しかないので可能な列の総数も有限である。長さ 0 のときも空列が一つある。
+"

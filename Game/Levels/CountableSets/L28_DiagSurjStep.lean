@@ -6,23 +6,30 @@ World "CountableSets"
 Level 28
 Title "全射性：帰納段階"
 
-Introduction "全射性：帰納段階。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+組 (a,b) の次は、b が正なら右隣の (a+1,b−1) です。b が 0 なら次の対角線の先頭に移ります。この規則で飛ばす番号がないか調べます。
+
+第二成分が0か後続かに分けます。
+"
 
 /-- 全射性：帰納段階。 -/
 Statement (k : ℕ) (ih : ∃ p : ℕ × ℕ, TextII.diagCode p = k) : ∃ p : ℕ × ℕ, TextII.diagCode p = k + 1 := by
-  Hint "現在の番号を持つ組を取り出します。"
-  Hint (hidden := true) "入力例：`rcases ih with ⟨⟨a, b⟩, h⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "現在の番号を持つ組を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {ih} with ⟨⟨a, b⟩, h⟩`"
   rcases ih with ⟨⟨a, b⟩, h⟩
-  Hint "第二成分が0か後続かに分けます。"
-  Hint (hidden := true) "入力例：`rcases b with _ | b`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第二成分が0か後続かに分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {b} with _ | {b}`"
   rcases b with _ | b
-  Hint "第二成分が0なら次の対角線へ進みます。"
-  Hint (hidden := true) "入力例：`exact ⟨(0, a + 1), TextII.diagNextRow a k h⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第二成分が0なら次の対角線へ進みます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨(0, {a} + 1), TextII.diagNextRow {a} {k} {h}⟩`"
   exact ⟨(0, a + 1), TextII.diagNextRow a k h⟩
-  Hint "後続なら同じ対角線の次の組を選びます。"
-  Hint (hidden := true) "入力例：`exact ⟨(a + 1, b), TextII.diagNextWithin a b k h⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "後続なら同じ対角線の次の組を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨({a} + 1, {b}), TextII.diagNextWithin {a} {b} {k} {h}⟩`"
   exact ⟨(a + 1, b), TextII.diagNextWithin a b k h⟩
 
 NewTheorem TextII.diagNextWithin
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 仮定を分解し、必要な証人や条件を取り出す。 現在の番号を持つ組を取り出します。 Lean：`rcases ih with ⟨⟨a, b⟩, h⟩`\n2. 仮定を分解し、必要な証人や条件を取り出す。 第二成分が0か後続かに分けます。 Lean：`rcases b with _ | b`\n3. 得られた証明を現在の結論に適用する。 第二成分が0なら次の対角線へ進みます。 Lean：`exact ⟨(0, a + 1), TextII.diagNextRow a k h⟩`\n4. 得られた証明を現在の結論に適用する。 後続なら同じ対角線の次の組を選びます。 Lean：`exact ⟨(a + 1, b), TextII.diagNextWithin a b k h⟩`"
+Conclusion "
+### 証明を振り返る
+番号 k の点の第二成分が 0 なら次の対角線へ、正なら同じ対角線の隣へ進めます。どちらの場合も k + 1 の点が見つかります。
+"

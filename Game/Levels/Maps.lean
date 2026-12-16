@@ -34,6 +34,10 @@ import Game.Levels.Maps.L33_DoubleAfterAdd
 import Game.Levels.Maps.L34_DifferentCompositions
 
 World "Maps"
-Title "写像"
-Introduction "第13回：定義域・終域・対応を区別し、グラフ、像、制限、外延性、合成を学びます。"
-Conclusion "第13回をクリアしました。次は第14回「単射・全射・全単射」に進みましょう。"
+Title "第13回　写像"
+Introduction "
+定義域・終域・対応を区別し、グラフ、像、制限、外延性、合成を学びます。
+"
+Conclusion "
+対応の式が同じでも終域を替えると全射性は変わります。次の回で定義から確かめましょう。
+"

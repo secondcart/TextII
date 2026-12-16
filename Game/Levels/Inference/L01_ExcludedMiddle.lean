@@ -1,37 +1,36 @@
 import Game.Topics.Inference
+open scoped Classical
 
 World "Inference"
 Level 1
 Title "排中律：どちらか一方は成り立つ"
 
 Introduction "
-恒真式は、命題変数にどのような真理値を割り当てても真になる論理式です。古典論理では P と ¬ P の少なくとも一方が成り立ちます。今回は `classical` を明示し、二つの場合を順に処理します。
+恒真式は、命題変数にどのような真理値を割り当てても真になる論理式です。古典論理では P と ¬ P の少なくとも一方が成り立ちます。古典論理を使う準備として、この問題ではあらかじめ `open scoped Classical` を指定しています。二つの場合を順に処理しましょう。
 "
 
-/-- 排中律：どちらか一方は成り立つ。表示された命題を証明してください。 -/
+/-- 排中律：どちらか一方は成り立つ。 -/
 Statement (P : Prop) : P ∨ ¬ P := by
-  Hint "古典論理を利用することを明示します。。"
-  Hint (hidden := true) "古典論理を利用することを明示します。`classical`。"
-  classical
-  Hint (strict := true) "命題の真偽で場合分けする。"
-  Hint (hidden := true) "`by_cases hp : P` で P が成り立つ場合と成り立たない場合に分けます。"
+  Hint (strict := true) "どんな命題 P に対しても、真の場合と偽の場合のどちらかを考えるのが排中律です。"
+  Hint (hidden := true) (strict := true) "入力例　`by_cases hp : {P}`"
   by_cases hp : P
-  Hint "第1の場合には P が成り立っています。 で左側を選びます。"
-  Hint (hidden := true) "第1の場合には P が成り立っています。`left` で左側を選びます。"
+  Hint (strict := true) "真の枝では左の P を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`left`"
   left
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で P を証明します。"
+  Hint (strict := true) "場合分けで得た肯定の証明を使いましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
-  Hint "第2の場合には ¬ P が成り立っています。 で右側を選びます。"
-  Hint (hidden := true) "第2の場合には ¬ P が成り立っています。`right` で右側を選びます。"
+  Hint (strict := true) "偽の枝では右の「P でない」を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`right`"
   right
-  Hint "。同じ名前でもこの場合には ¬ P の証明です。"
-  Hint (hidden := true) "`exact {hp}`。同じ名前でもこの場合には ¬ P の証明です。"
+  Hint (strict := true) "ここで得た仮定は P の否定です。結論の右側に一致します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
 
 NewTactic «classical»
 NewTheorem Classical.em
 
 Conclusion "
-この証明は一般の排中律を前提とする古典的な場合分けです。排中律を古典論理なしで証明したわけではありません。既存定理 `Classical.em P` でも示せます。
+### 証明を振り返る
+P が真なら左の P、偽なら右の ¬P が成り立ちます。これは排中律による場合分けであり、任意の P の真偽を機械的に判定する手順を得たわけではありません。
 "

@@ -4,15 +4,19 @@ World "PowersetsProducts"
 Level 2
 Title "空集合は冪集合の元"
 
-Introduction "空集合はどんな集合の部分集合でもあります。冪集合の定義からこの事実を使います。"
+Introduction "
+空集合はどんな集合の部分集合でもあります。冪集合の定義からこの事実を使います。
 
-/-- 空集合は冪集合の元。表示された命題を証明してください。 -/
+ここで示すのは `∅ ∈ 𝒫 A` です。
+"
+
+/-- 空集合は冪集合の元。 -/
 Statement {α : Type*} (A : Set α) : (∅ : Set α) ∈ Set.powerset A := by
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change` で冪集合への所属を包含に変換します。"
-  change (∅ : Set α) ⊆ A
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "第6ワールドの定理 `Set.empty_subset A` を使います。"
+  Hint (strict := true) "空集合はどの集合にも含まれるという結果を、冪集合の所属条件に使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Set.empty_subset {A}`"
   exact Set.empty_subset A
 
-Conclusion "空集合は A が空であっても冪集合の元です。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 Lean：`change (∅ : Set α) ⊆ A`\n2. 得られた証明を現在の結論に適用する。 Lean：`exact Set.empty_subset A`"
+Conclusion "
+### 証明を振り返る
+空集合には A の外に出る元が一つもありません。したがって空集合はどの A の部分集合でもあり、冪集合は常に空でない集合です。
+"

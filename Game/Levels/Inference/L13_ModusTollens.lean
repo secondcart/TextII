@@ -8,21 +8,22 @@ Introduction "
 後件否定（modus tollens）は P → Q と ¬ Q から ¬ P を導く推論です。ゴールは否定なので P を仮定し False を示します。一般の古典的背理法を使う必要はありません。
 "
 
-/-- 後件否定：対偶による推論。表示された命題を証明してください。 -/
+/-- 後件否定：対偶による推論。 -/
 Statement (P Q : Prop) (hpq : P → Q) (hnq : ¬ Q) : ¬ P := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hp` で P を仮定します。ゴールは False になります。"
+  Hint (strict := true) "P が偽であることを示したいので、逆に P が成立すると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hp`"
   intro hp
-  Hint "¬Q は Q → False です。 で Q を目標にします。"
-  Hint (hidden := true) "¬Q は Q → False です。`apply {hnq}` で Q を目標にします。"
+  Hint (strict := true) "Q が成立すれば与えられた否定と矛盾します。目標を Q に変えます。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hnq}`"
   apply hnq
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply {hpq}` で Q を示すための P に戻ります。"
+  Hint (strict := true) "Q を得るには、手元の含意の前提 P を示せば十分です。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hpq}`"
   apply hpq
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で証明完了です。"
+  Hint (strict := true) "否定の証明を始めたときに仮定した P が使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
 
 Conclusion "
-ゴールは ¬ P →（intro 後）False →（apply hnq 後）Q →（apply hpq 後）P と変化します。最後の P は仮定から得られます。前件肯定と否定の定義の組合せです。
+### 証明を振り返る
+P が成立すれば Q が従うはずですが、Q は否定されています。したがって P は成り立ちません。これは含意を対偶の向きに使う推論です。
 "

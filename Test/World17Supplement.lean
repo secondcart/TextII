@@ -26,7 +26,7 @@ example (m n : ℕ) (e : Fin m ≃ Fin n) : m = n := by
   have h := Fintype.card_congr e
   simpa only [Fintype.card_fin] using h
 
--- 演習17.9の既存定理による別解。本編は命題17.6を利用。
+-- 有限型の自己単射が全射となることを Mathlib の定理で示す別解。
 example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) :
     Function.Surjective f := by
   exact Finite.surjective_of_injective hf

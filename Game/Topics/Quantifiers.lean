@@ -2,7 +2,7 @@ import Game.Doc.Quantifiers
 
 namespace TextII
 
-/-- 教科書の自然数（正の自然数）。値と正性の証明を持つ部分型です。 -/
+/-- 自然数（正の自然数）。値と正性の証明を持つ部分型です。 -/
 abbrev PosNat := {n : ℕ // 0 < n}
 
 /-- 全称量化の否定：反例が存在する。 -/

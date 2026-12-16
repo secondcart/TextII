@@ -5,7 +5,6 @@ set_option autoImplicit false
 
 theorem compInjective {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f) := by
   intro a b hab
-  change g (f a) = g (f b) at hab
   have hmid : f a = f b := hg hab
   apply hf
   exact hmid
@@ -54,7 +53,6 @@ theorem middleCompBijective : Function.Bijective (TextII.twoToOne ∘ TextII.one
 theorem oneToTwoNotSurjective : ¬ Function.Surjective TextII.oneToTwo := by
   intro h
   rcases h true with ⟨a, ha⟩
-  change false = true at ha
   cases ha
 
 theorem twoToOneNotInjective : ¬ Function.Injective TextII.twoToOne := by
@@ -84,7 +82,6 @@ theorem factorUniqueness {α β : Type*} (s : Setoid α) (f : α → β) (h : �
   funext q
   rcases TextII.projectionSurjective s q with ⟨a, ha⟩
   rw [← ha]
-  change H (TextII.projection s a) = f a
   have hv : f a = H (TextII.projection s a) := congrArg (fun k : α → β => k a) hH
   exact hv.symm
 
@@ -111,7 +108,6 @@ theorem mod4To2Rel (a b : ℤ) (h : TextII.modRel 4 a b) : TextII.modRel 2 a b :
 
 theorem mod4To2Respect (a b : ℤ) (h : (TextII.modSetoid 4).r a b) : TextII.qmod 2 a = TextII.qmod 2 b := by
   apply Quotient.sound
-  change TextII.modRel 2 a b
   exact TextII.mod4To2Rel a b h
 
 def mod4To2 : Mod 4 → Mod 2 := descend (modSetoid 4) (qmod 2) mod4To2Respect
@@ -122,7 +118,6 @@ theorem mod4To2Surjective : Function.Surjective TextII.mod4To2 := by
 
 theorem q4ZeroEqFour : TextII.qmod 4 0 = TextII.qmod 4 4 := by
   apply Quotient.sound
-  change TextII.modRel 4 0 4
   refine ⟨-1, ?_⟩
   norm_num
 
@@ -238,7 +233,7 @@ TheoremDoc TextII.descendOnRep as "TextII.descendOnRep"
 TheoremDoc TextII.factorExist as "TextII.factorExist"
 /-- 別の候補 H が同じ合成を満たすと仮定します。商写像の全射性がすべての値を決めます。 商写像の全射性によって候補の値はすべて決まります。 -/
 TheoremDoc TextII.factorUniqueness as "TextII.factorUniqueness"
-/-- 候補、その条件、一意性の三つを与えます。 命題16.4の存在と一意性を完成させました。 -/
+/-- 候補、その条件、一意性の三つを与えます。 この性質の存在と一意性を完成させました。 -/
 TheoremDoc TextII.factorUnique as "TextII.factorUnique"
 /-- 元の写像が全射なら、合成の最後にある descend も全射です。 合成の定理と商写像が結び付きました。 -/
 TheoremDoc TextII.descendSurjective as "TextII.descendSurjective"

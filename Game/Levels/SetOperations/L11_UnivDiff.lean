@@ -4,32 +4,37 @@ World "SetOperations"
 Level 11
 Title "全体型と相対補集合"
 
-Introduction "Set.univ は型 α のすべての元からなる集合で、所属条件は True です。集合の外延性から証明します。"
+Introduction "
+Set.univ は型 α のすべての元からなる集合で、所属条件は True です。集合の外延性から証明します。
+"
 
-/-- 全体型と相対補集合。表示された命題を証明してください。 -/
+/-- 全体型と相対補集合。 -/
 Statement {α : Type*} (A : Set α) : (Set.univ : Set α) \ A = Aᶜ := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で任意の元について所属条件を比較します。"
+  Hint (strict := true) "全体集合から A を除いた集合と A の補集合で、同じ元が残るかを比べます。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (True ∧ {x} ∉ A) ↔ {x} ∉ A` と展開します。"
+  Hint (strict := true) "どの元も全体集合には必ず入ります。差集合の最初の条件を真と読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change (True ∧ {x} ∉ {A}) ↔ {x} ∉ {A}`"
   change (True ∧ x ∉ A) ↔ x ∉ A
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で同値を二方向に分けます。"
+  Hint (strict := true) "二つの条件から一つを取り出す向きと、条件を一つ付け足す向きを分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で左辺を仮定します。"
+  Hint (strict := true) "まず、全体に入り A には属さないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {h}.2` で非所属を取り出します。"
+  Hint (strict := true) "連言の後半だけ取り出せば、A には属さないことが分かります。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h}.2`"
   exact h.2
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h`。"
+  Hint (strict := true) "逆に、A に属さないことが与えられたとします。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact ⟨True.intro, {h}⟩` で型全体への所属と非所属を組み立てます。"
+  Hint (strict := true) "無条件に真である第一条件を、A に属さないという仮定に添えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨True.intro, {h}⟩`"
   exact ⟨True.intro, h⟩
 
 NewDefinition Set.univ
 
-Conclusion "相対補集合で全体集合を Set.univ に取ったものが Lean の補集合です。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 定義上等しい具体的な式に読み替える。 Lean：`change (True ∧ x ∉ A) ↔ x ∉ A`\n3. 結論を構成する条件を個別に示す。 Lean：`constructor`\n4. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n5. 得られた証明を現在の結論に適用する。 Lean：`exact h.2`\n6. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n7. 得られた証明を現在の結論に適用する。 Lean：`exact ⟨True.intro, h⟩`"
+Conclusion "
+### 証明を振り返る
+型全体のどの元も全体集合に入ります。全体集合から A を引いたときに残る条件は、ただ一つ、A に属さないことです。
+"

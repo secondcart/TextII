@@ -2,18 +2,21 @@ import Game.Topics.Sets
 
 World "Sets"
 Level 24
-Title "演習6.3(5)：空集合は元ではない"
+Title "空集合は元ではない"
 
 Introduction "
 空集合の符号は A の二つの元のどちらでもありません。前問の包含とは異なる命題です。
+
+ここで示すのは `TextII.Obj.empty ∉ TextII.mixedA` です。
 "
 
-/-- 演習6.3(5)：空集合は元ではない。表示された命題を証明してください。 -/
+/-- 空集合は元ではない。 -/
 Statement : TextII.Obj.empty ∉ TextII.mixedA := by
-  Hint "指定された規則で式を簡約する。"
-  Hint (hidden := true) "`simp [TextII.mixedA]` で空集合の符号が数の符号と異なることを示します。"
+  Hint (strict := true) "空集合を表す一つの対象を調べています。mixedA に並ぶ二つの数の符号との違いを確かめます。"
+  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.mixedA]`"
   simp [TextII.mixedA]
 
 Conclusion "
-空集合は A の部分集合ですが元ではありません。今回の五つの演習は、真・偽・真・真・偽です。
+### 紙の証明
+空集合を表す記号は、列挙したどの候補とも一致しません。したがってその記号は元ではありません。空集合を部分集合として含むこととは両立します。
 "

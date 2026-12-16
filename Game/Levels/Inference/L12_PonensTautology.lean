@@ -8,18 +8,19 @@ Introduction "
 二つの前提 A と A′ から B を導く推論の妥当性は、古典命題論理では (A ∧ A′) → B が恒真であることと対応します。前件肯定そのものを一つの命題として証明しましょう。
 "
 
-/-- 前件肯定を恒真式として表す。表示された命題を証明してください。 -/
+/-- 前件肯定を恒真式として表す。 -/
 Statement (P Q : Prop) : (P ∧ (P → Q)) → Q := by
-  Hint "二つの前提が成立することを  で仮定します。"
-  Hint (hidden := true) "二つの前提が成立することを `intro h` で仮定します。"
+  Hint (strict := true) "P と「P ならば Q」がひとまとめに与えられます。まずその連言を受け取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hp, hpq⟩` で前提を分けます。"
+  Hint (strict := true) "一つ目の成分が入力、二つ目がその入力から Q へ進む規則です。分けて取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hp, hpq⟩`"
   rcases h with ⟨hp, hpq⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "含意に前件の証明を渡します。`exact {hpq} {hp}`。"
+  Hint (strict := true) "取り出した規則に、同時に取り出した P を渡します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hpq} {hp}`"
   exact hpq hp
 
 Conclusion "
-二つの仮定を別々に与える場合と、連言にまとめて仮定する場合は同じ情報を使っています。これは真理値表で確認できる妥当性を形式的な導出として示したものです。
+### 証明を振り返る
+P と P → Q を一組にしても、推論の中身は同じです。第二成分の含意に第一成分の証明を渡せば Q が得られます。
 "

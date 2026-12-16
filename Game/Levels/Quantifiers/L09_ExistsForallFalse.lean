@@ -6,23 +6,26 @@ Title "すべての実数より大きい実数は存在しない"
 
 Introduction "
 前問と量化順序が逆です。一つの y がすべての x より大きいと仮定し、矛盾を導きます。
+
+途中で `y > y + 1` が分かると、どの条件に使えるでしょうか。
 "
 
-/-- すべての実数より大きい実数は存在しない。表示された命題を証明してください。 -/
+/-- すべての実数より大きい実数は存在しない。 -/
 Statement : ¬ (∃ y : ℝ, ∀ x : ℝ, y > x) := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` でそのような y が存在すると仮定します。"
+  Hint (strict := true) "すべての実数より大きい実数が一つ存在すると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨y, hy⟩` で y と全称命題を取り出します。"
+  Hint (strict := true) "その候補と、どんな実数を渡しても候補の方が大きいという性質を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨y, hy⟩`"
   rcases h with ⟨y, hy⟩
-  Hint (strict := true) "後で利用する中間結果を証明する。"
-  Hint (hidden := true) "x に y+1 を代入します。`have hbad : {y} > {y} + 1 := {hy} ({y} + 1)`。"
+  Hint (strict := true) "「どんな実数」にも、候補に 1 を加えた実数が含まれます。これを代入しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hbad : {y} > {y} + 1 := {hy} ({y} + 1)`"
   have hbad : y > y + 1 := hy (y + 1)
-  Hint "線形の等式・不等式から結論を導く。"
-  Hint (hidden := true) "y>y+1 は矛盾です。`linarith`。"
+  Hint (strict := true) "候補が自分に 1 を足した数より大きいことになりました。差を取れば矛盾します。"
+  Hint (hidden := true) (strict := true) "入力例　`linarith`"
   linarith
 
 Conclusion "
-∃ y が先なら、y を x に応じて選び直せません。量化の順序を一般に交換することはできません。
+### 証明を振り返る
+候補 y がどんな数でも、x = y+1 とすれば y > x は破れます。すべての x に共通する y を先に選ぶという要求は、x ごとに y を選べる場合より強いのです。
 "

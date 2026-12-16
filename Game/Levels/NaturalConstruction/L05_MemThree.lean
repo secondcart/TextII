@@ -4,23 +4,30 @@ open Set
 
 World "NaturalConstruction"
 Level 5
-Title "演習25.1(1)：3 の元は0、1、2"
+Title "3 の元は0、1、2"
 
-Introduction "演習25.1(1)：3 の元は0、1、2。仮定と証明目標を確認しましょう。"
+Introduction "
+空集合を 0 とし、集合 n に n 自身を新しい元として加えたものを後者 s(n) とします。所属と包含では、証明する条件がどう変わるでしょうか。
 
-/-- 演習25.1(1)：3 の元は0、1、2。 -/
+左側から右側を導くときと、右側から左側を導くときで、使える仮定はどう変わるでしょうか。
+"
+
+/-- 3 の元は0、1、2。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.threeOf z s) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s := by
-  Hint "3 を2の後者に直します。"
-  Hint (hidden := true) "入力例：`change E x (s (TextII.twoOf z s)) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s`。変数名は画面に合わせてください。"
-  change E x (s (TextII.twoOf z s)) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s
-  Hint "後者の所属条件を利用します。"
-  Hint (hidden := true) "入力例：`rw [hs (TextII.twoOf z s) x]`。変数名は画面に合わせてください。"
+  Hint (strict := true) "3 を2の後者に直します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change {E} {x} ({s} (TextII.twoOf {z} {s})) ↔ _`"
+  change E x (s (TextII.twoOf z s)) ↔ _
+  Hint (strict := true) "後者の所属条件を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{hs} (TextII.twoOf {z} {s}) {x}]`"
   rw [hs (TextII.twoOf z s) x]
-  Hint "2 の所属条件を代入します。"
-  Hint (hidden := true) "入力例：`rw [TextII.memTwo E z s hz hs x]`。変数名は画面に合わせてください。"
+  Hint (strict := true) "2 の所属条件を代入します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.memTwo {E} {z} {s} {hz} {hs} {x}]`"
   rw [TextII.memTwo E z s hz hs x]
 
 NewDefinition TextII.threeOf
 NewTheorem TextII.memTwo
 
-Conclusion "3 は0、1、2を元に持ちます。0は空集合、1は0だけを含む集合、2は0と1を含む集合なので、これらを代入すれば空集合と中括弧だけの表示になります。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 3 を2の後者に直します。 Lean：`change E x (s (TextII.twoOf z s)) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s`\n2. 等式または同値を用いて書き換える。 後者の所属条件を利用します。 Lean：`rw [hs (TextII.twoOf z s) x]`\n3. 等式または同値を用いて書き換える。 2 の所属条件を代入します。 Lean：`rw [TextII.memTwo E z s hz hs x]`"
+Conclusion "
+### 紙の証明
+3 は 2 に 2 自身を加えた後者である。したがって 3 の元であるための必要十分条件は、2 の元であるか 2 そのものに等しいことである。2 の元は 0 と 1 なので三つの候補を得る。
+"

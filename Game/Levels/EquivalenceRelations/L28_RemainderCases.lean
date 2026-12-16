@@ -2,15 +2,19 @@ import Game.Topics.EquivalenceRelations
 
 World "EquivalenceRelations"
 Level 28
-Title "演習11.8-B準備：剰余は四通り"
+Title "剰余は四通り"
 
-Introduction "整数の剰余は正の除数4に対して0以上4未満なので、四つの整数のどれかです。"
+Introduction "
+負の整数も含めて考えます。正の 4 で割った余りにはどのような範囲の制約があるでしょうか。
+"
 
-/-- 演習11.8-B準備：剰余は四通り。表示された命題を証明してください。 -/
+/-- 剰余は四通り。 -/
 Statement (n : ℤ) : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 := by
-  Hint "定数4による整数の剰余について四通りの可能性を確認します。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "定数4による整数の剰余について四通りの可能性を確認します。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
-
-Conclusion "同値類の列挙には候補が尽くされていることが必要です。\n\n### 証明の流れとLeanの対応\n1. 整数・自然数の線形算術を確認する。 定数4による整数の剰余について四通りの可能性を確認します。 Lean：`omega`"
+Conclusion "
+### 紙の証明
+除法の余り r は 0 ≤ r < 4 を満たします。この範囲の整数は 0, 1, 2, 3 の四つだけです。たとえば −1 も 4×(−1)+3 なので余りは 3 です。
+"

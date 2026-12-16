@@ -45,6 +45,12 @@ import Game.Levels.FiniteInfinite.L44_SuccInj
 import Game.Levels.FiniteInfinite.L45_SuccNotSurj
 
 World "FiniteInfinite"
-Title "有限集合と無限集合"
-Introduction "第17回：番号付け、要素数の一意性、有限集合の部分集合と像、無限集合を学びます。"
-Conclusion "第17回をクリアしました。次は第18回「濃度と全単射」に進みましょう。"
+Title "第17回　有限集合と無限集合"
+Introduction "
+番号付け、要素数の一意性、有限集合の部分集合と像、無限集合を学びます。
+"
+Conclusion "
+有限集合では自分自身への単射は全射でした。自然数の後者写像では 0 が取り残され、この性質が破れます。
+
+次に学べるのは第18回「濃度と全単射」です。
+"

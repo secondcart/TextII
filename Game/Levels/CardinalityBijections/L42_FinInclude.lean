@@ -1,3 +1,4 @@
+import Game.Doc.Support
 import Game.Topics.CardinalityBijections
 
 open Set
@@ -6,21 +7,28 @@ World "CardinalityBijections"
 Level 42
 Title "有限型の大小：番号の包含写像"
 
-Introduction "m≤n なら Fin m の元は同じ番号で Fin n に送れます。"
+Introduction "
+濃度の大小を単射が存在する向きで読みます。両方向の単射を一つの全単射にまとめるときに先ほどの定理を使えます。
+
+m≤n なら Fin m の元は同じ番号で Fin n に送れます。
+"
 
 /-- 有限型の大小：番号の包含写像。 -/
 Statement {m n : ℕ} (h : m ≤ n) : Function.Injective (TextII.finInclude h) := by
-  Hint "二つの番号の出力が等しいと仮定します。"
-  Hint (hidden := true) "入力例：`intro a b hab`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二つの番号の出力が等しいと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint "Fin の等号を番号の等号に帰着します。"
-  Hint (hidden := true) "入力例：`apply Fin.ext`。変数名は画面に合わせてください。"
+  Hint (strict := true) "Fin の等号を番号の等号に帰着します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply Fin.ext`"
   apply Fin.ext
-  Hint "に Fin n の元から番号を取り出す写像  を渡します。等しいと仮定した出力は Fin n の元です。"
-  Hint (hidden := true) "`congrArg` に Fin n の元から番号を取り出す写像 `fun x : Fin n => x.val` を渡します。等しいと仮定した出力は Fin n の元です。"
+  Hint (strict := true) "必要な仮定をそろえて使えば、結論が目標と一致します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun x : Fin {n} => x.val) {hab}`"
   exact congrArg (fun x : Fin n => x.val) hab
 
-NewTheorem TextII.sizeIffMutual
+NewTheorem TextII.sizeIffMutual Fin.ext
 NewDefinition TextII.finInclude
 
-Conclusion "ここで証明した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 二つの番号の出力が等しいと仮定します。 Lean：`intro a b hab`\n2. 結論を導く定理の前提を新たな目標とする。 Fin の等号を番号の等号に帰着します。 Lean：`apply Fin.ext`\n3. 得られた証明を現在の結論に適用する。 Lean：`exact congrArg (fun x : Fin n => x.val) hab`"
+Conclusion "
+### 証明を振り返る
+m ≤ n なら m 未満の番号は n 未満でもあります。番号の値をそのまま使う写像で、小さい番号の型を大きいほうに埋め込めます。
+"

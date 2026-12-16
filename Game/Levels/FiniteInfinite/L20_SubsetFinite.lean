@@ -2,16 +2,21 @@ import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
 Level 20
-Title "命題17.4：有限集合の部分集合は有限"
+Title "有限集合の部分集合は有限"
 
-Introduction "有限型 α への単射を使って S の有限性を示します。講座と同様、補題17.3の帰納法ではなく既存の有限型の理論を利用します。"
+Introduction "
+有限型 α への単射を使って S の有限性を示します。講座と同様、この性質の帰納法ではなく既存の有限型の理論を利用します。
+"
 
-/-- 命題17.4：有限集合の部分集合は有限。 -/
+/-- 有限集合の部分集合は有限。 -/
 Statement {α : Type*} [Finite α] (S : Set α) : Finite S := by
-  Hint "有限性の既存定理に包含写像と単射性を渡します。"
-  Hint (hidden := true) "入力例：`exact Finite.of_injective (TextII.inclusion S) (TextII.inclusionInjective S)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "有限性の既存定理に包含写像と単射性を渡します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Finite.of_injective (TextII.inclusion {S}) (TextII.inclusionInjective {S})`"
   exact Finite.of_injective (TextII.inclusion S) (TextII.inclusionInjective S)
 
 NewTheorem TextII.inclusionInjective Finite.of_injective
 
-Conclusion "終域が有限であることと単射性から定義域が有限になります。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 有限性の既存定理に包含写像と単射性を渡します。 Lean：`exact Finite.of_injective (TextII.inclusion S) (TextII.inclusionInjective S)`"
+Conclusion "
+### 紙の証明
+部分集合 S の元から所属の証明を取り去り、元の値を全体の中で読む写像を考える。値が同じなら S の元としても同じなので単射である。有限な全体の中で別々の場所を占める元は有限個しかない。
+"

@@ -8,51 +8,52 @@ Introduction "
 命題 P → Q が偽なのは P が真かつ Q が偽のときだけです。¬ P ∨ Q が偽となるのも同じ場合です。今回は真理値表ではなく、順方向は P の真偽、逆方向は選言の分解で証明します。
 "
 
-/-- 含意を選言で表す。表示された命題を証明してください。 -/
+/-- 含意を選言で表す。 -/
 Statement (P Q : Prop) : (P → Q) ↔ (¬ P ∨ Q) := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で同値の二方向を示します。"
+  Hint (strict := true) "含意が真になる条件を、「前提が偽」か「結論が真」という選言と両方向で比べます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "順方向です。 で P → Q を仮定します。"
-  Hint (hidden := true) "順方向です。`intro h` で P → Q を仮定します。"
+  Hint (strict := true) "まず P ならば Q が成り立つと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "命題の真偽で場合分けする。"
-  Hint (hidden := true) "`by_cases hp : P` で P と ¬ P の場合に分けます。"
+  Hint (strict := true) "P の真偽によって、選言のどちら側が使えるかが決まります。"
+  Hint (hidden := true) (strict := true) "入力例　`by_cases hp : {P}`"
   by_cases hp : P
-  Hint "P が成り立つ場合です。 で Q を選びます。"
-  Hint (hidden := true) "P が成り立つ場合です。`right` で Q を選びます。"
+  Hint (strict := true) "P が真なら、含意から Q が出るはずです。選言の右側へ進みます。"
+  Hint (hidden := true) (strict := true) "入力例　`right`"
   right
-  Hint "によってゴール Q を P に戻します。"
-  Hint (hidden := true) "`apply {h}` によってゴール Q を P に戻します。"
+  Hint (strict := true) "P から Q を導く含意を使い、必要な前提を確認します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {h}`"
   apply h
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で P を示します。"
+  Hint (strict := true) "その前提 P は場合分けで得ています。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
-  Hint "P が成り立たない場合です。 で ¬ P を選びます。"
-  Hint (hidden := true) "P が成り立たない場合です。`left` で ¬ P を選びます。"
+  Hint (strict := true) "P が偽の場合は、左側の否定を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`left`"
   left
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で ¬ P を示します。"
+  Hint (strict := true) "場合分けで得たのがまさに P の否定です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
-  Hint "逆方向です。 で選言と P を仮定します。"
-  Hint (hidden := true) "逆方向です。`intro h hp` で選言と P を仮定します。"
+  Hint (strict := true) "逆向きでは選言と P を仮定して、Q を示します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h hp`"
   intro h hp
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with hnp | hq` で選言を分解します。"
+  Hint (strict := true) "選言のうち、P の否定が得られる場合と Q 自身が得られる場合を分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with hnp | hq`"
   rcases h with hnp | hq
-  Hint "¬ P の場合には P と矛盾します。 を使います。"
-  Hint (hidden := true) "¬ P の場合には P と矛盾します。`exfalso` を使います。"
+  Hint (strict := true) "最初の枝では P とその否定がそろっています。矛盾を示せば十分です。"
+  Hint (hidden := true) (strict := true) "入力例　`exfalso`"
   exfalso
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply {hnp}` でゴールを P にします。"
+  Hint (strict := true) "P の否定を使うと、残るのは P の証明です。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hnp}`"
   apply hnp
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hp}` で矛盾を示します。"
+  Hint (strict := true) "含意の前提として受け取った P を使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
   exact hp
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "Q の場合は `exact {hq}` で終了します。"
+  Hint (strict := true) "もう一つの枝では、選言の右から得た Q が直接使えます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hq}`"
   exact hq
 
 Conclusion "
-含意と選言を結び付けました。任意の P に対する順方向の `by_cases` は古典論理を利用します。逆方向は排中律なしで証明できます。この定理を TextII.impAsOr として再利用します。
+### 証明を振り返る
+P が偽なら ¬P が成り立ち、真なら含意によって Q が従います。逆に ¬P または Q のもとで P を仮定すると、前者は矛盾し、後者からはすぐに Q を得ます。
 "

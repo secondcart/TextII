@@ -4,24 +4,31 @@ World "FiniteInfinite"
 Level 33
 Title "1 は正の偶数に属さない"
 
-Introduction "正の自然数1を反例にします。"
+Introduction "
+正の自然数を 2 倍すると正の偶数が並びます。どの集合を終域に取るとこの対応が全単射になるでしょうか。
+
+正の自然数1を反例にします。
+"
 
 /-- 1 は正の偶数に属さない。 -/
 Statement : TextII.posOne ∉ TextII.positiveEvens := by
-  Hint "1 が正の偶数だと仮定します。"
-  Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "1 が正の偶数だと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "二倍する前の元と等式を得ます。"
-  Hint (hidden := true) "入力例：`rcases h with ⟨n, hn⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二倍する前の元と等式を得ます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨n, hn⟩`"
   rcases h with ⟨n, hn⟩
-  Hint "値を展開します。"
-  Hint (hidden := true) "入力例：`change 1 = 2 * n.val at hn`。変数名は画面に合わせてください。"
+  Hint (strict := true) "値を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change 1 = 2 * {n}.val at {hn}`"
   change 1 = 2 * n.val at hn
-  Hint "自然数の二倍が1になることはありません。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "自然数の二倍が1になることはありません。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewDefinition TextII.posOne
 NewTheorem TextII.doubleToEvensBijective
 
-Conclusion "真部分集合であることを示す反例を得ました。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 1 が正の偶数だと仮定します。 Lean：`intro h`\n2. 仮定を分解し、必要な証人や条件を取り出す。 二倍する前の元と等式を得ます。 Lean：`rcases h with ⟨n, hn⟩`\n3. 定義上等しい具体的な式に読み替える。 値を展開します。 Lean：`change 1 = 2 * n.val at hn`\n4. 整数・自然数の線形算術を確認する。 自然数の二倍が1になることはありません。 Lean：`omega`"
+Conclusion "
+### 証明を振り返る
+1 は正の自然数ですが、どの自然数を 2 倍しても 1 にはなりません。正の偶数の集合から漏れる具体的な元です。
+"

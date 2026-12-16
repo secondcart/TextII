@@ -6,20 +6,27 @@ World "ZFCAxioms"
 Level 21
 Title "集合論的後者：元の集合自身が属する"
 
-Introduction "集合論的後者：元の集合自身が属する。どの仮定が必要かを確認しながら証明しましょう。"
+Introduction "
+空集合を含み、A を含めばその後者 A ∪ {A} も含む集合を考えます。無限公理が与える対象と、そこから分出する対象を区別します。
+
+後者の所属条件の逆方向を使います。
+"
 
 /-- 集合論的後者：元の集合自身が属する。 -/
 Statement {U : Type*} (E : U → U → Prop) (x s : U) (hs : TextII.SuccessorSpec E x s) : E x s := by
-  Hint "後者の所属条件の逆方向を使います。"
-  Hint (hidden := true) "入力例：`apply (hs x).mpr`。変数名は画面に合わせてください。"
+  Hint (strict := true) "後者の所属条件の逆方向を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`apply ({hs} {x}).mpr`"
   apply (hs x).mpr
-  Hint "右側の等号 x = x を示します。"
-  Hint (hidden := true) "入力例：`right`。変数名は画面に合わせてください。"
+  Hint (strict := true) "右側の等号 {x} = {x} を示します。"
+  Hint (hidden := true) (strict := true) "入力例　`right`"
   right
-  Hint "反射律で証明できます。"
-  Hint (hidden := true) "入力例：`rfl`。変数名は画面に合わせてください。"
+  Hint (strict := true) "反射律で証明できます。"
+  Hint (hidden := true) (strict := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.SuccessorSpec
 
-Conclusion "集合論的後者：元の集合自身が属するを証明できました。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 後者の所属条件の逆方向を使います。 Lean：`apply (hs x).mpr`\n2. 選言の右側を示す。 右側の等号 x = x を示します。 Lean：`right`\n3. 両辺が定義上等しいことを確認する。 反射律で証明できます。 Lean：`rfl`"
+Conclusion "
+### 証明を振り返る
+集合 x の後者は x の元に加えて x 自身を元として持ちます。x が空でも、この新たな一元の所属は必ず成立します。
+"

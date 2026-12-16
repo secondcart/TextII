@@ -6,20 +6,27 @@ World "NumberConstruction"
 Level 28
 Title "有理数の加法は代表元によらない"
 
-Introduction "有理数の加法は代表元によらない。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+分数の演算を商型で定めるには、代表元を別の同値な組に替えても結果が同値になる必要があります。`TextII.ratRel_iff` を使い、片方ずつ替えます。
+
+中間の代表元を指定します。
+"
 
 /-- 有理数の加法は代表元によらない。 -/
 Statement (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q') := by
-  Hint "中間の代表元を指定します。"
-  Hint (hidden := true) "入力例：`apply TextII.ratRelTrans _ (TextII.ratAddPair p' q) _`。変数名は画面に合わせてください。"
+  Hint (strict := true) "中間の代表元を指定します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply TextII.ratRelTrans _ (TextII.ratAddPair {p'} {q}) _`"
   apply TextII.ratRelTrans _ (TextII.ratAddPair p' q) _
-  Hint "第一の取り替えです。"
-  Hint (hidden := true) "入力例：`exact TextII.ratAddLeft p p' q hp`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第一の取り替えです。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.ratAddLeft {p} {p'} {q} {hp}`"
   exact TextII.ratAddLeft p p' q hp
-  Hint "第二の取り替えです。"
-  Hint (hidden := true) "入力例：`exact TextII.ratAddRight p' q q' hq`。変数名は画面に合わせてください。"
+  Hint (strict := true) "第二の取り替えです。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.ratAddRight {p'} {q} {q'} {hq}`"
   exact TextII.ratAddRight p' q q' hq
 
 NewTheorem TextII.ratAddRight
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 中間の代表元を指定します。 Lean：`apply TextII.ratRelTrans _ (TextII.ratAddPair p' q) _`\n2. 得られた証明を現在の結論に適用する。 第一の取り替えです。 Lean：`exact TextII.ratAddLeft p p' q hp`\n3. 得られた証明を現在の結論に適用する。 第二の取り替えです。 Lean：`exact TextII.ratAddRight p' q q' hq`"
+Conclusion "
+### 証明を振り返る
+まず第一の代表元だけを替えた和を中間に置き、次に第二の代表元を替えます。同値関係の推移性から両方を替えた和も元の和と同値です。
+"

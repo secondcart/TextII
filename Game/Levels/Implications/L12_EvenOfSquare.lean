@@ -2,38 +2,39 @@ import Game.Topics.Implications
 
 World "Implications"
 Level 12
-Title "演習3.6(1)：逆を対偶で証明する"
+Title "逆を対偶で証明する"
 
 Introduction "
 「n が偶数なら n² は偶数」の逆は真でしょうか。今回は逆の対偶「n が偶数でなければ n² も偶数でない」を示します。整数について偶数でないことは奇数であることと同値です。
 "
 
-/-- 演習3.6(1)：逆を対偶で証明する。表示された命題を証明してください。 -/
+/-- 逆を対偶で証明する。 -/
 Statement (n : ℤ) : Even (n ^ 2) → Even n := by
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply (TextII.contraIff (Even (n ^ 2)) (Even n)).mpr` で逆の対偶に変更します。"
+  Hint (strict := true) "二乗から元の数に戻る代わりに、対偶で n の偶奇から二乗の偶奇を調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.contraIff (Even ({n} ^ 2)) (Even {n})).mpr`"
   apply (TextII.contraIff (Even (n ^ 2)) (Even n)).mpr
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [Int.not_even_iff_odd, Int.not_even_iff_odd]` で両側の偶数の否定を奇数に変えます。"
+  Hint (strict := true) "整数では、偶数でないことは奇数であることです。前提と結論を両方直します。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [Int.not_even_iff_odd, Int.not_even_iff_odd]`"
   rw [Int.not_even_iff_odd, Int.not_even_iff_odd]
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で n が奇数であると仮定します。"
+  Hint (strict := true) "n が奇数であると仮定して、その二乗を調べます。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨k, hk⟩` で n = 2*k+1 の証人を取り出します。"
+  Hint (strict := true) "n を 2k + 1 と書いたときの整数 k を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint "平方は 2*(2*k^2+2*k)+1 です。 を使います。"
-  Hint (hidden := true) "平方は 2*(2*k^2+2*k)+1 です。`use 2 * {k} ^ 2 + 2 * {k}` を使います。"
+  Hint (strict := true) "二乗を展開して定数項 1 を除くと 4k² + 4k です。これを 2 で割った整数を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`use 2 * {k} ^ 2 + 2 * {k}`"
   use 2 * k ^ 2 + 2 * k
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [{hk}]` で n を置き換えます。"
+  Hint (strict := true) "二乗の中の n を、奇数であることを表す式に置き換えます。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [{hk}]`"
   rw [hk]
-  Hint "環の演算規則で多項式の等式を確認する。"
-  Hint (hidden := true) "`ring` で等式を証明します。"
+  Hint (strict := true) "括弧を展開し、両辺で二次の項、一次の項、定数項が一致することを確かめます。"
+  Hint (hidden := true) (strict := true) "入力例　`ring`"
   ring
 
 NewTheorem Int.not_even_iff_odd
 
 Conclusion "
-逆が真であることは独立に証明する必要があります。奇数 n = 2k+1 の平方は 2(2k²+2k)+1 です。この定理を TextII.evenOfSquare として再利用します。
+### 紙の証明
+n が奇数なら n = 2k+1 と書け、平方は 2(2k²+2k)+1 で奇数です。したがって平方が偶数なら元の整数も偶数です。対偶を使うと、偶数性についての逆向きの推論ができます。
 "

@@ -9,7 +9,7 @@ theorem chooseAllDirect {ι : Type*} (B : ι → Type*)
     (h : ∀ i, Nonempty (B i)) : Nonempty ((i : ι) → B i) := by
   exact ⟨fun i => Classical.choice (h i)⟩
 
--- 演習23.1(2)：通常の Lean の集合の定義との対応。
+-- 二集合の共通部分を連言による分出として表す。
 example {α : Type*} (A B : Set α) : A ∩ B = {x | x ∈ A ∧ x ∈ B} := by
   rfl
 example {α : Type*} (A B : Set α) : A \ B = {x | x ∈ A ∧ x ∉ B} := by

@@ -8,17 +8,24 @@ World "CantorTheorem"
 Level 31
 Title "復号写像は全射"
 
-Introduction "復号写像は全射。定義と仮定の意味を確認しながら証明しましょう。"
+Introduction "
+冪集合から元の集合へ単射があると仮定します。符号を元の部分集合に戻す操作が作れれば、禁止されている全射が得られます。
+
+終域の元を先に固定します。それに写る入力を具体的にどう選ぶかがポイントです。
+"
 
 /-- 復号写像は全射。 -/
 Statement {α : Type*} (i : Set α → α) (hi : Function.Injective i) : Function.Surjective (TextII.cantorDecode i) := by
-  Hint "任意の出力 S を取ります。"
-  Hint (hidden := true) "入力例：`intro S`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の出力 S を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro S`"
   intro S
-  Hint "原像として符号 i S を選び、復元の定理を使います。"
-  Hint (hidden := true) "入力例：`exact ⟨i S, TextII.cantorDecodeEncode i hi S⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "原像として符号 {i} {S} を選び、復元の定理を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{i} {S}, TextII.cantorDecodeEncode {i} {hi} {S}⟩`"
   exact ⟨i S, TextII.cantorDecodeEncode i hi S⟩
 
 NewTheorem TextII.cantorDecodeEncode
 
-Conclusion "復号写像は全射を確認しました。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 任意の出力 S を取ります。 Lean：`intro S`\n2. 得られた証明を現在の結論に適用する。 原像として符号 i S を選び、復元の定理を使います。 Lean：`exact ⟨i S, TextII.cantorDecodeEncode i hi S⟩`"
+Conclusion "
+### 証明を振り返る
+どの集合にも、その集合自身を符号化した入力があります。復号すると元に戻るため、この復号写像は全射です。
+"

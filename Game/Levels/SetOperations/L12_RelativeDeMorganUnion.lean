@@ -1,69 +1,81 @@
+import Game.Doc.Support
 import Game.Topics.SetOperations
 
 World "SetOperations"
 Level 12
 Title "相対補集合のDe Morgan：和集合の否定"
 
-Introduction "定理7.2の第一式。任意の全体集合 U に対して証明します。x ∈ U を両辺に保持し、選言の否定を扱います。A,B が U の部分集合であるという追加仮定は不要です。"
+Introduction "
+De Morgan の法則の第一式。任意の全体集合 U に対して証明します。x ∈ U を両辺に保持し、選言の否定を扱います。A,B が U の部分集合であるという追加仮定は不要です。
+"
 
-/-- 相対補集合のDe Morgan：和集合の否定。表示された命題を証明してください。 -/
+/-- 相対補集合のDe Morgan：和集合の否定。 -/
 Statement {α : Type*} (U A B : Set α) : U \ (A ∪ B) = (U \ A) ∩ (U \ B) := by
-  Hint "対象の等しさを成分ごとの条件に帰着する。"
-  Hint (hidden := true) "`ext x` で集合の等号を所属の同値に変えます。"
+  Hint (strict := true) "U の元が左右どちらに残るかを、同じ元で比べます。"
+  Hint (hidden := true) (strict := true) "入力例　`ext x`"
   ext x
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (x ∈ U ∧ ¬ (x ∈ A ∨ x ∈ B)) ↔ ((x ∈ U ∧ x ∉ A) ∧ (x ∈ U ∧ x ∉ B))` で定義を展開します。"
-  change (x ∈ U ∧ ¬ (x ∈ A ∨ x ∈ B)) ↔ ((x ∈ U ∧ x ∉ A) ∧ (x ∈ U ∧ x ∉ B))
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二方向に分けます。"
+  Hint (strict := true) "差集合・和集合・共通部分の条件を、それぞれ所属と否定、選言、連言に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [Set.mem_sdiff, Set.mem_union, Set.mem_inter_iff]`"
+  simp only [Set.mem_sdiff, Set.mem_union, Set.mem_inter_iff]
+  Hint (strict := true) "一度に和集合を除く条件と、別々に除いて共通部分を取る条件を互いに導きます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "順方向です。`intro h`。"
+  Hint (strict := true) "U には属するが、A と B の和集合には属さないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨hu, hn⟩` で U への所属と和集合への非所属を得ます。"
+  Hint (strict := true) "U への所属は二度使います。和集合への非所属と分けておきましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hu, hn⟩`"
   rcases h with ⟨hu, hn⟩
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で二つの差集合に分けます。"
+  Hint (strict := true) "右辺の共通部分には、二つの差集合への所属が必要です。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨{hu}, ?_⟩` で既知の所属を先に渡します。"
+  Hint (strict := true) "まず U への所属を使います。残るのは A への非所属です。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro ha` で A に属すると仮定します。"
+  Hint (strict := true) "もし A に入ったら何が起きるでしょうか。仮に入るとします。"
+  Hint (hidden := true) (strict := true) "入力例　`intro ha`"
   intro ha
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hn} (Or.inl {ha})` で和集合への非所属に矛盾します。"
+  Hint (strict := true) "A に入れば和集合の左側から入れてしまい、最初の非所属に反します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hn} (Or.inl {ha})`"
   exact hn (Or.inl ha)
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "もう一方にも `refine ⟨{hu}, ?_⟩` を使います。"
+  Hint (strict := true) "もう一度 U への所属を使い、今度は B に属さないことを残します。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hb` で B に属すると仮定します。"
+  Hint (strict := true) "B に入ると仮定して矛盾を目指します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hb`"
   intro hb
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hn} (Or.inr {hb})` で矛盾を得ます。"
+  Hint (strict := true) "B に入れば和集合の右側から入れるので、やはり矛盾です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hn} (Or.inr {hb})`"
   exact hn (Or.inr hb)
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h`。"
+  Hint (strict := true) "逆向きでは、二つの差集合のどちらにも属すると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨⟨hu, hna⟩, ⟨_, hnb⟩⟩` で入れ子の連言を分解します。"
+  Hint (strict := true) "U に属する証明は重複しています。一つだけ残し、A と B の両方への非所属を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨⟨hu, hna⟩, ⟨_, hnb⟩⟩`"
   rcases h with ⟨⟨hu, hna⟩, ⟨_, hnb⟩⟩
-  Hint "現在のゴールに対応する証明操作を行う。"
-  Hint (hidden := true) "`refine ⟨{hu}, ?_⟩` で U への所属を渡します。"
+  Hint (strict := true) "U への所属を先に使って、和集合に入らないことに集中します。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro hab` で和集合への所属を仮定します。"
+  Hint (strict := true) "和集合に入ると仮定します。A と B のどちらから入ったのでしょうか？"
+  Hint (hidden := true) (strict := true) "入力例　`intro hab`"
   intro hab
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {hab} with ha | hb` で場合分けします。"
+  Hint (strict := true) "和集合の所属を A の場合と B の場合に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hab} with ha | hb`"
   rcases hab with ha | hb
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hna} {ha}` で A の場合を閉じます。"
-  exact hna ha
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hnb} {hb}` で B の場合を閉じます。"
-  exact hnb hb
+  -- 第20手と共通のヒント（変数名はゴールに合わせて表示）
+  apply hna
+  -- 第21手と共通のヒント（変数名はゴールに合わせて表示）
+  exact ha
+  Hint (strict := true) "この枝の所属を否定している仮定 {hnb} を使い、必要な所属を目標にします。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hnb}`"
+  apply hnb
+  Hint (strict := true) "和集合の場合分けから得た {hb} が、いま使った非所属に反します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hb}`"
+  exact hb
 
-Conclusion "両方向とも排中律による場合分けは不要です。U への所属は二つの目標で再利用できます。\n\n### 証明の流れとLeanの対応\n1. 対象の等しさを成分ごとの条件に帰着する。 Lean：`ext x`\n2. 定義上等しい具体的な式に読み替える。 Lean：`change (x ∈ U ∧ ¬ (x ∈ A ∨ x ∈ B)) ↔ ((x ∈ U ∧ x ∉ A) ∧ (x ∈ U ∧ x ∉ B))`\n3. 結論を構成する条件を個別に示す。 Lean：`constructor`\n4. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n5. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨hu, hn⟩`\n6. 結論を構成する条件を個別に示す。 Lean：`constructor`\n7. 現在のゴールに対応する証明操作を行う。 Lean：`refine ⟨hu, ?_⟩`\n8. 仮定を置くか、任意の対象を固定する。 Lean：`intro ha`\n9. 得られた証明を現在の結論に適用する。 Lean：`exact hn (Or.inl ha)`\n10. 現在のゴールに対応する証明操作を行う。 Lean：`refine ⟨hu, ?_⟩`\n11. 仮定を置くか、任意の対象を固定する。 Lean：`intro hb`\n12. 得られた証明を現在の結論に適用する。 Lean：`exact hn (Or.inr hb)`\n13. 仮定を置くか、任意の対象を固定する。 Lean：`intro h`\n14. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases h with ⟨⟨hu, hna⟩, ⟨_, hnb⟩⟩`\n15. 現在のゴールに対応する証明操作を行う。 Lean：`refine ⟨hu, ?_⟩`\n16. 仮定を置くか、任意の対象を固定する。 Lean：`intro hab`\n17. 仮定を分解し、必要な証人や条件を取り出す。 Lean：`rcases hab with ha | hb`\n18. 得られた証明を現在の結論に適用する。 Lean：`exact hna ha`\n19. 得られた証明を現在の結論に適用する。 Lean：`exact hnb hb`"
+NewTheorem Set.mem_inter_iff Set.mem_union Set.mem_sdiff
+
+Conclusion "
+### 紙の証明
+左辺の元は U に属し、A にも B にも属しません。よって U から A を除いた集合と U から B を除いた集合の両方に入ります。逆にその二条件があれば U に属し、A と B の和集合には入りません。
+"

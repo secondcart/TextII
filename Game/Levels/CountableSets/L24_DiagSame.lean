@@ -6,32 +6,39 @@ World "CountableSets"
 Level 24
 Title "等しい番号なら同じ対角線"
 
-Introduction "等しい番号なら同じ対角線。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+組 (a,b) を a+b が同じ対角線にまとめます。その行の先頭番号は T(a+b)、行内の位置は a です。
+
+途中で `TextII.diagCode (a, b) < TextII.diagCode (c, d)` が分かると、どの条件に使えるでしょうか。
+"
 
 /-- 等しい番号なら同じ対角線。 -/
 Statement (a b c d : ℕ) (h : TextII.diagCode (a, b) = TextII.diagCode (c, d)) : a + b = c + d := by
-  Hint "対角線の和が異なると仮定します。"
-  Hint (hidden := true) "入力例：`by_contra hn`。変数名は画面に合わせてください。"
+  Hint (strict := true) "対角線の和が異なると仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`by_contra hn`"
   by_contra hn
   Hint (strict := true) "最初の対角線が小さいかで分けます。"
-  Hint (hidden := true) "入力例：`by_cases hl : a + b < c + d`。変数名は画面に合わせてください。"
+  Hint (hidden := true) (strict := true) "入力例　`by_cases hl : {a} + {b} < {c} + {d}`"
   by_cases hl : a + b < c + d
-  Hint (strict := true) "番号が真に小さくなります。"
-  Hint (hidden := true) "入力例：`have ht := TextII.diagSeparated a b c d hl`。変数名は画面に合わせてください。"
+  Hint (strict := true) "番号が真に小さくなります。途中で使う `TextII.diagCode ({a}, {b}) < TextII.diagCode ({c}, {d})` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have ht := TextII.diagSeparated {a} {b} {c} {d} {hl}`"
   have ht := TextII.diagSeparated a b c d hl
-  Hint "番号の等号と矛盾します。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "番号の等号と矛盾します。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
   Hint (strict := true) "等しくも小さくもなければ逆向きに小さいです。"
-  Hint (hidden := true) "入力例：`have hg : c + d < a + b := by omega`。変数名は画面に合わせてください。"
+  Hint (hidden := true) (strict := true) "入力例　`have hg : {c} + {d} < {a} + {b} := by omega`"
   have hg : c + d < a + b := by omega
-  Hint (strict := true) "逆向きの番号の狭義不等式を得ます。"
-  Hint (hidden := true) "入力例：`have ht := TextII.diagSeparated c d a b hg`。変数名は画面に合わせてください。"
+  Hint (strict := true) "逆向きの番号の狭義不等式を得ます。途中で使う `TextII.diagCode ({c}, {d}) < TextII.diagCode ({a}, {b})` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have ht := TextII.diagSeparated {c} {d} {a} {b} {hg}`"
   have ht := TextII.diagSeparated c d a b hg
-  Hint "番号の等号と矛盾します。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "番号の等号と矛盾します。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.diagSeparated
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 結論の否定を仮定して矛盾を導く。 対角線の和が異なると仮定します。 Lean：`by_contra hn`\n2. 命題の真偽で場合分けする。 最初の対角線が小さいかで分けます。 Lean：`by_cases hl : a + b < c + d`\n3. 後で利用する中間結果を証明する。 番号が真に小さくなります。 Lean：`have ht := TextII.diagSeparated a b c d hl`\n4. 整数・自然数の線形算術を確認する。 番号の等号と矛盾します。 Lean：`omega`\n5. 後で利用する中間結果を証明する。 等しくも小さくもなければ逆向きに小さいです。 Lean：`have hg : c + d < a + b := by omega`\n6. 後で利用する中間結果を証明する。 逆向きの番号の狭義不等式を得ます。 Lean：`have ht := TextII.diagSeparated c d a b hg`\n7. 整数・自然数の線形算術を確認する。 番号の等号と矛盾します。 Lean：`omega`"
+Conclusion "
+### 証明を振り返る
+異なる対角線では番号の範囲が離れています。したがって番号が一致する二組では、まず成分の和が一致しなければなりません。
+"

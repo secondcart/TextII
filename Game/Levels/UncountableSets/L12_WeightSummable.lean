@@ -7,15 +7,20 @@ World "UncountableSets"
 Level 12
 Title "重みの級数も収束する"
 
-Introduction "重みの級数も収束する。\n\nこの問題の最初の方針：得られた証明を現在の結論に適用する。まず表示ヒントを参考に考え、入力が分からなければ Next hint を開きましょう。"
+Introduction "
+第 n 桁に 1 を置いたときの寄与を `weight n` と書き、(2/3)(1/3)ⁿ と定めます。添字は 0 からです。
+"
 
 /-- 重みの級数も収束する。 -/
 Statement : Summable TextII.weight := by
-  Hint "公比1/3の幾何級数の各項に2/3を掛けたものです。"
-  Hint (hidden := true) "入力例：`exact Summable.mul_left (2 / 3 : ℝ) TextII.geoSummable`。変数名は画面に合わせてください。"
-  exact Summable.mul_left (2 / 3 : ℝ) TextII.geoSummable
+  Hint (strict := true) "前問のすべての項に同じ係数 2/3 が掛かっています。定数倍で収束は保たれます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.scaleSeries (2 / 3) TextII.geoSummable`"
+  exact TextII.scaleSeries (2 / 3) TextII.geoSummable
 
 NewDefinition TextII.weight
-NewTheorem Summable.mul_left TextII.geoSummable
+NewTheorem TextII.scaleSeries TextII.geoSummable
 
-Conclusion "証明完了。次の問題でも今回の考え方を利用します。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 公比1/3の幾何級数の各項に2/3を掛けたものです。 Lean：`exact Summable.mul_left (2 / 3 : ℝ) TextII.geoSummable`"
+Conclusion "
+### 紙の証明
+重みの部分和は対応する等比級数の部分和の 2/3 倍です。もとの部分和に極限があるので、定数倍した部分和にも極限があります。
+"

@@ -1,6 +1,6 @@
 import Game.Topics.SetOperations
 
-/-! ゲーム外の補助教材。演習7.4の教科書の同値変形を calc で再現する。 -/
+/-! ゲーム外の補助教材。和集合を引く等式を、所属条件の同値変形から calc で示す。 -/
 example {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
   ext x
   calc

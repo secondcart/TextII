@@ -6,14 +6,28 @@ World "ChoiceAxiom"
 Level 12
 Title "有限個の選択関数の存在：数学的帰納法"
 
-Introduction "各有限段階の存在を帰納法で証明します。Classical.choose を使わず、存在命題から有限回証人を取り出す構成です。全ての有限段階に選択関数があるだけでは、無限全体の一つの選択関数は保証されません。"
+Introduction "
+集合の個数に関する帰納法です。すべての集合族を量化したまま、`TextII.natInduction` を使います。
+"
 
 /-- 有限個の選択関数の存在：数学的帰納法。 -/
 Statement {α : Type*} (n : ℕ) : ∀ A : Fin n → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin n → α, TextII.IsChoiceFunction A c := by
-  Hint "基底段階と帰納段階を自然数の帰納原理に渡します。"
-  Hint (hidden := true) "入力例：`exact Nat.rec (motive := fun k => ∀ A : Fin k → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin k → α, TextII.IsChoiceFunction A c) TextII.finiteChoiceZero TextII.finiteChoiceStep n`。変数名は画面に合わせてください。"
-  exact Nat.rec (motive := fun k => ∀ A : Fin k → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin k → α, TextII.IsChoiceFunction A c) TextII.finiteChoiceZero TextII.finiteChoiceStep n
+  Hint (strict := true) "帰納する変数 {n} をゴールに戻し、「すべての自然数について」という形にします。"
+  Hint (hidden := true) (strict := true) "入力例　`revert {n}`"
+  revert n
+  Hint (strict := true) "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply TextII.natInduction`"
+  apply TextII.natInduction
+  Hint (strict := true) "最初は添字が 0 の場合です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.finiteChoiceZero`"
+  exact TextII.finiteChoiceZero
+  Hint (strict := true) "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.finiteChoiceStep`"
+  exact TextII.finiteChoiceStep
 
 NewTheorem TextII.finiteChoiceStep
 
-Conclusion "有限個の選択関数の存在：数学的帰納法を証明できました。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 基底段階と帰納段階を自然数の帰納原理に渡します。 Lean：`exact Nat.rec (motive := fun k => ∀ A : Fin k → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin k → α, TextII.IsChoiceFunction A c) TextII.finiteChoiceZero TextII.finiteChoiceStep n`"
+Conclusion "
+### 紙の証明
+集合が一つもなければ空の関数が条件を満たす。集合が一つ増えたら、その先頭の集合から元を一つ取り、残りには帰納法の仮定を使う。この二つをつなげばすべての集合から選べる。
+"

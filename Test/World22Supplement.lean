@@ -4,7 +4,7 @@ import Game.Topics.NaiveSetTheory
 namespace TextII.World22Supplement
 set_option autoImplicit false
 
--- 演習22.1(2)：講座に沿った一つの証明。
+-- 範囲を限定した Russell 集合が出発点の集合に属さないことを示す。
 theorem boundedRussellNotMemNested {U : Type*} (E : U → U → Prop)
     (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R A := by
   intro hRA

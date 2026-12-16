@@ -18,7 +18,7 @@ def mixedC : Set Obj := {Obj.num 1, Obj.single (Obj.num 1)}
 /-- 数1と数2の符号からなる集合。 -/
 def mixedA : Set Obj := {Obj.num 1, Obj.num 2}
 
-/-- 命題6.2：等号と双方向の包含。 -/
+/-- 等号と双方向の包含。 -/
 theorem eqIffSubsetBoth {α : Type*} (A B : Set α) : A = B ↔ A ⊆ B ∧ B ⊆ A := by
   constructor
   intro h

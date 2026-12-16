@@ -6,20 +6,24 @@ World "NumberConstruction"
 Level 46
 Title "有理数の切断：全体ではない"
 
-Introduction "有理数の切断：全体ではない。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+有理数 r より小さい数の集合を考えます。切断の四条件は、空でないこと、全体でないこと、下に閉じること、最大元を持たないことです。
+
+最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
+"
 
 /-- 有理数の切断：全体ではない。 -/
 Statement (r : ℚ) : ∃ x : ℚ, x ∉ TextII.rationalCut r := by
-  Hint "境目自身を選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨r, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "境目自身を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{r}, ?_⟩`"
   refine ⟨r, ?_⟩
-  Hint "所属条件を展開します。"
-  Hint (hidden := true) "入力例：`change ¬ r < r`。変数名は画面に合わせてください。"
-  change ¬ r < r
-  Hint "厳密な不等式は反射的ではありません。"
-  Hint (hidden := true) "入力例：`exact lt_irrefl r`。変数名は画面に合わせてください。"
+  Hint (strict := true) "厳密な不等式は反射的ではありません。"
+  Hint (hidden := true) (strict := true) "入力例　`exact lt_irrefl {r}`"
   exact lt_irrefl r
 
 NewTheorem TextII.rationalCutNonempty
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 現在のゴールに対応する証明操作を行う。 境目自身を選びます。 Lean：`refine ⟨r, ?_⟩`\n2. 定義上等しい具体的な式に読み替える。 所属条件を展開します。 Lean：`change ¬ r < r`\n3. 得られた証明を現在の結論に適用する。 厳密な不等式は反射的ではありません。 Lean：`exact lt_irrefl r`"
+Conclusion "
+### 証明を振り返る
+r より小さい有理数を集めると、境界の r 自身は入りません。この一点が、切断が有理数全体でないことの証人です。
+"

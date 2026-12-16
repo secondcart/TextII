@@ -8,21 +8,22 @@ Introduction "
 4の倍数ならば偶数ですが、その逆は一般に偽です。n = 2 は偶数なのに4の倍数ではありません。裏も同じ反例で偽になります。
 "
 
-/-- 反例：逆は真とは限らない。表示された命題を証明してください。 -/
+/-- 反例：逆は真とは限らない。 -/
 Statement : ¬ (∀ n : ℤ, Even n → 4 ∣ n) := by
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で全称命題を仮定し、False を示す方針にします。"
+  Hint (strict := true) "すべての偶数が 4 の倍数だと仮定し、偶数の中から反例を探します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "2 = 1 + 1 です。 で偶数の証人を与えます。"
-  Hint (hidden := true) "2 = 1 + 1 です。`have he : Even (2 : ℤ) := ⟨1, rfl⟩` で偶数の証人を与えます。"
+  Hint (strict := true) "2 は 1 と 1 の和です。まず反例が前提を満たすと示します。"
+  Hint (hidden := true) (strict := true) "入力例　`have he : Even (2 : ℤ) := ⟨1, rfl⟩`"
   have he : Even (2 : ℤ) := ⟨1, rfl⟩
-  Hint (strict := true) "は Even 2 → 4 ∣ 2 です。 とします。"
-  Hint (hidden := true) "`{h} 2` は Even 2 → 4 ∣ 2 です。`have h4 : (4 : ℤ) ∣ 2 := {h} 2 {he}` とします。"
+  Hint (strict := true) "すべての偶数に関する仮定を 2 に使うと、4 が 2 を割り切るはずです。"
+  Hint (hidden := true) (strict := true) "入力例　`have h4 : (4 : ℤ) ∣ 2 := {h} 2 {he}`"
   have h4 : (4 : ℤ) ∣ 2 := h 2 he
-  Hint "具体的な数値を計算する。"
-  Hint (hidden := true) "`norm_num at {h4}` で矛盾を示します。"
+  Hint (strict := true) "2 を 4 で割っても余りは 0 になりません。得られた仮定を計算しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num at {h4}`"
   norm_num at h4
 
 Conclusion "
-元の命題の真偽と逆の真偽は一般に独立です。`have` には既存の証明を項として与えられます。今回はネストした tactic ブロックを使わずに補助命題を作りました。
+### 証明を振り返る
+2 = 1 + 1 なので 2 は偶数です。一方、2 を 4 で割った余りは 2 です。前提が真で結論が偽になる整数が一つあるので、すべての偶数が 4 の倍数だとは言えません。
 "

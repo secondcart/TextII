@@ -27,6 +27,12 @@ import Game.Levels.NaiveSetTheory.L26_NoUniversal
 import Game.Levels.NaiveSetTheory.L27_RussellDirect
 
 World "NaiveSetTheory"
-Title "素朴な集合論の限界"
-Introduction "第22回：集合を形成する条件と存在の違いを学び、Russellの逆理と限定された集合形成を証明します。"
-Conclusion "第22回をクリアしました。次は第23回「ZFCの公理を眺める」に進みましょう。"
+Title "第22回　素朴な集合論の限界"
+Introduction "
+集合を形成する条件と存在の違いを学び、Russellの逆理と限定された集合形成を証明します。
+"
+Conclusion "
+範囲を限定すると、逆理を導く議論は、作った集合が元の集合に属さないという結論に変わりました。
+
+次に学べるのは第23回「ZFCの公理を眺める」です。
+"

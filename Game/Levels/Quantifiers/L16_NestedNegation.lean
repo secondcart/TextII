@@ -8,17 +8,18 @@ Introduction "
 量化記号は外側から否定します。変数の順番と所属範囲は変えず、∀ を ∃ に、∃ を ∀ に変えます。
 "
 
-/-- 多重量化の否定。表示された命題を証明してください。 -/
+/-- 多重量化の否定。 -/
 Statement {α β : Type*} (A : Set α) (B : Set β) (P : α → β → Prop) : (¬ (∀ x ∈ A, ∃ y ∈ B, P x y)) ↔ (∃ x ∈ A, ∀ y ∈ B, ¬ P x y) := by
-  Hint "等式または同値を用いて書き換える。"
-  Hint (hidden := true) "`rw [TextII.notBForall]` で外側の全称量化を否定します。"
+  Hint (strict := true) "外側の「A のすべての x」を否定すると、内側が成立しない x が A に一つ見つかります。"
+  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.notBForall]`"
   rw [TextII.notBForall]
-  Hint "指定された規則で式を簡約する。"
-  Hint (hidden := true) "`simp only [TextII.notBExists]` で量化の内側にある存在命題の否定を書き換えます。"
+  Hint (strict := true) "その x を固定したまま、B の中の存在の否定を、B のすべての元に対する否定に直します。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.notBExists]`"
   simp only [TextII.notBExists]
 
 NewTheorem TextII.notBForall TextII.notBExists
 
 Conclusion "
-simp only は主に指定した規則に限定して簡約します。ここでは2つの量化の否定法則を順に再利用しました。
+### 証明を振り返る
+A のすべての x に対して B の中で相手が見つかることを否定すると、相手の見つからない x が A に一つあります。その x では B のどの y も条件を満たしません。
 "

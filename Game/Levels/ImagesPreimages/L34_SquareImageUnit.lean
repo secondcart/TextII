@@ -4,21 +4,27 @@ open Set
 
 World "ImagesPreimages"
 Level 34
-Title "演習15.5-C：区間 [-1,1] の像"
+Title "区間 [-1,1] の像"
 
-Introduction "例15.1で負の平方根を選んだ証明を再利用します。"
+Introduction "
+T のうち実際に写像が届く値はどれでしょうか。逆像に戻ってもう一度写すと、原像をもつ元だけが残ります。
 
-/-- 演習15.5-C：区間 [-1,1] の像。 -/
+平方写像の例で負の平方根を選んだ証明を再利用します。
+"
+
+/-- 区間 [-1,1] の像。 -/
 Statement : TextII.squareMap '' Set.Icc (-1 : ℝ) 1 = Set.Icc 0 1 := by
   Hint (strict := true) "区間の像の一般定理に r=1、s=1 を代入します。"
-  Hint (hidden := true) "入力例：`have h := TextII.squareImageInterval 1 1 (by norm_num) (by norm_num) (by norm_num)`。変数名は画面に合わせてください。"
+  Hint (hidden := true) (strict := true) "入力例　`have h := TextII.squareImageInterval 1 1 (by norm_num) (by norm_num) (by norm_num)`"
   have h := TextII.squareImageInterval 1 1 (by norm_num) (by norm_num) (by norm_num)
-  Hint "1 の二乗を計算します。"
-  Hint (hidden := true) "入力例：`norm_num at h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "1 の二乗を計算します。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num at {h}`"
   norm_num at h
-  Hint "得られた集合の等号を使います。"
-  Hint (hidden := true) "入力例：`exact h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "得られた集合の等号を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
   exact h
 
-
-Conclusion "逆像の像を求める準備ができました。\n\n### 証明の流れとLeanの対応\n1. 後で利用する中間結果を証明する。 区間の像の一般定理に r=1、s=1 を代入します。 Lean：`have h := TextII.squareImageInterval 1 1 (by norm_num) (by norm_num) (by norm_num)`\n2. 具体的な数値を計算する。 1 の二乗を計算します。 Lean：`norm_num at h`\n3. 得られた証明を現在の結論に適用する。 得られた集合の等号を使います。 Lean：`exact h`"
+Conclusion "
+### 紙の証明
+−1 以上 1 以下の数を二乗すると値は 0 以上 1 以下です。逆に [0,1] の任意の数 y に対して √y が元の区間に入るので、像は [0,1] です。
+"

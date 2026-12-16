@@ -1,50 +1,57 @@
+import Game.Doc.Support
 import Game.Topics.EquivalenceRelations
 
 World "EquivalenceRelations"
 Level 26
-Title "演習11.8-A：法4の同値類の具体的な形"
+Title "法4の同値類の具体的な形"
 
-Introduction "class4 r は法4の合同関係での r の同値類です。x-r=4*k と x=4*k+r の同値を示します。"
+Introduction "
+法 4 で r を代表元とする類を、整数 k を使って記述します。差の形と和の形を行き来するとき、証人 k はそのまま使えます。
+"
 
-/-- 演習11.8-A：法4の同値類の具体的な形。表示された命題を証明してください。 -/
+/-- 法4の同値類の具体的な形。 -/
 Statement (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := by
-  Hint "集合の外延性を使います。"
-  Hint (hidden := true) "入力例：`apply Set.ext`。変数名は画面に合わせてください。"
+  Hint (strict := true) "集合の外延性を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint "任意の整数 x を取ります。"
-  Hint (hidden := true) "入力例：`intro x`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の整数 x を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x`"
   intro x
-  Hint "両方の集合への所属条件を存在命題へ展開します。"
-  Hint (hidden := true) "入力例：`change (∃ k : ℤ, x - r = 4 * k) ↔ (∃ k : ℤ, x = 4 * k + r)`。変数名は画面に合わせてください。"
-  change (∃ k : ℤ, x - r = 4 * k) ↔ (∃ k : ℤ, x = 4 * k + r)
-  Hint "二方向に分けます。"
-  Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"
+  Hint (strict := true) "両方の集合への所属条件を存在命題へ展開します。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.class4, TextII.mem_eqClass, TextII.modRel, Set.mem_ofPred_eq]`"
+  simp only [TextII.class4, TextII.mem_eqClass, TextII.modRel, Set.mem_ofPred_eq]
+  Hint (strict := true) "同値を二方向に分けます。最初は `(∃ k, {x} - {r} = 4 * k) → ∃ k, {x} = 4 * k + {r}` です。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "左辺を仮定します。"
-  Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "整数 k と等式を取り出します。"
-  Hint (hidden := true) "入力例：`rcases h with ⟨k, hk⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "整数 k と等式を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint "同じ k を証人に選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨k, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "同じ {k} を証人に選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{k}, ?_⟩`"
   refine ⟨k, ?_⟩
-  Hint "整数の等式を変形します。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "整数の等式を変形します。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
-  Hint "逆方向を仮定します。"
-  Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "整数 k と等式を取り出します。"
-  Hint (hidden := true) "入力例：`rcases h with ⟨k, hk⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "整数 k と等式を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint "同じ k を証人に選びます。"
-  Hint (hidden := true) "入力例：`refine ⟨k, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "同じ {k} を証人に選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{k}, ?_⟩`"
   refine ⟨k, ?_⟩
-  Hint "x-r=4*k を導きます。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{x}-{r}=4*{k} を導きます。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewDefinition TextII.class4
+NewTheorem Set.mem_ofPred_eq
 
-Conclusion "各同値類を整数の一次式で表せました。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 集合の外延性を使います。 Lean：`apply Set.ext`\n2. 仮定を置くか、任意の対象を固定する。 任意の整数 x を取ります。 Lean：`intro x`\n3. 定義上等しい具体的な式に読み替える。 両方の集合への所属条件を存在命題へ展開します。 Lean：`change (∃ k : ℤ, x - r = 4 * k) ↔ (∃ k : ℤ, x = 4 * k + r)`\n4. 結論を構成する条件を個別に示す。 二方向に分けます。 Lean：`constructor`\n5. 仮定を置くか、任意の対象を固定する。 左辺を仮定します。 Lean：`intro h`\n6. 仮定を分解し、必要な証人や条件を取り出す。 整数 k と等式を取り出します。 Lean：`rcases h with ⟨k, hk⟩`\n7. 現在のゴールに対応する証明操作を行う。 同じ k を証人に選びます。 Lean：`refine ⟨k, ?_⟩`\n8. 整数・自然数の線形算術を確認する。 整数の等式を変形します。 Lean：`omega`\n9. 仮定を置くか、任意の対象を固定する。 逆方向を仮定します。 Lean：`intro h`\n10. 仮定を分解し、必要な証人や条件を取り出す。 整数 k と等式を取り出します。 Lean：`rcases h with ⟨k, hk⟩`\n11. 現在のゴールに対応する証明操作を行う。 同じ k を証人に選びます。 Lean：`refine ⟨k, ?_⟩`\n12. 整数・自然数の線形算術を確認する。 x-r=4*k を導きます。 Lean：`omega`"
+Conclusion "
+### 紙の証明
+任意の x について、x が r の類に入るとは x−r = 4k となる整数 k があることです。両辺に r を加えれば x = 4k+r です。逆は r を引けばよいので二つの集合は一致します。
+"

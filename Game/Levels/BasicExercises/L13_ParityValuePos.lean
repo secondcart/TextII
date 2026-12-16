@@ -4,29 +4,36 @@ open Set
 
 World "BasicExercises"
 Level 13
-Title "演習28.6-A：番号が正である"
+Title "番号が正である"
 
-Introduction "教科書の自然数は1から始まります。falseを0、trueを1とみなします。"
+Introduction "
+正の自然数 n とビットの組に、2n−1 か 2n という連続した二つの番号を割り当てます。出力の偶奇を見ればどちらの式を使ったか分かります。
 
-/-- 演習28.6-A：番号が正である。 -/
+自然数は1から始まります。falseを0、trueを1とみなします。
+"
+
+/-- 番号が正である。 -/
 Statement (n : ℕ) (hn : 0 < n) (b : Bool) : 0 < TextII.parityValue n b := by
-  Hint "ビットの二通りを考えます。"
-  Hint (hidden := true) "入力例：`cases b`。変数名は画面に合わせてください。"
+  Hint (strict := true) "ビットの二通りを考えます。"
+  Hint (hidden := true) (strict := true) "入力例　`cases {b}`"
   cases b
-  Hint "falseの場合の定義を展開します。"
-  Hint (hidden := true) "入力例：`change 0 < 2 * n - 1`。変数名は画面に合わせてください。"
+  Hint (strict := true) "falseの場合の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change 0 < 2 * {n} - 1`"
   change 0 < 2 * n - 1
-  Hint "nの正値性から従います。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "nの正値性から従います。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
-  Hint "trueの場合の定義を展開します。"
-  Hint (hidden := true) "入力例：`change 0 < 2 * n`。変数名は画面に合わせてください。"
+  Hint (strict := true) "trueの場合の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) (strict := true) "入力例　`change 0 < 2 * {n}`"
   change 0 < 2 * n
-  Hint "nの正値性から従います。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "nの正値性から従います。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewDefinition TextII.parityValue
 NewTheorem TextII.reviewClassEqIff
 
-Conclusion "この問題をクリアしました。どの仮定をどこで使ったか振り返りましょう。\n\n### 証明の流れとLeanの対応\n1. 現在のゴールに対応する証明操作を行う。 ビットの二通りを考えます。 Lean：`cases b`\n2. 定義上等しい具体的な式に読み替える。 falseの場合の定義を展開します。 Lean：`change 0 < 2 * n - 1`\n3. 整数・自然数の線形算術を確認する。 nの正値性から従います。 Lean：`omega`\n4. 定義上等しい具体的な式に読み替える。 trueの場合の定義を展開します。 Lean：`change 0 < 2 * n`\n5. 整数・自然数の線形算術を確認する。 nの正値性から従います。 Lean：`omega`"
+Conclusion "
+### 紙の証明
+n は正の自然数だから 1 以上である。ビットが false なら番号は 2n−1 で 1 以上、true なら 2n で 2 以上となる。どちらも正の番号である。
+"

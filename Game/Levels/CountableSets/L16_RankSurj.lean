@@ -6,23 +6,30 @@ World "CountableSets"
 Level 16
 Title "整数の番号付けは全射"
 
-Introduction "整数の番号付けは全射。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+正の整数 z に奇数 2z−1、0 以下の整数 z に偶数 −2z を割り当てます。番号 0, 1, 2, 3 に対応する整数を紙に並べてみましょう。
+
+終域の元を先に固定します。それに写る入力を具体的にどう選ぶかがポイントです。
+"
 
 /-- 整数の番号付けは全射。 -/
 Statement : Function.Surjective TextII.intRank := by
-  Hint "任意の自然数の番号を取ります。"
-  Hint (hidden := true) "入力例：`intro k`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の自然数の番号を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro k`"
   intro k
   Hint (strict := true) "偶数と奇数に分けます。"
-  Hint (hidden := true) "入力例：`by_cases hk : k % 2 = 0`。変数名は画面に合わせてください。"
+  Hint (hidden := true) (strict := true) "入力例　`by_cases hk : {k} % 2 = 0`"
   by_cases hk : k % 2 = 0
-  Hint "偶数には非正整数を選びます。"
-  Hint (hidden := true) "入力例：`exact ⟨-((k / 2 : ℕ) : ℤ), TextII.intRankEven k hk⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "偶数には非正整数を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨-(({k} / 2 : ℕ) : ℤ), TextII.intRankEven {k} {hk}⟩`"
   exact ⟨-((k / 2 : ℕ) : ℤ), TextII.intRankEven k hk⟩
-  Hint "奇数には正整数を選びます。"
-  Hint (hidden := true) "入力例：`exact ⟨((k / 2 : ℕ) : ℤ) + 1, TextII.intRankOdd k hk⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `∃ a, TextII.intRank a = {k}` です。奇数には正整数を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨(({k} / 2 : ℕ) : ℤ) + 1, TextII.intRankOdd {k} {hk}⟩`"
   exact ⟨((k / 2 : ℕ) : ℤ) + 1, TextII.intRankOdd k hk⟩
 
 NewTheorem TextII.intRankOdd
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 任意の自然数の番号を取ります。 Lean：`intro k`\n2. 命題の真偽で場合分けする。 偶数と奇数に分けます。 Lean：`by_cases hk : k % 2 = 0`\n3. 得られた証明を現在の結論に適用する。 偶数には非正整数を選びます。 Lean：`exact ⟨-((k / 2 : ℕ) : ℤ), TextII.intRankEven k hk⟩`\n4. 得られた証明を現在の結論に適用する。 奇数には正整数を選びます。 Lean：`exact ⟨((k / 2 : ℕ) : ℤ) + 1, TextII.intRankOdd k hk⟩`"
+Conclusion "
+### 証明を振り返る
+自然数の番号は偶数か奇数のどちらかです。それぞれの枝で原像を構成できたので、どの番号にも対応する整数が存在します。
+"

@@ -44,17 +44,16 @@ theorem memOne {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : Te
   simp [hn]
 
 theorem memTwo {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.twoOf z s) ↔ x = z ∨ x = TextII.oneOf z s := by
-  change E x (s (TextII.oneOf z s)) ↔ x = z ∨ x = TextII.oneOf z s
+  change E x (s (TextII.oneOf z s)) ↔ _
   rw [hs (TextII.oneOf z s) x]
   rw [TextII.memOne E z s hz hs x]
 
 theorem memThree {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.threeOf z s) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s := by
-  change E x (s (TextII.twoOf z s)) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s
+  change E x (s (TextII.twoOf z s)) ↔ _
   rw [hs (TextII.twoOf z s) x]
   rw [TextII.memTwo E z s hz hs x]
 
 theorem oneMemTwo {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : E (TextII.oneOf z s) (TextII.twoOf z s) := by
-  change E (TextII.oneOf z s) (s (TextII.oneOf z s))
   exact TextII.selfMemSucc E s hs (TextII.oneOf z s)
 
 theorem oneSubsetTwo {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : TextII.ObjectSubset E (TextII.oneOf z s) (TextII.twoOf z s) := by
@@ -79,7 +78,7 @@ theorem threeNotMember {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) 
 
 theorem firstThreeNotInductive {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (hNo : ∀ x : U, ¬ E x x) : ¬ TextII.IsInductiveSet z s ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by
   intro hI
-  have h2 : TextII.twoOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))))
+  have h2 : TextII.twoOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by simp
   have h3 : TextII.threeOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := hI.2 (TextII.twoOf z s) h2
   exact TextII.threeNotMember E z s hz hs hNo h3
 
@@ -123,7 +122,6 @@ theorem interInductive {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : Tex
   constructor
   exact ⟨hI.1, hK.1⟩
   intro x hx
-  change x ∈ I ∧ x ∈ K at hx
   exact ⟨hI.2 x hx.1, hK.2 x hx.2⟩
 
 theorem natInterSubset {U : Type*} (I K : Set U) : I ∩ K ⊆ I := by
@@ -139,8 +137,10 @@ theorem omegaSubsetAny {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : Tex
 
 theorem omegaIndependent {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.omegaOf z s I = TextII.omegaOf z s K := by
   apply Set.Subset.antisymm
-  exact TextII.omegaSubsetAny z s I (TextII.omegaOf z s K) hI (TextII.omegaInductive z s K)
-  exact TextII.omegaSubsetAny z s K (TextII.omegaOf z s I) hK (TextII.omegaInductive z s I)
+  apply TextII.omegaSubsetAny z s I _ hI
+  exact TextII.omegaInductive z s K
+  apply TextII.omegaSubsetAny z s K _ hK
+  exact TextII.omegaInductive z s I
 
 theorem omegaInductionSet {U : Type*} (z : U) (s : U → U) (I : Set U) (A : Set U) (hI : TextII.IsInductiveSet z s I) (hSub : A ⊆ TextII.omegaOf z s I) (hA : TextII.IsInductiveSet z s A) : A = TextII.omegaOf z s I := by
   apply Set.Subset.antisymm
@@ -158,7 +158,9 @@ theorem omegaPredicateInductive {U : Type*} (z : U) (s : U → U) (I : Set U) (P
   exact ⟨TextII.omegaSucc z s I n hn.1, hStep n hn.1 hn.2⟩
 
 theorem omegaInduction {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) (P : U → Prop) (h0 : P z) (hStep : ∀ n ∈ TextII.omegaOf z s I, P n → P (s n)) : ∀ n ∈ TextII.omegaOf z s I, P n := by
-  have heq : TextII.omegaPredicate z s I P = TextII.omegaOf z s I := TextII.omegaInductionSet z s I (TextII.omegaPredicate z s I P) hI (TextII.omegaPredicateSubset z s I P) (TextII.omegaPredicateInductive z s I P h0 hStep)
+  have hsub := TextII.omegaPredicateSubset z s I P
+  have hind := TextII.omegaPredicateInductive z s I P h0 hStep
+  have heq := TextII.omegaInductionSet z s I _ hI hsub hind
   intro n hn
   rw [← heq] at hn
   exact hn.2
@@ -196,7 +198,9 @@ theorem adjoinZeroInductive {U : Type*} (z : U) (s : U → U) (A : Set U) (h1 : 
   exact Or.inl h1
 
 theorem positiveInductionSet {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) (A : Set U) (hSub : A ⊆ TextII.positivePart z s I) (h1 : s z ∈ A) (hStep : ∀ n ∈ A, s n ∈ A) : A = TextII.positivePart z s I := by
-  have heq : TextII.adjoinZero z A = TextII.omegaOf z s I := TextII.omegaInductionSet z s I (TextII.adjoinZero z A) hI (TextII.adjoinZeroSubset z s I A hSub) (TextII.adjoinZeroInductive z s A h1 hStep)
+  have hsub := TextII.adjoinZeroSubset z s I A hSub
+  have hind := TextII.adjoinZeroInductive z s A h1 hStep
+  have heq := TextII.omegaInductionSet z s I _ hI hsub hind
   apply Set.Subset.antisymm
   exact hSub
   intro x hx
@@ -230,8 +234,8 @@ theorem succEqualMem {U : Type*} (E : U → U → Prop) (s : U → U) (hs : Text
   exact False.elim (hne heq)
 
 theorem setSuccInjective {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hCycle : ∀ x y : U, ¬ (E x y ∧ E y x)) : Function.Injective s := by
-  intro x y h
   classical
+  intro x y h
   by_contra hn
   have hxy : E x y := TextII.succEqualMem E s hs x y h hn
   have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (fun heq => hn heq.symm)
@@ -249,7 +253,6 @@ theorem addRecSucc (n k : ℕ) : TextII.addRec n (Nat.succ k) = Nat.succ (TextII
   rfl
 
 theorem twoPlusTwo : TextII.addRec 2 2 = 4 := by
-  change TextII.addRec 2 (Nat.succ (Nat.succ 0)) = 4
   rw [TextII.addRecSucc, TextII.addRecSucc, TextII.addRecZero]
 
 theorem addRecEqZero (n : ℕ) : TextII.addRec n 0 = n + 0 := by
@@ -259,7 +262,10 @@ theorem addRecEqStep (n k : ℕ) (ih : TextII.addRec n k = n + k) : TextII.addRe
   rw [TextII.addRecSucc, Nat.add_succ, ih]
 
 theorem addRecEq (n k : ℕ) : TextII.addRec n k = n + k := by
-  exact Nat.rec (motive := fun j => TextII.addRec n j = n + j) (TextII.addRecEqZero n) (TextII.addRecEqStep n) k
+  revert k
+  apply TextII.natInduction
+  exact TextII.addRecEqZero n
+  exact TextII.addRecEqStep n
 
 end TextII
 
@@ -295,17 +301,17 @@ TheoremDoc TextII.memSuccOfMem as "TextII.memSuccOfMem"
 TheoremDoc TextII.memOne as "TextII.memOne"
 /-- 2 の元は0と1。 -/
 TheoremDoc TextII.memTwo as "TextII.memTwo"
-/-- 演習25.1(1)：3 の元は0、1、2。 -/
+/-- 3 の元は0、1、2。 -/
 TheoremDoc TextII.memThree as "TextII.memThree"
-/-- 演習25.1(2)-A：1 は2の元。 -/
+/-- 1 は2の元。 -/
 TheoremDoc TextII.oneMemTwo as "TextII.oneMemTwo"
-/-- 演習25.1(2)-B：1 は2の部分集合。 -/
+/-- 1 は2の部分集合。 -/
 TheoremDoc TextII.oneSubsetTwo as "TextII.oneSubsetTwo"
 /-- 帰納的集合は1と2を含む。 -/
 TheoremDoc TextII.firstTwoMem as "TextII.firstTwoMem"
 /-- 3 は0、1、2のどれでもない。 -/
 TheoremDoc TextII.threeNotMember as "TextII.threeNotMember"
-/-- 演習25.1(3)：0、1、2だけの集合は帰納的でない。 -/
+/-- 0、1、2だけの集合は帰納的でない。 -/
 TheoremDoc TextII.firstThreeNotInductive as "TextII.firstThreeNotInductive"
 /-- 出発点 I 自身も候補に含まれる。 -/
 TheoremDoc TextII.inductiveCandidate as "TextII.inductiveCandidate"
@@ -335,17 +341,17 @@ TheoremDoc TextII.omegaPredicateSubset as "TextII.omegaPredicateSubset"
 TheoremDoc TextII.omegaPredicateInductive as "TextII.omegaPredicateInductive"
 /-- 数学的帰納法を最小性から導く。 -/
 TheoremDoc TextII.omegaInduction as "TextII.omegaInduction"
-/-- 演習25.1(4)準備：0 の元はすべて ω に属する。 -/
+/-- 0 の元はすべて ω に属する。 -/
 TheoremDoc TextII.omegaMembersBase as "TextII.omegaMembersBase"
-/-- 演習25.1(4)準備：後者の元も ω に属する。 -/
+/-- 後者の元も ω に属する。 -/
 TheoremDoc TextII.omegaMembersStep as "TextII.omegaMembersStep"
-/-- 演習25.1(4)：自然数の元は自然数。 -/
+/-- 自然数の元は自然数。 -/
 TheoremDoc TextII.omegaMembers as "TextII.omegaMembers"
 /-- 1からの帰納法：0を追加しても ω の部分集合。 -/
 TheoremDoc TextII.adjoinZeroSubset as "TextII.adjoinZeroSubset"
 /-- 1からの帰納法：0を追加した集合は帰納的。 -/
 TheoremDoc TextII.adjoinZeroInductive as "TextII.adjoinZeroInductive"
-/-- 演習25.1(5)：1から始まる数学的帰納法。 -/
+/-- 1から始まる数学的帰納法。 -/
 TheoremDoc TextII.positiveInductionSet as "TextII.positiveInductionSet"
 /-- 教材用モデル：0には元がない。 -/
 TheoremDoc TextII.natEmpty as "TextII.natEmpty"
@@ -363,7 +369,7 @@ TheoremDoc TextII.succInjectiveOfFoundation as "TextII.succInjectiveOfFoundation
 TheoremDoc TextII.addRecZero as "TextII.addRecZero"
 /-- 再帰による加法：後者を加える。 -/
 TheoremDoc TextII.addRecSucc as "TextII.addRecSucc"
-/-- 演習25.1(6)：再帰規則だけで2+2=4。 -/
+/-- 再帰規則だけで2+2=4。 -/
 TheoremDoc TextII.twoPlusTwo as "TextII.twoPlusTwo"
 /-- 自作の加法と通常の加法：基底段階。 -/
 TheoremDoc TextII.addRecEqZero as "TextII.addRecEqZero"

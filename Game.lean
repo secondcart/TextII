@@ -30,20 +30,23 @@ import Game.Levels.AdvancedExercises
 
 Title "Lean 4で学ぶ集合・論理・数学基礎"
 Introduction "
-### このゲームについて
-『Lean 4で学ぶ数学の証明』（TextI）の続編です。数学科の新入生を主な対象として、大学数学の基礎となる論理、集合、写像をLean 4で学んでいきます。この版は第1〜29回（命題と真理値、否定・連言・選言、含意と同値、量化記号、恒真式と推論、集合と要素、集合演算、集合族と添字、冪集合と直積、二項関係、同値関係と商集合、順序関係、写像、単射・全射・全単射、像と逆像、合成と単射・全射、有限集合と無限集合、濃度と全単射、可算集合、非可算集合、Cantorの定理、素朴な集合論の限界、ZFCの公理を眺める、選択公理、自然数を集合から作る、整数・有理数・実数の構成、構造として数学を見る、基本演習、発展演習）を収録しています。
+### 証明を始める前に
+このゲームは『Lean 4で学ぶ数学の証明』（TextI）の続編です。命題の読み方から始め、集合や写像を使って無限の大きさを比べます。前作で学んだ `intro` や `exact` も最初の回で復習します。教科書の参照は必要ありません。
 
-前作で学んだ `intro`、`exact`、`constructor`、`rcases`、`use` などの操作を復習しながら、数学の表現の意味を丁寧に考えます。前作の学習を推奨しますが、別の教科書を持っていなくても、このゲームの説明を読んで進められます。
+### 一手ずつ進める
+1. 画面の `⊢` の右がゴール、その上が使える変数と仮定です。最初に、何が分かれば証明が終わるか考えます。
+2. Chat に方針が表示されます。手が止まったら Next hint を押すと、その段階での入力例を読めます。入力例のバッククォートは不要です。
+3. Typewriter に一行ずつ入力し、Execute で実行します。複数のゴールがあるときは先頭から順に進めます。途中で付けた名前が違う場合は画面の名前に合わせてください。別解で進むと対応するヒントがない場合もあります。
+4. クリア後に、証明を紙の上でも説明できるか振り返ってみましょう。
 
-### 証明画面の使い方
-`⊢` の右がゴール、上が変数や仮定です。Typewriterでタクティクを1行ずつ実行します。複数ゴールは先頭から順番に証明します。ヒントの変数名は実際の画面に合わせてください。
-Execute は実行、Retry はやり直し、Next hint は次のヒントです。最後にクリア表示を確認しましょう。
+### 学ぶ順番を選ぶ
+第9回から関係と写像に分かれます。第11回と第14回を終えると第16回で合流し、第18回のあとに Cantor の定理（第21回）へ直接進めます。可算性を学ぶなら第19回から第20回へ進みましょう。複数の矢印が入る回では、それぞれの前提を先に終えてください。
 "
-Conclusion "第1〜29回をクリアしました。発展演習まで学習しました。"
-Info "Chatには説明とヒント、TacticsとTheoremsには利用可能な操作や定理が表示されます。前作と同様、Typewriterで一手ずつ証明を進めましょう。"
-Languages "en"
+Conclusion "全29回を学び終えました。集合の等号を元で調べる方法、写像の性質から大きさを比べる方法、対角線で反例を作る方法を、別の例にも使ってみましょう。"
+Info "Chat で方針を読み、Next hint で入力例を確認できます。Tactics と Theorems には使える操作や定理が表示されます。"
+Languages "ja"
 CaptionShort "命題・論理・集合をLean 4で学ぶ"
-CaptionLong "数学の命題と変数の意味を読み解き、証明する日本語の学習ゲームです。"
+CaptionLong "集合と写像の基礎から Cantor の定理まで、証明を一手ずつ組み立てる日本語のゲームです。"
 
 Dependency Propositions → Connectives
 Dependency Connectives → Implications
@@ -55,23 +58,29 @@ Dependency SetOperations → SetFamilies
 Dependency SetFamilies → PowersetsProducts
 Dependency PowersetsProducts → Relations
 Dependency Relations → EquivalenceRelations
-Dependency EquivalenceRelations → OrderRelations
-Dependency OrderRelations → Maps
+Dependency Relations → OrderRelations
+Dependency PowersetsProducts → Maps
 Dependency Maps → Bijections
+Dependency OrderRelations → ImagesPreimages
 Dependency Bijections → ImagesPreimages
-Dependency ImagesPreimages → CompositionQuotients
+Dependency EquivalenceRelations → CompositionQuotients
+Dependency Bijections → CompositionQuotients
 Dependency CompositionQuotients → FiniteInfinite
 Dependency FiniteInfinite → CardinalityBijections
 Dependency CardinalityBijections → CountableSets
 Dependency CountableSets → UncountableSets
-Dependency UncountableSets → CantorTheorem
+Dependency CardinalityBijections → CantorTheorem
 Dependency CantorTheorem → NaiveSetTheory
 Dependency NaiveSetTheory → ZFCAxioms
-Dependency ZFCAxioms → ChoiceAxiom
-Dependency ChoiceAxiom → NaturalConstruction
+Dependency CountableSets → ChoiceAxiom
+Dependency ZFCAxioms → NaturalConstruction
+Dependency ImagesPreimages → NumberConstruction
+Dependency UncountableSets → NumberConstruction
 Dependency NaturalConstruction → NumberConstruction
-Dependency NumberConstruction → StructureIsomorphisms
+Dependency OrderRelations → StructureIsomorphisms
+Dependency CountableSets → StructureIsomorphisms
+Dependency NumberConstruction → BasicExercises
 Dependency StructureIsomorphisms → BasicExercises
-Dependency BasicExercises → AdvancedExercises
+Dependency UncountableSets → AdvancedExercises
 
 MakeGame

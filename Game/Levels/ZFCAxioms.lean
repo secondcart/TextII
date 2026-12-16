@@ -35,6 +35,12 @@ import Game.Levels.ZFCAxioms.L34_ChooseAll
 import Game.Levels.ZFCAxioms.L35_ExplicitChoice
 
 World "ZFCAxioms"
-Title "ZFCの公理を眺める"
-Introduction "第23回：公理を仮定として明記し、集合の存在・一意性と正則性を学びます。"
-Conclusion "第23回をクリアしました。次は第24回「選択公理」に進みましょう。"
+Title "第23回　ZFCの公理を眺める"
+Introduction "
+公理を仮定として明記し、集合の存在・一意性と正則性を学びます。 ここでは所属を表す関係と必要な公理をそのつど仮定します。Lean の型理論の中に ZFC のモデル全体を構成する課題ではありません。
+"
+Conclusion "
+分出の出発点や正則性を使う集合を自分で指定できれば、公理の役割が見えてきます。
+
+次に学べるのは第25回「自然数を集合から作る」です。
+"

@@ -8,21 +8,22 @@ Introduction "
 今度は候補が集合に属することも証明する必要があります。-2も平方は4ですが正ではありません。
 "
 
-/-- 制限付き存在量化：正で平方が4。表示された命題を証明してください。 -/
+/-- 制限付き存在量化：正で平方が4。 -/
 Statement : ∃ x ∈ ({x : ℝ | 0 < x}), x ^ 2 = 4 := by
-  Hint "正の解2を選び、所属条件と平方の条件を残します。。"
-  Hint (hidden := true) "正の解2を選び、所属条件と平方の条件を残します。`refine ⟨2, ?_, ?_⟩`。"
+  Hint (strict := true) "二乗すると 4 になる二つの数のうち、正の方を選びます。所属と等式を両方示します。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨2, ?_, ?_⟩`"
   refine ⟨2, ?_, ?_⟩
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "所属条件を `change 0 < (2 : ℝ)` で不等式にします。"
+  Hint (strict := true) "選んだ数が指定された集合に入る条件を、正であるという不等式に戻します。"
+  Hint (hidden := true) (strict := true) "入力例　`change 0 < (2 : ℝ)`"
   change 0 < (2 : ℝ)
-  Hint "具体的な数値を計算する。"
-  Hint (hidden := true) "2が正であることを `norm_num` で証明します。"
+  Hint (strict := true) "選んだ 2 は確かに 0 より大きい数です。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
-  Hint "次のゴールは平方が4であることです。。"
-  Hint (hidden := true) "次のゴールは平方が4であることです。`norm_num`。"
+  Hint (strict := true) "残る等式では、選んだ 2 を二乗して 4 と比較します。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
 Conclusion "
-制限付き存在量化は所属と性質の両方が必要なので、含意でなく連言になります。
+### 証明を振り返る
+2 は正で、2² = 4 です。−2 も等式は満たしますが、指定された集合には入りません。範囲を限った存在命題では、証人がその範囲に入ることも必要です。
 "

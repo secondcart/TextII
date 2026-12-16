@@ -42,6 +42,12 @@ import Game.Levels.ChoiceAxiom.L41_IdealChainBound
 import Game.Levels.ChoiceAxiom.L42_MaximalIdeal
 
 World "ChoiceAxiom"
-Title "選択公理"
-Introduction "第24回：選択関数、有限選択、整列順序、Zorn の補題を学びます。後半は極大イデアルの発展問題です。"
-Conclusion "第24回をクリアしました。次は第25回「自然数を集合から作る」に進みましょう。"
+Title "第24回　選択公理"
+Introduction "
+選択関数、有限選択、整列順序、Zorn の補題を学びます。後半は極大イデアルの発展問題です。
+"
+Conclusion "
+鎖の二元を比較できることが、和集合で演算の閉性を示す鍵でした。極大イデアルの議論でこの一手を確かめましょう。
+
+ほかのテーマも学びたいときは、マップから開いている回を選んでください。
+"

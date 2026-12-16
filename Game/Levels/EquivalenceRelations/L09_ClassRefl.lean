@@ -4,16 +4,22 @@ World "EquivalenceRelations"
 Level 9
 Title "代表元自身は同値類に属する"
 
-Introduction "h : Equivalence R は三つの性質をまとめた証明です。h.refl で反射性を取り出します。"
+Introduction "
+a は自分の同値類に入るでしょうか。所属条件を関係に戻すと、同値関係の三条件のうち必要な一つが分かります。
+"
 
-/-- 代表元自身は同値類に属する。表示された命題を証明してください。 -/
+/-- 代表元自身は同値類に属する。 -/
 Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a : α) : a ∈ TextII.eqClass R a := by
-  Hint "同値類への所属を関係に翻訳します。"
-  Hint (hidden := true) "入力例：`change R a a`。変数名は画面に合わせてください。"
-  change R a a
-  Hint "h の反射性を a に適用します。"
-  Hint (hidden := true) "入力例：`exact h.refl a`。変数名は画面に合わせてください。"
+  Hint (strict := true) "同値類への所属を関係に翻訳します。"
+  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.mem_eqClass]`"
+  simp only [TextII.mem_eqClass]
+  Hint (strict := true) "{h} の反射性を {a} に適用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {h}.refl {a}`"
   exact h.refl a
 
+NewTheorem TextII.mem_eqClass
 
-Conclusion "同値類は必ず空でありません。\n\n### 証明の流れとLeanの対応\n1. 定義上等しい具体的な式に読み替える。 同値類への所属を関係に翻訳します。 Lean：`change R a a`\n2. 得られた証明を現在の結論に適用する。 h の反射性を a に適用します。 Lean：`exact h.refl a`"
+Conclusion "
+### 紙の証明
+a が自分の類に属するための条件は R a a です。これは R の反射性から従います。したがってどの同値類も、少なくとも代表元を含みます。
+"

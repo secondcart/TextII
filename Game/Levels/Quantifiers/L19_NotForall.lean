@@ -6,41 +6,44 @@ Title "型全体での全称量化の否定"
 
 Introduction "
 章末演習の準備です。第12問の所属条件がない場合を証明します。
+
+左側から右側を導くときと、右側から左側を導くときで、使える仮定はどう変わるでしょうか。
 "
 
-/-- 型全体での全称量化の否定。表示された命題を証明してください。 -/
+/-- 型全体での全称量化の否定。 -/
 Statement {α : Type*} (P : α → Prop) : (¬ (∀ x : α, P x)) ↔ (∃ x : α, ¬ P x) := by
-  Hint "結論を構成する条件を個別に示す。"
-  Hint (hidden := true) "`constructor` で両方向に分けます。"
+  Hint (strict := true) "反例を探す向きと、反例から全称命題を否定する向きに分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro h` で全称命題の否定を仮定します。"
+  Hint (strict := true) "P はすべての元で成り立つわけではないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "結論の否定を仮定して矛盾を導く。"
-  Hint (hidden := true) "`by_contra hnone` で反例がないと仮定します。"
+  Hint (strict := true) "反例の存在を背理法で示すため、反例は一つもないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`by_contra hnone`"
   by_contra hnone
-  Hint "結論を導く定理の前提を新たな目標とする。"
-  Hint (hidden := true) "`apply {h}` で全称命題をゴールにします。"
+  Hint (strict := true) "最初の仮定に反するよう、すべての元について P を示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {h}`"
   apply h
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "`intro x` で任意の元を固定します。"
+  Hint (strict := true) "特定の性質に頼らず、任意の元を一つ取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x`"
   intro x
-  Hint "結論の否定を仮定して矛盾を導く。"
-  Hint (hidden := true) "`by_contra hx` で P x の否定を仮定します。"
+  Hint (strict := true) "この元で P が成立しないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`by_contra hx`"
   by_contra hx
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "反例を作って矛盾させます。`exact {hnone} ⟨{x}, {hx}⟩`。"
+  Hint (strict := true) "選んだ元と P の否定を組にすれば、存在しないはずの反例ができました。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hnone} ⟨{x}, {hx}⟩`"
   exact hnone ⟨x, hx⟩
-  Hint "仮定を置くか、任意の対象を固定する。"
-  Hint (hidden := true) "逆方向です。`intro h hall`。"
+  Hint (strict := true) "逆方向では反例があるのにすべての元で P が成り立つと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h hall`"
   intro h hall
-  Hint "仮定を分解し、必要な証人や条件を取り出す。"
-  Hint (hidden := true) "`rcases {h} with ⟨x, hx⟩` で反例を取り出します。"
+  Hint (strict := true) "P が成立しない具体的な元を取り出しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨x, hx⟩`"
   rcases h with ⟨x, hx⟩
-  Hint "得られた証明を現在の結論に適用する。"
-  Hint (hidden := true) "`exact {hx} ({hall} {x})` で矛盾します。"
+  Hint (strict := true) "全称命題をその元に適用すれば、P の証明と否定がそろいます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hx} ({hall} {x})`"
   exact hx (hall x)
 
 Conclusion "
-この定理を TextII.notAll として再利用します。順方向の背理法は古典論理を用います。
+### 紙の証明
+反例が存在すれば、全称命題をその反例に適用して矛盾を得ます。逆に反例がないと仮定すれば、どの対象についても条件を否定できず、古典論理により全称命題が成り立ちます。
 "

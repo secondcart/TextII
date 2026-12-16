@@ -6,20 +6,25 @@ World "StructureIsomorphisms"
 Level 27
 Title "1は偶数ではない"
 
-Introduction "1は偶数ではない。定義と既習の定理を一つずつ使いましょう。"
+Introduction "
+偶数の範囲に乗法の単位元の候補 1 が入るかを確かめます。もし 1 = 2n なら、左辺と右辺の偶奇は一致するでしょうか。
+"
 
 /-- 1は偶数ではない。 -/
 Statement : ¬ ∃ n : ℤ, (1 : ℤ) = 2 * n := by
-  Hint "1が偶数と仮定します。"
-  Hint (hidden := true) "入力例：`intro h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "1が偶数と仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro h`"
   intro h
-  Hint "2倍して1になる整数を取り出します。"
-  Hint (hidden := true) "入力例：`rcases h with ⟨n, hn⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "2倍して1になる整数を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨n, hn⟩`"
   rcases h with ⟨n, hn⟩
-  Hint "そのような整数は存在しません。"
-  Hint (hidden := true) "入力例：`omega`。変数名は画面に合わせてください。"
+  Hint (strict := true) "そのような整数は存在しません。"
+  Hint (hidden := true) (strict := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.doubleNotMul
 
-Conclusion "この問題をクリアしました。次の問題へ進みましょう。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 1が偶数と仮定します。 Lean：`intro h`\n2. 仮定を分解し、必要な証人や条件を取り出す。 2倍して1になる整数を取り出します。 Lean：`rcases h with ⟨n, hn⟩`\n3. 整数・自然数の線形算術を確認する。 そのような整数は存在しません。 Lean：`omega`"
+Conclusion "
+### 紙の証明
+整数 n が 0 以下なら 2n も 0 以下であり、n が 1 以上なら 2n は 2 以上になる。この二つの場合で整数を尽くすから、2n が 1 になることはない。
+"

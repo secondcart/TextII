@@ -39,6 +39,12 @@ import Game.Levels.BasicExercises.L38_NegAddIso
 import Game.Levels.BasicExercises.L39_NegNotMonotone
 
 World "BasicExercises"
-Title "基本演習"
-Introduction "第28回：第II巻の総合演習。演習28.1〜28.11を通じて既習の定義と証明方法を自分で選びます。"
-Conclusion "第28回をクリアしました。次は第29回「発展演習」に進みましょう。"
+Title "第28回　基本演習"
+Introduction "
+共通部分の像と単射性、有限列の番号付け、整数の計算、符号反転を題材にした総合演習です。ヒントを開く前に、何を一つ選べば証明が進むか考えてみてください。
+"
+Conclusion "
+像の共通部分や有限列の符号化で、どの仮定が決め手になったか、自分の言葉でまとめてみましょう。
+
+ほかのテーマも学びたいときは、マップから開いている回を選んでください。
+"

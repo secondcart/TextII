@@ -3,5 +3,5 @@
 *.olean
 *.ilean
 __pycache__/
-
 *:Zone.Identifier
+/.i18n/*/*.pot

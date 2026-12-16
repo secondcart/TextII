@@ -6,23 +6,30 @@ World "NaturalConstruction"
 Level 14
 Title "ω は後者について閉じている"
 
-Introduction "ω は後者について閉じている。仮定と証明目標を確認しましょう。"
+Introduction "
+帰納的な集合 I を一つ固定し、その中の帰納的な部分集合すべてに共通する元を集めて ω とします。ω 自身も帰納的で、余分な元を持たないことを確認します。
+
+全候補に後者が属することを示します。
+"
 
 /-- ω は後者について閉じている。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (x : U) (hx : x ∈ TextII.omegaOf z s I) : s x ∈ TextII.omegaOf z s I := by
-  Hint "全候補に後者が属することを示します。"
-  Hint (hidden := true) "入力例：`apply (TextII.memOmega z s I (s x)).mpr`。変数名は画面に合わせてください。"
+  Hint (strict := true) "全候補に後者が属することを示します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.memOmega {z} {s} {I} ({s} {x})).mpr`"
   apply (TextII.memOmega z s I (s x)).mpr
-  Hint "任意の帰納的部分集合を取ります。"
-  Hint (hidden := true) "入力例：`intro J hJI hJ`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の帰納的部分集合を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro J hJI hJ`"
   intro J hJI hJ
-  Hint (strict := true) "共通部分の元は J にも属します。"
-  Hint (hidden := true) "入力例：`have hxJ : x ∈ J := (TextII.memOmega z s I x).mp hx J hJI hJ`。変数名は画面に合わせてください。"
+  Hint (strict := true) "共通部分の元は {J} にも属します。途中で使う `{x} ∈ {J}` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hxJ : {x} ∈ {J} := (TextII.memOmega {z} {s} {I} {x}).mp {hx} {J} {hJI} {hJ}`"
   have hxJ : x ∈ J := (TextII.memOmega z s I x).mp hx J hJI hJ
-  Hint "J の帰納性を利用します。"
-  Hint (hidden := true) "入力例：`exact hJ.2 x hxJ`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `{s} {x} ∈ {J}` です。{J} の帰納性を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact {hJ}.2 {x} {hxJ}`"
   exact hJ.2 x hxJ
 
 NewTheorem TextII.omegaZero
 
-Conclusion "ω は後者について閉じているを証明できました。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 全候補に後者が属することを示します。 Lean：`apply (TextII.memOmega z s I (s x)).mpr`\n2. 仮定を置くか、任意の対象を固定する。 任意の帰納的部分集合を取ります。 Lean：`intro J hJI hJ`\n3. 後で利用する中間結果を証明する。 共通部分の元は J にも属します。 Lean：`have hxJ : x ∈ J := (TextII.memOmega z s I x).mp hx J hJI hJ`\n4. 得られた証明を現在の結論に適用する。 J の帰納性を利用します。 Lean：`exact hJ.2 x hxJ`"
+Conclusion "
+### 証明を振り返る
+x が ω に入ればすべての候補に属します。各候補が後者を含むため、x の後者もすべてに共通し ω に入ります。
+"

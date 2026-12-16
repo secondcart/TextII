@@ -6,14 +6,21 @@ World "CountableSets"
 Level 34
 Title "全射による列挙から可算性"
 
-Introduction "全射による列挙から可算性。各段階で仮定とゴールの対応を確認しましょう。"
+Introduction "
+同じ値が何度も現れる列挙から単射を作るには、各値が最初に現れる番号を選びます。値の存在と最小性を区別しましょう。
+
+ここで示すのは `Countable α` です。
+"
 
 /-- 全射による列挙から可算性。 -/
 Statement {α : Type*} (e : ℕ → α) (he : Function.Surjective e) : Countable α := by
-  Hint "最初に現れる番号への単射を利用します。"
-  Hint (hidden := true) "入力例：`exact Function.Injective.countable (TextII.firstIndexInj e he)`。変数名は画面に合わせてください。"
+  Hint (strict := true) "最初に現れる番号への単射を利用します。"
+  Hint (hidden := true) (strict := true) "入力例　`exact Function.Injective.countable (TextII.firstIndexInj {e} {he})`"
   exact Function.Injective.countable (TextII.firstIndexInj e he)
 
 NewTheorem TextII.firstIndexInj
 
-Conclusion "証明完了。ここで確認した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 得られた証明を現在の結論に適用する。 最初に現れる番号への単射を利用します。 Lean：`exact Function.Injective.countable (TextII.firstIndexInj e he)`"
+Conclusion "
+### 証明を振り返る
+全射による列挙ならどの元も少なくとも一度は現れます。元ごとに最初の出現番号を割り当てれば、異なる元には異なる番号が付きます。
+"

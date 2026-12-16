@@ -4,20 +4,25 @@ World "EquivalenceRelations"
 Level 12
 Title "合同な整数の同値類は等しい"
 
-Introduction "3 と 0 は3を法として合同です。命題11.4(2)を使い、集合の等号を整数の等式へ帰着します。"
+Introduction "
+3 の倍数全体を、代表元 3 で書いても 0 で書いても同じ集合になることを示します。すべての元を調べずに済む条件を前問で得ました。
+"
 
-/-- 合同な整数の同値類は等しい。表示された命題を証明してください。 -/
+/-- 合同な整数の同値類は等しい。 -/
 Statement : TextII.eqClass (TextII.modRel 3) 3 = TextII.eqClass (TextII.modRel 3) 0 := by
-  Hint "同値性から同値類の等号を導く方向を使います。"
-  Hint (hidden := true) "入力例：`apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp`。変数名は画面に合わせてください。"
+  Hint (strict := true) "同値性から同値類の等号を導く方向を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp`"
   apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp
-  Hint "3-0=3*1 なので証人は1です。"
-  Hint (hidden := true) "入力例：`refine ⟨1, ?_⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "3-0=3*1 なので証人は1です。"
+  Hint (hidden := true) (strict := true) "入力例　`refine ⟨1, ?_⟩`"
   refine ⟨1, ?_⟩
-  Hint "等式を数値計算で確認します。"
-  Hint (hidden := true) "入力例：`norm_num`。変数名は画面に合わせてください。"
+  Hint (strict := true) "等式を数値計算で確認します。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.classEqIff TextII.modRelEquiv
 
-Conclusion "異なる代表元が同じ同値類を表すことを証明しました。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 同値性から同値類の等号を導く方向を使います。 Lean：`apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp`\n2. 現在のゴールに対応する証明操作を行う。 3-0=3*1 なので証人は1です。 Lean：`refine ⟨1, ?_⟩`\n3. 具体的な数値を計算する。 等式を数値計算で確認します。 Lean：`norm_num`"
+Conclusion "
+### 紙の証明
+3−0 = 3×1 より、3 と 0 は 3 を法として合同です。同値な二つの代表元は同じ同値類を定めるので、代表元を 3 から 0 に替えても集合は変わりません。
+"

@@ -8,17 +8,18 @@ Introduction "
 Set α は定義上 α → Prop です。TextII.squareBelowFour は平方が4未満の実数全体を表します。要素を列挙しなくても集合を定義できます。
 "
 
-/-- 条件で定めた集合への所属。表示された命題を証明してください。 -/
+/-- 条件で定めた集合への所属。 -/
 Statement : (1 : ℝ) ∈ TextII.squareBelowFour := by
-  Hint "定義上等しい具体的な式に読み替える。"
-  Hint (hidden := true) "`change (1 : ℝ) ^ 2 < 4` で所属の意味を明示します。"
+  Hint (strict := true) "この集合に入る条件は、元を二乗すると 4 未満になることです。1 に対して書き下します。"
+  Hint (hidden := true) (strict := true) "入力例　`change (1 : ℝ) ^ 2 < 4`"
   change (1 : ℝ) ^ 2 < 4
-  Hint "1 の平方が4未満であることを  で確認します。"
-  Hint (hidden := true) "1 の平方が4未満であることを `norm_num` で確認します。"
+  Hint (strict := true) "1 を二乗しても 1 のままです。4 より小さいことを確かめます。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.squareBelowFour
 
 Conclusion "
-集合の所属条件は命題関数を具体化した命題です。`change` は定義上同じ式に書き換えます。
+### 証明を振り返る
+集合を定める条件に 1 を代入すると 1² < 4 です。この不等式が真であることが、そのまま 1 がこの集合に属する理由です。
 "

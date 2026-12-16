@@ -5,6 +5,9 @@ import Mathlib.Data.Fintype.EquivFin
 namespace TextII
 set_option autoImplicit false
 
+theorem natInduction {P : ℕ → Prop} (h0 : P 0) (hs : ∀ n, P n → P (n + 1)) : ∀ n, P n :=
+  Nat.rec h0 hs
+
 theorem removeForward {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : e x.val ≠ e p := by
   intro h
   exact x.property (e.injective h)
@@ -49,7 +52,10 @@ theorem finSizeStep (m : ℕ) (ih : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n) : 
   exact TextII.finSizeSuccSucc m _ ih e
 
 theorem finEquivSize (m : ℕ) : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n := by
-  exact Nat.rec (motive := fun k => ∀ n : ℕ, (Fin k ≃ Fin n) → k = n) TextII.finSizeZero TextII.finSizeStep m
+  revert m
+  apply TextII.natInduction
+  exact TextII.finSizeZero
+  exact TextII.finSizeStep
 
 theorem numberingUnique {α : Type*} (m n : ℕ) (u : Fin m ≃ α) (v : Fin n ≃ α) : m = n := by
   exact TextII.finEquivSize m n (u.trans v.symm)
@@ -74,16 +80,16 @@ theorem inclusionNotSurj {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Fu
   intro x
   constructor
   intro hx
-  change True
   exact True.intro
   intro hx
   rcases hs x with ⟨y, hy⟩
-  change y.val = x at hy
   rw [← hy]
   exact y.property
 
 theorem subsetCardLt {α : Type*} [Fintype α] (S : Set α) [Fintype S] (hS : S ≠ Set.univ) : Fintype.card S < Fintype.card α := by
-  exact Fintype.card_lt_of_injective_not_surjective (TextII.inclusion S) (TextII.inclusionInjective S) (TextII.inclusionNotSurj S hS)
+  apply Fintype.card_lt_of_injective_not_surjective (TextII.inclusion S)
+  exact TextII.inclusionInjective S
+  exact TextII.inclusionNotSurj S hS
 
 theorem finSubsetNumbering (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ m ≤ n ∧ (T ≠ Set.univ → m < n) := by
   letI : Finite T := TextII.subsetFinite T
@@ -127,7 +133,6 @@ theorem doubleEvensInjective : Function.Injective TextII.doubleToEvens := by
   intro a b hab
   have heq : 2 * a.val = 2 * b.val := congrArg (fun y : TextII.positiveEvens => y.val.val) hab
   apply Subtype.ext
-  change a.val = b.val
   omega
 
 theorem doubleEvensSurjective : Function.Surjective TextII.doubleToEvens := by
@@ -136,7 +141,6 @@ theorem doubleEvensSurjective : Function.Surjective TextII.doubleToEvens := by
   refine ⟨n, ?_⟩
   apply Subtype.ext
   apply Subtype.ext
-  change 2 * n.val = y.val.val
   exact hn.symm
 
 theorem doubleToEvensBijective : Function.Bijective TextII.doubleToEvens := by
@@ -242,7 +246,7 @@ TheoremDoc TextII.finSizeZero as "TextII.finSizeZero"
 TheoremDoc TextII.finSizeSuccSucc as "TextII.finSizeSuccSucc"
 /-- Fin (m+1) は空ではありません。n が0なら矛盾し、後続なら前問の定理を適用します。 基底と帰納段階を組み合わせる準備ができました。 -/
 TheoremDoc TextII.finSizeStep as "TextII.finSizeStep"
-/-- P(m) を「任意の n について Fin m と Fin n が全単射なら m = n」とします。Nat.rec は基底段階と帰納段階から P(m) を証明する自然数の帰納原理です。ゲームでは一行入力のため既に証明した段階を組み合わせます。 要素数の一意性を数学的帰納法で証明しました。card_congr は使っていません。 -/
+/-- P(m) を「任意の n について Fin m と Fin n が全単射なら m = n」とします。自然数の帰納法 は基底段階と帰納段階から P(m) を証明する自然数の帰納原理です。ゲームでは二つの段階を別のゴールとして証明します。 要素数の一意性を数学的帰納法で証明しました。card_congr は使っていません。 -/
 TheoremDoc TextII.finEquivSize as "TextII.finEquivSize"
 /-- u : Fin m ≃ α と v : Fin n ≃ α を合成し、Fin m ≃ Fin n を作ります。 数える方法によって要素数は変わりません。 -/
 TheoremDoc TextII.numberingUnique as "TextII.numberingUnique"
@@ -252,7 +256,7 @@ TheoremDoc Fintype.card_congr as "Fintype.card_congr"
 TheoremDoc TextII.inclusionInjective as "TextII.inclusionInjective"
 /-- 有限型への単射があれば定義域も有限。 -/
 TheoremDoc Finite.of_injective as "Finite.of_injective"
-/-- 有限型 α への単射を使って S の有限性を示します。講座と同様、補題17.3の帰納法ではなく既存の有限型の理論を利用します。 終域が有限であることと単射性から定義域が有限になります。 -/
+/-- 有限型 α への単射を使って S の有限性を示します。講座と同様、この性質の帰納法ではなく既存の有限型の理論を利用します。 終域が有限であることと単射性から定義域が有限になります。 -/
 TheoremDoc TextII.subsetFinite as "TextII.subsetFinite"
 /-- 有限型の間の単射は定義域の要素数が終域以下であることを保証します。 -/
 TheoremDoc Fintype.card_le_of_injective as "Fintype.card_le_of_injective"
@@ -262,9 +266,9 @@ TheoremDoc TextII.subsetCardLe as "TextII.subsetCardLe"
 TheoremDoc TextII.inclusionNotSurj as "TextII.inclusionNotSurj"
 /-- 有限型の間で単射かつ非全射なら、定義域の要素数は終域より真に小さい。 -/
 TheoremDoc Fintype.card_lt_of_injective_not_surjective as "Fintype.card_lt_of_injective_not_surjective"
-/-- 包含写像は単射かつ非全射です。 命題17.6の要素数の狭義不等式を得ました。 -/
+/-- 包含写像は単射かつ非全射です。 この性質の要素数の狭義不等式を得ました。 -/
 TheoremDoc TextII.subsetCardLt as "TextII.subsetCardLt"
-/-- 部分集合の有限性、全単射による番号付け、要素数比較をまとめます。ここは講座と同様に既存の有限型の定理を利用する形式化です。 補題17.3の結論を一つの命題として証明しました。 -/
+/-- 部分集合の有限性、全単射による番号付け、要素数比較をまとめます。ここは講座と同様に既存の有限型の定理を利用する形式化です。 この性質の結論を一つの命題として証明しました。 -/
 TheoremDoc TextII.finSubsetNumbering as "TextII.finSubsetNumbering"
 /-- 第16回の TextII.toRange を再利用します。元の写像 f 自体が全射である必要はありません。 像を終域にすると全射になります。 -/
 TheoremDoc TextII.toRangeSurjective as "TextII.toRangeSurjective"
@@ -300,11 +304,17 @@ TheoremDoc Fintype.card_coe as "Fintype.card_coe"
 TheoremDoc TextII.triplePairNoEquiv as "TextII.triplePairNoEquiv"
 /-- 元の写像が単射なら、終域を像にしても単射性は維持されます。 像への写像の単射性が得られました。 -/
 TheoremDoc TextII.toRangeInjective as "TextII.toRangeInjective"
-/-- 元の写像の単射性と像への全射性を組み合わせ、Equiv.ofBijective に渡します。 命題17.6を適用できる形になりました。 -/
+/-- 元の写像の単射性と像への全射性を組み合わせ、Equiv.ofBijective に渡します。 この性質を適用できる形になりました。 -/
 TheoremDoc TextII.toRangeEquiv as "TextII.toRangeEquiv"
-/-- 教科書の方針に従い、像が真部分集合だと仮定して命題17.6に矛盾させます。有限型一般で証明します。 既存の Finite.surjective_of_injective に頼らず、命題17.6を用いて証明しました。 -/
+/-- 方針に従い、像が真部分集合だと仮定してこの性質に矛盾させます。有限型一般で証明します。 既存の Finite.surjective_of_injective に頼らず、この性質を用いて証明しました。 -/
 TheoremDoc TextII.finiteSelfSurjective as "TextII.finiteSelfSurjective"
 /-- 無限集合で有限集合の性質が失敗する例を扱います。Nat.succ n は n+1 です。 自然数の後続写像は単射です。 -/
 TheoremDoc TextII.succInjective as "TextII.succInjective"
 /-- 自然数全体では単射だからといって全射であるとは限りません。0に到達できないことを示します。 有限性という仮定の重要性が分かりました。 -/
 TheoremDoc TextII.succNotSurjective as "TextII.succNotSurjective"
+
+/-- 基底 P 0 と、任意の n についての P n → P (n+1) から、すべての n について P n を得ます。`revert n` で n をゴールに戻した後、`apply TextII.natInduction` と入力すると二つのゴールに分かれます。 -/
+TheoremDoc TextII.natInduction as "TextII.natInduction"
+
+/-- `revert n` は局所変数 n を、ゴールの全称量化に戻します。n に依存する仮定も一緒に戻ります。 -/
+TacticDoc «revert»

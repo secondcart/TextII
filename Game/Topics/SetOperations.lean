@@ -8,7 +8,7 @@ def symDiffLocal {α : Type*} (A B : Set α) : Set α := (A \ B) ∪ (B \ A)
 /-- 相対補集合のDe Morgan：和集合の否定。 -/
 theorem relativeDeMorganUnion {α : Type*} (U A B : Set α) : U \ (A ∪ B) = (U \ A) ∩ (U \ B) := by
   ext x
-  change (x ∈ U ∧ ¬ (x ∈ A ∨ x ∈ B)) ↔ ((x ∈ U ∧ x ∉ A) ∧ (x ∈ U ∧ x ∉ B))
+  simp only [Set.mem_sdiff, Set.mem_union, Set.mem_inter_iff]
   constructor
   intro h
   rcases h with ⟨hu, hn⟩
@@ -24,14 +24,16 @@ theorem relativeDeMorganUnion {α : Type*} (U A B : Set α) : U \ (A ∪ B) = (U
   refine ⟨hu, ?_⟩
   intro hab
   rcases hab with ha | hb
-  exact hna ha
-  exact hnb hb
+  apply hna
+  exact ha
+  apply hnb
+  exact hb
 
 /-- 相対補集合のDe Morgan：共通部分の否定。 -/
 theorem relativeDeMorganInter {α : Type*} (U A B : Set α) : U \ (A ∩ B) = (U \ A) ∪ (U \ B) := by
   classical
   ext x
-  change (x ∈ U ∧ ¬ (x ∈ A ∧ x ∈ B)) ↔ ((x ∈ U ∧ x ∉ A) ∨ (x ∈ U ∧ x ∉ B))
+  simp only [Set.mem_sdiff, Set.mem_union, Set.mem_inter_iff]
   constructor
   intro h
   rcases h with ⟨hu, hn⟩
@@ -54,7 +56,7 @@ theorem relativeDeMorganInter {α : Type*} (U A B : Set α) : U \ (A ∩ B) = (U
 /-- 分配法則：共通部分が外側。 -/
 theorem interDistribUnion {α : Type*} (A B C : Set α) : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by
   ext x
-  change (x ∈ A ∧ (x ∈ B ∨ x ∈ C)) ↔ ((x ∈ A ∧ x ∈ B) ∨ (x ∈ A ∧ x ∈ C))
+  simp only [Set.mem_inter_iff, Set.mem_union]
   constructor
   intro h
   rcases h with ⟨ha, hbc⟩
@@ -71,7 +73,7 @@ theorem interDistribUnion {α : Type*} (A B C : Set α) : A ∩ (B ∪ C) = (A �
 /-- 分配法則：和集合が外側。 -/
 theorem unionDistribInter {α : Type*} (A B C : Set α) : A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) := by
   ext x
-  change (x ∈ A ∨ (x ∈ B ∧ x ∈ C)) ↔ ((x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∨ x ∈ C))
+  simp only [Set.mem_inter_iff, Set.mem_union]
   constructor
   intro h
   rcases h with ha | ⟨hb, hc⟩
@@ -96,23 +98,18 @@ theorem symDiffEmptyIff {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = 
   by_contra hnb
   have hx : x ∈ TextII.symDiffLocal A B := Or.inl ⟨ha, hnb⟩
   rw [h] at hx
-  change False at hx
   exact hx
   intro hb
   by_contra hna
   have hx : x ∈ TextII.symDiffLocal A B := Or.inr ⟨hb, hna⟩
   rw [h] at hx
-  change False at hx
   exact hx
   intro h
   subst B
   ext x
-  change ((x ∈ A ∧ x ∉ A) ∨ (x ∈ A ∧ x ∉ A)) ↔ False
   constructor
   intro hx
-  rcases hx with ⟨ha, hna⟩ | ⟨ha, hna⟩
-  exact hna ha
-  exact hna ha
+  exact hx.elim (fun h => h.2 h.1) (fun h => h.2 h.1)
   intro hf
   exact False.elim hf
 

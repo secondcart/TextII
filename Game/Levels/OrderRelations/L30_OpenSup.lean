@@ -4,38 +4,45 @@ World "OrderRelations"
 Level 30
 Title "開区間 (0,1) の上限は1"
 
-Introduction "上限 1 は区間に属しません。上界の最小性を反例で確認します。"
+Introduction "
+端点を含まない区間でも上限や下限は存在します。候補と端点の中点を取ると、より鋭い評価を探せます。
 
-/-- 開区間 (0,1) の上限は1。表示された命題を証明してください。 -/
+上限 1 は区間に属しません。上界の最小性を反例で確認します。
+"
+
+/-- 開区間 (0,1) の上限は1。 -/
 Statement : TextII.SupIn (fun a b : ℝ => a ≤ b) (Set.Ioo 0 1) 1 := by
-  Hint "上界性と最小性に分けます。"
-  Hint (hidden := true) "入力例：`constructor`。変数名は画面に合わせてください。"
+  Hint (strict := true) "上界性と最小性に分けます。"
+  Hint (hidden := true) (strict := true) "入力例　`constructor`"
   constructor
-  Hint "区間内の任意の x を取ります。"
-  Hint (hidden := true) "入力例：`intro x hx`。変数名は画面に合わせてください。"
+  Hint (strict := true) "区間内の任意の x を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "x < 1 から x ≤ 1 が従います。"
-  Hint (hidden := true) "入力例：`exact le_of_lt hx.2`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{x} < 1 から {x} ≤ 1 が従います。"
+  Hint (hidden := true) (strict := true) "入力例　`exact le_of_lt {hx}.2`"
   exact le_of_lt hx.2
-  Hint "任意の上界 u を取ります。"
-  Hint (hidden := true) "入力例：`intro u hu`。変数名は画面に合わせてください。"
+  Hint (strict := true) "任意の上界 u を取ります。"
+  Hint (hidden := true) (strict := true) "入力例　`intro u hu`"
   intro u hu
-  Hint "1 ≤ u でないと仮定します。"
-  Hint (hidden := true) "入力例：`by_contra h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "1 ≤ {u} でないと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`by_contra h`"
   by_contra h
-  Hint (strict := true) "u は 1 より小さくなります。"
-  Hint (hidden := true) "入力例：`have hu1 : u < 1 := lt_of_not_ge h`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{u} は 1 より小さくなります。途中で使う `{u} < 1` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hu1 : {u} < 1 := lt_of_not_ge {h}`"
   have hu1 : u < 1 := lt_of_not_ge h
-  Hint "区間内に u より大きな点を構成します。"
-  Hint (hidden := true) "入力例：`rcases TextII.intervalWitness u hu1 with ⟨x, hx, hux⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "区間内に {u} より大きな点を構成します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases TextII.intervalWitness {u} {hu1} with ⟨x, hx, hux⟩`"
   rcases TextII.intervalWitness u hu1 with ⟨x, hx, hux⟩
-  Hint (strict := true) "u が上界なら x は u 以下です。"
-  Hint (hidden := true) "入力例：`have hle : x ≤ u := hu x hx`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{u} が上界なら {x} は {u} 以下です。途中で使う `{x} ≤ {u}` を先に示しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hle : {x} ≤ {u} := {hu} {x} {hx}`"
   have hle : x ≤ u := hu x hx
-  Hint "二つの不等式は矛盾します。"
-  Hint (hidden := true) "入力例：`linarith`。変数名は画面に合わせてください。"
+  Hint (strict := true) "二つの不等式は矛盾します。"
+  Hint (hidden := true) (strict := true) "入力例　`linarith`"
   linarith
 
 NewTheorem lt_of_not_ge TextII.intervalWitness
 
-Conclusion "上限は集合に属する必要がないことが分かります。\n\n### 証明の流れとLeanの対応\n1. 結論を構成する条件を個別に示す。 上界性と最小性に分けます。 Lean：`constructor`\n2. 仮定を置くか、任意の対象を固定する。 区間内の任意の x を取ります。 Lean：`intro x hx`\n3. 得られた証明を現在の結論に適用する。 x < 1 から x ≤ 1 が従います。 Lean：`exact le_of_lt hx.2`\n4. 仮定を置くか、任意の対象を固定する。 任意の上界 u を取ります。 Lean：`intro u hu`\n5. 結論の否定を仮定して矛盾を導く。 1 ≤ u でないと仮定します。 Lean：`by_contra h`\n6. 後で利用する中間結果を証明する。 u は 1 より小さくなります。 Lean：`have hu1 : u < 1 := lt_of_not_ge h`\n7. 仮定を分解し、必要な証人や条件を取り出す。 区間内に u より大きな点を構成します。 Lean：`rcases TextII.intervalWitness u hu1 with ⟨x, hx, hux⟩`\n8. 後で利用する中間結果を証明する。 u が上界なら x は u 以下です。 Lean：`have hle : x ≤ u := hu x hx`\n9. 線形の等式・不等式から結論を導く。 二つの不等式は矛盾します。 Lean：`linarith`"
+Conclusion "
+### 紙の証明
+1 は区間内の任意の数以上です。もし 1 より小さい上界 u があれば、区間内の点から u が正であることが分かり、u と 1 の中点は区間内で u より大きくなります。よって上限は 1 です。
+"

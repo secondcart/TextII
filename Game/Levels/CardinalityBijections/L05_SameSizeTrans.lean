@@ -4,22 +4,29 @@ open Set
 
 World "CardinalityBijections"
 Level 5
-Title "命題18.2：推移性"
+Title "推移性"
 
-Introduction "二つの全単射を合成すると全単射です。e.trans d は d を e の後に適用します。"
+Introduction "
+`SameSize α β` は二つの型に全単射が存在することです。全単射のデータと、それが存在するという命題を区別します。
 
-/-- 命題18.2：推移性。 -/
+二つの全単射を合成すると全単射です。e.trans d は d を e の後に適用します。
+"
+
+/-- 推移性。 -/
 Statement {α β γ : Type*} (hab : TextII.SameSize α β) (hbc : TextII.SameSize β γ) : TextII.SameSize α γ := by
-  Hint "α から β への全単射を取り出します。"
-  Hint (hidden := true) "入力例：`rcases hab with ⟨e⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{α} から {β} への全単射を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hab} with ⟨e⟩`"
   rcases hab with ⟨e⟩
-  Hint "β から γ への全単射を取り出します。"
-  Hint (hidden := true) "入力例：`rcases hbc with ⟨d⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{β} から {γ} への全単射を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`rcases {hbc} with ⟨d⟩`"
   rcases hbc with ⟨d⟩
-  Hint "合成した全単射を選びます。"
-  Hint (hidden := true) "入力例：`exact ⟨e.trans d⟩`。変数名は画面に合わせてください。"
+  Hint (strict := true) "目標は `TextII.SameSize {α} {γ}` です。合成した全単射を選びます。"
+  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{e}.trans {d}⟩`"
   exact ⟨e.trans d⟩
 
 NewTheorem TextII.sameSizeSymm
 
-Conclusion "ここで証明した内容を次の問題でも利用します。\n\n### 証明の流れとLeanの対応\n1. 仮定を分解し、必要な証人や条件を取り出す。 α から β への全単射を取り出します。 Lean：`rcases hab with ⟨e⟩`\n2. 仮定を分解し、必要な証人や条件を取り出す。 β から γ への全単射を取り出します。 Lean：`rcases hbc with ⟨d⟩`\n3. 得られた証明を現在の結論に適用する。 合成した全単射を選びます。 Lean：`exact ⟨e.trans d⟩`"
+Conclusion "
+### 紙の証明
+第一から第二への全単射と、第二から第三への全単射を順に合成する。逆写像は各逆写像を逆順に合成して得られる。したがって第一と第三の集合の間にも全単射がある。
+"

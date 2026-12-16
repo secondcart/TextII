@@ -87,7 +87,10 @@ theorem finiteChoiceStep {α : Type*} (n : ℕ) (ih : ∀ A : Fin n → Set α, 
   exact TextII.choiceConsValid n A x c hx hc
 
 theorem finiteChoice {α : Type*} (n : ℕ) : ∀ A : Fin n → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin n → α, TextII.IsChoiceFunction A c := by
-  exact Nat.rec (motive := fun k => ∀ A : Fin k → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin k → α, TextII.IsChoiceFunction A c) TextII.finiteChoiceZero TextII.finiteChoiceStep n
+  revert n
+  apply TextII.natInduction
+  exact TextII.finiteChoiceZero
+  exact TextII.finiteChoiceStep
 
 theorem natHasLeast : TextII.HasLeastMembers (fun a b : ℕ => a ≤ b) := by
   classical
@@ -97,7 +100,6 @@ theorem natHasLeast : TextII.HasLeastMembers (fun a b : ℕ => a ≤ b) := by
   exact Nat.find_min' hS hx
 
 theorem midpointMem (a b : ℝ) (h : a ≤ b) : (a + b) / 2 ∈ Set.Icc a b := by
-  change a ≤ (a + b) / 2 ∧ (a + b) / 2 ≤ b
   constructor
   linarith
   linarith
@@ -107,7 +109,6 @@ theorem countableChoice {α : Type*} (A : ℕ → Set α) (hA : ∀ n, (A n).Non
 
 theorem adjacentChoice : TextII.IsChoiceFunction TextII.adjacentFamily (fun n => n) := by
   intro n
-  change n ∈ ({n, n + 1} : Set ℕ)
   exact Set.mem_insert_iff.mpr (Or.inl rfl)
 
 theorem adjacentInj : Function.Injective TextII.adjacentFamily := by
@@ -129,8 +130,6 @@ theorem intNotWellOrdered : ¬ TextII.HasLeastMembers (fun a b : ℤ => a ≤ b)
   omega
 
 theorem positiveHalfMem (m : ℝ) (hm : m ∈ Set.Ioc (0 : ℝ) 1) : m / 2 ∈ Set.Ioc (0 : ℝ) 1 := by
-  change 0 < m ∧ m ≤ 1 at hm
-  change 0 < m / 2 ∧ m / 2 ≤ 1
   constructor
   linarith [hm.1]
   linarith [hm.2]
@@ -140,12 +139,10 @@ theorem positiveIntervalNoLeast : ¬ ∃ m ∈ Set.Ioc (0 : ℝ) 1, ∀ x ∈ Se
   rcases he with ⟨m, hm, hmin⟩
   have hhalf : m / 2 ∈ Set.Ioc (0 : ℝ) 1 := TextII.positiveHalfMem m hm
   have hle : m ≤ m / 2 := hmin (m / 2) hhalf
-  change 0 < m ∧ m ≤ 1 at hm
   linarith [hm.1]
 
 theorem unitIntervalHalfMem (m : TextII.ClosedInterval) (hm : 0 < m.val) : m.val / 2 ∈ Set.Icc (0 : ℝ) 1 := by
   have hbound : (0 : ℝ) ≤ m.val ∧ m.val ≤ 1 := m.property
-  change 0 ≤ m.val / 2 ∧ m.val / 2 ≤ 1
   constructor
   linarith [hm]
   linarith [hbound.2]
@@ -153,7 +150,7 @@ theorem unitIntervalHalfMem (m : TextII.ClosedInterval) (hm : 0 < m.val) : m.val
 theorem unitIntervalNotWellOrdered : ¬ TextII.HasLeastMembers (fun a b : TextII.ClosedInterval => a.val ≤ b.val) := by
   intro hw
   have h1 : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
-  have hne : ({x : TextII.ClosedInterval | 0 < x.val} : Set TextII.ClosedInterval).Nonempty := ⟨⟨1, h1⟩, (show (0 : ℝ) < 1 from by norm_num)⟩
+  have hne : {x : TextII.ClosedInterval | 0 < x.val}.Nonempty := ⟨⟨1, h1⟩, by norm_num⟩
   rcases hw _ hne with ⟨m, hm, hmin⟩
   change 0 < m.val at hm
   have hhalf : m.val / 2 ∈ Set.Icc (0 : ℝ) 1 := TextII.unitIntervalHalfMem m hm
@@ -162,7 +159,6 @@ theorem unitIntervalNotWellOrdered : ¬ TextII.HasLeastMembers (fun a b : TextII
   linarith
 
 theorem properThreeEmpty : (∅ : Set (Fin 3)) ∈ TextII.properThree := by
-  change (∅ : Set (Fin 3)) ≠ Set.univ
   intro h
   have hx : (0 : Fin 3) ∈ (Set.univ : Set (Fin 3)) := Set.mem_univ 0
   rw [← h] at hx
@@ -279,7 +275,6 @@ theorem idealChainBound {R : Type*} [CommRing R] [Nontrivial R] (C : Set (Set R)
   exact False.elim (hne ⟨J, hJ⟩)
 
 theorem maximalProperIdeal {R : Type*} [CommRing R] [Nontrivial R] : ∃ M : Set R, Maximal TextII.ProperIdeal M := by
-  change ∃ M : Set R, Maximal (fun X => X ∈ (TextII.properIdeals : Set (Set R))) M
   apply zorn_le₀ (TextII.properIdeals : Set (Set R))
   exact TextII.idealChainBound
 
@@ -337,19 +332,19 @@ TheoremDoc TextII.natHasLeast as "TextII.natHasLeast"
 TheoremDoc TextII.midpointMem as "TextII.midpointMem"
 /-- 一般の選択を可算族に特殊化する。 -/
 TheoremDoc TextII.countableChoice as "TextII.countableChoice"
-/-- 演習24.3(1)-A：隣接する自然数から小さい方を選ぶ。 -/
+/-- 隣接する自然数から小さい方を選ぶ。 -/
 TheoremDoc TextII.adjacentChoice as "TextII.adjacentChoice"
-/-- 演習24.3(1)-B：集合から添字が一意に決まる。 -/
+/-- 集合から添字が一意に決まる。 -/
 TheoremDoc TextII.adjacentInj as "TextII.adjacentInj"
-/-- 演習24.3(2)-A：整数の通常の順序は整列順序でない。 -/
+/-- 整数の通常の順序は整列順序でない。 -/
 TheoremDoc TextII.intNotWellOrdered as "TextII.intNotWellOrdered"
 /-- 最小元の候補を半分にする。 -/
 TheoremDoc TextII.positiveHalfMem as "TextII.positiveHalfMem"
-/-- 演習24.3(2)-B：半開区間には最小元がない。 -/
+/-- 半開区間には最小元がない。 -/
 TheoremDoc TextII.positiveIntervalNoLeast as "TextII.positiveIntervalNoLeast"
 /-- 閉区間の中で正の元を半分にする。 -/
 TheoremDoc TextII.unitIntervalHalfMem as "TextII.unitIntervalHalfMem"
-/-- 演習24.3(2)-C：閉区間の通常の順序は整列順序でない。 -/
+/-- 閉区間の通常の順序は整列順序でない。 -/
 TheoremDoc TextII.unitIntervalNotWellOrdered as "TextII.unitIntervalNotWellOrdered"
 /-- 三元集合の真部分集合に空集合が含まれる。 -/
 TheoremDoc TextII.properThreeEmpty as "TextII.properThreeEmpty"
@@ -359,17 +354,17 @@ TheoremDoc TextII.choiceChainComparable as "TextII.choiceChainComparable"
 TheoremDoc TextII.chainMaximalUpper as "TextII.chainMaximalUpper"
 /-- 有限非空の鎖は極大元を持つ。 -/
 TheoremDoc TextII.finiteChainMaximal as "TextII.finiteChainMaximal"
-/-- 演習24.3(3)：全ての鎖が上界を持つ。 -/
+/-- 全ての鎖が上界を持つ。 -/
 TheoremDoc TextII.properChainBound as "TextII.properChainBound"
 /-- Zornの補題：三元集合の真部分集合の極大元。 -/
 TheoremDoc TextII.properThreeMaximal as "TextII.properThreeMaximal"
 /-- 整列順序の最小元による選択：証人の性質。 -/
 TheoremDoc TextII.leastChoiceSpec as "TextII.leastChoiceSpec"
-/-- 演習24.3(4)-A：最小元を選ぶと選択関数になる。 -/
+/-- 最小元を選ぶと選択関数になる。 -/
 TheoremDoc TextII.leastChoiceValid as "TextII.leastChoiceValid"
-/-- 演習24.3(4)-B：反対称性から最小元は一意。 -/
+/-- 反対称性から最小元は一意。 -/
 TheoremDoc TextII.choiceLeastUnique as "TextII.choiceLeastUnique"
-/-- 演習24.3(4)-C：最小元の存在条件から選択関数の存在。 -/
+/-- 最小元の存在条件から選択関数の存在。 -/
 TheoremDoc TextII.choiceFromLeast as "TextII.choiceFromLeast"
 /-- 発展：零イデアルは真のイデアル。 -/
 TheoremDoc TextII.zeroProperIdeal as "TextII.zeroProperIdeal"
@@ -389,7 +384,7 @@ TheoremDoc TextII.idealUnionBound as "TextII.idealUnionBound"
 TheoremDoc TextII.nonChainUnionNotIdeal as "TextII.nonChainUnionNotIdeal"
 /-- 任意の真のイデアルの鎖は上界を持つ。 -/
 TheoremDoc TextII.idealChainBound as "TextII.idealChainBound"
-/-- 命題24.4：Zornの補題による極大イデアルの存在。 -/
+/-- Zornの補題による極大イデアルの存在。 -/
 TheoremDoc TextII.maximalProperIdeal as "TextII.maximalProperIdeal"
 /-- 鎖を表す条件。異なる二元の比較可能性を要求します。 -/
 DefinitionDoc IsChain as "IsChain"

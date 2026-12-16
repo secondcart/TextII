@@ -2,18 +2,24 @@ import Game.Topics.OrderRelations
 
 World "OrderRelations"
 Level 16
-Title "例12.3：2,3 からなる極大元"
+Title "2,3 からなる極大元"
 
-Introduction "X3 から 1 を除くと 2,3 だけが残ります。"
+Introduction "
+包含関係で集合を比べます。元をちょうど一つだけ除いた集合に、さらに元を加える余地があるかを考えてみましょう。
 
-/-- 例12.3：2,3 からなる極大元。表示された命題を証明してください。 -/
+X3 から 1 を除くと 2,3 だけが残ります。
+"
+
+/-- 2,3 からなる極大元。 -/
 Statement : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {1}) := by
-  Hint "一般定理を適用します。除く元の所属だけが残ります。"
-  Hint (hidden := true) "入力例：`apply TextII.omitMaximal`。変数名は画面に合わせてください。"
+  Hint (strict := true) "一般定理を適用します。除く元の所属だけが残ります。"
+  Hint (hidden := true) (strict := true) "入力例　`apply TextII.omitMaximal`"
   apply TextII.omitMaximal
-  Hint "除く元 1 は 1,2,3 のいずれかです。"
-  Hint (hidden := true) "入力例：`norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]`。変数名は画面に合わせてください。"
+  Hint (strict := true) "除く元 1 は 1,2,3 のいずれかです。"
+  Hint (hidden := true) (strict := true) "入力例　`norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]`"
   norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]
 
-
-Conclusion "三つの極大元はいずれも互いに比較不能です。\n\n### 証明の流れとLeanの対応\n1. 結論を導く定理の前提を新たな目標とする。 一般定理を適用します。除く元の所属だけが残ります。 Lean：`apply TextII.omitMaximal`\n2. 具体的な数値を計算する。 除く元 1 は 1,2,3 のいずれかです。 Lean：`norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]`"
+Conclusion "
+### 紙の証明
+{2,3} は 1 を欠くため真部分集合です。これを真に含む部分集合は必ず 1 も含み、全体に一致します。よって {2,3} も極大で、極大元は一つとは限りません。
+"

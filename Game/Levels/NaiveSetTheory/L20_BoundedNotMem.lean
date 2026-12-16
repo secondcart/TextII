@@ -4,22 +4,29 @@ open Set
 
 World "NaiveSetTheory"
 Level 20
-Title "演習22.1(2)：R(A)はAの元ではない"
+Title "R(A)はAの元ではない"
 
-Introduction "演習22.1(2)：R(A)はAの元ではない。仮定と目標の意味を一つずつ確かめましょう。"
+Introduction "
+A の元のうち自分自身に属さないものを集めて R とします。R 自身を代入した式には、R が A の元であるという条件が残ります。
 
-/-- 演習22.1(2)：R(A)はAの元ではない。 -/
+途中で `E R R ↔ ¬E R R` が分かると、どの条件に使えるでしょうか。
+"
+
+/-- R(A)はAの元ではない。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R A := by
-  Hint "R が A の元だと仮定します。"
-  Hint (hidden := true) "入力例：`intro hRA`。変数名は画面に合わせてください。"
+  Hint (strict := true) "{R} が {A} の元だと仮定します。"
+  Hint (hidden := true) (strict := true) "入力例　`intro hRA`"
   intro hRA
   Hint (strict := true) "前問に追加仮定を渡して自己所属とその否定の同値を得ます。"
-  Hint (hidden := true) "入力例：`have hi : E R R ↔ ¬ E R R := TextII.boundedRussellIff E A R hR hRA`。変数名は画面に合わせてください。"
+  Hint (hidden := true) (strict := true) "入力例　`have hi : {E} {R} {R} ↔ ¬ {E} {R} {R} := TextII.boundedRussellIff {E} {A} {R} {hR} {hRA}`"
   have hi : E R R ↔ ¬ E R R := TextII.boundedRussellIff E A R hR hRA
-  Hint "命題とその否定の同値は矛盾です。"
-  Hint (hidden := true) "入力例：`exact TextII.cantorNotIffNot (E R R) hi`。変数名は画面に合わせてください。"
+  Hint (strict := true) "命題とその否定の同値は矛盾です。"
+  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNotIffNot ({E} {R} {R}) {hi}`"
   exact TextII.cantorNotIffNot (E R R) hi
 
 NewTheorem TextII.boundedRussellIff
 
-Conclusion "否定されたのは R の存在ではなく R が A に属するという追加仮定です。\n\n### 証明の流れとLeanの対応\n1. 仮定を置くか、任意の対象を固定する。 R が A の元だと仮定します。 Lean：`intro hRA`\n2. 後で利用する中間結果を証明する。 前問に追加仮定を渡して自己所属とその否定の同値を得ます。 Lean：`have hi : E R R ↔ ¬ E R R := TextII.boundedRussellIff E A R hR hRA`\n3. 得られた証明を現在の結論に適用する。 命題とその否定の同値は矛盾です。 Lean：`exact TextII.cantorNotIffNot (E R R) hi`"
+Conclusion "
+### 紙の証明
+R を A の元のうち自己所属しないものの集まりとする。R が A の元だと仮定して所属条件に R 自身を代入すると、R の自己所属とその否定が同値になる。したがって R は A の元にはなれない。
+"

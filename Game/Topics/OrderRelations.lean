@@ -65,14 +65,11 @@ theorem subsetPartial {α : Type*} : TextII.IsPartialRel (fun S T : Set α => S 
 
 theorem dvdOrderRefl : TextII.RelRefl TextII.dvdOrder := by
   intro a
-  change a.val ∣ a.val
   refine ⟨1, ?_⟩
   ring
 
 theorem dvdOrderAnti : TextII.RelAntisymm TextII.dvdOrder := by
   intro a b hab hba
-  change a.val ∣ b.val at hab
-  change b.val ∣ a.val at hba
   have h1 : a.val ≤ b.val := Nat.le_of_dvd b.property hab
   have h2 : b.val ≤ a.val := Nat.le_of_dvd a.property hba
   apply Subtype.ext
@@ -80,9 +77,6 @@ theorem dvdOrderAnti : TextII.RelAntisymm TextII.dvdOrder := by
 
 theorem dvdOrderTrans : TextII.RelTrans TextII.dvdOrder := by
   intro a b c hab hbc
-  change a.val ∣ b.val at hab
-  change b.val ∣ c.val at hbc
-  change a.val ∣ c.val
   rcases hab with ⟨k, hk⟩
   rcases hbc with ⟨l, hl⟩
   refine ⟨k * l, ?_⟩
@@ -127,13 +121,12 @@ theorem maximalGreatest {α : Type*} {R : α → α → Prop} {B : Set α} {m : 
   rcases ht b m with hbm | hmb
   exact hbm
   by_cases heq : m = b
-  subst b
+  rw [← heq]
   exact hR.1 m
   exfalso
   exact hm.2 ⟨b, hb, hmb, heq⟩
 
 theorem omitProper {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : X \ {a} ∈ TextII.properSets X := by
-  change (X \ {a}) ⊆ X ∧ (X \ {a}) ≠ X
   constructor
   intro x hx
   exact hx.1
@@ -146,11 +139,9 @@ theorem omitMaximal {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.M
   refine ⟨TextII.omitProper X a ha, ?_⟩
   intro h
   rcases h with ⟨T, hT, hsub, hne⟩
-  change T ⊆ X ∧ T ≠ X at hT
   apply hne
   apply Set.Subset.antisymm hsub
   intro x hx
-  change x ∈ X ∧ x ∉ ({a} : Set α)
   refine ⟨hT.1 hx, ?_⟩
   intro hxa
   have heq : x = a := Set.mem_singleton_iff.mp hxa
@@ -159,7 +150,7 @@ theorem omitMaximal {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.M
   apply Set.Subset.antisymm hT.1
   intro y hy
   by_cases hyEq : y = a
-  subst y
+  rw [hyEq]
   exact hx
   apply hsub
   exact ⟨hy, fun h => hyEq (Set.mem_singleton_iff.mp h)⟩
@@ -168,14 +159,13 @@ theorem noUpperOmissions {α : Type*} (X : Set α) (a b : α) (hne : a ≠ b) : 
   classical
   intro h
   rcases h with ⟨T, hT, haT, hbT⟩
-  change T ⊆ X ∧ T ≠ X at hT
   apply hT.2
   apply Set.Subset.antisymm hT.1
   intro x hx
   by_cases hxa : x = a
-  subst x
+  rw [hxa]
   apply hbT
-  exact ⟨hx, fun h => hne (Set.mem_singleton_iff.mp h)⟩
+  exact ⟨hxa ▸ hx, fun h => hne (Set.mem_singleton_iff.mp h)⟩
   apply haT
   exact ⟨hx, fun h => hxa (Set.mem_singleton_iff.mp h)⟩
 
@@ -221,7 +211,6 @@ theorem singletonUpperIff (U : Set ℕ) : TextII.Upper (fun S T : Set ℕ => S �
   exact h1 (Set.mem_singleton_iff.mpr rfl)
   exact h2 (Set.mem_singleton_iff.mpr rfl)
   intro h S hS x hx
-  change S = ({1} : Set ℕ) ∨ S = {2} at hS
   rcases hS with heq | heq
   subst S
   have he : x = 1 := Set.mem_singleton_iff.mp hx
@@ -240,7 +229,6 @@ theorem singletonSup : TextII.SupIn (fun S T : Set ℕ => S ⊆ T) TextII.single
   simp
   intro U hU x hx
   have h := (TextII.singletonUpperIff U).mp hU
-  change x = 1 ∨ x = 2 at hx
   rcases hx with heq | heq
   subst x
   exact h.1
@@ -359,7 +347,6 @@ theorem upper46Iff (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46
   exact ⟨h4, h6⟩
   intro h b hb
   have hd := (TextII.dvd12Iff u.val).mp h
-  change b = TextII.p4 ∨ b = TextII.p6 at hb
   rcases hb with heq | heq
   subst b
   exact hd.1
@@ -369,14 +356,13 @@ theorem upper46Iff (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46
 theorem sup46 : TextII.SupIn TextII.dvdOrder TextII.B46 TextII.p12 := by
   constructor
   apply (TextII.upper46Iff TextII.p12).mpr
-  change (12 : ℕ) ∣ 12
   decide
   intro u hu
   exact (TextII.upper46Iff u).mp hu
 
 theorem p12NotMem : TextII.p12 ∉ TextII.B46 := by
   intro h
-  change TextII.p12 = TextII.p4 ∨ TextII.p12 = TextII.p6 at h
+  unfold TextII.B46 at h
   rcases h with heq | heq
   have hn : (12 : ℕ) = 4 := congrArg Subtype.val heq
   norm_num at hn
@@ -449,7 +435,7 @@ TheoremDoc TextII.omitProper as "TextII.omitProper"
 TheoremDoc TextII.omitMaximal as "TextII.omitMaximal"
 /-- 台集合を制限すると上界が存在しない。 -/
 TheoremDoc TextII.noUpperOmissions as "TextII.noUpperOmissions"
-/-- 例12.3：真部分集合全体に最大元はない。 -/
+/-- 真部分集合全体に最大元はない。 -/
 TheoremDoc TextII.noGreatestProper as "TextII.noGreatestProper"
 /-- 上限の一意性。 -/
 TheoremDoc TextII.supUnique as "TextII.supUnique"
@@ -477,26 +463,24 @@ TheoremDoc TextII.openSup as "TextII.openSup"
 TheoremDoc TextII.openInf as "TextII.openInf"
 /-- 開区間の反転。 -/
 TheoremDoc TextII.reflectInterval as "TextII.reflectInterval"
-/-- 演習12.4-A：冪集合の最大元。 -/
+/-- 冪集合の最大元。 -/
 TheoremDoc TextII.powersetGreatest as "TextII.powersetGreatest"
-/-- 演習12.4-B：冪集合の最小元。 -/
+/-- 冪集合の最小元。 -/
 TheoremDoc TextII.powersetLeast as "TextII.powersetLeast"
-/-- 演習12.4-C：冪集合は全順序でない。 -/
+/-- 冪集合は全順序でない。 -/
 TheoremDoc TextII.powersetTwoNotTotal as "TextII.powersetTwoNotTotal"
 /-- 一点集合の包含の補助定理。 -/
 TheoremDoc TextII.singletonSubset as "TextII.singletonSubset"
 /-- 最小公倍数12の整除条件。 -/
 TheoremDoc TextII.dvd12Iff as "TextII.dvd12Iff"
-/-- 演習12.5-A：上界は12の正の倍数。 -/
+/-- 上界は12の正の倍数。 -/
 TheoremDoc TextII.upper46Iff as "TextII.upper46Iff"
-/-- 演習12.5-B：整除順序での上限は12。 -/
+/-- 整除順序での上限は12。 -/
 TheoremDoc TextII.sup46 as "TextII.sup46"
-/-- 演習12.5-C準備：12は集合に属さない。 -/
+/-- 12は集合に属さない。 -/
 TheoremDoc TextII.p12NotMem as "TextII.p12NotMem"
 /-- 正の自然数 b を a が割り切るなら a ≤ b。 -/
 TheoremDoc Nat.le_of_dvd as "Nat.le_of_dvd"
-/-- 部分型の元の値が等しければ元が等しい。 -/
-TheoremDoc Subtype.ext as "Subtype.ext"
 /-- 全順序で二元は比較可能。 -/
 TheoremDoc le_total as "le_total"
 /-- 右側の元は最大値以下。 -/

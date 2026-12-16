@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check curriculum links, proof transcription, and availability declarations (not Lean elaboration)."""
 from pathlib import Path
+import subprocess
+import json
 import re
 from functools import lru_cache
 
@@ -9,43 +11,28 @@ worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inferen
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
 actual_worlds = re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M)
 assert actual_worlds == worlds, f'Game.lean world imports differ from checker: missing={[w for w in worlds if w not in actual_worlds]}, unexpected={[w for w in actual_worlds if w not in worlds]}; check import order and commit Game.lean'
-assert 'Dependency Propositions → Connectives' in root_text
-assert 'Dependency Connectives → Implications' in root_text
-assert 'Dependency Implications → Quantifiers' in root_text
-assert 'Dependency Quantifiers → Inference' in root_text
-assert 'Dependency Inference → Sets' in root_text
-assert 'Dependency Sets → SetOperations' in root_text
-assert 'Dependency SetOperations → SetFamilies' in root_text
-assert 'Dependency SetFamilies → PowersetsProducts' in root_text
-assert 'Dependency PowersetsProducts → Relations' in root_text
-assert 'Dependency Relations → EquivalenceRelations' in root_text
-assert 'Dependency EquivalenceRelations → OrderRelations' in root_text
-assert 'Dependency OrderRelations → Maps' in root_text
-assert 'Dependency Maps → Bijections' in root_text
-assert 'Dependency Bijections → ImagesPreimages' in root_text
-assert 'Dependency ImagesPreimages → CompositionQuotients' in root_text
-assert 'Dependency CompositionQuotients → FiniteInfinite' in root_text
-assert 'Dependency FiniteInfinite → CardinalityBijections' in root_text
-assert 'Dependency CardinalityBijections → CountableSets' in root_text
-assert 'Dependency CountableSets → UncountableSets' in root_text
-assert 'Dependency UncountableSets → CantorTheorem' in root_text
-assert 'Dependency CantorTheorem → NaiveSetTheory' in root_text
-assert 'Dependency NaiveSetTheory → ZFCAxioms' in root_text
-assert 'Dependency ZFCAxioms → ChoiceAxiom' in root_text
-assert 'Dependency ChoiceAxiom → NaturalConstruction' in root_text
-assert 'Dependency NaturalConstruction → NumberConstruction' in root_text
-assert 'Dependency NumberConstruction → StructureIsomorphisms' in root_text
-assert 'Dependency StructureIsomorphisms → BasicExercises' in root_text
-assert 'Dependency BasicExercises → AdvancedExercises' in root_text
+assert 'Languages "ja"' in root_text
+assert json.loads((root/'.i18n/config.json').read_text(encoding='utf-8'))['sourceLang'] == 'ja'
+assert '*:Zone.Identifier' in (root/'.gitignore').read_text(encoding='utf-8').splitlines()
+if (root/'.git').exists():
+    paths = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).split(b'\0')
+    assert not any(b':' in p for p in paths), 'Remove Windows-incompatible paths from the Git index'
+parents = {world: set() for world in worlds}
+edges = re.findall(r'^Dependency (\w+) → (\w+)$', root_text, re.M)
+assert len(edges) == len(set(edges)) == len(re.findall(r'^Dependency ', root_text, re.M))
+for src, dest in edges:
+    assert worlds.index(src) < worlds.index(dest), (src, dest)
+    parents[dest].add(src)
+assert all(parents[w] for w in worlds[1:]), 'Unexpected detached world'
+assert parents['CantorTheorem'] == {'CardinalityBijections'}
+assert parents['AdvancedExercises'] == {'UncountableSets'}
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
-topics = ''
-registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata+'\n'+topics, re.M)) for kind in ('Tactic','Theorem','Definition')}
+registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata, re.M)) for kind in ('Tactic','Theorem','Definition')}
 normalize = lambda name: name.strip('«»')
 registered = {kind: {normalize(n) for n in names} for kind, names in registered.items()}
-active = {kind: set() for kind in registered}
+unlocked = {}
 expected = []
-# New World 08 declarations must not be used before their introduction.
-# This supplements, but does not replace, GameServer's elaborated dependency analysis.
+# Check statements and tactic bodies against the actual prerequisite paths.
 new_world = '\n'.join((root/'Game/Topics'/p).read_text(encoding='utf-8') for p in ('SetFamilies.lean','PowersetsProducts.lean','Relations.lean','EquivalenceRelations.lean','OrderRelations.lean','Maps.lean','Bijections.lean','ImagesPreimages.lean','CompositionQuotients.lean','FiniteInfinite.lean','CardinalityBijections.lean','CountableSets.lean','UncountableSets.lean','CantorTheorem.lean','NaiveSetTheory.lean','ZFCAxioms.lean','ChoiceAxiom.lean','NaturalConstruction.lean','NumberConstruction.lean','StructureIsomorphisms.lean','BasicExercises.lean','AdvancedExercises.lean'))
 new_names = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', new_world, re.M)) for kind in ('Theorem','Definition')}
 for kind, names in new_names.items():
@@ -57,13 +44,29 @@ def occurrences(text):
     return {n for n, pattern in patterns.items() if pattern.search(text)}
 
 hints = 0
-for name in worlds:
+model_steps = 0
+early_prompts = set()
+readme = (root / 'README.md').read_text(encoding='utf-8')
+curriculum = (root / 'docs/curriculum.md').read_text(encoding='utf-8')
+papers = 0
+changes = 0
+counts = {}
+for number, name in enumerate(worlds, 1):
+    chapter = f'world{number:02}.md'
+    assert f'](docs/{chapter})' in readme and f']({chapter})' in curriculum, chapter
+    notes = (root / 'docs' / chapter).read_text(encoding='utf-8')
+    sections = re.split(r'^## 第(?=\d+問　)', notes, flags=re.M)[1:]
     world = root / 'Game/Levels' / (name + '.lean')
     files = sorted((world.parent / name).glob('L*.lean'))
-    assert files, name
+    assert files and len(sections) == len(files), (name, len(files), len(sections))
     world_text = world.read_text(encoding='utf-8')
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
+    assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
+    counts[name] = len(files)
+    active = {kind: set().union(*(unlocked[parent][kind] for parent in parents[name]))
+              for kind in registered}
+    unlocked[name] = active
     before = hints
     for i, file in enumerate(files, 1):
         src = file.read_text(encoding='utf-8')
@@ -83,27 +86,72 @@ for name in worlds:
         goal_end = src.index(' := by\n', start)+len(' := by')
         goal = src[start:goal_end]
         body = src[goal_end+1:].split('\n\n',1)[0].splitlines()
-        assert len(body)%3==0 and body, file
-        steps=[]
+        assert body, file
+        prepared = 'open scoped Classical\n' in src[:start]
+        # Identical goal states share one pair of hints. The runtime test checks
+        # the name substitution on each occurrence, including symmetric cases.
+        groups = []
+        sources = {}
+        pos = 0
+        while pos < len(body):
+            same = re.fullmatch(r'  -- 第(\d+)手と共通のヒント（変数名はゴールに合わせて表示）', body[pos])
+            if same:
+                sources[len(groups)] = int(same[1]) - 1
+                groups.append((None, None, body[pos+1]))
+                pos += 2
+            else:
+                groups.append(tuple(body[pos:pos+3]))
+                pos += 3
+        assert any(row[0] for row in groups), file
+        for source in sources.values():
+            assert 0 <= source < len(groups) and source not in sources, (file, source)
+
+        assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', src), file
+        assert not any(phrase in src for phrase in ('この問題をクリアしました。','証明完了。','仮定とゴールの対応を一つずつ確認しましょう。')), file
+        model_steps += len(groups)
+        prompts = [groups[sources.get(j, j)][0] for j in range(len(groups))]
+        for j, (previous, current) in enumerate(zip(prompts, prompts[1:]), 2):
+            assert previous != current, (file, 'consecutive visible hints', j)
+        if number <= 8:
+            for prompt, _, _ in groups:
+                if prompt is not None:
+                    early_prompts.add(prompt)
+        title = re.search(r'^Title "(.+)"$', src, re.M)[1]
+        recap = src.split('\nConclusion "', 1)[1].strip().removesuffix('"').strip()
+        assert recap.startswith(('### 紙の証明\n', '### 証明を振り返る\n')), file
+        assert '証明の流れとLeanの対応' not in recap and '現在のゴールに対応する証明操作' not in recap, file
+        if re.search('定理|命題|演習', title):
+            assert recap.startswith('### 紙の証明'), file
+        section = sections[i - 1]
+        assert section.startswith(f'{i}問　{title}\n'), (file, chapter, 'title')
+        assert recap.replace('\\\\', '\\').replace(r'\"', '"') in section, (file, chapter, 'recap')
+        papers += int('### 紙の証明' in src)
+        changes += int(any(s.startswith('  change ') for s in body))
+        steps = ['  classical'] if prepared else []
         for kind, names in new_names.items():
             for n in names.intersection(occurrences(goal)):
-                if True:
-                    assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
+                assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         if name == 'ImagesPreimages':
             # New notation hides the definition name from the lexical checker.
             if "⁻¹'" in goal:
                 assert 'Set.preimage' in active['Definition'], (file, 'preimage not unlocked')
-        for hint, hidden, tactic in zip(body[::3], body[1::3], body[2::3]):
-            # Escape literal braces once in interpolated Hint strings.
-            if hidden.startswith('  Hint (hidden := true) "入力例：`'):
-                code = tactic.strip().replace('\\', '\\\\').replace('"', '\\"').replace('{', r'\{')
-                assert hidden.startswith('  Hint (hidden := true) "入力例：`' + code + '`'), (
-                    file, 'hidden input differs from tactic or has incorrect escaping', hidden, tactic)
-            assert hidden.startswith('  Hint (hidden := true) "') and hidden.endswith('"'), (file, hidden)
-            assert hint.startswith(('  Hint "', '  Hint (strict := true) "')) and hint.endswith('"'), (file,hint)
-            assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
-            if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections','CountableSets','UncountableSets','CantorTheorem','NaiveSetTheory','ZFCAxioms','ChoiceAxiom','NaturalConstruction','NumberConstruction','StructureIsomorphisms','BasicExercises','AdvancedExercises'):
-                assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
+        for step_index, (hint, hidden, tactic) in enumerate(groups):
+            if step_index not in sources:
+                hints += 2
+                visible = re.fullmatch(r'  Hint \(strict := true\) "(.+)"', hint)
+                example = re.fullmatch(r'  Hint \(hidden := true\) \(strict := true\) "入力例　`(.+)`"', hidden)
+                assert visible and visible[1].strip() and example, (file, hint, hidden)
+                for text in (hint, hidden):
+                    assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', text), (file, 'numeric interpolation', text)
+                # Undo name interpolation and literal brace escapes from the Hint string.
+                code = re.sub(r"(?<!\\)\{([\w'₀-₉]+)\}", r"\1", example[1])
+                code = code.replace(r'\{', '{').replace(r'\"','"').replace('\\\\','\\')
+                assert code == tactic.strip(), (file, code, tactic)
+            assert 'Nat.rec' not in tactic, file
+            if tactic.startswith('  change '):
+                assert len(tactic.strip()) <= 64, (file, tactic)
+            if name == 'UncountableSets':
+                assert not re.search(r'\b(?:tsum\w*|Summable)\b|∑\'', tactic), (file, tactic)
             assert tactic.startswith('  ') and not tactic.startswith('  Hint'), (file,tactic)
             assert not re.search(r'\b(sorry|admit)\b', tactic), file
             first=tactic.strip().split()[0]
@@ -117,19 +165,19 @@ for name in worlds:
             for name2 in nested:
                 assert name2 in active['Tactic'], (file, name2, 'nested tactic not yet unlocked')
             for lemma in registered['Theorem'].intersection(occurrences(tactic)):
-                if True:
-                    assert lemma in active['Theorem'], (file,lemma)
+                assert lemma in active['Theorem'], (file,lemma)
             for definition in registered['Definition'].intersection(occurrences(tactic)):
                 if first=='unfold':
                     assert definition in active['Definition'], (file,definition)
             for definition in new_names['Definition'].intersection(occurrences(tactic)):
-                if True:
-                    assert definition in active['Definition'], (file, definition, 'new definition not yet unlocked')
+                assert definition in active['Definition'], (file, definition, 'new definition not yet unlocked')
             steps.append(tactic)
-            hints+=2
+
         assert all('·' not in step for step in steps), file
         expected.append('example '+goal+'\n'+'\n'.join(steps))
+        assert '```lean\n' + expected[-1] + '\n```' in section, (file, chapter, 'proof')
     print(f'PASS: {name}: {len(files)} levels, {hints-before} hints')
+assert len(expected) == 996 and len(counts) == 29
 solutions=(root/'Test/ModelSolutions.lean').read_text(encoding='utf-8')
 actual=re.findall(r'^example .+?(?=\n\n|\Z)', solutions, re.S|re.M)
 assert [x.strip() for x in actual]==[x.strip() for x in expected], 'ModelSolutions differs from level proofs'
@@ -336,5 +384,6 @@ assert len(list((root/'Game/Levels/AdvancedExercises').glob('L*.lean'))) == 37
 assert re.findall(r'^import (.+)$', topics29, re.M) == ['Game.Topics.BasicExercises', 'Mathlib.Data.Finset.Dedup', 'Mathlib.Data.Set.Finite.Basic', 'Mathlib.Algebra.Order.Archimedean.Basic']
 assert not re.search(r'^\s*axiom\s+', topics29, re.M)
 assert 'TextII.ternaryInj' in topics29 and 'TextII.schroederBernstein' in topics29
-print(f'PASS: {len(expected)} levels, {hints} hints, registered tactics/theorems/definitions, matching model solutions.')
+print(f'PASS: {len(early_prompts)} distinct displayed strategies in worlds 1–8, no consecutive repeats across {model_steps} model steps, 29 matching chapters.')
+print(f'PASS: {len(expected)} levels, {hints} hints, {papers} paper proofs, {changes} levels using change, registered tactics/theorems/definitions, matching model solutions.')
 print('Lean elaboration and actual game play are NOT checked by this script.')
