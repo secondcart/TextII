@@ -17,11 +17,11 @@ Statement (n : TextII.PosNat) : TextII.posOne ≤ n := by
   Hint (strict := true) "部分型に含まれる正値性を取り出します。途中で使う `0 < ↑{n}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hn := {n}.property`"
   have hn := n.property
-  Hint (strict := true) "正の自然数の順序を通常の自然数の順序に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`change 1 ≤ {n}.val`"
+  Hint "正の自然数の順序を通常の自然数の順序に直します。"
+  Hint (hidden := true) "入力例　`change 1 ≤ {n}.val`"
   change 1 ≤ n.val
-  Hint (strict := true) "0より大きい自然数は1以上です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "0より大きい自然数は1以上です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.noMultiplicativeBijection

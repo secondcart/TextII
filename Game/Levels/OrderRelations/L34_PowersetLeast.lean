@@ -12,17 +12,17 @@ Introduction "
 
 /-- 冪集合の最小元。 -/
 Statement {α : Type*} (X : Set α) : TextII.LeastIn (fun S T : Set α => S ⊆ T) (Set.powerset X) ∅ := by
-  Hint (strict := true) "所属と最小性を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "所属と最小性を分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "空集合は {X} の部分集合です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.empty_subset {X}`"
+  Hint "空集合は {X} の部分集合です。"
+  Hint (hidden := true) "入力例　`exact Set.empty_subset {X}`"
   exact Set.empty_subset X
-  Hint (strict := true) "冪集合の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S hS`"
+  Hint "冪集合の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro S hS`"
   intro S hS
-  Hint (strict := true) "空集合はすべての集合に含まれます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.empty_subset {S}`"
+  Hint "空集合はすべての集合に含まれます。"
+  Hint (hidden := true) "入力例　`exact Set.empty_subset {S}`"
   exact Set.empty_subset S
 
 NewTheorem TextII.powersetGreatest

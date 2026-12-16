@@ -12,14 +12,14 @@ Introduction "
 
 /-- 第一代表元の取り替え。 -/
 Statement (p p' q : TextII.IntPair) (h : TextII.intRel p p') : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q) := by
-  Hint (strict := true) "仮定を交差和にします。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff] at {h}`"
+  Hint "仮定を交差和にします。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff] at {h}`"
   rw [TextII.intRel_iff] at h
-  Hint (strict := true) "分配法則で積の両辺を整理した補題を使い、仮定にある二つの交差和を見つけましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intMul_balance]`"
+  Hint "分配法則で積の両辺を整理した補題を使い、仮定にある二つの交差和を見つけましょう。"
+  Hint (hidden := true) "入力例　`rw [TextII.intMul_balance]`"
   rw [TextII.intMul_balance]
-  Hint (strict := true) "第一因子の交差和が等しいので、片方をもう片方に置き換えると左右が一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{h}]`"
+  Hint "第一因子の交差和が等しいので、片方をもう片方に置き換えると左右が一致します。"
+  Hint (hidden := true) "入力例　`rw [{h}]`"
   rw [h]
 
 NewDefinition TextII.intMulPair

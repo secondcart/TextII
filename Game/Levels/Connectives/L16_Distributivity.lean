@@ -12,46 +12,46 @@ Introduction "
 
 /-- 分配法則。 -/
 Statement (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by
-  Hint (strict := true) "共通の P を両方の候補に付ける向きと、取り出す向きを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "共通の P を両方の候補に付ける向きと、取り出す向きを示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "まず P が真で、Q か R の少なくとも一方も真だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "まず P が真で、Q か R の少なくとも一方も真だと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "両方の候補で使う P を、場合分けする選言から取り出しておきます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hp, hqr⟩`"
+  Hint "両方の候補で使う P を、場合分けする選言から取り出しておきます。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨hp, hqr⟩`"
   rcases h with ⟨hp, hqr⟩
-  Hint (strict := true) "Q が分かる場合と R が分かる場合に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hqr} with hq | hr`"
+  Hint "Q が分かる場合と R が分かる場合に分けます。"
+  Hint (hidden := true) "入力例　`rcases {hqr} with hq | hr`"
   rcases hqr with hq | hr
-  Hint (strict := true) "Q が分かったので、P と Q を組にする左側を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "Q が分かったので、P と Q を組にする左側を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "共通の P の証明と、この場合に得た {hq} を並べれば必要な連言になります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hp}, {hq}⟩`"
+  Hint "共通の P の証明と、この場合に得た {hq} を並べれば必要な連言になります。"
+  Hint (hidden := true) "入力例　`exact ⟨{hp}, {hq}⟩`"
   exact ⟨hp, hq⟩
-  Hint (strict := true) "R が分かる場合には、P と R を組にする右側を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "R が分かる場合には、P と R を組にする右側を選びます。"
+  Hint (hidden := true) "入力例　`right`"
   right
   -- 第6手と共通のヒント（変数名はゴールに合わせて表示）
   exact ⟨hp, hr⟩
-  Hint (strict := true) "逆向きでは、二種類の連言のどちらかが真と仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "逆向きでは、二種類の連言のどちらかが真と仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "どちらの連言から出発するかで、最後の選言の選び方が変わります。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with hpq | hpr`"
+  Hint "どちらの連言から出発するかで、最後の選言の選び方が変わります。"
+  Hint (hidden := true) "入力例　`rcases {h} with hpq | hpr`"
   rcases h with hpq | hpr
-  Hint (strict := true) "左の連言から、共通の P ともう一つの Q を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hpq} with ⟨hp, hq⟩`"
+  Hint "左の連言から、共通の P ともう一つの Q を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hpq} with ⟨hp, hq⟩`"
   rcases hpq with ⟨hp, hq⟩
-  Hint (strict := true) "P をそのまま残し、Q を内側の選言の左に入れます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hp}, Or.inl {hq}⟩`"
+  Hint "P をそのまま残し、Q を内側の選言の左に入れます。"
+  Hint (hidden := true) "入力例　`exact ⟨{hp}, Or.inl {hq}⟩`"
   exact ⟨hp, Or.inl hq⟩
-  Hint (strict := true) "右の連言から取り出すのは P と R です。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hpr} with ⟨hp, hr⟩`"
+  Hint "右の連言から取り出すのは P と R です。"
+  Hint (hidden := true) "入力例　`rcases {hpr} with ⟨hp, hr⟩`"
   rcases hpr with ⟨hp, hr⟩
-  Hint (strict := true) "今度は P を残し、R を内側の選言の右に入れます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hp}, Or.inr {hr}⟩`"
+  Hint "今度は P を残し、R を内側の選言の右に入れます。"
+  Hint (hidden := true) "入力例　`exact ⟨{hp}, Or.inr {hr}⟩`"
   exact ⟨hp, Or.inr hr⟩
 
 NewTheorem Or.inl Or.inr

@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.Maps
 
 World "Maps"
@@ -10,18 +11,20 @@ Introduction "
 
 /-- 空の定義域からの写像は一つ。 -/
 Statement {β : Type*} : ∃! f : Fin 0 → β, True := by
-  Hint (strict := true) "空の型からの写像を証人にし、True の証明を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨fun i => Fin.elim0 i, True.intro, ?_⟩`"
+  Hint "空の型からの写像を証人にし、True の証明を与えます。"
+  Hint (hidden := true) "入力例　`refine ⟨fun i => Fin.elim0 i, True.intro, ?_⟩`"
   refine ⟨fun i => Fin.elim0 i, True.intro, ?_⟩
-  Hint (strict := true) "別の写像 g を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro g hg`"
+  Hint "別の写像 g を取ります。"
+  Hint (hidden := true) "入力例　`intro g hg`"
   intro g hg
-  Hint (strict := true) "写像の等号を入力ごとの等号に変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`funext i`"
+  Hint "写像の等号を入力ごとの等号に変えます。"
+  Hint (hidden := true) "入力例　`funext i`"
   funext i
-  Hint (strict := true) "Fin 0 の元は存在しないため、この仮定から任意の目標が従います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Fin.elim0 {i}`"
+  Hint "Fin 0 の元は存在しないため、この仮定から任意の目標が従います。"
+  Hint (hidden := true) "入力例　`exact Fin.elim0 {i}`"
   exact Fin.elim0 i
+
+NewDefinition Fin.elim0
 
 Conclusion "
 ### 証明を振り返る

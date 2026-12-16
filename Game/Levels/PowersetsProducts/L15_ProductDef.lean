@@ -10,8 +10,8 @@ A : Set α と B : Set β の直積は Set (α × β) 型です。順序対の�
 
 /-- 直積の定義。 -/
 Statement {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) : (a, b) ∈ Set.prod A B ↔ a ∈ A ∧ b ∈ B := by
-  Hint (strict := true) "直積への所属条件は両成分の所属の連言として定義されています。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "直積への所属条件は両成分の所属の連言として定義されています。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition Set.prod

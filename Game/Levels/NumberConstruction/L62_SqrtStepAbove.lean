@@ -29,8 +29,8 @@ Statement (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : 0 < TextII.sqrtStep s ∧ T
   Hint (strict := true) "平方の差は正です。途中で使う `0 < 2 * ({s} ^ 2 - 2) / ({s} + 2) ^ 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hpos : 0 < 2 * ({s} ^ 2 - 2) / ({s} + 2) ^ 2 := div_pos (by linarith) (by positivity)`"
   have hpos : 0 < 2 * (s ^ 2 - 2) / (s + 2) ^ 2 := div_pos (by linarith) (by positivity)
-  Hint (strict := true) "三つの条件をまとめます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hp}, by linarith, by linarith⟩`"
+  Hint "三つの条件をまとめます。"
+  Hint (hidden := true) "入力例　`exact ⟨{hp}, by linarith, by linarith⟩`"
   exact ⟨hp, by linarith, by linarith⟩
 
 NewTheorem TextII.sqrtCutUpper

@@ -14,8 +14,8 @@ Introduction "
 
 /-- 符号の反転は自身が逆写像。 -/
 Statement (n : ℤ) : -(-n) = n := by
-  Hint (strict := true) "符号を二回反転すると元に戻ります。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "符号を二回反転すると元に戻ります。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewTheorem TextII.intMulExercise

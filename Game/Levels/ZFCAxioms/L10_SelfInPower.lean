@@ -17,14 +17,14 @@ Statement {U : Type*} (E : U → U → Prop) (hPower : TextII.PowerAxiom E) (A :
   Hint (strict := true) "冪集合公理から P と所属条件を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hPower} {A} with ⟨P, hP⟩`"
   rcases hPower A with ⟨P, hP⟩
-  Hint (strict := true) "{P} とその所属条件を保持し、残る所属を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{P}, {hP}, ?_⟩`"
+  Hint "{P} とその所属条件を保持し、残る所属を証明します。"
+  Hint (hidden := true) "入力例　`refine ⟨{P}, {hP}, ?_⟩`"
   refine ⟨P, hP, ?_⟩
-  Hint (strict := true) "{A} への冪集合の所属を部分集合の条件に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply ({hP} {A}).mpr`"
+  Hint "{A} への冪集合の所属を部分集合の条件に帰着します。"
+  Hint (hidden := true) "入力例　`apply ({hP} {A}).mpr`"
   apply (hP A).mpr
-  Hint (strict := true) "集合自身は自身の部分集合です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.objectSubsetRefl {E} {A}`"
+  Hint "集合自身は自身の部分集合です。"
+  Hint (hidden := true) "入力例　`exact TextII.objectSubsetRefl {E} {A}`"
   exact TextII.objectSubsetRefl E A
 
 NewDefinition TextII.PowerAxiom

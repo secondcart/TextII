@@ -14,8 +14,8 @@ A* の元は少なくとも一つの段階に所属します。第8回の集合�
 
 /-- すべての段階の和集合。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (a : α) : a ∈ TextII.sbStar f g ↔ ∃ n : ℕ, a ∈ TextII.sbStage f g n := by
-  Hint (strict := true) "和集合への所属の定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_iUnion`"
+  Hint "和集合への所属の定理を使います。"
+  Hint (hidden := true) "入力例　`exact Set.mem_iUnion`"
   exact Set.mem_iUnion
 
 NewDefinition TextII.sbStar

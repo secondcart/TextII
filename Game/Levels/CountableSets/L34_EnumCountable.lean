@@ -14,8 +14,8 @@ Introduction "
 
 /-- 全射による列挙から可算性。 -/
 Statement {α : Type*} (e : ℕ → α) (he : Function.Surjective e) : Countable α := by
-  Hint (strict := true) "最初に現れる番号への単射を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Function.Injective.countable (TextII.firstIndexInj {e} {he})`"
+  Hint "最初に現れる番号への単射を利用します。"
+  Hint (hidden := true) "入力例　`exact Function.Injective.countable (TextII.firstIndexInj {e} {he})`"
   exact Function.Injective.countable (TextII.firstIndexInj e he)
 
 NewTheorem TextII.firstIndexInj

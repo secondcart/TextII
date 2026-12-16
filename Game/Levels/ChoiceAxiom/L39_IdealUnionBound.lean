@@ -14,11 +14,11 @@ Introduction "
 
 /-- 合併は族の各元を含む。 -/
 Statement {R : Type*} [CommRing R] (C : Set (Set R)) (J : Set R) (hJ : J ∈ C) : J ⊆ ⋃₀ C := by
-  Hint (strict := true) "{J} の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a ha`"
+  Hint "{J} の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro a ha`"
   intro a ha
-  Hint (strict := true) "{J} を証人として合併への所属を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{J}, {hJ}, {ha}⟩`"
+  Hint "{J} を証人として合併への所属を示します。"
+  Hint (hidden := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{J}, {hJ}, {ha}⟩`"
   exact Set.mem_sUnion.mpr ⟨J, hJ, ha⟩
 
 NewTheorem TextII.chainUnionProper

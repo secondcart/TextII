@@ -12,14 +12,14 @@ Introduction "
 
 /-- 無制限な内包原理は成立しない。 -/
 Statement {U : Type*} (E : U → U → Prop) : ¬ TextII.Unrestricted E := by
-  Hint (strict := true) "無制限な内包原理を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "無制限な内包原理を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "自己所属しないという条件を選ぶと Russell の対象が存在するはずです。"
   Hint (hidden := true) (strict := true) "入力例　`have hex : ∃ R : {U}, TextII.RussellSpec {E} R := TextII.unrestrictedGivesRussell {E} {h}`"
   have hex : ∃ R : U, TextII.RussellSpec E R := TextII.unrestrictedGivesRussell E h
-  Hint (strict := true) "その存在は先ほど否定しました。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.noRussellObject {E} {hex}`"
+  Hint "その存在は先ほど否定しました。"
+  Hint (hidden := true) "入力例　`exact TextII.noRussellObject {E} {hex}`"
   exact TextII.noRussellObject E hex
 
 NewTheorem TextII.noRussellObject TextII.unrestrictedGivesRussell

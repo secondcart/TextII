@@ -14,14 +14,14 @@ Introduction "
 
 /-- 元の集合の元は後者にも属する。 -/
 Statement {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x y : U) (hy : E y x) : E y (s x) := by
-  Hint (strict := true) "後者の所属条件に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply ({hs} {x} {y}).mpr`"
+  Hint "後者の所属条件に帰着します。"
+  Hint (hidden := true) "入力例　`apply ({hs} {x} {y}).mpr`"
   apply (hs x y).mpr
-  Hint (strict := true) "元の集合に属する場合を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "元の集合に属する場合を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "目標は `{E} {y} {x}` です。仮定を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hy}`"
+  Hint "目標は `{E} {y} {x}` です。仮定を利用します。"
+  Hint (hidden := true) "入力例　`exact {hy}`"
   exact hy
 
 NewTheorem TextII.selfMemSucc

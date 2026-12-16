@@ -10,14 +10,14 @@ leRel a b は自然数 a ≤ b を表します。有限集合上の例を自然�
 
 /-- 自然数の順序：反射性。 -/
 Statement : TextII.RelRefl TextII.leRel := by
-  Hint (strict := true) "反射性の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelRefl`"
+  Hint "反射性の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelRefl`"
   unfold TextII.RelRefl
-  Hint (strict := true) "任意の自然数 a を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a`"
+  Hint "任意の自然数 a を取ります。"
+  Hint (hidden := true) "入力例　`intro a`"
   intro a
-  Hint (strict := true) "不等号の反射律 le_refl {a} を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact le_refl {a}`"
+  Hint "不等号の反射律 le_refl {a} を使います。"
+  Hint (hidden := true) "入力例　`exact le_refl {a}`"
   exact le_refl a
 
 NewDefinition TextII.leRel

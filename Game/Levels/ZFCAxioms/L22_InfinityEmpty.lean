@@ -12,11 +12,11 @@ Introduction "
 
 /-- 無限公理から空集合の存在。 -/
 Statement {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ e : U, TextII.EmptySpec E e := by
-  Hint (strict := true) "帰納的な対象 I と空集合 e、三つの条件を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hInf} with ⟨I, e, he, heI, hStep⟩`"
+  Hint "帰納的な対象 I と空集合 e、三つの条件を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hInf} with ⟨I, e, he, heI, hStep⟩`"
   rcases hInf with ⟨I, e, he, heI, hStep⟩
-  Hint (strict := true) "{e} と元がないという条件を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{e}, {he}⟩`"
+  Hint "{e} と元がないという条件を使います。"
+  Hint (hidden := true) "入力例　`exact ⟨{e}, {he}⟩`"
   exact ⟨e, he⟩
 
 NewDefinition TextII.InfinityAxiom

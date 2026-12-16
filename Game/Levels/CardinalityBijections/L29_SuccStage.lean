@@ -12,17 +12,17 @@ Introduction "
 
 /-- 自然数の例：集合族を帰納法で求める。 -/
 Statement (n : ℕ) : TextII.sbStage Nat.succ Nat.succ n = ({2 * n} : Set ℕ) := by
-  Hint (strict := true) "帰納する変数 {n} をゴールに戻し、「すべての自然数について」という形にします。"
-  Hint (hidden := true) (strict := true) "入力例　`revert {n}`"
+  Hint "帰納する変数 {n} をゴールに戻し、「すべての自然数について」という形にします。"
+  Hint (hidden := true) "入力例　`revert {n}`"
   revert n
-  Hint (strict := true) "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.natInduction`"
+  Hint "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
+  Hint (hidden := true) "入力例　`apply TextII.natInduction`"
   apply TextII.natInduction
-  Hint (strict := true) "最初は添字が 0 の場合です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.succStageZero`"
+  Hint "最初は添字が 0 の場合です。"
+  Hint (hidden := true) "入力例　`exact TextII.succStageZero`"
   exact TextII.succStageZero
-  Hint (strict := true) "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.succStageStep`"
+  Hint "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
+  Hint (hidden := true) "入力例　`exact TextII.succStageStep`"
   exact TextII.succStageStep
 
 NewTheorem TextII.succStageStep

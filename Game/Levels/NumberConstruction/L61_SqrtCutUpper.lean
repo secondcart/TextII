@@ -14,26 +14,26 @@ Introduction "
 
 /-- 有理数の切断：上界の条件。 -/
 Statement (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : ∀ x ∈ TextII.sqrtCut, x ≤ s := by
-  Hint (strict := true) "任意の切断の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "任意の切断の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "所属条件を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.mem_sqrtCut] at {hx}`"
+  Hint "所属条件を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut] at {hx}`"
   rw [TextII.mem_sqrtCut] at hx
-  Hint (strict := true) "二つの場合を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hx} with h | h`"
+  Hint "二つの場合を分けます。"
+  Hint (hidden := true) "入力例　`rcases {hx} with h | h`"
   rcases hx with h | h
-  Hint (strict := true) "非正なら直ちに上界以下です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "非正なら直ちに上界以下です。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "平方が2未満の場合、上界を超えると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`by_contra hn`"
+  Hint "平方が2未満の場合、上界を超えると仮定します。"
+  Hint (hidden := true) "入力例　`by_contra hn`"
   by_contra hn
   Hint (strict := true) "上界を超えるので正です。途中で使う `{s} < {x}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hlt : {s} < {x} := lt_of_not_ge {hn}`"
   have hlt : s < x := lt_of_not_ge hn
-  Hint (strict := true) "平方を比較すると矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`nlinarith [mul_pos (show 0 < {x} - {s} by linarith) (show 0 < {x} + {s} by linarith)]`"
+  Hint "平方を比較すると矛盾です。"
+  Hint (hidden := true) "入力例　`nlinarith [mul_pos (show 0 < {x} - {s} by linarith) (show 0 < {x} + {s} by linarith)]`"
   nlinarith [mul_pos (show 0 < x - s by linarith) (show 0 < x + s by linarith)]
 
 NewTheorem TextII.sqrtCutIsCut

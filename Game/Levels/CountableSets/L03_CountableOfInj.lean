@@ -17,14 +17,14 @@ Statement {α β : Type*} [Countable β] (f : α → β) (hf : Function.Injectiv
   Hint (strict := true) "βから自然数への単射を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases Countable.exists_injective_nat {β} with ⟨g, hg⟩`"
   rcases Countable.exists_injective_nat β with ⟨g, hg⟩
-  Hint (strict := true) "自然数への単射の存在を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (countable_iff_exists_injective {α}).mpr`"
+  Hint "自然数への単射の存在を示します。"
+  Hint (hidden := true) "入力例　`apply (countable_iff_exists_injective {α}).mpr`"
   apply (countable_iff_exists_injective α).mpr
-  Hint (strict := true) "二つの単射を合成します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{g} ∘ {f}, ?_⟩`"
+  Hint "二つの単射を合成します。"
+  Hint (hidden := true) "入力例　`refine ⟨{g} ∘ {f}, ?_⟩`"
   refine ⟨g ∘ f, ?_⟩
-  Hint (strict := true) "第16回の合成の単射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.compInjective {f} {g} {hf} {hg}`"
+  Hint "第16回の合成の単射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.compInjective {f} {g} {hf} {hg}`"
   exact TextII.compInjective f g hf hg
 
 NewTheorem Countable.exists_injective_nat

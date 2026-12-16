@@ -14,17 +14,17 @@ Introduction "
 
 /-- 反例の準備：-1 の像に 1 が属する。 -/
 Statement : (1 : ℝ) ∈ TextII.squareMap '' ({-1} : Set ℝ) := by
-  Hint (strict := true) "証人として -1 を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨-1, ?_, ?_⟩`"
+  Hint "証人として -1 を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨-1, ?_, ?_⟩`"
   refine ⟨-1, ?_, ?_⟩
-  Hint (strict := true) "-1 は -1 だけの一点集合に属します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "-1 は -1 だけの一点集合に属します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint (strict := true) "平方写像の定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change (-1 : ℝ) ^ 2 = 1`"
+  Hint "平方写像の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change (-1 : ℝ) ^ 2 = 1`"
   change (-1 : ℝ) ^ 2 = 1
-  Hint (strict := true) "平方を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "平方を計算します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 Conclusion "

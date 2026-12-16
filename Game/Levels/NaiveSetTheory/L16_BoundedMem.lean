@@ -12,8 +12,8 @@ Introduction "
 
 /-- 限定されたRussellの条件。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R x : U) (hR : TextII.BoundedRussellSpec E A R) : E x R ↔ E x A ∧ ¬ E x x := by
-  Hint (strict := true) "条件を任意の {x} に適用します。右辺には {A} への所属が加わっています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hR} {x}`"
+  Hint "条件を任意の {x} に適用します。右辺には {A} への所属が加わっています。"
+  Hint (hidden := true) "入力例　`exact {hR} {x}`"
   exact hR x
 
 NewDefinition TextII.BoundedRussellSpec

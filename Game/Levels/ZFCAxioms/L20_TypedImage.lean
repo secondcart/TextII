@@ -12,14 +12,14 @@ Introduction "
 
 /-- 通常のLeanでの像の存在。 -/
 Statement {α β : Type*} (A : Set α) (f : α → β) : ∃ B : Set β, ∀ y : β, y ∈ B ↔ ∃ x ∈ A, f x = y := by
-  Hint (strict := true) "像を証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{f} '' {A}, ?_⟩`"
+  Hint "像を証人にします。"
+  Hint (hidden := true) "入力例　`refine ⟨{f} '' {A}, ?_⟩`"
   refine ⟨f '' A, ?_⟩
-  Hint (strict := true) "任意の終域の元について所属を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y`"
+  Hint "任意の終域の元について所属を比較します。"
+  Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint (strict := true) "像の所属条件は定義上同じです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "像の所属条件は定義上同じです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.identityReplacement

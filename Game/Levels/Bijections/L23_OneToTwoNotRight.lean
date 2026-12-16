@@ -12,14 +12,14 @@ Introduction "
 
 /-- 片側逆写像の反例：右の合成は異なる。 -/
 Statement : TextII.oneToTwo ∘ TextII.twoToOne ≠ id := by
-  Hint (strict := true) "右側の合成が恒等写像であると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "右側の合成が恒等写像であると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "入力 true に対する二つの値を比較します。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : false = true := congrArg (fun k : Bool → Bool => k true) {h}`"
   have hbad : false = true := congrArg (fun k : Bool → Bool => k true) h
-  Hint (strict := true) "Bool の異なるコンストラクタの等号は成立しないため矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {hbad}`"
+  Hint "Bool の異なるコンストラクタの等号は成立しないため矛盾します。"
+  Hint (hidden := true) "入力例　`cases {hbad}`"
   cases hbad
 
 Conclusion "

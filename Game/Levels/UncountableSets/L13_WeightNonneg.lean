@@ -13,11 +13,11 @@ Introduction "
 
 /-- 重みの非負性。 -/
 Statement (n : ℕ) : 0 ≤ TextII.weight n := by
-  Hint (strict := true) "重みを係数と公比のべきの積に戻しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.weight`"
+  Hint "重みを係数と公比のべきの積に戻しましょう。"
+  Hint (hidden := true) "入力例　`unfold TextII.weight`"
   unfold TextII.weight
-  Hint (strict := true) "2/3 も 1/3 も正です。正の数を何乗して掛け合わせても非負です。"
-  Hint (hidden := true) (strict := true) "入力例　`positivity`"
+  Hint "2/3 も 1/3 も正です。正の数を何乗して掛け合わせても非負です。"
+  Hint (hidden := true) "入力例　`positivity`"
   positivity
 
 NewTactic «positivity»

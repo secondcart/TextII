@@ -10,8 +10,8 @@ Introduction "
 
 /-- 剰余は四通り。 -/
 Statement (n : ℤ) : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 := by
-  Hint (strict := true) "定数4による整数の剰余について四通りの可能性を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "定数4による整数の剰余について四通りの可能性を確認します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 Conclusion "

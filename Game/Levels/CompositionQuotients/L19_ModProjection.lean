@@ -12,8 +12,8 @@ Introduction "
 
 /-- 合同類への商写像。 -/
 Statement (d n : ℤ) : TextII.qmod d n = Quotient.mk (TextII.modSetoid d) n := by
-  Hint (strict := true) "商写像の定義から従います。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "商写像の定義から従います。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.Mod TextII.qmod

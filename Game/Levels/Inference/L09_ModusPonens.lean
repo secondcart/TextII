@@ -10,11 +10,11 @@ Introduction "
 
 /-- 前件肯定：後ろ向き推論。 -/
 Statement (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  Hint (strict := true) "結論 Q を出力とする含意を探し、その前提を次の目標にしましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {hpq}`"
+  Hint "結論 Q を出力とする含意を探し、その前提を次の目標にしましょう。"
+  Hint (hidden := true) "入力例　`apply {hpq}`"
   apply hpq
-  Hint (strict := true) "残った P は最初の仮定として与えられています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "残った P は最初の仮定として与えられています。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
 
 Conclusion "

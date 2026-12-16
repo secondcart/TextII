@@ -14,20 +14,20 @@ Introduction "
 
 /-- 空でない列の符号は正。 -/
 Statement (b : Bool) (l : List Bool) : 0 < TextII.binaryCode (b :: l) := by
-  Hint (strict := true) "先頭のビットで場合分けします。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {b}`"
+  Hint "先頭のビットで場合分けします。"
+  Hint (hidden := true) "入力例　`cases {b}`"
   cases b
-  Hint (strict := true) "falseの再帰規則を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 0 < 2 * TextII.binaryCode {l} + 1`"
+  Hint "falseの再帰規則を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 0 < 2 * TextII.binaryCode {l} + 1`"
   change 0 < 2 * TextII.binaryCode l + 1
-  Hint (strict := true) "自然数の符号に1を足すので正です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "自然数の符号に1を足すので正です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint (strict := true) "trueの再帰規則を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 0 < 2 * TextII.binaryCode {l} + 2`"
+  Hint "trueの再帰規則を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 0 < 2 * TextII.binaryCode {l} + 2`"
   change 0 < 2 * TextII.binaryCode l + 2
-  Hint (strict := true) "自然数の符号に2を足すので正です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "自然数の符号に2を足すので正です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.binaryCodeExample

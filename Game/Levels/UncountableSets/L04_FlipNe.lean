@@ -15,8 +15,8 @@ Introduction "
 
 /-- 反転した値は元と異なる。 -/
 Statement (b : Bool) : (!b) ≠ b := by
-  Hint (strict := true) "目標は `(!{b}) ≠ {b}` です。目標の最も外側にある記号に対応した操作を考えます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {b} <;> decide`"
+  Hint "目標は `(!{b}) ≠ {b}` です。目標の最も外側にある記号に対応した操作を考えます。"
+  Hint (hidden := true) "入力例　`cases {b} <;> decide`"
   cases b <;> decide
 
 Conclusion "

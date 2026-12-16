@@ -14,20 +14,20 @@ Introduction "
 
 /-- 平方根2に対応するDedekind切断。 -/
 Statement : TextII.IsCut TextII.sqrtCut := by
-  Hint (strict := true) "切断の四条件に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨?_, ?_, ?_, ?_⟩`"
+  Hint "切断の四条件に分けます。"
+  Hint (hidden := true) "入力例　`refine ⟨?_, ?_, ?_, ?_⟩`"
   refine ⟨?_, ?_, ?_, ?_⟩
-  Hint (strict := true) "目標は `TextII.sqrtCut.Nonempty` です。空でないことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sqrtCutNonempty`"
+  Hint "目標は `TextII.sqrtCut.Nonempty` です。空でないことを示します。"
+  Hint (hidden := true) "入力例　`exact TextII.sqrtCutNonempty`"
   exact TextII.sqrtCutNonempty
-  Hint (strict := true) "全体ではないことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sqrtCutProper`"
+  Hint "全体ではないことを示します。"
+  Hint (hidden := true) "入力例　`exact TextII.sqrtCutProper`"
   exact TextII.sqrtCutProper
-  Hint (strict := true) "下方に閉じていることを使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sqrtCutDownward`"
+  Hint "下方に閉じていることを使います。"
+  Hint (hidden := true) "入力例　`exact TextII.sqrtCutDownward`"
   exact TextII.sqrtCutDownward
-  Hint (strict := true) "どの元にもそれより大きい元があり、最大元を持ちません。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sqrtCutLarger`"
+  Hint "どの元にもそれより大きい元があり、最大元を持ちません。"
+  Hint (hidden := true) "入力例　`exact TextII.sqrtCutLarger`"
   exact TextII.sqrtCutLarger
 
 NewTheorem TextII.sqrtCutLarger

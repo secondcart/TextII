@@ -10,8 +10,8 @@ Introduction "
 
 /-- 冪集合の要素数。 -/
 Statement {α : Type*} (A : Finset α) : A.powerset.card = 2 ^ A.card := by
-  Hint (strict := true) "必要な仮定をそろえて使えば、結論が目標と一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Finset.card_powerset {A}`"
+  Hint "必要な仮定をそろえて使えば、結論が目標と一致します。"
+  Hint (hidden := true) "入力例　`exact Finset.card_powerset {A}`"
   exact Finset.card_powerset A
 
 NewTheorem Finset.card_powerset

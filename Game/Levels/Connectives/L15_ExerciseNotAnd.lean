@@ -10,8 +10,8 @@ Introduction "
 
 /-- 連言の否定。 -/
 Statement (n : ℤ) : ¬ (Even n ∧ 3 ∣ n) ↔ (¬ Even n ∨ ¬ (3 ∣ n)) := by
-  Hint (strict := true) "「両方は成り立たない」は少なくとも一つの否定が成り立つことです。連言の否定の法則をこの二条件に使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.deMorganAnd (Even {n}) (3 ∣ {n})`"
+  Hint "「両方は成り立たない」は少なくとも一つの否定が成り立つことです。連言の否定の法則をこの二条件に使います。"
+  Hint (hidden := true) "入力例　`exact TextII.deMorganAnd (Even {n}) (3 ∣ {n})`"
   exact TextII.deMorganAnd (Even n) (3 ∣ n)
 
 Conclusion "

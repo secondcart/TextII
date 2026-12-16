@@ -10,17 +10,17 @@ Introduction "
 
 /-- グラフでは出力がただ一つ存在する。 -/
 Statement {α β : Type*} (f : α → β) (a : α) : ∃! b : β, (a, b) ∈ TextII.graphOf f := by
-  Hint (strict := true) "出力の証人として {f} {a} を選び、存在性と一意性を残します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{f} {a}, ?_, ?_⟩`"
+  Hint "出力の証人として {f} {a} を選び、存在性と一意性を残します。"
+  Hint (hidden := true) "入力例　`refine ⟨{f} {a}, ?_, ?_⟩`"
   refine ⟨f a, ?_, ?_⟩
-  Hint (strict := true) "同じ値の等号です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "同じ値の等号です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint (strict := true) "別の候補 b と所属の証明を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro b hb`"
+  Hint "別の候補 b と所属の証明を取ります。"
+  Hint (hidden := true) "入力例　`intro b hb`"
   intro b hb
-  Hint (strict := true) "目標は `{b} = {f} {a}` です。等号の向きを逆にします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hb}.symm`"
+  Hint "目標は `{b} = {f} {a}` です。等号の向きを逆にします。"
+  Hint (hidden := true) "入力例　`exact {hb}.symm`"
   exact hb.symm
 
 Conclusion "

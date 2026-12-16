@@ -14,14 +14,14 @@ Introduction "
 
 /-- 明示的な規則による選択。 -/
 Statement : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
-  Hint (strict := true) "具体的に各 n を選ぶ関数を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨fun n => n, ?_⟩`"
+  Hint "具体的に各 n を選ぶ関数を与えます。"
+  Hint (hidden := true) "入力例　`refine ⟨fun n => n, ?_⟩`"
   refine ⟨fun n => n, ?_⟩
-  Hint (strict := true) "任意の添字について確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n`"
+  Hint "任意の添字について確認します。"
+  Hint (hidden := true) "入力例　`intro n`"
   intro n
-  Hint (strict := true) "選んだ値は第一の候補 {n} に等しいです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Or.inl rfl`"
+  Hint "選んだ値は第一の候補 {n} に等しいです。"
+  Hint (hidden := true) "入力例　`exact Or.inl rfl`"
   exact Or.inl rfl
 
 NewTheorem TextII.chooseAll TextII.explicitChoice

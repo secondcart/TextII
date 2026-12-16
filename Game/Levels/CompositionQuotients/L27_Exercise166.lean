@@ -12,26 +12,26 @@ Introduction "
 
 /-- 商写像の単射性の特徴付け。 -/
 Statement {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s) ↔ ∀ a b : α, s.r a b → a = b := by
-  Hint (strict := true) "同値関係の両方向を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値関係の両方向を証明します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "商写像の単射性と同値な二元を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hi a b hab`"
+  Hint "商写像の単射性と同値な二元を仮定します。"
+  Hint (hidden := true) "入力例　`intro hi a b hab`"
   intro hi a b hab
-  Hint (strict := true) "単射性を利用して商型の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {hi}`"
+  Hint "単射性を利用して商型の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply {hi}`"
   apply hi
-  Hint (strict := true) "Quotient.sound で同値性を等号へ変換します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Quotient.sound {hab}`"
+  Hint "Quotient.sound で同値性を等号へ変換します。"
+  Hint (hidden := true) "入力例　`exact Quotient.sound {hab}`"
   exact Quotient.sound hab
-  Hint (strict := true) "逆方向の仮定と単射性の証明に必要な二元を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h a b hab`"
+  Hint "逆方向の仮定と単射性の証明に必要な二元を導入します。"
+  Hint (hidden := true) "入力例　`intro h a b hab`"
   intro h a b hab
-  Hint (strict := true) "同値な元は等しいという仮定を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {h} {a} {b}`"
+  Hint "同値な元は等しいという仮定を適用します。"
+  Hint (hidden := true) "入力例　`apply {h} {a} {b}`"
   apply h a b
-  Hint (strict := true) "Quotient.exact で商型の等号から同値性を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Quotient.exact {hab}`"
+  Hint "Quotient.exact で商型の等号から同値性を得ます。"
+  Hint (hidden := true) "入力例　`exact Quotient.exact {hab}`"
   exact Quotient.exact hab
 
 NewTheorem TextII.noMod4To3

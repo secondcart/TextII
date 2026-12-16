@@ -14,8 +14,8 @@ Introduction "
 
 /-- 通常の自然数：後者は0にならない。 -/
 Statement (n : ℕ) : Nat.succ n ≠ 0 := by
-  Hint (strict := true) "教材用モデルに先ほどの定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.succNotZero TextII.natMem 0 Nat.succ TextII.natEmpty TextII.natSuccessor {n}`"
+  Hint "教材用モデルに先ほどの定理を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.succNotZero TextII.natMem 0 Nat.succ TextII.natEmpty TextII.natSuccessor {n}`"
   exact TextII.succNotZero TextII.natMem 0 Nat.succ TextII.natEmpty TextII.natSuccessor n
 
 NewTheorem TextII.succInjectiveOfFoundation

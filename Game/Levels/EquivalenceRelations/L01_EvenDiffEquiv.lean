@@ -10,17 +10,17 @@ Introduction "
 
 /-- 三つの性質から同値関係へ。 -/
 Statement : Equivalence TextII.evenDiff := by
-  Hint (strict := true) "三つの性質に対応するゴールを作ります。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "三つの性質に対応するゴールを作ります。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "前回証明した反射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.evenDiffRefl`"
+  Hint "前回証明した反射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.evenDiffRefl`"
   exact TextII.evenDiffRefl
-  Hint (strict := true) "前回証明した対称性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact fun \{a b} hab => TextII.evenDiffSymm a b hab`"
+  Hint "前回証明した対称性を使います。"
+  Hint (hidden := true) "入力例　`exact fun \{a b} hab => TextII.evenDiffSymm a b hab`"
   exact fun {a b} hab => TextII.evenDiffSymm a b hab
-  Hint (strict := true) "前回証明した推移性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact fun \{a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc`"
+  Hint "前回証明した推移性を使います。"
+  Hint (hidden := true) "入力例　`exact fun \{a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc`"
   exact fun {a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc
 
 NewDefinition Equivalence

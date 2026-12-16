@@ -16,8 +16,8 @@ a を一点集合 {a} に送れば元を失わずに冪集合へ移せます。�
 
 /-- 自分自身は一元集合に属する。 -/
 Statement {α : Type*} (a : α) : a ∈ TextII.cantorSingleton a := by
-  Hint (strict := true) "一元集合への所属は元の等号と同値です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_singleton_iff.mpr rfl`"
+  Hint "一元集合への所属は元の等号と同値です。"
+  Hint (hidden := true) "入力例　`exact Set.mem_singleton_iff.mpr rfl`"
   exact Set.mem_singleton_iff.mpr rfl
 
 NewDefinition TextII.cantorSingleton

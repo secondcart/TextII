@@ -14,14 +14,14 @@ Introduction "
 
 /-- 無限公理：後者について閉じていること。 -/
 Statement {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ I e s : U, TextII.EmptySpec E e ∧ E e I ∧ E s I ∧ TextII.SuccessorSpec E e s := by
-  Hint (strict := true) "帰納的な対象とその条件を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hInf} with ⟨I, e, he, heI, hStep⟩`"
+  Hint "帰納的な対象とその条件を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hInf} with ⟨I, e, he, heI, hStep⟩`"
   rcases hInf with ⟨I, e, he, heI, hStep⟩
-  Hint (strict := true) "空集合 {e} に後者の存在条件を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hStep} {e} {heI} with ⟨s, hsI, hs⟩`"
+  Hint "空集合 {e} に後者の存在条件を適用します。"
+  Hint (hidden := true) "入力例　`rcases {hStep} {e} {heI} with ⟨s, hsI, hs⟩`"
   rcases hStep e heI with ⟨s, hsI, hs⟩
-  Hint (strict := true) "最初の二つの段階と所属条件をまとめます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{I}, {e}, {s}, {he}, {heI}, {hsI}, {hs}⟩`"
+  Hint "最初の二つの段階と所属条件をまとめます。"
+  Hint (hidden := true) "入力例　`exact ⟨{I}, {e}, {s}, {he}, {heI}, {hsI}, {hs}⟩`"
   exact ⟨I, e, s, he, heI, hsI, hs⟩
 
 NewTheorem TextII.infinityGivesEmpty

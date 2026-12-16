@@ -15,14 +15,14 @@ Introduction "
 
 /-- 交互に現れる0と1。 -/
 Statement : TextII.alternatingSeq 0 = false ∧ TextII.alternatingSeq 1 = true := by
-  Hint (strict := true) "二つの成分を確認するため連言を分解します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの成分を確認するため連言を分解します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "0を2で割った余りは0なので false です。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "0を2で割った余りは0なので false です。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
-  Hint (strict := true) "1を2で割った余りは1なので true です。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "1を2で割った余りは1なので true です。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 NewDefinition TextII.alternatingSeq

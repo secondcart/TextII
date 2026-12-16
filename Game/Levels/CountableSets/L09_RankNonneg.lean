@@ -17,23 +17,23 @@ Statement (z : ℤ) : 0 ≤ TextII.intRankZ z := by
   Hint (strict := true) "正か非正かで分けます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hz : 0 < {z}`"
   by_cases hz : 0 < z
-  Hint (strict := true) "番号付けの定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.intRankZ`"
+  Hint "番号付けの定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.intRankZ`"
   unfold TextII.intRankZ
-  Hint (strict := true) "正の場合は2z-1です。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [ite_eq_left {hz}]`"
+  Hint "正の場合は2z-1です。"
+  Hint (hidden := true) "入力例　`rw [ite_eq_left {hz}]`"
   rw [ite_eq_left hz]
-  Hint (strict := true) "正の整数は1以上です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "正の整数は1以上です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint (strict := true) "非正の場合も定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.intRankZ`"
+  Hint "非正の場合も定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.intRankZ`"
   unfold TextII.intRankZ
-  Hint (strict := true) "非正の場合は-2zです。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [ite_eq_right {hz}]`"
+  Hint "非正の場合は-2zです。"
+  Hint (hidden := true) "入力例　`rw [ite_eq_right {hz}]`"
   rw [ite_eq_right hz]
-  Hint (strict := true) "非正の整数の符号を変えると非負です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "非正の整数の符号を変えると非負です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewDefinition TextII.intRankZ

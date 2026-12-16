@@ -12,8 +12,8 @@ intAdd は Quotient.liftOn₂ を使い、intAddRespect を根拠に加法を定
 
 /-- 商型上の加法の計算。 -/
 Statement : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkInt (7, 2) := by
-  Hint (strict := true) "代表元に対する定義通りの計算です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "代表元に対する定義通りの計算です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.intAdd Quotient.liftOn₂

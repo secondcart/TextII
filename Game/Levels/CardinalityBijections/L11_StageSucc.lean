@@ -14,8 +14,8 @@ Aₙ₊₁ は Aₙ に f を適用してから g を適用した像です。
 
 /-- 次の段階の定義。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (n : ℕ) : TextII.sbStage f g (n + 1) = (g ∘ f) '' TextII.sbStage f g n := by
-  Hint (strict := true) "sbStage の後続の場合の定義を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "sbStage の後続の場合の定義を使います。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

@@ -15,14 +15,14 @@ Introduction "
 
 /-- 自然数から実数への単射。 -/
 Statement : Function.Injective (fun n : ℕ => (n : ℝ)) := by
-  Hint (strict := true) "実数に送った値が等しい二つの自然数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b h`"
+  Hint "実数に送った値が等しい二つの自然数を取ります。"
+  Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
-  Hint (strict := true) "無名関数を適用した等号を型変換の等号に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`change ({a} : ℝ) = ({b} : ℝ) at {h}`"
+  Hint "無名関数を適用した等号を型変換の等号に直します。"
+  Hint (hidden := true) "入力例　`change ({a} : ℝ) = ({b} : ℝ) at {h}`"
   change (a : ℝ) = (b : ℝ) at h
-  Hint (strict := true) "実数への型変換を取り除きます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact_mod_cast {h}`"
+  Hint "実数への型変換を取り除きます。"
+  Hint (hidden := true) "入力例　`exact_mod_cast {h}`"
   exact_mod_cast h
 
 Conclusion "

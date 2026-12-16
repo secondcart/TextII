@@ -14,17 +14,17 @@ Introduction "
 
 /-- 全順序からの順序を保つ全単射の逆も順序を保つ。 -/
 Statement {α β : Type*} [LinearOrder α] [PartialOrder β] (e : α ≃ β) (hm : Monotone e) : Monotone e.symm := by
-  Hint (strict := true) "終域の二元の大小関係を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro u v huv`"
+  Hint "終域の二元の大小関係を仮定します。"
+  Hint (hidden := true) "入力例　`intro u v huv`"
   intro u v huv
-  Hint (strict := true) "順序の反映を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.reflectsOrder {e} {e}.injective {hm}`"
+  Hint "順序の反映を使います。"
+  Hint (hidden := true) "入力例　`apply TextII.reflectsOrder {e} {e}.injective {hm}`"
   apply TextII.reflectsOrder e e.injective hm
-  Hint (strict := true) "逆写像との合成を二箇所で書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{e}.apply_symm_apply {u}, {e}.apply_symm_apply {v}]`"
+  Hint "逆写像との合成を二箇所で書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{e}.apply_symm_apply {u}, {e}.apply_symm_apply {v}]`"
   rw [e.apply_symm_apply u, e.apply_symm_apply v]
-  Hint (strict := true) "目標は `{u} ≤ {v}` です。残った不等式は仮定です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {huv}`"
+  Hint "目標は `{u} ≤ {v}` です。残った不等式は仮定です。"
+  Hint (hidden := true) "入力例　`exact {huv}`"
   exact huv
 
 NewTheorem TextII.reflectsOrder

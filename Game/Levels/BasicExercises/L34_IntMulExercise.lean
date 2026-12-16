@@ -14,17 +14,17 @@ Introduction "
 
 /-- 商型上の整数の乗法。 -/
 Statement : TextII.intMul (TextII.mkInt (2, 3)) (TextII.mkInt (4, 1)) = TextII.mkInt (0, 3) := by
-  Hint (strict := true) "代表元上の乗法を計算します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change TextII.mkInt (11, 14) = TextII.mkInt (0, 3)`"
+  Hint "代表元上の乗法を計算します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change TextII.mkInt (11, 14) = TextII.mkInt (0, 3)`"
   change TextII.mkInt (11, 14) = TextII.mkInt (0, 3)
-  Hint (strict := true) "同値類の等号を代表元の関係に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Quotient.sound`"
+  Hint "同値類の等号を代表元の関係に帰着します。"
+  Hint (hidden := true) "入力例　`apply Quotient.sound`"
   apply Quotient.sound
-  Hint (strict := true) "同値関係の定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 11 + 3 = 14 + 0`"
+  Hint "同値関係の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 11 + 3 = 14 + 0`"
   change 11 + 3 = 14 + 0
-  Hint (strict := true) "自然数の計算を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "自然数の計算を確認します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.intAddExercise

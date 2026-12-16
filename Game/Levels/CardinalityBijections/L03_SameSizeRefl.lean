@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.CardinalityBijections
 
 open Set
@@ -14,10 +15,11 @@ Introduction "
 
 /-- 反射性。 -/
 Statement (α : Type*) : TextII.SameSize α α := by
-  Hint (strict := true) "恒等全単射を証人として選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Equiv.refl {α}⟩`"
+  Hint "恒等全単射を証人として選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨Equiv.refl {α}⟩`"
   exact ⟨Equiv.refl α⟩
 
+NewDefinition Equiv.refl
 NewTheorem TextII.sameSizeIffBijective
 
 Conclusion "

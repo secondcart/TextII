@@ -14,14 +14,14 @@ Introduction "
 
 /-- 半開区間から閉区間への単射。 -/
 Statement : Function.Injective TextII.halfToClosed := by
-  Hint (strict := true) "二つの入力と出力の等号を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b hab`"
+  Hint "二つの入力と出力の等号を取ります。"
+  Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "部分型の等号を値の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
+  Hint "部分型の等号を値の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "必要な仮定をそろえて使えば、結論が目標と一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun x : TextII.ClosedInterval => x.val) {hab}`"
+  Hint "必要な仮定をそろえて使えば、結論が目標と一致します。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun x : TextII.ClosedInterval => x.val) {hab}`"
   exact congrArg (fun x : TextII.ClosedInterval => x.val) hab
 
 NewTheorem TextII.succPairSwap

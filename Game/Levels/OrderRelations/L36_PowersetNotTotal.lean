@@ -12,8 +12,8 @@ Introduction "
 
 /-- 冪集合は全順序でない。 -/
 Statement : ¬ (∀ S ∈ Set.powerset TextII.X2, ∀ T ∈ Set.powerset TextII.X2, S ⊆ T ∨ T ⊆ S) := by
-  Hint (strict := true) "冪集合で任意の二元が比較可能だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "冪集合で任意の二元が比較可能だと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "1 は X2 の元です。途中で使う `1 ∈ TextII.X2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 : (1 : ℕ) ∈ TextII.X2 := Or.inl rfl`"
@@ -33,14 +33,14 @@ Statement : ¬ (∀ S ∈ Set.powerset TextII.X2, ∀ T ∈ Set.powerset TextII.
   Hint (strict := true) "第一の場合は 1 が 2 の一点集合に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have he : (1 : ℕ) = 2 := Set.mem_singleton_iff.mp ({hst} (Set.mem_singleton_iff.mpr rfl))`"
   have he : (1 : ℕ) = 2 := Set.mem_singleton_iff.mp (hst (Set.mem_singleton_iff.mpr rfl))
-  Hint (strict := true) "1 と 2 は異なります。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "1 と 2 は異なります。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
   Hint (strict := true) "第二の場合は 2 が 1 の一点集合に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have he : (2 : ℕ) = 1 := Set.mem_singleton_iff.mp ({hts} (Set.mem_singleton_iff.mpr rfl))`"
   have he : (2 : ℕ) = 1 := Set.mem_singleton_iff.mp (hts (Set.mem_singleton_iff.mpr rfl))
-  Hint (strict := true) "こちらも矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "こちらも矛盾します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewDefinition TextII.X2

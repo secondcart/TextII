@@ -10,14 +10,14 @@ Introduction "
 
 /-- 平方写像は単射でない。 -/
 Statement : ¬ Function.Injective TextII.squareMap := by
-  Hint (strict := true) "平方写像が単射だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
+  Hint "平方写像が単射だと仮定します。"
+  Hint (hidden := true) "入力例　`intro hf`"
   intro hf
   Hint (strict := true) "前問の出力の等号を {hf} に渡して入力の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : (1 : ℝ) = -1 := {hf} TextII.squareEqualValues`"
   have hbad : (1 : ℝ) = -1 := hf TextII.squareEqualValues
-  Hint (strict := true) "1 = -1 は矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num at {hbad}`"
+  Hint "1 = -1 は矛盾です。"
+  Hint (hidden := true) "入力例　`norm_num at {hbad}`"
   norm_num at hbad
 
 NewTheorem TextII.squareEqualValues

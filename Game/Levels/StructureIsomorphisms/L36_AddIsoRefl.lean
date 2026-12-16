@@ -14,8 +14,8 @@ Introduction "
 
 /-- 加法同型関係の反射性。 -/
 Statement (α : Type*) [Add α] : TextII.AddIsoExists α α := by
-  Hint (strict := true) "目標は `TextII.AddIsoExists {α} {α}` です。恒等写像は加法同型です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨AddEquiv.refl {α}⟩`"
+  Hint "目標は `TextII.AddIsoExists {α} {α}` です。恒等写像は加法同型です。"
+  Hint (hidden := true) "入力例　`exact ⟨AddEquiv.refl {α}⟩`"
   exact ⟨AddEquiv.refl α⟩
 
 NewDefinition TextII.AddIsoExists

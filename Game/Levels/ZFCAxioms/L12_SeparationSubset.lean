@@ -15,14 +15,14 @@ Statement {U : Type*} (E : U → U → Prop) (P : U → Prop) (A : U) (hSep : Te
   Hint (strict := true) "分出の仮定から B と所属条件を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hSep} {A} with ⟨B, hB⟩`"
   rcases hSep A with ⟨B, hB⟩
-  Hint (strict := true) "{B} の所属条件を保持し、部分集合であることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{B}, ?_, {hB}⟩`"
+  Hint "{B} の所属条件を保持し、部分集合であることを示します。"
+  Hint (hidden := true) "入力例　`refine ⟨{B}, ?_, {hB}⟩`"
   refine ⟨B, ?_, hB⟩
-  Hint (strict := true) "{B} の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "{B} の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "連言の第一成分が {A} への所属です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (({hB} {x}).mp {hx}).1`"
+  Hint "連言の第一成分が {A} への所属です。"
+  Hint (hidden := true) "入力例　`exact (({hB} {x}).mp {hx}).1`"
   exact ((hB x).mp hx).1
 
 NewDefinition TextII.SeparationFor

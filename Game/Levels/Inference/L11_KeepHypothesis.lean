@@ -13,14 +13,14 @@ Statement (P Q : Prop) (hp : P) (hpq : P → Q) : P ∧ Q := by
   Hint (strict := true) "最後に P も必要です。P の仮定を残して、そこから得た Q に別の名前を付けます。"
   Hint (hidden := true) (strict := true) "入力例　`have hq : {Q} := {hpq} {hp}`"
   have hq : Q := hpq hp
-  Hint (strict := true) "必要な情報が二つそろったので、結論を P と Q に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "必要な情報が二つそろったので、結論を P と Q に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "左には残しておいた元の P を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "左には残しておいた元の P を使います。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
-  Hint (strict := true) "右には途中で名前を付けた Q を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hq}`"
+  Hint "右には途中で名前を付けた Q を使います。"
+  Hint (hidden := true) "入力例　`exact {hq}`"
   exact hq
 
 Conclusion "

@@ -12,11 +12,11 @@ Introduction "
 
 /-- 共通部分への所属。 -/
 Statement {α : Type*} (A B : Set α) (x : α) (ha : x ∈ A) (hb : x ∈ B) : x ∈ A ∩ B := by
-  Hint (strict := true) "共通部分に入るための二条件を「かつ」で書き下しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`change {x} ∈ {A} ∧ {x} ∈ {B}`"
+  Hint "共通部分に入るための二条件を「かつ」で書き下しましょう。"
+  Hint (hidden := true) "入力例　`change {x} ∈ {A} ∧ {x} ∈ {B}`"
   change x ∈ A ∧ x ∈ B
-  Hint (strict := true) "A に入る証明と B に入る証明を、この順に一組にすれば両方を満たせます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{ha}, {hb}⟩`"
+  Hint "A に入る証明と B に入る証明を、この順に一組にすれば両方を満たせます。"
+  Hint (hidden := true) "入力例　`exact ⟨{ha}, {hb}⟩`"
   exact ⟨ha, hb⟩
 
 Conclusion "

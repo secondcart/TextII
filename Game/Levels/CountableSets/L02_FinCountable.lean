@@ -14,20 +14,20 @@ Introduction "
 
 /-- 有限型も可算である。 -/
 Statement : Countable (Fin 3) := by
-  Hint (strict := true) "自然数への単射を構成する目標に変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (countable_iff_exists_injective (Fin 3)).mpr`"
+  Hint "自然数への単射を構成する目標に変えます。"
+  Hint (hidden := true) "入力例　`apply (countable_iff_exists_injective (Fin 3)).mpr`"
   apply (countable_iff_exists_injective (Fin 3)).mpr
-  Hint (strict := true) "番号の値を自然数として取り出す写像を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨fun i : Fin 3 => i.val, ?_⟩`"
+  Hint "番号の値を自然数として取り出す写像を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨fun i : Fin 3 => i.val, ?_⟩`"
   refine ⟨fun i : Fin 3 => i.val, ?_⟩
-  Hint (strict := true) "二つの値が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b hab`"
+  Hint "二つの値が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "有限型の元の等号を値の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Fin.ext`"
+  Hint "有限型の元の等号を値の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply Fin.ext`"
   apply Fin.ext
-  Hint (strict := true) "目標は `↑{a} = ↑{b}` です。仮定がまさに値の等号です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hab}`"
+  Hint "目標は `↑{a} = ↑{b}` です。仮定がまさに値の等号です。"
+  Hint (hidden := true) "入力例　`exact {hab}`"
   exact hab
 
 Conclusion "

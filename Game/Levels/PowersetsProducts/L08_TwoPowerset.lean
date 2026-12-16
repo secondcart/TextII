@@ -10,8 +10,8 @@ TextII.two は自然数 1 と 2 からなる Finset です。空集合、二つ�
 
 /-- 二つの元を持つ集合の冪集合。 -/
 Statement : TextII.two.powerset = ({∅, {1}, {2}, {1, 2}} : Finset (Finset ℕ)) := by
-  Hint (strict := true) "具体的な有限集合どうしの等号です。全ての部分集合が一致することを計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "具体的な有限集合どうしの等号です。全ての部分集合が一致することを計算します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 NewDefinition TextII.two Finset.powerset

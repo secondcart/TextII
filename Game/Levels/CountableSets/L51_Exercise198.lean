@@ -14,8 +14,8 @@ Introduction "
 
 /-- 可算無限性。 -/
 Statement : TextII.CountablyInfinite (ℕ × Fin 3) := by
-  Hint (strict := true) "単射性と全射性をまとめ、逆向きの全単射を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨(Equiv.ofBijective TextII.block3 ⟨TextII.block3Inj, TextII.block3Surj⟩).symm⟩`"
+  Hint "単射性と全射性をまとめ、逆向きの全単射を選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨(Equiv.ofBijective TextII.block3 ⟨TextII.block3Inj, TextII.block3Surj⟩).symm⟩`"
   exact ⟨(Equiv.ofBijective TextII.block3 ⟨TextII.block3Inj, TextII.block3Surj⟩).symm⟩
 
 NewTheorem TextII.block3Surj

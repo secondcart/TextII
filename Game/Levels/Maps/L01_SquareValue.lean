@@ -10,11 +10,11 @@ Introduction "
 
 /-- 平方写像の値。 -/
 Statement : TextII.squareMap 3 = 9 := by
-  Hint (strict := true) "平方写像の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.squareMap`"
+  Hint "平方写像の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.squareMap`"
   unfold TextII.squareMap
-  Hint (strict := true) "3の二乗を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "3の二乗を計算します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.squareMap

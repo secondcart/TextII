@@ -14,20 +14,20 @@ Introduction "
 
 /-- 共通列挙規則の全射性。 -/
 Statement : Function.Surjective (fun p : TextII.PosNat × ℕ => TextII.commonEnumeration p.1 p.2) := by
-  Hint (strict := true) "任意の有理数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro r`"
+  Hint "任意の有理数を取ります。"
+  Hint (hidden := true) "入力例　`intro r`"
   intro r
-  Hint (strict := true) "分母と分子の番号を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨(⟨{r}.den, {r}.den_pos⟩, TextII.intEquiv {r}.num), ?_⟩`"
+  Hint "分母と分子の番号を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨(⟨{r}.den, {r}.den_pos⟩, TextII.intEquiv {r}.num), ?_⟩`"
   refine ⟨(⟨r.den, r.den_pos⟩, TextII.intEquiv r.num), ?_⟩
-  Hint (strict := true) "共通列挙規則を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.commonEnumeration]`"
+  Hint "共通列挙規則を展開します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.commonEnumeration]`"
   simp only [TextII.commonEnumeration]
-  Hint (strict := true) "整数の番号付けの逆写像によって分子を復元します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intEquiv.symm_apply_apply]`"
+  Hint "整数の番号付けの逆写像によって分子を復元します。"
+  Hint (hidden := true) "入力例　`rw [TextII.intEquiv.symm_apply_apply]`"
   rw [TextII.intEquiv.symm_apply_apply]
-  Hint (strict := true) "目標は `↑{r}.num / ↑{r}.den = {r}` です。元の有理数になります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Rat.num_div_den {r}`"
+  Hint "目標は `↑{r}.num / ↑{r}.den = {r}` です。元の有理数になります。"
+  Hint (hidden := true) "入力例　`exact Rat.num_div_den {r}`"
   exact Rat.num_div_den r
 
 NewDefinition TextII.commonEnumeration

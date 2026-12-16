@@ -12,8 +12,8 @@ Introduction "
 
 /-- 整列順序の最小元による選択：証人の性質。 -/
 Statement {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) (i : ι) : TextII.leastChoice r hw A hA i ∈ A i ∧ ∀ x ∈ A i, r (TextII.leastChoice r hw A hA i) x := by
-  Hint (strict := true) "最小元の存在命題から選んだ証人の所属と最小性を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Classical.choose_spec ({hw} ({A} {i}) ({hA} {i}))`"
+  Hint "最小元の存在命題から選んだ証人の所属と最小性を取り出します。"
+  Hint (hidden := true) "入力例　`exact Classical.choose_spec ({hw} ({A} {i}) ({hA} {i}))`"
   exact Classical.choose_spec (hw (A i) (hA i))
 
 NewDefinition TextII.leastChoice

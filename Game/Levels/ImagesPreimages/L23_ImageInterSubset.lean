@@ -14,20 +14,20 @@ Introduction "
 
 /-- 像と共通部分：常に成立する包含。 -/
 Statement {α β : Type*} (f : α → β) (S T : Set α) : f '' (S ∩ T) ⊆ f '' S ∩ f '' T := by
-  Hint (strict := true) "左辺の任意の元 y と所属の仮定を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y hy`"
+  Hint "左辺の任意の元 y と所属の仮定を取ります。"
+  Hint (hidden := true) "入力例　`intro y hy`"
   intro y hy
-  Hint (strict := true) "出力 {y} を与える共通部分の入力 x を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hy} with ⟨x, hx, heq⟩`"
+  Hint "出力 {y} を与える共通部分の入力 x を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hy} with ⟨x, hx, heq⟩`"
   rcases hy with ⟨x, hx, heq⟩
-  Hint (strict := true) "{S} の像と {T} の像への所属を別々に示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "{S} の像と {T} の像への所属を別々に示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{x} は {S} に属するので同じ証人が使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{x}, {hx}.1, {heq}⟩`"
+  Hint "{x} は {S} に属するので同じ証人が使えます。"
+  Hint (hidden := true) "入力例　`exact ⟨{x}, {hx}.1, {heq}⟩`"
   exact ⟨x, hx.1, heq⟩
-  Hint (strict := true) "{x} は {T} にも属するので同じ証人が使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{x}, {hx}.2, {heq}⟩`"
+  Hint "{x} は {T} にも属するので同じ証人が使えます。"
+  Hint (hidden := true) "入力例　`exact ⟨{x}, {hx}.2, {heq}⟩`"
   exact ⟨x, hx.2, heq⟩
 
 Conclusion "

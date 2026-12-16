@@ -17,14 +17,14 @@ Statement (m : TextII.ClosedInterval) (hm : 0 < m.val) : m.val / 2 ∈ Set.Icc (
   Hint (strict := true) "部分型の元が閉区間に属する証明を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hbound : (0 : ℝ) ≤ {m}.val ∧ {m}.val ≤ 1 := {m}.property`"
   have hbound : (0 : ℝ) ≤ m.val ∧ m.val ≤ 1 := m.property
-  Hint (strict := true) "二つの不等式に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの不等式に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "半分は非負です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith [{hm}]`"
+  Hint "半分は非負です。"
+  Hint (hidden := true) "入力例　`linarith [{hm}]`"
   linarith [hm]
-  Hint (strict := true) "半分は1以下です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith [{hbound}.2]`"
+  Hint "半分は1以下です。"
+  Hint (hidden := true) "入力例　`linarith [{hbound}.2]`"
   linarith [hbound.2]
 
 NewTheorem TextII.positiveIntervalNoLeast

@@ -14,14 +14,14 @@ Introduction "
 
 /-- 符号反転は加法を保つ。 -/
 Statement : TextII.PreservesAdd TextII.negEquiv := by
-  Hint (strict := true) "二つの整数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro m n`"
+  Hint "二つの整数を取ります。"
+  Hint (hidden := true) "入力例　`intro m n`"
   intro m n
-  Hint (strict := true) "符号反転の定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change -({m} + {n}) = -{m} + -{n}`"
+  Hint "符号反転の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change -({m} + {n}) = -{m} + -{n}`"
   change -(m + n) = -m + -n
-  Hint (strict := true) "整数の演算の性質を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "整数の演算の性質を使います。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewTheorem TextII.negEquivBijective

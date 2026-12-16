@@ -17,8 +17,8 @@ Statement (α : Type*) [Countable α] : Countable (Finset α) := by
   Hint (strict := true) "有限列の可算性を型クラスとして利用します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Countable (List {α}) := TextII.reviewListCountable {α}`"
   letI : Countable (List α) := TextII.reviewListCountable α
-  Hint (strict := true) "可算型からの全射によって終域の可算性を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.listToFiniteSetSurj {α}).countable`"
+  Hint "可算型からの全射によって終域の可算性を得ます。"
+  Hint (hidden := true) "入力例　`exact (TextII.listToFiniteSetSurj {α}).countable`"
   exact (TextII.listToFiniteSetSurj α).countable
 
 NewTheorem TextII.reviewListCountable

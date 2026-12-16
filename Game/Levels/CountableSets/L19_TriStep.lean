@@ -14,17 +14,17 @@ Introduction "
 
 /-- 三角数の公式：帰納段階。 -/
 Statement (n : ℕ) (ih : 2 * TextII.tri n = n * (n + 1)) : 2 * TextII.tri (n + 1) = (n + 1) * (n + 1 + 1) := by
-  Hint (strict := true) "三角数の再帰定義を一段だけ展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.tri]`"
+  Hint "三角数の再帰定義を一段だけ展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.tri]`"
   rw [TextII.tri]
   Hint (strict := true) "分配法則で帰納法の仮定が現れる形にします。"
   Hint (hidden := true) (strict := true) "入力例　`have h : 2 * (TextII.tri {n} + ({n} + 1)) = 2 * TextII.tri {n} + 2 * ({n} + 1) := by ring`"
   have h : 2 * (TextII.tri n + (n + 1)) = 2 * TextII.tri n + 2 * (n + 1) := by ring
-  Hint (strict := true) "帰納法の仮定を用います。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{h}, {ih}]`"
+  Hint "帰納法の仮定を用います。"
+  Hint (hidden := true) "入力例　`rw [{h}, {ih}]`"
   rw [h, ih]
-  Hint (strict := true) "残りは多項式の等式です。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "残りは多項式の等式です。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 Conclusion "

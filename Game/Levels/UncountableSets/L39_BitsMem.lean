@@ -15,8 +15,8 @@ Introduction "
 
 /-- 1の位置を部分集合にする。 -/
 Statement (s : TextII.BitSeq) (n : ℕ) : n ∈ TextII.bitsToSet s ↔ s n = true := by
-  Hint (strict := true) "bitsToSet の定義を読むだけで同値が成立します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "bitsToSet の定義を読むだけで同値が成立します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.bitsToSet

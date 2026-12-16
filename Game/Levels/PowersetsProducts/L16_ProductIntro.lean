@@ -12,14 +12,14 @@ Introduction "
 
 /-- 直積への所属を証明する。 -/
 Statement {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) (ha : a ∈ A) (hb : b ∈ B) : (a, b) ∈ Set.prod A B := by
-  Hint (strict := true) "両成分の所属をそれぞれ示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "両成分の所属をそれぞれ示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "第一成分の所属は仮定 {ha} です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {ha}`"
+  Hint "第一成分の所属は仮定 {ha} です。"
+  Hint (hidden := true) "入力例　`exact {ha}`"
   exact ha
-  Hint (strict := true) "第二成分の所属は仮定 {hb} です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hb}`"
+  Hint "第二成分の所属は仮定 {hb} です。"
+  Hint (hidden := true) "入力例　`exact {hb}`"
   exact hb
 
 Conclusion "

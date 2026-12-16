@@ -17,17 +17,17 @@ Statement {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a b :
   Hint (strict := true) "対の公理から対象 C と所属条件を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hPair} {a} {b} with ⟨C, hC⟩`"
   rcases hPair a b with ⟨C, hC⟩
-  Hint (strict := true) "{C} を証人として選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{C}, ?_⟩`"
+  Hint "{C} を証人として選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{C}, ?_⟩`"
   refine ⟨C, ?_⟩
-  Hint (strict := true) "二つの所属を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの所属を証明します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{a} は左側の等号を満たします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ({hC} {a}).mpr (Or.inl rfl)`"
+  Hint "{a} は左側の等号を満たします。"
+  Hint (hidden := true) "入力例　`exact ({hC} {a}).mpr (Or.inl rfl)`"
   exact (hC a).mpr (Or.inl rfl)
-  Hint (strict := true) "{b} は右側の等号を満たします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ({hC} {b}).mpr (Or.inr rfl)`"
+  Hint "{b} は右側の等号を満たします。"
+  Hint (hidden := true) "入力例　`exact ({hC} {b}).mpr (Or.inr rfl)`"
   exact (hC b).mpr (Or.inr rfl)
 
 NewDefinition TextII.PairAxiom

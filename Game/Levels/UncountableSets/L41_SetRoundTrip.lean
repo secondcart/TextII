@@ -15,14 +15,14 @@ Introduction "
 
 /-- 集合を列に変換して復元する。 -/
 Statement (S : Set ℕ) : TextII.bitsToSet (TextII.setToBits S) = S := by
-  Hint (strict := true) "集合の外延性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の外延性を使います。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "任意の自然数の所属を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n`"
+  Hint "任意の自然数の所属を比較します。"
+  Hint (hidden := true) "入力例　`intro n`"
   intro n
-  Hint (strict := true) "所属を判定した真偽値が true であることと所属そのものは同値です。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.bitsToSet, TextII.setToBits]`"
+  Hint "所属を判定した真偽値が true であることと所属そのものは同値です。"
+  Hint (hidden := true) "入力例　`simp [TextII.bitsToSet, TextII.setToBits]`"
   simp [TextII.bitsToSet, TextII.setToBits]
 
 NewTheorem TextII.setRoundTrip

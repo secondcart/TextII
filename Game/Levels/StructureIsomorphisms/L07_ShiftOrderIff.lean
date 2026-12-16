@@ -14,11 +14,11 @@ Introduction "
 
 /-- 順序の保存と反映。 -/
 Statement (x y : ℤ) : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y := by
-  Hint (strict := true) "順序同型には両方向の含意が必要です。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change {x} + 1 ≤ {y} + 1 ↔ {x} ≤ {y}`"
+  Hint "順序同型には両方向の含意が必要です。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change {x} + 1 ≤ {y} + 1 ↔ {x} ≤ {y}`"
   change x + 1 ≤ y + 1 ↔ x ≤ y
-  Hint (strict := true) "整数の順序を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "整数の順序を利用します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.shiftMonotone

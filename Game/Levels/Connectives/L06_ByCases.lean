@@ -13,17 +13,17 @@ Statement (P : Prop) : P ∨ ¬ P := by
   Hint (strict := true) "P が成り立つ場合と成り立たない場合に分けると、どちらにも結論の候補があります。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hp : {P}`"
   by_cases hp : P
-  Hint (strict := true) "P が成り立つ場合なので、選言の左側を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "P が成り立つ場合なので、選言の左側を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "この場合に得た P の証明をそのまま使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "この場合に得た P の証明をそのまま使えます。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
-  Hint (strict := true) "P が成り立たない場合は、右側の否定を選びましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "P が成り立たない場合は、右側の否定を選びましょう。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "場合分けで得た仮定自体が、P の否定になっています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "場合分けで得た仮定自体が、P の否定になっています。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
 
 NewTactic by_cases

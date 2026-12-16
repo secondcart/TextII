@@ -10,8 +10,8 @@ squareToNonneg の終域 NonnegReal は非負性の証明を持つ部分型で�
 
 /-- 終域を非負実数に変更する。 -/
 Statement (x : ℝ) : (TextII.squareToNonneg x).val = TextII.squareMap x := by
-  Hint (strict := true) "部分型の値を取り出すと同じ平方です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "部分型の値を取り出すと同じ平方です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.squareRange

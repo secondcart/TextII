@@ -10,11 +10,11 @@ a は自分の同値類に入るでしょうか。所属条件を関係に戻す
 
 /-- 代表元自身は同値類に属する。 -/
 Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a : α) : a ∈ TextII.eqClass R a := by
-  Hint (strict := true) "同値類への所属を関係に翻訳します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.mem_eqClass]`"
+  Hint "同値類への所属を関係に翻訳します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.mem_eqClass]`"
   simp only [TextII.mem_eqClass]
-  Hint (strict := true) "{h} の反射性を {a} に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}.refl {a}`"
+  Hint "{h} の反射性を {a} に適用します。"
+  Hint (hidden := true) "入力例　`exact {h}.refl {a}`"
   exact h.refl a
 
 NewTheorem TextII.mem_eqClass

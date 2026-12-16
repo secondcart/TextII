@@ -6,6 +6,8 @@ import re
 import subprocess
 import tempfile
 
+from hint_paths import parse_steps
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / '.lake/gamedata'
 HEADER = '''
@@ -16,15 +18,25 @@ set_option linter.all false
 set_option maxHeartbeats 3000000
 
 open Lean Meta Elab Tactic GameServer in
-elab "checkTextIIHint" world:str idx:num step:num expected:str : tactic => withMainContext do
+elab "checkTextIIHint" world:str idx:num step:num extra:num expected:str : tactic => withMainContext do
   let some lv ← getLevel? ⟨`MyGame, world.getString.toName, idx.getNat⟩
     | throwError "level not found"
-  let hs ← findHints (← getMainGoal) lv
+  let goal ← getMainGoal
+  let hs ← findHints goal lv
   let prompt := hs.filter (!·.hidden)
   let code := (hs.filter (·.hidden)).map (·.text)
   let need := "入力例　`" ++ expected.getString ++ "`"
   unless prompt.size == 1 && prompt.all (fun h => !h.text.trimAscii.isEmpty) && code == #[need] do
     throwError "Hint mismatch at {world.getString} {idx.getNat}, step {step.getNat}: expected one visible hint and {need}, got {repr (hs.map (·.text))}"
+
+  -- Probe the same goal with an unrelated local fact, without changing the proof.
+  if extra.getNat == 1 then
+    let fact ← mkEq (mkNatLit 37) (mkNatLit 37)
+    withLocalDeclD `extraStep fact fun _ => do
+      let probe ← mkFreshExprMVar (← goal.getType)
+      let more ← findHints probe.mvarId! lv
+      unless more.map (·.text) == hs.map (·.text) do
+        throwError "Different hints with an extra fact at {world.getString} {idx.getNat}, step {step.getNat}: {repr (more.map (·.text))}"
 
 open Set
 open scoped Topology BigOperators
@@ -38,8 +50,23 @@ def main():
     edges = set(re.findall(r'^Dependency (\w+) → (\w+)$', root_text, re.M))
     assert set(map(tuple, game['worlds']['edges'])) == edges, 'Unexpected automatic world dependency'
     assert game['tile']['languages'] == ['ja'], 'Language mismatch'
+    # Cross-check the new glossary against the entries GameServer actually exports.
+    glossary = (ROOT / 'Game/Doc/CoreObjects.lean').read_text(encoding='utf-8')
+    entries = re.findall(r'^(Definition|Theorem)Doc (\S+)', glossary, re.M)
+    assert entries
+    for kind, item in entries:
+        name = item.strip('«»')
+        path = DATA / f'doc__{kind.lower()}__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        assert doc['name'] == name and doc['content'].strip() and doc['introducedIn'], path
     chunks = [HEADER]
-    levels = steps = 0
+    # Keep a useful intermediate result in context for the entire proof.
+    saved = {
+        ('CardinalityBijections', 26): 'TextII.sbInjective f g hf',
+        ('UncountableSets', 31): 'TextII.ternaryInj',
+        ('CantorTheorem', 13): 'TextII.cantorSizeLE α',
+    }
+    levels = steps = flexible = detours = with_saved = 0
     for world in re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M):
         files = sorted((ROOT / 'Game/Levels' / world).glob('L*.lean'))
         assert len(files) == game['worldSize'][world]
@@ -53,22 +80,42 @@ def main():
                 assert data['lemmas'] == data['theorems'], file
             sig, solution = src.split('\nStatement ', 1)[1].split(' := by\n', 1)
             lines = solution.split('\n\n', 1)[0].splitlines()
-            proof = [s.strip() for s in lines if not s.startswith(('  Hint ', '  -- '))]
-            chunks.append(f'\n-- {world} {index}\nexample {sig} := by')
-            if 'open scoped Classical\n' in src:
-                chunks.append('  classical')
-            for step, tactic in enumerate(proof, 1):
-                expected = json.dumps(tactic, ensure_ascii=False)
-                chunks.append(f'  checkTextIIHint "{world}" {index} {step} {expected}')
-                chunks.append('  ' + tactic)
+            groups, sources, branches = parse_steps(lines, file)
+            proof = [row[2].strip() for row in groups]
+            extras = ['(strict := true)' not in groups[sources.get(i, i)][0] for i in range(len(groups))]
+
+            def replay(tactics, check_from=0, model=False):
+                chunks.append(f'\n-- {world} {index}\nexample {sig} := by')
+                if 'open scoped Classical\n' in src:
+                    chunks.append('  classical')
+                for i, tactic in enumerate(tactics):
+                    if i >= check_from:
+                        expected = json.dumps(tactic, ensure_ascii=False)
+                        extra = int(model and extras[i])
+                        chunks.append(f'  checkTextIIHint "{world}" {index} {i+1} {extra} {expected}')
+                    chunks.append('  ' + tactic)
+
+            replay(proof, model=True)
+            flexible += sum(extras)
+            for branch in branches:
+                # Use a different learner name to test interpolation in the input example.
+                alt = proof[:branch.step] + branch.tactics('studentResult') + proof[branch.step+1:]
+                replay(alt, check_from=branch.step+1)
+                detours += 1
+            if (world, index) in saved:
+                replay(['have savedStep := ' + saved[world, index]] + proof, check_from=1)
+                with_saved += 1
             levels += 1
             steps += len(proof)
     assert levels == game['tile']['levels'] == len(list(DATA.glob('level__*.json')))
+    assert detours >= 4 and with_saved == len(saved)
     with tempfile.TemporaryDirectory(dir=ROOT / '.lake') as folder:
         target = Path(folder) / 'CheckHints.lean'
         target.write_text('\n'.join(chunks) + '\n', encoding='utf-8')
         subprocess.run(['lake', 'env', 'lean', str(target)], cwd=ROOT, check=True)
+    print(f'PASS: {len(entries)} glossary items with descriptions and introductions.')
     print(f'PASS: {levels} levels, {steps} model steps with one strategy and one matching hidden input.')
+    print(f'PASS: {flexible} extra-fact probes, {detours} renamed detours, {with_saved} saved results.')
 
 
 if __name__ == '__main__':

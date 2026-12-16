@@ -14,8 +14,8 @@ Introduction "
 
 /-- 可算性の定義。 -/
 Statement (α : Type*) : Countable α ↔ ∃ f : α → ℕ, Function.Injective f := by
-  Hint (strict := true) "可算性を自然数への単射の存在に読み替える定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact countable_iff_exists_injective {α}`"
+  Hint "可算性を自然数への単射の存在に読み替える定理を適用します。"
+  Hint (hidden := true) "入力例　`exact countable_iff_exists_injective {α}`"
   exact countable_iff_exists_injective α
 
 NewDefinition Countable

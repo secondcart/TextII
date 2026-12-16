@@ -12,14 +12,14 @@ Introduction "
 
 /-- 補充：非負実数上の平方は全単射。 -/
 Statement : Function.Bijective TextII.squareOnNonneg := by
-  Hint (strict := true) "単射性と全射性に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "単射性と全射性に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "既に証明した単射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.squareOnNonnegInjective`"
+  Hint "既に証明した単射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.squareOnNonnegInjective`"
   exact TextII.squareOnNonnegInjective
-  Hint (strict := true) "既に証明した全射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.squareOnNonnegSurjective`"
+  Hint "既に証明した全射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.squareOnNonnegSurjective`"
   exact TextII.squareOnNonnegSurjective
 
 NewTheorem TextII.squareOnNonnegInjective TextII.squareOnNonnegSurjective

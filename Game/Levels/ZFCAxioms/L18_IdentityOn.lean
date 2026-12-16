@@ -14,11 +14,11 @@ Introduction "
 
 /-- 置換の準備：各入力で一意に定まる。 -/
 Statement {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y : U, y = x := by
-  Hint (strict := true) "{A} の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "{A} の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "各入力について恒等対応の一意存在が成立します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.identityUnique {x}`"
+  Hint "各入力について恒等対応の一意存在が成立します。"
+  Hint (hidden := true) "入力例　`exact TextII.identityUnique {x}`"
   exact TextII.identityUnique x
 
 NewTheorem TextII.identityUnique

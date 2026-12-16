@@ -10,17 +10,17 @@ RelTrans R は R a b と R b c から R a c を導けることです。等号の
 
 /-- 等号の推移性。 -/
 Statement {α : Type*} : TextII.RelTrans (fun a b : α => a = b) := by
-  Hint (strict := true) "推移性の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelTrans`"
+  Hint "推移性の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelTrans`"
   unfold TextII.RelTrans
-  Hint (strict := true) "三つの対象と二つの等号を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b c hab hbc`"
+  Hint "三つの対象と二つの等号を導入します。"
+  Hint (hidden := true) "入力例　`intro a b c hab hbc`"
   intro a b c hab hbc
-  Hint (strict := true) "{a} を {b} に書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hab}]`"
+  Hint "{a} を {b} に書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{hab}]`"
   rw [hab]
-  Hint (strict := true) "残った {b} = {c} は仮定 {hbc} です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hbc}`"
+  Hint "残った {b} = {c} は仮定 {hbc} です。"
+  Hint (hidden := true) "入力例　`exact {hbc}`"
   exact hbc
 
 NewDefinition TextII.RelTrans

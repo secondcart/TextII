@@ -10,20 +10,20 @@ Introduction "
 
 /-- 否定の定義と矛盾。 -/
 Statement (P : Prop) : ¬ (P ∧ ¬ P) := by
-  Hint (strict := true) "連言の否定を、その連言から矛盾が従うという含意に読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change ({P} ∧ ¬ {P}) → False`"
+  Hint "連言の否定を、その連言から矛盾が従うという含意に読み替えます。"
+  Hint (hidden := true) "入力例　`change ({P} ∧ ¬ {P}) → False`"
   change (P ∧ ¬ P) → False
-  Hint (strict := true) "P とその否定が同時に成り立つと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "P とその否定が同時に成り立つと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "仮定の左側から P の証明を、右側から P を否定する証明を取り出しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hp, hnp⟩`"
+  Hint "仮定の左側から P の証明を、右側から P を否定する証明を取り出しましょう。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨hp, hnp⟩`"
   rcases h with ⟨hp, hnp⟩
-  Hint (strict := true) "P の否定は、P の証明を渡すと矛盾を返します。これを使って目標を P に変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {hnp}`"
+  Hint "P の否定は、P の証明を渡すと矛盾を返します。これを使って目標を P に変えます。"
+  Hint (hidden := true) "入力例　`apply {hnp}`"
   apply hnp
-  Hint (strict := true) "必要な P は、さきほど連言の左側から得たものです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "必要な P は、さきほど連言の左側から得たものです。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
 
 NewTactic change apply

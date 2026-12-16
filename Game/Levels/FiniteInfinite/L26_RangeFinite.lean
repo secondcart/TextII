@@ -12,8 +12,8 @@ S から全体への包含写像は常に単射です。有限集合では、届
 
 /-- 有限集合の像は有限。 -/
 Statement {α β : Type*} [Finite α] (f : α → β) : Finite (Set.range f) := by
-  Hint (strict := true) "像への全射を使い、有限性を移します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Finite.of_surjective (TextII.toRange {f}) (TextII.toRangeSurjective {f})`"
+  Hint "像への全射を使い、有限性を移します。"
+  Hint (hidden := true) "入力例　`exact Finite.of_surjective (TextII.toRange {f}) (TextII.toRangeSurjective {f})`"
   exact Finite.of_surjective (TextII.toRange f) (TextII.toRangeSurjective f)
 
 NewTheorem TextII.toRangeSurjective Finite.of_surjective

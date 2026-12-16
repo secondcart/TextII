@@ -10,20 +10,20 @@ m と n の順を交換したとき、差はどのように変化するでしょ
 
 /-- 任意の法についての対称性。 -/
 Statement (d : ℤ) : TextII.RelSymm (TextII.modRel d) := by
-  Hint (strict := true) "二つの整数と合同関係を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro m n hmn`"
+  Hint "二つの整数と合同関係を仮定します。"
+  Hint (hidden := true) "入力例　`intro m n hmn`"
   intro m n hmn
-  Hint (strict := true) "{m}-{n}={d}*k を満たす整数 k を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hmn} with ⟨k, hk⟩`"
+  Hint "{m}-{n}={d}*k を満たす整数 k を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hmn} with ⟨k, hk⟩`"
   rcases hmn with ⟨k, hk⟩
-  Hint (strict := true) "結論の合同関係を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.modRel`"
+  Hint "結論の合同関係を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.modRel`"
   unfold TextII.modRel
-  Hint (strict := true) "新しい証人 -{k} を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨-{k}, ?_⟩`"
+  Hint "新しい証人 -{k} を与えます。"
+  Hint (hidden := true) "入力例　`refine ⟨-{k}, ?_⟩`"
   refine ⟨-k, ?_⟩
-  Hint (strict := true) "{hk} の両辺の符号を変えた等式です。積を正規化して証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`nlinarith only [{hk}]`"
+  Hint "{hk} の両辺の符号を変えた等式です。積を正規化して証明します。"
+  Hint (hidden := true) "入力例　`nlinarith only [{hk}]`"
   nlinarith only [hk]
 
 Conclusion "

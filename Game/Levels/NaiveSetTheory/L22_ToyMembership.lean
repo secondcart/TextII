@@ -12,8 +12,8 @@ false を空集合、true を空集合だけを含む集合に見立てます。
 
 /-- 具体例：空集合は空集合だけを含む集合に属する。 -/
 Statement : TextII.toyMem false true := by
-  Hint (strict := true) "二つの等号はそれぞれ反射律です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨rfl, rfl⟩`"
+  Hint "二つの等号はそれぞれ反射律です。"
+  Hint (hidden := true) "入力例　`exact ⟨rfl, rfl⟩`"
   exact ⟨rfl, rfl⟩
 
 NewDefinition TextII.toyMem

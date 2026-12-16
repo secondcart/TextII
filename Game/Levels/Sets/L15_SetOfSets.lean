@@ -10,8 +10,8 @@ Introduction "
 
 /-- 集合を要素とする集合。 -/
 Statement : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
-  Hint (strict := true) "外側の集合が持つ唯一の元は、それ自体が集合です。その一元集合と左辺を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp`"
+  Hint "外側の集合が持つ唯一の元は、それ自体が集合です。その一元集合と左辺を比較します。"
+  Hint (hidden := true) "入力例　`simp`"
   simp
 
 Conclusion "

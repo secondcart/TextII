@@ -10,20 +10,20 @@ Introduction "
 
 /-- 補充演習：厳密な大小関係の反対称性。 -/
 Statement : TextII.RelAntisymm TextII.lessRel := by
-  Hint (strict := true) "反対称性の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelAntisymm`"
+  Hint "反対称性の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelAntisymm`"
   unfold TextII.RelAntisymm
-  Hint (strict := true) "双方向の厳密な大小関係を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b hab hba`"
+  Hint "双方向の厳密な大小関係を仮定します。"
+  Hint (hidden := true) "入力例　`intro a b hab hba`"
   intro a b hab hba
-  Hint (strict := true) "{hab} を不等式にします。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change {a} < {b} at {hab}`"
+  Hint "{hab} を不等式にします。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change {a} < {b} at {hab}`"
   change a < b at hab
-  Hint (strict := true) "{hba} も不等式にします。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change {b} < {a} at {hba}`"
+  Hint "{hba} も不等式にします。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change {b} < {a} at {hba}`"
   change b < a at hba
-  Hint (strict := true) "二つの不等式が矛盾するので結論を導けます。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "二つの不等式が矛盾するので結論を導けます。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 Conclusion "

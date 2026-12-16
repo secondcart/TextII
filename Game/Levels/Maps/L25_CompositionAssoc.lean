@@ -10,11 +10,11 @@ Introduction "
 
 /-- 合成の結合律。 -/
 Statement {α β γ δ : Type*} (f : α → β) (g : β → γ) (h : γ → δ) : h ∘ (g ∘ f) = (h ∘ g) ∘ f := by
-  Hint (strict := true) "写像の外延性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`funext x`"
+  Hint "写像の外延性を使います。"
+  Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint (strict := true) "同じ値の等号を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "同じ値の等号を示します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

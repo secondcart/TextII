@@ -18,11 +18,11 @@ Statement (a b : TextII.BitSeq) (h : TextII.ternary a = TextII.ternary b) : Text
   Hint (strict := true) "値が等しいので最初の一桁が等しいと分かります。"
   Hint (hidden := true) (strict := true) "入力例　`have hh := TextII.headEq {a} {b} {h}`"
   have hh := TextII.headEq a b h
-  Hint (strict := true) "両方の値を先頭と尾部に分け、先頭をそろえます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.headTail {a}, TextII.headTail {b}, {hh}] at {h}`"
+  Hint "両方の値を先頭と尾部に分け、先頭をそろえます。"
+  Hint (hidden := true) "入力例　`rw [TextII.headTail {a}, TextII.headTail {b}, {hh}] at {h}`"
   rw [TextII.headTail a, TextII.headTail b, hh] at h
-  Hint (strict := true) "共通の先頭を消去する補題で尾部の等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.codingCancelPrefix _ _ _ {h}`"
+  Hint "共通の先頭を消去する補題で尾部の等号を得ます。"
+  Hint (hidden := true) "入力例　`exact TextII.codingCancelPrefix _ _ _ {h}`"
   exact TextII.codingCancelPrefix _ _ _ h
 
 NewTheorem TextII.headEq TextII.codingCancelPrefix

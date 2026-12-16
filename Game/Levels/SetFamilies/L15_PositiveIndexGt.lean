@@ -16,17 +16,17 @@ Statement (x : ℝ) : ∃ n : TextII.PositiveIndex, x < (n.val : ℝ) := by
   Hint (strict := true) "見つけた自然数に 1 を足せば、もとの数が 0 でも正になります。正値性を用意します。"
   Hint (hidden := true) (strict := true) "入力例　`have hpos : 0 < {k} + 1 := Nat.zero_lt_succ {k}`"
   have hpos : 0 < k + 1 := Nat.zero_lt_succ k
-  Hint (strict := true) "1 を足した値と正である証明から正の添字を作り、それを候補にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨⟨{k} + 1, {hpos}⟩, ?_⟩`"
+  Hint "1 を足した値と正である証明から正の添字を作り、それを候補にします。"
+  Hint (hidden := true) "入力例　`refine ⟨⟨{k} + 1, {hpos}⟩, ?_⟩`"
   refine ⟨⟨k + 1, hpos⟩, ?_⟩
-  Hint (strict := true) "候補の値を取り出し、自然数に 1 を加えてから実数へ移した数と x を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`change {x} < (({k} + 1 : ℕ) : ℝ)`"
+  Hint "候補の値を取り出し、自然数に 1 を加えてから実数へ移した数と x を比較します。"
+  Hint (hidden := true) "入力例　`change {x} < (({k} + 1 : ℕ) : ℝ)`"
   change x < ((k + 1 : ℕ) : ℝ)
-  Hint (strict := true) "自然数の後者を実数に移すと、元の数を実数に移して 1 を足した形になります。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Nat.cast_succ]`"
+  Hint "自然数の後者を実数に移すと、元の数を実数に移して 1 を足した形になります。"
+  Hint (hidden := true) "入力例　`rw [Nat.cast_succ]`"
   rw [Nat.cast_succ]
-  Hint (strict := true) "もとの自然数でも x を超えていたので、さらに 1 大きい値でも超えています。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "もとの自然数でも x を超えていたので、さらに 1 大きい値でも超えています。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewDefinition TextII.PositiveIndex

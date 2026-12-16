@@ -14,11 +14,11 @@ Introduction "
 
 /-- 可算無限なら可算。 -/
 Statement (α : Type*) (h : TextII.CountablyInfinite α) : Countable α := by
-  Hint (strict := true) "自然数からαへの全単射を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "自然数からαへの全単射を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint (strict := true) "逆向きの単射によって可算性を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Function.Injective.countable {e}.symm.injective`"
+  Hint "逆向きの単射によって可算性を得ます。"
+  Hint (hidden := true) "入力例　`exact Function.Injective.countable {e}.symm.injective`"
   exact Function.Injective.countable e.symm.injective
 
 NewTheorem Function.Injective.countable TextII.countablyInfiniteOfCountable

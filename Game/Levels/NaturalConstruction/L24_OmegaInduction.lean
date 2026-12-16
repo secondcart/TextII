@@ -23,14 +23,14 @@ Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductive
   Hint (strict := true) "帰納的な部分集合は全体に一致するという結果を適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have heq := TextII.omegaInductionSet {z} {s} {I} _ {hI} {hsub} {hind}`"
   have heq := TextII.omegaInductionSet z s I _ hI hsub hind
-  Hint (strict := true) "任意の ω の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n hn`"
+  Hint "任意の ω の元を取ります。"
+  Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
-  Hint (strict := true) "集合の等号を逆向きに使い {P} を満たす集合への所属を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [← {heq}] at {hn}`"
+  Hint "集合の等号を逆向きに使い {P} を満たす集合への所属を得ます。"
+  Hint (hidden := true) "入力例　`rw [← {heq}] at {hn}`"
   rw [← heq] at hn
-  Hint (strict := true) "所属条件の第二成分が {P} {n} です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hn}.2`"
+  Hint "所属条件の第二成分が {P} {n} です。"
+  Hint (hidden := true) "入力例　`exact {hn}.2`"
   exact hn.2
 
 NewTheorem TextII.omegaPredicateInductive

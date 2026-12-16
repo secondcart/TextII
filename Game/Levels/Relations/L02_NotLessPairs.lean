@@ -12,11 +12,11 @@ Introduction "
 
 /-- 順序を逆にすると関係は成立しない。 -/
 Statement : ((2, 1) : ℕ × ℕ) ∉ TextII.lessPairs := by
-  Hint (strict := true) "非所属を大小関係の否定に変換します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change ¬ ((2 : ℕ) < 1)`"
+  Hint "非所属を大小関係の否定に変換します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change ¬ ((2 : ℕ) < 1)`"
   change ¬ ((2 : ℕ) < 1)
-  Hint (strict := true) "2 < 1 が偽なので証明できます。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "2 < 1 が偽なので証明できます。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 Conclusion "

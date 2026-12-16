@@ -10,8 +10,8 @@ A : ι → Set α は添字の型 ι から集合への関数です。x は α �
 
 /-- 添字付き和集合の所属条件。 -/
 Statement {α ι : Type*} (A : ι → Set α) (x : α) : x ∈ (⋃ i, A i) ↔ ∃ i, x ∈ A i := by
-  Hint (strict := true) "和集合では一つでも x を含む集合が見つかれば十分です。所属を添字の存在に直す同値を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_iUnion`"
+  Hint "和集合では一つでも x を含む集合が見つかれば十分です。所属を添字の存在に直す同値を使います。"
+  Hint (hidden := true) "入力例　`exact Set.mem_iUnion`"
   exact Set.mem_iUnion
 
 NewTheorem Set.mem_iUnion

@@ -14,17 +14,17 @@ Introduction "
 
 /-- 三角数の単調性。 -/
 Statement : Monotone TextII.tri := by
-  Hint (strict := true) "隣り合う自然数の比較に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply monotone_nat_of_le_succ`"
+  Hint "隣り合う自然数の比較に帰着します。"
+  Hint (hidden := true) "入力例　`apply monotone_nat_of_le_succ`"
   apply monotone_nat_of_le_succ
-  Hint (strict := true) "任意の段階を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n`"
+  Hint "任意の段階を取ります。"
+  Hint (hidden := true) "入力例　`intro n`"
   intro n
-  Hint (strict := true) "再帰定義を一段展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change TextII.tri {n} ≤ TextII.tri {n} + ({n} + 1)`"
+  Hint "再帰定義を一段展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change TextII.tri {n} ≤ TextII.tri {n} + ({n} + 1)`"
   change TextII.tri n ≤ TextII.tri n + (n + 1)
-  Hint (strict := true) "自然数の加法によって値は減りません。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "自然数の加法によって値は減りません。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewDefinition Monotone

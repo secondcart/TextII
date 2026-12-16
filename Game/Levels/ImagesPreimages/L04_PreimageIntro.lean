@@ -14,8 +14,8 @@ Introduction "
 
 /-- 逆像への所属を証明する。 -/
 Statement {α β : Type*} (f : α → β) (T : Set β) (x : α) (hx : f x ∈ T) : x ∈ f ⁻¹' T := by
-  Hint (strict := true) "仮定 {hx} がそのまま使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "仮定 {hx} がそのまま使えます。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
 
 Conclusion "

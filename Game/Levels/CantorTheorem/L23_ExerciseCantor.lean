@@ -16,8 +16,8 @@ Introduction "
 
 /-- Cantorの定理による証明。 -/
 Statement : ¬ Nonempty (Bool ≃ Set Bool) := by
-  Hint (strict := true) "全単射の不存在を Bool に特殊化します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNoEquiv Bool`"
+  Hint "全単射の不存在を Bool に特殊化します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorNoEquiv Bool`"
   exact TextII.cantorNoEquiv Bool
 
 Conclusion "

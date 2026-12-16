@@ -10,11 +10,11 @@ Introduction "
 
 /-- 整数は剰余と合同。 -/
 Statement (n : ℤ) : TextII.modRel 4 n (n % 4) := by
-  Hint (strict := true) "商 {n}/4 を合同関係の証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{n} / 4, ?_⟩`"
+  Hint "商 {n}/4 を合同関係の証人にします。"
+  Hint (hidden := true) "入力例　`refine ⟨{n} / 4, ?_⟩`"
   refine ⟨n / 4, ?_⟩
-  Hint (strict := true) "商と剰余の関係 {n}=4*({n}/4)+{n}%4 を整数算術で利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "商と剰余の関係 {n}=4*({n}/4)+{n}%4 を整数算術で利用します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.class4Description

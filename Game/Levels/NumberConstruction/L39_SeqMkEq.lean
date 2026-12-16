@@ -12,8 +12,8 @@ seqSetoid は列の同値関係をまとめた Setoid です。MyReal はその�
 
 /-- Cauchy列の同値性から商型の等号。 -/
 Statement (q r : TextII.CauchySeq) (h : TextII.seqRel q r) : TextII.mkReal q = TextII.mkReal r := by
-  Hint (strict := true) "代表元の同値性から商型の等号へ移ります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Quotient.sound {h}`"
+  Hint "代表元の同値性から商型の等号へ移ります。"
+  Hint (hidden := true) "入力例　`exact Quotient.sound {h}`"
   exact Quotient.sound h
 
 NewDefinition TextII.MyReal TextII.seqSetoid TextII.mkReal

@@ -12,26 +12,26 @@ Introduction "
 
 /-- 存在量化どうしの交換。 -/
 Statement {α β : Type*} (P : α → β → Prop) : (∃ x : α, ∃ y : β, P x y) ↔ (∃ y : β, ∃ x : α, P x y) := by
-  Hint (strict := true) "二つの証人を選ぶ順序を、どちら向きにも交換できることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの証人を選ぶ順序を、どちら向きにも交換できることを示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "まず x、次に y が存在するという仮定を受け取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "まず x、次に y が存在するという仮定を受け取ります。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "二重の存在から、両方の証人と P x y の証明を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨x, y, hp⟩`"
+  Hint "二重の存在から、両方の証人と P x y の証明を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨x, y, hp⟩`"
   rcases h with ⟨x, y, hp⟩
-  Hint (strict := true) "証人を y、x の順に詰め直します。P の引数の順は変わりません。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{y}, {x}, {hp}⟩`"
+  Hint "証人を y、x の順に詰め直します。P の引数の順は変わりません。"
+  Hint (hidden := true) "入力例　`exact ⟨{y}, {x}, {hp}⟩`"
   exact ⟨y, x, hp⟩
-  Hint (strict := true) "逆に y、x の順で証人があると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "逆に y、x の順で証人があると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "外側の y、内側の x、最後に条件の証明を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨y, x, hp⟩`"
+  Hint "外側の y、内側の x、最後に条件の証明を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨y, x, hp⟩`"
   rcases h with ⟨y, x, hp⟩
-  Hint (strict := true) "今度は x を外側に、y を内側に置き、同じ条件の証明を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{x}, {y}, {hp}⟩`"
+  Hint "今度は x を外側に、y を内側に置き、同じ条件の証明を使います。"
+  Hint (hidden := true) "入力例　`exact ⟨{x}, {y}, {hp}⟩`"
   exact ⟨x, y, hp⟩
 
 Conclusion "

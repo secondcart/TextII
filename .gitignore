@@ -5,3 +5,4 @@
 __pycache__/
 *:Zone.Identifier
 /.i18n/*/*.pot
+/STATIC_CHECK.txt

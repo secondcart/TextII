@@ -10,8 +10,8 @@ Fintype.card は列挙データをもとに要素数を表します。第13回�
 
 /-- Fin n の要素数。 -/
 Statement (n : ℕ) : Fintype.card (Fin n) = n := by
-  Hint (strict := true) "Fin {n} の要素数の定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [Fintype.card_fin]`"
+  Hint "Fin {n} の要素数の定理を適用します。"
+  Hint (hidden := true) "入力例　`simp only [Fintype.card_fin]`"
   simp only [Fintype.card_fin]
 
 Conclusion "

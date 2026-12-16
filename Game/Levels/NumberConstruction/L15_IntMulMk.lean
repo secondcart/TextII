@@ -14,8 +14,8 @@ Introduction "
 
 /-- 商型上の乗法の計算。 -/
 Statement : TextII.intMul (TextII.mkInt (3, 1)) (TextII.mkInt (0, 3)) = TextII.mkInt (3, 9) := by
-  Hint (strict := true) "代表元に対する計算で確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "代表元に対する計算で確認します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.intMul

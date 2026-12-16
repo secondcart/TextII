@@ -20,14 +20,14 @@ Statement {x y : ℝ} (hxy : x < y) : ∃ n : ℕ, x < (TextII.ratEnum n : ℝ) 
   Hint (strict := true) "列挙の全射性からその有理数の添字を取ります。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.ratEnumSurj {q} with ⟨n,hn⟩`"
   rcases TextII.ratEnumSurj q with ⟨n,hn⟩
-  Hint (strict := true) "添字を証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{n}, ?_⟩`"
+  Hint "添字を証人にします。"
+  Hint (hidden := true) "入力例　`refine ⟨{n}, ?_⟩`"
   refine ⟨n, ?_⟩
-  Hint (strict := true) "有理数の等式で書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hn}]`"
+  Hint "有理数の等式で書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{hn}]`"
   rw [hn]
-  Hint (strict := true) "目標は `{x} < ↑{q} ∧ ↑{q} < {y}` です。二つの不等式をまとめます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hx},{hy}⟩`"
+  Hint "目標は `{x} < ↑{q} ∧ ↑{q} < {y}` です。二つの不等式をまとめます。"
+  Hint (hidden := true) "入力例　`exact ⟨{hx},{hy}⟩`"
   exact ⟨hx,hy⟩
 
 NewTheorem TextII.ratEnumSurj exists_rat_btwn

@@ -14,11 +14,11 @@ Introduction "
 
 /-- 最小元を選ぶと選択関数になる。 -/
 Statement {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) : TextII.IsChoiceFunction A (TextII.leastChoice r hw A hA) := by
-  Hint (strict := true) "任意の添字を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro i`"
+  Hint "任意の添字を取ります。"
+  Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint (strict := true) "選んだ最小元が集合に属することを使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.leastChoiceSpec {r} {hw} {A} {hA} {i}).1`"
+  Hint "選んだ最小元が集合に属することを使います。"
+  Hint (hidden := true) "入力例　`exact (TextII.leastChoiceSpec {r} {hw} {A} {hA} {i}).1`"
   exact (TextII.leastChoiceSpec r hw A hA i).1
 
 NewTheorem TextII.leastChoiceSpec

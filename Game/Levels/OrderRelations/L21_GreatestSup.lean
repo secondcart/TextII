@@ -12,17 +12,17 @@ Introduction "
 
 /-- 最大元なら上限。 -/
 Statement {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hm : TextII.GreatestIn R B m) : TextII.SupIn R B m := by
-  Hint (strict := true) "上界性と最小性に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "上界性と最小性に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "最大元はすべての元以上にあります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hm}.2`"
+  Hint "最大元はすべての元以上にあります。"
+  Hint (hidden := true) "入力例　`exact {hm}.2`"
   exact hm.2
-  Hint (strict := true) "任意の上界 u を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro u hu`"
+  Hint "任意の上界 u を取ります。"
+  Hint (hidden := true) "入力例　`intro u hu`"
   intro u hu
-  Hint (strict := true) "{m} が集合の元であるため上界 {u} は {m} 以上です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hu} {m} {hm}.1`"
+  Hint "{m} が集合の元であるため上界 {u} は {m} 以上です。"
+  Hint (hidden := true) "入力例　`exact {hu} {m} {hm}.1`"
   exact hu m hm.1
 
 NewTheorem TextII.infUnique

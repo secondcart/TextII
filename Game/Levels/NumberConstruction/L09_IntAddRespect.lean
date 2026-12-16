@@ -14,17 +14,17 @@ Introduction "
 
 /-- 整数加法は代表元によらない。 -/
 Statement (p q p' q' : TextII.IntPair) (hp : TextII.intRel p p') (hq : TextII.intRel q q') : TextII.intRel (TextII.intAddPair p q) (TextII.intAddPair p' q') := by
-  Hint (strict := true) "第一の代表元の等式です。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff] at {hp}`"
+  Hint "第一の代表元の等式です。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff] at {hp}`"
   rw [TextII.intRel_iff] at hp
-  Hint (strict := true) "第二の代表元の等式です。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff] at {hq}`"
+  Hint "第二の代表元の等式です。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff] at {hq}`"
   rw [TextII.intRel_iff] at hq
-  Hint (strict := true) "出力の同値関係を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.intRel_iff, TextII.intAddPair]`"
+  Hint "出力の同値関係を展開します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.intRel_iff, TextII.intAddPair]`"
   simp only [TextII.intRel_iff, TextII.intAddPair]
-  Hint (strict := true) "二つの等式を足して整理します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "二つの等式を足して整理します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewDefinition TextII.intAddPair

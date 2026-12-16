@@ -19,20 +19,20 @@ Statement (r : ℝ) (hr : 0 < r) : ∃ n : TextII.PositiveIndex, TextII.radius n
   Hint (strict := true) "r は正なので、1/r < n の両辺に r を掛けると 1 < n r が得られます。"
   Hint (hidden := true) (strict := true) "入力例　`have hmul : 1 < ({n}.val : ℝ) * {r} := (div_lt_iff₀ {hr}).mp {hn}`"
   have hmul : 1 < (n.val : ℝ) * r := (div_lt_iff₀ hr).mp hn
-  Hint (strict := true) "半径を小さくする候補には、最初に選んだ添字を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{n}, ?_⟩`"
+  Hint "半径を小さくする候補には、最初に選んだ添字を使います。"
+  Hint (hidden := true) "入力例　`refine ⟨{n}, ?_⟩`"
   refine ⟨n, ?_⟩
-  Hint (strict := true) "半径を添字の逆数に戻して、どの分母を払えばよいか確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`change 1 / ({n}.val : ℝ) < {r}`"
+  Hint "半径を添字の逆数に戻して、どの分母を払えばよいか確認します。"
+  Hint (hidden := true) "入力例　`change 1 / ({n}.val : ℝ) < {r}`"
   change 1 / (n.val : ℝ) < r
-  Hint (strict := true) "添字の値は正です。分母を払った不等式を示す方へ進みます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (div_lt_iff₀ {hnpos}).mpr`"
+  Hint "添字の値は正です。分母を払った不等式を示す方へ進みます。"
+  Hint (hidden := true) "入力例　`apply (div_lt_iff₀ {hnpos}).mpr`"
   apply (div_lt_iff₀ hnpos).mpr
-  Hint (strict := true) "用意した不等式では積の順序が逆です。右辺の二つの因子を入れ替えましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [mul_comm {r} ({n}.val : ℝ)]`"
+  Hint "用意した不等式では積の順序が逆です。右辺の二つの因子を入れ替えましょう。"
+  Hint (hidden := true) "入力例　`rw [mul_comm {r} ({n}.val : ℝ)]`"
   rw [mul_comm r (n.val : ℝ)]
-  Hint (strict := true) "最初の不等式から作った 1 < n r が、いま必要な評価です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hmul}`"
+  Hint "最初の不等式から作った 1 < n r が、いま必要な評価です。"
+  Hint (hidden := true) "入力例　`exact {hmul}`"
   exact hmul
 
 NewTheorem div_lt_iff₀ mul_comm TextII.radiusPos

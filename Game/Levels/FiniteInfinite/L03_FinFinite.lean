@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
@@ -10,10 +11,11 @@ Finite α は有限性を表す命題で、Fintype α は全要素の列挙デ�
 
 /-- Fin n は有限型。 -/
 Statement (n : ℕ) : Finite (Fin n) := by
-  Hint (strict := true) "既に登録された有限性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`infer_instance`"
+  Hint "既に登録された有限性を利用します。"
+  Hint (hidden := true) "入力例　`infer_instance`"
   infer_instance
 
+NewDefinition Finite
 NewTactic «infer_instance»
 
 Conclusion "

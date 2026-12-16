@@ -14,14 +14,14 @@ Introduction "
 
 /-- 整数−3の二つの表現。 -/
 Statement : TextII.mkInt (0, 3) = TextII.mkInt (2, 5) := by
-  Hint (strict := true) "代表元の関係を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.intMkEqOfRel`"
+  Hint "代表元の関係を示します。"
+  Hint (hidden := true) "入力例　`apply TextII.intMkEqOfRel`"
   apply TextII.intMkEqOfRel
-  Hint (strict := true) "交差和を書きます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff]`"
+  Hint "交差和を書きます。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff]`"
   rw [TextII.intRel_iff]
-  Hint (strict := true) "両辺を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "両辺を計算します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.intExampleOne

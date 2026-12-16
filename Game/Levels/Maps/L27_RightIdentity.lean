@@ -12,11 +12,11 @@ Introduction "
 
 /-- 恒等写像との合成：右。 -/
 Statement {α β : Type*} (f : α → β) : f ∘ id = f := by
-  Hint (strict := true) "任意の入力で値を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext x`"
+  Hint "任意の入力で値を比較します。"
+  Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint (strict := true) "id {x} は {x} そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "id {x} は {x} そのものです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.mapIdComp

@@ -12,20 +12,20 @@ Introduction "
 
 /-- 最大元なら極大元。 -/
 Statement {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII.IsPartialRel R) (hm : TextII.GreatestIn R B m) : TextII.MaximalIn R B m := by
-  Hint (strict := true) "最大元の所属を極大元の所属に使います。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hm}.1, ?_⟩`"
+  Hint "最大元の所属を極大元の所属に使います。"
+  Hint (hidden := true) "入力例　`refine ⟨{hm}.1, ?_⟩`"
   refine ⟨hm.1, ?_⟩
-  Hint (strict := true) "{m} より真に大きい元があると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "{m} より真に大きい元があると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "元 b と所属・順序・非等号を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨b, hb, hmb, hne⟩`"
+  Hint "元 b と所属・順序・非等号を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨b, hb, hmb, hne⟩`"
   rcases h with ⟨b, hb, hmb, hne⟩
   Hint (strict := true) "最大元の定義から {b} は {m} 以下です。"
   Hint (hidden := true) (strict := true) "入力例　`have hbm : {R} {b} {m} := {hm}.2 {b} {hb}`"
   have hbm : R b m := hm.2 b hb
-  Hint (strict := true) "反対称性による等号が非等号と矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hne} ({hR}.2.1 {m} {b} {hmb} {hbm})`"
+  Hint "反対称性による等号が非等号と矛盾します。"
+  Hint (hidden := true) "入力例　`exact {hne} ({hR}.2.1 {m} {b} {hmb} {hbm})`"
   exact hne (hR.2.1 m b hmb hbm)
 
 NewDefinition TextII.MaximalIn

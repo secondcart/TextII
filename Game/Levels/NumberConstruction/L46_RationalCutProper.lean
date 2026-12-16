@@ -14,11 +14,11 @@ Introduction "
 
 /-- 有理数の切断：全体ではない。 -/
 Statement (r : ℚ) : ∃ x : ℚ, x ∉ TextII.rationalCut r := by
-  Hint (strict := true) "境目自身を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{r}, ?_⟩`"
+  Hint "境目自身を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{r}, ?_⟩`"
   refine ⟨r, ?_⟩
-  Hint (strict := true) "厳密な不等式は反射的ではありません。"
-  Hint (hidden := true) (strict := true) "入力例　`exact lt_irrefl {r}`"
+  Hint "厳密な不等式は反射的ではありません。"
+  Hint (hidden := true) "入力例　`exact lt_irrefl {r}`"
   exact lt_irrefl r
 
 NewTheorem TextII.rationalCutNonempty

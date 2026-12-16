@@ -14,17 +14,17 @@ Introduction "
 
 /-- 帰納的集合の共通部分も帰納的。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.IsInductiveSet z s (I ∩ K) := by
-  Hint (strict := true) "帰納性の二条件に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "帰納性の二条件に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "0 は両方の集合に属します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hI}.1, {hK}.1⟩`"
+  Hint "0 は両方の集合に属します。"
+  Hint (hidden := true) "入力例　`exact ⟨{hI}.1, {hK}.1⟩`"
   exact ⟨hI.1, hK.1⟩
-  Hint (strict := true) "共通部分の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "共通部分の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "両方の集合で後者についての閉性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hI}.2 {x} {hx}.1, {hK}.2 {x} {hx}.2⟩`"
+  Hint "両方の集合で後者についての閉性を使います。"
+  Hint (hidden := true) "入力例　`exact ⟨{hI}.2 {x} {hx}.1, {hK}.2 {x} {hx}.2⟩`"
   exact ⟨hI.2 x hx.1, hK.2 x hx.2⟩
 
 NewTheorem TextII.omegaSubsetI

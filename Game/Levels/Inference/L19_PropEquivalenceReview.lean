@@ -10,8 +10,8 @@ Introduction "
 
 /-- Prop 上の同値を証明する。 -/
 Statement (P Q : Prop) : (P → Q) ↔ (¬ P ∨ Q) := by
-  Hint (strict := true) "含意が偽になるのは P が真で Q が偽の場合だけです。第3回で示した選言による表現をそのまま使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.impAsOr {P} {Q}`"
+  Hint "含意が偽になるのは P が真で Q が偽の場合だけです。第3回で示した選言による表現をそのまま使います。"
+  Hint (hidden := true) "入力例　`exact TextII.impAsOr {P} {Q}`"
   exact TextII.impAsOr P Q
 
 Conclusion "

@@ -12,14 +12,14 @@ Introduction "
 
 /-- 共通部分への所属：任意の添字。 -/
 Statement {α ι : Type*} (A : ι → Set α) (x : α) (h : ∀ i, x ∈ A i) : x ∈ (⋂ i, A i) := by
-  Hint (strict := true) "共通部分への所属を、各添字での所属を問う全称命題にします。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iInter]`"
+  Hint "共通部分への所属を、各添字での所属を問う全称命題にします。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_iInter]`"
   rw [Set.mem_iInter]
-  Hint (strict := true) "すべての添字に共通する証明にするため、特定の値を選ばず添字を固定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro i`"
+  Hint "すべての添字に共通する証明にするため、特定の値を選ばず添字を固定します。"
+  Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint (strict := true) "仮定はどの添字でも使えます。いま取った添字を渡しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h} {i}`"
+  Hint "仮定はどの添字でも使えます。いま取った添字を渡しましょう。"
+  Hint (hidden := true) "入力例　`exact {h} {i}`"
   exact h i
 
 Conclusion "

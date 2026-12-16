@@ -10,17 +10,17 @@ Introduction "
 
 /-- 一点集合は部分集合。 -/
 Statement : ({TextII.Obj.num 1} : Set TextII.Obj) ⊆ TextII.mixedA := by
-  Hint (strict := true) "左側から元を一つ取ります。目標はその元が mixedA に属することです。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "左側から元を一つ取ります。目標はその元が mixedA に属することです。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "左側の一元集合に入るという条件を、数 1 の符号との等号に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_singleton_iff] at {hx}`"
+  Hint "左側の一元集合に入るという条件を、数 1 の符号との等号に直します。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_singleton_iff] at {hx}`"
   rw [Set.mem_singleton_iff] at hx
-  Hint (strict := true) "その等号で元を数 1 の符号に置き換えましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {x}`"
+  Hint "その等号で元を数 1 の符号に置き換えましょう。"
+  Hint (hidden := true) "入力例　`subst {x}`"
   subst x
-  Hint (strict := true) "mixedA の列挙に、置き換えた対象があるか確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.mixedA]`"
+  Hint "mixedA の列挙に、置き換えた対象があるか確認します。"
+  Hint (hidden := true) "入力例　`simp [TextII.mixedA]`"
   simp [TextII.mixedA]
 
 Conclusion "

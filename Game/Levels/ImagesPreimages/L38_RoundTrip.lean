@@ -14,14 +14,14 @@ T のうち実際に写像が届く値はどれでしょうか。逆像に戻っ
 
 /-- 総仕上げ：全単射なら二つの操作で元に戻る。 -/
 Statement {α β : Type*} (f : α → β) (hf : Function.Bijective f) (S : Set α) (T : Set β) : f ⁻¹' (f '' S) = S ∧ f '' (f ⁻¹' T) = T := by
-  Hint (strict := true) "二つの集合の等号を別々に証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの集合の等号を別々に証明します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "全単射の単射性を使い、像の逆像が元に戻ることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.preimageImageOfInjective {f} {hf}.1 {S}`"
+  Hint "全単射の単射性を使い、像の逆像が元に戻ることを示します。"
+  Hint (hidden := true) "入力例　`exact TextII.preimageImageOfInjective {f} {hf}.1 {S}`"
   exact TextII.preimageImageOfInjective f hf.1 S
-  Hint (strict := true) "全単射の全射性を使い、逆像の像が元に戻ることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.imagePreimageOfSurjective {f} {hf}.2 {T}`"
+  Hint "全単射の全射性を使い、逆像の像が元に戻ることを示します。"
+  Hint (hidden := true) "入力例　`exact TextII.imagePreimageOfSurjective {f} {hf}.2 {T}`"
   exact TextII.imagePreimageOfSurjective f hf.2 T
 
 NewTheorem TextII.preimageImageOfInjective TextII.imagePreimageOfSurjective TextII.imagePreimageEqInterRange TextII.injectiveOfPreimageImage TextII.preimageEqInverseImage TextII.preimageUnion TextII.preimageInter TextII.preimageCompl TextII.preimageDiff TextII.imageUnion TextII.imageInterOfInjective TextII.imageInterCounterexample TextII.preimageImageCounterexample TextII.imagePreimageCounterexample TextII.squareImageExample TextII.squarePreimageExample

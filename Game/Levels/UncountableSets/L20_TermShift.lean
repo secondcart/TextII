@@ -14,11 +14,11 @@ Introduction "
 
 /-- 添字を一つずらした項。 -/
 Statement (s : TextII.BitSeq) (n : ℕ) : TextII.bitTerm s (n + 1) = (1 / 3 : ℝ) * TextII.bitTerm (TextII.tailSeq s) n := by
-  Hint (strict := true) "桁・重み・尾部の定義を開き、指数 n+1 のべきを n 乗ともう一因子に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.bitTerm, TextII.weight, TextII.tailSeq, pow_succ]`"
+  Hint "桁・重み・尾部の定義を開き、指数 n+1 のべきを n 乗ともう一因子に分けます。"
+  Hint (hidden := true) "入力例　`simp only [TextII.bitTerm, TextII.weight, TextII.tailSeq, pow_succ]`"
   simp only [TextII.bitTerm, TextII.weight, TextII.tailSeq, pow_succ]
-  Hint (strict := true) "同じ桁に掛かる因子が左右にそろいました。積の順序と括弧を整理します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "同じ桁に掛かる因子が左右にそろいました。積の順序と括弧を整理します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewTheorem pow_succ congrFun

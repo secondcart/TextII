@@ -12,11 +12,11 @@ Zorn の補題が保証するのは極大元です。最大元とは異なりま
 
 /-- Zornの補題：三元集合の真部分集合の極大元。 -/
 Statement : ∃ M : Set (Fin 3), Maximal (fun X => X ∈ TextII.properThree) M := by
-  Hint (strict := true) "真部分集合全体に Zorn の補題を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply zorn_le₀ TextII.properThree`"
+  Hint "真部分集合全体に Zorn の補題を適用します。"
+  Hint (hidden := true) "入力例　`apply zorn_le₀ TextII.properThree`"
   apply zorn_le₀ TextII.properThree
-  Hint (strict := true) "任意の鎖の上界の存在は前問で証明しました。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.properChainBound`"
+  Hint "任意の鎖の上界の存在は前問で証明しました。"
+  Hint (hidden := true) "入力例　`exact TextII.properChainBound`"
   exact TextII.properChainBound
 
 NewTheorem TextII.properChainBound zorn_le₀

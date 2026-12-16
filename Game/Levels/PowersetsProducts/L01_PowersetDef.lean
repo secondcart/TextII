@@ -10,8 +10,8 @@ A の冪集合の元は A の部分集合です。A : Set α ならば冪集合�
 
 /-- 冪集合の定義。 -/
 Statement {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by
-  Hint (strict := true) "両側は定義上同じ命題です。同値を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "両側は定義上同じ命題です。同値を証明します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition Set.powerset

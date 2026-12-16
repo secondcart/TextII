@@ -10,11 +10,11 @@ Introduction "
 
 /-- 商集合を通る写像の存在。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : f = TextII.descend s f h ∘ TextII.projection s := by
-  Hint (strict := true) "写像の外延性を使い、任意の入力 a に対する等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext a`"
+  Hint "写像の外延性を使い、任意の入力 a に対する等号に帰着します。"
+  Hint (hidden := true) "入力例　`funext a`"
   funext a
-  Hint (strict := true) "両辺は商型の計算規則により等しくなります。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "両辺は商型の計算規則により等しくなります。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.descendOnRep

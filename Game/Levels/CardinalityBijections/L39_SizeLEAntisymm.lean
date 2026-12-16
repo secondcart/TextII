@@ -14,17 +14,17 @@ Introduction "
 
 /-- 濃度の比較：反対称性に対応する性質。 -/
 Statement {α β : Type*} (hab : TextII.SizeLE α β) (hba : TextII.SizeLE β α) : TextII.SameSize α β := by
-  Hint (strict := true) "{α} から {β} への単射を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hab} with ⟨f⟩`"
+  Hint "{α} から {β} への単射を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hab} with ⟨f⟩`"
   rcases hab with ⟨f⟩
-  Hint (strict := true) "{β} から {α} への単射を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hba} with ⟨g⟩`"
+  Hint "{β} から {α} への単射を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hba} with ⟨g⟩`"
   rcases hba with ⟨g⟩
   Hint (strict := true) "この性質から全単射を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.schroederBernstein {f} {g} {f}.injective {g}.injective with ⟨h, hh⟩`"
   rcases TextII.schroederBernstein f g f.injective g.injective with ⟨h, hh⟩
-  Hint (strict := true) "濃度の一致を示す全単射を作ります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Equiv.ofBijective {h} {hh}⟩`"
+  Hint "濃度の一致を示す全単射を作ります。"
+  Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective {h} {hh}⟩`"
   exact ⟨Equiv.ofBijective h hh⟩
 
 NewTheorem TextII.sizeLETrans

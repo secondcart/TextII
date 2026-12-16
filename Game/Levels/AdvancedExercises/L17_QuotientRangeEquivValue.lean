@@ -14,8 +14,8 @@ Introduction "
 
 /-- 商型と像の全単射は代表元の値を保つ。 -/
 Statement {α β : Type*} (f : α → β) (a : α) : (TextII.quotientRangeEquiv f (TextII.projection (TextII.fiberSetoid f) a)).val = f a := by
-  Hint (strict := true) "構成した Equiv の正方向はもとの誘導写像です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "構成した Equiv の正方向はもとの誘導写像です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.quotientRangeEquiv

@@ -14,8 +14,8 @@ Introduction "
 
 /-- 可算集合の像は可算。 -/
 Statement {α β : Type*} [Countable α] (f : α → β) : (Set.range f).Countable := by
-  Hint (strict := true) "終域を像に制限した全射を再利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Function.Surjective.countable (TextII.toRangeSurjective {f})`"
+  Hint "終域を像に制限した全射を再利用します。"
+  Hint (hidden := true) "入力例　`exact Function.Surjective.countable (TextII.toRangeSurjective {f})`"
   exact Function.Surjective.countable (TextII.toRangeSurjective f)
 
 NewTheorem Function.Surjective.countable TextII.countableFromEnumeration

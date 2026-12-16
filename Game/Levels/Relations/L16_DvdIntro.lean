@@ -10,14 +10,14 @@ dvdRel a b は、ある整数 k が存在して b = a*k となることです。
 
 /-- 整数の整除関係：成立。 -/
 Statement : TextII.dvdRel 2 6 := by
-  Hint (strict := true) "整除の定義を存在命題に展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.dvdRel`"
+  Hint "整除の定義を存在命題に展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.dvdRel`"
   unfold TextII.dvdRel
-  Hint (strict := true) "6 = 2*3 なので証人 3 を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨3, ?_⟩`"
+  Hint "6 = 2*3 なので証人 3 を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨3, ?_⟩`"
   refine ⟨3, ?_⟩
-  Hint (strict := true) "残りの等式を計算で証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "残りの等式を計算で証明します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.dvdRel

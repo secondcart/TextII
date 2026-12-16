@@ -14,11 +14,11 @@ Introduction "
 
 /-- 1 は2の部分集合。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : TextII.ObjectSubset E (TextII.oneOf z s) (TextII.twoOf z s) := by
-  Hint (strict := true) "1 の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "1 の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "1 の元は1の後者にも属します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.memSuccOfMem {E} {s} {hs} (TextII.oneOf {z} {s}) {x} {hx}`"
+  Hint "1 の元は1の後者にも属します。"
+  Hint (hidden := true) "入力例　`exact TextII.memSuccOfMem {E} {s} {hs} (TextII.oneOf {z} {s}) {x} {hx}`"
   exact TextII.memSuccOfMem E s hs (TextII.oneOf z s) x hx
 
 NewTheorem TextII.oneMemTwo

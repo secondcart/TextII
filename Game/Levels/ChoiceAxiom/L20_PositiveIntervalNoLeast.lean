@@ -14,11 +14,11 @@ Introduction "
 
 /-- 半開区間には最小元がない。 -/
 Statement : ¬ ∃ m ∈ Set.Ioc (0 : ℝ) 1, ∀ x ∈ Set.Ioc (0 : ℝ) 1, m ≤ x := by
-  Hint (strict := true) "最小元が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro he`"
+  Hint "最小元が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro he`"
   intro he
-  Hint (strict := true) "最小元と所属と最小性を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {he} with ⟨m, hm, hmin⟩`"
+  Hint "最小元と所属と最小性を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {he} with ⟨m, hm, hmin⟩`"
   rcases he with ⟨m, hm, hmin⟩
   Hint (strict := true) "半分も同じ集合に属することを示します。途中で使う `{m} / 2 ∈ Ioc 0 1` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hhalf : {m} / 2 ∈ Set.Ioc (0 : ℝ) 1 := TextII.positiveHalfMem {m} {hm}`"
@@ -26,8 +26,8 @@ Statement : ¬ ∃ m ∈ Set.Ioc (0 : ℝ) 1, ∀ x ∈ Set.Ioc (0 : ℝ) 1, m �
   Hint (strict := true) "最小性を半分の値に適用します。途中で使う `{m} ≤ {m} / 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hle : {m} ≤ {m} / 2 := {hmin} ({m} / 2) {hhalf}`"
   have hle : m ≤ m / 2 := hmin (m / 2) hhalf
-  Hint (strict := true) "正の値が自分の半分以下になることはありません。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith [{hm}.1]`"
+  Hint "正の値が自分の半分以下になることはありません。"
+  Hint (hidden := true) "入力例　`linarith [{hm}.1]`"
   linarith [hm.1]
 
 NewTheorem TextII.positiveHalfMem

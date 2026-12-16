@@ -12,14 +12,14 @@ Introduction "
 
 /-- 1は偶数ではない。 -/
 Statement : ¬ ∃ n : ℤ, (1 : ℤ) = 2 * n := by
-  Hint (strict := true) "1が偶数と仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "1が偶数と仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "2倍して1になる整数を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨n, hn⟩`"
+  Hint "2倍して1になる整数を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨n, hn⟩`"
   rcases h with ⟨n, hn⟩
-  Hint (strict := true) "そのような整数は存在しません。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "そのような整数は存在しません。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.doubleNotMul

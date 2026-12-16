@@ -15,11 +15,11 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (a b : α) (ha : a ∉
   Hint (strict := true) "出力の等号の両辺に {g} を適用します。途中で使う `{g} (TextII.sbMap {f} {g} {a}) = {g} (TextII.sbMap {f} {g} {b})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h := congrArg {g} {heq}`"
   have h := congrArg g heq
-  Hint (strict := true) "両辺を元の入力に書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.sbOutside {f} {g} {a} {ha}, TextII.sbOutside {f} {g} {b} {hb}] at {h}`"
+  Hint "両辺を元の入力に書き換えます。"
+  Hint (hidden := true) "入力例　`rw [TextII.sbOutside {f} {g} {a} {ha}, TextII.sbOutside {f} {g} {b} {hb}] at {h}`"
   rw [TextII.sbOutside f g a ha, TextII.sbOutside f g b hb] at h
-  Hint (strict := true) "得られた入力の等号を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "得られた入力の等号を使います。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 NewTheorem TextII.sbBothInside

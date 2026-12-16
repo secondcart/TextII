@@ -14,8 +14,8 @@ Introduction "
 
 /-- 具体例：二つの対象に自己所属はない。 -/
 Statement (x : Bool) : ¬ TextII.toyMem x x := by
-  Hint (strict := true) "false と true の場合に分け、定義と Bool の等号を簡約します。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {x} <;> simp [TextII.toyMem]`"
+  Hint "false と true の場合に分け、定義と Bool の等号を簡約します。"
+  Hint (hidden := true) "入力例　`cases {x} <;> simp [TextII.toyMem]`"
   cases x <;> simp [TextII.toyMem]
 
 Conclusion "

@@ -14,11 +14,11 @@ Introduction "
 
 /-- 反例の準備：第一の関係。 -/
 Statement : TextII.rawRatRel (1, 1) (0, 0) := by
-  Hint (strict := true) "交差積を計算します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change (1 : ℤ) * 0 = 1 * 0`"
+  Hint "交差積を計算します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change (1 : ℤ) * 0 = 1 * 0`"
   change (1 : ℤ) * 0 = 1 * 0
-  Hint (strict := true) "両辺は0です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "両辺は0です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.rawRatRel

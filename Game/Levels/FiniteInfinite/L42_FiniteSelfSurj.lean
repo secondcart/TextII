@@ -12,14 +12,14 @@ Introduction "
 
 /-- 有限集合上の単射は全射。 -/
 Statement {α : Type*} [Finite α] (f : α → α) (hf : Function.Injective f) : Function.Surjective f := by
-  Hint (strict := true) "全射性を像が全体集合と等しいことに帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.surjIffRangeUniv {f}).mpr`"
+  Hint "全射性を像が全体集合と等しいことに帰着します。"
+  Hint (hidden := true) "入力例　`apply (TextII.surjIffRangeUniv {f}).mpr`"
   apply (TextII.surjIffRangeUniv f).mpr
-  Hint (strict := true) "像が全体集合と等しくないと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`by_contra hn`"
+  Hint "像が全体集合と等しくないと仮定します。"
+  Hint (hidden := true) "入力例　`by_contra hn`"
   by_contra hn
-  Hint (strict := true) "この性質により、像への全単射は存在しないはずです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.noEquivProper (Set.range {f}) {hn} (TextII.toRangeEquiv {f} {hf})`"
+  Hint "この性質により、像への全単射は存在しないはずです。"
+  Hint (hidden := true) "入力例　`exact TextII.noEquivProper (Set.range {f}) {hn} (TextII.toRangeEquiv {f} {hf})`"
   exact TextII.noEquivProper (Set.range f) hn (TextII.toRangeEquiv f hf)
 
 NewTheorem TextII.toRangeEquiv

@@ -17,14 +17,14 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injecti
   Hint (strict := true) "A* の元で {f} a = {b} となる証人を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.sbStepBack {f} {g} {hg} {b} {hb} with ⟨a, ha, heq⟩`"
   rcases TextII.sbStepBack f g hg b hb with ⟨a, ha, heq⟩
-  Hint (strict := true) "この {a} を写像の原像として選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{a}, ?_⟩`"
+  Hint "この {a} を写像の原像として選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{a}, ?_⟩`"
   refine ⟨a, ?_⟩
-  Hint (strict := true) "中側の計算規則で {f} {a} に書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.sbInside {f} {g} {a} {ha}]`"
+  Hint "中側の計算規則で {f} {a} に書き換えます。"
+  Hint (hidden := true) "入力例　`rw [TextII.sbInside {f} {g} {a} {ha}]`"
   rw [TextII.sbInside f g a ha]
-  Hint (strict := true) "{f} {a} = {b} は既に証明されています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {heq}`"
+  Hint "{f} {a} = {b} は既に証明されています。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
 
 NewTheorem TextII.sbStepBack

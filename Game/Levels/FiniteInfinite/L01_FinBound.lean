@@ -10,8 +10,8 @@ Introduction "
 
 /-- Fin n の元に含まれる範囲の証明。 -/
 Statement (n : ℕ) (i : Fin n) : i.val < n := by
-  Hint (strict := true) "Fin の範囲の証明を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {i}.isLt`"
+  Hint "Fin の範囲の証明を取り出します。"
+  Hint (hidden := true) "入力例　`exact {i}.isLt`"
   exact i.isLt
 
 Conclusion "

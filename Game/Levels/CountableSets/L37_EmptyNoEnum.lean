@@ -14,14 +14,14 @@ Introduction "
 
 /-- 空集合には自然数からの写像がない。 -/
 Statement : ¬ Nonempty (ℕ → Fin 0) := by
-  Hint (strict := true) "写像が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "写像が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "写像を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "写像を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint (strict := true) "0の出力は存在しない型の元になり矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Fin.elim0 ({e} 0)`"
+  Hint "0の出力は存在しない型の元になり矛盾します。"
+  Hint (hidden := true) "入力例　`exact Fin.elim0 ({e} 0)`"
   exact Fin.elim0 (e 0)
 
 NewTheorem TextII.countableIffEnumeration

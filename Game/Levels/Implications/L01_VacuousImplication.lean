@@ -10,14 +10,14 @@ Introduction "
 
 /-- 偽の仮定を持つ含意。 -/
 Statement : (4 : ℤ) ∣ 3 → Even (3 : ℤ) := by
-  Hint (strict := true) "4 が 3 を割り切ると仮定します。前提そのものに注目しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "4 が 3 を割り切ると仮定します。前提そのものに注目しましょう。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "前提が不可能なら、3 が偶数であることを直接示す必要はありません。矛盾を目標にします。"
-  Hint (hidden := true) (strict := true) "入力例　`exfalso`"
+  Hint "前提が不可能なら、3 が偶数であることを直接示す必要はありません。矛盾を目標にします。"
+  Hint (hidden := true) "入力例　`exfalso`"
   exfalso
-  Hint (strict := true) "3 は 4 の倍数ではありません。割り切れるという仮定を計算で確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num at {h}`"
+  Hint "3 は 4 の倍数ではありません。割り切れるという仮定を計算で確かめます。"
+  Hint (hidden := true) "入力例　`norm_num at {h}`"
   norm_num at h
 
 NewTactic exfalso

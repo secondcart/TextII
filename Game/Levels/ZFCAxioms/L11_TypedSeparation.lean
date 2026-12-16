@@ -12,14 +12,14 @@ Introduction "
 
 /-- 型付き集合における分出。 -/
 Statement {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α, x ∈ B ↔ x ∈ A ∧ P x := by
-  Hint (strict := true) "前回定義した限定集合を証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨TextII.restrictSet {A} {P}, ?_⟩`"
+  Hint "前回定義した限定集合を証人にします。"
+  Hint (hidden := true) "入力例　`refine ⟨TextII.restrictSet {A} {P}, ?_⟩`"
   refine ⟨TextII.restrictSet A P, ?_⟩
-  Hint (strict := true) "任意の元について所属条件を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の元について所属条件を確認します。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "所属条件は定義上同じです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "所属条件は定義上同じです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.selfInPower

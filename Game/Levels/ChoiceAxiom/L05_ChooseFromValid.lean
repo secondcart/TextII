@@ -12,11 +12,11 @@ chooseFrom は Classical.choose によって存在命題から元を選ぶ非計
 
 /-- 一般の選択：選んだ元が条件を満たす。 -/
 Statement {ι α : Type*} (A : ι → Set α) (h : ∀ i, (A i).Nonempty) : TextII.IsChoiceFunction A (TextII.chooseFrom A h) := by
-  Hint (strict := true) "任意の添字について選択条件を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro i`"
+  Hint "任意の添字について選択条件を示します。"
+  Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint (strict := true) "選んだ証人が集合に属するという性質を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Classical.choose_spec ({h} {i})`"
+  Hint "選んだ証人が集合に属するという性質を利用します。"
+  Hint (hidden := true) "入力例　`exact Classical.choose_spec ({h} {i})`"
   exact Classical.choose_spec (h i)
 
 NewDefinition TextII.chooseFrom

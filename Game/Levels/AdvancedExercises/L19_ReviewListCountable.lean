@@ -14,8 +14,8 @@ Introduction "
 
 /-- 可算型の有限列全体は可算。 -/
 Statement (α : Type*) [Countable α] : Countable (List α) := by
-  Hint (strict := true) "有限列全体の可算性を表す既存の型クラスを利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`infer_instance`"
+  Hint "有限列全体の可算性を表す既存の型クラスを利用します。"
+  Hint (hidden := true) "入力例　`infer_instance`"
   infer_instance
 
 NewTheorem TextII.listToFiniteSetSurj

@@ -21,8 +21,8 @@ Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductive
   Hint (strict := true) "閉性をもう一度使います。途中で使う `{s} ({s} {z}) ∈ {I}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : {s} ({s} {z}) ∈ {I} := {hI}.2 ({s} {z}) {h1}`"
   have h2 : s (s z) ∈ I := hI.2 (s z) h1
-  Hint (strict := true) "目標は `{s} {z} ∈ {I} ∧ {s} ({s} {z}) ∈ {I}` です。二つの結果をまとめます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{h1}, {h2}⟩`"
+  Hint "目標は `{s} {z} ∈ {I} ∧ {s} ({s} {z}) ∈ {I}` です。二つの結果をまとめます。"
+  Hint (hidden := true) "入力例　`exact ⟨{h1}, {h2}⟩`"
   exact ⟨h1, h2⟩
 
 NewDefinition TextII.IsInductiveSet

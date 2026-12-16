@@ -19,11 +19,11 @@ Introduction "
 
 /-- 復号写像：原像がない場合。 -/
 Statement {α : Type*} (i : Set α → α) (x : α) (hx : ¬ ∃ S : Set α, i S = x) : TextII.cantorDecode i x = ∅ := by
-  Hint (strict := true) "復号写像の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.cantorDecode`"
+  Hint "復号写像の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.cantorDecode`"
   unfold TextII.cantorDecode
-  Hint (strict := true) "原像が存在しないので条件分岐の偽側を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [dite_eq_right {hx}]`"
+  Hint "原像が存在しないので条件分岐の偽側を使います。"
+  Hint (hidden := true) "入力例　`rw [dite_eq_right {hx}]`"
   rw [dite_eq_right hx]
 
 NewDefinition TextII.cantorDecode

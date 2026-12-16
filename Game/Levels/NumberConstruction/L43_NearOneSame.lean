@@ -14,8 +14,8 @@ Introduction "
 
 /-- 異なるCauchy列が同じ実数を表す。 -/
 Statement : TextII.mkReal (TextII.constSeq 1) = TextII.mkReal TextII.nearOneSeq := by
-  Hint (strict := true) "同値関係から商型の等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.seqMkEq _ _ TextII.nearOneRel`"
+  Hint "同値関係から商型の等号を得ます。"
+  Hint (hidden := true) "入力例　`exact TextII.seqMkEq _ _ TextII.nearOneRel`"
   exact TextII.seqMkEq _ _ TextII.nearOneRel
 
 NewTheorem TextII.nearOneRel

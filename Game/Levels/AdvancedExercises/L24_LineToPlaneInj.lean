@@ -14,11 +14,11 @@ Introduction "
 
 /-- 実数直線から実数平面への単射。 -/
 Statement : Function.Injective TextII.lineToPlane := by
-  Hint (strict := true) "二つの出力の等号を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x y h`"
+  Hint "二つの出力の等号を仮定します。"
+  Hint (hidden := true) "入力例　`intro x y h`"
   intro x y h
-  Hint (strict := true) "第一成分の等号から元の実数の等号が従います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun p : ℝ × ℝ => p.1) {h}`"
+  Hint "第一成分の等号から元の実数の等号が従います。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun p : ℝ × ℝ => p.1) {h}`"
   exact congrArg (fun p : ℝ × ℝ => p.1) h
 
 NewDefinition TextII.lineToPlane

@@ -14,14 +14,14 @@ Introduction "
 
 /-- 整数の関係：対称性。 -/
 Statement (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.intRel q p := by
-  Hint (strict := true) "仮定を交差和の等式にします。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff] at {h}`"
+  Hint "仮定を交差和の等式にします。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff] at {h}`"
   rw [TextII.intRel_iff] at h
-  Hint (strict := true) "目標の交差和も明示します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff]`"
+  Hint "目標の交差和も明示します。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff]`"
   rw [TextII.intRel_iff]
-  Hint (strict := true) "線形算術で等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "線形算術で等号を得ます。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.intRelRefl

@@ -12,17 +12,17 @@ Introduction "
 
 /-- 一次写像は全射。 -/
 Statement : Function.Surjective TextII.affine := by
-  Hint (strict := true) "任意の出力 y を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y`"
+  Hint "任意の出力 y を取ります。"
+  Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint (strict := true) "2x+1={y} を x について解き、証人を ({y}-1)/2 と選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨({y} - 1) / 2, ?_⟩`"
+  Hint "2x+1={y} を x について解き、証人を ({y}-1)/2 と選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨({y} - 1) / 2, ?_⟩`"
   refine ⟨(y - 1) / 2, ?_⟩
-  Hint (strict := true) "affine の定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * (({y} - 1) / 2) + 1 = {y}`"
+  Hint "affine の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * (({y} - 1) / 2) + 1 = {y}`"
   change 2 * ((y - 1) / 2) + 1 = y
-  Hint (strict := true) "選んだ証人が実際に {y} を与えることを計算で確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "選んだ証人が実際に {y} を与えることを計算で確認します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 Conclusion "

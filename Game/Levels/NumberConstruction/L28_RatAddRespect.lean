@@ -14,14 +14,14 @@ Introduction "
 
 /-- 有理数の加法は代表元によらない。 -/
 Statement (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q') := by
-  Hint (strict := true) "中間の代表元を指定します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.ratRelTrans _ (TextII.ratAddPair {p'} {q}) _`"
+  Hint "中間の代表元を指定します。"
+  Hint (hidden := true) "入力例　`apply TextII.ratRelTrans _ (TextII.ratAddPair {p'} {q}) _`"
   apply TextII.ratRelTrans _ (TextII.ratAddPair p' q) _
-  Hint (strict := true) "第一の取り替えです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.ratAddLeft {p} {p'} {q} {hp}`"
+  Hint "第一の取り替えです。"
+  Hint (hidden := true) "入力例　`exact TextII.ratAddLeft {p} {p'} {q} {hp}`"
   exact TextII.ratAddLeft p p' q hp
-  Hint (strict := true) "第二の取り替えです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.ratAddRight {p'} {q} {q'} {hq}`"
+  Hint "第二の取り替えです。"
+  Hint (hidden := true) "入力例　`exact TextII.ratAddRight {p'} {q} {q'} {hq}`"
   exact TextII.ratAddRight p' q q' hq
 
 NewTheorem TextII.ratAddRight

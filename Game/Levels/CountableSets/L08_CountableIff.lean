@@ -12,11 +12,11 @@ Introduction "
 
 /-- 可算なら有限または可算無限。 -/
 Statement (α : Type*) : Countable α ↔ Finite α ∨ TextII.CountablyInfinite α := by
-  Hint (strict := true) "同値の二方向を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値の二方向を証明します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "含意の前提を仮定に移し、結論を目標に残します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hc`"
+  Hint "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint (hidden := true) "入力例　`intro hc`"
   intro hc
   Hint (strict := true) "可算性を局所型クラスとして利用します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Countable {α} := {hc}`"
@@ -24,35 +24,35 @@ Statement (α : Type*) : Countable α ↔ Finite α ∨ TextII.CountablyInfinite
   Hint (strict := true) "有限か無限かで分けます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases finite_or_infinite {α} with hf | hi`"
   rcases finite_or_infinite α with hf | hi
-  Hint (strict := true) "有限の場合は左の選言です。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "有限の場合は左の選言です。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "目標は `Finite {α}` です。有限性は仮定そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hf}`"
+  Hint "目標は `Finite {α}` です。有限性は仮定そのものです。"
+  Hint (hidden := true) "入力例　`exact {hf}`"
   exact hf
-  Hint (strict := true) "無限の場合は可算無限性を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "無限の場合は可算無限性を示します。"
+  Hint (hidden := true) "入力例　`right`"
   right
   Hint (strict := true) "無限性を局所型クラスに登録します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Infinite {α} := {hi}`"
   letI : Infinite α := hi
-  Hint (strict := true) "可算かつ無限の結果を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.countablyInfiniteOfCountable {α}`"
+  Hint "可算かつ無限の結果を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.countablyInfiniteOfCountable {α}`"
   exact TextII.countablyInfiniteOfCountable α
-  Hint (strict := true) "逆方向では選言を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "逆方向では選言を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "有限または可算無限に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with hf | hi`"
+  Hint "有限または可算無限に分けます。"
+  Hint (hidden := true) "入力例　`rcases {h} with hf | hi`"
   rcases h with hf | hi
   Hint (strict := true) "有限性を局所型クラスに登録します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Finite {α} := {hf}`"
   letI : Finite α := hf
-  Hint (strict := true) "有限型は可算であるインスタンスを探します。"
-  Hint (hidden := true) (strict := true) "入力例　`infer_instance`"
+  Hint "有限型は可算であるインスタンスを探します。"
+  Hint (hidden := true) "入力例　`infer_instance`"
   infer_instance
-  Hint (strict := true) "目標は `Countable {α}` です。可算無限なら可算です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.countablyInfiniteCountable {α} {hi}`"
+  Hint "目標は `Countable {α}` です。可算無限なら可算です。"
+  Hint (hidden := true) "入力例　`exact TextII.countablyInfiniteCountable {α} {hi}`"
   exact TextII.countablyInfiniteCountable α hi
 
 NewTheorem finite_or_infinite TextII.countablyInfiniteCountable

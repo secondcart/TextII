@@ -18,8 +18,8 @@ Statement {α : Type*} {R : α → α → Prop} {B : Set α} {m n : α} (hR : Te
   Hint (strict := true) "最小元 {n} は {m} 以下です。途中で使う `{R} {n} {m}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hnm : {R} {n} {m} := {hn}.2 {m} {hm}.1`"
   have hnm : R n m := hn.2 m hm.1
-  Hint (strict := true) "双方向の関係から等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hR}.2.1 {m} {n} {hmn} {hnm}`"
+  Hint "双方向の関係から等号を得ます。"
+  Hint (hidden := true) "入力例　`exact {hR}.2.1 {m} {n} {hmn} {hnm}`"
   exact hR.2.1 m n hmn hnm
 
 NewDefinition TextII.LeastIn

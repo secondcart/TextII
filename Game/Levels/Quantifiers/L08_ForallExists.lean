@@ -12,14 +12,14 @@ Introduction "
 
 /-- 任意の実数より大きい実数が存在する。 -/
 Statement : ∀ x : ℝ, ∃ y : ℝ, y > x := by
-  Hint (strict := true) "後で選ぶ y は x に依存して構いません。先に x を任意に固定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "後で選ぶ y は x に依存して構いません。先に x を任意に固定します。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "どんな x からでも、それに 1 を足せばより大きい数を作れます。"
-  Hint (hidden := true) (strict := true) "入力例　`use {x} + 1`"
+  Hint "どんな x からでも、それに 1 を足せばより大きい数を作れます。"
+  Hint (hidden := true) "入力例　`use {x} + 1`"
   use x + 1
-  Hint (strict := true) "両辺から x を引くと、比較すべき差は正の数 1 です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "両辺から x を引くと、比較すべき差は正の数 1 です。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 Conclusion "

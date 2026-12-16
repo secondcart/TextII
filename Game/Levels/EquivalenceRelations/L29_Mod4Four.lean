@@ -19,59 +19,59 @@ Statement (n : ℤ) : TextII.class4 n = TextII.class4 0 ∨ TextII.class4 n = Te
   Hint (strict := true) "剰余が四通りのいずれかであることを使います。"
   Hint (hidden := true) (strict := true) "入力例　`have hr := TextII.mod4RemainderCases {n}`"
   have hr := TextII.mod4RemainderCases n
-  Hint (strict := true) "剰余の値で四つの場合に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hr} with h0 | h1 | h2 | h3`"
+  Hint "剰余の値で四つの場合に分けます。"
+  Hint (hidden := true) "入力例　`rcases {hr} with h0 | h1 | h2 | h3`"
   rcases hr with h0 | h1 | h2 | h3
-  Hint (strict := true) "剰余0の場合、最初の選言を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "剰余0の場合、最初の選言を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "{heq} の剰余を0へ書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{h0}] at {heq}`"
+  Hint "{heq} の剰余を0へ書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{h0}] at {heq}`"
   rw [h0] at heq
-  Hint (strict := true) "目標は `TextII.class4 {n} = TextII.class4 0` です。得られた等号が目標です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {heq}`"
+  Hint "目標は `TextII.class4 {n} = TextII.class4 0` です。得られた等号が目標です。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
-  Hint (strict := true) "剰余1の場合、最初の候補を除きます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "剰余1の場合、最初の候補を除きます。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "二番目の候補を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "二番目の候補を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "剰余を1へ書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{h1}] at {heq}`"
+  Hint "剰余を1へ書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{h1}] at {heq}`"
   rw [h1] at heq
-  Hint (strict := true) "仮定の中から、目標と同じ命題を探してください。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {heq}`"
+  Hint "仮定の中から、目標と同じ命題を探してください。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
-  Hint (strict := true) "剰余2の場合、最初の候補を除きます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "剰余2の場合、最初の候補を除きます。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "二番目の候補を除きます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "二番目の候補を除きます。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "三番目の候補を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "三番目の候補を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "剰余を2へ書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{h2}] at {heq}`"
+  Hint "剰余を2へ書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{h2}] at {heq}`"
   rw [h2] at heq
-  Hint (strict := true) "仮定の中から、目標と同じ命題を探してください。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {heq}`"
+  Hint "仮定の中から、目標と同じ命題を探してください。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
-  Hint (strict := true) "剰余3の場合、最初の候補を除きます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "剰余3の場合、最初の候補を除きます。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "二番目の候補を除きます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "二番目の候補を除きます。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "四番目の候補を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "四番目の候補を選びます。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "剰余を3へ書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{h3}] at {heq}`"
+  Hint "剰余を3へ書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{h3}] at {heq}`"
   rw [h3] at heq
-  Hint (strict := true) "仮定の中から、目標と同じ命題を探してください。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {heq}`"
+  Hint "仮定の中から、目標と同じ命題を探してください。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
 
 NewTheorem TextII.mod4Remainder TextII.mod4RemainderCases

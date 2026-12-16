@@ -11,8 +11,8 @@ Introduction "
 
 /-- 演習：11は素数である。 -/
 Statement : Nat.Prime 11 := by
-  Hint (strict := true) "11 は具体的な自然数なので、1 と自分自身以外に正の約数があるかを有限の計算で判定できます。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "11 は具体的な自然数なので、1 と自分自身以外に正の約数があるかを有限の計算で判定できます。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 Conclusion "

@@ -14,17 +14,17 @@ Introduction "
 
 /-- 像と逆像の等式と全射性の必要十分条件。 -/
 Statement {α β : Type*} (f : α → β) : (∀ T : Set β, f '' (f ⁻¹' T) = T) ↔ Function.Surjective f := by
-  Hint (strict := true) "二方向を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二方向を示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "等式から全射性を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.surjOfImagePreimage {f}`"
+  Hint "等式から全射性を得ます。"
+  Hint (hidden := true) "入力例　`exact TextII.surjOfImagePreimage {f}`"
   exact TextII.surjOfImagePreimage f
-  Hint (strict := true) "全射性と任意の集合を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hf T`"
+  Hint "全射性と任意の集合を取ります。"
+  Hint (hidden := true) "入力例　`intro hf T`"
   intro hf T
-  Hint (strict := true) "目標は `{f} '' {f} ⁻¹' {T} = {T}` です。全射性から等式を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.reviewImagePreimageOfSurj {f} {hf} {T}`"
+  Hint "目標は `{f} '' {f} ⁻¹' {T} = {T}` です。全射性から等式を得ます。"
+  Hint (hidden := true) "入力例　`exact TextII.reviewImagePreimageOfSurj {f} {hf} {T}`"
   exact TextII.reviewImagePreimageOfSurj f hf T
 
 NewTheorem TextII.surjOfImagePreimage

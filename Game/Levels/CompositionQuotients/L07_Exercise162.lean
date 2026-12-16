@@ -12,14 +12,14 @@ Introduction "
 
 /-- 合成が全単射の場合。 -/
 Statement {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Bijective (g ∘ f)) : Function.Injective f ∧ Function.Surjective g := by
-  Hint (strict := true) "連言を二つに分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "連言を二つに分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `Function.Injective {f}` です。合成の単射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.injectiveOfComp {f} {g} {h}.1`"
+  Hint "目標は `Function.Injective {f}` です。合成の単射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.injectiveOfComp {f} {g} {h}.1`"
   exact TextII.injectiveOfComp f g h.1
-  Hint (strict := true) "目標は `Function.Surjective {g}` です。合成の全射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.surjectiveOfComp {f} {g} {h}.2`"
+  Hint "目標は `Function.Surjective {g}` です。合成の全射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.surjectiveOfComp {f} {g} {h}.2`"
   exact TextII.surjectiveOfComp f g h.2
 
 NewTheorem TextII.surjectiveOfComp

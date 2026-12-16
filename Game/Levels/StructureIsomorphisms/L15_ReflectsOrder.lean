@@ -15,8 +15,8 @@ Introduction "
 
 /-- 全順序を定義域とする単射は順序を反映する。 -/
 Statement {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf : Function.Injective f) (hm : Monotone f) (x y : α) (hxy : f x ≤ f y) : x ≤ y := by
-  Hint (strict := true) "反対の大小関係を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`by_contra hn`"
+  Hint "反対の大小関係を仮定します。"
+  Hint (hidden := true) "入力例　`by_contra hn`"
   by_contra hn
   Hint (strict := true) "定義域の全順序性から逆向きの狭義不等式が従います。"
   Hint (hidden := true) (strict := true) "入力例　`have hyx : {y} < {x} := lt_of_not_ge {hn}`"
@@ -30,8 +30,8 @@ Statement {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf
   Hint (strict := true) "単射性で元の等号に戻ります。途中で使う `{x} = {y}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {x} = {y} := {hf} {he}`"
   have heq : x = y := hf he
-  Hint (strict := true) "元の等号から広義不等式を得て矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hn} (le_of_eq {heq})`"
+  Hint "元の等号から広義不等式を得て矛盾します。"
+  Hint (hidden := true) "入力例　`exact {hn} (le_of_eq {heq})`"
   exact hn (le_of_eq heq)
 
 NewTheorem TextII.idReverseNotPreserving le_of_eq

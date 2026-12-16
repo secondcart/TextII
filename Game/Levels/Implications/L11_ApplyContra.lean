@@ -10,11 +10,11 @@ Introduction "
 
 /-- 対偶の定理を具体的な整数に使う。 -/
 Statement (n : ℤ) : ¬ Even n → ¬ (4 ∣ n) := by
-  Hint (strict := true) "偶数でないことから 4 の倍数でないことを示すには、逆向きに両方を否定した元の含意を使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.contraIff (4 ∣ {n}) (Even {n})).mp`"
+  Hint "偶数でないことから 4 の倍数でないことを示すには、逆向きに両方を否定した元の含意を使えます。"
+  Hint (hidden := true) "入力例　`apply (TextII.contraIff (4 ∣ {n}) (Even {n})).mp`"
   apply (TextII.contraIff (4 ∣ n) (Even n)).mp
-  Hint (strict := true) "4 の倍数なら偶数であることを、すでに任意の整数について証明しました。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.evenOfFour {n}`"
+  Hint "4 の倍数なら偶数であることを、すでに任意の整数について証明しました。"
+  Hint (hidden := true) "入力例　`exact TextII.evenOfFour {n}`"
   exact TextII.evenOfFour n
 
 NewTheorem TextII.contraIff TextII.evenOfFour

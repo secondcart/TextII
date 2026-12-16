@@ -14,14 +14,14 @@ A の元のうち自分自身に属さないものを集めて R とします。
 
 /-- 補充演習A：R(A)はAの部分集合。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : TextII.ObjectSubset E R A := by
-  Hint (strict := true) "{R} に属する任意の対象 x を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "{R} に属する任意の対象 x を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
   Hint (strict := true) "限定された所属条件の順方向を適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {x} {A} ∧ ¬ {E} {x} {x} := ({hR} {x}).mp {hx}`"
   have h : E x A ∧ ¬ E x x := (hR x).mp hx
-  Hint (strict := true) "連言の第一成分が {A} への所属です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}.1`"
+  Hint "連言の第一成分が {A} への所属です。"
+  Hint (hidden := true) "入力例　`exact {h}.1`"
   exact h.1
 
 NewDefinition TextII.ObjectSubset

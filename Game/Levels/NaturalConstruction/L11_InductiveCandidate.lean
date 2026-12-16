@@ -14,17 +14,17 @@ Introduction "
 
 /-- 出発点 I 自身も候補に含まれる。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) : I ∈ TextII.inductiveSubsets z s I := by
-  Hint (strict := true) "部分集合の条件と帰納性に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "部分集合の条件と帰納性に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{I} 自身への包含を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "{I} 自身への包含を示します。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "目標は `{x} ∈ {I}` です。同じ集合への所属です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "目標は `{x} ∈ {I}` です。同じ集合への所属です。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
-  Hint (strict := true) "{I} は帰納的と仮定されています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hI}`"
+  Hint "{I} は帰納的と仮定されています。"
+  Hint (hidden := true) "入力例　`exact {hI}`"
   exact hI
 
 NewDefinition TextII.inductiveSubsets

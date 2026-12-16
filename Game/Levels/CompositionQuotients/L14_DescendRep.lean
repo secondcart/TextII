@@ -12,8 +12,8 @@ descend は Quotient.lift を用いた学習用の定義です。
 
 /-- 商型からの写像：代表元での値。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
-  Hint (strict := true) "定義と計算規則を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "定義と計算規則を利用します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.descend

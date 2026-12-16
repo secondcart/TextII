@@ -12,14 +12,14 @@ Introduction "
 
 /-- 反例の準備：法4で0と4は同値。 -/
 Statement : TextII.qmod 4 0 = TextII.qmod 4 4 := by
-  Hint (strict := true) "同値性の証明に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Quotient.sound`"
+  Hint "同値性の証明に帰着します。"
+  Hint (hidden := true) "入力例　`apply Quotient.sound`"
   apply Quotient.sound
-  Hint (strict := true) "証人 -1 を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨-1, ?_⟩`"
+  Hint "証人 -1 を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨-1, ?_⟩`"
   refine ⟨-1, ?_⟩
-  Hint (strict := true) "具体的な整数の計算を行います。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "具体的な整数の計算を行います。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.mod4To2Surjective

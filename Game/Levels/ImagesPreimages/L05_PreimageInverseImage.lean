@@ -12,38 +12,38 @@ Introduction "
 
 /-- 逆写像による像と逆像。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (hl : Function.LeftInverse g f) (hr : Function.RightInverse g f) (T : Set β) : f ⁻¹' T = g '' T := by
-  Hint (strict := true) "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の等号を所属条件の同値に帰着します。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "定義域の任意の入力 x を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "定義域の任意の入力 x を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "左辺は逆像、右辺は逆写像による像の所属です。"
-  Hint (hidden := true) (strict := true) "入力例　`change {f} {x} ∈ {T} ↔ ∃ y ∈ {T}, {g} y = {x}`"
+  Hint "左辺は逆像、右辺は逆写像による像の所属です。"
+  Hint (hidden := true) "入力例　`change {f} {x} ∈ {T} ↔ ∃ y ∈ {T}, {g} y = {x}`"
   change f x ∈ T ↔ ∃ y ∈ T, g y = x
-  Hint (strict := true) "同値を二方向に分けます。最初は `{f} {x} ∈ {T} → ∃ y ∈ {T}, {g} y = {x}` です。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値を二方向に分けます。最初は `{f} {x} ∈ {T} → ∃ y ∈ {T}, {g} y = {x}` です。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{f} {x} が {T} に属すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hx`"
+  Hint "{f} {x} が {T} に属すると仮定します。"
+  Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint (strict := true) "像の証人に {f} {x} を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{f} {x}, {hx}, ?_⟩`"
+  Hint "像の証人に {f} {x} を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{f} {x}, {hx}, ?_⟩`"
   refine ⟨f x, hx, ?_⟩
-  Hint (strict := true) "左逆写像の条件で {g} ({f} {x}) = {x} を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hl} {x}`"
+  Hint "左逆写像の条件で {g} ({f} {x}) = {x} を示します。"
+  Hint (hidden := true) "入力例　`exact {hl} {x}`"
   exact hl x
-  Hint (strict := true) "逆方向：逆写像による像への所属を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "逆方向：逆写像による像への所属を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "証人 y と所属 hy、等号 hgy を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨y, hy, hgy⟩`"
+  Hint "証人 y と所属 hy、等号 hgy を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨y, hy, hgy⟩`"
   rcases h with ⟨y, hy, hgy⟩
-  Hint (strict := true) "{x} を {g} {y} に置き換え、右逆写像の条件で {f} ({g} {y}) を {y} に戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [← {hgy}, {hr} {y}]`"
+  Hint "{x} を {g} {y} に置き換え、右逆写像の条件で {f} ({g} {y}) を {y} に戻します。"
+  Hint (hidden := true) "入力例　`rw [← {hgy}, {hr} {y}]`"
   rw [← hgy, hr y]
-  Hint (strict := true) "{y} が {T} に属することを使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hy}`"
+  Hint "{y} が {T} に属することを使います。"
+  Hint (hidden := true) "入力例　`exact {hy}`"
   exact hy
 
 Conclusion "

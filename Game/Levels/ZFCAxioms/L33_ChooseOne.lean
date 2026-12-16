@@ -12,14 +12,14 @@ chooseOne h は Classical.choice h を包んだ学習用の定義です。今回
 
 /-- 選択の原理：非空型から定数関数を作る。 -/
 Statement {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
-  Hint (strict := true) "関数を非空性の証人として構成します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨?_⟩`"
+  Hint "関数を非空性の証人として構成します。"
+  Hint (hidden := true) "入力例　`refine ⟨?_⟩`"
   refine ⟨?_⟩
-  Hint (strict := true) "任意の入力 a に対する出力を作る目標にします。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a`"
+  Hint "任意の入力 a に対する出力を作る目標にします。"
+  Hint (hidden := true) "入力例　`intro a`"
   intro a
-  Hint (strict := true) "非空型 {β} から選んだ一つの元を返します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.chooseOne {h}`"
+  Hint "非空型 {β} から選んだ一つの元を返します。"
+  Hint (hidden := true) "入力例　`exact TextII.chooseOne {h}`"
   exact TextII.chooseOne h
 
 NewDefinition TextII.chooseOne

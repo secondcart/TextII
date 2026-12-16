@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.BasicExercises
 
 open Set
@@ -14,11 +15,11 @@ List Bool は有限0–1列です。空列は []、先頭を追加する記法�
 
 /-- 有限列の符号化を計算する。 -/
 Statement : TextII.binaryCode [false, true] = 5 := by
-  Hint (strict := true) "空列の符号は0、先頭1の追加は2、先頭0の追加は5です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "空列の符号は0、先頭1の追加は2、先頭0の追加は5です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
-NewDefinition TextII.binaryCode
+NewDefinition TextII.binaryCode List
 NewTheorem TextII.binaryWordsCountable
 
 Conclusion "

@@ -14,23 +14,23 @@ Introduction "
 
 /-- 有限型：濃度と要素数の一致。 -/
 Statement {α β : Type*} [Fintype α] [Fintype β] : TextII.SameSize α β ↔ Fintype.card α = Fintype.card β := by
-  Hint (strict := true) "同値を二方向に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値を二方向に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "同じ濃度であると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "同じ濃度であると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "全単射 e を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "全単射 e を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint (strict := true) "全単射による要素数の一致を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Fintype.card_congr {e}`"
+  Hint "全単射による要素数の一致を適用します。"
+  Hint (hidden := true) "入力例　`exact Fintype.card_congr {e}`"
   exact Fintype.card_congr e
-  Hint (strict := true) "要素数の等号を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "要素数の等号を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "前問で証明した定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cardEqToSize {h}`"
+  Hint "前問で証明した定理を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.cardEqToSize {h}`"
   exact TextII.cardEqToSize h
 
 NewTheorem TextII.cardEqToSize

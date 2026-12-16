@@ -12,8 +12,8 @@ E は抽象的な所属関係です。Extensional E は外延性を表す命題�
 
 /-- 外延性公理を適用する。 -/
 Statement {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (h : ∀ x : U, E x A ↔ E x B) : A = B := by
-  Hint (strict := true) "外延性の仮定に二つの対象と所属条件の同値を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hExt} {A} {B} {h}`"
+  Hint "外延性の仮定に二つの対象と所属条件の同値を渡します。"
+  Hint (hidden := true) "入力例　`exact {hExt} {A} {B} {h}`"
   exact hExt A B h
 
 NewDefinition TextII.Extensional

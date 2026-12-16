@@ -11,11 +11,11 @@ x の値は具体的に分かりませんが、`SquareNonnegative x` はその�
 
 /-- 実数xを固定した命題。 -/
 Statement (x : ℝ) : SquareNonnegative x := by
-  Hint (strict := true) "x の符号は分かりません。述語の定義に戻り、二乗について何を示すか確かめましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold SquareNonnegative`"
+  Hint "x の符号は分かりません。述語の定義に戻り、二乗について何を示すか確かめましょう。"
+  Hint (hidden := true) "入力例　`unfold SquareNonnegative`"
   unfold SquareNonnegative
-  Hint (strict := true) "実数の二乗は必ず非負です。任意の実数に使えるこの事実を x に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact sq_nonneg {x}`"
+  Hint "実数の二乗は必ず非負です。任意の実数に使えるこの事実を x に適用します。"
+  Hint (hidden := true) "入力例　`exact sq_nonneg {x}`"
   exact sq_nonneg x
 
 NewTheorem sq_nonneg

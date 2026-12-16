@@ -17,11 +17,11 @@ Statement : Countable ℚ := by
   Hint (strict := true) "正の分母を添字とする可算和を利用します。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.countableUnion TextII.denominatorRow TextII.denominatorRowCountable`"
   have h := TextII.countableUnion TextII.denominatorRow TextII.denominatorRowCountable
-  Hint (strict := true) "和集合を全体集合に書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.denominatorUnion] at {h}`"
+  Hint "和集合を全体集合に書き換えます。"
+  Hint (hidden := true) "入力例　`rw [TextII.denominatorUnion] at {h}`"
   rw [TextII.denominatorUnion] at h
-  Hint (strict := true) "全体集合の可算性から型の可算性を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.countable_univ_iff.mp {h}`"
+  Hint "全体集合の可算性から型の可算性を得ます。"
+  Hint (hidden := true) "入力例　`exact Set.countable_univ_iff.mp {h}`"
   exact Set.countable_univ_iff.mp h
 
 NewTheorem Set.countable_univ_iff TextII.denominatorUnion

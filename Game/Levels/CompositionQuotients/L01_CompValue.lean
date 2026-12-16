@@ -10,8 +10,8 @@ f は α から β へ、g は β から γ へ写します。合成の式では
 
 /-- 合成写像の値の復習。 -/
 Statement {α β γ : Type*} (f : α → β) (g : β → γ) (a : α) : (g ∘ f) a = g (f a) := by
-  Hint (strict := true) "a はまず β の元 f a に移ります。そこへ g を作用させると右辺に一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "a はまず β の元 f a に移ります。そこへ g を作用させると右辺に一致します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

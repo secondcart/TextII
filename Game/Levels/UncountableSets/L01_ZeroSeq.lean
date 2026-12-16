@@ -13,8 +13,8 @@ BitSeq は ℕ → Bool の別名です。自然数 n が列の位置、zeroSeq 
 
 /-- 0–1無限列の成分。 -/
 Statement (n : ℕ) : TextII.zeroSeq n = false := by
-  Hint (strict := true) "定義によってどの添字でも false です。定義上の等号を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "定義によってどの添字でも false です。定義上の等号を証明します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.zeroSeq

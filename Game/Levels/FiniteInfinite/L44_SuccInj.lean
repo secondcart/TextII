@@ -12,11 +12,11 @@ Introduction "
 
 /-- 補充：自然数の後続写像は単射。 -/
 Statement : Function.Injective Nat.succ := by
-  Hint (strict := true) "入力と出力の等号を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b hab`"
+  Hint "入力と出力の等号を導入します。"
+  Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "後続の等号から元の自然数の等号を導きます。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "後続の等号から元の自然数の等号を導きます。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 Conclusion "

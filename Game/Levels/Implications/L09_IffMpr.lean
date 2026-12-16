@@ -10,11 +10,11 @@ Introduction "
 
 /-- 同値から逆方向を取り出す。 -/
 Statement (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by
-  Hint (strict := true) "今回の結論は同値の左側 P です。右から左へ進む向きを選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {h}.mpr`"
+  Hint "今回の結論は同値の左側 P です。右から左へ進む向きを選びます。"
+  Hint (hidden := true) "入力例　`apply {h}.mpr`"
   apply h.mpr
-  Hint (strict := true) "同値の右側 Q が、手元の仮定にあります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hq}`"
+  Hint "同値の右側 Q が、手元の仮定にあります。"
+  Hint (hidden := true) "入力例　`exact {hq}`"
   exact hq
 
 NewTheorem Iff.mpr

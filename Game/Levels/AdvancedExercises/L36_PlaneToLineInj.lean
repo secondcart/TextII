@@ -12,20 +12,20 @@ Introduction "
 
 /-- 実数平面から実数直線への単射。 -/
 Statement : Function.Injective TextII.planeToLine := by
-  Hint (strict := true) "出力の等号を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro p q h`"
+  Hint "出力の等号を仮定します。"
+  Hint (hidden := true) "入力例　`intro p q h`"
   intro p q h
-  Hint (strict := true) "比較列の組への写像の単射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.psiPairInj`"
+  Hint "比較列の組への写像の単射性を使います。"
+  Hint (hidden := true) "入力例　`apply TextII.psiPairInj`"
   apply TextII.psiPairInj
-  Hint (strict := true) "交互配置の単射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.interleaveInj`"
+  Hint "交互配置の単射性を使います。"
+  Hint (hidden := true) "入力例　`apply TextII.interleaveInj`"
   apply TextII.interleaveInj
-  Hint (strict := true) "第20ワールドの三進級数の単射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.ternaryInj`"
+  Hint "第20ワールドの三進級数の単射性を使います。"
+  Hint (hidden := true) "入力例　`apply TextII.ternaryInj`"
   apply TextII.ternaryInj
-  Hint (strict := true) "合成写像の値の等号が仮定そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "合成写像の値の等号が仮定そのものです。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 NewDefinition TextII.planeToLine

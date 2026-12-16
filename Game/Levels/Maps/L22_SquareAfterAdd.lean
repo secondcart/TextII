@@ -11,8 +11,8 @@ Introduction "
 
 /-- 足してから二乗する。 -/
 Statement (x : ℝ) : (TextII.squareMap ∘ TextII.addOne) x = (x + 1) ^ 2 := by
-  Hint (strict := true) "二乗するのは x に 1 を足した結果全体です。二つの関数を定義に戻すと左右はどうなりますか。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "二乗するのは x に 1 を足した結果全体です。二つの関数を定義に戻すと左右はどうなりますか。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.addOne

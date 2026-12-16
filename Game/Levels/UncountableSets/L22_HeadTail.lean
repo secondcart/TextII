@@ -13,17 +13,17 @@ Introduction "
 
 /-- 三進級数を先頭と尾部に分解する。 -/
 Statement (s : TextII.BitSeq) : TextII.ternary s = (2 / 3 : ℝ) * TextII.digit (s 0) + (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) := by
-  Hint (strict := true) "三進符号を各項の無限和として書きます。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.ternary`"
+  Hint "三進符号を各項の無限和として書きます。"
+  Hint (hidden := true) "入力例　`unfold TextII.ternary`"
   unfold TextII.ternary
-  Hint (strict := true) "収束しているので、第 0 項と第 1 項以降の和に分けられます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.firstTerm (TextII.termSummable {s})]`"
+  Hint "収束しているので、第 0 項と第 1 項以降の和に分けられます。"
+  Hint (hidden := true) "入力例　`rw [TextII.firstTerm (TextII.termSummable {s})]`"
   rw [TextII.firstTerm (TextII.termSummable s)]
-  Hint (strict := true) "第 1 項以降の和に、前問の尾部の公式を使いましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.tailSum {s}]`"
+  Hint "第 1 項以降の和に、前問の尾部の公式を使いましょう。"
+  Hint (hidden := true) "入力例　`rw [TextII.tailSum {s}]`"
   rw [TextII.tailSum s]
-  Hint (strict := true) "第 0 項の重みでは公比が 0 乗されるので、係数は 2/3 です。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.bitTerm, TextII.weight, TextII.ternary]`"
+  Hint "第 0 項の重みでは公比が 0 乗されるので、係数は 2/3 です。"
+  Hint (hidden := true) "入力例　`simp [TextII.bitTerm, TextII.weight, TextII.ternary]`"
   simp [TextII.bitTerm, TextII.weight, TextII.ternary]
 
 NewTheorem TextII.firstTerm TextII.tailSum

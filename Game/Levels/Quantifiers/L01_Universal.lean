@@ -12,11 +12,11 @@ Introduction "
 
 /-- 任意の実数の平方は非負。 -/
 Statement : ∀ x : ℝ, 0 ≤ x ^ 2 := by
-  Hint (strict := true) "どの実数についても成り立つ主張です。符号を決めずに実数を一つ固定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "どの実数についても成り立つ主張です。符号を決めずに実数を一つ固定します。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "その実数が負でも、二乗は 0 以上です。二乗の非負性を使いましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`exact sq_nonneg {x}`"
+  Hint "その実数が負でも、二乗は 0 以上です。二乗の非負性を使いましょう。"
+  Hint (hidden := true) "入力例　`exact sq_nonneg {x}`"
   exact sq_nonneg x
 
 Conclusion "

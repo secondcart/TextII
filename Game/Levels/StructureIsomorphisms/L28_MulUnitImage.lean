@@ -20,11 +20,11 @@ Statement (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m 
   Hint (strict := true) "乗法保存を1と原像に適用します。途中で使う `↑({f} (1 * {n})) = ↑({f} 1) * ↑({f} {n})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he := {hm} 1 {n}`"
   have he := hm 1 n
-  Hint (strict := true) "1は整数の乗法の単位元です。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [one_mul, {hn}] at {he}`"
+  Hint "1は整数の乗法の単位元です。"
+  Hint (hidden := true) "入力例　`rw [one_mul, {hn}] at {he}`"
   rw [one_mul, hn] at he
-  Hint (strict := true) "目標は `↑({f} 1) * ↑{y} = ↑{y}` です。等号の向きを反転します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {he}.symm`"
+  Hint "目標は `↑({f} 1) * ↑{y} = ↑{y}` です。等号の向きを反転します。"
+  Hint (hidden := true) "入力例　`exact {he}.symm`"
   exact he.symm
 
 NewTheorem TextII.oneNotEven

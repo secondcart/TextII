@@ -16,8 +16,8 @@ Introduction "
 
 /-- 空集合にもCantorの定理が成立。 -/
 Statement : TextII.SizeLT Empty (Set Empty) := by
-  Hint (strict := true) "一般定理に空の型を代入します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorStrict Empty`"
+  Hint "一般定理に空の型を代入します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorStrict Empty`"
   exact TextII.cantorStrict Empty
 
 NewTheorem TextII.cantorStrict

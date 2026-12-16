@@ -14,11 +14,11 @@ Introduction "
 
 /-- 有理数の関係：反射性。 -/
 Statement (p : TextII.RatPair) : TextII.ratRel p p := by
-  Hint (strict := true) "交差積の等式に変換します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff]`"
+  Hint "交差積の等式に変換します。"
+  Hint (hidden := true) "入力例　`rw [TextII.ratRel_iff]`"
   rw [TextII.ratRel_iff]
-  Hint (strict := true) "乗法の交換法則です。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "乗法の交換法則です。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewDefinition TextII.ratRel

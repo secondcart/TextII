@@ -14,23 +14,23 @@ Introduction "
 
 /-- 有限型：濃度の大小と要素数の大小。 -/
 Statement {α β : Type*} [Fintype α] [Fintype β] : TextII.SizeLE α β ↔ Fintype.card α ≤ Fintype.card β := by
-  Hint (strict := true) "同値を二方向に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値を二方向に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "単射の存在を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "単射の存在を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "単射を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨f⟩`"
+  Hint "単射を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨f⟩`"
   rcases h with ⟨f⟩
-  Hint (strict := true) "第17回で利用した要素数比較の定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Fintype.card_le_of_injective {f} {f}.injective`"
+  Hint "第17回で利用した要素数比較の定理を使います。"
+  Hint (hidden := true) "入力例　`exact Fintype.card_le_of_injective {f} {f}.injective`"
   exact Fintype.card_le_of_injective f f.injective
-  Hint (strict := true) "要素数の大小を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "要素数の大小を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "前問の番号の包含写像を利用した定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cardLEToSize {h}`"
+  Hint "前問の番号の包含写像を利用した定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.cardLEToSize {h}`"
   exact TextII.cardLEToSize h
 
 NewTheorem TextII.cardLEToSize

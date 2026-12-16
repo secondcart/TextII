@@ -14,11 +14,11 @@ Introduction "
 
 /-- 一般の選択関数の存在。 -/
 Statement {ι α : Type*} (A : ι → Set α) (h : ∀ i, (A i).Nonempty) : ∃ c : ι → α, TextII.IsChoiceFunction A c := by
-  Hint (strict := true) "一般の選択による写像を証人とします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨TextII.chooseFrom {A} {h}, ?_⟩`"
+  Hint "一般の選択による写像を証人とします。"
+  Hint (hidden := true) "入力例　`refine ⟨TextII.chooseFrom {A} {h}, ?_⟩`"
   refine ⟨TextII.chooseFrom A h, ?_⟩
-  Hint (strict := true) "前問の証明で選択条件を満たします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.chooseFromValid {A} {h}`"
+  Hint "前問の証明で選択条件を満たします。"
+  Hint (hidden := true) "入力例　`exact TextII.chooseFromValid {A} {h}`"
   exact TextII.chooseFromValid A h
 
 NewTheorem TextII.chooseFromValid

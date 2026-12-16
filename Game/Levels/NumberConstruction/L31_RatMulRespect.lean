@@ -12,14 +12,14 @@ Introduction "
 
 /-- 有理数の乗法は代表元によらない。 -/
 Statement (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p' q') := by
-  Hint (strict := true) "中間の代表元を指定します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.ratRelTrans _ (TextII.ratMulPair {p'} {q}) _`"
+  Hint "中間の代表元を指定します。"
+  Hint (hidden := true) "入力例　`apply TextII.ratRelTrans _ (TextII.ratMulPair {p'} {q}) _`"
   apply TextII.ratRelTrans _ (TextII.ratMulPair p' q) _
-  Hint (strict := true) "第一代表元を変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.ratMulLeft {p} {p'} {q} {hp}`"
+  Hint "第一代表元を変えます。"
+  Hint (hidden := true) "入力例　`exact TextII.ratMulLeft {p} {p'} {q} {hp}`"
   exact TextII.ratMulLeft p p' q hp
-  Hint (strict := true) "第二代表元を変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.ratMulRight {p'} {q} {q'} {hq}`"
+  Hint "第二代表元を変えます。"
+  Hint (hidden := true) "入力例　`exact TextII.ratMulRight {p'} {q} {q'} {hq}`"
   exact TextII.ratMulRight p' q q' hq
 
 NewTheorem TextII.ratMulRight

@@ -15,14 +15,14 @@ Introduction "
 
 /-- 非可算性は単射の終域に伝わる。 -/
 Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) (ha : ¬ Countable α) : ¬ Countable β := by
-  Hint (strict := true) "終域が可算だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hb`"
+  Hint "終域が可算だと仮定します。"
+  Hint (hidden := true) "入力例　`intro hb`"
   intro hb
   Hint (strict := true) "仮定を型クラスとして利用できるようにします。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Countable {β} := {hb}`"
   letI : Countable β := hb
-  Hint (strict := true) "単射による可算性で定義域も可算になり矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {ha} (TextII.countableOfInj {f} {hf})`"
+  Hint "単射による可算性で定義域も可算になり矛盾します。"
+  Hint (hidden := true) "入力例　`exact {ha} (TextII.countableOfInj {f} {hf})`"
   exact ha (TextII.countableOfInj f hf)
 
 Conclusion "

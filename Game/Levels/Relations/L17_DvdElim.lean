@@ -12,14 +12,14 @@ Introduction "
 
 /-- 整数の整除関係：不成立。 -/
 Statement : ¬ TextII.dvdRel 6 2 := by
-  Hint (strict := true) "6 が 2 を割り切ると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "6 が 2 を割り切ると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "2 = 6*k を満たす整数 k を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
+  Hint "2 = 6*k を満たす整数 k を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint (strict := true) "定数倍を含む整数の等式に矛盾があるので omega を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "定数倍を含む整数の等式に矛盾があるので omega を使います。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 Conclusion "

@@ -10,11 +10,11 @@ Introduction "
 
 /-- 対応する元を除く：順方向の値。 -/
 Statement {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : e x.val ≠ e p := by
-  Hint (strict := true) "{e} {x}.val = {e} {p} と仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "{e} {x}.val = {e} {p} と仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "{e} の単射性から {x}.val = {p} を導き、{x}.property に矛盾させます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {x}.property ({e}.injective {h})`"
+  Hint "{e} の単射性から {x}.val = {p} を導き、{x}.property に矛盾させます。"
+  Hint (hidden := true) "入力例　`exact {x}.property ({e}.injective {h})`"
   exact x.property (e.injective h)
 
 Conclusion "

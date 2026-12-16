@@ -12,11 +12,11 @@ Introduction "
 
 /-- 共通部分の所属を特定の添字に適用する。 -/
 Statement {α ι : Type*} (A : ι → Set α) (x : α) (j : ι) (hx : x ∈ (⋂ i, A i)) : x ∈ A j := by
-  Hint (strict := true) "共通部分への所属を、すべての集合に入るという仮定に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iInter] at {hx}`"
+  Hint "共通部分への所属を、すべての集合に入るという仮定に直します。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_iInter] at {hx}`"
   rw [Set.mem_iInter] at hx
-  Hint (strict := true) "すべての添字についての主張から、j 番目の場合だけを取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx} {j}`"
+  Hint "すべての添字についての主張から、j 番目の場合だけを取り出します。"
+  Hint (hidden := true) "入力例　`exact {hx} {j}`"
   exact hx j
 
 Conclusion "

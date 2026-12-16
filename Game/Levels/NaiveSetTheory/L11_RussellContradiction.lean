@@ -17,8 +17,8 @@ Statement {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E 
   Hint (strict := true) "前問で得た自己所属とその否定の同値を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {R} {R} ↔ ¬ {E} {R} {R} := TextII.russellSelf {E} {R} {hR}`"
   have h : E R R ↔ ¬ E R R := TextII.russellSelf E R hR
-  Hint (strict := true) "第21ワールドの論理的補題を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNotIffNot ({E} {R} {R}) {h}`"
+  Hint "第21ワールドの論理的補題を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorNotIffNot ({E} {R} {R}) {h}`"
   exact TextII.cantorNotIffNot (E R R) h
 
 NewTheorem TextII.russellSelf

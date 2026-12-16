@@ -12,20 +12,20 @@ Introduction "
 
 /-- Cauchy列の関係：反射性。 -/
 Statement (q : TextII.CauchySeq) : TextII.seqRel q q := by
-  Hint (strict := true) "正の誤差を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro ε hε`"
+  Hint "正の誤差を取ります。"
+  Hint (hidden := true) "入力例　`intro ε hε`"
   intro ε hε
-  Hint (strict := true) "添字0を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨0, ?_⟩`"
+  Hint "添字0を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨0, ?_⟩`"
   refine ⟨0, ?_⟩
-  Hint (strict := true) "含意の前提を仮定に移し、結論を目標に残します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n hn`"
+  Hint "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
-  Hint (strict := true) "同じ数の差と0の絶対値を簡約します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [sub_self, abs_zero]`"
+  Hint "同じ数の差と0の絶対値を簡約します。"
+  Hint (hidden := true) "入力例　`simp only [sub_self, abs_zero]`"
   simp only [sub_self, abs_zero]
-  Hint (strict := true) "正の誤差という仮定を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hε}`"
+  Hint "正の誤差という仮定を使います。"
+  Hint (hidden := true) "入力例　`exact {hε}`"
   exact hε
 
 NewDefinition TextII.CauchySeq TextII.seqRel

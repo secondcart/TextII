@@ -12,23 +12,23 @@ Introduction "
 
 /-- 確認問題：下限は空集合。 -/
 Statement : TextII.InfIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 (∅ : Set ℕ) := by
-  Hint (strict := true) "下界性と最大性に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "下界性と最大性に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "空集合は下界です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.singletonLowerIff ∅).mpr rfl`"
+  Hint "空集合は下界です。"
+  Hint (hidden := true) "入力例　`exact (TextII.singletonLowerIff ∅).mpr rfl`"
   exact (TextII.singletonLowerIff ∅).mpr rfl
-  Hint (strict := true) "任意の下界 L を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro L hL`"
+  Hint "任意の下界 L を取ります。"
+  Hint (hidden := true) "入力例　`intro L hL`"
   intro L hL
   Hint (strict := true) "下界は空集合に等しいです。途中で使う `{L} = ∅` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he : {L} = ∅ := (TextII.singletonLowerIff {L}).mp {hL}`"
   have he : L = ∅ := (TextII.singletonLowerIff L).mp hL
-  Hint (strict := true) "{L} を空集合に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {L}`"
+  Hint "{L} を空集合に置き換えます。"
+  Hint (hidden := true) "入力例　`subst {L}`"
   subst L
-  Hint (strict := true) "空集合は自分自身に含まれます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.empty_subset ∅`"
+  Hint "空集合は自分自身に含まれます。"
+  Hint (hidden := true) "入力例　`exact Set.empty_subset ∅`"
   exact Set.empty_subset ∅
 
 NewTheorem TextII.singletonLowerIff

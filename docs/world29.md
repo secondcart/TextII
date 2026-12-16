@@ -1,6 +1,8 @@
-# 第29回　発展演習
+# 第29回　発展演習：可算性と濃度
 
 [学習ルート](curriculum.md)　｜　[教材トップ](../README.md)
+
+[第20回「非可算集合」](world20.md) の後に取り組めます。[第28回「基本演習」](world28.md) は数の構成と同型も含む総合復習なので、先に解く必要はありません。
 
 全37問。商型から像への全単射や実数平面と実数直線の等濃性を証明することが目標です。各問の解答は必要なときだけ開いてください。
 
@@ -1050,6 +1052,17 @@ example : Nonempty ((ℝ × ℝ) ≃ ℝ) := by
 example : Nonempty ((ℝ × ℝ) ≃ ℝ) := by
   rcases TextII.schroederBernstein _ _ TextII.planeToLineInj TextII.lineToPlaneInj with ⟨g,hg⟩
   exact ⟨Equiv.ofBijective g hg⟩
+```
+
+### 途中結果に名前を付ける場合
+
+二つの単射に Schröder–Bernstein の定理を適用すると、全単射が存在すると分かります。`hbij` はその存在の証明です。`rcases` で写像 `g` と全単射性 `hg` を取り出すと、`Equiv.ofBijective` が使えます。
+
+上の証明の `rcases` の一行を、次の二行に置き換えられます。
+
+```lean
+have hbij := TextII.schroederBernstein _ _ TextII.planeToLineInj TextII.lineToPlaneInj
+rcases hbij with ⟨g, hg⟩
 ```
 
 </details>

@@ -10,8 +10,8 @@ Introduction "
 
 /-- 帰納法の準備：一つ小さい全単射。 -/
 Statement (m n : ℕ) (e : Fin (m + 1) ≃ Fin (n + 1)) : Nonempty (Fin m ≃ Fin n) := by
-  Hint (strict := true) "一つ小さい全単射を証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.smallerFinEquiv {m} {n} {e}⟩`"
+  Hint "一つ小さい全単射を証人にします。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.smallerFinEquiv {m} {n} {e}⟩`"
   exact ⟨TextII.smallerFinEquiv m n e⟩
 
 NewDefinition TextII.smallerFinEquiv

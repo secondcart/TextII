@@ -12,20 +12,20 @@ Introduction "
 
 /-- 最小元なら極小元。 -/
 Statement {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII.IsPartialRel R) (hm : TextII.LeastIn R B m) : TextII.MinimalIn R B m := by
-  Hint (strict := true) "所属の証明は既にあります。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{hm}.1, ?_⟩`"
+  Hint "所属の証明は既にあります。"
+  Hint (hidden := true) "入力例　`refine ⟨{hm}.1, ?_⟩`"
   refine ⟨hm.1, ?_⟩
-  Hint (strict := true) "{m} より真に小さい元が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "{m} より真に小さい元が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "証人と三条件を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨b, hb, hbm, hne⟩`"
+  Hint "証人と三条件を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨b, hb, hbm, hne⟩`"
   rcases h with ⟨b, hb, hbm, hne⟩
   Hint (strict := true) "最小元なので {m} は {b} 以下です。途中で使う `{R} {m} {b}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hmb : {R} {m} {b} := {hm}.2 {b} {hb}`"
   have hmb : R m b := hm.2 b hb
-  Hint (strict := true) "反対称性から {b} = {m} となり矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hne} ({hR}.2.1 {b} {m} {hbm} {hmb})`"
+  Hint "反対称性から {b} = {m} となり矛盾します。"
+  Hint (hidden := true) "入力例　`exact {hne} ({hR}.2.1 {b} {m} {hbm} {hmb})`"
   exact hne (hR.2.1 b m hbm hmb)
 
 NewDefinition TextII.MinimalIn

@@ -10,8 +10,8 @@ Introduction "
 
 /-- 逆写像の一意性。 -/
 Statement {α β : Type*} (f : α → β) (g h : β → α) (hg : g ∘ f = id) (hh : f ∘ h = id) : g = h := by
-  Hint (strict := true) "任意の y について {g} y = {h} y を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext y`"
+  Hint "任意の y について {g} y = {h} y を証明します。"
+  Hint (hidden := true) "入力例　`funext y`"
   funext y
   Hint (strict := true) "{g} が左逆写像であることを取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hl : Function.LeftInverse {g} {f} := TextII.leftFromComp {hg}`"
@@ -22,11 +22,11 @@ Statement {α β : Type*} (f : α → β) (g h : β → α) (hg : g ∘ f = id) 
   Hint (strict := true) "左逆の条件を入力 {h} {y} に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {g} ({f} ({h} {y})) = {h} {y} := {hl} ({h} {y})`"
   have heq : g (f (h y)) = h y := hl (h y)
-  Hint (strict := true) "{f} ({h} {y}) を {y} に書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hr} {y}] at {heq}`"
+  Hint "{f} ({h} {y}) を {y} に書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{hr} {y}] at {heq}`"
   rw [hr y] at heq
-  Hint (strict := true) "{g} {y} = {h} {y} が得られました。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {heq}`"
+  Hint "{g} {y} = {h} {y} が得られました。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
 
 NewTheorem TextII.bijectiveIffInverse

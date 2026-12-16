@@ -12,11 +12,11 @@ Introduction "
 
 /-- 全射の定義を読む。 -/
 Statement {α β : Type*} (f : α → β) (h : ∀ y : β, ∃ x : α, f x = y) : Function.Surjective f := by
-  Hint (strict := true) "終域の任意の元 y を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y`"
+  Hint "終域の任意の元 y を取ります。"
+  Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint (strict := true) "{y} に対応する入力の存在証明を仮定 {h} から取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h} {y}`"
+  Hint "{y} に対応する入力の存在証明を仮定 {h} から取り出します。"
+  Hint (hidden := true) "入力例　`exact {h} {y}`"
   exact h y
 
 NewDefinition Function.Surjective

@@ -13,17 +13,17 @@ Introduction "
 
 /-- 正の偶数全体は真部分集合。 -/
 Statement : TextII.positiveEvens ≠ Set.univ := by
-  Hint (strict := true) "等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "1が正の偶数でないという定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.oneNotPositiveEven`"
+  Hint "1が正の偶数でないという定理を使います。"
+  Hint (hidden := true) "入力例　`apply TextII.oneNotPositiveEven`"
   apply TextII.oneNotPositiveEven
-  Hint (strict := true) "等号の仮定で全体集合に書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{h}]`"
+  Hint "等号の仮定で全体集合に書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{h}]`"
   rw [h]
-  Hint (strict := true) "目標は `TextII.posOne ∈ univ` です。全体集合への所属は真です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_univ TextII.posOne`"
+  Hint "目標は `TextII.posOne ∈ univ` です。全体集合への所属は真です。"
+  Hint (hidden := true) "入力例　`exact Set.mem_univ TextII.posOne`"
   exact Set.mem_univ TextII.posOne
 
 NewTheorem TextII.oneNotPositiveEven Set.mem_univ

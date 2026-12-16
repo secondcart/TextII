@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.PowersetsProducts
 
 World "PowersetsProducts"
@@ -12,12 +13,15 @@ Introduction "
 
 /-- 直積の要素数。 -/
 Statement : (TextII.exerciseA.product TextII.exerciseB).card = 6 := by
-  Hint (strict := true) "直積の要素数の公式に続く等号を残します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine (Finset.card_product TextII.exerciseA TextII.exerciseB).trans ?_`"
+  Hint "直積の要素数の公式に続く等号を残します。"
+  Hint (hidden := true) "入力例　`refine (Finset.card_product TextII.exerciseA TextII.exerciseB).trans ?_`"
   refine (Finset.card_product TextII.exerciseA TextII.exerciseB).trans ?_
-  Hint (strict := true) "残った具体的な積の等号を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "残った具体的な積の等号を計算します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
+
+NewTheorem «trans»
+NewDefinition Trans.trans
 
 Conclusion "
 ### 紙の証明

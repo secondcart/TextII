@@ -11,11 +11,11 @@ Introduction "
 
 /-- 演習：すべての実数で平方＋1は正。 -/
 Statement : ∀ x : ℝ, x ^ 2 + 1 > 0 := by
-  Hint (strict := true) "値を代入して試すだけでは全称命題を示せません。任意の実数を一つ固定しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "値を代入して試すだけでは全称命題を示せません。任意の実数を一つ固定しましょう。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "二乗が 0 以上であることを使います。両辺に 1 を足したとき、左辺は少なくともいくつですか？"
-  Hint (hidden := true) (strict := true) "入力例　`nlinarith [sq_nonneg {x}]`"
+  Hint "二乗が 0 以上であることを使います。両辺に 1 を足したとき、左辺は少なくともいくつですか？"
+  Hint (hidden := true) "入力例　`nlinarith [sq_nonneg {x}]`"
   nlinarith [sq_nonneg x]
 
 NewTactic nlinarith

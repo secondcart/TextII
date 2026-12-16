@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.OrderRelations
 
 World "OrderRelations"
@@ -24,22 +25,23 @@ Statement (u : ℝ) (hu : u < 1) : ∃ x ∈ Set.Ioo (0 : ℝ) 1, u < x := by
   Hint (strict := true) "{u} も 0 も 1 未満なので最大値も 1 未満です。"
   Hint (hidden := true) (strict := true) "入力例　`have ht : max {u} 0 < 1 := max_lt_iff.mpr ⟨{hu}, {hz}⟩`"
   have ht : max u 0 < 1 := max_lt_iff.mpr ⟨hu, hz⟩
-  Hint (strict := true) "最大値と 1 の中点を証人に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨(max {u} 0 + 1) / 2, ?_, ?_⟩`"
+  Hint "最大値と 1 の中点を証人に選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨(max {u} 0 + 1) / 2, ?_, ?_⟩`"
   refine ⟨(max u 0 + 1) / 2, ?_, ?_⟩
-  Hint (strict := true) "開区間への所属を二つの不等式に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "開区間への所属を二つの不等式に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "中点が正であることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "中点が正であることを示します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "中点が 1 より小さいことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "中点が 1 より小さいことを示します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "中点は {u} より大きいことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "中点は {u} より大きいことを示します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
+NewDefinition Max.max
 NewTheorem le_max_right le_max_left max_lt_iff zero_lt_one TextII.singletonInf
 
 Conclusion "

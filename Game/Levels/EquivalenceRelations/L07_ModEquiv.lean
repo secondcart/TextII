@@ -10,17 +10,17 @@ Introduction "
 
 /-- 合同関係は同値関係。 -/
 Statement (d : ℤ) : Equivalence (TextII.modRel d) := by
-  Hint (strict := true) "Equivalence の三条件を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "Equivalence の三条件を分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `∀ (x : ℤ), TextII.modRel {d} x x` です。反射性の定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.modRelRefl {d}`"
+  Hint "目標は `∀ (x : ℤ), TextII.modRel {d} x x` です。反射性の定理を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.modRelRefl {d}`"
   exact TextII.modRelRefl d
-  Hint (strict := true) "対称性の定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact fun \{m n} hmn => TextII.modRelSymm {d} m n hmn`"
+  Hint "対称性の定理を適用します。"
+  Hint (hidden := true) "入力例　`exact fun \{m n} hmn => TextII.modRelSymm {d} m n hmn`"
   exact fun {m n} hmn => TextII.modRelSymm d m n hmn
-  Hint (strict := true) "推移性の定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact fun \{m n p} hmn hnp => TextII.modRelTrans {d} m n p hmn hnp`"
+  Hint "推移性の定理を適用します。"
+  Hint (hidden := true) "入力例　`exact fun \{m n p} hmn hnp => TextII.modRelTrans {d} m n p hmn hnp`"
   exact fun {m n p} hmn hnp => TextII.modRelTrans d m n p hmn hnp
 
 NewTheorem TextII.modRelRefl TextII.modRelSymm TextII.modRelTrans

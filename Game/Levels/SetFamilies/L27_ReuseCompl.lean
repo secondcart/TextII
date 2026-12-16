@@ -10,11 +10,11 @@ Introduction "
 
 /-- 補充演習：共通部分の定理とDe Morganを再利用する。 -/
 Statement : (⋃ n, (TextII.centeredOpen n)ᶜ) = ({0} : Set ℝ)ᶜ := by
-  Hint (strict := true) "各区間の補集合の和を、共通部分全体の補集合にまとめましょう。De Morgan の法則を逆向きに使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [← TextII.complIInter TextII.centeredOpen]`"
+  Hint "各区間の補集合の和を、共通部分全体の補集合にまとめましょう。De Morgan の法則を逆向きに使います。"
+  Hint (hidden := true) "入力例　`rw [← TextII.complIInter TextII.centeredOpen]`"
   rw [← TextII.complIInter TextII.centeredOpen]
-  Hint (strict := true) "原点を中心に縮む開区間すべての共通部分に残るのは 0 だけでした。その等式を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.centeredOpenInter]`"
+  Hint "原点を中心に縮む開区間すべての共通部分に残るのは 0 だけでした。その等式を使います。"
+  Hint (hidden := true) "入力例　`rw [TextII.centeredOpenInter]`"
   rw [TextII.centeredOpenInter]
 
 Conclusion "

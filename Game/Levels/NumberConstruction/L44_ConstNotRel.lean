@@ -15,8 +15,8 @@ Introduction "
 
 /-- 異なる定数列は同値でない。 -/
 Statement (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.constSeq q) (TextII.constSeq r) := by
-  Hint (strict := true) "同値と仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "同値と仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "差が0でないことを示します。途中で使う `{q} - {r} ≠ 0` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hd : {q} - {r} ≠ 0 := sub_ne_zero.mpr {hne}`"
@@ -30,8 +30,8 @@ Statement (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.constSeq q) (Te
   Hint (strict := true) "添字 {N} で評価します。途中で使う `|↑(TextII.constSeq {q}) {N} - ↑(TextII.constSeq {r}) {N}| < |{q} - {r}|` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he := {hN} {N} (le_refl {N})`"
   have he := hN N (le_refl N)
-  Hint (strict := true) "厳密な大小関係の反射性の否定に矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (lt_irrefl _) {he}`"
+  Hint "厳密な大小関係の反射性の否定に矛盾します。"
+  Hint (hidden := true) "入力例　`exact (lt_irrefl _) {he}`"
   exact (lt_irrefl _) he
 
 NewTheorem TextII.nearOneSame lt_irrefl

@@ -14,8 +14,8 @@ Introduction "
 
 /-- 単射を構造としてまとめる。 -/
 Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) : TextII.SizeLE α β := by
-  Hint (strict := true) "写像と単射性をまとめた構造を証人として渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.embeddingOfInj {f} {hf}⟩`"
+  Hint "写像と単射性をまとめた構造を証人として渡します。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.embeddingOfInj {f} {hf}⟩`"
   exact ⟨TextII.embeddingOfInj f hf⟩
 
 NewTheorem TextII.sameSizeIffCardEq

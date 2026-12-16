@@ -15,17 +15,17 @@ Introduction "
 
 /-- 1に近づく列はCauchy列。 -/
 Statement : TextII.RatCauchy TextII.nearOne := by
-  Hint (strict := true) "任意の正の誤差を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro ε hε`"
+  Hint "任意の正の誤差を取ります。"
+  Hint (hidden := true) "入力例　`intro ε hε`"
   intro ε hε
   Hint (strict := true) "誤差を半分にして逆数の評価を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.recipSmall ({ε} / 2) (by linarith) with ⟨N, hN⟩`"
   rcases TextII.recipSmall (ε / 2) (by linarith) with ⟨N, hN⟩
-  Hint (strict := true) "その添字を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{N}, ?_⟩`"
+  Hint "その添字を使います。"
+  Hint (hidden := true) "入力例　`refine ⟨{N}, ?_⟩`"
   refine ⟨N, ?_⟩
-  Hint (strict := true) "二つの十分先の添字を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro m n hm hn`"
+  Hint "二つの十分先の添字を取ります。"
+  Hint (hidden := true) "入力例　`intro m n hm hn`"
   intro m n hm hn
   Hint (strict := true) "第一の逆数の評価です。途中で使う `|TextII.recip {m}| < {ε} / 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have ha := {hN} {m} {hm}`"
@@ -36,17 +36,17 @@ Statement : TextII.RatCauchy TextII.nearOne := by
   Hint (strict := true) "定数1が打ち消し合います。途中で使う `TextII.nearOne {m} - TextII.nearOne {n} = TextII.recip {m} - TextII.recip {n}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he : TextII.nearOne {m} - TextII.nearOne {n} = TextII.recip {m} - TextII.recip {n} := by unfold TextII.nearOne; ring`"
   have he : TextII.nearOne m - TextII.nearOne n = TextII.recip m - TextII.recip n := by unfold TextII.nearOne; ring
-  Hint (strict := true) "差を書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{he}]`"
+  Hint "差を書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{he}]`"
   rw [he]
   Hint (strict := true) "0を経由する三角不等式です。"
   Hint (hidden := true) (strict := true) "入力例　`have ht := abs_sub_le (TextII.recip {m}) 0 (TextII.recip {n})`"
   have ht := abs_sub_le (TextII.recip m) 0 (TextII.recip n)
-  Hint (strict := true) "0との差と絶対値の符号を整理します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [sub_zero, zero_sub, abs_neg] at {ht}`"
+  Hint "0との差と絶対値の符号を整理します。"
+  Hint (hidden := true) "入力例　`rw [sub_zero, zero_sub, abs_neg] at {ht}`"
   rw [sub_zero, zero_sub, abs_neg] at ht
-  Hint (strict := true) "二つの評価を組み合わせます。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "二つの評価を組み合わせます。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewDefinition TextII.nearOne

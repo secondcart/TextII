@@ -13,14 +13,14 @@ Introduction "
 
 /-- 重みの無限和は1。 -/
 Statement : (∑' n : ℕ, TextII.weight n) = 1 := by
-  Hint (strict := true) "式を開いて初項と公比を読み取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.weight`"
+  Hint "式を開いて初項と公比を読み取ります。"
+  Hint (hidden := true) "入力例　`unfold TextII.weight`"
   unfold TextII.weight
-  Hint (strict := true) "初項 2/3、公比 1/3 として等比級数の和の公式を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.geometricTotal (2 / 3) (r := 1 / 3) (by norm_num) (by norm_num)]`"
+  Hint "初項 2/3、公比 1/3 として等比級数の和の公式を適用します。"
+  Hint (hidden := true) "入力例　`rw [TextII.geometricTotal (2 / 3) (r := 1 / 3) (by norm_num) (by norm_num)]`"
   rw [TextII.geometricTotal (2 / 3) (r := 1 / 3) (by norm_num) (by norm_num)]
-  Hint (strict := true) "分子と分母がともに 2/3 なので商が求まります。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "分子と分母がともに 2/3 なので商が求まります。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition tsum

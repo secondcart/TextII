@@ -15,17 +15,17 @@ Introduction "
 
 /-- 対角線論法を集合の言葉で表す。 -/
 Statement (f : ℕ → TextII.BitSeq) : TextII.bitsToSet (TextII.diagonal f) = {n | n ∉ TextII.bitsToSet (f n)} := by
-  Hint (strict := true) "集合の外延性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の外延性を使います。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "任意の添字を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n`"
+  Hint "任意の添字を取ります。"
+  Hint (hidden := true) "入力例　`intro n`"
   intro n
-  Hint (strict := true) "対角成分の反転と集合への非所属を比較する形に展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`change (!({f} {n} {n})) = true ↔ ¬ {f} {n} {n} = true`"
+  Hint "対角成分の反転と集合への非所属を比較する形に展開します。"
+  Hint (hidden := true) "入力例　`change (!({f} {n} {n})) = true ↔ ¬ {f} {n} {n} = true`"
   change (!(f n n)) = true ↔ ¬ f n n = true
-  Hint (strict := true) "false と true の二つの場合を調べます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {f} {n} {n} <;> decide`"
+  Hint "false と true の二つの場合を調べます。"
+  Hint (hidden := true) "入力例　`cases {f} {n} {n} <;> decide`"
   cases f n n <;> decide
 
 NewTheorem TextII.diagonalSet

@@ -12,8 +12,8 @@ Introduction "
 
 /-- 正の自然数全体は無限である。 -/
 Statement : Infinite TextII.PosNat := by
-  Hint (strict := true) "既に得られた真部分集合性と単射性から無限性を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Infinite.of_injective_to_set TextII.evensProper TextII.doubleToEvensBijective.1`"
+  Hint "既に得られた真部分集合性と単射性から無限性を証明します。"
+  Hint (hidden := true) "入力例　`exact Infinite.of_injective_to_set TextII.evensProper TextII.doubleToEvensBijective.1`"
   exact Infinite.of_injective_to_set TextII.evensProper TextII.doubleToEvensBijective.1
 
 NewTheorem TextII.dedekindInfinite

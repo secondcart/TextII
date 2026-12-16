@@ -10,14 +10,14 @@ Introduction "
 
 /-- 含意は一般には恒真式ではない。 -/
 Statement : ¬ (∀ P Q : Prop, P → Q) := by
-  Hint (strict := true) "どんな命題からどんな命題でも従うと仮定し、最も単純な反例を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "どんな命題からどんな命題でも従うと仮定し、最も単純な反例を選びます。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "前提を真、結論を偽にすると、仮定から矛盾を導けます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {h} True False`"
+  Hint "前提を真、結論を偽にすると、仮定から矛盾を導けます。"
+  Hint (hidden := true) "入力例　`apply {h} True False`"
   apply h True False
-  Hint (strict := true) "残った前提は真という命題です。これにはいつでも証明があります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact True.intro`"
+  Hint "残った前提は真という命題です。これにはいつでも証明があります。"
+  Hint (hidden := true) "入力例　`exact True.intro`"
   exact True.intro
 
 NewTheorem True.intro

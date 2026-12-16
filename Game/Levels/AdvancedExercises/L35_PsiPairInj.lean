@@ -14,23 +14,23 @@ Introduction "
 
 /-- 二つの実数を比較列の組へ送る単射。 -/
 Statement : Function.Injective TextII.psiPair := by
-  Hint (strict := true) "二つの出力が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro p q h`"
+  Hint "二つの出力が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro p q h`"
   intro p q h
-  Hint (strict := true) "二成分に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Prod.ext`"
+  Hint "二成分に分けます。"
+  Hint (hidden := true) "入力例　`apply Prod.ext`"
   apply Prod.ext
-  Hint (strict := true) "第一成分について psi の単射性を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.psiInj`"
+  Hint "第一成分について psi の単射性を適用します。"
+  Hint (hidden := true) "入力例　`apply TextII.psiInj`"
   apply TextII.psiInj
-  Hint (strict := true) "出力の第一成分の等号を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.1) {h}`"
+  Hint "出力の第一成分の等号を取ります。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.1) {h}`"
   exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.1) h
-  Hint (strict := true) "第二成分も psi の単射性を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.psiInj`"
+  Hint "第二成分も psi の単射性を適用します。"
+  Hint (hidden := true) "入力例　`apply TextII.psiInj`"
   apply TextII.psiInj
-  Hint (strict := true) "出力の第二成分の等号を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.2) {h}`"
+  Hint "出力の第二成分の等号を取ります。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.2) {h}`"
   exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.2) h
 
 NewDefinition TextII.psiPair

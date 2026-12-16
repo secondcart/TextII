@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
@@ -13,10 +14,11 @@ Statement (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (
   Hint (strict := true) "対応する一組の元を除いた全単射を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {m} = {n} := {ih} {n} (TextII.smallerFinEquiv {m} {n} {e})`"
   have h : m = n := ih n (TextII.smallerFinEquiv m n e)
-  Hint (strict := true) "等号の両辺に Nat.succ を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg Nat.succ {h}`"
+  Hint "等号の両辺に Nat.succ を適用します。"
+  Hint (hidden := true) "入力例　`exact congrArg Nat.succ {h}`"
   exact congrArg Nat.succ h
 
+NewDefinition Nat.succ
 NewTheorem TextII.finSizeZero
 
 Conclusion "

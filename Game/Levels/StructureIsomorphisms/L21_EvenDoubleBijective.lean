@@ -14,14 +14,14 @@ Introduction "
 
 /-- 整数と偶数全体は同じ濃度。 -/
 Statement : Function.Bijective TextII.evenDouble := by
-  Hint (strict := true) "単射性と全射性を組み合わせます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "単射性と全射性を組み合わせます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `Function.Injective TextII.evenDouble` です。既に証明した単射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.evenDoubleInj`"
+  Hint "目標は `Function.Injective TextII.evenDouble` です。既に証明した単射性です。"
+  Hint (hidden := true) "入力例　`exact TextII.evenDoubleInj`"
   exact TextII.evenDoubleInj
-  Hint (strict := true) "目標は `Function.Surjective TextII.evenDouble` です。既に証明した全射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.evenDoubleSurj`"
+  Hint "目標は `Function.Surjective TextII.evenDouble` です。既に証明した全射性です。"
+  Hint (hidden := true) "入力例　`exact TextII.evenDoubleSurj`"
   exact TextII.evenDoubleSurj
 
 NewTheorem TextII.evenDoubleSurj

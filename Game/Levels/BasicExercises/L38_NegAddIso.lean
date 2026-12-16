@@ -14,8 +14,8 @@ Equiv と加法保存から AddEquiv を構成しました。
 
 /-- 符号反転による加法同型。 -/
 Statement (m n : ℤ) : TextII.negAddEquiv (m + n) = TextII.negAddEquiv m + TextII.negAddEquiv n := by
-  Hint (strict := true) "加法同型の加法保存を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.negAddEquiv.map_add {m} {n}`"
+  Hint "加法同型の加法保存を取り出します。"
+  Hint (hidden := true) "入力例　`exact TextII.negAddEquiv.map_add {m} {n}`"
   exact TextII.negAddEquiv.map_add m n
 
 NewDefinition TextII.negAddEquiv

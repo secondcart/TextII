@@ -12,11 +12,11 @@ Introduction "
 
 /-- グラフは直積の冪集合の元。 -/
 Statement {α β : Type*} (f : α → β) : TextII.graphOf f ∈ Set.powerset (Set.univ : Set (α × β)) := by
-  Hint (strict := true) "グラフに属する順序対を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro p hp`"
+  Hint "グラフに属する順序対を取ります。"
+  Hint (hidden := true) "入力例　`intro p hp`"
   intro p hp
-  Hint (strict := true) "型 {α} × {β} の全体集合に属することは定義上 True です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact True.intro`"
+  Hint "型 {α} × {β} の全体集合に属することは定義上 True です。"
+  Hint (hidden := true) "入力例　`exact True.intro`"
   exact True.intro
 
 Conclusion "

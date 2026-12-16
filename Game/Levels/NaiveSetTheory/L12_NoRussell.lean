@@ -14,14 +14,14 @@ Introduction "
 
 /-- Russellの条件を満たす対象は存在しない。 -/
 Statement {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, TextII.RussellSpec E R := by
-  Hint (strict := true) "条件を満たす対象が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "条件を満たす対象が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "証人 R とその満たす条件を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨R, hR⟩`"
+  Hint "証人 R とその満たす条件を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨R, hR⟩`"
   rcases h with ⟨R, hR⟩
-  Hint (strict := true) "前問の矛盾を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.russellContradiction {E} {R} {hR}`"
+  Hint "前問の矛盾を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.russellContradiction {E} {R} {hR}`"
   exact TextII.russellContradiction E R hR
 
 NewTheorem TextII.russellContradiction

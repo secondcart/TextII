@@ -10,26 +10,26 @@ Introduction "
 
 /-- 真理値表で同値を確認する。 -/
 Statement (p q : Bool) : TextII.implicationTable p q = (!p || q) := by
-  Hint (strict := true) "真理値には偽と真の二つしかありません。まず前提 p で分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {p}`"
+  Hint "真理値には偽と真の二つしかありません。まず前提 p で分けます。"
+  Hint (hidden := true) "入力例　`cases {p}`"
   cases p
-  Hint (strict := true) "前提が偽の二行を、結論 q が偽か真かで分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {q}`"
+  Hint "前提が偽の二行を、結論 q が偽か真かで分けます。"
+  Hint (hidden := true) "入力例　`cases {q}`"
   cases q
-  Hint (strict := true) "両方が偽の行では、前提の否定が真になります。表の値と比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "両方が偽の行では、前提の否定が真になります。表の値と比較します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
-  Hint (strict := true) "前提が偽で結論が真の行では、選言のどちらの側も真です。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "前提が偽で結論が真の行では、選言のどちらの側も真です。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
-  Hint (strict := true) "今度は前提が真の二行です。結論の値を分けて調べます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {q}`"
+  Hint "今度は前提が真の二行です。結論の値を分けて調べます。"
+  Hint (hidden := true) "入力例　`cases {q}`"
   cases q
-  Hint (strict := true) "真から偽への含意だけが偽になる行です。右辺でも二つの候補がともに偽になります。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "真から偽への含意だけが偽になる行です。右辺でも二つの候補がともに偽になります。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
-  Hint (strict := true) "両方が真なら右辺は結論の側で真です。表の最後の行を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "両方が真なら右辺は結論の側で真です。表の最後の行を確認します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 NewTactic «cases»

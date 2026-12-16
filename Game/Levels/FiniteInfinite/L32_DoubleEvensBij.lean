@@ -12,14 +12,14 @@ Introduction "
 
 /-- 正の自然数と正の偶数の全単射。 -/
 Statement : Function.Bijective TextII.doubleToEvens := by
-  Hint (strict := true) "二つの性質に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの性質に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `Function.Injective TextII.doubleToEvens` です。単射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.doubleEvensInjective`"
+  Hint "目標は `Function.Injective TextII.doubleToEvens` です。単射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.doubleEvensInjective`"
   exact TextII.doubleEvensInjective
-  Hint (strict := true) "目標は `Function.Surjective TextII.doubleToEvens` です。全射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.doubleEvensSurjective`"
+  Hint "目標は `Function.Surjective TextII.doubleToEvens` です。全射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.doubleEvensSurjective`"
   exact TextII.doubleEvensSurjective
 
 NewTheorem TextII.doubleEvensSurjective

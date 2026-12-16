@@ -10,17 +10,17 @@ Introduction "
 
 /-- 任意の法についての反射性。 -/
 Statement (d : ℤ) : TextII.RelRefl (TextII.modRel d) := by
-  Hint (strict := true) "任意の整数 m を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro m`"
+  Hint "任意の整数 m を取ります。"
+  Hint (hidden := true) "入力例　`intro m`"
   intro m
-  Hint (strict := true) "合同関係の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.modRel`"
+  Hint "合同関係の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.modRel`"
   unfold TextII.modRel
-  Hint (strict := true) "{m}-{m}={d}*0 となる証人 0 を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨0, ?_⟩`"
+  Hint "{m}-{m}={d}*0 となる証人 0 を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨0, ?_⟩`"
   refine ⟨0, ?_⟩
-  Hint (strict := true) "整式の等式を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "整式の等式を証明します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 Conclusion "

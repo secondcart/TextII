@@ -6,6 +6,8 @@ import json
 import re
 from functools import lru_cache
 
+from hint_paths import parse_steps
+
 root = Path(__file__).resolve().parents[1]
 worlds = ['Propositions', 'Connectives', 'Implications', 'Quantifiers', 'Inference', 'Sets', 'SetOperations', 'SetFamilies', 'PowersetsProducts', 'Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem','NaiveSetTheory','ZFCAxioms','ChoiceAxiom','NaturalConstruction','NumberConstruction','StructureIsomorphisms','BasicExercises','AdvancedExercises']
 root_text = (root / 'Game.lean').read_text(encoding='utf-8')
@@ -14,8 +16,11 @@ assert actual_worlds == worlds, f'Game.lean world imports differ from checker: m
 assert 'Languages "ja"' in root_text
 assert json.loads((root/'.i18n/config.json').read_text(encoding='utf-8'))['sourceLang'] == 'ja'
 assert '*:Zone.Identifier' in (root/'.gitignore').read_text(encoding='utf-8').splitlines()
+assert '/STATIC_CHECK.txt' in (root/'.gitignore').read_text(encoding='utf-8').splitlines()
 if (root/'.git').exists():
     paths = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).split(b'\0')
+    if (root / 'STATIC_CHECK.txt').exists():
+        assert b'STATIC_CHECK.txt' not in paths, 'Do not commit generated check output'
     assert not any(b':' in p for p in paths), 'Remove Windows-incompatible paths from the Git index'
 parents = {world: set() for world in worlds}
 edges = re.findall(r'^Dependency (\w+) → (\w+)$', root_text, re.M)
@@ -25,6 +30,7 @@ for src, dest in edges:
     parents[dest].add(src)
 assert all(parents[w] for w in worlds[1:]), 'Unexpected detached world'
 assert parents['CantorTheorem'] == {'CardinalityBijections'}
+assert parents['BasicExercises'] == {'NumberConstruction', 'StructureIsomorphisms'}
 assert parents['AdvancedExercises'] == {'UncountableSets'}
 metadata = '\n'.join(p.read_text(encoding='utf-8') for folder in ('Doc','Topics') for p in (root/'Game'/folder).glob('*.lean'))
 registered = {kind: set(re.findall(r'^'+kind+r'Doc ([^\s]+)', metadata, re.M)) for kind in ('Tactic','Theorem','Definition')}
@@ -43,6 +49,23 @@ patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [
 def occurrences(text):
     return {n for n, pattern in patterns.items() if pattern.search(text)}
 
+def check_pair(file, hint, hidden, tactic):
+    visible = re.fullmatch(r'  Hint (?:\(strict := true\) )?"(.+)"', hint)
+    example = re.fullmatch(r'  Hint \(hidden := true\) (?:\(strict := true\) )?"入力例　`(.+)`"', hidden)
+    assert visible and visible[1].strip() and example, (file, hint, hidden)
+    for text in (hint, hidden):
+        assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', text), (file, 'numeric interpolation', text)
+    # Undo name interpolation and literal brace escapes from the Hint string.
+    code = re.sub(r"(?<!\\)\{([\w'₀-₉]+)\}", r"\1", example[1])
+    code = code.replace(r'\{', '{').replace(r'\"','"').replace('\\\\','\\')
+    assert code == tactic.strip(), (file, code, tactic)
+    strict = '(strict := true)' in hint
+    assert strict == ('(strict := true)' in hidden), (file, 'inconsistent strict flags')
+    return not strict
+
+
+detours = set()
+flexible_pairs = 0
 hints = 0
 model_steps = 0
 early_prompts = set()
@@ -53,6 +76,7 @@ changes = 0
 counts = {}
 for number, name in enumerate(worlds, 1):
     chapter = f'world{number:02}.md'
+    assert f'[{number}](https://adam.math.hhu.de/g/secondcart/textii/{name.lower()})' in curriculum, name
     assert f'](docs/{chapter})' in readme and f']({chapter})' in curriculum, chapter
     notes = (root / 'docs' / chapter).read_text(encoding='utf-8')
     sections = re.split(r'^## 第(?=\d+問　)', notes, flags=re.M)[1:]
@@ -88,34 +112,17 @@ for number, name in enumerate(worlds, 1):
         body = src[goal_end+1:].split('\n\n',1)[0].splitlines()
         assert body, file
         prepared = 'open scoped Classical\n' in src[:start]
-        # Identical goal states share one pair of hints. The runtime test checks
-        # the name substitution on each occurrence, including symmetric cases.
-        groups = []
-        sources = {}
-        pos = 0
-        while pos < len(body):
-            same = re.fullmatch(r'  -- 第(\d+)手と共通のヒント（変数名はゴールに合わせて表示）', body[pos])
-            if same:
-                sources[len(groups)] = int(same[1]) - 1
-                groups.append((None, None, body[pos+1]))
-                pos += 2
-            else:
-                groups.append(tuple(body[pos:pos+3]))
-                pos += 3
-        assert any(row[0] for row in groups), file
-        for source in sources.values():
-            assert 0 <= source < len(groups) and source not in sources, (file, source)
-
+        groups, sources, branches = parse_steps(body, file)
         assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', src), file
         assert not any(phrase in src for phrase in ('この問題をクリアしました。','証明完了。','仮定とゴールの対応を一つずつ確認しましょう。')), file
         model_steps += len(groups)
-        prompts = [groups[sources.get(j, j)][0] for j in range(len(groups))]
+        prompts = [groups[sources.get(j, j)][0].split('"', 1)[1] for j in range(len(groups))]
         for j, (previous, current) in enumerate(zip(prompts, prompts[1:]), 2):
             assert previous != current, (file, 'consecutive visible hints', j)
         if number <= 8:
             for prompt, _, _ in groups:
                 if prompt is not None:
-                    early_prompts.add(prompt)
+                    early_prompts.add(prompt.split('"', 1)[1])
         title = re.search(r'^Title "(.+)"$', src, re.M)[1]
         recap = src.split('\nConclusion "', 1)[1].strip().removesuffix('"').strip()
         assert recap.startswith(('### 紙の証明\n', '### 証明を振り返る\n')), file
@@ -135,18 +142,20 @@ for number, name in enumerate(worlds, 1):
             # New notation hides the definition name from the lexical checker.
             if "⁻¹'" in goal:
                 assert 'Set.preimage' in active['Definition'], (file, 'preimage not unlocked')
+        for branch in branches:
+            assert {'have', 'rcases'} <= active['Tactic'], (file, branch)
+            assert '(strict := true)' in groups[branch.step][0], (file, 'overlapping detour')
+            flexible_pairs += check_pair(file, branch.hint, branch.hidden, branch.destruct)
+            hints += 2
+            branch_code = '\n'.join(branch.tactics(branch.name))
+            assert '```lean\n' + branch_code + '\n```' in section, (file, chapter, 'detour')
+            detours.add((number, i))
         for step_index, (hint, hidden, tactic) in enumerate(groups):
             if step_index not in sources:
                 hints += 2
-                visible = re.fullmatch(r'  Hint \(strict := true\) "(.+)"', hint)
-                example = re.fullmatch(r'  Hint \(hidden := true\) \(strict := true\) "入力例　`(.+)`"', hidden)
-                assert visible and visible[1].strip() and example, (file, hint, hidden)
-                for text in (hint, hidden):
-                    assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', text), (file, 'numeric interpolation', text)
-                # Undo name interpolation and literal brace escapes from the Hint string.
-                code = re.sub(r"(?<!\\)\{([\w'₀-₉]+)\}", r"\1", example[1])
-                code = code.replace(r'\{', '{').replace(r'\"','"').replace('\\\\','\\')
-                assert code == tactic.strip(), (file, code, tactic)
+                flexible_pairs += check_pair(file, hint, hidden, tactic)
+            if tactic.startswith('  have '):
+                assert '(strict := true)' in groups[sources.get(step_index, step_index)][0], (file, tactic)
             assert 'Nat.rec' not in tactic, file
             if tactic.startswith('  change '):
                 assert len(tactic.strip()) <= 64, (file, tactic)
@@ -177,6 +186,9 @@ for number, name in enumerate(worlds, 1):
         expected.append('example '+goal+'\n'+'\n'.join(steps))
         assert '```lean\n' + expected[-1] + '\n```' in section, (file, chapter, 'proof')
     print(f'PASS: {name}: {len(files)} levels, {hints-before} hints')
+assert {(20, 7), (20, 8), (21, 8), (29, 37)} <= detours
+assert flexible_pairs, 'All hints are strict'
+print(f'PASS: {flexible_pairs} flexible hint pairs and {len(detours)} levels with have/rcases detours.')
 assert len(expected) == 996 and len(counts) == 29
 solutions=(root/'Test/ModelSolutions.lean').read_text(encoding='utf-8')
 actual=re.findall(r'^example .+?(?=\n\n|\Z)', solutions, re.S|re.M)

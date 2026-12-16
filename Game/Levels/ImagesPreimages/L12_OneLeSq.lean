@@ -20,11 +20,11 @@ Statement (x : ℝ) : 1 ≤ x ^ 2 ↔ x ≤ -1 ∨ 1 ≤ x := by
   Hint (strict := true) "途中で使う `1 ^ 2 = 1` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hone : (1 : ℝ) ^ 2 = 1 := by norm_num`"
   have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
-  Hint (strict := true) "等式または同値の一方を他方に置き換えて、既知の形に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hone}] at {h}`"
+  Hint "等式または同値の一方を他方に置き換えて、既知の形に直します。"
+  Hint (hidden := true) "入力例　`rw [{hone}] at {h}`"
   rw [hone] at h
-  Hint (strict := true) "得られた同値関係を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "得られた同値関係を使います。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 Conclusion "

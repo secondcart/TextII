@@ -14,14 +14,14 @@ Introduction "
 
 /-- 有理数の稠密性。 -/
 Statement (a b : ℚ) (h : a < b) : ∃ c : ℚ, a < c ∧ c < b := by
-  Hint (strict := true) "二つの有理数の中点を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨({a} + {b}) / 2, ?_, ?_⟩`"
+  Hint "二つの有理数の中点を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨({a} + {b}) / 2, ?_, ?_⟩`"
   refine ⟨(a + b) / 2, ?_, ?_⟩
-  Hint (strict := true) "中点がaより大きいことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "中点がaより大きいことを示します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "中点がbより小さいことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "中点がbより小さいことを示します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.rationalsCountablyInfinite

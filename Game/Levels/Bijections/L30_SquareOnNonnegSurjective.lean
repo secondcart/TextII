@@ -12,17 +12,17 @@ Introduction "
 
 /-- 補充：非負実数上の平方は全射。 -/
 Statement : Function.Surjective TextII.squareOnNonneg := by
-  Hint (strict := true) "任意の非負実数 y を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y`"
+  Hint "任意の非負実数 y を取ります。"
+  Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint (strict := true) "平方根の値と非負性をまとめ、部分型の元を証人に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨⟨Real.sqrt {y}.val, Real.sqrt_nonneg _⟩, ?_⟩`"
+  Hint "平方根の値と非負性をまとめ、部分型の元を証人に選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨⟨Real.sqrt {y}.val, Real.sqrt_nonneg _⟩, ?_⟩`"
   refine ⟨⟨Real.sqrt y.val, Real.sqrt_nonneg _⟩, ?_⟩
-  Hint (strict := true) "部分型の等号を値の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
+  Hint "部分型の等号を値の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "{y} の非負性を利用して等号を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Real.sq_sqrt {y}.property`"
+  Hint "{y} の非負性を利用して等号を証明します。"
+  Hint (hidden := true) "入力例　`exact Real.sq_sqrt {y}.property`"
   exact Real.sq_sqrt y.property
 
 Conclusion "

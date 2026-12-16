@@ -12,8 +12,8 @@ Introduction "
 
 /-- 集合に属する上限なら最大元。 -/
 Statement {α : Type*} {R : α → α → Prop} {B : Set α} {s : α} (hs : TextII.SupIn R B s) (hmem : s ∈ B) : TextII.GreatestIn R B s := by
-  Hint (strict := true) "所属と上界性が最大元の定義そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hmem}, {hs}.1⟩`"
+  Hint "所属と上界性が最大元の定義そのものです。"
+  Hint (hidden := true) "入力例　`exact ⟨{hmem}, {hs}.1⟩`"
   exact ⟨hmem, hs.1⟩
 
 NewTheorem TextII.greatestSup

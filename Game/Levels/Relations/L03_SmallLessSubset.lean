@@ -10,11 +10,11 @@ smallSet は自然数 1,2,3 の集合です。smallLess は両成分が smallSet
 
 /-- 有限集合上の関係は直積の部分集合。 -/
 Statement : TextII.smallLess ⊆ Set.prod TextII.smallSet TextII.smallSet := by
-  Hint (strict := true) "任意の順序対 p と smallLess への所属 hp を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro p hp`"
+  Hint "任意の順序対 p と smallLess への所属 hp を導入します。"
+  Hint (hidden := true) "入力例　`intro p hp`"
   intro p hp
-  Hint (strict := true) "{hp} の最初の条件と、残りの連言の最初の条件を組み合わせます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hp}.1, {hp}.2.1⟩`"
+  Hint "{hp} の最初の条件と、残りの連言の最初の条件を組み合わせます。"
+  Hint (hidden := true) "入力例　`exact ⟨{hp}.1, {hp}.2.1⟩`"
   exact ⟨hp.1, hp.2.1⟩
 
 NewDefinition TextII.smallSet TextII.smallLess

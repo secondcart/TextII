@@ -12,14 +12,14 @@ Introduction "
 
 /-- 足してから二倍する。 -/
 Statement : TextII.doubleMap ∘ TextII.addOne = (fun x : ℝ => 2 * x + 2) := by
-  Hint (strict := true) "任意の入力を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`funext x`"
+  Hint "任意の入力を取ります。"
+  Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint (strict := true) "合成と写像の定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * ({x} + 1) = 2 * {x} + 2`"
+  Hint "合成と写像の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * ({x} + 1) = 2 * {x} + 2`"
   change 2 * (x + 1) = 2 * x + 2
-  Hint (strict := true) "分配法則による等式を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "分配法則による等式を示します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewTheorem TextII.addAfterDouble

@@ -10,17 +10,17 @@ A ⊆ B なら A の部分集合は B の部分集合でもあります。集合
 
 /-- 冪集合の包含。 -/
 Statement {α : Type*} (A B : Set α) (hAB : A ⊆ B) : Set.powerset A ⊆ Set.powerset B := by
-  Hint (strict := true) "冪集合の任意の元 S は集合です。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S hS`"
+  Hint "冪集合の任意の元 S は集合です。"
+  Hint (hidden := true) "入力例　`intro S hS`"
   intro S hS
-  Hint (strict := true) "今度は {S} の任意の元 x を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "今度は {S} の任意の元 x を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
   Hint (strict := true) "{S} ⊆ {A} を使って {x} ∈ {A} を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hxA : {x} ∈ {A} := {hS} {hx}`"
   have hxA : x ∈ A := hS hx
-  Hint (strict := true) "{A} ⊆ {B} を使って {x} ∈ {B} を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hAB} {hxA}`"
+  Hint "{A} ⊆ {B} を使って {x} ∈ {B} を得ます。"
+  Hint (hidden := true) "入力例　`exact {hAB} {hxA}`"
   exact hAB hxA
 
 Conclusion "

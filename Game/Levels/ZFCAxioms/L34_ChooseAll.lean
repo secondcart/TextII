@@ -12,14 +12,14 @@ Introduction "
 
 /-- 選択の原理：非空型の族から同時に選ぶ。 -/
 Statement {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : Nonempty ((i : ι) → B i) := by
-  Hint (strict := true) "依存する関数そのものを証人として構成します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨?_⟩`"
+  Hint "依存する関数そのものを証人として構成します。"
+  Hint (hidden := true) "入力例　`refine ⟨?_⟩`"
   refine ⟨?_⟩
-  Hint (strict := true) "任意の添字 i に対応する型の元を作ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro i`"
+  Hint "任意の添字 i に対応する型の元を作ります。"
+  Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint (strict := true) "各型の非空性を選択の原理に渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.chooseOne ({h} {i})`"
+  Hint "各型の非空性を選択の原理に渡します。"
+  Hint (hidden := true) "入力例　`exact TextII.chooseOne ({h} {i})`"
   exact TextII.chooseOne (h i)
 
 Conclusion "

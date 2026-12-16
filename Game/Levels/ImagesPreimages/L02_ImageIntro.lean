@@ -14,14 +14,14 @@ Introduction "
 
 /-- 像への所属を証明する。 -/
 Statement {α β : Type*} (f : α → β) (S : Set α) (x : α) (hx : x ∈ S) : f x ∈ f '' S := by
-  Hint (strict := true) "証人を {x} に選び、所属と等号の二つのゴールを作ります。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{x}, ?_, ?_⟩`"
+  Hint "証人を {x} に選び、所属と等号の二つのゴールを作ります。"
+  Hint (hidden := true) "入力例　`refine ⟨{x}, ?_, ?_⟩`"
   refine ⟨x, ?_, ?_⟩
-  Hint (strict := true) "{x} が {S} に属することは仮定 {hx} です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "{x} が {S} に属することは仮定 {hx} です。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
-  Hint (strict := true) "{f} {x} = {f} {x} を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "{f} {x} = {f} {x} を証明します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

@@ -14,14 +14,14 @@ Introduction "
 
 /-- 発展：有理数の加法と第一代表元。 -/
 Statement (p p' q : TextII.RatPair) (hp : TextII.ratRel p p') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q) := by
-  Hint (strict := true) "仮定の交差積を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff] at {hp}`"
+  Hint "仮定の交差積を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.ratRel_iff] at {hp}`"
   rw [TextII.ratRel_iff] at hp
-  Hint (strict := true) "加法の代表元を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.ratRel_iff, TextII.ratAddPair]`"
+  Hint "加法の代表元を展開します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.ratRel_iff, TextII.ratAddPair]`"
   simp only [TextII.ratRel_iff, TextII.ratAddPair]
-  Hint (strict := true) "差は仮定の等式の差に分母の平方を掛けたものです。"
-  Hint (hidden := true) (strict := true) "入力例　`linear_combination ({q}.2.val ^ 2) * {hp}`"
+  Hint "差は仮定の等式の差に分母の平方を掛けたものです。"
+  Hint (hidden := true) "入力例　`linear_combination ({q}.2.val ^ 2) * {hp}`"
   linear_combination (q.2.val ^ 2) * hp
 
 NewDefinition TextII.ratAddPair

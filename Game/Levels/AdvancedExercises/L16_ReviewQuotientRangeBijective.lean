@@ -14,14 +14,14 @@ Introduction "
 
 /-- 商型から像への全単射。 -/
 Statement {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToRange f) := by
-  Hint (strict := true) "単射性と全射性に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "単射性と全射性に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `Function.Injective (TextII.quotientToRange {f})` です。単射性の結果を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.reviewQuotientRangeInj {f}`"
+  Hint "目標は `Function.Injective (TextII.quotientToRange {f})` です。単射性の結果を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.reviewQuotientRangeInj {f}`"
   exact TextII.reviewQuotientRangeInj f
-  Hint (strict := true) "目標は `Function.Surjective (TextII.quotientToRange {f})` です。全射性の結果を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.reviewQuotientRangeSurj {f}`"
+  Hint "目標は `Function.Surjective (TextII.quotientToRange {f})` です。全射性の結果を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.reviewQuotientRangeSurj {f}`"
   exact TextII.reviewQuotientRangeSurj f
 
 NewTheorem TextII.reviewQuotientRangeSurj

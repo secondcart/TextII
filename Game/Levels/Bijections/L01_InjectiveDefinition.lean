@@ -10,11 +10,11 @@ Introduction "
 
 /-- 単射の定義を読む。 -/
 Statement {α β : Type*} (f : α → β) (h : ∀ a b, f a = f b → a = b) : Function.Injective f := by
-  Hint (strict := true) "任意の二つの入力 a, b と出力の等号 hab を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b hab`"
+  Hint "任意の二つの入力 a, b と出力の等号 hab を導入します。"
+  Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "仮定 {h} に二つの入力と出力の等号を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h} {a} {b} {hab}`"
+  Hint "仮定 {h} に二つの入力と出力の等号を渡します。"
+  Hint (hidden := true) "入力例　`exact {h} {a} {b} {hab}`"
   exact h a b hab
 
 NewDefinition Function.Injective

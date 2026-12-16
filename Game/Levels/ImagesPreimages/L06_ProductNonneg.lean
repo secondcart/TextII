@@ -14,8 +14,8 @@ Introduction "
 
 /-- 準備：非負の二数の積。 -/
 Statement (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
-  Hint (strict := true) "非負の二数の積は非負です。mul_nonneg に二つの非負性を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact mul_nonneg {ha} {hb}`"
+  Hint "非負の二数の積は非負です。mul_nonneg に二つの非負性を渡します。"
+  Hint (hidden := true) "入力例　`exact mul_nonneg {ha} {hb}`"
   exact mul_nonneg ha hb
 
 Conclusion "

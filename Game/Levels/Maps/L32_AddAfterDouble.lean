@@ -12,11 +12,11 @@ f(x)=2x、g(x)=x+1 とします。まず f、次に g を適用します。
 
 /-- 二倍してから足す。 -/
 Statement : TextII.addOne ∘ TextII.doubleMap = (fun x : ℝ => 2 * x + 1) := by
-  Hint (strict := true) "任意の入力で比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext x`"
+  Hint "任意の入力で比較します。"
+  Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint (strict := true) "定義を展開すると同じ式です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "定義を展開すると同じ式です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.restrictedNoCollision

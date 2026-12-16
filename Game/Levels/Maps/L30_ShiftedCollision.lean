@@ -12,17 +12,17 @@ Introduction "
 
 /-- 異なる入力が同じ値を取る。 -/
 Statement : ∃ a b : ℝ, a ≠ b ∧ TextII.shiftedSquare a = TextII.shiftedSquare b := by
-  Hint (strict := true) "入力として1と−1を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨1, -1, ?_, ?_⟩`"
+  Hint "入力として1と−1を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨1, -1, ?_, ?_⟩`"
   refine ⟨1, -1, ?_, ?_⟩
-  Hint (strict := true) "二つの入力は異なります。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "二つの入力は異なります。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
-  Hint (strict := true) "写像の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.shiftedSquare`"
+  Hint "写像の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.shiftedSquare`"
   unfold TextII.shiftedSquare
-  Hint (strict := true) "出力はどちらも0です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "出力はどちらも0です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.shiftedRestrictedRange

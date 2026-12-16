@@ -12,20 +12,20 @@ Introduction "
 
 /-- 開区間 (0,1) の下限は0。 -/
 Statement : TextII.InfIn (fun a b : ℝ => a ≤ b) (Set.Ioo 0 1) 0 := by
-  Hint (strict := true) "下界性と最大性に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "下界性と最大性に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "区間内の任意の x を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "区間内の任意の x を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "0 < {x} から 0 ≤ {x} が従います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact le_of_lt {hx}.1`"
+  Hint "0 < {x} から 0 ≤ {x} が従います。"
+  Hint (hidden := true) "入力例　`exact le_of_lt {hx}.1`"
   exact le_of_lt hx.1
-  Hint (strict := true) "任意の下界 l を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro l hl`"
+  Hint "任意の下界 l を取ります。"
+  Hint (hidden := true) "入力例　`intro l hl`"
   intro l hl
-  Hint (strict := true) "{l} ≤ 0 でないと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`by_contra h`"
+  Hint "{l} ≤ 0 でないと仮定します。"
+  Hint (hidden := true) "入力例　`by_contra h`"
   by_contra h
   Hint (strict := true) "途中で使う `0 < {l}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < {l} := lt_of_not_ge {h}`"
@@ -42,8 +42,8 @@ Statement : TextII.InfIn (fun a b : ℝ => a ≤ b) (Set.Ioo 0 1) 0 := by
   Hint (strict := true) "下界の性質を使います。途中で使う `{l} ≤ 1 - {x}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hle : {l} ≤ 1 - {x} := {hl} _ {hy}`"
   have hle : l ≤ 1 - x := hl _ hy
-  Hint (strict := true) "反転した点は {l} より小さく矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "反転した点は {l} より小さく矛盾です。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem sub_lt_self TextII.reflectInterval

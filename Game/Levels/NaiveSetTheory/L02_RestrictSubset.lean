@@ -14,11 +14,11 @@ Introduction "
 
 /-- 限定して作った集合は元の集合の部分集合。 -/
 Statement {α : Type*} (A : Set α) (P : α → Prop) : TextII.restrictSet A P ⊆ A := by
-  Hint (strict := true) "部分集合の任意の元 x と所属の証明 hx を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "部分集合の任意の元 x と所属の証明 hx を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "連言の第一成分が元の集合への所属です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}.1`"
+  Hint "連言の第一成分が元の集合への所属です。"
+  Hint (hidden := true) "入力例　`exact {hx}.1`"
   exact hx.1
 
 Conclusion "

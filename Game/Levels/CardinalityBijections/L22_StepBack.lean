@@ -15,14 +15,14 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injecti
   Hint (strict := true) "所属する段階を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.sbStarMem {f} {g} ({g} {b})).mp {hb} with ⟨n, hn⟩`"
   rcases (TextII.sbStarMem f g (g b)).mp hb with ⟨n, hn⟩
-  Hint (strict := true) "0 と後続の場合に分けます。帰納法ではありません。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {n}`"
+  Hint "0 と後続の場合に分けます。帰納法ではありません。"
+  Hint (hidden := true) "入力例　`cases {n}`"
   cases n
-  Hint (strict := true) "{g} {b} は {b} を証人として像に属するので矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact False.elim ({hn} ⟨{b}, rfl⟩)`"
+  Hint "{g} {b} は {b} を証人として像に属するので矛盾します。"
+  Hint (hidden := true) "入力例　`exact False.elim ({hn} ⟨{b}, rfl⟩)`"
   exact False.elim (hn ⟨b, rfl⟩)
-  Hint (strict := true) "後続の場合には前問の定理を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sbStepBackSucc {f} {g} {hg} {b} _ {hn}`"
+  Hint "後続の場合には前問の定理を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.sbStepBackSucc {f} {g} {hg} {b} _ {hn}`"
   exact TextII.sbStepBackSucc f g hg b _ hn
 
 NewTheorem TextII.sbStepBackSucc

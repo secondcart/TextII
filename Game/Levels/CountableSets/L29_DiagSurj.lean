@@ -14,17 +14,17 @@ Introduction "
 
 /-- 対角線の番号付けは全射。 -/
 Statement : Function.Surjective TextII.diagCode := by
-  Hint (strict := true) "全射の定義を開きます。各番号に原像があることが帰納する命題です。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold Function.Surjective`"
+  Hint "全射の定義を開きます。各番号に原像があることが帰納する命題です。"
+  Hint (hidden := true) "入力例　`unfold Function.Surjective`"
   unfold Function.Surjective
-  Hint (strict := true) "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.natInduction`"
+  Hint "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
+  Hint (hidden := true) "入力例　`apply TextII.natInduction`"
   apply TextII.natInduction
-  Hint (strict := true) "最初は添字が 0 の場合です。組 (0, 0) が 0 に対応します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨(0, 0), rfl⟩`"
+  Hint "最初は添字が 0 の場合です。組 (0, 0) が 0 に対応します。"
+  Hint (hidden := true) "入力例　`exact ⟨(0, 0), rfl⟩`"
   exact ⟨(0, 0), rfl⟩
-  Hint (strict := true) "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.diagSurjStep`"
+  Hint "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
+  Hint (hidden := true) "入力例　`exact TextII.diagSurjStep`"
   exact TextII.diagSurjStep
 
 NewTheorem TextII.diagSurjStep

@@ -14,8 +14,8 @@ Introduction "
 
 /-- 対角線による番号付けの例。 -/
 Statement : TextII.diagCode (1, 2) = 7 := by
-  Hint (strict := true) "対角線の和は3、三角数は6なので第一成分を足して7になります。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "対角線の和は3、三角数は6なので第一成分を足して7になります。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.diagCode

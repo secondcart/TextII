@@ -12,11 +12,11 @@ Introduction "
 
 /-- 非負実数を終域とする平方写像の値。 -/
 Statement : TextII.squareToNonneg 1 = TextII.squareToNonneg (-1) := by
-  Hint (strict := true) "非負実数という部分型の等号を値の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
+  Hint "非負実数という部分型の等号を値の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "前に証明した通常の平方の等号を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.squareEqualValues`"
+  Hint "前に証明した通常の平方の等号を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.squareEqualValues`"
   exact TextII.squareEqualValues
 
 Conclusion "

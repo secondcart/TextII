@@ -15,17 +15,22 @@ Introduction "
 
 /-- 0–1無限列全体は非可算。 -/
 Statement : ¬ Countable TextII.BitSeq := by
-  Hint (strict := true) "可算であると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hc`"
+  Hint "可算であると仮定します。"
+  Hint (hidden := true) "入力例　`intro hc`"
   intro hc
   Hint (strict := true) "全射による列挙を得るため、空でないという証明を型クラスとして登録します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Nonempty TextII.BitSeq := TextII.bitsNonempty`"
   letI : Nonempty TextII.BitSeq := TextII.bitsNonempty
+  Branch
+    have henum := (TextII.countableIffEnumeration TextII.BitSeq).mp hc
+    Hint "{henum} はすべての二値列を列挙できるという主張です。列挙の規則と、その全射性を取り出しましょう。"
+    Hint (hidden := true) "入力例　`rcases {henum} with ⟨f, hf⟩`"
+    rcases henum with ⟨f, hf⟩
   Hint (strict := true) "第19ワールドの非空集合の可算性と列挙の同値を使います。"
   Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.countableIffEnumeration TextII.BitSeq).mp {hc} with ⟨f, hf⟩`"
   rcases (TextII.countableIffEnumeration TextII.BitSeq).mp hc with ⟨f, hf⟩
-  Hint (strict := true) "どの列挙も全射になれないことに矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.noSurjBitSeq {f} {hf}`"
+  Hint "どの列挙も全射になれないことに矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.noSurjBitSeq {f} {hf}`"
   exact TextII.noSurjBitSeq f hf
 
 NewTheorem TextII.bitsNonempty TextII.noSurjBitSeq

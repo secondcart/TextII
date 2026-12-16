@@ -17,8 +17,8 @@ Statement (f : TextII.PosNat → ℤ) (hm : Monotone f) (hs : Function.Surjectiv
   Hint (strict := true) "1の像より1小さい整数を考えます。最小元の像の性質を適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.monotoneImageLeast {f} {hm} {hs} TextII.posOne TextII.posOneLeast ({f} TextII.posOne - 1)`"
   have h := TextII.monotoneImageLeast f hm hs TextII.posOne TextII.posOneLeast (f TextII.posOne - 1)
-  Hint (strict := true) "整数が自分自身より1小さい整数以下であることは矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "整数が自分自身より1小さい整数以下であることは矛盾です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.monotoneImageLeast

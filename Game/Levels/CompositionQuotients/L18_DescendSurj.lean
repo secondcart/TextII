@@ -12,11 +12,11 @@ Introduction "
 
 /-- 商集合を通る写像の全射性。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : Function.Surjective f) : Function.Surjective (TextII.descend s f h) := by
-  Hint (strict := true) "この性質 を適用して合成の全射性に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.surjectiveOfComp (TextII.projection {s}) (TextII.descend {s} {f} {h})`"
+  Hint "この性質 を適用して合成の全射性に帰着します。"
+  Hint (hidden := true) "入力例　`apply TextII.surjectiveOfComp (TextII.projection {s}) (TextII.descend {s} {f} {h})`"
   apply TextII.surjectiveOfComp (TextII.projection s) (TextII.descend s f h)
-  Hint (strict := true) "合成は定義上 {f} と同じなので {hf} を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hf}`"
+  Hint "合成は定義上 {f} と同じなので {hf} を使います。"
+  Hint (hidden := true) "入力例　`exact {hf}`"
   exact hf
 
 NewTheorem TextII.factorUnique

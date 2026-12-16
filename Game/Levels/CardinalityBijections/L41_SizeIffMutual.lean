@@ -14,17 +14,17 @@ Schröder–Bernsteinの定理と逆方向を組み合わせます。
 
 /-- 濃度の一致と二方向の大小。 -/
 Statement {α β : Type*} : TextII.SameSize α β ↔ TextII.SizeLE α β ∧ TextII.SizeLE β α := by
-  Hint (strict := true) "同値を二方向に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値を二方向に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "濃度の一致から二方向の単射を得る定理を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sameSizeToLE`"
+  Hint "濃度の一致から二方向の単射を得る定理を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.sameSizeToLE`"
   exact TextII.sameSizeToLE
-  Hint (strict := true) "二方向の大小を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "二方向の大小を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "この性質の帰結を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sizeLEAntisymm {h}.1 {h}.2`"
+  Hint "この性質の帰結を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.sizeLEAntisymm {h}.1 {h}.2`"
   exact TextII.sizeLEAntisymm h.1 h.2
 
 NewTheorem TextII.sameSizeToLE

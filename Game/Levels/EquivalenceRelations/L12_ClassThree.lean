@@ -10,14 +10,14 @@ Introduction "
 
 /-- 合同な整数の同値類は等しい。 -/
 Statement : TextII.eqClass (TextII.modRel 3) 3 = TextII.eqClass (TextII.modRel 3) 0 := by
-  Hint (strict := true) "同値性から同値類の等号を導く方向を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp`"
+  Hint "同値性から同値類の等号を導く方向を使います。"
+  Hint (hidden := true) "入力例　`apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp`"
   apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp
-  Hint (strict := true) "3-0=3*1 なので証人は1です。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨1, ?_⟩`"
+  Hint "3-0=3*1 なので証人は1です。"
+  Hint (hidden := true) "入力例　`refine ⟨1, ?_⟩`"
   refine ⟨1, ?_⟩
-  Hint (strict := true) "等式を数値計算で確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "等式を数値計算で確認します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.classEqIff TextII.modRelEquiv

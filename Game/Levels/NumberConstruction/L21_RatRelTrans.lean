@@ -14,20 +14,20 @@ Introduction "
 
 /-- 有理数の関係：非零分母による消去。 -/
 Statement (p q r : TextII.RatPair) (hp : TextII.ratRel p q) (hq : TextII.ratRel q r) : TextII.ratRel p r := by
-  Hint (strict := true) "第一の交差積です。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff] at {hp}`"
+  Hint "第一の交差積です。"
+  Hint (hidden := true) "入力例　`rw [TextII.ratRel_iff] at {hp}`"
   rw [TextII.ratRel_iff] at hp
-  Hint (strict := true) "第二の交差積です。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff] at {hq}`"
+  Hint "第二の交差積です。"
+  Hint (hidden := true) "入力例　`rw [TextII.ratRel_iff] at {hq}`"
   rw [TextII.ratRel_iff] at hq
-  Hint (strict := true) "示すべき等式を明示します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff]`"
+  Hint "示すべき等式を明示します。"
+  Hint (hidden := true) "入力例　`rw [TextII.ratRel_iff]`"
   rw [TextII.ratRel_iff]
-  Hint (strict := true) "中間の分母は非零です。右から掛けた等式に帰着させます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply mul_right_cancel₀ {q}.2.property`"
+  Hint "中間の分母は非零です。右から掛けた等式に帰着させます。"
+  Hint (hidden := true) "入力例　`apply mul_right_cancel₀ {q}.2.property`"
   apply mul_right_cancel₀ q.2.property
-  Hint (strict := true) "第一の等式に {r} の分母、第二の等式に {p} の分母を掛けて加えます。"
-  Hint (hidden := true) (strict := true) "入力例　`linear_combination {r}.2.val * {hp} + {p}.2.val * {hq}`"
+  Hint "第一の等式に {r} の分母、第二の等式に {p} の分母を掛けて加えます。"
+  Hint (hidden := true) "入力例　`linear_combination {r}.2.val * {hp} + {p}.2.val * {hq}`"
   linear_combination r.2.val * hp + p.2.val * hq
 
 NewTheorem TextII.ratRelSymm mul_right_cancel₀

@@ -12,8 +12,8 @@ Set ℤ と書いた時点で、対象は整数に限られます。すべての
 
 /-- 型で限定された内包的記法。 -/
 Statement (x : ℤ) : x ∈ TextII.allNonnegativeInts ↔ 0 ≤ x := by
-  Hint (strict := true) "型が整数に固定されているため、所属条件は非負性そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "型が整数に固定されているため、所属条件は非負性そのものです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.allNonnegativeInts

@@ -14,11 +14,11 @@ Introduction "
 
 /-- 対称性。 -/
 Statement {α β : Type*} (h : TextII.SameSize α β) : TextII.SameSize β α := by
-  Hint (strict := true) "全単射 e を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "全単射 e を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint (strict := true) "逆向きの全単射を証人として選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{e}.symm⟩`"
+  Hint "逆向きの全単射を証人として選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨{e}.symm⟩`"
   exact ⟨e.symm⟩
 
 NewTheorem TextII.sameSizeRefl

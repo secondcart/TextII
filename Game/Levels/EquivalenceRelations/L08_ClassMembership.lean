@@ -10,8 +10,8 @@ Introduction "
 
 /-- 同値類への所属の定義。 -/
 Statement {α : Type*} (R : α → α → Prop) (a x : α) : x ∈ TextII.eqClass R a ↔ R x a := by
-  Hint (strict := true) "左辺と右辺は定義上同じ命題です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "左辺と右辺は定義上同じ命題です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.eqClass

@@ -14,20 +14,20 @@ Introduction "
 
 /-- 後者の元も ω に属する。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hs : TextII.SuccMapSpec E s) (n : U) (hn : n ∈ TextII.omegaOf z s I) (ih : ∀ x : U, E x n → x ∈ TextII.omegaOf z s I) : ∀ x : U, E x (s n) → x ∈ TextII.omegaOf z s I := by
-  Hint (strict := true) "後者の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "後者の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
   Hint (strict := true) "元の集合の元か元の集合自身かに分けます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases ({hs} {n} {x}).mp {hx} with hm | heq`"
   rcases (hs n x).mp hx with hm | heq
-  Hint (strict := true) "元の集合の元の場合は帰納法の仮定を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {ih} {x} {hm}`"
+  Hint "元の集合の元の場合は帰納法の仮定を使います。"
+  Hint (hidden := true) "入力例　`exact {ih} {x} {hm}`"
   exact ih x hm
-  Hint (strict := true) "集合自身に等しい場合は {n} に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{heq}]`"
+  Hint "集合自身に等しい場合は {n} に置き換えます。"
+  Hint (hidden := true) "入力例　`rw [{heq}]`"
   rw [heq]
-  Hint (strict := true) "{n} は ω に属すると仮定されています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hn}`"
+  Hint "{n} は ω に属すると仮定されています。"
+  Hint (hidden := true) "入力例　`exact {hn}`"
   exact hn
 
 NewTheorem TextII.omegaMembersBase

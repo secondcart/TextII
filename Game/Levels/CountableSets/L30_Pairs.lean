@@ -14,8 +14,8 @@ Introduction "
 
 /-- 自然数の組は可算無限。 -/
 Statement : TextII.CountablyInfinite (ℕ × ℕ) := by
-  Hint (strict := true) "対角線の全単射を逆向きに利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.diagEquiv.symm⟩`"
+  Hint "対角線の全単射を逆向きに利用します。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.diagEquiv.symm⟩`"
   exact ⟨TextII.diagEquiv.symm⟩
 
 NewDefinition TextII.diagEquiv

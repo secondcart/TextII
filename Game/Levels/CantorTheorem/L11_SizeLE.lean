@@ -16,8 +16,8 @@ a を一点集合 {a} に送れば元を失わずに冪集合へ移せます。�
 
 /-- 冪集合の濃度は元の集合以上。 -/
 Statement (α : Type*) : TextII.SizeLE α (Set α) := by
-  Hint (strict := true) "一元集合への Embedding を証人に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.cantorSingletonEmbedding {α}⟩`"
+  Hint "一元集合への Embedding を証人に選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.cantorSingletonEmbedding {α}⟩`"
   exact ⟨TextII.cantorSingletonEmbedding α⟩
 
 NewDefinition TextII.cantorSingletonEmbedding

@@ -14,14 +14,14 @@ Introduction "
 
 /-- 二元循環を持つ対象の不存在。 -/
 Statement {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : ¬ ∃ x y : U, E x y ∧ E y x := by
-  Hint (strict := true) "循環する二つの対象が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "循環する二つの対象が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "二つの証人と連言の証明を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨x, y, hxy⟩`"
+  Hint "二つの証人と連言の証明を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨x, y, hxy⟩`"
   rcases h with ⟨x, y, hxy⟩
-  Hint (strict := true) "この問題の結果に矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.noTwoCycle {E} {hPair} {hFound} {x} {y} {hxy}`"
+  Hint "この問題の結果に矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.noTwoCycle {E} {hPair} {hFound} {x} {y} {hxy}`"
   exact TextII.noTwoCycle E hPair hFound x y hxy
 
 NewTheorem TextII.noTwoCycle

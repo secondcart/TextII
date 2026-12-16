@@ -10,14 +10,14 @@ evenDiff a b は a-b = 2*k となる整数 k が存在することです。1 と
 
 /-- 差が偶数となる関係：成立。 -/
 Statement : TextII.evenDiff 1 3 := by
-  Hint (strict := true) "関係の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.evenDiff`"
+  Hint "関係の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.evenDiff`"
   unfold TextII.evenDiff
-  Hint (strict := true) "1-3 = -2 なので証人として -1 を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨-1, ?_⟩`"
+  Hint "1-3 = -2 なので証人として -1 を与えます。"
+  Hint (hidden := true) "入力例　`refine ⟨-1, ?_⟩`"
   refine ⟨-1, ?_⟩
-  Hint (strict := true) "数値計算で等式を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "数値計算で等式を証明します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.evenDiff

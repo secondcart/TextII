@@ -14,8 +14,8 @@ Introduction "
 
 /-- 像の元の等号からファイバーの同値関係。 -/
 Statement {α β : Type*} (f : α → β) (a b : α) (h : TextII.toRange f a = TextII.toRange f b) : (TextII.fiberSetoid f).r a b := by
-  Hint (strict := true) "部分型の値だけを比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun y : Set.range {f} => y.val) {h}`"
+  Hint "部分型の値だけを比較します。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun y : Set.range {f} => y.val) {h}`"
   exact congrArg (fun y : Set.range f => y.val) h
 
 NewTheorem TextII.descendRange

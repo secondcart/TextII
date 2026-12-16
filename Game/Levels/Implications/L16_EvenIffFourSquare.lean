@@ -10,38 +10,38 @@ Introduction "
 
 /-- 必要十分条件。 -/
 Statement (n : ℤ) : Even n ↔ 4 ∣ n ^ 2 := by
-  Hint (strict := true) "偶数なら二乗が 4 の倍数になる向きと、そこから偶数に戻す向きを分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "偶数なら二乗が 4 の倍数になる向きと、そこから偶数に戻す向きを分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "順方向では n が偶数だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "順方向では n が偶数だと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "仮定を、2 で割った商を取り出せる形に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [even_iff_two_dvd] at {h}`"
+  Hint "仮定を、2 で割った商を取り出せる形に直します。"
+  Hint (hidden := true) "入力例　`rw [even_iff_two_dvd] at {h}`"
   rw [even_iff_two_dvd] at h
-  Hint (strict := true) "その商を k とすれば n = 2k と書けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
+  Hint "その商を k とすれば n = 2k と書けます。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint (strict := true) "二乗は 4k² なので、4 で割った商は k² です。"
-  Hint (hidden := true) (strict := true) "入力例　`use {k} ^ 2`"
+  Hint "二乗は 4k² なので、4 で割った商は k² です。"
+  Hint (hidden := true) "入力例　`use {k} ^ 2`"
   use k ^ 2
-  Hint (strict := true) "元の n を 2 と商の積に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hk}]`"
+  Hint "元の n を 2 と商の積に置き換えます。"
+  Hint (hidden := true) "入力例　`rw [{hk}]`"
   rw [hk]
-  Hint (strict := true) "二乗を積に分配すると、4 が因子に現れます。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "二乗を積に分配すると、4 が因子に現れます。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
-  Hint (strict := true) "逆向きでは 4 が n² を割り切ると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "逆向きでは 4 が n² を割り切ると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "二乗が偶数なら元も偶数になる定理が使えます。まず n² の偶数性が必要です。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.evenOfSquare {n}`"
+  Hint "二乗が偶数なら元も偶数になる定理が使えます。まず n² の偶数性が必要です。"
+  Hint (hidden := true) "入力例　`apply TextII.evenOfSquare {n}`"
   apply TextII.evenOfSquare n
-  Hint (strict := true) "4 の倍数なら偶数です。この事実を n² に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.evenOfFour ({n} ^ 2)`"
+  Hint "4 の倍数なら偶数です。この事実を n² に適用します。"
+  Hint (hidden := true) "入力例　`apply TextII.evenOfFour ({n} ^ 2)`"
   apply TextII.evenOfFour (n ^ 2)
-  Hint (strict := true) "残った割り切れる条件は、逆向きの最初の仮定です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "残った割り切れる条件は、逆向きの最初の仮定です。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 NewTheorem TextII.evenOfSquare

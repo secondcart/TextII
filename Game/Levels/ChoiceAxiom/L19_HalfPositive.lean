@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.ChoiceAxiom
 
 open Set
@@ -14,16 +15,17 @@ Introduction "
 
 /-- 最小元の候補を半分にする。 -/
 Statement (m : ℝ) (hm : m ∈ Set.Ioc (0 : ℝ) 1) : m / 2 ∈ Set.Ioc (0 : ℝ) 1 := by
-  Hint (strict := true) "二つの不等式に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの不等式に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "半分にしても正です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith [{hm}.1]`"
+  Hint "半分にしても正です。"
+  Hint (hidden := true) "入力例　`linarith [{hm}.1]`"
   linarith [hm.1]
-  Hint (strict := true) "半分にしても1以下です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith [{hm}.2]`"
+  Hint "半分にしても1以下です。"
+  Hint (hidden := true) "入力例　`linarith [{hm}.2]`"
   linarith [hm.2]
 
+NewDefinition Set.Ioc
 NewTheorem TextII.intNotWellOrdered
 
 Conclusion "

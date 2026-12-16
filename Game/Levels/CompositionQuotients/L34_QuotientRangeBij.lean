@@ -12,14 +12,14 @@ Introduction "
 
 /-- 総仕上げ：商集合と像の間の全単射。 -/
 Statement {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToRange f) := by
-  Hint (strict := true) "単射性と全射性を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "単射性と全射性を分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "前問までに証明した単射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.quotientToRangeInjective {f}`"
+  Hint "前問までに証明した単射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.quotientToRangeInjective {f}`"
   exact TextII.quotientToRangeInjective f
-  Hint (strict := true) "目標は `Function.Surjective (TextII.quotientToRange {f})` です。前問の全射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.quotientToRangeSurjective {f}`"
+  Hint "目標は `Function.Surjective (TextII.quotientToRange {f})` です。前問の全射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.quotientToRangeSurjective {f}`"
   exact TextII.quotientToRangeSurjective f
 
 NewTheorem TextII.quotientToRangeSurjective TextII.quotientToRangeBijective

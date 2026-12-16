@@ -12,14 +12,14 @@ Introduction "
 
 /-- 正の自然数の整除：反射性。 -/
 Statement : TextII.RelRefl TextII.dvdOrder := by
-  Hint (strict := true) "任意の正の自然数 a を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a`"
+  Hint "任意の正の自然数 a を取ります。"
+  Hint (hidden := true) "入力例　`intro a`"
   intro a
-  Hint (strict := true) "商として 1 を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨1, ?_⟩`"
+  Hint "商として 1 を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨1, ?_⟩`"
   refine ⟨1, ?_⟩
-  Hint (strict := true) "{a} の値がその値の 1 倍であることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "{a} の値がその値の 1 倍であることを示します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewDefinition TextII.dvdOrder

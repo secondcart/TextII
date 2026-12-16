@@ -10,8 +10,8 @@ Introduction "
 
 /-- 添字付き共通部分の所属条件。 -/
 Statement {α ι : Type*} (A : ι → Set α) (x : α) : x ∈ (⋂ i, A i) ↔ ∀ i, x ∈ A i := by
-  Hint (strict := true) "共通部分ではどの添字を選んでも x が入る必要があります。所属を全称命題に直す同値を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_iInter`"
+  Hint "共通部分ではどの添字を選んでも x が入る必要があります。所属を全称命題に直す同値を使います。"
+  Hint (hidden := true) "入力例　`exact Set.mem_iInter`"
   exact Set.mem_iInter
 
 NewTheorem Set.mem_iInter

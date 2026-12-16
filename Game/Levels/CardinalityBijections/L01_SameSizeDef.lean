@@ -12,8 +12,8 @@ Introduction "
 
 /-- 濃度の一致の定義。 -/
 Statement {α β : Type*} : TextII.SameSize α β ↔ Nonempty (α ≃ β) := by
-  Hint (strict := true) "SameSize の定義を読むと両辺は定義上同じです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "SameSize の定義を読むと両辺は定義上同じです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.SameSize

@@ -11,14 +11,14 @@ Introduction "
 
 /-- 変数捕獲：名前を変えると意味が変わる例。 -/
 Statement : ¬ (∃ y : ℝ, y > y) := by
-  Hint (strict := true) "自分自身より大きい実数が存在すると仮定してみましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "自分自身より大きい実数が存在すると仮定してみましょう。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "存在の仮定から実数を一つ取り出すと、その数と自身の大小関係も得られます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨y, hy⟩`"
+  Hint "存在の仮定から実数を一つ取り出すと、その数と自身の大小関係も得られます。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨y, hy⟩`"
   rcases h with ⟨y, hy⟩
-  Hint (strict := true) "同じ実数を両辺から引くと、0 が 0 より大きいという矛盾が現れます。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "同じ実数を両辺から引くと、0 が 0 より大きいという矛盾が現れます。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 Conclusion "

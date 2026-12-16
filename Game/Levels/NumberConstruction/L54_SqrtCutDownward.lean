@@ -14,23 +14,23 @@ Introduction "
 
 /-- 平方根の切断は下に閉じている。 -/
 Statement : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCut := by
-  Hint (strict := true) "任意の二つの元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx y hy`"
+  Hint "任意の二つの元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx y hy`"
   intro x hx y hy
-  Hint (strict := true) "仮定を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.mem_sqrtCut] at {hx}`"
+  Hint "仮定を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut] at {hx}`"
   rw [TextII.mem_sqrtCut] at hx
-  Hint (strict := true) "目標を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.mem_sqrtCut]`"
+  Hint "目標を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut]`"
   rw [TextII.mem_sqrtCut]
   Hint (strict := true) "{y} が非正かどうかで場合分けします。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases h : {y} ≤ 0`"
   by_cases h : y ≤ 0
-  Hint (strict := true) "目標は `{y} ≤ 0 ∨ {y} ^ 2 < 2` です。非正なら左側の条件です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Or.inl {h}`"
+  Hint "目標は `{y} ≤ 0 ∨ {y} ^ 2 < 2` です。非正なら左側の条件です。"
+  Hint (hidden := true) "入力例　`exact Or.inl {h}`"
   exact Or.inl h
-  Hint (strict := true) "正の場合には平方を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "正の場合には平方を比較します。"
+  Hint (hidden := true) "入力例　`right`"
   right
   Hint (strict := true) "途中で使う `0 < {x}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hx0 : 0 < {x} := by linarith`"
@@ -38,8 +38,8 @@ Statement : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCu
   Hint (strict := true) "{x} の平方は2未満です。途中で使う `{x} ^ 2 < 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hs := {hx}.resolve_left (not_le_of_gt {hx0})`"
   have hs := hx.resolve_left (not_le_of_gt hx0)
-  Hint (strict := true) "正の数の平方の比較から結論します。"
-  Hint (hidden := true) (strict := true) "入力例　`nlinarith [mul_pos (show 0 < {x} - {y} by linarith) (show 0 < {x} + {y} by linarith)]`"
+  Hint "正の数の平方の比較から結論します。"
+  Hint (hidden := true) "入力例　`nlinarith [mul_pos (show 0 < {x} - {y} by linarith) (show 0 < {x} + {y} by linarith)]`"
   nlinarith [mul_pos (show 0 < x - y by linarith) (show 0 < x + y by linarith)]
 
 NewTheorem TextII.sqrtCutProper

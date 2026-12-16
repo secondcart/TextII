@@ -17,11 +17,11 @@ Statement (x : ℝ) : x ^ 2 ≤ 4 ↔ -2 ≤ x ∧ x ≤ 2 := by
   Hint (strict := true) "一般定理に r=2 を代入します。2 の非負性は norm_num で証明します。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.sqLeBound {x} 2 (by norm_num)`"
   have h := TextII.sqLeBound x 2 (by norm_num)
-  Hint (strict := true) "2 の二乗を 4 に計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num at {h}`"
+  Hint "2 の二乗を 4 に計算します。"
+  Hint (hidden := true) "入力例　`norm_num at {h}`"
   norm_num at h
-  Hint (strict := true) "得られた同値関係が目標です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "得られた同値関係が目標です。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 NewTheorem TextII.boundLeSq

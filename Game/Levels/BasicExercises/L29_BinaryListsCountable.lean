@@ -14,8 +14,8 @@ Introduction "
 
 /-- 具体的な符号化による可算性。 -/
 Statement : Countable (List Bool) := by
-  Hint (strict := true) "自然数への単射から定義域の可算性を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.binaryCodeInj.countable`"
+  Hint "自然数への単射から定義域の可算性を得ます。"
+  Hint (hidden := true) "入力例　`exact TextII.binaryCodeInj.countable`"
   exact TextII.binaryCodeInj.countable
 
 NewTheorem TextII.binaryCodeInj

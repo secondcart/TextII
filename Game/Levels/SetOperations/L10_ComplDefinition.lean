@@ -10,8 +10,8 @@ Lean の Aᶜ は型 α 全体に対する補集合です。任意の全体集�
 
 /-- 型全体に対する補集合。 -/
 Statement {α : Type*} (A : Set α) (x : α) : x ∈ Aᶜ ↔ x ∉ A := by
-  Hint (strict := true) "補集合に属するとは、もとの集合の所属条件を否定することです。両辺は定義上同じです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "補集合に属するとは、もとの集合の所属条件を否定することです。両辺は定義上同じです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

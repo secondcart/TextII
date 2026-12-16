@@ -18,14 +18,14 @@ Statement (x : ℝ) (hx : x ∈ Set.Ioo (0 : ℝ) 1) : 1 - x ∈ Set.Ioo (0 : �
   Hint (strict := true) "区間の右側の不等式を取り出します。途中で使う `{x} < 1` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hx1 : {x} < 1 := {hx}.2`"
   have hx1 : x < 1 := hx.2
-  Hint (strict := true) "反転後の二つの不等式に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "反転後の二つの不等式に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "1-{x} は正です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "1-{x} は正です。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "1-{x} は 1 未満です。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "1-{x} は 1 未満です。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.openSup

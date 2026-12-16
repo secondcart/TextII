@@ -14,8 +14,8 @@ g の像に属さない元を A₀ とします。g を逆向きに利用でき�
 
 /-- 出発点の定義。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (a : α) : a ∈ TextII.sbStage f g 0 ↔ a ∉ Set.range g := by
-  Hint (strict := true) "A₀ の定義を展開すると両辺は同じです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "A₀ の定義を展開すると両辺は同じです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.sbStage

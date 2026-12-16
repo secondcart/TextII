@@ -14,14 +14,14 @@ Introduction "
 
 /-- 縮小写像の値が半開区間に属する。 -/
 Statement (x : TextII.ClosedInterval) : 0 ≤ x.val / 2 ∧ x.val / 2 < 1 := by
-  Hint (strict := true) "下限と上限を別々に証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "下限と上限を別々に証明します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{x} が0以上であることを使います。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith [{x}.property.1]`"
+  Hint "{x} が0以上であることを使います。"
+  Hint (hidden := true) "入力例　`linarith [{x}.property.1]`"
   linarith [x.property.1]
-  Hint (strict := true) "{x} が1以下であることを使います。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith [{x}.property.2]`"
+  Hint "{x} が1以下であることを使います。"
+  Hint (hidden := true) "入力例　`linarith [{x}.property.2]`"
   linarith [x.property.2]
 
 NewTheorem TextII.halfToClosedInj

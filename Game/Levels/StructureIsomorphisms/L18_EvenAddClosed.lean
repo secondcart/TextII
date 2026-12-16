@@ -20,14 +20,14 @@ Statement (x y : TextII.EvenInt) : ∃ n : ℤ, x.val + y.val = 2 * n := by
   Hint (strict := true) "yが偶数であることも利用します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {y}.property with ⟨n, hn⟩`"
   rcases y.property with ⟨n, hn⟩
-  Hint (strict := true) "和を表す証人を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{m} + {n}, ?_⟩`"
+  Hint "和を表す証人を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{m} + {n}, ?_⟩`"
   refine ⟨m + n, ?_⟩
-  Hint (strict := true) "二つの偶数を2の倍数として書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hm}, {hn}]`"
+  Hint "二つの偶数を2の倍数として書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{hm}, {hn}]`"
   rw [hm, hn]
-  Hint (strict := true) "分配法則で等号を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "分配法則で等号を証明します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewTheorem TextII.evenSix

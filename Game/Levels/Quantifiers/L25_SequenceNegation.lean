@@ -14,11 +14,11 @@ Statement (a : TextII.PosNat → ℝ) (L : ℝ) :
       ∀ n : TextII.PosNat, n.val ≥ N.val → |a n - L| < ε)) ↔
     (∃ ε : ℝ, 0 < ε ∧ ∀ N : TextII.PosNat,
       ∃ n : TextII.PosNat, n.val ≥ N.val ∧ |a n - L| ≥ ε) := by
-  Hint (strict := true) "収束条件の否定から一つの許容誤差を得る向きと、その誤差を使って収束を否定する向きに分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "収束条件の否定から一つの許容誤差を得る向きと、その誤差を使って収束を否定する向きに分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "まず L に収束するという条件が成り立たないと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "まず L に収束するという条件が成り立たないと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "「すべての ε で」の否定から、内側の条件が失敗する ε を一つ取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.notAll _).mp {h} with ⟨ε, hε⟩`"
@@ -26,11 +26,11 @@ Statement (a : TextII.PosNat → ℝ) (L : ℝ) :
   Hint (strict := true) "含意が偽なら前提は真で結論は偽です。ε の正値性と、開始番号が存在しないことを分けます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.negImp _ _).mp {hε} with ⟨hpos, hN⟩`"
   rcases (TextII.negImp _ _).mp hε with ⟨hpos, hN⟩
-  Hint (strict := true) "ε とその正値性を先に渡します。残るのは、どこから先を選んでも誤差の大きい項があることです。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{ε}, {hpos}, ?_⟩`"
+  Hint "ε とその正値性を先に渡します。残るのは、どこから先を選んでも誤差の大きい項があることです。"
+  Hint (hidden := true) "入力例　`refine ⟨{ε}, {hpos}, ?_⟩`"
   refine ⟨ε, hpos, ?_⟩
-  Hint (strict := true) "開始番号を自由に一つ指定してください。ε はすでに固定されています。"
-  Hint (hidden := true) (strict := true) "入力例　`intro N`"
+  Hint "開始番号を自由に一つ指定してください。ε はすでに固定されています。"
+  Hint (hidden := true) "入力例　`intro N`"
   intro N
   Hint (strict := true) "使える開始番号が存在しないので、いま指定した開始番号でも条件は失敗します。"
   Hint (hidden := true) (strict := true) "入力例　`have hn := (TextII.notExists _).mp {hN} {N}`"
@@ -41,14 +41,14 @@ Statement (a : TextII.PosNat → ℝ) (L : ℝ) :
   Hint (strict := true) "含意の否定を分けると、その番号は開始番号以上で、誤差は ε 未満ではありません。"
   Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.negImp _ _).mp {hn'} with ⟨hge, hbad⟩`"
   rcases (TextII.negImp _ _).mp hn' with ⟨hge, hbad⟩
-  Hint (strict := true) "誤差が ε 未満でないことを ε 以上に直し、見つけた番号と両方の条件を渡しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{n}, {hge}, (not_lt).mp {hbad}⟩`"
+  Hint "誤差が ε 未満でないことを ε 以上に直し、見つけた番号と両方の条件を渡しましょう。"
+  Hint (hidden := true) "入力例　`exact ⟨{n}, {hge}, (not_lt).mp {hbad}⟩`"
   exact ⟨n, hge, (not_lt).mp hbad⟩
-  Hint (strict := true) "逆向きでは、悪い許容誤差があることと、L への収束を同時に仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h hconv`"
+  Hint "逆向きでは、悪い許容誤差があることと、L への収束を同時に仮定します。"
+  Hint (hidden := true) "入力例　`intro h hconv`"
   intro h hconv
-  Hint (strict := true) "どの開始番号でも条件が破れる正の ε を一つ固定します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨ε, hpos, hfail⟩`"
+  Hint "どの開始番号でも条件が破れる正の ε を一つ固定します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨ε, hpos, hfail⟩`"
   rcases h with ⟨ε, hpos, hfail⟩
   Hint (strict := true) "この同じ ε について、収束の仮定から条件を満たす開始番号を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hconv} {ε} {hpos} with ⟨N, hN⟩`"
@@ -56,8 +56,8 @@ Statement (a : TextII.PosNat → ℝ) (L : ℝ) :
   Hint (strict := true) "その開始番号を反例の性質に渡し、開始番号以上で誤差が ε 以上となる項を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hfail} {N} with ⟨n, hge, hbad⟩`"
   rcases hfail N with ⟨n, hge, hbad⟩
-  Hint (strict := true) "同じ項で誤差が ε 未満かつ ε 以上になりました。二つの不等式は両立しません。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (not_lt.mpr {hbad}) ({hN} {n} {hge})`"
+  Hint "同じ項で誤差が ε 未満かつ ε 以上になりました。二つの不等式は両立しません。"
+  Hint (hidden := true) "入力例　`exact (not_lt.mpr {hbad}) ({hN} {n} {hge})`"
   exact (not_lt.mpr hbad) (hN n hge)
 
 NewTheorem TextII.negImp

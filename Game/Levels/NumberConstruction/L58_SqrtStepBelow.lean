@@ -20,8 +20,8 @@ Statement (q : ℚ) (h : 0 < q) (hs : q ^ 2 < 2) : (TextII.sqrtStep q) ^ 2 < 2 :
   Hint (strict := true) "分子は負、分母は正です。途中で使う `2 * ({q} ^ 2 - 2) / ({q} + 2) ^ 2 < 0` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : 2 * ({q} ^ 2 - 2) / ({q} + 2) ^ 2 < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)`"
   have hn : 2 * (q ^ 2 - 2) / (q + 2) ^ 2 < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)
-  Hint (strict := true) "平方が2未満であることを得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "平方が2未満であることを得ます。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.sqrtStepLarger div_neg_of_neg_of_pos

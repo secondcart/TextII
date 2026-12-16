@@ -17,14 +17,14 @@ Statement {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (hInf
   Hint (strict := true) "無限と分出から存在する空集合を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.emptyViaInfinitySeparation {E} {hInf} {hSep} with ⟨e, he⟩`"
   rcases TextII.emptyViaInfinitySeparation E hInf hSep with ⟨e, he⟩
-  Hint (strict := true) "証人と条件を指定し、一意性を残します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{e}, {he}, ?_⟩`"
+  Hint "証人と条件を指定し、一意性を残します。"
+  Hint (hidden := true) "入力例　`refine ⟨{e}, {he}, ?_⟩`"
   refine ⟨e, he, ?_⟩
-  Hint (strict := true) "別の空集合 b を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro b hb`"
+  Hint "別の空集合 b を取ります。"
+  Hint (hidden := true) "入力例　`intro b hb`"
   intro b hb
-  Hint (strict := true) "外延性から得た一意性を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.emptyUnique {E} {hExt} {b} {e} {hb} {he}`"
+  Hint "外延性から得た一意性を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.emptyUnique {E} {hExt} {b} {e} {hb} {he}`"
   exact TextII.emptyUnique E hExt b e hb he
 
 NewTheorem TextII.emptyViaInfinitySeparation TextII.emptyUnique

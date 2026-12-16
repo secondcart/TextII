@@ -10,8 +10,8 @@ Introduction "
 
 /-- 自然な射影。 -/
 Statement {α : Type*} (s : Setoid α) (a : α) : TextII.projection s a = Quotient.mk s a := by
-  Hint (strict := true) "projection は Quotient.mk {s} そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "projection は Quotient.mk {s} そのものです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.projection

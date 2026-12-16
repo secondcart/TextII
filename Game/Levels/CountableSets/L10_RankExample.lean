@@ -14,8 +14,8 @@ Introduction "
 
 /-- 整数の番号付けの具体例。 -/
 Statement : TextII.intRank (-2) = 4 := by
-  Hint (strict := true) "定義を実際に計算して確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "定義を実際に計算して確認します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 NewDefinition TextII.intRank

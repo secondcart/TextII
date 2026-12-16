@@ -10,14 +10,14 @@ Introduction "
 
 /-- 任意の相異なる三元の要素数。 -/
 Statement {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).card = 3 ∧ ({a, b} : Finset α).card = 2 := by
-  Hint (strict := true) "二つの要素数を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの要素数を分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "三元が相異なることを定理に渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Finset.card_triple_eq_three_iff.mpr ⟨{hab}, {hac}, {hbc}⟩`"
+  Hint "三元が相異なることを定理に渡します。"
+  Hint (hidden := true) "入力例　`exact Finset.card_triple_eq_three_iff.mpr ⟨{hab}, {hac}, {hbc}⟩`"
   exact Finset.card_triple_eq_three_iff.mpr ⟨hab, hac, hbc⟩
-  Hint (strict := true) "二元が相異なることを定理に渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Finset.card_pair_eq_two_iff.mpr {hab}`"
+  Hint "二元が相異なることを定理に渡します。"
+  Hint (hidden := true) "入力例　`exact Finset.card_pair_eq_two_iff.mpr {hab}`"
   exact Finset.card_pair_eq_two_iff.mpr hab
 
 NewTheorem Finset.card_pair_eq_two_iff

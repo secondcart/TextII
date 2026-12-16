@@ -10,14 +10,14 @@ Introduction "
 
 /-- 共通の元を持つ同値類は一致。 -/
 Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (hc : ∃ x : α, x ∈ TextII.eqClass R a ∧ x ∈ TextII.eqClass R b) : TextII.eqClass R a = TextII.eqClass R b := by
-  Hint (strict := true) "共通の元 x と二つの所属条件を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hc} with ⟨x, hxa, hxb⟩`"
+  Hint "共通の元 x と二つの所属条件を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hc} with ⟨x, hxa, hxb⟩`"
   rcases hc with ⟨x, hxa, hxb⟩
-  Hint (strict := true) "一つ目の所属を関係に変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.mem_eqClass] at {hxa}`"
+  Hint "一つ目の所属を関係に変えます。"
+  Hint (hidden := true) "入力例　`simp only [TextII.mem_eqClass] at {hxa}`"
   simp only [TextII.mem_eqClass] at hxa
-  Hint (strict := true) "二つ目の所属を関係に変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.mem_eqClass] at {hxb}`"
+  Hint "二つ目の所属を関係に変えます。"
+  Hint (hidden := true) "入力例　`simp only [TextII.mem_eqClass] at {hxb}`"
   simp only [TextII.mem_eqClass] at hxb
   Hint (strict := true) "対称性で {x} から {a} への関係を逆にします。"
   Hint (hidden := true) (strict := true) "入力例　`have hax : {R} {a} {x} := {h}.symm {hxa}`"
@@ -25,29 +25,29 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (
   Hint (strict := true) "{a} から {x}、{x} から {b} を推移性でつなぎます。"
   Hint (hidden := true) (strict := true) "入力例　`have hab : {R} {a} {b} := {h}.trans {hax} {hxb}`"
   have hab : R a b := h.trans hax hxb
-  Hint (strict := true) "外延性を一段適用して集合の等号を所属の同値に変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "外延性を一段適用して集合の等号を所属の同値に変えます。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "任意の元 y を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y`"
+  Hint "任意の元 y を取ります。"
+  Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint (strict := true) "両側の所属を関係に翻訳します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.mem_eqClass]`"
+  Hint "両側の所属を関係に翻訳します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.mem_eqClass]`"
   simp only [TextII.mem_eqClass]
-  Hint (strict := true) "同値を二方向に分けます。最初は `{R} {y} {a} → {R} {y} {b}` です。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値を二方向に分けます。最初は `{R} {y} {a} → {R} {y} {b}` です。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{y} と {a} の関係を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hya`"
+  Hint "{y} と {a} の関係を仮定します。"
+  Hint (hidden := true) "入力例　`intro hya`"
   intro hya
-  Hint (strict := true) "{y} から {a}、{a} から {b} をつなぎます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}.trans {hya} {hab}`"
+  Hint "{y} から {a}、{a} から {b} をつなぎます。"
+  Hint (hidden := true) "入力例　`exact {h}.trans {hya} {hab}`"
   exact h.trans hya hab
-  Hint (strict := true) "逆方向では {y} と {b} の関係を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hyb`"
+  Hint "逆方向では {y} と {b} の関係を仮定します。"
+  Hint (hidden := true) "入力例　`intro hyb`"
   intro hyb
-  Hint (strict := true) "{y} から {b}、{b} から {a} をつなぎます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}.trans {hyb} ({h}.symm {hab})`"
+  Hint "{y} から {b}、{b} から {a} をつなぎます。"
+  Hint (hidden := true) "入力例　`exact {h}.trans {hyb} ({h}.symm {hab})`"
   exact h.trans hyb (h.symm hab)
 
 Conclusion "

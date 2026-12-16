@@ -12,11 +12,11 @@ Introduction "
 
 /-- 鎖の合併：0を含む。 -/
 Statement {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (hne : C.Nonempty) : (0 : R) ∈ ⋃₀ C := by
-  Hint (strict := true) "非空性からイデアル J を一つ取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hne} with ⟨J, hJ⟩`"
+  Hint "非空性からイデアル J を一つ取ります。"
+  Hint (hidden := true) "入力例　`rcases {hne} with ⟨J, hJ⟩`"
   rcases hne with ⟨J, hJ⟩
-  Hint (strict := true) "{J} が0を含むので合併も0を含みます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{J}, {hJ}, ({hP} {J} {hJ}).1⟩`"
+  Hint "{J} が0を含むので合併も0を含みます。"
+  Hint (hidden := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{J}, {hJ}, ({hP} {J} {hJ}).1⟩`"
   exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).1⟩
 
 NewTheorem TextII.zeroProperIdeal Set.mem_sUnion

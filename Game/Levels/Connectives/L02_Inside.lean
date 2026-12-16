@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.Connectives
 
 World "Connectives"
@@ -10,20 +11,20 @@ Introduction "
 
 /-- 命題関数と連言。 -/
 Statement (x : ℝ) (h₀ : x > 0) (h₁ : x < 1) : TextII.inside x := by
-  Hint (strict := true) "開区間に入るという条件を、左右の端点との大小関係に戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.inside`"
+  Hint "開区間に入るという条件を、左右の端点との大小関係に戻します。"
+  Hint (hidden := true) "入力例　`unfold TextII.inside`"
   unfold TextII.inside
-  Hint (strict := true) "下端より大きいことと上端より小さいことを別々に示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "下端より大きいことと上端より小さいことを別々に示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "下端の 0 に関する不等式は、最初の仮定です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h₀}`"
+  Hint "下端の 0 に関する不等式は、最初の仮定です。"
+  Hint (hidden := true) "入力例　`exact {h₀}`"
   exact h₀
-  Hint (strict := true) "上端の 1 に関する不等式には、もう一つの仮定を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h₁}`"
+  Hint "上端の 1 に関する不等式には、もう一つの仮定を使います。"
+  Hint (hidden := true) "入力例　`exact {h₁}`"
   exact h₁
 
-NewDefinition TextII.inside
+NewDefinition TextII.inside And.intro
 
 Conclusion "
 ### 紙の証明

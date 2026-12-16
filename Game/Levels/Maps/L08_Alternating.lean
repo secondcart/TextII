@@ -10,11 +10,11 @@ Introduction "
 
 /-- 無限列を写像として表す。 -/
 Statement (n : ℕ) (h : n % 2 = 0) : TextII.alternating n = 0 := by
-  Hint (strict := true) "交互に0と1を返す写像の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.alternating`"
+  Hint "交互に0と1を返す写像の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.alternating`"
   unfold TextII.alternating
-  Hint (strict := true) "仮定を使い条件分岐を簡約します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [{h}]`"
+  Hint "仮定を使い条件分岐を簡約します。"
+  Hint (hidden := true) "入力例　`simp [{h}]`"
   simp [h]
 
 NewDefinition TextII.alternating

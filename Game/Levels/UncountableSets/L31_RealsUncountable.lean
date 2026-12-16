@@ -15,8 +15,8 @@ Introduction "
 
 /-- 実数は非可算。 -/
 Statement : ¬ Countable ℝ := by
-  Hint (strict := true) "非可算な0–1無限列全体から実数への単射を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.notCountableOfInj TextII.ternary TextII.ternaryInj TextII.bitSeqNotCountable`"
+  Hint "非可算な0–1無限列全体から実数への単射を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.notCountableOfInj TextII.ternary TextII.ternaryInj TextII.bitSeqNotCountable`"
   exact TextII.notCountableOfInj TextII.ternary TextII.ternaryInj TextII.bitSeqNotCountable
 
 NewTheorem TextII.bitSeqNotCountable TextII.notCountableOfInj TextII.ternaryInj

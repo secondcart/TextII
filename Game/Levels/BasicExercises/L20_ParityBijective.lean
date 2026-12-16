@@ -14,8 +14,8 @@ Introduction "
 
 /-- 具体的な全単射。 -/
 Statement : Function.Bijective TextII.parityMap := by
-  Hint (strict := true) "単射性と全射性を組み合わせます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.parityInj, TextII.paritySurj⟩`"
+  Hint "単射性と全射性を組み合わせます。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.parityInj, TextII.paritySurj⟩`"
   exact ⟨TextII.parityInj, TextII.paritySurj⟩
 
 NewTheorem TextII.paritySurj

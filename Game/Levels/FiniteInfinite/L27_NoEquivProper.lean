@@ -12,11 +12,11 @@ S から全体への包含写像は常に単射です。有限集合では、届
 
 /-- 有限集合は真部分集合と全単射にならない。 -/
 Statement {α : Type*} [Finite α] (S : Set α) (hS : S ≠ Set.univ) : ¬ Nonempty (α ≃ S) := by
-  Hint (strict := true) "全単射が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "全単射が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "全単射 e を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "全単射 e を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
   Hint (strict := true) "{α} の列挙データを局所的に構成します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Fintype {α} := Fintype.ofFinite {α}`"
@@ -33,8 +33,8 @@ Statement {α : Type*} [Finite α] (S : Set α) (hS : S ≠ Set.univ) : ¬ Nonem
   Hint (strict := true) "全単射による要素数の等号を得ます。途中で使う `Fintype.card {α} = Fintype.card ↑{S}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have heq := Fintype.card_congr {e}`"
   have heq := Fintype.card_congr e
-  Hint (strict := true) "狭義不等式と等号は矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "狭義不等式と等号は矛盾します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.rangeFinite

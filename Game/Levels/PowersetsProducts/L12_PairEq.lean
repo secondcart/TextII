@@ -10,35 +10,35 @@ Introduction "
 
 /-- 順序対の等号と成分の等号。 -/
 Statement {α β : Type*} (a c : α) (b d : β) : ((a, b) : α × β) = (c, d) ↔ a = c ∧ b = d := by
-  Hint (strict := true) "同値を二方向に分けます。最初は `({a}, {b}) = ({c}, {d}) → {a} = {c} ∧ {b} = {d}` です。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値を二方向に分けます。最初は `({a}, {b}) = ({c}, {d}) → {a} = {c} ∧ {b} = {d}` です。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "順序対の等号を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "順序対の等号を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "二つの成分の等号を別々に証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの成分の等号を別々に証明します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "第一成分を取り出す関数を {h} の両辺に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun p : {α} × {β} => p.1) {h}`"
+  Hint "第一成分を取り出す関数を {h} の両辺に適用します。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun p : {α} × {β} => p.1) {h}`"
   exact congrArg (fun p : α × β => p.1) h
-  Hint (strict := true) "第二成分を取り出す関数を {h} の両辺に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun p : {α} × {β} => p.2) {h}`"
+  Hint "第二成分を取り出す関数を {h} の両辺に適用します。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun p : {α} × {β} => p.2) {h}`"
   exact congrArg (fun p : α × β => p.2) h
-  Hint (strict := true) "逆方向では成分ごとの等号が仮定です。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "逆方向では成分ごとの等号が仮定です。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "連言を二つの等号に分解します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨hac, hbd⟩`"
+  Hint "連言を二つの等号に分解します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨hac, hbd⟩`"
   rcases h with ⟨hac, hbd⟩
-  Hint (strict := true) "{c} を {a} に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {c}`"
+  Hint "{c} を {a} に置き換えます。"
+  Hint (hidden := true) "入力例　`subst {c}`"
   subst c
-  Hint (strict := true) "{d} を {b} に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {d}`"
+  Hint "{d} を {b} に置き換えます。"
+  Hint (hidden := true) "入力例　`subst {d}`"
   subst d
-  Hint (strict := true) "同じ順序対どうしの等号です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "同じ順序対どうしの等号です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem congrArg Prod.ext Subtype.ext

@@ -12,8 +12,8 @@ Introduction "
 
 /-- 限定された集合形成：所属条件。 -/
 Statement {α : Type*} (A : Set α) (P : α → Prop) (x : α) : x ∈ TextII.restrictSet A P ↔ x ∈ A ∧ P x := by
-  Hint (strict := true) "定義を展開すると同値の両辺は同じ命題になります。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "定義を展開すると同値の両辺は同じ命題になります。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.restrictSet

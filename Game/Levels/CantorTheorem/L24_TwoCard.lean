@@ -16,8 +16,8 @@ Introduction "
 
 /-- 二元集合の要素数は2。 -/
 Statement : Fintype.card Bool = 2 := by
-  Hint (strict := true) "Bool の有限型インスタンスから要素数を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "Bool の有限型インスタンスから要素数を計算します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 Conclusion "

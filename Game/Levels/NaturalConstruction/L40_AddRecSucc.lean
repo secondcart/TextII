@@ -14,8 +14,8 @@ Introduction "
 
 /-- 再帰による加法：後者を加える。 -/
 Statement (n k : ℕ) : TextII.addRec n (Nat.succ k) = Nat.succ (TextII.addRec n k) := by
-  Hint (strict := true) "第二引数が後者の場合の定義を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "第二引数が後者の場合の定義を使います。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.addRecZero

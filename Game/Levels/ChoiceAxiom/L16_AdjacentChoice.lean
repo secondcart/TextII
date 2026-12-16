@@ -12,11 +12,11 @@ A_n は n と n+1 からなる集合です。明示的に n を選ぶので一�
 
 /-- 隣接する自然数から小さい方を選ぶ。 -/
 Statement : TextII.IsChoiceFunction TextII.adjacentFamily (fun n => n) := by
-  Hint (strict := true) "任意の自然数 n を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n`"
+  Hint "任意の自然数 n を取ります。"
+  Hint (hidden := true) "入力例　`intro n`"
   intro n
-  Hint (strict := true) "{n} は最初に挿入した元です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_insert_iff.mpr (Or.inl rfl)`"
+  Hint "{n} は最初に挿入した元です。"
+  Hint (hidden := true) "入力例　`exact Set.mem_insert_iff.mpr (Or.inl rfl)`"
   exact Set.mem_insert_iff.mpr (Or.inl rfl)
 
 NewDefinition TextII.adjacentFamily

@@ -20,8 +20,8 @@ Statement (α : Type*) [Countable α] [Infinite α] : TextII.CountablyInfinite �
   Hint (strict := true) "第18回で証明した定理を二方向の単射に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.schroederBernstein (Infinite.natEmbedding {α}) {f} (Infinite.natEmbedding {α}).injective {hf} with ⟨g, hg⟩`"
   rcases TextII.schroederBernstein (Infinite.natEmbedding α) f (Infinite.natEmbedding α).injective hf with ⟨g, hg⟩
-  Hint (strict := true) "全単射をEquivにまとめます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Equiv.ofBijective {g} {hg}⟩`"
+  Hint "全単射をEquivにまとめます。"
+  Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective {g} {hg}⟩`"
   exact ⟨Equiv.ofBijective g hg⟩
 
 NewDefinition Infinite.natEmbedding

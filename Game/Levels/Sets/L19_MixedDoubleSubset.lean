@@ -10,17 +10,17 @@ Introduction "
 
 /-- 混合集合：二重の一点集合に対応する部分集合。 -/
 Statement : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.mixedC := by
-  Hint (strict := true) "左の集合の任意の元を取り、mixedC にも入ることを目指します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "左の集合の任意の元を取り、mixedC にも入ることを目指します。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "一元集合に属するという仮定から、元が一重に包んだ 1 と等しいことが分かります。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_singleton_iff] at {hx}`"
+  Hint "一元集合に属するという仮定から、元が一重に包んだ 1 と等しいことが分かります。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_singleton_iff] at {hx}`"
   rw [Set.mem_singleton_iff] at hx
-  Hint (strict := true) "任意に取った元を、分かったばかりの具体的な対象で置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {x}`"
+  Hint "任意に取った元を、分かったばかりの具体的な対象で置き換えます。"
+  Hint (hidden := true) "入力例　`subst {x}`"
   subst x
-  Hint (strict := true) "mixedC の定義を開くと、その対象は二番目に並んでいます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.mixedC]`"
+  Hint "mixedC の定義を開くと、その対象は二番目に並んでいます。"
+  Hint (hidden := true) "入力例　`simp [TextII.mixedC]`"
   simp [TextII.mixedC]
 
 Conclusion "

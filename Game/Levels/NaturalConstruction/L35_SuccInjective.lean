@@ -15,11 +15,11 @@ Introduction "
 
 /-- Peanoの性質：後者写像は単射。 -/
 Statement {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hCycle : ∀ x y : U, ¬ (E x y ∧ E y x)) : Function.Injective s := by
-  Hint (strict := true) "二つの後者が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x y h`"
+  Hint "二つの後者が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro x y h`"
   intro x y h
-  Hint (strict := true) "{x} と {y} が異なると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`by_contra hn`"
+  Hint "{x} と {y} が異なると仮定します。"
+  Hint (hidden := true) "入力例　`by_contra hn`"
   by_contra hn
   Hint (strict := true) "後者の等号から {x} は {y} に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hxy : {E} {x} {y} := TextII.succEqualMem {E} {s} {hs} {x} {y} {h} {hn}`"
@@ -27,8 +27,8 @@ Statement {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapS
   Hint (strict := true) "逆方向の所属も同じ補題から得ます。途中で使う `{E} {y} {x}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hyx : {E} {y} {x} := TextII.succEqualMem {E} {s} {hs} {y} {x} {h}.symm (fun heq => {hn} heq.symm)`"
   have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (fun heq => hn heq.symm)
-  Hint (strict := true) "二元の所属循環は禁止されているので矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hCycle} {x} {y} ⟨{hxy}, {hyx}⟩`"
+  Hint "二元の所属循環は禁止されているので矛盾します。"
+  Hint (hidden := true) "入力例　`exact {hCycle} {x} {y} ⟨{hxy}, {hyx}⟩`"
   exact hCycle x y ⟨hxy, hyx⟩
 
 NewTheorem TextII.succEqualMem

@@ -10,8 +10,8 @@ Introduction "
 
 /-- 二元集合間の写像は四つ。 -/
 Statement : Fintype.card (Fin 2 → Fin 2) = 4 := by
-  Hint (strict := true) "先ほどの一般公式に2と2を与えます。2の二乗は計算すると4です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.finiteMapCard 2 2`"
+  Hint "先ほどの一般公式に2と2を与えます。2の二乗は計算すると4です。"
+  Hint (hidden := true) "入力例　`exact TextII.finiteMapCard 2 2`"
   exact TextII.finiteMapCard 2 2
 
 NewTheorem TextII.finiteMapCard

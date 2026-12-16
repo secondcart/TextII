@@ -12,8 +12,8 @@ Introduction "
 
 /-- 反例：「すべての素数は奇数である」を否定する。 -/
 Statement : ¬ (∀ n : ℕ, Nat.Prime n → Odd n) := by
-  Hint (strict := true) "すべての素数が奇数だと仮定します。偶数でもある素数が一つ見つかれば十分です。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "すべての素数が奇数だと仮定します。偶数でもある素数が一つ見つかれば十分です。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "反例は 2 です。まず、2 が素数であることを既知の定理から確保しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : Nat.Prime 2 := by exact Nat.prime_two`"
@@ -21,11 +21,11 @@ Statement : ¬ (∀ n : ℕ, Nat.Prime n → Odd n) := by
   Hint (strict := true) "仮定はどの自然数にも使えます。2 を代入し、いま確かめた素数性を渡します。"
   Hint (hidden := true) (strict := true) "入力例　`have ho : Odd (2 : ℕ) := {h} 2 {hp}`"
   have ho : Odd (2 : ℕ) := h 2 hp
-  Hint (strict := true) "2 が奇数なら、ある自然数の二倍に 1 を足すと 2 になるはずです。その自然数を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {ho} with ⟨k, hk⟩`"
+  Hint "2 が奇数なら、ある自然数の二倍に 1 を足すと 2 になるはずです。その自然数を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {ho} with ⟨k, hk⟩`"
   rcases ho with ⟨k, hk⟩
-  Hint (strict := true) "等式から 1 を引くと、自然数の二倍が 1 になります。これは不可能です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "等式から 1 を引くと、自然数の二倍が 1 になります。これは不可能です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTactic «have» exact

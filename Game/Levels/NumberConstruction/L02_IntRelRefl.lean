@@ -15,11 +15,11 @@ Introduction "
 
 /-- 整数の関係：反射性。 -/
 Statement (p : TextII.IntPair) : TextII.intRel p p := by
-  Hint (strict := true) "定義や等式を使って、目標を `{p}.1 + {p}.2 = {p}.2 + {p}.1` の形に整えましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff]`"
+  Hint "定義や等式を使って、目標を `{p}.1 + {p}.2 = {p}.2 + {p}.1` の形に整えましょう。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff]`"
   rw [TextII.intRel_iff]
-  Hint (strict := true) "目標は `{p}.1 + {p}.2 = {p}.2 + {p}.1` です。加法の交換法則です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Nat.add_comm {p}.1 {p}.2`"
+  Hint "目標は `{p}.1 + {p}.2 = {p}.2 + {p}.1` です。加法の交換法則です。"
+  Hint (hidden := true) "入力例　`exact Nat.add_comm {p}.1 {p}.2`"
   exact Nat.add_comm p.1 p.2
 
 NewDefinition TextII.IntPair

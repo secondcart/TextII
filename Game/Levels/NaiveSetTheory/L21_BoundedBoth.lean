@@ -14,14 +14,14 @@ A の元のうち自分自身に属さないものを集めて R とします。
 
 /-- 部分集合であることと元でないことは両立する。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : TextII.ObjectSubset E R A ∧ ¬ E R A := by
-  Hint (strict := true) "部分集合であることと元でないことを別々に示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "部分集合であることと元でないことを別々に示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{R} の元が必ず {A} の元になることを使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.boundedRussellSubset {E} {A} {R} {hR}`"
+  Hint "{R} の元が必ず {A} の元になることを使います。"
+  Hint (hidden := true) "入力例　`exact TextII.boundedRussellSubset {E} {A} {R} {hR}`"
   exact TextII.boundedRussellSubset E A R hR
-  Hint (strict := true) "直前に示した非所属の結果を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.boundedRussellNotMem {E} {A} {R} {hR}`"
+  Hint "直前に示した非所属の結果を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.boundedRussellNotMem {E} {A} {R} {hR}`"
   exact TextII.boundedRussellNotMem E A R hR
 
 NewTheorem TextII.boundedRussellSubset TextII.boundedRussellNotMem

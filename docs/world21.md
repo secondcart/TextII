@@ -215,6 +215,17 @@ example {α : Type*} (f : α → Set α) : ¬ Function.Surjective f := by
   exact TextII.cantorDiagonalNe f d hd.symm
 ```
 
+### 途中結果に名前を付ける場合
+
+全射性 `hf` を対角集合に適用すると、その原像が存在すると分かります。これを `hpre` と名付けます。`rcases` で原像 `d` と等式 `hd` を取り出したら、最後に等式の向きを確かめましょう。
+
+上の証明の `rcases` の一行を、次の二行に置き換えられます。
+
+```lean
+have hpre := hf (TextII.cantorDiagonal f)
+rcases hpre with ⟨d, hd⟩
+```
+
 </details>
 
 ## 第9問　自分自身は一元集合に属する

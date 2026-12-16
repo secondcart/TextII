@@ -15,14 +15,14 @@ Introduction "
 
 /-- 三進級数による写像は単射。 -/
 Statement : Function.Injective TextII.ternary := by
-  Hint (strict := true) "二つの列の三進級数の値が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b h`"
+  Hint "二つの列の三進級数の値が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
-  Hint (strict := true) "列の等号を任意の成分の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext n`"
+  Hint "列の等号を任意の成分の等号に帰着します。"
+  Hint (hidden := true) "入力例　`funext n`"
   funext n
-  Hint (strict := true) "数学的帰納法で証明した成分の一致を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.digitEq {n} {a} {b} {h}`"
+  Hint "数学的帰納法で証明した成分の一致を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.digitEq {n} {a} {b} {h}`"
   exact TextII.digitEq n a b h
 
 NewTheorem TextII.digitEq

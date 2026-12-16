@@ -12,14 +12,14 @@ Introduction "
 
 /-- 右逆写像があれば全射。 -/
 Statement {α β : Type*} {f : α → β} {g : β → α} (hr : Function.RightInverse g f) : Function.Surjective f := by
-  Hint (strict := true) "終域の任意の元 y を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y`"
+  Hint "終域の任意の元 y を取ります。"
+  Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint (strict := true) "右逆写像による値 {g} {y} を入力の証人に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{g} {y}, ?_⟩`"
+  Hint "右逆写像による値 {g} {y} を入力の証人に選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{g} {y}, ?_⟩`"
   refine ⟨g y, ?_⟩
-  Hint (strict := true) "右逆写像の条件 {f} ({g} {y}) = {y} を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hr} {y}`"
+  Hint "右逆写像の条件 {f} ({g} {y}) = {y} を使います。"
+  Hint (hidden := true) "入力例　`exact {hr} {y}`"
   exact hr y
 
 NewDefinition Function.RightInverse

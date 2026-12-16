@@ -16,8 +16,8 @@ Introduction "
 
 /-- 冪集合の階層をさらに進める。 -/
 Statement (α : Type*) : TextII.SizeLT (Set (Set α)) (Set (Set (Set α))) := by
-  Hint (strict := true) "元の型として二重の冪集合を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorStrict (Set (Set {α}))`"
+  Hint "元の型として二重の冪集合を選びます。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorStrict (Set (Set {α}))`"
   exact TextII.cantorStrict (Set (Set α))
 
 Conclusion "

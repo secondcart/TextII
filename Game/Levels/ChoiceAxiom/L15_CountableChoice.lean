@@ -12,8 +12,8 @@ Introduction "
 
 /-- 一般の選択を可算族に特殊化する。 -/
 Statement {α : Type*} (A : ℕ → Set α) (hA : ∀ n, (A n).Nonempty) : ∃ c : ℕ → α, TextII.IsChoiceFunction A c := by
-  Hint (strict := true) "一般の選択関数の存在を自然数添字に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.choiceExists {A} {hA}`"
+  Hint "一般の選択関数の存在を自然数添字に適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.choiceExists {A} {hA}`"
   exact TextII.choiceExists A hA
 
 NewTheorem TextII.midpointMem

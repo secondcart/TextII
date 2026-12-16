@@ -14,23 +14,23 @@ Introduction "
 
 /-- 有限列の符号化：帰納法の基底段階。 -/
 Statement : ∀ r : List Bool, TextII.binaryCode [] = TextII.binaryCode r → ([] : List Bool) = r := by
-  Hint (strict := true) "比較する任意の列と符号の等号を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro r h`"
+  Hint "比較する任意の列と符号の等号を取ります。"
+  Hint (hidden := true) "入力例　`intro r h`"
   intro r h
-  Hint (strict := true) "比較する列が空かどうかを分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {r} with _ | ⟨b, {r}⟩`"
+  Hint "比較する列が空かどうかを分けます。"
+  Hint (hidden := true) "入力例　`rcases {r} with _ | ⟨b, {r}⟩`"
   rcases r with _ | ⟨b, r⟩
-  Hint (strict := true) "空列同士なら等しいです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "空列同士なら等しいです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
   Hint (strict := true) "空でない列の符号は正です。途中で使う `0 < TextII.binaryCode ({b} :: {r})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp := TextII.binaryCodeConsPos {b} {r}`"
   have hp := TextII.binaryCodeConsPos b r
-  Hint (strict := true) "空列の符号を0に展開します。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 0 = TextII.binaryCode ({b} :: {r}) at {h}`"
+  Hint "空列の符号を0に展開します。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 0 = TextII.binaryCode ({b} :: {r}) at {h}`"
   change 0 = TextII.binaryCode (b :: r) at h
-  Hint (strict := true) "正の符号と0は等しくなりません。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "正の符号と0は等しくなりません。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.binaryCodeConsEq

@@ -17,8 +17,8 @@ Statement (α : Type*) [Countable α] : Countable (TextII.FiniteSubsets α) := b
   Hint (strict := true) "有限集合の可算性を局所的に登録します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Countable (Finset {α}) := TextII.reviewFinsetCountable {α}`"
   letI : Countable (Finset α) := TextII.reviewFinsetCountable α
-  Hint (strict := true) "可算型への単射を利用して結論を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.finiteSubsetToFinsetInj {α}).countable`"
+  Hint "可算型への単射を利用して結論を得ます。"
+  Hint (hidden := true) "入力例　`exact (TextII.finiteSubsetToFinsetInj {α}).countable`"
   exact (TextII.finiteSubsetToFinsetInj α).countable
 
 NewTheorem TextII.finiteSubsetToFinsetInj

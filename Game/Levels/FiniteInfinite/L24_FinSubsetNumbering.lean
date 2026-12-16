@@ -16,29 +16,29 @@ Statement (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ 
   Hint (strict := true) "列挙データを構成します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Fintype {T} := Fintype.ofFinite {T}`"
   letI : Fintype T := Fintype.ofFinite T
-  Hint (strict := true) "m として {T} の要素数を選び、番号付けの逆写像を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨Fintype.card {T}, ⟨(Fintype.equivFin {T}).symm⟩, ?_, ?_⟩`"
+  Hint "m として {T} の要素数を選び、番号付けの逆写像を与えます。"
+  Hint (hidden := true) "入力例　`refine ⟨Fintype.card {T}, ⟨(Fintype.equivFin {T}).symm⟩, ?_, ?_⟩`"
   refine ⟨Fintype.card T, ⟨(Fintype.equivFin T).symm⟩, ?_, ?_⟩
   Hint (strict := true) "部分集合の要素数比較を取り出します。途中で使う `Fintype.card ↑{T} ≤ Fintype.card (Fin {n})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hle := TextII.subsetCardLe {T}`"
   have hle := TextII.subsetCardLe T
-  Hint (strict := true) "Fin {n} の要素数だけを {n} に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [Fintype.card_fin] at {hle}`"
+  Hint "Fin {n} の要素数だけを {n} に置き換えます。"
+  Hint (hidden := true) "入力例　`simp only [Fintype.card_fin] at {hle}`"
   simp only [Fintype.card_fin] at hle
-  Hint (strict := true) "目標は `Fintype.card ↑{T} ≤ {n}` です。得られた不等式を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hle}`"
+  Hint "目標は `Fintype.card ↑{T} ≤ {n}` です。得られた不等式を使います。"
+  Hint (hidden := true) "入力例　`exact {hle}`"
   exact hle
-  Hint (strict := true) "真部分集合だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hT`"
+  Hint "真部分集合だと仮定します。"
+  Hint (hidden := true) "入力例　`intro hT`"
   intro hT
   Hint (strict := true) "真部分集合の狭義不等式を取り出します。途中で使う `Fintype.card ↑{T} < Fintype.card (Fin {n})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hlt := TextII.subsetCardLt {T} {hT}`"
   have hlt := TextII.subsetCardLt T hT
-  Hint (strict := true) "Fin {n} の要素数だけを {n} に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [Fintype.card_fin] at {hlt}`"
+  Hint "Fin {n} の要素数だけを {n} に置き換えます。"
+  Hint (hidden := true) "入力例　`simp only [Fintype.card_fin] at {hlt}`"
   simp only [Fintype.card_fin] at hlt
-  Hint (strict := true) "目標は `Fintype.card ↑{T} < {n}` です。得られた不等式を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hlt}`"
+  Hint "目標は `Fintype.card ↑{T} < {n}` です。得られた不等式を使います。"
+  Hint (hidden := true) "入力例　`exact {hlt}`"
   exact hlt
 
 NewTheorem TextII.subsetCardLt

@@ -12,17 +12,17 @@ Introduction "
 
 /-- 単射同士の合成。 -/
 Statement {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f) := by
-  Hint (strict := true) "任意の入力 a, b と合成の値の等号を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b hab`"
+  Hint "任意の入力 a, b と合成の値の等号を導入します。"
+  Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
   Hint (strict := true) "中間の値の等号を得ます。途中で使う `{f} {a} = {f} {b}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hmid : {f} {a} = {f} {b} := {hg} {hab}`"
   have hmid : f a = f b := hg hab
-  Hint (strict := true) "入力の等号を中間の値の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {hf}`"
+  Hint "入力の等号を中間の値の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply {hf}`"
   apply hf
-  Hint (strict := true) "得られた中間の等号を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hmid}`"
+  Hint "得られた中間の等号を利用します。"
+  Hint (hidden := true) "入力例　`exact {hmid}`"
   exact hmid
 
 Conclusion "

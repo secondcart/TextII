@@ -12,14 +12,14 @@ a ≤ b と b ≤ c なら a ≤ c です。
 
 /-- 自然数の順序：推移性。 -/
 Statement : TextII.RelTrans TextII.leRel := by
-  Hint (strict := true) "推移性の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelTrans`"
+  Hint "推移性の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelTrans`"
   unfold TextII.RelTrans
-  Hint (strict := true) "三つの対象と二つの関係を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b c hab hbc`"
+  Hint "三つの対象と二つの関係を導入します。"
+  Hint (hidden := true) "入力例　`intro a b c hab hbc`"
   intro a b c hab hbc
-  Hint (strict := true) "不等号の推移律でつなぎます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact le_trans {hab} {hbc}`"
+  Hint "不等号の推移律でつなぎます。"
+  Hint (hidden := true) "入力例　`exact le_trans {hab} {hbc}`"
   exact le_trans hab hbc
 
 NewTheorem le_trans

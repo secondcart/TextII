@@ -14,11 +14,11 @@ Introduction "
 
 /-- 限定した集合に属することを証明する。 -/
 Statement {α : Type*} (A : Set α) (P : α → Prop) (x : α) (hx : x ∈ A) (hp : P x) : x ∈ TextII.restrictSet A P := by
-  Hint (strict := true) "所属条件の同値の逆方向を使い、二つの条件を示す目標にします。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.memRestrictSet {A} {P} {x}).mpr`"
+  Hint "所属条件の同値の逆方向を使い、二つの条件を示す目標にします。"
+  Hint (hidden := true) "入力例　`apply (TextII.memRestrictSet {A} {P} {x}).mpr`"
   apply (TextII.memRestrictSet A P x).mpr
-  Hint (strict := true) "{A} への所属と条件 {P} の証明を連言として組み立てます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hx}, {hp}⟩`"
+  Hint "{A} への所属と条件 {P} の証明を連言として組み立てます。"
+  Hint (hidden := true) "入力例　`exact ⟨{hx}, {hp}⟩`"
   exact ⟨hx, hp⟩
 
 NewTheorem TextII.memRestrictSet

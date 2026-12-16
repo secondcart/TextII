@@ -12,17 +12,17 @@ Introduction "
 
 /-- 有限列の符号化は単射。 -/
 Statement : Function.Injective TextII.binaryCode := by
-  Hint (strict := true) "単射の定義を開き、先頭のリストを帰納変数とします。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold Function.Injective`"
+  Hint "単射の定義を開き、先頭のリストを帰納変数とします。"
+  Hint (hidden := true) "入力例　`unfold Function.Injective`"
   unfold Function.Injective
-  Hint (strict := true) "空リストの場合と、先頭を付け加える場合に分けます。比較相手は任意のままです。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.listInduction`"
+  Hint "空リストの場合と、先頭を付け加える場合に分けます。比較相手は任意のままです。"
+  Hint (hidden := true) "入力例　`apply TextII.listInduction`"
   apply TextII.listInduction
-  Hint (strict := true) "空リストと同じ番号を持てるのは空リストだけです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.binaryCodeNil`"
+  Hint "空リストと同じ番号を持てるのは空リストだけです。"
+  Hint (hidden := true) "入力例　`exact TextII.binaryCodeNil`"
   exact TextII.binaryCodeNil
-  Hint (strict := true) "先頭の一致を確かめ、残りの列に帰納法の仮定を使った結果を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.binaryCodeStep`"
+  Hint "先頭の一致を確かめ、残りの列に帰納法の仮定を使った結果を渡します。"
+  Hint (hidden := true) "入力例　`exact TextII.binaryCodeStep`"
   exact TextII.binaryCodeStep
 
 NewTheorem TextII.binaryCodeStep TextII.listInduction

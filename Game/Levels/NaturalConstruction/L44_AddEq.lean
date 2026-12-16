@@ -14,17 +14,17 @@ Introduction "
 
 /-- 総仕上げ：自作の加法は通常の加法と一致する。 -/
 Statement (n k : ℕ) : TextII.addRec n k = n + k := by
-  Hint (strict := true) "帰納する変数 {k} をゴールに戻し、「すべての自然数について」という形にします。"
-  Hint (hidden := true) (strict := true) "入力例　`revert {k}`"
+  Hint "帰納する変数 {k} をゴールに戻し、「すべての自然数について」という形にします。"
+  Hint (hidden := true) "入力例　`revert {k}`"
   revert k
-  Hint (strict := true) "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.natInduction`"
+  Hint "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
+  Hint (hidden := true) "入力例　`apply TextII.natInduction`"
   apply TextII.natInduction
-  Hint (strict := true) "最初は添字が 0 の場合です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.addRecEqZero {n}`"
+  Hint "最初は添字が 0 の場合です。"
+  Hint (hidden := true) "入力例　`exact TextII.addRecEqZero {n}`"
   exact TextII.addRecEqZero n
-  Hint (strict := true) "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.addRecEqStep {n}`"
+  Hint "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
+  Hint (hidden := true) "入力例　`exact TextII.addRecEqStep {n}`"
   exact TextII.addRecEqStep n
 
 NewTheorem TextII.addRecEqStep TextII.addRecEq

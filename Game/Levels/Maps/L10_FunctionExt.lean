@@ -10,11 +10,11 @@ Introduction "
 
 /-- 写像の外延性を使う。 -/
 Statement {α β : Type*} (f g : α → β) (h : ∀ x, f x = g x) : f = g := by
-  Hint (strict := true) "funext x で任意の入力 x における値の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext x`"
+  Hint "funext x で任意の入力 x における値の等号に帰着します。"
+  Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint (strict := true) "仮定 {h} を入力 {x} に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h} {x}`"
+  Hint "仮定 {h} を入力 {x} に適用します。"
+  Hint (hidden := true) "入力例　`exact {h} {x}`"
   exact h x
 
 NewTactic funext

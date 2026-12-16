@@ -14,14 +14,14 @@ A の元のうち自分自身に属さないものを集めて R とします。
 
 /-- R(A)はAの元ではない。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R A := by
-  Hint (strict := true) "{R} が {A} の元だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hRA`"
+  Hint "{R} が {A} の元だと仮定します。"
+  Hint (hidden := true) "入力例　`intro hRA`"
   intro hRA
   Hint (strict := true) "前問に追加仮定を渡して自己所属とその否定の同値を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hi : {E} {R} {R} ↔ ¬ {E} {R} {R} := TextII.boundedRussellIff {E} {A} {R} {hR} {hRA}`"
   have hi : E R R ↔ ¬ E R R := TextII.boundedRussellIff E A R hR hRA
-  Hint (strict := true) "命題とその否定の同値は矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNotIffNot ({E} {R} {R}) {hi}`"
+  Hint "命題とその否定の同値は矛盾です。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorNotIffNot ({E} {R} {R}) {hi}`"
   exact TextII.cantorNotIffNot (E R R) hi
 
 NewTheorem TextII.boundedRussellIff

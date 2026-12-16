@@ -12,11 +12,11 @@ Introduction "
 
 /-- 反対称性の反例。 -/
 Statement : ¬ TextII.RelAntisymm TextII.evenDiff := by
-  Hint (strict := true) "反対称性を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "反対称性を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "{h} の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelAntisymm at {h}`"
+  Hint "{h} の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelAntisymm at {h}`"
   unfold TextII.RelAntisymm at h
   Hint (strict := true) "途中で使う `TextII.evenDiff 0 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h02 : TextII.evenDiff 0 2 := ⟨-1, rfl⟩`"
@@ -27,8 +27,8 @@ Statement : ¬ TextII.RelAntisymm TextII.evenDiff := by
   Hint (strict := true) "反対称性 {h} に二つの関係を渡すと 0 = 2 が得られます。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : (0 : ℤ) = 2 := {h} 0 2 {h02} {h20}`"
   have hbad : (0 : ℤ) = 2 := h 0 2 h02 h20
-  Hint (strict := true) "0 = 2 は矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num at {hbad}`"
+  Hint "0 = 2 は矛盾です。"
+  Hint (hidden := true) "入力例　`norm_num at {hbad}`"
   norm_num at hbad
 
 NewTheorem TextII.evenDiffSymm

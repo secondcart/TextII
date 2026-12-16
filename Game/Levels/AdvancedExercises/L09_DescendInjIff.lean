@@ -14,14 +14,14 @@ well-definedness と単射性の条件を区別しましょう。
 
 /-- 商型上の単射性の必要十分条件。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : Function.Injective (TextII.descend s f h) ↔ (∀ a b : α, f a = f b → s.r a b) := by
-  Hint (strict := true) "二方向の証明を組み合わせます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二方向の証明を組み合わせます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "単射性から同値関係を得る方向です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.descendInjForward {s} {f} {h}`"
+  Hint "単射性から同値関係を得る方向です。"
+  Hint (hidden := true) "入力例　`exact TextII.descendInjForward {s} {f} {h}`"
   exact TextII.descendInjForward s f h
-  Hint (strict := true) "同値関係から単射性を得る方向です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.descendInjBackward {s} {f} {h}`"
+  Hint "同値関係から単射性を得る方向です。"
+  Hint (hidden := true) "入力例　`exact TextII.descendInjBackward {s} {f} {h}`"
   exact TextII.descendInjBackward s f h
 
 NewTheorem TextII.descendInjBackward

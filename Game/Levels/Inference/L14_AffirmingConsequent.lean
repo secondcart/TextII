@@ -10,14 +10,14 @@ P → Q と Q から P を導く後件肯定は、一般には妥当ではあり
 
 /-- 誤った推論：後件肯定の反例。 -/
 Statement : ¬ (∀ P Q : Prop, (P → Q) → Q → P) := by
-  Hint (strict := true) "結論が真なら前提も真になるという推論が、どの P と Q にも通用すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "結論が真なら前提も真になるという推論が、どの P と Q にも通用すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "前提を偽、結論を真とすれば含意は成立します。結論は入力に関係なく真です。"
   Hint (hidden := true) (strict := true) "入力例　`have hpq : False → True := fun _ => True.intro`"
   have hpq : False → True := fun _ => True.intro
-  Hint (strict := true) "この例では含意と結論がそろっています。仮定を使うと、偽であるはずの前提まで導けます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h} False True {hpq} True.intro`"
+  Hint "この例では含意と結論がそろっています。仮定を使うと、偽であるはずの前提まで導けます。"
+  Hint (hidden := true) "入力例　`exact {h} False True {hpq} True.intro`"
   exact h False True hpq True.intro
 
 Conclusion "

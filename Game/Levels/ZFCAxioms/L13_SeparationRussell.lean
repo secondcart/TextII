@@ -15,11 +15,11 @@ Statement {U : Type*} (E : U → U → Prop) (hSep : TextII.SeparationFor E (fun
   Hint (strict := true) "自己所属しないという条件で {A} から分出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hSep} {A} with ⟨R, hR⟩`"
   rcases hSep A with ⟨R, hR⟩
-  Hint (strict := true) "得られた {R} を証人として選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{R}, ?_⟩`"
+  Hint "得られた {R} を証人として選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{R}, ?_⟩`"
   refine ⟨R, ?_⟩
-  Hint (strict := true) "前回証明した限定された Russell の対象の性質を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.boundedRussellBoth {E} {A} {R} {hR}`"
+  Hint "前回証明した限定された Russell の対象の性質を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.boundedRussellBoth {E} {A} {R} {hR}`"
   exact TextII.boundedRussellBoth E A R hR
 
 NewTheorem TextII.separationSubset

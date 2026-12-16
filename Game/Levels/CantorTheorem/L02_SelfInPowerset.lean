@@ -16,11 +16,11 @@ Introduction "
 
 /-- 集合は自身の冪集合に属する。 -/
 Statement {α : Type*} (A : Set α) : A ∈ Set.powerset A := by
-  Hint (strict := true) "任意の元 x と所属の証明 hx を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "任意の元 x と所属の証明 hx を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "同じ所属条件がゴールなので {hx} を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "同じ所属条件がゴールなので {hx} を使います。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
 
 Conclusion "

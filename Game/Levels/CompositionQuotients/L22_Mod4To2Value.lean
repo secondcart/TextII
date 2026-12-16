@@ -12,8 +12,8 @@ Introduction "
 
 /-- 法4から法2への写像。 -/
 Statement (n : ℤ) : TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n := by
-  Hint (strict := true) "descend の計算規則から等号が成立します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "descend の計算規則から等号が成立します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.mod4To2

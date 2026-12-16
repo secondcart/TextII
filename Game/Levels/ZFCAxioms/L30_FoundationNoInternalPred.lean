@@ -18,8 +18,8 @@ Statement {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E)
   Hint (strict := true) "追加仮定では {x} にも {A} 内の先行元 y が存在します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hPred} {x} {hxA} with ⟨y, hyA, hyx⟩`"
   rcases hPred x hxA with ⟨y, hyA, hyx⟩
-  Hint (strict := true) "{y} が {x} と {A} の両方に属して矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx} {y} {hyx} {hyA}`"
+  Hint "{y} が {x} と {A} の両方に属して矛盾します。"
+  Hint (hidden := true) "入力例　`exact {hx} {y} {hyx} {hyA}`"
   exact hx y hyx hyA
 
 NewTheorem TextII.noTwoCycleExists

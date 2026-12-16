@@ -14,14 +14,14 @@ Introduction "
 
 /-- 鎖の合併：1を含まない。 -/
 Statement {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) : (1 : R) ∉ ⋃₀ C := by
-  Hint (strict := true) "1 が合併に属すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h1`"
+  Hint "1 が合併に属すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h1`"
   intro h1
   Hint (strict := true) "1 を含むイデアル J が存在します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases Set.mem_sUnion.mp {h1} with ⟨J, hJ, h1J⟩`"
   rcases Set.mem_sUnion.mp h1 with ⟨J, hJ, h1J⟩
-  Hint (strict := true) "{J} が真のイデアルであることに矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ({hP} {J} {hJ}).2.2.2 {h1J}`"
+  Hint "{J} が真のイデアルであることに矛盾します。"
+  Hint (hidden := true) "入力例　`exact ({hP} {J} {hJ}).2.2.2 {h1J}`"
   exact (hP J hJ).2.2.2 h1J
 
 NewTheorem TextII.idealUnionMul

@@ -14,8 +14,8 @@ Introduction "
 
 /-- 1 は2の元。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : E (TextII.oneOf z s) (TextII.twoOf z s) := by
-  Hint (strict := true) "集合自身はその後者に属します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.selfMemSucc {E} {s} {hs} (TextII.oneOf {z} {s})`"
+  Hint "集合自身はその後者に属します。"
+  Hint (hidden := true) "入力例　`exact TextII.selfMemSucc {E} {s} {hs} (TextII.oneOf {z} {s})`"
   exact TextII.selfMemSucc E s hs (TextII.oneOf z s)
 
 NewTheorem TextII.memThree

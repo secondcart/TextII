@@ -10,14 +10,14 @@ Introduction "
 
 /-- 分割から作る関係：反射性。 -/
 Statement {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.RelRefl (TextII.sameBlock P) := by
-  Hint (strict := true) "任意の元 a を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a`"
+  Hint "任意の元 a を取ります。"
+  Hint (hidden := true) "入力例　`intro a`"
   intro a
   Hint (strict := true) "全体を覆う条件から {a} を含むブロック S を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hP}.2.2 {a} with ⟨S, hS, ha⟩`"
   rcases hP.2.2 a with ⟨S, hS, ha⟩
-  Hint (strict := true) "{a} と {a} が同じブロックに属することを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{S}, {hS}, {ha}, {ha}⟩`"
+  Hint "{a} と {a} が同じブロックに属することを示します。"
+  Hint (hidden := true) "入力例　`exact ⟨{S}, {hS}, {ha}, {ha}⟩`"
   exact ⟨S, hS, ha, ha⟩
 
 NewDefinition TextII.sameBlock

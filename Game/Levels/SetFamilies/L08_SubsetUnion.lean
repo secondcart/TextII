@@ -12,14 +12,14 @@ Introduction "
 
 /-- 各集合は和集合に含まれる。 -/
 Statement {α ι : Type*} (A : ι → Set α) (j : ι) : A j ⊆ (⋃ i, A i) := by
-  Hint (strict := true) "j 番目の集合から元を一つ取り、和集合に移します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "j 番目の集合から元を一つ取り、和集合に移します。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "移す先の条件は、どれか一つの集合にその元が入ることです。存在記号で表します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iUnion]`"
+  Hint "移す先の条件は、どれか一つの集合にその元が入ることです。存在記号で表します。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_iUnion]`"
   rw [Set.mem_iUnion]
-  Hint (strict := true) "元を取り出した集合の添字 j 自身を証人にできます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{j}, {hx}⟩`"
+  Hint "元を取り出した集合の添字 j 自身を証人にできます。"
+  Hint (hidden := true) "入力例　`exact ⟨{j}, {hx}⟩`"
   exact ⟨j, hx⟩
 
 Conclusion "

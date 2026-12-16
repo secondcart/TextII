@@ -12,14 +12,14 @@ Introduction "
 
 /-- 自由変数yと束縛変数x。 -/
 Statement (y : ℝ) : HasGreater y := by
-  Hint (strict := true) "「より大きい数がある」とは、どんな数を一つ見つければよいという意味でしょうか。定義を開きます。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold HasGreater`"
+  Hint "「より大きい数がある」とは、どんな数を一つ見つければよいという意味でしょうか。定義を開きます。"
+  Hint (hidden := true) "入力例　`unfold HasGreater`"
   unfold HasGreater
-  Hint (strict := true) "実数 y がどれだけ大きくても、正の数を足せば超えられます。例えば 1 を足しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`use {y} + 1`"
+  Hint "実数 y がどれだけ大きくても、正の数を足せば超えられます。例えば 1 を足しましょう。"
+  Hint (hidden := true) "入力例　`use {y} + 1`"
   use y + 1
-  Hint (strict := true) "両辺から y を引けば、1 が正であることに帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "両辺から y を引けば、1 が正であることに帰着します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTactic use linarith

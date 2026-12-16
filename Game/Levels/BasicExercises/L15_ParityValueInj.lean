@@ -14,32 +14,32 @@ Introduction "
 
 /-- 番号から元の自然数とビットが決まる。 -/
 Statement (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (b c : Bool) (h : TextII.parityValue n b = TextII.parityValue m c) : n = m ∧ b = c := by
-  Hint (strict := true) "ビットの四通りの場合分けを行います。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {b} <;> cases {c}`"
+  Hint "ビットの四通りの場合分けを行います。"
+  Hint (hidden := true) "入力例　`cases {b} <;> cases {c}`"
   cases b <;> cases c
-  Hint (strict := true) "両方がfalseの場合です。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * {n} - 1 = 2 * {m} - 1 at {h}`"
+  Hint "両方がfalseの場合です。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * {n} - 1 = 2 * {m} - 1 at {h}`"
   change 2 * n - 1 = 2 * m - 1 at h
-  Hint (strict := true) "自然数の等号とビットの等号を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨by omega, rfl⟩`"
+  Hint "自然数の等号とビットの等号を示します。"
+  Hint (hidden := true) "入力例　`exact ⟨by omega, rfl⟩`"
   exact ⟨by omega, rfl⟩
-  Hint (strict := true) "falseとtrueの場合です。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * {n} - 1 = 2 * {m} at {h}`"
+  Hint "falseとtrueの場合です。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * {n} - 1 = 2 * {m} at {h}`"
   change 2 * n - 1 = 2 * m at h
-  Hint (strict := true) "正値性と偶奇により矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "正値性と偶奇により矛盾します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint (strict := true) "trueとfalseの場合です。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * {n} = 2 * {m} - 1 at {h}`"
+  Hint "trueとfalseの場合です。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * {n} = 2 * {m} - 1 at {h}`"
   change 2 * n = 2 * m - 1 at h
-  Hint (strict := true) "偶奇により矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "偶奇により矛盾します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint (strict := true) "両方がtrueの場合です。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * {n} = 2 * {m} at {h}`"
+  Hint "両方がtrueの場合です。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * {n} = 2 * {m} at {h}`"
   change 2 * n = 2 * m at h
-  Hint (strict := true) "自然数とビットが一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨by omega, rfl⟩`"
+  Hint "自然数とビットが一致します。"
+  Hint (hidden := true) "入力例　`exact ⟨by omega, rfl⟩`"
   exact ⟨by omega, rfl⟩
 
 NewTheorem TextII.parityMapValues

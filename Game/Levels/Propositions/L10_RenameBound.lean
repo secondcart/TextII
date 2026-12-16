@@ -12,17 +12,17 @@ Introduction "
 /-- 束縛変数の名前を変えてもよい。 -/
 Statement : (∀ x : ℝ, 0 ≤ x ^ 2) ↔
     (∀ t : ℝ, 0 ≤ t ^ 2) := by
-  Hint (strict := true) "二つの全称命題から、それぞれ相手を導けるか示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの全称命題から、それぞれ相手を導けるか示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "片方の「すべての実数について二乗は非負」という主張を受け取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "片方の「すべての実数について二乗は非負」という主張を受け取ります。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "もう一方の全称命題で、調べたい実数を一つ固定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "もう一方の全称命題で、調べたい実数を一つ固定します。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "先ほどの主張はどの実数にも使えます。いま選んだ実数を代入しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h} {x}`"
+  Hint "先ほどの主張はどの実数にも使えます。いま選んだ実数を代入しましょう。"
+  Hint (hidden := true) "入力例　`exact {h} {x}`"
   exact h x
   -- 第2手と共通のヒント（変数名はゴールに合わせて表示）
   intro h

@@ -13,29 +13,29 @@ Introduction "
 
 /-- 片方が一元集合なら全射になる。 -/
 Statement (β : Type*) : Function.Surjective (TextII.productMap (α := Unit) (β := β)) := by
-  Hint (strict := true) "任意の終域の集合を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro C`"
+  Hint "任意の終域の集合を取ります。"
+  Hint (hidden := true) "入力例　`intro C`"
   intro C
-  Hint (strict := true) "第一成分は唯一の元なので第二成分の条件を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨(Set.univ, \{b : {β} | ((), b) ∈ {C}}), ?_⟩`"
+  Hint "第一成分は唯一の元なので第二成分の条件を取り出します。"
+  Hint (hidden := true) "入力例　`refine ⟨(Set.univ, \{b : {β} | ((), b) ∈ {C}}), ?_⟩`"
   refine ⟨(Set.univ, {b : β | ((), b) ∈ C}), ?_⟩
-  Hint (strict := true) "集合の外延性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の外延性を使います。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "順序対を二つの元に分解します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro p`"
+  Hint "順序対を二つの元に分解します。"
+  Hint (hidden := true) "入力例　`intro p`"
   intro p
-  Hint (strict := true) "順序対の成分を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {p} with ⟨a,b⟩`"
+  Hint "順序対の成分を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {p} with ⟨a,b⟩`"
   rcases p with ⟨a,b⟩
-  Hint (strict := true) "Unit の元は一つしかありません。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {a}`"
+  Hint "Unit の元は一つしかありません。"
+  Hint (hidden := true) "入力例　`cases {a}`"
   cases a
-  Hint (strict := true) "直積と逆方向の所属条件を具体化します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.productMap, Set.mem_prod, Set.mem_ofPred_eq]`"
+  Hint "直積と逆方向の所属条件を具体化します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.productMap, Set.mem_prod, Set.mem_ofPred_eq]`"
   simp only [TextII.productMap, Set.mem_prod, Set.mem_ofPred_eq]
-  Hint (strict := true) "全体集合への所属を整理します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp`"
+  Hint "全体集合への所属を整理します。"
+  Hint (hidden := true) "入力例　`simp`"
   simp
 
 NewTheorem TextII.productMapNotSurj Set.mem_prod

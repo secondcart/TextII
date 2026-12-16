@@ -12,20 +12,20 @@ Introduction "
 
 /-- 正の自然数の整除は半順序。 -/
 Statement : TextII.IsPartialRel TextII.dvdOrder := by
-  Hint (strict := true) "反射性と残りの条件に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "反射性と残りの条件に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "直前までに証明した反射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.dvdOrderRefl`"
+  Hint "直前までに証明した反射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.dvdOrderRefl`"
   exact TextII.dvdOrderRefl
-  Hint (strict := true) "反対称性と推移性を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "反対称性と推移性を分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `TextII.RelAntisymm TextII.dvdOrder` です。反対称性を再利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.dvdOrderAnti`"
+  Hint "目標は `TextII.RelAntisymm TextII.dvdOrder` です。反対称性を再利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.dvdOrderAnti`"
   exact TextII.dvdOrderAnti
-  Hint (strict := true) "目標は `TextII.RelTrans TextII.dvdOrder` です。推移性を再利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.dvdOrderTrans`"
+  Hint "目標は `TextII.RelTrans TextII.dvdOrder` です。推移性を再利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.dvdOrderTrans`"
   exact TextII.dvdOrderTrans
 
 NewTheorem TextII.dvdOrderTrans

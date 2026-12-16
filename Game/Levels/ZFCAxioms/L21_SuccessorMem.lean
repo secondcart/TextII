@@ -14,14 +14,14 @@ Introduction "
 
 /-- 集合論的後者：元の集合自身が属する。 -/
 Statement {U : Type*} (E : U → U → Prop) (x s : U) (hs : TextII.SuccessorSpec E x s) : E x s := by
-  Hint (strict := true) "後者の所属条件の逆方向を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply ({hs} {x}).mpr`"
+  Hint "後者の所属条件の逆方向を使います。"
+  Hint (hidden := true) "入力例　`apply ({hs} {x}).mpr`"
   apply (hs x).mpr
-  Hint (strict := true) "右側の等号 {x} = {x} を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "右側の等号 {x} = {x} を示します。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "反射律で証明できます。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "反射律で証明できます。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.SuccessorSpec

@@ -12,14 +12,14 @@ Introduction "
 
 /-- Cantorの定理と全単射の不存在。 -/
 Statement (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
-  Hint (strict := true) "全単射の存在を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "全単射の存在を仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "全単射を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "全単射を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint (strict := true) "Cantorの定理は冪集合への全射を否定します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNoSurj {e} {e}.surjective`"
+  Hint "Cantorの定理は冪集合への全射を否定します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorNoSurj {e} {e}.surjective`"
   exact TextII.cantorNoSurj e e.surjective
 
 NewTheorem TextII.finiteInfiniteBits

@@ -14,14 +14,14 @@ Introduction "
 
 /-- 置換の準備：恒等対応の一意存在。 -/
 Statement {U : Type*} (x : U) : ∃! y : U, y = x := by
-  Hint (strict := true) "証人 {x} と条件の証明を与え、一意性を残します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{x}, rfl, ?_⟩`"
+  Hint "証人 {x} と条件の証明を与え、一意性を残します。"
+  Hint (hidden := true) "入力例　`refine ⟨{x}, rfl, ?_⟩`"
   refine ⟨x, rfl, ?_⟩
-  Hint (strict := true) "条件を満たす別の対象を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y hy`"
+  Hint "条件を満たす別の対象を取ります。"
+  Hint (hidden := true) "入力例　`intro y hy`"
   intro y hy
-  Hint (strict := true) "{y} = {x} が仮定にあります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hy}`"
+  Hint "{y} = {x} が仮定にあります。"
+  Hint (hidden := true) "入力例　`exact {hy}`"
   exact hy
 
 Conclusion "

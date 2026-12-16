@@ -14,14 +14,14 @@ Introduction "
 
 /-- 空集合の部分集合は空集合だけ。 -/
 Statement (S : Set Empty) : S = ∅ := by
-  Hint (strict := true) "集合の等号を元ごとの所属条件に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の等号を元ごとの所属条件に帰着します。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "任意の元 x を取ると、その型は Empty です。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の元 x を取ると、その型は Empty です。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "Empty にはコンストラクタがないため、場合分けですべての目標が消えます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {x}`"
+  Hint "Empty にはコンストラクタがないため、場合分けですべての目標が消えます。"
+  Hint (hidden := true) "入力例　`cases {x}`"
   cases x
 
 NewTheorem TextII.cantorEmptyPowerUnique

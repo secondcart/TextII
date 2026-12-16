@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.Propositions
 
 World "Propositions"
@@ -14,16 +15,17 @@ Introduction "
 /-- PropとBoolを区別する。 -/
 Statement : decide ((2 : ℕ) + 3 = 5) = true ∧
     decide ((2 : ℕ) + 3 = 6) = false := by
-  Hint (strict := true) "等式の真偽を判定した結果が、指定された二つの真偽値と合うか別々に確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "等式の真偽を判定した結果が、指定された二つの真偽値と合うか別々に確かめます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "2 + 3 は 5 です。最初の判定結果は真になります。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "2 + 3 は 5 です。最初の判定結果は真になります。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
-  Hint (strict := true) "同じ和を今度は 6 と比べます。等しくないので判定結果は偽です。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "同じ和を今度は 6 と比べます。等しくないので判定結果は偽です。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
+NewDefinition Bool Bool.true Bool.false
 NewTactic constructor decide
 
 Conclusion "

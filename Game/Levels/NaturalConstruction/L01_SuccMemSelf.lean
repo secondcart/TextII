@@ -12,14 +12,14 @@ Introduction "
 
 /-- 集合自身は後者に属する。 -/
 Statement {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x : U) : E x (s x) := by
-  Hint (strict := true) "後者の所属条件の逆方向を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply ({hs} {x} {x}).mpr`"
+  Hint "後者の所属条件の逆方向を使います。"
+  Hint (hidden := true) "入力例　`apply ({hs} {x} {x}).mpr`"
   apply (hs x x).mpr
-  Hint (strict := true) "元の集合自身に等しいことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "元の集合自身に等しいことを示します。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "{x} は {x} に等しいです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "{x} は {x} に等しいです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.SuccMapSpec

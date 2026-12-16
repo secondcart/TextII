@@ -12,17 +12,17 @@ Introduction "
 
 /-- 空集合についての存在命題。 -/
 Statement {α : Type*} (P : α → Prop) : ¬ (∃ x ∈ (∅ : Set α), P x) := by
-  Hint (strict := true) "空集合に P を満たす元が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "空集合に P を満たす元が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "証人と二つの条件を取り出します。すでに所属のところで問題が起きます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨x, hx, hp⟩`"
+  Hint "証人と二つの条件を取り出します。すでに所属のところで問題が起きます。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨x, hx, hp⟩`"
   rcases h with ⟨x, hx, hp⟩
-  Hint (strict := true) "空集合の所属条件を定義に戻すと、偽という命題になります。"
-  Hint (hidden := true) (strict := true) "入力例　`change False at {hx}`"
+  Hint "空集合の所属条件を定義に戻すと、偽という命題になります。"
+  Hint (hidden := true) "入力例　`change False at {hx}`"
   change False at hx
-  Hint (strict := true) "P の内容にかかわらず、空集合に属するという仮定だけで矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "P の内容にかかわらず、空集合に属するという仮定だけで矛盾です。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
 
 Conclusion "

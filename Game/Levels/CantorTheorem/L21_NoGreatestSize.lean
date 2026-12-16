@@ -14,8 +14,8 @@ Introduction "
 
 /-- 濃度には最大のものがない。 -/
 Statement (α : Type cantorU) : ∃ β : Type cantorU, TextII.SizeLT α β := by
-  Hint (strict := true) "同じ宇宙レベルにある Set {α} を証人に選び、一般定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Set {α}, TextII.cantorStrict {α}⟩`"
+  Hint "同じ宇宙レベルにある Set {α} を証人に選び、一般定理を適用します。"
+  Hint (hidden := true) "入力例　`exact ⟨Set {α}, TextII.cantorStrict {α}⟩`"
   exact ⟨Set α, TextII.cantorStrict α⟩
 
 NewTheorem TextII.cantorNoGreatestSize

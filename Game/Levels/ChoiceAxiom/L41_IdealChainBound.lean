@@ -20,26 +20,26 @@ Statement {R : Type*} [CommRing R] [Nontrivial R] (C : Set (Set R)) (hSub : C �
   Hint (strict := true) "鎖が非空かどうかを調べます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hne : {C}.Nonempty`"
   by_cases hne : C.Nonempty
-  Hint (strict := true) "非空の場合は合併を上界の候補とします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨⋃₀ {C}, ?_, ?_⟩`"
+  Hint "非空の場合は合併を上界の候補とします。"
+  Hint (hidden := true) "入力例　`refine ⟨⋃₀ {C}, ?_, ?_⟩`"
   refine ⟨⋃₀ C, ?_, ?_⟩
-  Hint (strict := true) "目標は `⋃₀ {C} ∈ TextII.properIdeals` です。合併は真のイデアルです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.chainUnionProper {C} (fun J hJ => {hSub} hJ) {hC} {hne}`"
+  Hint "目標は `⋃₀ {C} ∈ TextII.properIdeals` です。合併は真のイデアルです。"
+  Hint (hidden := true) "入力例　`exact TextII.chainUnionProper {C} (fun J hJ => {hSub} hJ) {hC} {hne}`"
   exact TextII.chainUnionProper C (fun J hJ => hSub hJ) hC hne
-  Hint (strict := true) "鎖の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro J hJ`"
+  Hint "鎖の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro J hJ`"
   intro J hJ
-  Hint (strict := true) "目標は `{J} ⊆ ⋃₀ {C}` です。合併は各元を含みます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.idealUnionBound {C} {J} {hJ}`"
+  Hint "目標は `{J} ⊆ ⋃₀ {C}` です。合併は各元を含みます。"
+  Hint (hidden := true) "入力例　`exact TextII.idealUnionBound {C} {J} {hJ}`"
   exact TextII.idealUnionBound C J hJ
-  Hint (strict := true) "空の場合は零イデアルを上界に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨(\{0} : Set {R}), TextII.zeroProperIdeal, ?_⟩`"
+  Hint "空の場合は零イデアルを上界に選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨(\{0} : Set {R}), TextII.zeroProperIdeal, ?_⟩`"
   refine ⟨({0} : Set R), TextII.zeroProperIdeal, ?_⟩
-  Hint (strict := true) "鎖の元を取ったと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro J hJ`"
+  Hint "鎖の元を取ったと仮定します。"
+  Hint (hidden := true) "入力例　`intro J hJ`"
   intro J hJ
-  Hint (strict := true) "空の鎖に元があることは矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact False.elim ({hne} ⟨{J}, {hJ}⟩)`"
+  Hint "空の鎖に元があることは矛盾です。"
+  Hint (hidden := true) "入力例　`exact False.elim ({hne} ⟨{J}, {hJ}⟩)`"
   exact False.elim (hne ⟨J, hJ⟩)
 
 NewDefinition TextII.properIdeals

@@ -12,8 +12,8 @@ Introduction "
 
 /-- 二つの元から作る部分集合の個数。 -/
 Statement : TextII.two.powerset.card = 4 := by
-  Hint (strict := true) "二つの元について、それぞれ入れるかどうかを選びます。四つの組合せを計算で確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "二つの元について、それぞれ入れるかどうかを選びます。四つの組合せを計算で確かめます。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 Conclusion "

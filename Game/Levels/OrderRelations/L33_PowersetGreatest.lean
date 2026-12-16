@@ -12,20 +12,20 @@ Introduction "
 
 /-- 冪集合の最大元。 -/
 Statement {α : Type*} (X : Set α) : TextII.GreatestIn (fun S T : Set α => S ⊆ T) (Set.powerset X) X := by
-  Hint (strict := true) "所属と最大性を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "所属と最大性を分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{X} が自分の部分集合であることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "{X} が自分の部分集合であることを示します。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "目標は `{x} ∈ {X}` です。反射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "目標は `{x} ∈ {X}` です。反射性です。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
-  Hint (strict := true) "冪集合の任意の元 S を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S hS`"
+  Hint "冪集合の任意の元 S を取ります。"
+  Hint (hidden := true) "入力例　`intro S hS`"
   intro S hS
-  Hint (strict := true) "冪集合への所属が {X} への包含です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hS}`"
+  Hint "冪集合への所属が {X} への包含です。"
+  Hint (hidden := true) "入力例　`exact {hS}`"
   exact hS
 
 NewTheorem TextII.openInf

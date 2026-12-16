@@ -14,20 +14,20 @@ Introduction "
 
 /-- 番号が正である。 -/
 Statement (n : ℕ) (hn : 0 < n) (b : Bool) : 0 < TextII.parityValue n b := by
-  Hint (strict := true) "ビットの二通りを考えます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {b}`"
+  Hint "ビットの二通りを考えます。"
+  Hint (hidden := true) "入力例　`cases {b}`"
   cases b
-  Hint (strict := true) "falseの場合の定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 0 < 2 * {n} - 1`"
+  Hint "falseの場合の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 0 < 2 * {n} - 1`"
   change 0 < 2 * n - 1
-  Hint (strict := true) "nの正値性から従います。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "nの正値性から従います。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint (strict := true) "trueの場合の定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 0 < 2 * {n}`"
+  Hint "trueの場合の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 0 < 2 * {n}`"
   change 0 < 2 * n
-  Hint (strict := true) "nの正値性から従います。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "nの正値性から従います。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewDefinition TextII.parityValue

@@ -14,14 +14,14 @@ false は自分の像に属し、true は自分の像に属しません。反転
 
 /-- 対角集合を求める。 -/
 Statement : TextII.cantorDiagonal TextII.cantorTwoMap = ({true} : Set Bool) := by
-  Hint (strict := true) "集合の外延性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の外延性を使います。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "二元集合の任意の元 x を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "二元集合の任意の元 x を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "false と true の両方で所属条件を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {x} <;> simp [TextII.cantorDiagonal, TextII.cantorTwoMap]`"
+  Hint "false と true の両方で所属条件を確認します。"
+  Hint (hidden := true) "入力例　`cases {x} <;> simp [TextII.cantorDiagonal, TextII.cantorTwoMap]`"
   cases x <;> simp [TextII.cantorDiagonal, TextII.cantorTwoMap]
 
 NewDefinition TextII.cantorTwoMap

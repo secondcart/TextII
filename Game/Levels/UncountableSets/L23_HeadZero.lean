@@ -16,14 +16,14 @@ Introduction "
 
 /-- 先頭が0なら値は1/3以下。 -/
 Statement (s : TextII.BitSeq) (h : s 0 = false) : TextII.ternary s ≤ 1 / 3 := by
-  Hint (strict := true) "先頭の値に対応する分解式で書き換えましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.codingZeroPrefix {s} {h}]`"
+  Hint "先頭の値に対応する分解式で書き換えましょう。"
+  Hint (hidden := true) "入力例　`rw [TextII.codingZeroPrefix {s} {h}]`"
   rw [TextII.codingZeroPrefix s h]
-  Hint (strict := true) "区間の端の評価を適用します。尾部の上側の評価が残ります。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.codingLowerThird`"
+  Hint "区間の端の評価を適用します。尾部の上側の評価が残ります。"
+  Hint (hidden := true) "入力例　`apply TextII.codingLowerThird`"
   apply TextII.codingLowerThird
-  Hint (strict := true) "尾部も 0–1 列です。与えられた評価から必要な側を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.ternaryBounds (TextII.tailSeq {s})).2`"
+  Hint "尾部も 0–1 列です。与えられた評価から必要な側を取り出します。"
+  Hint (hidden := true) "入力例　`exact (TextII.ternaryBounds (TextII.tailSeq {s})).2`"
   exact (TextII.ternaryBounds (TextII.tailSeq s)).2
 
 NewTheorem TextII.ternaryBounds TextII.headTail TextII.codingLowerThird TextII.codingZeroPrefix not_lt_of_ge

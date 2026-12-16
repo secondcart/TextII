@@ -14,8 +14,8 @@ Equiv は全単射のみ、OrderIso は順序の保存と反映まで含むデ�
 
 /-- OrderIsoは順序の同値を持つ。 -/
 Statement (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x ≤ y := by
-  Hint (strict := true) "証明済みの順序の同値を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.shiftOrderIff {x} {y}`"
+  Hint "証明済みの順序の同値を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.shiftOrderIff {x} {y}`"
   exact TextII.shiftOrderIff x y
 
 NewDefinition TextII.shiftOrderIso OrderIso

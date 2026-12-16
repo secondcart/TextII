@@ -14,8 +14,8 @@ Cauchy 列では、十分先の任意の二項の距離をいくらでも小さ�
 
 /-- Cauchy列の関係：推移性。 -/
 Statement (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seqRel r s) : TextII.seqRel q s := by
-  Hint (strict := true) "正の誤差を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro ε hε`"
+  Hint "正の誤差を取ります。"
+  Hint (hidden := true) "入力例　`intro ε hε`"
   intro ε hε
   Hint (strict := true) "途中で使う `0 < {ε} / 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hh : 0 < {ε} / 2 := by linarith`"
@@ -26,11 +26,11 @@ Statement (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seq
   Hint (strict := true) "第二の同値性も同様に使います。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hrs} ({ε} / 2) {hh} with ⟨N₂, h₂⟩`"
   rcases hrs (ε / 2) hh with ⟨N₂, h₂⟩
-  Hint (strict := true) "両方を満たす最大の添字を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨max {N₁} {N₂}, ?_⟩`"
+  Hint "両方を満たす最大の添字を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨max {N₁} {N₂}, ?_⟩`"
   refine ⟨max N₁ N₂, ?_⟩
-  Hint (strict := true) "含意の前提を仮定に移し、結論を目標に残します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n hn`"
+  Hint "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
   Hint (strict := true) "第一の評価を得ます。途中で使う `|↑{q} {n} - ↑{r} {n}| < {ε} / 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have ha := {h₁} {n} (le_trans (le_max_left {N₁} {N₂}) {hn})`"
@@ -38,8 +38,8 @@ Statement (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seq
   Hint (strict := true) "第二の評価を得ます。途中で使う `|↑{r} {n} - ↑{s} {n}| < {ε} / 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hb := {h₂} {n} (le_trans (le_max_right {N₁} {N₂}) {hn})`"
   have hb := h₂ n (le_trans (le_max_right N₁ N₂) hn)
-  Hint (strict := true) "目標は `|↑{q} {n} - ↑{s} {n}| < {ε}` です。二つの誤差を足します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.halfErrorBound ({q}.val {n}) ({r}.val {n}) ({s}.val {n}) {ε} {ha} {hb}`"
+  Hint "目標は `|↑{q} {n} - ↑{s} {n}| < {ε}` です。二つの誤差を足します。"
+  Hint (hidden := true) "入力例　`exact TextII.halfErrorBound ({q}.val {n}) ({r}.val {n}) ({s}.val {n}) {ε} {ha} {hb}`"
   exact TextII.halfErrorBound (q.val n) (r.val n) (s.val n) ε ha hb
 
 NewTheorem TextII.halfErrorBound

@@ -10,32 +10,32 @@ Introduction "
 
 /-- 分割が定める関係を列挙する。 -/
 Statement : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
-  Hint (strict := true) "関係を表す集合の等号に外延性を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "関係を表す集合の等号に外延性を適用します。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "任意の順序対 p を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro p`"
+  Hint "任意の順序対 p を取ります。"
+  Hint (hidden := true) "入力例　`intro p`"
   intro p
-  Hint (strict := true) "順序対を二つの成分に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {p} with ⟨a, b⟩`"
+  Hint "順序対を二つの成分に分けます。"
+  Hint (hidden := true) "入力例　`rcases {p} with ⟨a, b⟩`"
   rcases p with ⟨a, b⟩
-  Hint (strict := true) "左辺だけを、順序対の二成分が同じブロックに入るという条件に戻します。右辺の列挙はそのままで構いません。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_ofPred_eq]`"
+  Hint "左辺だけを、順序対の二成分が同じブロックに入るという条件に戻します。右辺の列挙はそのままで構いません。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_ofPred_eq]`"
   rw [Set.mem_ofPred_eq]
-  Hint (strict := true) "同じブロックに属する条件を前問の定理で展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.blockRelIff]`"
+  Hint "同じブロックに属する条件を前問の定理で展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.blockRelIff]`"
   rw [TextII.blockRelIff]
-  Hint (strict := true) "二つのブロックを、それぞれ二つの自然数からなる集合に戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.oddBlock, TextII.evenBlock]`"
+  Hint "二つのブロックを、それぞれ二つの自然数からなる集合に戻します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.oddBlock, TextII.evenBlock]`"
   simp only [TextII.oddBlock, TextII.evenBlock]
-  Hint (strict := true) "列挙された集合への所属を、候補のどれかと等しいという選言にします。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [Set.mem_insert_iff, Set.mem_singleton_iff]`"
+  Hint "列挙された集合への所属を、候補のどれかと等しいという選言にします。"
+  Hint (hidden := true) "入力例　`simp only [Set.mem_insert_iff, Set.mem_singleton_iff]`"
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-  Hint (strict := true) "順序対の等号を第一成分と第二成分の等号に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.pairEqIff]`"
+  Hint "順序対の等号を第一成分と第二成分の等号に分けます。"
+  Hint (hidden := true) "入力例　`simp only [TextII.pairEqIff]`"
   simp only [TextII.pairEqIff]
-  Hint (strict := true) "残った自然数の等号と論理式の組み合わせを確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "残った自然数の等号と論理式の組み合わせを確認します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.blockRelIff TextII.blockPairs

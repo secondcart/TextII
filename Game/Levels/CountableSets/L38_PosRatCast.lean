@@ -14,8 +14,8 @@ Introduction "
 
 /-- 正の自然数を正の有理数に変換する。 -/
 Statement (n : TextII.PosNat) : (0 : ℚ) < (n.val : ℚ) := by
-  Hint (strict := true) "自然数での正値性を有理数に移します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact_mod_cast {n}.property`"
+  Hint "自然数での正値性を有理数に移します。"
+  Hint (hidden := true) "入力例　`exact_mod_cast {n}.property`"
   exact_mod_cast n.property
 
 NewTactic «exact_mod_cast»

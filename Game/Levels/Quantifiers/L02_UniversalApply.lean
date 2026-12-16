@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.Quantifiers
 
 World "Quantifiers"
@@ -10,12 +11,14 @@ Introduction "
 
 /-- 全称命題を特定の元に適用する。 -/
 Statement {α : Type*} (A : Set α) (P : α → Prop) (h : ∀ x ∈ A, P x) (a : α) (ha : a ∈ A) : P a := by
-  Hint (strict := true) "仮定は A に属するすべての元に使えます。求める P a に合わせて、その元を a にします。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {h}`"
+  Hint "仮定は A に属するすべての元に使えます。求める P a に合わせて、その元を a にします。"
+  Hint (hidden := true) "入力例　`apply {h}`"
   apply h
-  Hint (strict := true) "適用に必要な条件は a が A に属することです。これは最初から分かっています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {ha}`"
+  Hint "適用に必要な条件は a が A に属することです。これは最初から分かっています。"
+  Hint (hidden := true) "入力例　`exact {ha}`"
   exact ha
+
+NewDefinition Set
 
 Conclusion "
 ### 紙の証明

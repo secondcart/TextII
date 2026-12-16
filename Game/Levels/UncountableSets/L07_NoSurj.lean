@@ -15,14 +15,19 @@ Introduction "
 
 /-- どの列挙も全射ではない。 -/
 Statement (f : ℕ → TextII.BitSeq) : ¬ Function.Surjective f := by
-  Hint (strict := true) "全射性を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
+  Hint "全射性を仮定します。"
+  Hint (hidden := true) "入力例　`intro hf`"
   intro hf
+  Branch
+    have hpre := hf (TextII.diagonal f)
+    Hint "{hpre} は反転した対角列にも番号があるという主張です。番号と、その番号の行が対角列に等しいという証明を取り出しましょう。"
+    Hint (hidden := true) "入力例　`rcases {hpre} with ⟨n, hn⟩`"
+    rcases hpre with ⟨n, hn⟩
   Hint (strict := true) "対角線で作った列にも原像があるはずです。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hf} (TextII.diagonal {f}) with ⟨n, hn⟩`"
   rcases hf (TextII.diagonal f) with ⟨n, hn⟩
-  Hint (strict := true) "列全体の不一致に、向きを逆にした等号を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.diagonalNe {f} {n} {hn}.symm`"
+  Hint "列全体の不一致に、向きを逆にした等号を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.diagonalNe {f} {n} {hn}.symm`"
   exact TextII.diagonalNe f n hn.symm
 
 NewTheorem TextII.diagonalNe

@@ -12,14 +12,14 @@ Introduction "
 
 /-- 同じ濃度でも順序同型とは限らない。 -/
 Statement : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f) := by
-  Hint (strict := true) "濃度の一致と順序同型の不存在を別々に示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "濃度の一致と順序同型の不存在を別々に示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "第18回で正の自然数と整数の濃度が等しいと証明しました。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.exercise18_5`"
+  Hint "第18回で正の自然数と整数の濃度が等しいと証明しました。"
+  Hint (hidden := true) "入力例　`exact TextII.exercise18_5`"
   exact TextII.exercise18_5
-  Hint (strict := true) "今回証明した不存在を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.noOrderBijection`"
+  Hint "今回証明した不存在を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.noOrderBijection`"
   exact TextII.noOrderBijection
 
 NewTheorem TextII.noOrderBijection TextII.exercise18_5

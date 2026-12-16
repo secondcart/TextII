@@ -10,8 +10,8 @@ Introduction "
 
 /-- 混合集合：二重の一点集合は元ではない。 -/
 Statement : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC := by
-  Hint (strict := true) "二重に包んだ対象は、数 1 とも、一重に包んだ対象とも異なります。二つの候補を調べます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.mixedC]`"
+  Hint "二重に包んだ対象は、数 1 とも、一重に包んだ対象とも異なります。二つの候補を調べます。"
+  Hint (hidden := true) "入力例　`simp [TextII.mixedC]`"
   simp [TextII.mixedC]
 
 Conclusion "

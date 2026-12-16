@@ -13,11 +13,11 @@ Statement {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
   Hint (strict := true) "有限性から Fintype を作り局所インスタンスとして登録します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Fintype {α} := Fintype.ofFinite {α}`"
   letI : Fintype α := Fintype.ofFinite α
-  Hint (strict := true) "番号の個数として Fintype.card {α} を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨Fintype.card {α}, ?_⟩`"
+  Hint "番号の個数として Fintype.card {α} を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨Fintype.card {α}, ?_⟩`"
   refine ⟨Fintype.card α, ?_⟩
-  Hint (strict := true) "既存の全単射を Nonempty の証人として与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Fintype.equivFin {α}⟩`"
+  Hint "既存の全単射を Nonempty の証人として与えます。"
+  Hint (hidden := true) "入力例　`exact ⟨Fintype.equivFin {α}⟩`"
   exact ⟨Fintype.equivFin α⟩
 
 NewTactic «letI»

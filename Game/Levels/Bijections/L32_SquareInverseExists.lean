@@ -12,11 +12,11 @@ Introduction "
 
 /-- 総仕上げ：平方写像の逆写像の存在。 -/
 Statement : ∃ g : TextII.NonnegReal → TextII.NonnegReal, g ∘ TextII.squareOnNonneg = id ∧ TextII.squareOnNonneg ∘ g = id := by
-  Hint (strict := true) "全単射と逆写像の対応の順方向を使って、逆写像の存在を全単射性に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.bijectiveIffInverse TextII.squareOnNonneg).mp`"
+  Hint "全単射と逆写像の対応の順方向を使って、逆写像の存在を全単射性に帰着します。"
+  Hint (hidden := true) "入力例　`apply (TextII.bijectiveIffInverse TextII.squareOnNonneg).mp`"
   apply (TextII.bijectiveIffInverse TextII.squareOnNonneg).mp
-  Hint (strict := true) "前問で証明した全単射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.squareOnNonnegBijective`"
+  Hint "前問で証明した全単射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.squareOnNonnegBijective`"
   exact TextII.squareOnNonnegBijective
 
 NewTheorem TextII.squareOnNonnegBijective TextII.affineLeft TextII.affineRight TextII.oneToTwoLeft TextII.oneToTwoNotRight

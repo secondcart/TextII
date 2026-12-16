@@ -15,11 +15,11 @@ Introduction "
 
 /-- 列を集合に変換して復元する。 -/
 Statement (s : TextII.BitSeq) : TextII.setToBits (TextII.bitsToSet s) = s := by
-  Hint (strict := true) "列の等号を成分ごとの等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext n`"
+  Hint "列の等号を成分ごとの等号に帰着します。"
+  Hint (hidden := true) "入力例　`funext n`"
   funext n
-  Hint (strict := true) "第n成分が false または true のそれぞれで、所属を判定した真偽値が元と同じになります。"
-  Hint (hidden := true) (strict := true) "入力例　`cases h : {s} {n} <;> simp [TextII.setToBits, TextII.bitsToSet, h]`"
+  Hint "第n成分が false または true のそれぞれで、所属を判定した真偽値が元と同じになります。"
+  Hint (hidden := true) "入力例　`cases h : {s} {n} <;> simp [TextII.setToBits, TextII.bitsToSet, h]`"
   cases h : s n <;> simp [TextII.setToBits, TextII.bitsToSet, h]
 
 NewDefinition TextII.setToBits

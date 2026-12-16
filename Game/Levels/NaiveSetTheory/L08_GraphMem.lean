@@ -14,8 +14,8 @@ Introduction "
 
 /-- 写像のグラフへの所属。 -/
 Statement {α β : Type*} (f : α → β) (x : α) : (x, f x) ∈ TextII.graphOf f := by
-  Hint (strict := true) "第13ワールドの graphOf を展開すると {f} {x} = {f} {x} です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "第13ワールドの graphOf を展開すると {f} {x} = {f} {x} です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

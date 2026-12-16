@@ -10,17 +10,17 @@ Introduction "
 
 /-- 一点集合の包含と subst。 -/
 Statement : ({1} : Set ℤ) ⊆ {1, 2} := by
-  Hint (strict := true) "左の一元集合から任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "左の一元集合から任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
   Hint (strict := true) "左の集合に入れるのは 1 だけなので、選んだ元と 1 の等号を取り出せます。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {x} = 1 := Set.mem_singleton_iff.mp {hx}`"
   have heq : x = 1 := Set.mem_singleton_iff.mp hx
-  Hint (strict := true) "その等号で元を 1 に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {x}`"
+  Hint "その等号で元を 1 に置き換えます。"
+  Hint (hidden := true) "入力例　`subst {x}`"
   subst x
-  Hint (strict := true) "右の集合に 1 は明示されています。列挙の所属条件を簡約します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp`"
+  Hint "右の集合に 1 は明示されています。列挙の所属条件を簡約します。"
+  Hint (hidden := true) "入力例　`simp`"
   simp
 
 NewTactic subst

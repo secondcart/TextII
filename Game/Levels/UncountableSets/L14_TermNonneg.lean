@@ -14,14 +14,14 @@ Introduction "
 
 /-- 三進級数の各項は非負。 -/
 Statement (s : TextII.BitSeq) (n : ℕ) : 0 ≤ TextII.bitTerm s n := by
-  Hint (strict := true) "積の非負性を示すには、重みと桁の値がともに非負なら十分です。"
-  Hint (hidden := true) (strict := true) "入力例　`apply mul_nonneg`"
+  Hint "積の非負性を示すには、重みと桁の値がともに非負なら十分です。"
+  Hint (hidden := true) "入力例　`apply mul_nonneg`"
   apply mul_nonneg
-  Hint (strict := true) "一つ目の因子は、前問で扱った第 n 桁の重みです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.weightNonneg {n}`"
+  Hint "一つ目の因子は、前問で扱った第 n 桁の重みです。"
+  Hint (hidden := true) "入力例　`exact TextII.weightNonneg {n}`"
   exact TextII.weightNonneg n
-  Hint (strict := true) "二つ目の因子には、桁の上下の評価のうち下側を使いましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.digitBounds ({s} {n})).1`"
+  Hint "二つ目の因子には、桁の上下の評価のうち下側を使いましょう。"
+  Hint (hidden := true) "入力例　`exact (TextII.digitBounds ({s} {n})).1`"
   exact (TextII.digitBounds (s n)).1
 
 NewDefinition TextII.bitTerm

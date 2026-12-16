@@ -16,8 +16,8 @@ Introduction "
 
 /-- 二元集合から冪集合への単射。 -/
 Statement : Function.Injective (TextII.cantorSingleton (α := Bool)) := by
-  Hint (strict := true) "一元集合への写像の一般定理を二元集合 Bool に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorSingletonInj`"
+  Hint "一元集合への写像の一般定理を二元集合 Bool に適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorSingletonInj`"
   exact TextII.cantorSingletonInj
 
 NewTheorem TextII.cantorSingletonInj

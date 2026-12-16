@@ -12,23 +12,23 @@ Introduction "
 
 /-- 正の自然数の整除：推移性。 -/
 Statement : TextII.RelTrans TextII.dvdOrder := by
-  Hint (strict := true) "三元と二つの整除条件を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b c hab hbc`"
+  Hint "三元と二つの整除条件を導入します。"
+  Hint (hidden := true) "入力例　`intro a b c hab hbc`"
   intro a b c hab hbc
-  Hint (strict := true) "{b} の値が {a} の値の k 倍と分かります。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hab} with ⟨k, hk⟩`"
+  Hint "{b} の値が {a} の値の k 倍と分かります。"
+  Hint (hidden := true) "入力例　`rcases {hab} with ⟨k, hk⟩`"
   rcases hab with ⟨k, hk⟩
-  Hint (strict := true) "{c} の値が {b} の値の l 倍と分かります。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hbc} with ⟨l, hl⟩`"
+  Hint "{c} の値が {b} の値の l 倍と分かります。"
+  Hint (hidden := true) "入力例　`rcases {hbc} with ⟨l, hl⟩`"
   rcases hbc with ⟨l, hl⟩
-  Hint (strict := true) "新たな証人を {k} と {l} の積にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{k} * {l}, ?_⟩`"
+  Hint "新たな証人を {k} と {l} の積にします。"
+  Hint (hidden := true) "入力例　`refine ⟨{k} * {l}, ?_⟩`"
   refine ⟨k * l, ?_⟩
-  Hint (strict := true) "二つの等式を順に代入します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hl}, {hk}]`"
+  Hint "二つの等式を順に代入します。"
+  Hint (hidden := true) "入力例　`rw [{hl}, {hk}]`"
   rw [hl, hk]
-  Hint (strict := true) "積の結合律に相当する等式を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "積の結合律に相当する等式を示します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewTheorem TextII.dvdOrderAnti

@@ -14,8 +14,8 @@ Introduction "
 
 /-- 商型の等号から同値関係。 -/
 Statement (p q : TextII.IntPair) (h : TextII.mkInt p = TextII.mkInt q) : TextII.intRel p q := by
-  Hint (strict := true) "商型の等号を同値関係へ戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Quotient.exact {h}`"
+  Hint "商型の等号を同値関係へ戻します。"
+  Hint (hidden := true) "入力例　`exact Quotient.exact {h}`"
   exact Quotient.exact h
 
 NewTheorem TextII.intMkEqOfRel

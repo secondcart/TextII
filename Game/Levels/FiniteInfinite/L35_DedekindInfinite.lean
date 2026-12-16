@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
@@ -10,10 +11,11 @@ Dedekind無限とは自分自身の真部分集合と全単射が存在するこ
 
 /-- Dedekind無限なら無限。 -/
 Statement {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinite α := by
-  Hint (strict := true) "全単射から単射性を取り出して無限性の定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Infinite.of_injective_to_set {hS} {e}.injective`"
+  Hint "全単射から単射性を取り出して無限性の定理を適用します。"
+  Hint (hidden := true) "入力例　`exact Infinite.of_injective_to_set {hS} {e}.injective`"
   exact Infinite.of_injective_to_set hS e.injective
 
+NewDefinition Infinite
 NewTheorem TextII.evensProper Infinite.of_injective_to_set
 
 Conclusion "

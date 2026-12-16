@@ -10,14 +10,14 @@ Introduction "
 
 /-- 列挙した集合への所属。 -/
 Statement : (1 : ℤ) ∈ ({1, 2, 3} : Set ℤ) := by
-  Hint (strict := true) "列挙された集合に入るとは、1、2、3 のどれかと等しいことです。まず三つの候補を並べます。"
-  Hint (hidden := true) (strict := true) "入力例　`change (1 : ℤ) = 1 ∨ 1 = 2 ∨ 1 = 3`"
+  Hint "列挙された集合に入るとは、1、2、3 のどれかと等しいことです。まず三つの候補を並べます。"
+  Hint (hidden := true) "入力例　`change (1 : ℤ) = 1 ∨ 1 = 2 ∨ 1 = 3`"
   change (1 : ℤ) = 1 ∨ 1 = 2 ∨ 1 = 3
-  Hint (strict := true) "調べている数は 1 なので、最初の候補を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "調べている数は 1 なので、最初の候補を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "残った等号の左右はともに 1 です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "残った等号の左右はともに 1 です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

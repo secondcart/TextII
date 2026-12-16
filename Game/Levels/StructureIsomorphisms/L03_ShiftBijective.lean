@@ -14,14 +14,14 @@ Equiv は写像・逆写像・二つの逆写像の性質をまとめた型で�
 
 /-- 全単射の情報を取り出す。 -/
 Statement : Function.Bijective TextII.shiftEquiv := by
-  Hint (strict := true) "Equiv から単射性と全射性を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "Equiv から単射性と全射性を得ます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `Function.Injective ⇑TextII.shiftEquiv` です。単射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.shiftEquiv.injective`"
+  Hint "目標は `Function.Injective ⇑TextII.shiftEquiv` です。単射性です。"
+  Hint (hidden := true) "入力例　`exact TextII.shiftEquiv.injective`"
   exact TextII.shiftEquiv.injective
-  Hint (strict := true) "目標は `Function.Surjective ⇑TextII.shiftEquiv` です。全射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.shiftEquiv.surjective`"
+  Hint "目標は `Function.Surjective ⇑TextII.shiftEquiv` です。全射性です。"
+  Hint (hidden := true) "入力例　`exact TextII.shiftEquiv.surjective`"
   exact TextII.shiftEquiv.surjective
 
 NewDefinition TextII.shiftEquiv

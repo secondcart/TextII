@@ -20,17 +20,17 @@ Statement (y : TextII.PosNat) (h : y.val % 2 = 0) : ∃ p : TextII.PosNat × Boo
   Hint (strict := true) "偶数なので半分も正です。途中で使う `0 < ↑{y} / 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < {y}.val / 2 := by omega`"
   have hp : 0 < y.val / 2 := by omega
-  Hint (strict := true) "偶数の原像を証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨(⟨{y}.val / 2, {hp}⟩, true), ?_⟩`"
+  Hint "偶数の原像を証人にします。"
+  Hint (hidden := true) "入力例　`refine ⟨(⟨{y}.val / 2, {hp}⟩, true), ?_⟩`"
   refine ⟨(⟨y.val / 2, hp⟩, true), ?_⟩
-  Hint (strict := true) "部分型の値を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
+  Hint "部分型の値を比較します。"
+  Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "偶数の場合の式を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * ({y}.val / 2) = {y}.val`"
+  Hint "偶数の場合の式を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * ({y}.val / 2) = {y}.val`"
   change 2 * (y.val / 2) = y.val
-  Hint (strict := true) "割り算と余りの関係を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "割り算と余りの関係を使います。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.parityInj

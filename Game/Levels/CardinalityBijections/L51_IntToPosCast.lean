@@ -14,8 +14,8 @@ PosNat と整数の間の型変換を補助定理としてまとめます。
 
 /-- 正の自然数の値を整数で読む。 -/
 Statement (z : ℤ) : ((TextII.intToPos z).val : ℤ) = TextII.intCode z := by
-  Hint (strict := true) "型変換で値が変わらない定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.intCodeCast {z}`"
+  Hint "型変換で値が変わらない定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.intCodeCast {z}`"
   exact TextII.intCodeCast z
 
 NewTheorem TextII.intCodeNatPos

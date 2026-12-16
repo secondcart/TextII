@@ -15,11 +15,11 @@ Statement (q : ℚ) (h : 0 < q) : TextII.sqrtStep q - q = (2 - q ^ 2) / (q + 2) 
   Hint (strict := true) "分母が非零です。途中で使う `{q} + 2 ≠ 0` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hd : {q} + 2 ≠ 0 := by linarith`"
   have hd : q + 2 ≠ 0 := by linarith
-  Hint (strict := true) "更新式を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.sqrtStep`"
+  Hint "更新式を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.sqrtStep`"
   unfold TextII.sqrtStep
-  Hint (strict := true) "分母を払って多項式の等式にします。"
-  Hint (hidden := true) (strict := true) "入力例　`field_simp [{hd}] <;> ring`"
+  Hint "分母を払って多項式の等式にします。"
+  Hint (hidden := true) "入力例　`field_simp [{hd}] <;> ring`"
   field_simp [hd] <;> ring
 
 NewTactic «field_simp»

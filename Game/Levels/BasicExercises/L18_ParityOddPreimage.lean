@@ -20,17 +20,17 @@ Statement (y : TextII.PosNat) (h : y.val % 2 ≠ 0) : ∃ p : TextII.PosNat × B
   Hint (strict := true) "奇数の原像の第一成分が正であることを示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < ({y}.val + 1) / 2 := by omega`"
   have hp : 0 < (y.val + 1) / 2 := by omega
-  Hint (strict := true) "奇数の原像を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨(⟨({y}.val + 1) / 2, {hp}⟩, false), ?_⟩`"
+  Hint "奇数の原像を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨(⟨({y}.val + 1) / 2, {hp}⟩, false), ?_⟩`"
   refine ⟨(⟨(y.val + 1) / 2, hp⟩, false), ?_⟩
-  Hint (strict := true) "部分型の値を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
+  Hint "部分型の値を比較します。"
+  Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "奇数の場合の式を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * (({y}.val + 1) / 2) - 1 = {y}.val`"
+  Hint "奇数の場合の式を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * (({y}.val + 1) / 2) - 1 = {y}.val`"
   change 2 * ((y.val + 1) / 2) - 1 = y.val
-  Hint (strict := true) "割り算と余りの関係を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "割り算と余りの関係を使います。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.parityEvenPreimage

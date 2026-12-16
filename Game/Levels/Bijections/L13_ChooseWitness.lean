@@ -10,8 +10,8 @@ Classical.choose h は存在証明 h から対象を選びます。選んだ対�
 
 /-- 存在証明から証人を選ぶ。 -/
 Statement {α : Type*} (P : α → Prop) (h : ∃ x, P x) : P (Classical.choose h) := by
-  Hint (strict := true) "Classical.choose_spec は、選んだ証人が元の条件を満たすという証明です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Classical.choose_spec {h}`"
+  Hint "Classical.choose_spec は、選んだ証人が元の条件を満たすという証明です。"
+  Hint (hidden := true) "入力例　`exact Classical.choose_spec {h}`"
   exact Classical.choose_spec h
 
 NewTheorem Classical.choose_spec

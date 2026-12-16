@@ -10,14 +10,14 @@ Introduction "
 
 /-- 連言。 -/
 Statement (n : ℤ) (he : Even n) (h3 : 3 ∣ n) : Even n ∧ 3 ∣ n := by
-  Hint (strict := true) "二つの仮定は結論の連言の左右に対応します。まず結論を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの仮定は結論の連言の左右に対応します。まず結論を分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "左の条件は n の偶数性です。偶数だという仮定を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {he}`"
+  Hint "左の条件は n の偶数性です。偶数だという仮定を使います。"
+  Hint (hidden := true) "入力例　`exact {he}`"
   exact he
-  Hint (strict := true) "右の条件は 3 が n を割り切ることです。残る仮定が使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h3}`"
+  Hint "右の条件は 3 が n を割り切ることです。残る仮定が使えます。"
+  Hint (hidden := true) "入力例　`exact {h3}`"
   exact h3
 
 Conclusion "

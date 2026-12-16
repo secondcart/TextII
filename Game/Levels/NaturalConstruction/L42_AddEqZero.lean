@@ -14,8 +14,8 @@ Introduction "
 
 /-- 自作の加法と通常の加法：基底段階。 -/
 Statement (n : ℕ) : TextII.addRec n 0 = n + 0 := by
-  Hint (strict := true) "双方の0に関する規則を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.addRecZero, Nat.add_zero]`"
+  Hint "双方の0に関する規則を利用します。"
+  Hint (hidden := true) "入力例　`rw [TextII.addRecZero, Nat.add_zero]`"
   rw [TextII.addRecZero, Nat.add_zero]
 
 NewTheorem TextII.twoPlusTwo

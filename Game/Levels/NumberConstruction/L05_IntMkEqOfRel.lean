@@ -12,8 +12,8 @@ intSetoid は反射性・対称性・推移性をまとめ、MyInt はその Quo
 
 /-- 同値関係から商型の等号。 -/
 Statement (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.mkInt p = TextII.mkInt q := by
-  Hint (strict := true) "同値な代表元は同じ同値類です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Quotient.sound {h}`"
+  Hint "同値な代表元は同じ同値類です。"
+  Hint (hidden := true) "入力例　`exact Quotient.sound {h}`"
   exact Quotient.sound h
 
 NewDefinition TextII.MyInt TextII.intSetoid TextII.mkInt

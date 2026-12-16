@@ -14,14 +14,14 @@ Introduction "
 
 /-- 教材用モデル：後者の所属条件。 -/
 Statement : TextII.SuccMapSpec TextII.natMem Nat.succ := by
-  Hint (strict := true) "任意の自然数 x と y を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x y`"
+  Hint "任意の自然数 x と y を取ります。"
+  Hint (hidden := true) "入力例　`intro x y`"
   intro x y
-  Hint (strict := true) "所属条件を大小関係で表します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change {y} < Nat.succ {x} ↔ {y} < {x} ∨ {y} = {x}`"
+  Hint "所属条件を大小関係で表します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change {y} < Nat.succ {x} ↔ {y} < {x} ∨ {y} = {x}`"
   change y < Nat.succ x ↔ y < x ∨ y = x
-  Hint (strict := true) "自然数の順序に関する同値を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "自然数の順序に関する同値を証明します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.natEmpty

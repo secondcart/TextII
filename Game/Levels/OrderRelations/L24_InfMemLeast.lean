@@ -12,8 +12,8 @@ Introduction "
 
 /-- 集合に属する下限なら最小元。 -/
 Statement {α : Type*} {R : α → α → Prop} {B : Set α} {s : α} (hs : TextII.InfIn R B s) (hmem : s ∈ B) : TextII.LeastIn R B s := by
-  Hint (strict := true) "所属と下界性が最小元の定義です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hmem}, {hs}.1⟩`"
+  Hint "所属と下界性が最小元の定義です。"
+  Hint (hidden := true) "入力例　`exact ⟨{hmem}, {hs}.1⟩`"
   exact ⟨hmem, hs.1⟩
 
 NewTheorem TextII.leastInf

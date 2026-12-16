@@ -17,11 +17,11 @@ Statement {α : Type*} (P : Prop) (R : α → Prop) (u v : α)
   Hint (strict := true) "u と v のどちらを証人にするかは、P の真偽で決められます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hp : {P}`"
   by_cases hp : P
-  Hint (strict := true) "P が真なら、最初の含意から u が条件を満たすと分かります。u とその証明を組にします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{u}, {hu} {hp}⟩`"
+  Hint "P が真なら、最初の含意から u が条件を満たすと分かります。u とその証明を組にします。"
+  Hint (hidden := true) "入力例　`exact ⟨{u}, {hu} {hp}⟩`"
   exact ⟨u, hu hp⟩
-  Hint (strict := true) "P が偽なら、二つ目の含意が使えます。今度の証人は v です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{v}, {hv} {hp}⟩`"
+  Hint "P が偽なら、二つ目の含意が使えます。今度の証人は v です。"
+  Hint (hidden := true) "入力例　`exact ⟨{v}, {hv} {hp}⟩`"
   exact ⟨v, hv hp⟩
 
 Conclusion "

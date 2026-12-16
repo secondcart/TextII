@@ -14,8 +14,8 @@ r が非負のとき、平方の上界から x が -r より小さくないこ�
 
 /-- 準備：平方の上界から下側の境界。 -/
 Statement (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : -r ≤ x := by
-  Hint (strict := true) "-{r} ≤ {x} が成り立たないと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`by_contra hn`"
+  Hint "-{r} ≤ {x} が成り立たないと仮定します。"
+  Hint (hidden := true) "入力例　`by_contra hn`"
   by_contra hn
   Hint (strict := true) "不等式の否定から {x} < -{r} を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hlt : {x} < -{r} := lt_of_not_ge {hn}`"
@@ -29,8 +29,8 @@ Statement (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : -r ≤ x := by
   Hint (strict := true) "二つの正の因子の積は正です。途中で使う `0 < (-{r} - {x}) * ({r} - {x})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < (-{r} - {x}) * ({r} - {x}) := mul_pos {h1} {h2}`"
   have hp : 0 < (-r - x) * (r - x) := mul_pos h1 h2
-  Hint (strict := true) "積は x²-r² に等しく、平方の上界と矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`nlinarith only [{h}, {hp}]`"
+  Hint "積は x²-r² に等しく、平方の上界と矛盾します。"
+  Hint (hidden := true) "入力例　`nlinarith only [{h}, {hp}]`"
   nlinarith only [h, hp]
 
 Conclusion "

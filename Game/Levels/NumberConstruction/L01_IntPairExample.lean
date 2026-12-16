@@ -14,11 +14,11 @@ Introduction "
 
 /-- 形式的な差の同値性。 -/
 Statement : TextII.intRel (3, 1) (5, 3) := by
-  Hint (strict := true) "同値関係を自然数の等式に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff]`"
+  Hint "同値関係を自然数の等式に直します。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff]`"
   rw [TextII.intRel_iff]
-  Hint (strict := true) "両辺を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "両辺を計算します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.intRel

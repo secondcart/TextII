@@ -14,11 +14,11 @@ Introduction "
 
 /-- 0 の元はすべて ω に属する。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hz : TextII.EmptySpec E z) : ∀ x : U, E x z → x ∈ TextII.omegaOf z s I := by
-  Hint (strict := true) "0 の元を取ると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "0 の元を取ると仮定します。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "0 には元がないので矛盾から結論が従います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact False.elim ({hz} {x} {hx})`"
+  Hint "0 には元がないので矛盾から結論が従います。"
+  Hint (hidden := true) "入力例　`exact False.elim ({hz} {x} {hx})`"
   exact False.elim (hz x hx)
 
 NewTheorem TextII.omegaInduction

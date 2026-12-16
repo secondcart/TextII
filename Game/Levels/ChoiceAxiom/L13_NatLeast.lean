@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.ChoiceAxiom
 
 open Set
@@ -15,20 +16,20 @@ HasLeastMembers は最小元の存在だけを表します。整列順序には�
 
 /-- 自然数の非空部分集合には最小元がある。 -/
 Statement : TextII.HasLeastMembers (fun a b : ℕ => a ≤ b) := by
-  Hint (strict := true) "非空部分集合 S を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S hS`"
+  Hint "非空部分集合 S を取ります。"
+  Hint (hidden := true) "入力例　`intro S hS`"
   intro S hS
-  Hint (strict := true) "条件を満たす最小の自然数とその所属を指定します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨Nat.find {hS}, Nat.find_spec {hS}, ?_⟩`"
+  Hint "条件を満たす最小の自然数とその所属を指定します。"
+  Hint (hidden := true) "入力例　`refine ⟨Nat.find {hS}, Nat.find_spec {hS}, ?_⟩`"
   refine ⟨Nat.find hS, Nat.find_spec hS, ?_⟩
-  Hint (strict := true) "{S} の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "{S} の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "Nat.find の最小性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Nat.find_min' {hS} {hx}`"
+  Hint "Nat.find の最小性を使います。"
+  Hint (hidden := true) "入力例　`exact Nat.find_min' {hS} {hx}`"
   exact Nat.find_min' hS hx
 
-NewDefinition TextII.HasLeastMembers
+NewDefinition TextII.HasLeastMembers Nat.find
 NewTheorem TextII.finiteChoice
 
 Conclusion "

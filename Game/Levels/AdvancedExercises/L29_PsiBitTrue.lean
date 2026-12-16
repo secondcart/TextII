@@ -14,8 +14,8 @@ Introduction "
 
 /-- 比較条件が真ならビットは1。 -/
 Statement (x : ℝ) (n : ℕ) (h : (TextII.ratEnum n : ℝ) < x) : TextII.psi x n = true := by
-  Hint (strict := true) "比較条件が真であることを使って if を整理します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.psi, {h}]`"
+  Hint "比較条件が真であることを使って if を整理します。"
+  Hint (hidden := true) "入力例　`simp [TextII.psi, {h}]`"
   simp [TextII.psi, h]
 
 NewTheorem TextII.psiBitFalse

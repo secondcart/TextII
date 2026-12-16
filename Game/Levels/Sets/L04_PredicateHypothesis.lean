@@ -10,11 +10,11 @@ Introduction "
 
 /-- 所属の仮定から条件を取り出す。 -/
 Statement (x : ℝ) (hx : x ∈ TextII.squareBelowFour) : x ^ 2 < 4 := by
-  Hint (strict := true) "今度は集合への所属が仮定にあります。そこを二乗の不等式に読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change {x} ^ 2 < 4 at {hx}`"
+  Hint "今度は集合への所属が仮定にあります。そこを二乗の不等式に読み替えます。"
+  Hint (hidden := true) "入力例　`change {x} ^ 2 < 4 at {hx}`"
   change x ^ 2 < 4 at hx
-  Hint (strict := true) "書き下した所属条件そのものが、求める不等式です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "書き下した所属条件そのものが、求める不等式です。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
 
 Conclusion "

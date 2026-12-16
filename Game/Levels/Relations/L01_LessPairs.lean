@@ -10,11 +10,11 @@ Introduction "
 
 /-- 順序対の集合：大小関係の成立。 -/
 Statement : ((1, 2) : ℕ × ℕ) ∈ TextII.lessPairs := by
-  Hint (strict := true) "所属条件を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change (1 : ℕ) < 2`"
+  Hint "所属条件を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change (1 : ℕ) < 2`"
   change (1 : ℕ) < 2
-  Hint (strict := true) "具体的な不等式を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "具体的な不等式を確認します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.lessPairs

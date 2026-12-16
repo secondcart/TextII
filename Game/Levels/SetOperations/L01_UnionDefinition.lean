@@ -10,8 +10,8 @@ Introduction "
 
 /-- 和集合の定義。 -/
 Statement {α : Type*} (A B : Set α) (x : α) : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B := by
-  Hint (strict := true) "和集合に入る条件は、A と B の少なくとも一方に入ることです。右辺と定義が一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "和集合に入る条件は、A と B の少なくとも一方に入ることです。右辺と定義が一致します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

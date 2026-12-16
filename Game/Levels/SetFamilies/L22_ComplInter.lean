@@ -10,17 +10,17 @@ Introduction "
 
 /-- 無限個のDe Morgan：共通部分の補集合。 -/
 Statement {α ι : Type*} (A : ι → Set α) : (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ := by
-  Hint (strict := true) "二つの集合への所属を、同じ元で比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`ext x`"
+  Hint "二つの集合への所属を、同じ元で比較します。"
+  Hint (hidden := true) "入力例　`ext x`"
   ext x
-  Hint (strict := true) "共通部分の補集合に入ることを、共通部分への所属の否定に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_compl_iff]`"
+  Hint "共通部分の補集合に入ることを、共通部分への所属の否定に直します。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_compl_iff]`"
   rw [Set.mem_compl_iff]
-  Hint (strict := true) "共通部分は全称、和集合は存在です。左に全称の否定が現れます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iInter, Set.mem_iUnion]`"
+  Hint "共通部分は全称、和集合は存在です。左に全称の否定が現れます。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_iInter, Set.mem_iUnion]`"
   rw [Set.mem_iInter, Set.mem_iUnion]
-  Hint (strict := true) "すべての添字で所属するわけではないなら、所属しない添字が一つあります。全称の否定の同値を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.notAll (fun i => {x} ∈ {A} i)`"
+  Hint "すべての添字で所属するわけではないなら、所属しない添字が一つあります。全称の否定の同値を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.notAll (fun i => {x} ∈ {A} i)`"
   exact TextII.notAll (fun i => x ∈ A i)
 
 NewTheorem TextII.complIUnion

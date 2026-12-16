@@ -12,20 +12,20 @@ Introduction "
 
 /-- 整除順序での上限は12。 -/
 Statement : TextII.SupIn TextII.dvdOrder TextII.B46 TextII.p12 := by
-  Hint (strict := true) "上界性と最小性に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "上界性と最小性に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "12 が上界である条件を整除に変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.upper46Iff TextII.p12).mpr`"
+  Hint "12 が上界である条件を整除に変えます。"
+  Hint (hidden := true) "入力例　`apply (TextII.upper46Iff TextII.p12).mpr`"
   apply (TextII.upper46Iff TextII.p12).mpr
-  Hint (strict := true) "12 は自分自身を割り切ります。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "12 は自分自身を割り切ります。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
-  Hint (strict := true) "任意の上界 u を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro u hu`"
+  Hint "任意の上界 u を取ります。"
+  Hint (hidden := true) "入力例　`intro u hu`"
   intro u hu
-  Hint (strict := true) "上界の必要十分条件から12が {u} を割り切ります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.upper46Iff {u}).mp {hu}`"
+  Hint "上界の必要十分条件から12が {u} を割り切ります。"
+  Hint (hidden := true) "入力例　`exact (TextII.upper46Iff {u}).mp {hu}`"
   exact (TextII.upper46Iff u).mp hu
 
 NewDefinition TextII.p12

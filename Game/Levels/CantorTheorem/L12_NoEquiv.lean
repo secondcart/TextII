@@ -16,14 +16,14 @@ a を一点集合 {a} に送れば元を失わずに冪集合へ移せます。�
 
 /-- 冪集合との全単射は存在しない。 -/
 Statement (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
-  Hint (strict := true) "全単射が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "全単射が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "Nonempty の証明から全単射 e を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "Nonempty の証明から全単射 e を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint (strict := true) "全単射は全射なので、この性質の前半に矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNoSurj {e} {e}.surjective`"
+  Hint "全単射は全射なので、この性質の前半に矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorNoSurj {e} {e}.surjective`"
   exact TextII.cantorNoSurj e e.surjective
 
 NewTheorem TextII.cantorNoSurj

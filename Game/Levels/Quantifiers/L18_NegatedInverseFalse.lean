@@ -10,17 +10,17 @@ Introduction "
 
 /-- 否定文を作ることと真偽の判定。 -/
 Statement : ¬ (∃ x : ℝ, ∀ y : ℝ, x + y ≠ 0) := by
-  Hint (strict := true) "何を足しても 0 にならない実数があると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "何を足しても 0 にならない実数があると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "その実数と、すべての相手について和が 0 でないという性質を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨x, hx⟩`"
+  Hint "その実数と、すべての相手について和が 0 でないという性質を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨x, hx⟩`"
   rcases h with ⟨x, hx⟩
-  Hint (strict := true) "相手としてその実数の符号を反転した数を使います。和が 0 だと示せば矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {hx} (-{x})`"
+  Hint "相手としてその実数の符号を反転した数を使います。和が 0 だと示せば矛盾です。"
+  Hint (hidden := true) "入力例　`apply {hx} (-{x})`"
   apply hx (-x)
-  Hint (strict := true) "実数とその加法逆元の和を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "実数とその加法逆元の和を計算します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 Conclusion "

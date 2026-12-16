@@ -18,8 +18,8 @@ Statement {α : Type*} {R : α → α → Prop} {B : Set α} {s t : α} (hR : Te
   Hint (strict := true) "逆向きにも上限の最小性を使います。途中で使う `{R} {t} {s}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hts : {R} {t} {s} := {ht}.2 {s} {hs}.1`"
   have hts : R t s := ht.2 s hs.1
-  Hint (strict := true) "半順序の反対称性から等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hR}.2.1 {s} {t} {hst} {hts}`"
+  Hint "半順序の反対称性から等号を得ます。"
+  Hint (hidden := true) "入力例　`exact {hR}.2.1 {s} {t} {hst} {hts}`"
   exact hR.2.1 s t hst hts
 
 NewDefinition TextII.Upper TextII.SupIn

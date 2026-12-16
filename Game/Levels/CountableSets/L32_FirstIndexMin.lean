@@ -17,11 +17,11 @@ Introduction "
 
 /-- 最初の番号の最小性。 -/
 Statement {α : Type*} (e : ℕ → α) (he : Function.Surjective e) (a : α) (n : ℕ) (hn : e n = a) : TextII.firstIndex e he a ≤ n := by
-  Hint (strict := true) "使われている関数の定義を開き、条件を読み取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.firstIndex`"
+  Hint "使われている関数の定義を開き、条件を読み取ります。"
+  Hint (hidden := true) "入力例　`unfold TextII.firstIndex`"
   unfold TextII.firstIndex
-  Hint (strict := true) "条件を満たす任意の番号は最初の番号以上です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Nat.find_min' ({he} {a}) {hn}`"
+  Hint "条件を満たす任意の番号は最初の番号以上です。"
+  Hint (hidden := true) "入力例　`exact Nat.find_min' ({he} {a}) {hn}`"
   exact Nat.find_min' (he a) hn
 
 NewTheorem Nat.find_min' TextII.firstIndexSpec

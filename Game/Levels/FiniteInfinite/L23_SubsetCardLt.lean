@@ -12,14 +12,14 @@ S から全体への包含写像は常に単射です。有限集合では、届
 
 /-- 真部分集合の要素数は真に小さい。 -/
 Statement {α : Type*} [Fintype α] (S : Set α) [Fintype S] (hS : S ≠ Set.univ) : Fintype.card S < Fintype.card α := by
-  Hint (strict := true) "包含写像について、単射性と全射でないことを示せば十分です。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Fintype.card_lt_of_injective_not_surjective (TextII.inclusion {S})`"
+  Hint "包含写像について、単射性と全射でないことを示せば十分です。"
+  Hint (hidden := true) "入力例　`apply Fintype.card_lt_of_injective_not_surjective (TextII.inclusion {S})`"
   apply Fintype.card_lt_of_injective_not_surjective (TextII.inclusion S)
-  Hint (strict := true) "部分集合の元は、その値で区別できます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.inclusionInjective {S}`"
+  Hint "部分集合の元は、その値で区別できます。"
+  Hint (hidden := true) "入力例　`exact TextII.inclusionInjective {S}`"
   exact TextII.inclusionInjective S
-  Hint (strict := true) "全体集合と異なるという仮定で、全射の可能性を除きます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.inclusionNotSurj {S} {hS}`"
+  Hint "全体集合と異なるという仮定で、全射の可能性を除きます。"
+  Hint (hidden := true) "入力例　`exact TextII.inclusionNotSurj {S} {hS}`"
   exact TextII.inclusionNotSurj S hS
 
 NewTheorem TextII.inclusionNotSurj Fintype.card_lt_of_injective_not_surjective

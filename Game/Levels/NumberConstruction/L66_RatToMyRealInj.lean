@@ -14,17 +14,17 @@ Introduction "
 
 /-- 有理数から自作実数への単射。 -/
 Statement : Function.Injective TextII.ratToMyReal := by
-  Hint (strict := true) "像の等号を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro q r h`"
+  Hint "像の等号を仮定します。"
+  Hint (hidden := true) "入力例　`intro q r h`"
   intro q r h
-  Hint (strict := true) "異なる有理数だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`by_contra hne`"
+  Hint "異なる有理数だと仮定します。"
+  Hint (hidden := true) "入力例　`by_contra hne`"
   by_contra hne
   Hint (strict := true) "商型の等号から代表元の同値性を得ます。途中で使う `TextII.seqRel (TextII.constSeq {q}) (TextII.constSeq {r})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : TextII.seqRel (TextII.constSeq {q}) (TextII.constSeq {r}) := Quotient.exact {h}`"
   have hr : TextII.seqRel (TextII.constSeq q) (TextII.constSeq r) := Quotient.exact h
-  Hint (strict := true) "異なる定数列が同値でないことに矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.constNotRel {q} {r} {hne} {hr}`"
+  Hint "異なる定数列が同値でないことに矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.constNotRel {q} {r} {hne} {hr}`"
   exact TextII.constNotRel q r hne hr
 
 NewDefinition TextII.ratToMyReal

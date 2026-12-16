@@ -14,17 +14,17 @@ Introduction "
 
 /-- 全射性。 -/
 Statement : Function.Surjective TextII.parityMap := by
-  Hint (strict := true) "終域の任意の正の自然数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y`"
+  Hint "終域の任意の正の自然数を取ります。"
+  Hint (hidden := true) "入力例　`intro y`"
   intro y
   Hint (strict := true) "偶数かどうかを場合分けします。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases h : {y}.val % 2 = 0`"
   by_cases h : y.val % 2 = 0
-  Hint (strict := true) "偶数の原像を構成した補助定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.parityEvenPreimage {y} {h}`"
+  Hint "偶数の原像を構成した補助定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.parityEvenPreimage {y} {h}`"
   exact TextII.parityEvenPreimage y h
-  Hint (strict := true) "奇数の原像を構成した補助定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.parityOddPreimage {y} {h}`"
+  Hint "奇数の原像を構成した補助定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.parityOddPreimage {y} {h}`"
   exact TextII.parityOddPreimage y h
 
 NewTheorem TextII.parityOddPreimage

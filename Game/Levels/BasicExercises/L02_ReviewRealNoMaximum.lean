@@ -14,14 +14,14 @@ Introduction "
 
 /-- 実数には最大元がない。 -/
 Statement : ∀ x : ℝ, ∃ y : ℝ, x < y := by
-  Hint (strict := true) "任意の実数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の実数を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "それより大きい実数を具体的に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`use {x} + 1`"
+  Hint "それより大きい実数を具体的に選びます。"
+  Hint (hidden := true) "入力例　`use {x} + 1`"
   use x + 1
-  Hint (strict := true) "選んだ値が条件を満たすことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "選んだ値が条件を満たすことを示します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.reviewInterDiff

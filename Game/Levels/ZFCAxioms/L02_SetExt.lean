@@ -12,11 +12,11 @@ Introduction "
 
 /-- 通常のLeanの集合の外延性。 -/
 Statement {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = B := by
-  Hint (strict := true) "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の等号を所属条件の同値に帰着します。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "必要な同値は仮定にあります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "必要な同値は仮定にあります。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 NewTheorem TextII.equalOfSameMembers

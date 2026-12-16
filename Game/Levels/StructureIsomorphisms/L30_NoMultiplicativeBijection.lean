@@ -14,14 +14,14 @@ Introduction "
 
 /-- 整数と偶数全体は乗法について同型でない。 -/
 Statement : ¬ ∃ f : ℤ → TextII.EvenInt, Function.Bijective f ∧ ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val := by
-  Hint (strict := true) "乗法を保つ全単射があると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "乗法を保つ全単射があると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "写像と二つの性質を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨f, hf, hm⟩`"
+  Hint "写像と二つの性質を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨f, hf, hm⟩`"
   rcases h with ⟨f, hf, hm⟩
-  Hint (strict := true) "全射性と乗法保存で矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.noMulSurj {f} {hf}.2 {hm}`"
+  Hint "全射性と乗法保存で矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.noMulSurj {f} {hf}.2 {hm}`"
   exact TextII.noMulSurj f hf.2 hm
 
 NewTheorem TextII.noMulSurj

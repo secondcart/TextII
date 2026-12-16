@@ -14,17 +14,17 @@ Introduction "
 
 /-- 有限選択：帰納法の基底段階。 -/
 Statement {α : Type*} : ∀ A : Fin 0 → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin 0 → α, TextII.IsChoiceFunction A c := by
-  Hint (strict := true) "0 個の集合族と非空性の仮定を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro A hA`"
+  Hint "0 個の集合族と非空性の仮定を取ります。"
+  Hint (hidden := true) "入力例　`intro A hA`"
   intro A hA
-  Hint (strict := true) "空の添字型からの写像を証人とします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨Fin.elim0, ?_⟩`"
+  Hint "空の添字型からの写像を証人とします。"
+  Hint (hidden := true) "入力例　`refine ⟨Fin.elim0, ?_⟩`"
   refine ⟨Fin.elim0, ?_⟩
-  Hint (strict := true) "選択条件を示すため添字を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro i`"
+  Hint "選択条件を示すため添字を取ります。"
+  Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint (strict := true) "Fin 0 には元が存在しません。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Fin.elim0 {i}`"
+  Hint "Fin 0 には元が存在しません。"
+  Hint (hidden := true) "入力例　`exact Fin.elim0 {i}`"
   exact Fin.elim0 i
 
 Conclusion "

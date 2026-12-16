@@ -14,14 +14,14 @@ Introduction "
 
 /-- Cantorの定理。 -/
 Statement (α : Type*) : TextII.SizeLT α (Set α) := by
-  Hint (strict := true) "狭義不等式の二つの条件を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "狭義不等式の二つの条件を示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `TextII.SizeLE {α} (Set {α})` です。単射の存在を証明済みです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorSizeLE {α}`"
+  Hint "目標は `TextII.SizeLE {α} (Set {α})` です。単射の存在を証明済みです。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorSizeLE {α}`"
   exact TextII.cantorSizeLE α
-  Hint (strict := true) "全単射の不存在を証明済みです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNoEquiv {α}`"
+  Hint "全単射の不存在を証明済みです。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorNoEquiv {α}`"
   exact TextII.cantorNoEquiv α
 
 NewTheorem TextII.cantorSizeLE TextII.cantorNoEquiv

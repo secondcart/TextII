@@ -20,8 +20,8 @@ Statement (p : TextII.BitSeq × TextII.BitSeq) (n : ℕ) : TextII.interleave p (
   Hint (strict := true) "2で割った商を計算します。途中で使う `2 * {n} / 2 = {n}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hd : (2 * {n}) / 2 = {n} := by omega`"
   have hd : (2 * n) / 2 = n := by omega
-  Hint (strict := true) "交互配置の定義と二つの等式を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.interleave, {hm}, {hd}]`"
+  Hint "交互配置の定義と二つの等式を使います。"
+  Hint (hidden := true) "入力例　`simp [TextII.interleave, {hm}, {hd}]`"
   simp [TextII.interleave, hm, hd]
 
 NewDefinition TextII.interleave

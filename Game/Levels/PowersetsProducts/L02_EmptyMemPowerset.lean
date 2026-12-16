@@ -12,8 +12,8 @@ Introduction "
 
 /-- 空集合は冪集合の元。 -/
 Statement {α : Type*} (A : Set α) : (∅ : Set α) ∈ Set.powerset A := by
-  Hint (strict := true) "空集合はどの集合にも含まれるという結果を、冪集合の所属条件に使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.empty_subset {A}`"
+  Hint "空集合はどの集合にも含まれるという結果を、冪集合の所属条件に使います。"
+  Hint (hidden := true) "入力例　`exact Set.empty_subset {A}`"
   exact Set.empty_subset A
 
 Conclusion "

@@ -17,11 +17,11 @@ Introduction "
 
 /-- 最初の番号に対応する値。 -/
 Statement {α : Type*} (e : ℕ → α) (he : Function.Surjective e) (a : α) : e (TextII.firstIndex e he a) = a := by
-  Hint (strict := true) "最初の番号をNat.findに展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.firstIndex`"
+  Hint "最初の番号をNat.findに展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.firstIndex`"
   unfold TextII.firstIndex
-  Hint (strict := true) "最小の番号も指定された値を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Nat.find_spec ({he} {a})`"
+  Hint "最小の番号も指定された値を取ります。"
+  Hint (hidden := true) "入力例　`exact Nat.find_spec ({he} {a})`"
   exact Nat.find_spec (he a)
 
 NewDefinition TextII.firstIndex

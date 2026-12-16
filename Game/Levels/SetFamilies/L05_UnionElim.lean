@@ -12,14 +12,14 @@ Introduction "
 
 /-- 和集合の所属から添字を取り出す。 -/
 Statement {α ι : Type*} (A : ι → Set α) (x : α) (hx : x ∈ (⋃ i, A i)) : ∃ j : ι, x ∈ A j := by
-  Hint (strict := true) "和集合に入るという仮定の中には、少なくとも一つの添字が隠れています。存在に直しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iUnion] at {hx}`"
+  Hint "和集合に入るという仮定の中には、少なくとも一つの添字が隠れています。存在に直しましょう。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_iUnion] at {hx}`"
   rw [Set.mem_iUnion] at hx
-  Hint (strict := true) "その添字と、対応する集合への所属を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hx} with ⟨j, hj⟩`"
+  Hint "その添字と、対応する集合への所属を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hx} with ⟨j, hj⟩`"
   rcases hx with ⟨j, hj⟩
-  Hint (strict := true) "いま得た添字が条件を満たしています。添字と証明をその順で渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{j}, {hj}⟩`"
+  Hint "いま得た添字が条件を満たしています。添字と証明をその順で渡します。"
+  Hint (hidden := true) "入力例　`exact ⟨{j}, {hj}⟩`"
   exact ⟨j, hj⟩
 
 Conclusion "

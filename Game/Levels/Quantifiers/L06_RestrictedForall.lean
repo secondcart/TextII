@@ -10,14 +10,14 @@ Introduction "
 
 /-- 制限付き全称量化：正の実数。 -/
 Statement : ∀ x ∈ ({x : ℝ | 0 < x}), 0 ≤ x := by
-  Hint (strict := true) "正の実数の集合に属する元を、その所属の仮定と一緒に取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "正の実数の集合に属する元を、その所属の仮定と一緒に取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "集合に入る条件を書き下すと、0 より大きいという不等式になります。"
-  Hint (hidden := true) (strict := true) "入力例　`change 0 < {x} at {hx}`"
+  Hint "集合に入る条件を書き下すと、0 より大きいという不等式になります。"
+  Hint (hidden := true) "入力例　`change 0 < {x} at {hx}`"
   change 0 < x at hx
-  Hint (strict := true) "0 より大きいなら 0 以上でもあります。等号を許す形に弱めましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`exact le_of_lt {hx}`"
+  Hint "0 より大きいなら 0 以上でもあります。等号を許す形に弱めましょう。"
+  Hint (hidden := true) "入力例　`exact le_of_lt {hx}`"
   exact le_of_lt hx
 
 NewTheorem le_of_lt

@@ -10,59 +10,59 @@ Introduction "
 
 /-- 商集合を列挙する。 -/
 Statement : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1, TextII.class4 2, TextII.class4 3} : Set (Set ℤ)) := by
-  Hint (strict := true) "集合の集合の外延性を一段だけ適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の集合の外延性を一段だけ適用します。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "任意の整数集合 S を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S`"
+  Hint "任意の整数集合 S を取ります。"
+  Hint (hidden := true) "入力例　`intro S`"
   intro S
-  Hint (strict := true) "右辺の列挙集合への所属を四つの等号の選言にします。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [Set.mem_insert_iff, Set.mem_singleton_iff]`"
+  Hint "右辺の列挙集合への所属を四つの等号の選言にします。"
+  Hint (hidden := true) "入力例　`simp only [Set.mem_insert_iff, Set.mem_singleton_iff]`"
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-  Hint (strict := true) "両方向に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "両方向に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{S} が同値類全体に属すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hS`"
+  Hint "{S} が同値類全体に属すると仮定します。"
+  Hint (hidden := true) "入力例　`intro hS`"
   intro hS
-  Hint (strict := true) "{S} が整数 n の同値類であると取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hS} with ⟨n, heq⟩`"
+  Hint "{S} が整数 n の同値類であると取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hS} with ⟨n, heq⟩`"
   rcases hS with ⟨n, heq⟩
-  Hint (strict := true) "{S} を {n} の同値類に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {S}`"
+  Hint "{S} を {n} の同値類に置き換えます。"
+  Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint (strict := true) "前問の列挙の完全性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.mod4Four {n}`"
+  Hint "前問の列挙の完全性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.mod4Four {n}`"
   exact TextII.mod4Four n
-  Hint (strict := true) "逆方向では {S} が四つの候補のいずれかと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hS`"
+  Hint "逆方向では {S} が四つの候補のいずれかと仮定します。"
+  Hint (hidden := true) "入力例　`intro hS`"
   intro hS
-  Hint (strict := true) "四つの等号で場合分けします。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hS} with h0 | h1 | h2 | h3`"
+  Hint "四つの等号で場合分けします。"
+  Hint (hidden := true) "入力例　`rcases {hS} with h0 | h1 | h2 | h3`"
   rcases hS with h0 | h1 | h2 | h3
-  Hint (strict := true) "最初の候補へ置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {S}`"
+  Hint "最初の候補へ置き換えます。"
+  Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint (strict := true) "代表元0を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨0, rfl⟩`"
+  Hint "代表元0を与えます。"
+  Hint (hidden := true) "入力例　`exact ⟨0, rfl⟩`"
   exact ⟨0, rfl⟩
-  Hint (strict := true) "二番目の候補へ置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {S}`"
+  Hint "二番目の候補へ置き換えます。"
+  Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint (strict := true) "代表元1を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨1, rfl⟩`"
+  Hint "代表元1を与えます。"
+  Hint (hidden := true) "入力例　`exact ⟨1, rfl⟩`"
   exact ⟨1, rfl⟩
-  Hint (strict := true) "三番目の候補へ置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {S}`"
+  Hint "三番目の候補へ置き換えます。"
+  Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint (strict := true) "代表元2を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨2, rfl⟩`"
+  Hint "代表元2を与えます。"
+  Hint (hidden := true) "入力例　`exact ⟨2, rfl⟩`"
   exact ⟨2, rfl⟩
-  Hint (strict := true) "四番目の候補へ置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {S}`"
+  Hint "四番目の候補へ置き換えます。"
+  Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint (strict := true) "代表元3を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨3, rfl⟩`"
+  Hint "代表元3を与えます。"
+  Hint (hidden := true) "入力例　`exact ⟨3, rfl⟩`"
   exact ⟨3, rfl⟩
 
 NewTheorem TextII.mod4Four TextII.mod4Distinct

@@ -13,8 +13,8 @@ Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty
   Hint (strict := true) "像への写像は全単射であることを確認します。"
   Hint (hidden := true) (strict := true) "入力例　`have hb : Function.Bijective (TextII.toRange {f}) := ⟨TextII.toRangeInjective {f} {hf}, TextII.toRangeSurjective {f}⟩`"
   have hb : Function.Bijective (TextII.toRange f) := ⟨TextII.toRangeInjective f hf, TextII.toRangeSurjective f⟩
-  Hint (strict := true) "全単射から Equiv を構成して証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Equiv.ofBijective (TextII.toRange {f}) {hb}⟩`"
+  Hint "全単射から Equiv を構成して証人にします。"
+  Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective (TextII.toRange {f}) {hb}⟩`"
   exact ⟨Equiv.ofBijective (TextII.toRange f) hb⟩
 
 NewDefinition Equiv.ofBijective

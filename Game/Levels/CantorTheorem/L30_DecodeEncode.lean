@@ -20,17 +20,17 @@ Statement {α : Type*} (i : Set α → α) (hi : Function.Injective i) (S : Set 
   Hint (strict := true) "{i} {S} の原像として {S} 自身を選べます。"
   Hint (hidden := true) (strict := true) "入力例　`have hex : ∃ T : Set {α}, {i} T = {i} {S} := ⟨{S}, rfl⟩`"
   have hex : ∃ T : Set α, i T = i S := ⟨S, rfl⟩
-  Hint (strict := true) "復号写像の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.cantorDecode`"
+  Hint "復号写像の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.cantorDecode`"
   unfold TextII.cantorDecode
-  Hint (strict := true) "原像が存在する側の分岐を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [dite_eq_left {hex}]`"
+  Hint "原像が存在する側の分岐を使います。"
+  Hint (hidden := true) "入力例　`rw [dite_eq_left {hex}]`"
   rw [dite_eq_left hex]
-  Hint (strict := true) "単射性を使って、集合の等号を符号の等号に帰着させます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {hi}`"
+  Hint "単射性を使って、集合の等号を符号の等号に帰着させます。"
+  Hint (hidden := true) "入力例　`apply {hi}`"
   apply hi
-  Hint (strict := true) "選択された原像は条件を満たします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Classical.choose_spec {hex}`"
+  Hint "選択された原像は条件を満たします。"
+  Hint (hidden := true) "入力例　`exact Classical.choose_spec {hex}`"
   exact Classical.choose_spec hex
 
 Conclusion "

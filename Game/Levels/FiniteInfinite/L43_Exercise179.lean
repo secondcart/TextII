@@ -12,8 +12,8 @@ Introduction "
 
 /-- Fin n への適用。 -/
 Statement (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.Surjective f := by
-  Hint (strict := true) "Fin {n} の有限性は型クラスから推論されます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.finiteSelfSurjective {f} {hf}`"
+  Hint "Fin {n} の有限性は型クラスから推論されます。"
+  Hint (hidden := true) "入力例　`exact TextII.finiteSelfSurjective {f} {hf}`"
   exact TextII.finiteSelfSurjective f hf
 
 NewTheorem TextII.finiteSelfSurjective

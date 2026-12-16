@@ -10,8 +10,8 @@ Introduction "
 
 /-- 差集合の定義。 -/
 Statement {α : Type*} (A B : Set α) (x : α) : x ∈ A \ B ↔ x ∈ A ∧ x ∉ B := by
-  Hint (strict := true) "B を A から除くと、A に入り B に入らない元が残ります。これが差集合の定義です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "B を A から除くと、A に入り B に入らない元が残ります。これが差集合の定義です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

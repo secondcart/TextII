@@ -10,32 +10,32 @@ Introduction "
 
 /-- 同値関係から分割を作る。 -/
 Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) : TextII.IsPartition (TextII.classes R) := by
-  Hint (strict := true) "分割の三つの条件を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.IsPartition`"
+  Hint "分割の三つの条件を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.IsPartition`"
   unfold TextII.IsPartition
-  Hint (strict := true) "空でない条件と残りの条件に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "空でない条件と残りの条件に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "任意のブロックを取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S hS`"
+  Hint "任意のブロックを取ります。"
+  Hint (hidden := true) "入力例　`intro S hS`"
   intro S hS
-  Hint (strict := true) "第一条件の補助定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.classNonempty {h} {S} {hS}`"
+  Hint "第一条件の補助定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.classNonempty {h} {S} {hS}`"
   exact TextII.classNonempty h S hS
-  Hint (strict := true) "重複しない条件と全体を覆う条件に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "重複しない条件と全体を覆う条件に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "共通の元を持つ二つのブロックを取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S hS T hT x hxS hxT`"
+  Hint "共通の元を持つ二つのブロックを取ります。"
+  Hint (hidden := true) "入力例　`intro S hS T hT x hxS hxT`"
   intro S hS T hT x hxS hxT
-  Hint (strict := true) "第二条件の補助定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.classOverlap {h} {S} {T} {hS} {hT} {x} {hxS} {hxT}`"
+  Hint "第二条件の補助定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.classOverlap {h} {S} {T} {hS} {hT} {x} {hxS} {hxT}`"
   exact TextII.classOverlap h S T hS hT x hxS hxT
-  Hint (strict := true) "型全体の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "型全体の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "第三条件の補助定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.classCover {h} {x}`"
+  Hint "第三条件の補助定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.classCover {h} {x}`"
   exact TextII.classCover h x
 
 NewDefinition TextII.IsPartition

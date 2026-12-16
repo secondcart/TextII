@@ -12,8 +12,8 @@ Introduction "
 
 /-- 整数の符号を反転する。 -/
 Statement : TextII.intNeg (TextII.mkInt (3, 1)) = TextII.mkInt (1, 3) := by
-  Hint (strict := true) "定義による計算です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "定義による計算です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.intNeg Quotient.liftOn

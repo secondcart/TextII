@@ -12,20 +12,20 @@ a-a は常に偶数です。定義に従って証人を構成しましょう。
 
 /-- 反射性。 -/
 Statement : TextII.RelRefl TextII.evenDiff := by
-  Hint (strict := true) "反射性の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelRefl`"
+  Hint "反射性の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelRefl`"
   unfold TextII.RelRefl
-  Hint (strict := true) "任意の整数 a を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a`"
+  Hint "任意の整数 a を取ります。"
+  Hint (hidden := true) "入力例　`intro a`"
   intro a
-  Hint (strict := true) "差が偶数という条件を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.evenDiff`"
+  Hint "差が偶数という条件を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.evenDiff`"
   unfold TextII.evenDiff
-  Hint (strict := true) "{a}-{a} = 2*0 なので証人は 0 です。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨0, ?_⟩`"
+  Hint "{a}-{a} = 2*0 なので証人は 0 です。"
+  Hint (hidden := true) "入力例　`refine ⟨0, ?_⟩`"
   refine ⟨0, ?_⟩
-  Hint (strict := true) "残った等式を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "残った等式を証明します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 Conclusion "

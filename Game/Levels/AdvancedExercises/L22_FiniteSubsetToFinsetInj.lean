@@ -14,20 +14,20 @@ Introduction "
 
 /-- 有限部分集合から有限集合への変換は単射。 -/
 Statement (α : Type*) : Function.Injective (TextII.finiteSubsetToFinset (α := α)) := by
-  Hint (strict := true) "二つの変換結果が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S T h`"
+  Hint "二つの変換結果が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro S T h`"
   intro S T h
-  Hint (strict := true) "部分型の等号を集合の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
+  Hint "部分型の等号を集合の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
   Hint (strict := true) "両辺を通常の集合に変換します。途中で使う `↑(TextII.finiteSubsetToFinset {S}) = ↑(TextII.finiteSubsetToFinset {T})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he := congrArg (fun U : Finset {α} => (U : Set {α})) {h}`"
   have he := congrArg (fun U : Finset α => (U : Set α)) h
-  Hint (strict := true) "往復変換によって元の集合の等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.finiteSubsetRoundtrip {S}, TextII.finiteSubsetRoundtrip {T}] at {he}`"
+  Hint "往復変換によって元の集合の等号を得ます。"
+  Hint (hidden := true) "入力例　`rw [TextII.finiteSubsetRoundtrip {S}, TextII.finiteSubsetRoundtrip {T}] at {he}`"
   rw [TextII.finiteSubsetRoundtrip S, TextII.finiteSubsetRoundtrip T] at he
-  Hint (strict := true) "目標は `↑{S} = ↑{T}` です。その等号が目標です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {he}`"
+  Hint "目標は `↑{S} = ↑{T}` です。その等号が目標です。"
+  Hint (hidden := true) "入力例　`exact {he}`"
   exact he
 
 NewTheorem TextII.finiteSubsetRoundtrip

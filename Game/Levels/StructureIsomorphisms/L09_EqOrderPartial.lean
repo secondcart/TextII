@@ -15,26 +15,26 @@ Introduction "
 
 /-- 等号だけの関係は半順序。 -/
 Statement : TextII.RelRefl TextII.eqOrder ∧ TextII.RelAntisymm TextII.eqOrder ∧ TextII.RelTrans TextII.eqOrder := by
-  Hint (strict := true) "反射性・反対称性・推移性を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨?_, ?_, ?_⟩`"
+  Hint "反射性・反対称性・推移性を示します。"
+  Hint (hidden := true) "入力例　`refine ⟨?_, ?_, ?_⟩`"
   refine ⟨?_, ?_, ?_⟩
-  Hint (strict := true) "任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "等号の反射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "等号の反射性です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint (strict := true) "反対称性の仮定を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x y hxy hyx`"
+  Hint "反対称性の仮定を取ります。"
+  Hint (hidden := true) "入力例　`intro x y hxy hyx`"
   intro x y hxy hyx
-  Hint (strict := true) "目標は `{x} = {y}` です。第一の関係が既に等号です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hxy}`"
+  Hint "目標は `{x} = {y}` です。第一の関係が既に等号です。"
+  Hint (hidden := true) "入力例　`exact {hxy}`"
   exact hxy
-  Hint (strict := true) "推移性の仮定を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x y z hxy hyz`"
+  Hint "推移性の仮定を取ります。"
+  Hint (hidden := true) "入力例　`intro x y z hxy hyz`"
   intro x y z hxy hyz
-  Hint (strict := true) "目標は `TextII.eqOrder {x} {z}` です。等号の推移性です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Eq.trans {hxy} {hyz}`"
+  Hint "目標は `TextII.eqOrder {x} {z}` です。等号の推移性です。"
+  Hint (hidden := true) "入力例　`exact Eq.trans {hxy} {hyz}`"
   exact Eq.trans hxy hyz
 
 NewDefinition TextII.eqOrder

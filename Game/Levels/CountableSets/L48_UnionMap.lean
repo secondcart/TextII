@@ -14,20 +14,20 @@ Introduction "
 
 /-- 依存する直積から和集合への全射。 -/
 Statement {α : Type*} (A : ℕ → Set α) : Function.Surjective (TextII.unionMap A) := by
-  Hint (strict := true) "和集合の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "和集合の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
   Hint (strict := true) "xが所属する集合の添字を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases Set.mem_iUnion.mp {x}.property with ⟨n, hn⟩`"
   rcases Set.mem_iUnion.mp x.property with ⟨n, hn⟩
-  Hint (strict := true) "添字とその集合の元を証人として選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨⟨{n}, ⟨{x}.val, {hn}⟩⟩, ?_⟩`"
+  Hint "添字とその集合の元を証人として選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨⟨{n}, ⟨{x}.val, {hn}⟩⟩, ?_⟩`"
   refine ⟨⟨n, ⟨x.val, hn⟩⟩, ?_⟩
-  Hint (strict := true) "和集合の部分型の等号を値の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
+  Hint "和集合の部分型の等号を値の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "値は同じxです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "値は同じxです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.unionMap

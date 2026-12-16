@@ -14,14 +14,14 @@ Introduction "
 
 /-- 発展：有理数の加法と第二代表元。 -/
 Statement (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p q') := by
-  Hint (strict := true) "第二代表元の仮定を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff] at {hq}`"
+  Hint "第二代表元の仮定を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.ratRel_iff] at {hq}`"
   rw [TextII.ratRel_iff] at hq
-  Hint (strict := true) "目標を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.ratRel_iff, TextII.ratAddPair]`"
+  Hint "目標を展開します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.ratRel_iff, TextII.ratAddPair]`"
   simp only [TextII.ratRel_iff, TextII.ratAddPair]
-  Hint (strict := true) "第一の分母の平方を掛けた等式です。"
-  Hint (hidden := true) (strict := true) "入力例　`linear_combination ({p}.2.val ^ 2) * {hq}`"
+  Hint "第一の分母の平方を掛けた等式です。"
+  Hint (hidden := true) "入力例　`linear_combination ({p}.2.val ^ 2) * {hq}`"
   linear_combination (p.2.val ^ 2) * hq
 
 NewTheorem TextII.ratAddLeft

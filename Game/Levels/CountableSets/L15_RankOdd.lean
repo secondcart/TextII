@@ -20,11 +20,11 @@ Statement (k : ℕ) (hk : k % 2 ≠ 0) : TextII.intRank (((k / 2 : ℕ) : ℤ) +
   Hint (strict := true) "整数への変換の等式を得ます。途中で使う `↑(TextII.intRank (↑({k} / 2) + 1)) = TextII.intRankZ (↑({k} / 2) + 1)` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.intRankCast ((({k} / 2 : ℕ) : ℤ) + 1)`"
   have h := TextII.intRankCast (((k / 2 : ℕ) : ℤ) + 1)
-  Hint (strict := true) "正整数の番号は2倍して1を引いた値です。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRankZ, ite_eq_left {hz}] at {h}`"
+  Hint "正整数の番号は2倍して1を引いた値です。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRankZ, ite_eq_left {hz}] at {h}`"
   rw [TextII.intRankZ, ite_eq_left hz] at h
-  Hint (strict := true) "余りが1なので番号はkに一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "余りが1なので番号はkに一致します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.intRankEven

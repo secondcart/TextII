@@ -14,8 +14,8 @@ Set α は型 α の部分集合全体、Set.powerset A は指定された集合
 
 /-- 冪集合への所属条件。 -/
 Statement {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by
-  Hint (strict := true) "冪集合に属することは部分集合であることと定義上同じです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "冪集合に属することは部分集合であることと定義上同じです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

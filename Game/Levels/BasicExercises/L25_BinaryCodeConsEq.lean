@@ -14,32 +14,32 @@ Introduction "
 
 /-- 同じ符号なら先頭と残りの符号が一致。 -/
 Statement (b c : Bool) (l r : List Bool) (h : TextII.binaryCode (b :: l) = TextII.binaryCode (c :: r)) : b = c ∧ TextII.binaryCode l = TextII.binaryCode r := by
-  Hint (strict := true) "先頭の四通りを調べます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {b} <;> cases {c}`"
+  Hint "先頭の四通りを調べます。"
+  Hint (hidden := true) "入力例　`cases {b} <;> cases {c}`"
   cases b <;> cases c
-  Hint (strict := true) "両方falseの再帰規則を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.binaryCode] at {h}`"
+  Hint "両方falseの再帰規則を展開します。"
+  Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
-  Hint (strict := true) "先頭の等号と残りの符号の等号です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨rfl, by omega⟩`"
+  Hint "先頭の等号と残りの符号の等号です。"
+  Hint (hidden := true) "入力例　`exact ⟨rfl, by omega⟩`"
   exact ⟨rfl, by omega⟩
-  Hint (strict := true) "falseとtrueの再帰規則を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.binaryCode] at {h}`"
+  Hint "falseとtrueの再帰規則を展開します。"
+  Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
-  Hint (strict := true) "奇数と偶数なので矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "奇数と偶数なので矛盾します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint (strict := true) "trueとfalseの再帰規則を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.binaryCode] at {h}`"
+  Hint "trueとfalseの再帰規則を展開します。"
+  Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
-  Hint (strict := true) "偶数と奇数なので矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "偶数と奇数なので矛盾します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint (strict := true) "両方trueの再帰規則を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.binaryCode] at {h}`"
+  Hint "両方trueの再帰規則を展開します。"
+  Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
-  Hint (strict := true) "先頭の等号と残りの符号の等号です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨rfl, by omega⟩`"
+  Hint "先頭の等号と残りの符号の等号です。"
+  Hint (hidden := true) "入力例　`exact ⟨rfl, by omega⟩`"
   exact ⟨rfl, by omega⟩
 
 NewTheorem TextII.binaryCodeConsPos

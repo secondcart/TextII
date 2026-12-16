@@ -14,17 +14,17 @@ Introduction "
 
 /-- より小さい正の実数の存在。 -/
 Statement : ∀ ε : ℝ, 0 < ε → ∃ y : ℝ, 0 < y ∧ y < ε := by
-  Hint (strict := true) "正の実数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro ε hε`"
+  Hint "正の実数を取ります。"
+  Hint (hidden := true) "入力例　`intro ε hε`"
   intro ε hε
-  Hint (strict := true) "二つの不等式を満たす証人を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{ε} / 2, ?_, ?_⟩`"
+  Hint "二つの不等式を満たす証人を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{ε} / 2, ?_, ?_⟩`"
   refine ⟨ε / 2, ?_, ?_⟩
-  Hint (strict := true) "選んだ元が正であることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "選んだ元が正であることを示します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "元の正数より小さいことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "元の正数より小さいことを示します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.reviewRealNoMaximum

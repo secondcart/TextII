@@ -10,20 +10,20 @@ radius n は実数としての 1/n です。n は正の自然数なので、分�
 
 /-- 半径 1/n は正である。 -/
 Statement (n : TextII.PositiveIndex) : 0 < TextII.radius n := by
-  Hint (strict := true) "半径を定義に戻すと、分子が 1、分母が添字の値の分数です。"
-  Hint (hidden := true) (strict := true) "入力例　`change 0 < 1 / ({n}.val : ℝ)`"
+  Hint "半径を定義に戻すと、分子が 1、分母が添字の値の分数です。"
+  Hint (hidden := true) "入力例　`change 0 < 1 / ({n}.val : ℝ)`"
   change 0 < 1 / (n.val : ℝ)
   Hint (strict := true) "分母の正値性を前問の結果から実数の不等式として用意します。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : 0 < ({n}.val : ℝ) := TextII.indexCastPos {n}`"
   have hn : 0 < (n.val : ℝ) := TextII.indexCastPos n
-  Hint (strict := true) "正の数を正の数で割ると正になります。分子と分母の符号を別々に調べます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply div_pos`"
+  Hint "正の数を正の数で割ると正になります。分子と分母の符号を別々に調べます。"
+  Hint (hidden := true) "入力例　`apply div_pos`"
   apply div_pos
-  Hint (strict := true) "分子は 1 で、確かに正です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "分子は 1 で、確かに正です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
-  Hint (strict := true) "分母については、すでに実数に移した正値性があります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hn}`"
+  Hint "分母については、すでに実数に移した正値性があります。"
+  Hint (hidden := true) "入力例　`exact {hn}`"
   exact hn
 
 NewDefinition TextII.radius

@@ -13,8 +13,8 @@ Introduction "
 
 /-- 重みの級数も収束する。 -/
 Statement : Summable TextII.weight := by
-  Hint (strict := true) "前問のすべての項に同じ係数 2/3 が掛かっています。定数倍で収束は保たれます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.scaleSeries (2 / 3) TextII.geoSummable`"
+  Hint "前問のすべての項に同じ係数 2/3 が掛かっています。定数倍で収束は保たれます。"
+  Hint (hidden := true) "入力例　`exact TextII.scaleSeries (2 / 3) TextII.geoSummable`"
   exact TextII.scaleSeries (2 / 3) TextII.geoSummable
 
 NewDefinition TextII.weight

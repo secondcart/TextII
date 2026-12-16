@@ -14,8 +14,8 @@ Introduction "
 
 /-- 有限集合への変換で元の集合を復元する。 -/
 Statement {α : Type*} (S : TextII.FiniteSubsets α) : (TextII.finiteSubsetToFinset S : Set α) = S.val := by
-  Hint (strict := true) "往復変換の既存定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.Finite.coe_toFinset {S}.property`"
+  Hint "往復変換の既存定理を適用します。"
+  Hint (hidden := true) "入力例　`exact Set.Finite.coe_toFinset {S}.property`"
   exact Set.Finite.coe_toFinset S.property
 
 NewDefinition TextII.FiniteSubsets TextII.finiteSubsetToFinset

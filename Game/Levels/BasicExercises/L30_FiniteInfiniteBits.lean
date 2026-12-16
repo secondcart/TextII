@@ -14,14 +14,14 @@ Introduction "
 
 /-- 有限列全体と無限列全体の違い。 -/
 Statement : Countable (List Bool) ∧ ¬ Countable TextII.BitSeq := by
-  Hint (strict := true) "有限列と無限列の二つの主張に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "有限列と無限列の二つの主張に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "有限列の符号化を利用した定理です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.binaryListsCountable`"
+  Hint "有限列の符号化を利用した定理です。"
+  Hint (hidden := true) "入力例　`exact TextII.binaryListsCountable`"
   exact TextII.binaryListsCountable
-  Hint (strict := true) "第20ワールドの対角線論法の結果です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.bitSeqNotCountable`"
+  Hint "第20ワールドの対角線論法の結果です。"
+  Hint (hidden := true) "入力例　`exact TextII.bitSeqNotCountable`"
   exact TextII.bitSeqNotCountable
 
 NewTheorem TextII.binaryListsCountable

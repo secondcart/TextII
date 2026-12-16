@@ -12,11 +12,11 @@ Introduction "
 /-- 命題関数PとQ。 -/
 Statement (P Q : ℝ → Prop) (x : ℝ) :
     (P x ∧ Q x) → P x := by
-  Hint (strict := true) "x を固定すると P x と Q x はそれぞれ命題です。両方が成り立つという仮定を受け取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "x を固定すると P x と Q x はそれぞれ命題です。両方が成り立つという仮定を受け取ります。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "必要なのはこの x についての P x です。連言の第一成分にあります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}.1`"
+  Hint "必要なのはこの x についての P x です。連言の第一成分にあります。"
+  Hint (hidden := true) "入力例　`exact {h}.1`"
   exact h.1
 
 Conclusion "

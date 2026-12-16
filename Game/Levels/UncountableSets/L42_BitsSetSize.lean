@@ -15,8 +15,8 @@ Introduction "
 
 /-- 0–1無限列と冪集合の濃度は等しい。 -/
 Statement : TextII.SameSize TextII.BitSeq (Set ℕ) := by
-  Hint (strict := true) "二つの逆写像条件から作った Equiv を証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.bitsSetEquiv⟩`"
+  Hint "二つの逆写像条件から作った Equiv を証人にします。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.bitsSetEquiv⟩`"
   exact ⟨TextII.bitsSetEquiv⟩
 
 NewDefinition TextII.bitsSetEquiv

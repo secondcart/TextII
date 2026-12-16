@@ -18,17 +18,17 @@ Statement (n : ℕ) : TextII.sbMap Nat.succ Nat.succ (2 * n) = 2 * n + 1 ∧ Tex
   Hint (strict := true) "前問で証明した奇数が外側に属することを利用します。"
   Hint (hidden := true) (strict := true) "入力例　`have ho := TextII.succOddOutside {n}`"
   have ho := TextII.succOddOutside n
-  Hint (strict := true) "二つの値を別々に示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの値を別々に示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "偶数の入力では後続写像を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sbInside Nat.succ Nat.succ (2 * {n}) {he}`"
+  Hint "偶数の入力では後続写像を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.sbInside Nat.succ Nat.succ (2 * {n}) {he}`"
   exact TextII.sbInside Nat.succ Nat.succ (2 * n) he
   Hint (strict := true) "奇数の入力では後続を取ると元に戻ります。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.sbOutside Nat.succ Nat.succ (2 * {n} + 1) {ho}`"
   have h := TextII.sbOutside Nat.succ Nat.succ (2 * n + 1) ho
-  Hint (strict := true) "後続の等号から求める値を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "後続の等号から求める値を得ます。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.succOddOutside

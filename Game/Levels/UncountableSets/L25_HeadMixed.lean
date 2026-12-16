@@ -15,8 +15,8 @@ Introduction "
 
 /-- 異なる先頭なら三進級数の値も異なる。 -/
 Statement (a b : TextII.BitSeq) (ha : a 0 = false) (hb : b 0 = true) : TextII.ternary a ≠ TextII.ternary b := by
-  Hint (strict := true) "二つの級数の値が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "二つの級数の値が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "{a} の値は1/3以下です。途中で使う `TextII.ternary {a} ≤ 1 / 3` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h₁ := TextII.headZeroUpper {a} {ha}`"
@@ -24,8 +24,8 @@ Statement (a b : TextII.BitSeq) (ha : a 0 = false) (hb : b 0 = true) : TextII.te
   Hint (strict := true) "{b} の値は2/3以上です。途中で使う `2 / 3 ≤ TextII.ternary {b}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h₂ := TextII.headOneLower {b} {hb}`"
   have h₂ := TextII.headOneLower b hb
-  Hint (strict := true) "二つの範囲は交わらないので矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "二つの範囲は交わらないので矛盾します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.headZeroUpper TextII.headOneLower

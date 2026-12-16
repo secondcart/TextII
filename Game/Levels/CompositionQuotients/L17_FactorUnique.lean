@@ -12,17 +12,17 @@ Introduction "
 
 /-- 写像の一意存在。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : ∃! F : Quotient s → β, f = F ∘ TextII.projection s := by
-  Hint (strict := true) "候補を descend {s} {f} {h} として選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨TextII.descend {s} {f} {h}, ?_, ?_⟩`"
+  Hint "候補を descend {s} {f} {h} として選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨TextII.descend {s} {f} {h}, ?_, ?_⟩`"
   refine ⟨TextII.descend s f h, ?_, ?_⟩
-  Hint (strict := true) "先ほど証明した可換図式を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.factorExist {s} {f} {h}`"
+  Hint "先ほど証明した可換図式を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.factorExist {s} {f} {h}`"
   exact TextII.factorExist s f h
-  Hint (strict := true) "別の候補 H とその条件を導入します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro H hH`"
+  Hint "別の候補 H とその条件を導入します。"
+  Hint (hidden := true) "入力例　`intro H hH`"
   intro H hH
-  Hint (strict := true) "一意性の補助定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.factorUniqueness {s} {f} {h} {H} {hH}`"
+  Hint "一意性の補助定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.factorUniqueness {s} {f} {h} {H} {hH}`"
   exact TextII.factorUniqueness s f h H hH
 
 NewTheorem TextII.factorUniqueness

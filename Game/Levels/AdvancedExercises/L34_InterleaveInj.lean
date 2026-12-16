@@ -14,35 +14,35 @@ Introduction "
 
 /-- 無限列の交互配置は単射。 -/
 Statement : Function.Injective TextII.interleave := by
-  Hint (strict := true) "配置結果が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro p q h`"
+  Hint "配置結果が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro p q h`"
   intro p q h
-  Hint (strict := true) "順序対の等号を二つの成分の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Prod.ext`"
+  Hint "順序対の等号を二つの成分の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply Prod.ext`"
   apply Prod.ext
-  Hint (strict := true) "第一の列を関数の外延性で比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext n`"
+  Hint "第一の列を関数の外延性で比較します。"
+  Hint (hidden := true) "入力例　`funext n`"
   funext n
   Hint (strict := true) "偶数添字での等号を得ます。途中で使う `TextII.interleave {p} (2 * {n}) = TextII.interleave {q} (2 * {n})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he := congrFun {h} (2 * {n})`"
   have he := congrFun h (2 * n)
-  Hint (strict := true) "第一の列に戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.interleaveEven {p} {n}, TextII.interleaveEven {q} {n}] at {he}`"
+  Hint "第一の列に戻します。"
+  Hint (hidden := true) "入力例　`rw [TextII.interleaveEven {p} {n}, TextII.interleaveEven {q} {n}] at {he}`"
   rw [TextII.interleaveEven p n, TextII.interleaveEven q n] at he
-  Hint (strict := true) "得られた成分の等号を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {he}`"
+  Hint "得られた成分の等号を使います。"
+  Hint (hidden := true) "入力例　`exact {he}`"
   exact he
-  Hint (strict := true) "第二の列も関数の外延性で比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext n`"
+  Hint "第二の列も関数の外延性で比較します。"
+  Hint (hidden := true) "入力例　`funext n`"
   funext n
   Hint (strict := true) "奇数添字での等号を得ます。途中で使う `TextII.interleave {p} (2 * {n} + 1) = TextII.interleave {q} (2 * {n} + 1)` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he := congrFun {h} (2 * {n} + 1)`"
   have he := congrFun h (2 * n + 1)
-  Hint (strict := true) "第二の列に戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.interleaveOdd {p} {n}, TextII.interleaveOdd {q} {n}] at {he}`"
+  Hint "第二の列に戻します。"
+  Hint (hidden := true) "入力例　`rw [TextII.interleaveOdd {p} {n}, TextII.interleaveOdd {q} {n}] at {he}`"
   rw [TextII.interleaveOdd p n, TextII.interleaveOdd q n] at he
-  Hint (strict := true) "目標は `{p}.2 {n} = {q}.2 {n}` です。成分の等号が目標です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {he}`"
+  Hint "目標は `{p}.2 {n} = {q}.2 {n}` です。成分の等号が目標です。"
+  Hint (hidden := true) "入力例　`exact {he}`"
   exact he
 
 NewTheorem TextII.interleaveOdd

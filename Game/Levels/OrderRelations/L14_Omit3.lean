@@ -12,11 +12,11 @@ X3 から 3 を除くと 1,2 だけが残ります。
 
 /-- 1,2 からなる極大元。 -/
 Statement : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {3}) := by
-  Hint (strict := true) "一般定理を適用します。除く元の所属だけが残ります。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.omitMaximal`"
+  Hint "一般定理を適用します。除く元の所属だけが残ります。"
+  Hint (hidden := true) "入力例　`apply TextII.omitMaximal`"
   apply TextII.omitMaximal
-  Hint (strict := true) "除く元 3 は 1,2,3 のいずれかです。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]`"
+  Hint "除く元 3 は 1,2,3 のいずれかです。"
+  Hint (hidden := true) "入力例　`norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]`"
   norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]
 
 NewDefinition TextII.X3

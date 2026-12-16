@@ -10,8 +10,8 @@ Introduction "
 
 /-- B × A の列挙。 -/
 Statement : TextII.exerciseB.product TextII.exerciseA = ({(4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3)} : Finset (ℕ × ℕ)) := by
-  Hint (strict := true) "第一成分を 4 と 5 の二通りに固定して、それぞれに合う第二成分をすべて挙げてください。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "第一成分を 4 と 5 の二通りに固定して、それぞれに合う第二成分をすべて挙げてください。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 Conclusion "

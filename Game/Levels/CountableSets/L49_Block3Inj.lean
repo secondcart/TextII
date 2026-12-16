@@ -14,17 +14,17 @@ Introduction "
 
 /-- 三元集合との直積の単射。 -/
 Statement : Function.Injective TextII.block3 := by
-  Hint (strict := true) "二つの番号が同じと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro p q h`"
+  Hint "二つの番号が同じと仮定します。"
+  Hint (hidden := true) "入力例　`intro p q h`"
   intro p q h
-  Hint (strict := true) "第一の組を分解します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {p} with ⟨a, r⟩`"
+  Hint "第一の組を分解します。"
+  Hint (hidden := true) "入力例　`rcases {p} with ⟨a, r⟩`"
   rcases p with ⟨a, r⟩
-  Hint (strict := true) "第二の組を分解します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {q} with ⟨b, s⟩`"
+  Hint "第二の組を分解します。"
+  Hint (hidden := true) "入力例　`rcases {q} with ⟨b, s⟩`"
   rcases q with ⟨b, s⟩
-  Hint (strict := true) "番号付けの式を展開します。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 3 * {a} + {r}.val = 3 * {b} + {s}.val at {h}`"
+  Hint "番号付けの式を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 3 * {a} + {r}.val = 3 * {b} + {s}.val at {h}`"
   change 3 * a + r.val = 3 * b + s.val at h
   Hint (strict := true) "第一の余りは3未満です。途中で使う `↑{r} < 3` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : {r}.val < 3 := {r}.isLt`"
@@ -41,14 +41,14 @@ Statement : Function.Injective TextII.block3 := by
   Hint (strict := true) "Finの値の等号から元の等号を得ます。途中で使う `{r} = {s}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he : {r} = {s} := Fin.ext {hrs}`"
   have he : r = s := Fin.ext hrs
-  Hint (strict := true) "商を同じ値に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {b}`"
+  Hint "商を同じ値に置き換えます。"
+  Hint (hidden := true) "入力例　`subst {b}`"
   subst b
-  Hint (strict := true) "余りを同じ値に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`subst {s}`"
+  Hint "余りを同じ値に置き換えます。"
+  Hint (hidden := true) "入力例　`subst {s}`"
   subst s
-  Hint (strict := true) "同じ組の等号です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "同じ組の等号です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.block3

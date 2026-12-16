@@ -10,8 +10,8 @@ g ∘ f は f を先に作用させ、その出力に g を作用させます。
 
 /-- 写像の合成の定義。 -/
 Statement {α β γ : Type*} (f : α → β) (g : β → γ) (x : α) : (g ∘ f) x = g (f x) := by
-  Hint (strict := true) "右側の写像から適用する定義そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "右側の写像から適用する定義そのものです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.rangeRestrict

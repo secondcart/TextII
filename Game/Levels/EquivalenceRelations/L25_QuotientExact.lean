@@ -10,20 +10,20 @@ Introduction "
 
 /-- 商型：同値でない代表元は異なる。 -/
 Statement : TextII.q3 1 ≠ TextII.q3 2 := by
-  Hint (strict := true) "二つの商の元が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "二つの商の元が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "q3 を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.q3 at {h}`"
+  Hint "q3 を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.q3 at {h}`"
   unfold TextII.q3 at h
   Hint (strict := true) "商の等号から合同関係を導きます。途中で使う `TextII.modRel 3 1 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : TextII.modRel 3 1 2 := Quotient.exact {h}`"
   have hr : TextII.modRel 3 1 2 := Quotient.exact h
-  Hint (strict := true) "1-2=3*k を満たす整数を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hr} with ⟨k, hk⟩`"
+  Hint "1-2=3*k を満たす整数を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hr} with ⟨k, hk⟩`"
   rcases hr with ⟨k, hk⟩
-  Hint (strict := true) "このような整数は存在しません。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "このような整数は存在しません。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem Quotient.exact

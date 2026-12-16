@@ -12,8 +12,8 @@ twoToOne は false と true をともに () に送ります。
 
 /-- 中間集合の反例：最後は非単射。 -/
 Statement : ¬ Function.Injective TextII.twoToOne := by
-  Hint (strict := true) "単射と仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "単射と仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "二つの出力が等しいことを補助命題にします。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : TextII.twoToOne false = TextII.twoToOne true := rfl`"
@@ -21,8 +21,8 @@ Statement : ¬ Function.Injective TextII.twoToOne := by
   Hint (strict := true) "単射性で入力も等しくなることを導きます。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : false = true := {h} {heq}`"
   have hbad : false = true := h heq
-  Hint (strict := true) "矛盾する等号から目標を閉じます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {hbad}`"
+  Hint "矛盾する等号から目標を閉じます。"
+  Hint (hidden := true) "入力例　`cases {hbad}`"
   cases hbad
 
 NewTheorem TextII.oneToTwoNotSurjective

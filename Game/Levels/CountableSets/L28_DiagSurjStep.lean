@@ -14,17 +14,17 @@ Introduction "
 
 /-- 全射性：帰納段階。 -/
 Statement (k : ℕ) (ih : ∃ p : ℕ × ℕ, TextII.diagCode p = k) : ∃ p : ℕ × ℕ, TextII.diagCode p = k + 1 := by
-  Hint (strict := true) "現在の番号を持つ組を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {ih} with ⟨⟨a, b⟩, h⟩`"
+  Hint "現在の番号を持つ組を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {ih} with ⟨⟨a, b⟩, h⟩`"
   rcases ih with ⟨⟨a, b⟩, h⟩
-  Hint (strict := true) "第二成分が0か後続かに分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {b} with _ | {b}`"
+  Hint "第二成分が0か後続かに分けます。"
+  Hint (hidden := true) "入力例　`rcases {b} with _ | {b}`"
   rcases b with _ | b
-  Hint (strict := true) "第二成分が0なら次の対角線へ進みます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨(0, {a} + 1), TextII.diagNextRow {a} {k} {h}⟩`"
+  Hint "第二成分が0なら次の対角線へ進みます。"
+  Hint (hidden := true) "入力例　`exact ⟨(0, {a} + 1), TextII.diagNextRow {a} {k} {h}⟩`"
   exact ⟨(0, a + 1), TextII.diagNextRow a k h⟩
-  Hint (strict := true) "後続なら同じ対角線の次の組を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨({a} + 1, {b}), TextII.diagNextWithin {a} {b} {k} {h}⟩`"
+  Hint "後続なら同じ対角線の次の組を選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨({a} + 1, {b}), TextII.diagNextWithin {a} {b} {k} {h}⟩`"
   exact ⟨(a + 1, b), TextII.diagNextWithin a b k h⟩
 
 NewTheorem TextII.diagNextWithin

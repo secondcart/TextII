@@ -14,8 +14,8 @@ Introduction "
 
 /-- 可算集合の部分集合。 -/
 Statement {α : Type*} [Countable α] (S : Set α) : S.Countable := by
-  Hint (strict := true) "第17回の包含写像と前問の単射による可算性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.countableOfInj (TextII.inclusion {S}) (TextII.inclusionInjective {S})`"
+  Hint "第17回の包含写像と前問の単射による可算性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.countableOfInj (TextII.inclusion {S}) (TextII.inclusionInjective {S})`"
   exact TextII.countableOfInj (TextII.inclusion S) (TextII.inclusionInjective S)
 
 NewDefinition Set.Countable

@@ -12,8 +12,8 @@ Introduction "
 
 /-- 選択関数の条件。 -/
 Statement {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : c i ∈ A i := by
-  Hint (strict := true) "選択関数の条件を添字 {i} に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hc} {i}`"
+  Hint "選択関数の条件を添字 {i} に適用します。"
+  Hint (hidden := true) "入力例　`exact {hc} {i}`"
   exact hc i
 
 NewDefinition TextII.IsChoiceFunction

@@ -14,8 +14,8 @@ Introduction "
 
 /-- 選んだ有理数の列挙は全射。 -/
 Statement : Function.Surjective TextII.ratEnum := by
-  Hint (strict := true) "存在証明から選んだ写像の性質を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Classical.choose_spec TextII.reviewRatEnumeration`"
+  Hint "存在証明から選んだ写像の性質を取り出します。"
+  Hint (hidden := true) "入力例　`exact Classical.choose_spec TextII.reviewRatEnumeration`"
   exact Classical.choose_spec TextII.reviewRatEnumeration
 
 NewDefinition TextII.ratEnum

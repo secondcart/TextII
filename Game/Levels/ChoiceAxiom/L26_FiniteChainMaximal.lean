@@ -16,8 +16,8 @@ Statement (C : Set (Set (Fin 3))) (hne : C.Nonempty) : ∃ M : Set (Fin 3), Maxi
   Hint (strict := true) "有限型 Fin 3 の部分集合全体も有限なので、その部分集合 {C} も有限です。"
   Hint (hidden := true) (strict := true) "入力例　`have hfin : {C}.Finite := Set.toFinite {C}`"
   have hfin : C.Finite := Set.toFinite C
-  Hint (strict := true) "有限非空集合には極大元が存在します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.Finite.exists_maximal {hfin} {hne}`"
+  Hint "有限非空集合には極大元が存在します。"
+  Hint (hidden := true) "入力例　`exact Set.Finite.exists_maximal {hfin} {hne}`"
   exact Set.Finite.exists_maximal hfin hne
 
 NewTheorem TextII.chainMaximalUpper Set.Finite.exists_maximal Set.toFinite

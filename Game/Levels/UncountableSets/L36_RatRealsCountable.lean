@@ -18,8 +18,8 @@ Statement : TextII.rationalReals.Countable := by
   Hint (strict := true) "第19ワールドの有理数の可算性を型クラスとして導入します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Countable ℚ := TextII.rationalsCountable`"
   letI : Countable ℚ := TextII.rationalsCountable
-  Hint (strict := true) "可算型からの写像の像は可算です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.countableRange (fun q : ℚ => (q : ℝ))`"
+  Hint "可算型からの写像の像は可算です。"
+  Hint (hidden := true) "入力例　`exact TextII.countableRange (fun q : ℚ => (q : ℝ))`"
   exact TextII.countableRange (fun q : ℚ => (q : ℝ))
 
 NewDefinition TextII.rationalReals

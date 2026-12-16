@@ -10,8 +10,8 @@ relationOfSet S は二つの成分を受け取り、組が S に属するとい�
 
 /-- 順序対の集合から命題関数へ。 -/
 Statement {α β : Type*} (S : Set (α × β)) (a : α) (b : β) : TextII.relationOfSet S a b ↔ (a, b) ∈ S := by
-  Hint (strict := true) "relationOfSet の定義より両辺は同じ命題です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "relationOfSet の定義より両辺は同じ命題です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.relationOfSet

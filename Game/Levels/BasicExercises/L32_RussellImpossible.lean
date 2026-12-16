@@ -12,11 +12,11 @@ Introduction "
 
 /-- Russellの逆理を二つの場合に分ける。 -/
 Statement {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R ↔ ¬ E x x := by
-  Hint (strict := true) "そのような対象が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "そのような対象が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "対象と所属条件を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨R, hR⟩`"
+  Hint "対象と所属条件を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨R, hR⟩`"
   rcases h with ⟨R, hR⟩
   Hint (strict := true) "自身を代入します。途中で使う `{E} {R} {R} ↔ ¬{E} {R} {R}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hself : {E} {R} {R} ↔ ¬ {E} {R} {R} := {hR} {R}`"
@@ -27,8 +27,8 @@ Statement {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R �
   Hint (strict := true) "順方向から非所属が得られます。途中で使う `¬{E} {R} {R}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : ¬ {E} {R} {R} := {hself}.mp {hmem}`"
   have hn : ¬ E R R := hself.mp hmem
-  Hint (strict := true) "所属と非所属が矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hn} {hmem}`"
+  Hint "所属と非所属が矛盾します。"
+  Hint (hidden := true) "入力例　`exact {hn} {hmem}`"
   exact hn hmem
   Hint (strict := true) "逆方向から所属が得られます。途中で使う `{E} {R} {R}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : {E} {R} {R} := {hself}.mpr {hmem}`"

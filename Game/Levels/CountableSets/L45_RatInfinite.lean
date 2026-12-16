@@ -23,8 +23,8 @@ Statement : TextII.CountablyInfinite ℚ := by
   Hint (strict := true) "二方向の単射から全単射を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.schroederBernstein (fun n : ℕ => (n : ℚ)) {f} TextII.natRatInj {hf} with ⟨g, hg⟩`"
   rcases TextII.schroederBernstein (fun n : ℕ => (n : ℚ)) f TextII.natRatInj hf with ⟨g, hg⟩
-  Hint (strict := true) "目標は `TextII.CountablyInfinite ℚ` です。可算無限性を結論づけます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨Equiv.ofBijective {g} {hg}⟩`"
+  Hint "目標は `TextII.CountablyInfinite ℚ` です。可算無限性を結論づけます。"
+  Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective {g} {hg}⟩`"
   exact ⟨Equiv.ofBijective g hg⟩
 
 NewTheorem TextII.natRatInj

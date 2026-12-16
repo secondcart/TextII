@@ -10,8 +10,8 @@ finSuccAboveEquiv p は Fin n から Fin (n+1) の p を除いた部分型への
 
 /-- 番号を一つ除いて詰め直す。 -/
 Statement (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x ≠ p}) := by
-  Hint (strict := true) "全単射を Nonempty の証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨finSuccAboveEquiv {p}⟩`"
+  Hint "全単射を Nonempty の証人にします。"
+  Hint (hidden := true) "入力例　`exact ⟨finSuccAboveEquiv {p}⟩`"
   exact ⟨finSuccAboveEquiv p⟩
 
 NewDefinition finSuccAboveEquiv

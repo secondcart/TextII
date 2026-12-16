@@ -12,11 +12,11 @@ Introduction "
 
 /-- 命題関数に値を代入する。 -/
 Statement : SquareNonnegative (-3) := by
-  Hint (strict := true) "負の入力でも、その二乗の符号を調べる問題です。述語を不等式に戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold SquareNonnegative`"
+  Hint "負の入力でも、その二乗の符号を調べる問題です。述語を不等式に戻します。"
+  Hint (hidden := true) "入力例　`unfold SquareNonnegative`"
   unfold SquareNonnegative
-  Hint (strict := true) "負の数を二度掛けると正です。左辺の 0 と二乗の値 9 を比べます。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "負の数を二度掛けると正です。左辺の 0 と二乗の値 9 を比べます。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTactic unfold

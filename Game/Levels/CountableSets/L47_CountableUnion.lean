@@ -14,8 +14,8 @@ Introduction "
 
 /-- 可算個の可算集合の和。 -/
 Statement {α ι : Type*} [Countable ι] (A : ι → Set α) (hA : ∀ i, (A i).Countable) : (⋃ i, A i).Countable := by
-  Hint (strict := true) "各集合の可算性を和集合の定理に渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.countable_iUnion {hA}`"
+  Hint "各集合の可算性を和集合の定理に渡します。"
+  Hint (hidden := true) "入力例　`exact Set.countable_iUnion {hA}`"
   exact Set.countable_iUnion hA
 
 NewTheorem Set.countable_iUnion

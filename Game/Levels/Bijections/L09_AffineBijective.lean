@@ -12,14 +12,14 @@ Introduction "
 
 /-- 一次写像は全単射。 -/
 Statement : Function.Bijective TextII.affine := by
-  Hint (strict := true) "全単射は単射性と全射性の連言です。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "全単射は単射性と全射性の連言です。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "第2問で証明した単射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.affineInjective`"
+  Hint "第2問で証明した単射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.affineInjective`"
   exact TextII.affineInjective
-  Hint (strict := true) "第4問で証明した全射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.affineSurjective`"
+  Hint "第4問で証明した全射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.affineSurjective`"
   exact TextII.affineSurjective
 
 NewDefinition Function.Bijective

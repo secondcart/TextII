@@ -14,20 +14,20 @@ Introduction "
 
 /-- 四条件を組み合わせる。 -/
 Statement (r : ℚ) : TextII.IsCut (TextII.rationalCut r) := by
-  Hint (strict := true) "切断の四条件に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨?_, ?_, ?_, ?_⟩`"
+  Hint "切断の四条件に分けます。"
+  Hint (hidden := true) "入力例　`refine ⟨?_, ?_, ?_, ?_⟩`"
   refine ⟨?_, ?_, ?_, ?_⟩
-  Hint (strict := true) "目標は `(TextII.rationalCut {r}).Nonempty` です。空でないことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.rationalCutNonempty {r}`"
+  Hint "目標は `(TextII.rationalCut {r}).Nonempty` です。空でないことを示します。"
+  Hint (hidden := true) "入力例　`exact TextII.rationalCutNonempty {r}`"
   exact TextII.rationalCutNonempty r
-  Hint (strict := true) "全体ではないことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.rationalCutProper {r}`"
+  Hint "全体ではないことを示します。"
+  Hint (hidden := true) "入力例　`exact TextII.rationalCutProper {r}`"
   exact TextII.rationalCutProper r
-  Hint (strict := true) "下方に閉じていることを使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.rationalCutDownward {r}`"
+  Hint "下方に閉じていることを使います。"
+  Hint (hidden := true) "入力例　`exact TextII.rationalCutDownward {r}`"
   exact TextII.rationalCutDownward r
-  Hint (strict := true) "どの元にもそれより大きい元があり、最大元を持ちません。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.rationalCutLarger {r}`"
+  Hint "どの元にもそれより大きい元があり、最大元を持ちません。"
+  Hint (hidden := true) "入力例　`exact TextII.rationalCutLarger {r}`"
   exact TextII.rationalCutLarger r
 
 NewDefinition TextII.IsCut

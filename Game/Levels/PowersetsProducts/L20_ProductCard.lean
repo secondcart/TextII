@@ -10,8 +10,8 @@ A の元 m 通りのそれぞれに対して B の元 n 通りを選ぶので、
 
 /-- 有限集合の直積の要素数。 -/
 Statement {α β : Type*} (A : Finset α) (B : Finset β) : (A.product B).card = A.card * B.card := by
-  Hint (strict := true) "必要な仮定をそろえて使えば、結論が目標と一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Finset.card_product {A} {B}`"
+  Hint "必要な仮定をそろえて使えば、結論が目標と一致します。"
+  Hint (hidden := true) "入力例　`exact Finset.card_product {A} {B}`"
   exact Finset.card_product A B
 
 NewDefinition Finset.product

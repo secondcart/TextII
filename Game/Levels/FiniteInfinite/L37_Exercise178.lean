@@ -12,17 +12,17 @@ Introduction "
 
 /-- 三元集合と二元集合。 -/
 Statement : ¬ Nonempty (Fin 3 ≃ Fin 2) := by
-  Hint (strict := true) "全単射が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "全単射が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "その全単射を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "その全単射を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
   Hint (strict := true) "要素数の一意性から番号の個数が等しいことを得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : (3 : ℕ) = 2 := TextII.finEquivSize 3 2 {e}`"
   have heq : (3 : ℕ) = 2 := TextII.finEquivSize 3 2 e
-  Hint (strict := true) "矛盾する数値の等号を処理します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num at {heq}`"
+  Hint "矛盾する数値の等号を処理します。"
+  Hint (hidden := true) "入力例　`norm_num at {heq}`"
   norm_num at heq
 
 NewTheorem TextII.posNatInfinite

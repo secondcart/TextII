@@ -10,14 +10,14 @@ Introduction "
 
 /-- 存在命題から条件の一部を取り出す。 -/
 Statement {α : Type*} (A : Set α) (P Q : α → Prop) (h : ∃ x ∈ A, P x ∧ Q x) : ∃ x ∈ A, P x := by
-  Hint (strict := true) "仮定から、ある元とその所属、さらに二つの性質を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨x, hxA, hp, hq⟩`"
+  Hint "仮定から、ある元とその所属、さらに二つの性質を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨x, hxA, hp, hq⟩`"
   rcases h with ⟨x, hxA, hp, hq⟩
-  Hint (strict := true) "P を満たす候補には、すでに P と Q の両方を満たした同じ元を選べます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{x}, ?_⟩`"
+  Hint "P を満たす候補には、すでに P と Q の両方を満たした同じ元を選べます。"
+  Hint (hidden := true) "入力例　`refine ⟨{x}, ?_⟩`"
   refine ⟨x, ?_⟩
-  Hint (strict := true) "必要な情報は A への所属と P の証明です。Q の証明は使わずに済みます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{hxA}, {hp}⟩`"
+  Hint "必要な情報は A への所属と P の証明です。Q の証明は使わずに済みます。"
+  Hint (hidden := true) "入力例　`exact ⟨{hxA}, {hp}⟩`"
   exact ⟨hxA, hp⟩
 
 Conclusion "

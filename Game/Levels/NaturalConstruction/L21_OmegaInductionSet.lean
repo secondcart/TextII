@@ -12,14 +12,14 @@ Introduction "
 
 /-- 最小性から集合の形の数学的帰納法。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (A : Set U) (hI : TextII.IsInductiveSet z s I) (hSub : A ⊆ TextII.omegaOf z s I) (hA : TextII.IsInductiveSet z s A) : A = TextII.omegaOf z s I := by
-  Hint (strict := true) "互いに部分集合であることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.Subset.antisymm`"
+  Hint "互いに部分集合であることを示します。"
+  Hint (hidden := true) "入力例　`apply Set.Subset.antisymm`"
   apply Set.Subset.antisymm
-  Hint (strict := true) "{A} が ω の部分集合であることは仮定です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hSub}`"
+  Hint "{A} が ω の部分集合であることは仮定です。"
+  Hint (hidden := true) "入力例　`exact {hSub}`"
   exact hSub
-  Hint (strict := true) "逆方向は ω の最小性から従います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.omegaSubsetAny {z} {s} {I} {A} {hI} {hA}`"
+  Hint "逆方向は ω の最小性から従います。"
+  Hint (hidden := true) "入力例　`exact TextII.omegaSubsetAny {z} {s} {I} {A} {hI} {hA}`"
   exact TextII.omegaSubsetAny z s I A hI hA
 
 NewTheorem TextII.omegaIndependent

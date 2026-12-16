@@ -12,11 +12,11 @@ Introduction "
 
 /-- Zornの補題による極大イデアルの存在。 -/
 Statement {R : Type*} [CommRing R] [Nontrivial R] : ∃ M : Set R, Maximal TextII.ProperIdeal M := by
-  Hint (strict := true) "真のイデアル全体に Zorn の補題を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply zorn_le₀ (TextII.properIdeals : Set (Set {R}))`"
+  Hint "真のイデアル全体に Zorn の補題を適用します。"
+  Hint (hidden := true) "入力例　`apply zorn_le₀ (TextII.properIdeals : Set (Set {R}))`"
   apply zorn_le₀ (TextII.properIdeals : Set (Set R))
-  Hint (strict := true) "全ての鎖について上界の存在を証明済みです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.idealChainBound`"
+  Hint "全ての鎖について上界の存在を証明済みです。"
+  Hint (hidden := true) "入力例　`exact TextII.idealChainBound`"
   exact TextII.idealChainBound
 
 NewTheorem TextII.idealChainBound TextII.maximalProperIdeal

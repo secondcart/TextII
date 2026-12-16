@@ -14,14 +14,14 @@ Introduction "
 
 /-- 濃度の比較：反射性。 -/
 Statement (α : Type*) : TextII.SizeLE α α := by
-  Hint (strict := true) "恒等写像を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.sizeLEOfInj (id : {α} → {α})`"
+  Hint "恒等写像を選びます。"
+  Hint (hidden := true) "入力例　`apply TextII.sizeLEOfInj (id : {α} → {α})`"
   apply TextII.sizeLEOfInj (id : α → α)
-  Hint (strict := true) "恒等写像の値の等号を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b h`"
+  Hint "恒等写像の値の等号を仮定します。"
+  Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
-  Hint (strict := true) "値の等号は入力の等号そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "値の等号は入力の等号そのものです。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 NewTheorem TextII.intervalSameSize

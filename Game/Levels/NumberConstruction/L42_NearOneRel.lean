@@ -14,29 +14,29 @@ Introduction "
 
 /-- 定数列1と近似列は同値。 -/
 Statement : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
-  Hint (strict := true) "任意の正の誤差を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro ε hε`"
+  Hint "任意の正の誤差を取ります。"
+  Hint (hidden := true) "入力例　`intro ε hε`"
   intro ε hε
   Hint (strict := true) "逆数の評価を使います。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.recipSmall {ε} {hε} with ⟨N, hN⟩`"
   rcases TextII.recipSmall ε hε with ⟨N, hN⟩
-  Hint (strict := true) "同じ添字を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{N}, ?_⟩`"
+  Hint "同じ添字を取ります。"
+  Hint (hidden := true) "入力例　`refine ⟨{N}, ?_⟩`"
   refine ⟨N, ?_⟩
-  Hint (strict := true) "含意の前提を仮定に移し、結論を目標に残します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n hn`"
+  Hint "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
-  Hint (strict := true) "差を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change |1 - (1 + TextII.recip {n})| < {ε}`"
+  Hint "差を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change |1 - (1 + TextII.recip {n})| < {ε}`"
   change |1 - (1 + TextII.recip n)| < ε
   Hint (strict := true) "差は逆数の符号反転です。途中で使う `1 - (1 + TextII.recip {n}) = -TextII.recip {n}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he : 1 - (1 + TextII.recip {n}) = -TextII.recip {n} := by ring`"
   have he : 1 - (1 + TextII.recip n) = -TextII.recip n := by ring
-  Hint (strict := true) "絶対値では符号が消えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{he}, abs_neg]`"
+  Hint "絶対値では符号が消えます。"
+  Hint (hidden := true) "入力例　`rw [{he}, abs_neg]`"
   rw [he, abs_neg]
-  Hint (strict := true) "目標は `|TextII.recip {n}| < {ε}` です。逆数の評価を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hN} {n} {hn}`"
+  Hint "目標は `|TextII.recip {n}| < {ε}` です。逆数の評価を適用します。"
+  Hint (hidden := true) "入力例　`exact {hN} {n} {hn}`"
   exact hN n hn
 
 NewDefinition TextII.constSeq TextII.nearOneSeq

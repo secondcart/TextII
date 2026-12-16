@@ -14,14 +14,14 @@ Introduction "
 
 /-- ω は0を含む。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) : z ∈ TextII.omegaOf z s I := by
-  Hint (strict := true) "全候補への所属を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.memOmega {z} {s} {I} {z}).mpr`"
+  Hint "全候補への所属を示します。"
+  Hint (hidden := true) "入力例　`apply (TextII.memOmega {z} {s} {I} {z}).mpr`"
   apply (TextII.memOmega z s I z).mpr
-  Hint (strict := true) "任意の帰納的部分集合を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro J hJI hJ`"
+  Hint "任意の帰納的部分集合を取ります。"
+  Hint (hidden := true) "入力例　`intro J hJI hJ`"
   intro J hJI hJ
-  Hint (strict := true) "すべての帰納的集合は0を含みます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hJ}.1`"
+  Hint "すべての帰納的集合は0を含みます。"
+  Hint (hidden := true) "入力例　`exact {hJ}.1`"
   exact hJ.1
 
 NewTheorem TextII.memOmega

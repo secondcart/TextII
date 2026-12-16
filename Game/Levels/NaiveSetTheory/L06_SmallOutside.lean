@@ -14,11 +14,11 @@ Introduction "
 
 /-- 具体例：4は出発点の集合に属さない。 -/
 Statement : (4 : ℤ) ∉ TextII.nonnegativeSmallInts := by
-  Hint (strict := true) "非負であっても元の集合に属する必要があります。"
-  Hint (hidden := true) (strict := true) "入力例　`change ¬ ((-3 ≤ (4 : ℤ) ∧ 4 ≤ 3) ∧ 0 ≤ 4)`"
+  Hint "非負であっても元の集合に属する必要があります。"
+  Hint (hidden := true) "入力例　`change ¬ ((-3 ≤ (4 : ℤ) ∧ 4 ≤ 3) ∧ 0 ≤ 4)`"
   change ¬ ((-3 ≤ (4 : ℤ) ∧ 4 ≤ 3) ∧ 0 ≤ 4)
-  Hint (strict := true) "4 ≤ 3 が偽であることを確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "4 ≤ 3 が偽であることを確認します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 Conclusion "

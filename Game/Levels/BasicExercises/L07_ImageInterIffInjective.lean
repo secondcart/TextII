@@ -14,17 +14,17 @@ Introduction "
 
 /-- 像の共通部分と単射性の必要十分条件。 -/
 Statement {α β : Type*} (f : α → β) : (∀ S T : Set α, f '' (S ∩ T) = f '' S ∩ f '' T) ↔ Function.Injective f := by
-  Hint (strict := true) "二方向の含意に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二方向の含意に分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "集合の等式から単射性を得る補助定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.injOfImageInter {f}`"
+  Hint "集合の等式から単射性を得る補助定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.injOfImageInter {f}`"
   exact TextII.injOfImageInter f
-  Hint (strict := true) "単射性と任意の二集合を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hf S T`"
+  Hint "単射性と任意の二集合を取ります。"
+  Hint (hidden := true) "入力例　`intro hf S T`"
   intro hf S T
-  Hint (strict := true) "単射性から等号を得る補助定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.reviewImageInterOfInj {f} {hf} {S} {T}`"
+  Hint "単射性から等号を得る補助定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.reviewImageInterOfInj {f} {hf} {S} {T}`"
   exact TextII.reviewImageInterOfInj f hf S T
 
 NewTheorem TextII.injOfImageInter

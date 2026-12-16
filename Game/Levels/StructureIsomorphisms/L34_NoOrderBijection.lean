@@ -14,14 +14,14 @@ Introduction "
 
 /-- 自然数と整数は通常の順序について同型でない。 -/
 Statement : ¬ ∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f := by
-  Hint (strict := true) "順序を保つ全単射があると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "順序を保つ全単射があると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "全単射と順序保存を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨f, hf, hm⟩`"
+  Hint "全単射と順序保存を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨f, hf, hm⟩`"
   rcases h with ⟨f, hf, hm⟩
-  Hint (strict := true) "全射性だけで既に矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.noMonotoneSurj {f} {hm} {hf}.2`"
+  Hint "全射性だけで既に矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.noMonotoneSurj {f} {hm} {hf}.2`"
   exact TextII.noMonotoneSurj f hm hf.2
 
 NewTheorem TextII.noMonotoneSurj

@@ -11,11 +11,11 @@ Introduction "
 
 /-- 命題変数PとQ。 -/
 Statement (P Q : Prop) : (P ∧ Q) → P := by
-  Hint (strict := true) "「P かつ Q」が成り立つときの話なので、二つの情報をまとめて受け取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "「P かつ Q」が成り立つときの話なので、二つの情報をまとめて受け取ります。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "結論は P です。連言の左側だけを取り出せば十分です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}.1`"
+  Hint "結論は P です。連言の左側だけを取り出せば十分です。"
+  Hint (hidden := true) "入力例　`exact {h}.1`"
   exact h.1
 
 Conclusion "

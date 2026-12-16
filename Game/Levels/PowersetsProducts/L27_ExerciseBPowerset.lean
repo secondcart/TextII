@@ -12,8 +12,8 @@ B の元は 4 と 5 です。今度は順序対ではなく、B の全ての部�
 
 /-- B の冪集合を列挙する。 -/
 Statement : TextII.exerciseB.powerset = ({∅, {4}, {5}, {4, 5}} : Finset (Finset ℕ)) := by
-  Hint (strict := true) "四つの部分集合からなる有限集合との等号を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "四つの部分集合からなる有限集合との等号を確認します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 Conclusion "

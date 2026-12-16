@@ -15,20 +15,20 @@ Introduction "
 
 /-- 実数から無限0–1列への単射。 -/
 Statement : Function.Injective TextII.psi := by
-  Hint (strict := true) "二つの列が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x y h`"
+  Hint "二つの列が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro x y h`"
   intro x y h
   Hint (strict := true) "実数の大小について三通りに分けます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases lt_trichotomy {x} {y} with hlt | heq | hgt`"
   rcases lt_trichotomy x y with hlt | heq | hgt
-  Hint (strict := true) "小さい場合は直前の定理に矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact False.elim (TextII.psiNeOfLt {hlt} {h})`"
+  Hint "小さい場合は直前の定理に矛盾します。"
+  Hint (hidden := true) "入力例　`exact False.elim (TextII.psiNeOfLt {hlt} {h})`"
   exact False.elim (TextII.psiNeOfLt hlt h)
-  Hint (strict := true) "等しい場合は結論そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {heq}`"
+  Hint "等しい場合は結論そのものです。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
-  Hint (strict := true) "逆の大小関係でも矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact False.elim (TextII.psiNeOfLt {hgt} {h}.symm)`"
+  Hint "逆の大小関係でも矛盾します。"
+  Hint (hidden := true) "入力例　`exact False.elim (TextII.psiNeOfLt {hgt} {h}.symm)`"
   exact False.elim (TextII.psiNeOfLt hgt h.symm)
 
 NewTheorem TextII.psiNeOfLt lt_trichotomy

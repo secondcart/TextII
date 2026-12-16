@@ -17,8 +17,8 @@ Statement {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.P
   Hint (strict := true) "{a} が属するイデアル J を取ります。"
   Hint (hidden := true) (strict := true) "入力例　`rcases Set.mem_sUnion.mp {ha} with ⟨J, hJ, haJ⟩`"
   rcases Set.mem_sUnion.mp ha with ⟨J, hJ, haJ⟩
-  Hint (strict := true) "{J} の乗法の閉性によって積も合併に属します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{J}, {hJ}, ({hP} {J} {hJ}).2.2.1 {r} {a} {haJ}⟩`"
+  Hint "{J} の乗法の閉性によって積も合併に属します。"
+  Hint (hidden := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{J}, {hJ}, ({hP} {J} {hJ}).2.2.1 {r} {a} {haJ}⟩`"
   exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).2.2.1 r a haJ⟩
 
 NewTheorem TextII.idealUnionAdd

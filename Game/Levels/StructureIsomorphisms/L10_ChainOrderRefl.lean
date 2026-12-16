@@ -14,14 +14,14 @@ Introduction "
 
 /-- 二元の鎖の反射性。 -/
 Statement : TextII.RelRefl TextII.chainOrder := by
-  Hint (strict := true) "任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "等号の場合を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "等号の場合を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "反射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "反射性です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.chainOrder

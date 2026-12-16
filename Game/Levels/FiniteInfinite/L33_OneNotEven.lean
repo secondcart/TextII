@@ -12,17 +12,17 @@ Introduction "
 
 /-- 1 は正の偶数に属さない。 -/
 Statement : TextII.posOne ∉ TextII.positiveEvens := by
-  Hint (strict := true) "1 が正の偶数だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "1 が正の偶数だと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "二倍する前の元と等式を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨n, hn⟩`"
+  Hint "二倍する前の元と等式を得ます。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨n, hn⟩`"
   rcases h with ⟨n, hn⟩
-  Hint (strict := true) "値を展開します。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 1 = 2 * {n}.val at {hn}`"
+  Hint "値を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 1 = 2 * {n}.val at {hn}`"
   change 1 = 2 * n.val at hn
-  Hint (strict := true) "自然数の二倍が1になることはありません。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "自然数の二倍が1になることはありません。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewDefinition TextII.posOne

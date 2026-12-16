@@ -10,8 +10,8 @@ C は数1と一点集合(1)を元に持ちます。Lean では元の型を統一
 
 /-- 混合集合：数の符号の所属。 -/
 Statement : TextII.Obj.num 1 ∈ TextII.mixedC := by
-  Hint (strict := true) "mixedC の定義を見て、数 1 を表す対象そのものが列挙されているか確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.mixedC]`"
+  Hint "mixedC の定義を見て、数 1 を表す対象そのものが列挙されているか確かめます。"
+  Hint (hidden := true) "入力例　`simp [TextII.mixedC]`"
   simp [TextII.mixedC]
 
 NewDefinition TextII.Obj TextII.mixedC

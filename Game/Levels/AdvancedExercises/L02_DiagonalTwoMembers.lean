@@ -14,8 +14,8 @@ false は0、true は1に対応します。
 
 /-- 対角二点の所属。 -/
 Statement : (false,false) ∈ TextII.diagonalTwo ∧ (true,true) ∈ TextII.diagonalTwo := by
-  Hint (strict := true) "対角集合の定義を展開して所属条件を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.diagonalTwo]`"
+  Hint "対角集合の定義を展開して所属条件を確認します。"
+  Hint (hidden := true) "入力例　`simp [TextII.diagonalTwo]`"
   simp [TextII.diagonalTwo]
 
 NewDefinition TextII.diagonalTwo

@@ -10,14 +10,14 @@ Unit は一元型、Bool は二元型です。oneToTwo は false を返し、two
 
 /-- 片側逆写像の反例：左の合成。 -/
 Statement : TextII.twoToOne ∘ TextII.oneToTwo = id := by
-  Hint (strict := true) "Unit の任意の入力 x に対する等号を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext x`"
+  Hint "Unit の任意の入力 x に対する等号を証明します。"
+  Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint (strict := true) "Unit の唯一の元 () の場合だけを考えます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {x}`"
+  Hint "Unit の唯一の元 () の場合だけを考えます。"
+  Hint (hidden := true) "入力例　`cases {x}`"
   cases x
-  Hint (strict := true) "両辺の値が () であることは定義から成立します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "両辺の値が () であることは定義から成立します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.oneToTwo TextII.twoToOne

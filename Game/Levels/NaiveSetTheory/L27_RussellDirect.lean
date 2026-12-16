@@ -23,8 +23,8 @@ Statement {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E 
   Hint (strict := true) "同値の逆方向で自己所属が得られます。途中で使う `{E} {R} {R}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : {E} {R} {R} := {hi}.mpr {hn}`"
   have hp : E R R := hi.mpr hn
-  Hint (strict := true) "自己所属とその否定の矛盾で証明を終えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hn} {hp}`"
+  Hint "自己所属とその否定の矛盾で証明を終えます。"
+  Hint (hidden := true) "入力例　`exact {hn} {hp}`"
   exact hn hp
 
 NewTheorem TextII.noUniversalGivenBounded TextII.unrestrictedImpossible TextII.unrestrictedGivesUniversal TextII.boundedRussellNoSelf TextII.boundedRussellMem TextII.restrictSetSubset TextII.russellDirect

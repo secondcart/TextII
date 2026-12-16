@@ -14,11 +14,11 @@ Introduction "
 
 /-- 偶数から整数への逆写像も加法を保つ。 -/
 Statement : TextII.PreservesAdd TextII.evenEquiv.symm := by
-  Hint (strict := true) "一般の逆写像の定理を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.inversePreservesAdd`"
+  Hint "一般の逆写像の定理を適用します。"
+  Hint (hidden := true) "入力例　`apply TextII.inversePreservesAdd`"
   apply TextII.inversePreservesAdd
-  Hint (strict := true) "証明済みの加法保存を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.evenDoubleAdd`"
+  Hint "証明済みの加法保存を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.evenDoubleAdd`"
   exact TextII.evenDoubleAdd
 
 NewDefinition TextII.evenEquiv

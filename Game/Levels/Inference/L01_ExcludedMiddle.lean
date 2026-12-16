@@ -14,17 +14,17 @@ Statement (P : Prop) : P ∨ ¬ P := by
   Hint (strict := true) "どんな命題 P に対しても、真の場合と偽の場合のどちらかを考えるのが排中律です。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hp : {P}`"
   by_cases hp : P
-  Hint (strict := true) "真の枝では左の P を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "真の枝では左の P を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "場合分けで得た肯定の証明を使いましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "場合分けで得た肯定の証明を使いましょう。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
-  Hint (strict := true) "偽の枝では右の「P でない」を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "偽の枝では右の「P でない」を選びます。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "ここで得た仮定は P の否定です。結論の右側に一致します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "ここで得た仮定は P の否定です。結論の右側に一致します。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
 
 NewTactic «classical»

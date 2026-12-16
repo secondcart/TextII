@@ -15,8 +15,8 @@ Introduction "
 
 /-- 尾部の第n成分。 -/
 Statement (s : TextII.BitSeq) (n : ℕ) : TextII.tailSeq s n = s (n + 1) := by
-  Hint (strict := true) "先頭を一つ除いた列の定義そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "先頭を一つ除いた列の定義そのものです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.tailSeq

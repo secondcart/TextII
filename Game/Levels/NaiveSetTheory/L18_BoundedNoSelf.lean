@@ -14,14 +14,14 @@ A の元のうち自分自身に属さないものを集めて R とします。
 
 /-- 限定されたRussellの対象も自己所属しない。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R R := by
-  Hint (strict := true) "{R} が自分自身に属すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hRR`"
+  Hint "{R} が自分自身に属すると仮定します。"
+  Hint (hidden := true) "入力例　`intro hRR`"
   intro hRR
   Hint (strict := true) "{R} 自身への所属条件を順方向に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {R} {A} ∧ ¬ {E} {R} {R} := ({hR} {R}).mp {hRR}`"
   have h : E R A ∧ ¬ E R R := (hR R).mp hRR
-  Hint (strict := true) "連言の第二成分が仮定と矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}.2 {hRR}`"
+  Hint "連言の第二成分が仮定と矛盾します。"
+  Hint (hidden := true) "入力例　`exact {h}.2 {hRR}`"
   exact h.2 hRR
 
 Conclusion "

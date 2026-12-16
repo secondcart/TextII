@@ -14,8 +14,8 @@ Introduction "
 
 /-- 分母の非零条件。 -/
 Statement (p : TextII.RatPair) : p.2.val ≠ 0 := by
-  Hint (strict := true) "部分型に含まれる証明を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {p}.2.property`"
+  Hint "部分型に含まれる証明を取り出します。"
+  Hint (hidden := true) "入力例　`exact {p}.2.property`"
   exact p.2.property
 
 NewDefinition TextII.RatPair

@@ -14,14 +14,14 @@ Introduction "
 
 /-- 自然数から有理数への単射。 -/
 Statement : Function.Injective (fun n : ℕ => (n : ℚ)) := by
-  Hint (strict := true) "有理数として等しい二つの自然数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b h`"
+  Hint "有理数として等しい二つの自然数を取ります。"
+  Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
-  Hint (strict := true) "写像を適用した等号を、有理数への型変換が等しいという形に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`change ({a} : ℚ) = ({b} : ℚ) at {h}`"
+  Hint "写像を適用した等号を、有理数への型変換が等しいという形に直します。"
+  Hint (hidden := true) "入力例　`change ({a} : ℚ) = ({b} : ℚ) at {h}`"
   change (a : ℚ) = (b : ℚ) at h
-  Hint (strict := true) "有理数への型変換を取り除き、自然数の等号を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact_mod_cast {h}`"
+  Hint "有理数への型変換を取り除き、自然数の等号を示します。"
+  Hint (hidden := true) "入力例　`exact_mod_cast {h}`"
   exact_mod_cast h
 
 NewTheorem TextII.rationalsCountable

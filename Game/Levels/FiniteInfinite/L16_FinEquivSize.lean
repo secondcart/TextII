@@ -10,17 +10,17 @@ Introduction "
 
 /-- 要素数の一意性。 -/
 Statement (m : ℕ) : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n := by
-  Hint (strict := true) "帰納する変数 {m} をゴールに戻し、「すべての自然数について」という形にします。"
-  Hint (hidden := true) (strict := true) "入力例　`revert {m}`"
+  Hint "帰納する変数 {m} をゴールに戻し、「すべての自然数について」という形にします。"
+  Hint (hidden := true) "入力例　`revert {m}`"
   revert m
-  Hint (strict := true) "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.natInduction`"
+  Hint "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
+  Hint (hidden := true) "入力例　`apply TextII.natInduction`"
   apply TextII.natInduction
-  Hint (strict := true) "最初は添字が 0 の場合です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.finSizeZero`"
+  Hint "最初は添字が 0 の場合です。"
+  Hint (hidden := true) "入力例　`exact TextII.finSizeZero`"
   exact TextII.finSizeZero
-  Hint (strict := true) "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.finSizeStep`"
+  Hint "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
+  Hint (hidden := true) "入力例　`exact TextII.finSizeStep`"
   exact TextII.finSizeStep
 
 NewTheorem TextII.finSizeStep TextII.natInduction

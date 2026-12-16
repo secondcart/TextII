@@ -10,11 +10,11 @@ R : α → β → Prop は二つの対象を順に受け取って命題を返し
 
 /-- 命題関数としての二項関係。 -/
 Statement : TextII.lessRel 2 5 := by
-  Hint (strict := true) "定義や等式を使って、目標を `2 < 5` の形に整えましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.lessRel`"
+  Hint "定義や等式を使って、目標を `2 < 5` の形に整えましょう。"
+  Hint (hidden := true) "入力例　`unfold TextII.lessRel`"
   unfold TextII.lessRel
-  Hint (strict := true) "2 < 5 を数値計算で証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "2 < 5 を数値計算で証明します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.lessRel

@@ -10,11 +10,11 @@ Introduction "
 
 /-- 含意の結論そのものは偽。 -/
 Statement : ¬ Even (3 : ℤ) := by
-  Hint (strict := true) "整数が偶数であることを、2 で割った余りが 0 であることに直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Int.even_iff]`"
+  Hint "整数が偶数であることを、2 で割った余りが 0 であることに直します。"
+  Hint (hidden := true) "入力例　`rw [Int.even_iff]`"
   rw [Int.even_iff]
-  Hint (strict := true) "3 を 2 で割った余りは 1 です。0 と異なることを確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "3 を 2 で割った余りは 1 です。0 と異なることを確かめます。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem Int.even_iff

@@ -10,8 +10,8 @@ Introduction "
 
 /-- 有限型間の写像の個数。 -/
 Statement (m n : ℕ) : Fintype.card (Fin m → Fin n) = n ^ m := by
-  Hint (strict := true) "写像の数の公式と有限型の要素数の公式を用いて簡約します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [Fintype.card_fun, Fintype.card_fin]`"
+  Hint "写像の数の公式と有限型の要素数の公式を用いて簡約します。"
+  Hint (hidden := true) "入力例　`simp only [Fintype.card_fun, Fintype.card_fin]`"
   simp only [Fintype.card_fun, Fintype.card_fin]
 
 NewTheorem Fintype.card_fun

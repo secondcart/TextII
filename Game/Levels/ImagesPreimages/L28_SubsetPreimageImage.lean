@@ -14,11 +14,11 @@ Introduction "
 
 /-- 像の逆像への包含。 -/
 Statement {α β : Type*} (f : α → β) (S : Set α) : S ⊆ f ⁻¹' (f '' S) := by
-  Hint (strict := true) "{S} の任意の元 x を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "{S} の任意の元 x を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "第2問の像への所属の定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.imageIntro {f} {S} {x} {hx}`"
+  Hint "第2問の像への所属の定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.imageIntro {f} {S} {x} {hx}`"
   exact TextII.imageIntro f S x hx
 
 NewTheorem TextII.imageIntro

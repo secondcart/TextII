@@ -13,17 +13,17 @@ Introduction "
 
 /-- 数学的帰納法で全成分の一致を得る。 -/
 Statement (n : ℕ) : ∀ a b : TextII.BitSeq, TextII.ternary a = TextII.ternary b → a n = b n := by
-  Hint (strict := true) "帰納する変数 {n} をゴールに戻し、「すべての自然数について」という形にします。"
-  Hint (hidden := true) (strict := true) "入力例　`revert {n}`"
+  Hint "帰納する変数 {n} をゴールに戻し、「すべての自然数について」という形にします。"
+  Hint (hidden := true) "入力例　`revert {n}`"
   revert n
-  Hint (strict := true) "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.natInduction`"
+  Hint "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
+  Hint (hidden := true) "入力例　`apply TextII.natInduction`"
   apply TextII.natInduction
-  Hint (strict := true) "最初は添字が 0 の場合です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.headEq`"
+  Hint "最初は添字が 0 の場合です。"
+  Hint (hidden := true) "入力例　`exact TextII.headEq`"
   exact TextII.headEq
-  Hint (strict := true) "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.digitEqStep`"
+  Hint "任意の k で、k の場合から k + 1 の場合を導く補題を渡します。"
+  Hint (hidden := true) "入力例　`exact TextII.digitEqStep`"
   exact TextII.digitEqStep
 
 NewTheorem TextII.digitEqStep

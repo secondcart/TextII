@@ -10,8 +10,8 @@ Introduction "
 
 /-- 二乗してから足す。 -/
 Statement (x : ℝ) : (TextII.addOne ∘ TextII.squareMap) x = x ^ 2 + 1 := by
-  Hint (strict := true) "最初の出力は x² です。その出力に 1 を足す順番を、合成の定義と照らしてください。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "最初の出力は x² です。その出力に 1 を足す順番を、合成の定義と照らしてください。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

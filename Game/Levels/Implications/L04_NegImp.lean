@@ -10,14 +10,14 @@ Introduction "
 
 /-- 含意の否定を導く。 -/
 Statement (P Q : Prop) : ¬ (P → Q) ↔ (P ∧ ¬ Q) := by
-  Hint (strict := true) "否定の中の含意を、「P が偽または Q が真」という選言に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.impAsOr {P} {Q}]`"
+  Hint "否定の中の含意を、「P が偽または Q が真」という選言に直します。"
+  Hint (hidden := true) "入力例　`rw [TextII.impAsOr {P} {Q}]`"
   rw [TextII.impAsOr P Q]
-  Hint (strict := true) "選言の否定を、両方の否定が成り立つという連言にします。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.deMorganOr (¬ {P}) {Q}]`"
+  Hint "選言の否定を、両方の否定が成り立つという連言にします。"
+  Hint (hidden := true) "入力例　`rw [TextII.deMorganOr (¬ {P}) {Q}]`"
   rw [TextII.deMorganOr (¬ P) Q]
-  Hint (strict := true) "P の前には否定が二つ重なっています。古典論理の二重否定除去を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Classical.not_not]`"
+  Hint "P の前には否定が二つ重なっています。古典論理の二重否定除去を使います。"
+  Hint (hidden := true) "入力例　`rw [Classical.not_not]`"
   rw [Classical.not_not]
 
 NewTheorem TextII.impAsOr Classical.not_not

@@ -16,14 +16,19 @@ Introduction "
 
 /-- 冪集合への全射は存在しない。 -/
 Statement {α : Type*} (f : α → Set α) : ¬ Function.Surjective f := by
-  Hint (strict := true) "全射であると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
+  Hint "全射であると仮定します。"
+  Hint (hidden := true) "入力例　`intro hf`"
   intro hf
+  Branch
+    have hpre := hf (TextII.cantorDiagonal f)
+    Hint "{hpre} は対角集合に原像があるという主張です。原像を一つ取り出し、その像が対角集合に等しいことを使いましょう。"
+    Hint (hidden := true) "入力例　`rcases {hpre} with ⟨d, hd⟩`"
+    rcases hpre with ⟨d, hd⟩
   Hint (strict := true) "全射なら対角集合にも原像 d が存在するはずです。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hf} (TextII.cantorDiagonal {f}) with ⟨d, hd⟩`"
   rcases hf (TextII.cantorDiagonal f) with ⟨d, hd⟩
-  Hint (strict := true) "対角集合は {f} {d} と一致しないため矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorDiagonalNe {f} {d} {hd}.symm`"
+  Hint "対角集合は {f} {d} と一致しないため矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorDiagonalNe {f} {d} {hd}.symm`"
   exact TextII.cantorDiagonalNe f d hd.symm
 
 Conclusion "

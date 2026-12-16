@@ -11,11 +11,11 @@ Introduction "
 
 /-- 演習：平方が9/4になる有理数が存在する。 -/
 Statement : ∃ x : ℚ, x ^ 2 = 9 / 4 := by
-  Hint (strict := true) "分子と分母がどちらも平方数です。二乗して 9/4 になる有理数を一つ選びましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨(3 / 2 : ℚ), ?_⟩`"
+  Hint "分子と分母がどちらも平方数です。二乗して 9/4 になる有理数を一つ選びましょう。"
+  Hint (hidden := true) "入力例　`refine ⟨(3 / 2 : ℚ), ?_⟩`"
   refine ⟨(3 / 2 : ℚ), ?_⟩
-  Hint (strict := true) "選んだ分数の分子と分母をそれぞれ二乗し、9/4 になることを確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "選んだ分数の分子と分母をそれぞれ二乗し、9/4 になることを確かめます。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTactic refine

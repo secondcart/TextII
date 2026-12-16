@@ -14,14 +14,14 @@ Introduction "
 
 /-- 符号反転は全単射。 -/
 Statement : Function.Bijective TextII.negEquiv := by
-  Hint (strict := true) "単射性と全射性を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "単射性と全射性を取り出します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `Function.Injective ⇑TextII.negEquiv` です。単射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.negEquiv.injective`"
+  Hint "目標は `Function.Injective ⇑TextII.negEquiv` です。単射性です。"
+  Hint (hidden := true) "入力例　`exact TextII.negEquiv.injective`"
   exact TextII.negEquiv.injective
-  Hint (strict := true) "目標は `Function.Surjective ⇑TextII.negEquiv` です。全射性です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.negEquiv.surjective`"
+  Hint "目標は `Function.Surjective ⇑TextII.negEquiv` です。全射性です。"
+  Hint (hidden := true) "入力例　`exact TextII.negEquiv.surjective`"
   exact TextII.negEquiv.surjective
 
 NewDefinition TextII.negEquiv

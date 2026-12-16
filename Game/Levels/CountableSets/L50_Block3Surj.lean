@@ -14,20 +14,20 @@ Introduction "
 
 /-- 三元集合との直積の全射。 -/
 Statement : Function.Surjective TextII.block3 := by
-  Hint (strict := true) "任意の番号を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro m`"
+  Hint "任意の番号を取ります。"
+  Hint (hidden := true) "入力例　`intro m`"
   intro m
   Hint (strict := true) "3で割った余りは3未満です。途中で使う `{m} % 3 < 3` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hm : {m} % 3 < 3 := by omega`"
   have hm : m % 3 < 3 := by omega
-  Hint (strict := true) "商と余りを証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨({m} / 3, ⟨{m} % 3, {hm}⟩), ?_⟩`"
+  Hint "商と余りを証人にします。"
+  Hint (hidden := true) "入力例　`refine ⟨({m} / 3, ⟨{m} % 3, {hm}⟩), ?_⟩`"
   refine ⟨(m / 3, ⟨m % 3, hm⟩), ?_⟩
-  Hint (strict := true) "番号の定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 3 * ({m} / 3) + {m} % 3 = {m}`"
+  Hint "番号の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 3 * ({m} / 3) + {m} % 3 = {m}`"
   change 3 * (m / 3) + m % 3 = m
-  Hint (strict := true) "除法の商と余りの関係を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "除法の商と余りの関係を利用します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.block3Inj

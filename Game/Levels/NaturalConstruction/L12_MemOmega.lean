@@ -14,26 +14,26 @@ Introduction "
 
 /-- 共通部分 ω への所属条件。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (x : U) : x ∈ TextII.omegaOf z s I ↔ ∀ J : Set U, J ⊆ I → TextII.IsInductiveSet z s J → x ∈ J := by
-  Hint (strict := true) "所属条件を両方向に証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "所属条件を両方向に証明します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "共通部分の元と帰納的部分集合 J を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hx J hJI hJ`"
+  Hint "共通部分の元と帰納的部分集合 J を取ります。"
+  Hint (hidden := true) "入力例　`intro hx J hJI hJ`"
   intro hx J hJI hJ
-  Hint (strict := true) "共通部分は各候補の部分集合です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_sInter.mp {hx} {J} ⟨{hJI}, {hJ}⟩`"
+  Hint "共通部分は各候補の部分集合です。"
+  Hint (hidden := true) "入力例　`exact Set.mem_sInter.mp {hx} {J} ⟨{hJI}, {hJ}⟩`"
   exact Set.mem_sInter.mp hx J ⟨hJI, hJ⟩
-  Hint (strict := true) "逆に全候補への所属を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hx`"
+  Hint "逆に全候補への所属を仮定します。"
+  Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint (strict := true) "集合族の共通部分への所属条件を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.mem_sInter.mpr`"
+  Hint "集合族の共通部分への所属条件を使います。"
+  Hint (hidden := true) "入力例　`apply Set.mem_sInter.mpr`"
   apply Set.mem_sInter.mpr
-  Hint (strict := true) "任意の候補 J を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro J hJ`"
+  Hint "任意の候補 J を取ります。"
+  Hint (hidden := true) "入力例　`intro J hJ`"
   intro J hJ
-  Hint (strict := true) "目標は `{x} ∈ {J}` です。候補の二条件を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx} {J} {hJ}.1 {hJ}.2`"
+  Hint "目標は `{x} ∈ {J}` です。候補の二条件を使います。"
+  Hint (hidden := true) "入力例　`exact {hx} {J} {hJ}.1 {hJ}.2`"
   exact hx J hJ.1 hJ.2
 
 NewDefinition TextII.omegaOf

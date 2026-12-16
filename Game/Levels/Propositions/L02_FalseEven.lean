@@ -11,14 +11,14 @@ Introduction "
 
 /-- 偽な命題：7は偶数ではない。 -/
 Statement : ¬ Even (7 : ℤ) := by
-  Hint (strict := true) "偶数だと仮定し、7 を同じ整数二つの和に書けるか考えます。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "偶数だと仮定し、7 を同じ整数二つの和に書けるか考えます。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "偶数という仮定から、半分に当たる整数と、二倍すれば 7 になるという等式を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
+  Hint "偶数という仮定から、半分に当たる整数と、二倍すれば 7 になるという等式を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint (strict := true) "二倍して 7 になる数は 3 と 4 の間にあります。整数の範囲では不可能です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "二倍して 7 になる数は 3 と 4 の間にあります。整数の範囲では不可能です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTactic intro rcases omega

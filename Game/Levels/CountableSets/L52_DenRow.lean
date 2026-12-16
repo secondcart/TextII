@@ -14,11 +14,11 @@ Introduction "
 
 /-- 分母固定の集合は可算。 -/
 Statement (q : TextII.PosNat) : (TextII.denominatorRow q).Countable := by
-  Hint (strict := true) "分母固定の集合を写像の像に展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.denominatorRow`"
+  Hint "分母固定の集合を写像の像に展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.denominatorRow`"
   unfold TextII.denominatorRow
-  Hint (strict := true) "整数の可算性と像の定理を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.countableRange (fun p : ℤ => (p : ℚ) / ({q}.val : ℚ))`"
+  Hint "整数の可算性と像の定理を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.countableRange (fun p : ℤ => (p : ℚ) / ({q}.val : ℚ))`"
   exact TextII.countableRange (fun p : ℤ => (p : ℚ) / (q.val : ℚ))
 
 NewDefinition TextII.denominatorRow

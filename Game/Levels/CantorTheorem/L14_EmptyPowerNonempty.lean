@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.CantorTheorem
 
 open Set
@@ -16,9 +17,11 @@ Introduction "
 
 /-- 空集合の冪集合は空ではない。 -/
 Statement : Nonempty (Set Empty) := by
-  Hint (strict := true) "空集合自身が冪集合の一つの元です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨(∅ : Set Empty)⟩`"
+  Hint "空集合自身が冪集合の一つの元です。"
+  Hint (hidden := true) "入力例　`exact ⟨(∅ : Set Empty)⟩`"
   exact ⟨(∅ : Set Empty)⟩
+
+NewDefinition Empty
 
 Conclusion "
 ### 証明を振り返る

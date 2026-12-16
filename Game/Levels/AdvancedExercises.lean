@@ -37,8 +37,10 @@ import Game.Levels.AdvancedExercises.L36_PlaneToLineInj
 import Game.Levels.AdvancedExercises.L37_PlaneLineSameSize
 
 World "AdvancedExercises"
-Title "第29回　発展演習"
+Title "第29回　発展演習：可算性と濃度"
 Introduction "
+第20回「非可算集合」を終えたら、この回に進めます。第28回「基本演習」は数の構成や同型も扱う別の復習コースです。先に第28回を解く必要はありません。
+
 直積として書けない集合、商から像への写像、有限部分集合の番号付けを調べます。最後は実数を有理数との比較で二値列に変換して、平面と直線の濃度を比べます。
 "
 Conclusion "

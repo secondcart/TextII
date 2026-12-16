@@ -12,8 +12,8 @@ Introduction "
 
 /-- 空集合の包含。 -/
 Statement : (∅ : Set TextII.Obj) ⊆ TextII.mixedA := by
-  Hint (strict := true) "空集合がどの集合にも含まれるという結果を、対象の集合 mixedA に使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.emptySubset TextII.mixedA`"
+  Hint "空集合がどの集合にも含まれるという結果を、対象の集合 mixedA に使えます。"
+  Hint (hidden := true) "入力例　`exact TextII.emptySubset TextII.mixedA`"
   exact TextII.emptySubset TextII.mixedA
 
 Conclusion "

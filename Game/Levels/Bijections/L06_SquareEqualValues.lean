@@ -12,11 +12,11 @@ Introduction "
 
 /-- 平方写像の二つの値。 -/
 Statement : TextII.squareMap 1 = TextII.squareMap (-1) := by
-  Hint (strict := true) "二つの平方写像の値を平方の式に展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.squareMap`"
+  Hint "二つの平方写像の値を平方の式に展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.squareMap`"
   unfold TextII.squareMap
-  Hint (strict := true) "1 と -1 の平方が等しいことを確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "1 と -1 の平方が等しいことを確認します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 Conclusion "

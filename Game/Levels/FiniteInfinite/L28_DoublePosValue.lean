@@ -10,8 +10,8 @@ TextII.PosNat は第4回で導入した正の自然数の型です。doublePos �
 
 /-- 正の自然数を二倍する。 -/
 Statement (n : TextII.PosNat) : (TextII.doublePos n).val = 2 * n.val := by
-  Hint (strict := true) "doublePos の値の定義を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "doublePos の値の定義を確認します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.doublePos

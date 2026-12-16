@@ -14,8 +14,8 @@ Introduction "
 
 /-- 有理数の列挙の存在。 -/
 Statement : ∃ e : ℕ → ℚ, Function.Surjective e := by
-  Hint (strict := true) "第19ワールドで証明した可算性と列挙の同値を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (TextII.countableIffEnumeration ℚ).mp TextII.rationalsCountable`"
+  Hint "第19ワールドで証明した可算性と列挙の同値を使います。"
+  Hint (hidden := true) "入力例　`exact (TextII.countableIffEnumeration ℚ).mp TextII.rationalsCountable`"
   exact (TextII.countableIffEnumeration ℚ).mp TextII.rationalsCountable
 
 NewTheorem TextII.lineToPlaneInj

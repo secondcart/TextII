@@ -15,20 +15,20 @@ Cauchy 列では、十分先の任意の二項の距離をいくらでも小さ�
 
 /-- 定数列はCauchy列。 -/
 Statement (a : ℚ) : TextII.RatCauchy (fun _ => a) := by
-  Hint (strict := true) "任意の正の有理数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro ε hε`"
+  Hint "任意の正の有理数を取ります。"
+  Hint (hidden := true) "入力例　`intro ε hε`"
   intro ε hε
-  Hint (strict := true) "添字0で十分です。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨0, ?_⟩`"
+  Hint "添字0で十分です。"
+  Hint (hidden := true) "入力例　`refine ⟨0, ?_⟩`"
   refine ⟨0, ?_⟩
-  Hint (strict := true) "十分先の二項を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro m n hm hn`"
+  Hint "十分先の二項を取ります。"
+  Hint (hidden := true) "入力例　`intro m n hm hn`"
   intro m n hm hn
-  Hint (strict := true) "同じ数の差と0の絶対値を簡約します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [sub_self, abs_zero]`"
+  Hint "同じ数の差と0の絶対値を簡約します。"
+  Hint (hidden := true) "入力例　`simp only [sub_self, abs_zero]`"
   simp only [sub_self, abs_zero]
-  Hint (strict := true) "正の誤差という仮定を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hε}`"
+  Hint "正の誤差という仮定を使います。"
+  Hint (hidden := true) "入力例　`exact {hε}`"
   exact hε
 
 NewDefinition TextII.RatCauchy

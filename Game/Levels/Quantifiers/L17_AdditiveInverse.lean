@@ -12,14 +12,14 @@ Introduction "
 
 /-- 任意の実数には和を0にする相手がある。 -/
 Statement : ∀ x : ℝ, ∃ y : ℝ, x + y = 0 := by
-  Hint (strict := true) "y は最初に与えられる x に応じて選べます。x を固定しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "y は最初に与えられる x に応じて選べます。x を固定しましょう。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "足して 0 になる相手は、符号を反転した数です。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨-{x}, ?_⟩`"
+  Hint "足して 0 になる相手は、符号を反転した数です。"
+  Hint (hidden := true) "入力例　`refine ⟨-{x}, ?_⟩`"
   refine ⟨-x, ?_⟩
-  Hint (strict := true) "選んだ数を x に足すと、二つの項は打ち消し合います。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "選んだ数を x に足すと、二つの項は打ち消し合います。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 Conclusion "

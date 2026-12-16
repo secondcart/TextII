@@ -14,8 +14,8 @@ Introduction "
 
 /-- 対角集合に交差する点はない。 -/
 Statement : (false,true) ∉ TextII.diagonalTwo := by
-  Hint (strict := true) "二点のどちらとも一致しないことを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.diagonalTwo]`"
+  Hint "二点のどちらとも一致しないことを示します。"
+  Hint (hidden := true) "入力例　`simp [TextII.diagonalTwo]`"
   simp [TextII.diagonalTwo]
 
 NewTheorem TextII.diagonalTwoMembers

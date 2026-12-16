@@ -14,8 +14,8 @@ Introduction "
 
 /-- 1だけ移動する写像の左逆。 -/
 Statement (n : ℤ) : (n + 1) - 1 = n := by
-  Hint (strict := true) "1を足した後で1を引くと元に戻ります。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "1を足した後で1を引くと元に戻ります。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 Conclusion "

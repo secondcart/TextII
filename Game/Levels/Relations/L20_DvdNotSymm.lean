@@ -12,11 +12,11 @@ Introduction "
 
 /-- 整数の整除関係：対称性の反例。 -/
 Statement : ¬ TextII.RelSymm TextII.dvdRel := by
-  Hint (strict := true) "整除関係が対称的だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "整除関係が対称的だと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "{h} を全称命題に展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelSymm at {h}`"
+  Hint "{h} を全称命題に展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelSymm at {h}`"
   unfold TextII.RelSymm at h
   Hint (strict := true) "途中で使う `TextII.dvdRel 1 2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h12 : TextII.dvdRel 1 2 := ⟨2, rfl⟩`"
@@ -24,11 +24,11 @@ Statement : ¬ TextII.RelSymm TextII.dvdRel := by
   Hint (strict := true) "{h} に具体的な整数 1,2 と {h12} を渡します。"
   Hint (hidden := true) (strict := true) "入力例　`have h21 : TextII.dvdRel 2 1 := {h} 1 2 {h12}`"
   have h21 : TextII.dvdRel 2 1 := h 1 2 h12
-  Hint (strict := true) "1 = 2*k を満たす整数 k を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h21} with ⟨k, hk⟩`"
+  Hint "1 = 2*k を満たす整数 k を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h21} with ⟨k, hk⟩`"
   rcases h21 with ⟨k, hk⟩
-  Hint (strict := true) "1 が 2 の整数倍になることはないので矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "1 が 2 の整数倍になることはないので矛盾です。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.dvdRelTrans

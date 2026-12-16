@@ -12,14 +12,14 @@ Introduction "
 
 /-- 終域を変えても非単射。 -/
 Statement : ¬ Function.Injective TextII.squareToNonneg := by
-  Hint (strict := true) "単射性を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
+  Hint "単射性を仮定します。"
+  Hint (hidden := true) "入力例　`intro hf`"
   intro hf
   Hint (strict := true) "前問の出力の等号から入力の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : (1 : ℝ) = -1 := {hf} TextII.nonnegCodomainEqual`"
   have hbad : (1 : ℝ) = -1 := hf TextII.nonnegCodomainEqual
-  Hint (strict := true) "1 = -1 は矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num at {hbad}`"
+  Hint "1 = -1 は矛盾です。"
+  Hint (hidden := true) "入力例　`norm_num at {hbad}`"
   norm_num at hbad
 
 NewTheorem TextII.nonnegCodomainEqual

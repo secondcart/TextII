@@ -12,17 +12,17 @@ Introduction "
 
 /-- 有限集合族から具体的に選ぶ。 -/
 Statement : TextII.IsChoiceFunction TextII.sampleChoiceFamily TextII.sampleChoiceValue := by
-  Hint (strict := true) "任意の添字を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro i`"
+  Hint "任意の添字を取ります。"
+  Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint (strict := true) "Bool の二つの値に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {i}`"
+  Hint "Bool の二つの値に分けます。"
+  Hint (hidden := true) "入力例　`cases {i}`"
   cases i
-  Hint (strict := true) "false の場合の所属を具体的に確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.sampleChoiceFamily, TextII.sampleChoiceValue]`"
+  Hint "false の場合の所属を具体的に確認します。"
+  Hint (hidden := true) "入力例　`simp [TextII.sampleChoiceFamily, TextII.sampleChoiceValue]`"
   simp [TextII.sampleChoiceFamily, TextII.sampleChoiceValue]
-  Hint (strict := true) "true の場合の所属も確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.sampleChoiceFamily, TextII.sampleChoiceValue]`"
+  Hint "true の場合の所属も確認します。"
+  Hint (hidden := true) "入力例　`simp [TextII.sampleChoiceFamily, TextII.sampleChoiceValue]`"
   simp [TextII.sampleChoiceFamily, TextII.sampleChoiceValue]
 
 NewDefinition TextII.sampleChoiceFamily TextII.sampleChoiceValue

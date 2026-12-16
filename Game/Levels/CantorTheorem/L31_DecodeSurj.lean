@@ -16,11 +16,11 @@ Introduction "
 
 /-- 復号写像は全射。 -/
 Statement {α : Type*} (i : Set α → α) (hi : Function.Injective i) : Function.Surjective (TextII.cantorDecode i) := by
-  Hint (strict := true) "任意の出力 S を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro S`"
+  Hint "任意の出力 S を取ります。"
+  Hint (hidden := true) "入力例　`intro S`"
   intro S
-  Hint (strict := true) "原像として符号 {i} {S} を選び、復元の定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{i} {S}, TextII.cantorDecodeEncode {i} {hi} {S}⟩`"
+  Hint "原像として符号 {i} {S} を選び、復元の定理を使います。"
+  Hint (hidden := true) "入力例　`exact ⟨{i} {S}, TextII.cantorDecodeEncode {i} {hi} {S}⟩`"
   exact ⟨i S, TextII.cantorDecodeEncode i hi S⟩
 
 NewTheorem TextII.cantorDecodeEncode

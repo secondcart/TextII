@@ -13,11 +13,11 @@ Introduction "
 
 /-- 尾部の級数の和。 -/
 Statement (s : TextII.BitSeq) : (∑' n : ℕ, TextII.bitTerm s (n + 1)) = (1 / 3 : ℝ) * TextII.ternary (TextII.tailSeq s) := by
-  Hint (strict := true) "尾部の級数が収束するので、和の等号を定数倍した各項の等号に帰着できます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.scaleTotal (TextII.termSummable (TextII.tailSeq {s}))`"
+  Hint "尾部の級数が収束するので、和の等号を定数倍した各項の等号に帰着できます。"
+  Hint (hidden := true) "入力例　`apply TextII.scaleTotal (TextII.termSummable (TextII.tailSeq {s}))`"
   apply TextII.scaleTotal (TextII.termSummable (TextII.tailSeq s))
-  Hint (strict := true) "添字をずらしたとき、同じ桁の寄与がちょうど 1/3 倍になることを使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.termShift {s}`"
+  Hint "添字をずらしたとき、同じ桁の寄与がちょうど 1/3 倍になることを使います。"
+  Hint (hidden := true) "入力例　`exact TextII.termShift {s}`"
   exact TextII.termShift s
 
 NewTheorem TextII.scaleTotal TextII.termShift

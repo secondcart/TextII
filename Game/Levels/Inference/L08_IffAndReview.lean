@@ -10,20 +10,20 @@ Introduction "
 
 /-- 同値と双方向の含意：証明項で組み立てる。 -/
 Statement (P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) := by
-  Hint (strict := true) "同値から二方向の含意を読み取る向きと、含意から同値を作る向きに分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値から二方向の含意を読み取る向きと、含意から同値を作る向きに分けます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "前半は P と Q が同値だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "前半は P と Q が同値だと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "同値から得られる順方向と逆方向を、この順で一つの連言にまとめます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{h}.mp, {h}.mpr⟩`"
+  Hint "同値から得られる順方向と逆方向を、この順で一つの連言にまとめます。"
+  Hint (hidden := true) "入力例　`exact ⟨{h}.mp, {h}.mpr⟩`"
   exact ⟨h.mp, h.mpr⟩
-  Hint (strict := true) "後半は二つの含意が組になっていると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "後半は二つの含意が組になっていると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "連言の第一成分は順方向、第二成分は逆方向です。この順に与えると同値ができます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{h}.1, {h}.2⟩`"
+  Hint "連言の第一成分は順方向、第二成分は逆方向です。この順に与えると同値ができます。"
+  Hint (hidden := true) "入力例　`exact ⟨{h}.1, {h}.2⟩`"
   exact ⟨h.1, h.2⟩
 
 Conclusion "

@@ -10,26 +10,26 @@ P を「2は奇数」、Q を「3は偶数」とします。P → Q、Q、¬ P �
 
 /-- 偽の仮定から何が言えるか。 -/
 Statement : (Odd (2 : ℤ) → Even (3 : ℤ)) ∧ ¬ Even (3 : ℤ) := by
-  Hint (strict := true) "含意全体が真であることと、その結論だけを見ると偽であることを分けて確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "含意全体が真であることと、その結論だけを見ると偽であることを分けて確かめます。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "含意を、前提の否定と結論の選言に言い換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.impAsOr]`"
+  Hint "含意を、前提の否定と結論の選言に言い換えます。"
+  Hint (hidden := true) "入力例　`rw [TextII.impAsOr]`"
   rw [TextII.impAsOr]
-  Hint (strict := true) "2 は奇数でないので、前提の否定を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "2 は奇数でないので、前提の否定を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "2 が奇数かどうかを、2 で割った余りが 1 かどうかで判定します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Int.odd_iff]`"
+  Hint "2 が奇数かどうかを、2 で割った余りが 1 かどうかで判定します。"
+  Hint (hidden := true) "入力例　`rw [Int.odd_iff]`"
   rw [Int.odd_iff]
-  Hint (strict := true) "実際の余りは 0 です。1 と異なることを確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "実際の余りは 0 です。1 と異なることを確認します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
-  Hint (strict := true) "後半は 3 の偶数性の否定です。余りが 0 になるかに直しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Int.even_iff]`"
+  Hint "後半は 3 の偶数性の否定です。余りが 0 になるかに直しましょう。"
+  Hint (hidden := true) "入力例　`rw [Int.even_iff]`"
   rw [Int.even_iff]
-  Hint (strict := true) "3 を 2 で割った余りは 1 なので、結論の偶数性は偽です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "3 を 2 で割った余りは 1 なので、結論の偶数性は偽です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem Int.odd_iff

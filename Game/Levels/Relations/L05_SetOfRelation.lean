@@ -12,8 +12,8 @@ setOfRelation R は R を満たす順序対すべてからなる集合です。
 
 /-- 命題関数から順序対の集合へ。 -/
 Statement {α β : Type*} (R : α → β → Prop) (a : α) (b : β) : (a, b) ∈ TextII.setOfRelation R ↔ R a b := by
-  Hint (strict := true) "左辺は定義上 {R} {a} {b} です。同値を証明できます。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "左辺は定義上 {R} {a} {b} です。同値を証明できます。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.setOfRelation

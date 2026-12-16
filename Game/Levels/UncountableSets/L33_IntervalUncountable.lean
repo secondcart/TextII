@@ -13,8 +13,8 @@ Introduction "
 
 /-- 閉区間 [0,1] は非可算。 -/
 Statement : ¬ (Set.Icc (0 : ℝ) 1).Countable := by
-  Hint (strict := true) "集合の可算性はその部分型の可算性なので、閉区間への単射を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.notCountableOfInj TextII.ternaryInterval TextII.intervalInj TextII.bitSeqNotCountable`"
+  Hint "集合の可算性はその部分型の可算性なので、閉区間への単射を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.notCountableOfInj TextII.ternaryInterval TextII.intervalInj TextII.bitSeqNotCountable`"
   exact TextII.notCountableOfInj TextII.ternaryInterval TextII.intervalInj TextII.bitSeqNotCountable
 
 NewTheorem TextII.intervalInj TextII.intervalNotCountable

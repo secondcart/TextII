@@ -10,8 +10,8 @@ Introduction "
 
 /-- 選言の否定。 -/
 Statement (n : ℤ) : ¬ (Even n ∨ 3 ∣ n) ↔ (¬ Even n ∧ ¬ (3 ∣ n)) := by
-  Hint (strict := true) "「どちらでもない」は二つの否定の連言です。選言の否定の法則に、偶数性と 3 の倍数という二命題を代入します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.deMorganOr (Even {n}) (3 ∣ {n})`"
+  Hint "「どちらでもない」は二つの否定の連言です。選言の否定の法則に、偶数性と 3 の倍数という二命題を代入します。"
+  Hint (hidden := true) "入力例　`exact TextII.deMorganOr (Even {n}) (3 ∣ {n})`"
   exact TextII.deMorganOr (Even n) (3 ∣ n)
 
 NewTheorem TextII.deMorganOr

@@ -14,17 +14,17 @@ Introduction "
 
 /-- 単射なら共通部分の像で等号。 -/
 Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set α) : f '' (S ∩ T) = f '' S ∩ f '' T := by
-  Hint (strict := true) "双方向の包含を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.Subset.antisymm`"
+  Hint "双方向の包含を示します。"
+  Hint (hidden := true) "入力例　`apply Set.Subset.antisymm`"
   apply Set.Subset.antisymm
-  Hint (strict := true) "前問で証明済みの包含を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.imageInterSubset {f} {S} {T}`"
+  Hint "前問で証明済みの包含を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.imageInterSubset {f} {S} {T}`"
   exact TextII.imageInterSubset f S T
-  Hint (strict := true) "逆方向：二つの像の共通部分に属する y を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro y hy`"
+  Hint "逆方向：二つの像の共通部分に属する y を取ります。"
+  Hint (hidden := true) "入力例　`intro y hy`"
   intro y hy
-  Hint (strict := true) "二つの入力 s,t とそれぞれの所属・等号を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hy} with ⟨⟨s, hs, hsy⟩, ⟨t, ht, hty⟩⟩`"
+  Hint "二つの入力 s,t とそれぞれの所属・等号を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hy} with ⟨⟨s, hs, hsy⟩, ⟨t, ht, hty⟩⟩`"
   rcases hy with ⟨⟨s, hs, hsy⟩, ⟨t, ht, hty⟩⟩
   Hint (strict := true) "二つの出力は同じ {y} に等しいので一致します。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {f} {s} = {f} {t} := {hsy}.trans {hty}.symm`"
@@ -32,11 +32,11 @@ Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set
   Hint (strict := true) "単射性を使って入力の等号を得ます。途中で使う `{s} = {t}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hst : {s} = {t} := {hf} {heq}`"
   have hst : s = t := hf heq
-  Hint (strict := true) "{t} が {T} に入るという仮定の {t} を {s} に書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [← {hst}] at {ht}`"
+  Hint "{t} が {T} に入るという仮定の {t} を {s} に書き換えます。"
+  Hint (hidden := true) "入力例　`rw [← {hst}] at {ht}`"
   rw [← hst] at ht
-  Hint (strict := true) "同じ入力 {s} が両方の集合に属するので証人として使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{s}, ⟨{hs}, {ht}⟩, {hsy}⟩`"
+  Hint "同じ入力 {s} が両方の集合に属するので証人として使います。"
+  Hint (hidden := true) "入力例　`exact ⟨{s}, ⟨{hs}, {ht}⟩, {hsy}⟩`"
   exact ⟨s, ⟨hs, ht⟩, hsy⟩
 
 NewTheorem TextII.imageInterSubset

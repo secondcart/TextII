@@ -12,11 +12,11 @@ Introduction "
 
 /-- 平方が9になる実数を選ぶ。 -/
 Statement : ∃ x : ℝ, x ^ 2 = 9 := by
-  Hint (strict := true) "9 が平方数であることを使います。二つある平方根から一方だけ選びましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨3, ?_⟩`"
+  Hint "9 が平方数であることを使います。二つある平方根から一方だけ選びましょう。"
+  Hint (hidden := true) "入力例　`refine ⟨3, ?_⟩`"
   refine ⟨3, ?_⟩
-  Hint (strict := true) "選んだ 3 を二乗すると 9 になることを確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "選んだ 3 を二乗すると 9 になることを確認します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 Conclusion "

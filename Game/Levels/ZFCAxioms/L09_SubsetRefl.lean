@@ -14,11 +14,11 @@ A と B をまず一つの対にまとめてから、その元の中身を集め
 
 /-- 抽象的な部分集合の反射性。 -/
 Statement {U : Type*} (E : U → U → Prop) (A : U) : TextII.ObjectSubset E A A := by
-  Hint (strict := true) "{A} の任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "{A} の任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "同じ {A} への所属が結論です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "同じ {A} への所属が結論です。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
 
 NewTheorem TextII.binaryUnionExists

@@ -14,14 +14,14 @@ Introduction "
 
 /-- 加法同型関係の推移性。 -/
 Statement {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExists α β) (h₂ : TextII.AddIsoExists β γ) : TextII.AddIsoExists α γ := by
-  Hint (strict := true) "第一の加法同型を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h₁} with ⟨e⟩`"
+  Hint "第一の加法同型を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h₁} with ⟨e⟩`"
   rcases h₁ with ⟨e⟩
-  Hint (strict := true) "第二の加法同型を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h₂} with ⟨f⟩`"
+  Hint "第二の加法同型を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h₂} with ⟨f⟩`"
   rcases h₂ with ⟨f⟩
-  Hint (strict := true) "eを先に、fを後に適用する合成です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{e}.trans {f}⟩`"
+  Hint "eを先に、fを後に適用する合成です。"
+  Hint (hidden := true) "入力例　`exact ⟨{e}.trans {f}⟩`"
   exact ⟨e.trans f⟩
 
 NewTheorem TextII.addIsoSymm

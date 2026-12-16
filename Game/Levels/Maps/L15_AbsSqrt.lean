@@ -13,11 +13,11 @@ Introduction "
 
 /-- 式が異なっても等しい写像。 -/
 Statement : (fun x : ℝ => |x|) = (fun x : ℝ => Real.sqrt (x ^ 2)) := by
-  Hint (strict := true) "任意の実数 x で値を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext x`"
+  Hint "任意の実数 x で値を比較します。"
+  Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint (strict := true) "平方根の定理の等号を逆向きに使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (Real.sqrt_sq_eq_abs {x}).symm`"
+  Hint "平方根の定理の等号を逆向きに使います。"
+  Hint (hidden := true) "入力例　`exact (Real.sqrt_sq_eq_abs {x}).symm`"
   exact (Real.sqrt_sq_eq_abs x).symm
 
 NewTheorem Real.sqrt_sq_eq_abs «symm»

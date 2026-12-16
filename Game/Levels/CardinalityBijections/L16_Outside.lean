@@ -15,14 +15,14 @@ Introduction "
 
 /-- 条件分岐：A* の外での値。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∉ TextII.sbStar f g) : g (TextII.sbMap f g a) = a := by
-  Hint (strict := true) "条件分岐を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.sbMap`"
+  Hint "条件分岐を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.sbMap`"
   unfold TextII.sbMap
-  Hint (strict := true) "偽の分岐を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [dite_eq_right {ha}]`"
+  Hint "偽の分岐を選びます。"
+  Hint (hidden := true) "入力例　`rw [dite_eq_right {ha}]`"
   rw [dite_eq_right ha]
-  Hint (strict := true) "選んだ原像の性質を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Classical.choose_spec (TextII.sbOutsideRange {f} {g} {a} {ha})`"
+  Hint "選んだ原像の性質を取り出します。"
+  Hint (hidden := true) "入力例　`exact Classical.choose_spec (TextII.sbOutsideRange {f} {g} {a} {ha})`"
   exact Classical.choose_spec (TextII.sbOutsideRange f g a ha)
 
 NewTheorem dite_eq_right TextII.sbInside

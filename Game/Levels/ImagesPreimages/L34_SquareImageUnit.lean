@@ -17,11 +17,11 @@ Statement : TextII.squareMap '' Set.Icc (-1 : ℝ) 1 = Set.Icc 0 1 := by
   Hint (strict := true) "区間の像の一般定理に r=1、s=1 を代入します。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.squareImageInterval 1 1 (by norm_num) (by norm_num) (by norm_num)`"
   have h := TextII.squareImageInterval 1 1 (by norm_num) (by norm_num) (by norm_num)
-  Hint (strict := true) "1 の二乗を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num at {h}`"
+  Hint "1 の二乗を計算します。"
+  Hint (hidden := true) "入力例　`norm_num at {h}`"
   norm_num at h
-  Hint (strict := true) "得られた集合の等号を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "得られた集合の等号を使います。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 Conclusion "

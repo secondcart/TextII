@@ -12,11 +12,11 @@ Introduction "
 
 /-- B の冪集合の要素数。 -/
 Statement : TextII.exerciseB.powerset.card = 4 := by
-  Hint (strict := true) "まず冪集合の要素数を、元の集合の要素数を指数とする 2 のべきに直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.powersetCard]`"
+  Hint "まず冪集合の要素数を、元の集合の要素数を指数とする 2 のべきに直します。"
+  Hint (hidden := true) "入力例　`rw [TextII.powersetCard]`"
   rw [TextII.powersetCard]
-  Hint (strict := true) "重複を除いた元の数を数え、数値の等式を確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "重複を除いた元の数を数え、数値の等式を確かめます。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 Conclusion "

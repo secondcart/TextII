@@ -14,8 +14,8 @@ Introduction "
 
 /-- 直積の成分を組み替える。 -/
 Statement {α β : Type*} (S : Set α) (T : Set β) (a a' : α) (b b' : β) (h : (a,b) ∈ S ×ˢ T) (h' : (a',b') ∈ S ×ˢ T) : (a,b') ∈ S ×ˢ T := by
-  Hint (strict := true) "直積の所属条件から二つの必要な情報を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{h}.1, {h'}.2⟩`"
+  Hint "直積の所属条件から二つの必要な情報を選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨{h}.1, {h'}.2⟩`"
   exact ⟨h.1, h'.2⟩
 
 Conclusion "

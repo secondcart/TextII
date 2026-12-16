@@ -14,8 +14,8 @@ Introduction "
 
 /-- 終域を和集合に変更する。 -/
 Statement {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : (TextII.intoChoiceUnion A c hc i).val ∈ A i := by
-  Hint (strict := true) "選択関数の条件がそのまま使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hc} {i}`"
+  Hint "選択関数の条件がそのまま使えます。"
+  Hint (hidden := true) "入力例　`exact {hc} {i}`"
   exact hc i
 
 NewDefinition TextII.intoChoiceUnion

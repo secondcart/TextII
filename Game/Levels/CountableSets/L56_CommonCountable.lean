@@ -12,8 +12,8 @@ Introduction "
 
 /-- 総仕上げ：共通列挙規則から可算性。 -/
 Statement : Countable ℚ := by
-  Hint (strict := true) "各行の列挙を別々に選ぶのではなく共通規則の全射を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Function.Surjective.countable TextII.commonEnumerationSurj`"
+  Hint "各行の列挙を別々に選ぶのではなく共通規則の全射を利用します。"
+  Hint (hidden := true) "入力例　`exact Function.Surjective.countable TextII.commonEnumerationSurj`"
   exact Function.Surjective.countable TextII.commonEnumerationSurj
 
 NewTheorem TextII.commonEnumerationSurj

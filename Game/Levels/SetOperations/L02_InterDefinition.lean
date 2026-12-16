@@ -12,8 +12,8 @@ Introduction "
 
 /-- 共通部分の定義。 -/
 Statement {α : Type*} (A B : Set α) (x : α) : x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B := by
-  Hint (strict := true) "共通部分に入る条件は、A にも B にも入ることです。右辺がその定義を述べています。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "共通部分に入る条件は、A にも B にも入ることです。右辺がその定義を述べています。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

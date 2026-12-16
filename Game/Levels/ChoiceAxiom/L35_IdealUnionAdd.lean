@@ -21,11 +21,11 @@ Statement {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.P
   Hint (strict := true) "鎖の比較可能性を使います。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hC}.total {hI} {hJ} with hIJ | hJI`"
   rcases hC.total hI hJ with hIJ | hJI
-  Hint (strict := true) "{I} が {J} 以下なら {a} と {b} の両方が {J} に属します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{J}, {hJ}, ({hP} {J} {hJ}).2.1 {a} {b} ({hIJ} {haI}) {hbJ}⟩`"
+  Hint "{I} が {J} 以下なら {a} と {b} の両方が {J} に属します。"
+  Hint (hidden := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{J}, {hJ}, ({hP} {J} {hJ}).2.1 {a} {b} ({hIJ} {haI}) {hbJ}⟩`"
   exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).2.1 a b (hIJ haI) hbJ⟩
-  Hint (strict := true) "{J} が {I} 以下なら両方が {I} に属します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{I}, {hI}, ({hP} {I} {hI}).2.1 {a} {b} {haI} ({hJI} {hbJ})⟩`"
+  Hint "{J} が {I} 以下なら両方が {I} に属します。"
+  Hint (hidden := true) "入力例　`exact Set.mem_sUnion.mpr ⟨{I}, {hI}, ({hP} {I} {hI}).2.1 {a} {b} {haI} ({hJI} {hbJ})⟩`"
   exact Set.mem_sUnion.mpr ⟨I, hI, (hP I hI).2.1 a b haI (hJI hbJ)⟩
 
 NewTheorem TextII.idealUnionZero

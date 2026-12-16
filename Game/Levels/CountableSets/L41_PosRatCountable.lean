@@ -14,8 +14,8 @@ Introduction "
 
 /-- 正の有理数は可算。 -/
 Statement : Countable TextII.PosRat := by
-  Hint (strict := true) "正の自然数の組の可算性と全射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Function.Surjective.countable TextII.posFractionSurj`"
+  Hint "正の自然数の組の可算性と全射性を利用します。"
+  Hint (hidden := true) "入力例　`exact Function.Surjective.countable TextII.posFractionSurj`"
   exact Function.Surjective.countable TextII.posFractionSurj
 
 NewTheorem TextII.posFractionSurj

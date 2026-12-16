@@ -18,26 +18,26 @@ Statement {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hUnio
   Hint (strict := true) "次に和集合公理を {C} に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hUnion} {C} with ⟨S, hS⟩`"
   rcases hUnion C with ⟨S, hS⟩
-  Hint (strict := true) "{S} を和集合の証人とします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{S}, ?_⟩`"
+  Hint "{S} を和集合の証人とします。"
+  Hint (hidden := true) "入力例　`refine ⟨{S}, ?_⟩`"
   refine ⟨S, ?_⟩
-  Hint (strict := true) "任意の対象 x の所属条件を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の対象 x の所属条件を証明します。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "同値を二方向に分けます。最初は `{E} {x} {S} → {E} {x} {A} ∨ {E} {x} {B}` です。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値を二方向に分けます。最初は `{E} {x} {S} → {E} {x} {A} ∨ {E} {x} {B}` です。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "{S} への所属を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hx`"
+  Hint "{S} への所属を仮定します。"
+  Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint (strict := true) "目標は `{E} {x} {A} ∨ {E} {x} {B}` です。第6問の順方向を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.binaryUnionForward {E} {A} {B} {C} {S} {x} {hC} {hS} {hx}`"
+  Hint "目標は `{E} {x} {A} ∨ {E} {x} {B}` です。第6問の順方向を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.binaryUnionForward {E} {A} {B} {C} {S} {x} {hC} {hS} {hx}`"
   exact TextII.binaryUnionForward E A B C S x hC hS hx
-  Hint (strict := true) "{A} または {B} への所属を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hx`"
+  Hint "{A} または {B} への所属を仮定します。"
+  Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint (strict := true) "目標は `{E} {x} {S}` です。第7問の逆方向を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.binaryUnionBackward {E} {A} {B} {C} {S} {x} {hC} {hS} {hx}`"
+  Hint "目標は `{E} {x} {S}` です。第7問の逆方向を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.binaryUnionBackward {E} {A} {B} {C} {S} {x} {hC} {hS} {hx}`"
   exact TextII.binaryUnionBackward E A B C S x hC hS hx
 
 NewDefinition TextII.UnionAxiom

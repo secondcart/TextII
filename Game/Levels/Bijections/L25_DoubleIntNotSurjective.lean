@@ -12,17 +12,17 @@ Introduction "
 
 /-- 整数の二倍は全射でない。 -/
 Statement : ¬ Function.Surjective TextII.doubleInt := by
-  Hint (strict := true) "全射だと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro hf`"
+  Hint "全射だと仮定します。"
+  Hint (hidden := true) "入力例　`intro hf`"
   intro hf
   Hint (strict := true) "出力 1 を選び、その入力 n が存在すると仮定します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hf} 1 with ⟨n, hn⟩`"
   rcases hf 1 with ⟨n, hn⟩
-  Hint (strict := true) "二倍写像の定義を展開します。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change 2 * {n} = 1 at {hn}`"
+  Hint "二倍写像の定義を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change 2 * {n} = 1 at {hn}`"
   change 2 * n = 1 at hn
-  Hint (strict := true) "整数の二倍は 1 にはなれません。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "整数の二倍は 1 にはなれません。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 Conclusion "

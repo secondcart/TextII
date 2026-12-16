@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.Maps
 
 World "Maps"
@@ -12,9 +13,11 @@ Introduction "
 
 /-- 恒等写像。 -/
 Statement {α : Type*} (x : α) : id x = x := by
-  Hint (strict := true) "恒等写像は入力をそのまま返します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "恒等写像は入力をそのまま返します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
+
+NewDefinition id
 
 Conclusion "
 ### 証明を振り返る

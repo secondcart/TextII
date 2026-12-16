@@ -10,14 +10,14 @@ Introduction "
 
 /-- 3を法とする合同：不成立。 -/
 Statement : ¬ TextII.modRel 3 1 2 := by
-  Hint (strict := true) "1 と 2 が合同と仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "1 と 2 が合同と仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "1-2=3*k を満たす整数を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
+  Hint "1-2=3*k を満たす整数を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint (strict := true) "このような整数 {k} は存在しません。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "このような整数 {k} は存在しません。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 Conclusion "

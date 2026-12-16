@@ -14,8 +14,8 @@ Introduction "
 
 /-- 半順序の反例：逆方向は順序を保たない。 -/
 Statement : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) := by
-  Hint (strict := true) "逆方向も順序を保つと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "逆方向も順序を保つと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "falseからtrueへの関係を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩`"
@@ -23,8 +23,8 @@ Statement : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x
   Hint (strict := true) "保存の仮定を適用します。途中で使う `TextII.eqOrder ((fun x => x) false) ((fun x => x) true)` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad := {h} false true {hft}`"
   have hbad := h false true hft
-  Hint (strict := true) "異なる真理値の等号は不可能です。"
-  Hint (hidden := true) (strict := true) "入力例　`cases {hbad}`"
+  Hint "異なる真理値の等号は不可能です。"
+  Hint (hidden := true) "入力例　`cases {hbad}`"
   cases hbad
 
 NewTheorem TextII.idPreservesOrder

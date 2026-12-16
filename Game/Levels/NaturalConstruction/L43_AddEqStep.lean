@@ -15,8 +15,8 @@ Introduction "
 
 /-- 自作の加法と通常の加法：帰納段階。 -/
 Statement (n k : ℕ) (ih : TextII.addRec n k = n + k) : TextII.addRec n (Nat.succ k) = n + Nat.succ k := by
-  Hint (strict := true) "双方の後者に関する再帰規則と帰納法の仮定を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.addRecSucc, Nat.add_succ, {ih}]`"
+  Hint "双方の後者に関する再帰規則と帰納法の仮定を使います。"
+  Hint (hidden := true) "入力例　`rw [TextII.addRecSucc, Nat.add_succ, {ih}]`"
   rw [TextII.addRecSucc, Nat.add_succ, ih]
 
 NewTheorem TextII.addRecEqZero Nat.add_succ

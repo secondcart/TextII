@@ -14,11 +14,11 @@ Introduction "
 
 /-- 全射条件を使って商型から像への全射を再構成。 -/
 Statement {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientToRange f) := by
-  Hint (strict := true) "誘導写像の全射条件を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (TextII.descendSurjIff (TextII.fiberSetoid {f}) (TextII.toRange {f}) (TextII.toRangeRespect {f})).mpr`"
+  Hint "誘導写像の全射条件を適用します。"
+  Hint (hidden := true) "入力例　`apply (TextII.descendSurjIff (TextII.fiberSetoid {f}) (TextII.toRange {f}) (TextII.toRangeRespect {f})).mpr`"
   apply (TextII.descendSurjIff (TextII.fiberSetoid f) (TextII.toRange f) (TextII.toRangeRespect f)).mpr
-  Hint (strict := true) "像を終域にした写像は全射です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.toRangeSurjective {f}`"
+  Hint "像を終域にした写像は全射です。"
+  Hint (hidden := true) "入力例　`exact TextII.toRangeSurjective {f}`"
   exact TextII.toRangeSurjective f
 
 NewTheorem TextII.reviewQuotientRangeInj

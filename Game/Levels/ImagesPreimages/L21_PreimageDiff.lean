@@ -14,14 +14,14 @@ Introduction "
 
 /-- 補足：差集合の逆像。 -/
 Statement {α β : Type*} (f : α → β) (C D : Set β) : f ⁻¹' (C \ D) = (f ⁻¹' C) \ (f ⁻¹' D) := by
-  Hint (strict := true) "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.ext`"
+  Hint "集合の等号を所属条件の同値に帰着します。"
+  Hint (hidden := true) "入力例　`apply Set.ext`"
   apply Set.ext
-  Hint (strict := true) "任意の入力 x を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の入力 x を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "両辺は同じ命題です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "両辺は同じ命題です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 Conclusion "

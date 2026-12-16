@@ -14,14 +14,14 @@ Introduction "
 
 /-- ω は最初の帰納的集合の選び方に依存しない。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.omegaOf z s I = TextII.omegaOf z s K := by
-  Hint (strict := true) "相互包含から集合の等号を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Set.Subset.antisymm`"
+  Hint "相互包含から集合の等号を示します。"
+  Hint (hidden := true) "入力例　`apply Set.Subset.antisymm`"
   apply Set.Subset.antisymm
-  Hint (strict := true) "{I} から作った ω はどの帰納的集合にも含まれます。相手の集合が帰納的であることに帰着しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.omegaSubsetAny {z} {s} {I} _ {hI}`"
+  Hint "{I} から作った ω はどの帰納的集合にも含まれます。相手の集合が帰納的であることに帰着しましょう。"
+  Hint (hidden := true) "入力例　`apply TextII.omegaSubsetAny {z} {s} {I} _ {hI}`"
   apply TextII.omegaSubsetAny z s I _ hI
-  Hint (strict := true) "{K} の中の帰納的部分集合の共通部分も、初期元を含み後者で閉じています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.omegaInductive {z} {s} {K}`"
+  Hint "{K} の中の帰納的部分集合の共通部分も、初期元を含み後者で閉じています。"
+  Hint (hidden := true) "入力例　`exact TextII.omegaInductive {z} {s} {K}`"
   exact TextII.omegaInductive z s K
   -- 第2手と共通のヒント（変数名はゴールに合わせて表示）
   apply TextII.omegaSubsetAny z s K _ hK

@@ -10,11 +10,11 @@ Introduction "
 
 /-- 開区間の外側を表す。 -/
 Statement (x : ℝ) : ¬ (x > 0 ∧ x < 1) ↔ (x ≤ 0 ∨ x ≥ 1) := by
-  Hint (strict := true) "二つの不等式が同時に成立しないなら、少なくとも一方が成立しません。まず連言の否定を選言に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.deMorganAnd ({x} > 0) ({x} < 1)]`"
+  Hint "二つの不等式が同時に成立しないなら、少なくとも一方が成立しません。まず連言の否定を選言に直します。"
+  Hint (hidden := true) "入力例　`rw [TextII.deMorganAnd ({x} > 0) ({x} < 1)]`"
   rw [TextII.deMorganAnd (x > 0) (x < 1)]
-  Hint (strict := true) "厳密な不等式を否定すると等号も含まれます。0 と 1 がともに区間の外側になる向きに直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [not_lt, not_lt]`"
+  Hint "厳密な不等式を否定すると等号も含まれます。0 と 1 がともに区間の外側になる向きに直します。"
+  Hint (hidden := true) "入力例　`rw [not_lt, not_lt]`"
   rw [not_lt, not_lt]
 
 NewTactic rw

@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.AdvancedExercises
 
 open Set
@@ -14,8 +15,8 @@ Introduction "
 
 /-- 異なる実数は比較列で区別できる。 -/
 Statement {x y : ℝ} (hxy : x < y) : TextII.psi x ≠ TextII.psi y := by
-  Hint (strict := true) "二つの列が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "二つの列が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "二つの実数の間の有理数の添字を選びます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.ratIndexBetween {hxy} with ⟨n,hx,hy⟩`"
@@ -29,10 +30,11 @@ Statement {x y : ℝ} (hxy : x < y) : TextII.psi x ≠ TextII.psi y := by
   Hint (strict := true) "大きい実数の比較ビットは1です。途中で使う `TextII.psi {y} {n} = true` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 := TextII.psiBitTrue {y} {n} {hy}`"
   have h1 := TextII.psiBitTrue y n hy
-  Hint (strict := true) "二つのビットの等号 false = true が得られるため、異なるコンストラクタの等号に矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Bool.noConfusion ({h0}.symm.trans ({hb}.trans {h1}))`"
+  Hint "二つのビットの等号 false = true が得られるため、異なるコンストラクタの等号に矛盾します。"
+  Hint (hidden := true) "入力例　`exact Bool.noConfusion ({h0}.symm.trans ({hb}.trans {h1}))`"
   exact Bool.noConfusion (h0.symm.trans (hb.trans h1))
 
+NewDefinition Bool.noConfusion
 NewTheorem TextII.psiBitTrue
 
 Conclusion "

@@ -10,11 +10,11 @@ Introduction "
 
 /-- 整数の整除関係：反対称性の反例。 -/
 Statement : ¬ TextII.RelAntisymm TextII.dvdRel := by
-  Hint (strict := true) "反対称性が成立すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "反対称性が成立すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "反対称性の定義を {h} で展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelAntisymm at {h}`"
+  Hint "反対称性の定義を {h} で展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelAntisymm at {h}`"
   unfold TextII.RelAntisymm at h
   Hint (strict := true) "-1 = 1*(-1) を証人 -1 で示します。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 : TextII.dvdRel 1 (-1) := ⟨-1, rfl⟩`"
@@ -25,8 +25,8 @@ Statement : ¬ TextII.RelAntisymm TextII.dvdRel := by
   Hint (strict := true) "反対称性 {h} に二つの整数と両方向の関係を渡します。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : (1 : ℤ) = -1 := {h} 1 (-1) {h1} {h2}`"
   have hbad : (1 : ℤ) = -1 := h 1 (-1) h1 h2
-  Hint (strict := true) "1 = -1 は矛盾です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num at {hbad}`"
+  Hint "1 = -1 は矛盾です。"
+  Hint (hidden := true) "入力例　`norm_num at {hbad}`"
   norm_num at hbad
 
 NewTheorem TextII.dvdRelNotSymm

@@ -12,14 +12,14 @@ Introduction "
 
 /-- 共通部分の所属を分解する。 -/
 Statement {α : Type*} (A B : Set α) (x : α) (hx : x ∈ A ∩ B) : x ∈ A := by
-  Hint (strict := true) "共通部分への所属が仮定にあるので、それを二つの所属の連言に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`change {x} ∈ {A} ∧ {x} ∈ {B} at {hx}`"
+  Hint "共通部分への所属が仮定にあるので、それを二つの所属の連言に直します。"
+  Hint (hidden := true) "入力例　`change {x} ∈ {A} ∧ {x} ∈ {B} at {hx}`"
   change x ∈ A ∧ x ∈ B at hx
-  Hint (strict := true) "A への所属と B への所属を別々に使えるようにしましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hx} with ⟨ha, hb⟩`"
+  Hint "A への所属と B への所属を別々に使えるようにしましょう。"
+  Hint (hidden := true) "入力例　`rcases {hx} with ⟨ha, hb⟩`"
   rcases hx with ⟨ha, hb⟩
-  Hint (strict := true) "今回の結論は A への所属なので、取り出した左側を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {ha}`"
+  Hint "今回の結論は A への所属なので、取り出した左側を使います。"
+  Hint (hidden := true) "入力例　`exact {ha}`"
   exact ha
 
 Conclusion "

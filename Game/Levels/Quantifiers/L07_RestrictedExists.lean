@@ -10,17 +10,17 @@ Introduction "
 
 /-- 制限付き存在量化：正で平方が4。 -/
 Statement : ∃ x ∈ ({x : ℝ | 0 < x}), x ^ 2 = 4 := by
-  Hint (strict := true) "二乗すると 4 になる二つの数のうち、正の方を選びます。所属と等式を両方示します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨2, ?_, ?_⟩`"
+  Hint "二乗すると 4 になる二つの数のうち、正の方を選びます。所属と等式を両方示します。"
+  Hint (hidden := true) "入力例　`refine ⟨2, ?_, ?_⟩`"
   refine ⟨2, ?_, ?_⟩
-  Hint (strict := true) "選んだ数が指定された集合に入る条件を、正であるという不等式に戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`change 0 < (2 : ℝ)`"
+  Hint "選んだ数が指定された集合に入る条件を、正であるという不等式に戻します。"
+  Hint (hidden := true) "入力例　`change 0 < (2 : ℝ)`"
   change 0 < (2 : ℝ)
-  Hint (strict := true) "選んだ 2 は確かに 0 より大きい数です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "選んだ 2 は確かに 0 より大きい数です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
-  Hint (strict := true) "残る等式では、選んだ 2 を二乗して 4 と比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "残る等式では、選んだ 2 を二乗して 4 と比較します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 Conclusion "

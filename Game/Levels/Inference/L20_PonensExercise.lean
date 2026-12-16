@@ -10,8 +10,8 @@ Introduction "
 
 /-- 前件肯定を一行で表す。 -/
 Statement (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  Hint (strict := true) "P から Q を得る規則と、その入力となる P がそろっています。一度の適用で Q を作れます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hpq} {hp}`"
+  Hint "P から Q を得る規則と、その入力となる P がそろっています。一度の適用で Q を作れます。"
+  Hint (hidden := true) "入力例　`exact {hpq} {hp}`"
   exact hpq hp
 
 Conclusion "

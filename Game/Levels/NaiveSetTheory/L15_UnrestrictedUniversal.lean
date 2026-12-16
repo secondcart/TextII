@@ -17,14 +17,14 @@ Statement {U : Type*} (E : U → U → Prop) (h : TextII.Unrestricted E) : ∃ V
   Hint (strict := true) "すべての対象が満たす条件 x = x を選びます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {h} (fun x => x = x) with ⟨V, hV⟩`"
   rcases h (fun x => x = x) with ⟨V, hV⟩
-  Hint (strict := true) "{V} を存在命題の証人に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{V}, ?_⟩`"
+  Hint "{V} を存在命題の証人に選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{V}, ?_⟩`"
   refine ⟨V, ?_⟩
-  Hint (strict := true) "任意の対象を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の対象を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "反射律と同値の逆方向で所属を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ({hV} {x}).mpr rfl`"
+  Hint "反射律と同値の逆方向で所属を証明します。"
+  Hint (hidden := true) "入力例　`exact ({hV} {x}).mpr rfl`"
   exact (hV x).mpr rfl
 
 Conclusion "

@@ -20,8 +20,8 @@ Statement {α : Type*} (r : α → α → Prop) (hanti : TextII.RelAntisymm r) (
   Hint (strict := true) "{b} の最小性を {a} に適用します。途中で使う `{r} {b} {a}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hba : {r} {b} {a} := {hminB} {a} {ha}`"
   have hba : r b a := hminB a ha
-  Hint (strict := true) "反対称性から等号が従います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hanti} {a} {b} {hab} {hba}`"
+  Hint "反対称性から等号が従います。"
+  Hint (hidden := true) "入力例　`exact {hanti} {a} {b} {hab} {hba}`"
   exact hanti a b hab hba
 
 NewTheorem TextII.leastChoiceValid

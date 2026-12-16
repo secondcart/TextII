@@ -12,11 +12,11 @@ Introduction "
 
 /-- 和集合への所属：添字を選ぶ。 -/
 Statement {α ι : Type*} (A : ι → Set α) (x : α) (j : ι) (hj : x ∈ A j) : x ∈ (⋃ i, A i) := by
-  Hint (strict := true) "和集合に属するために、どの添字で所属を示せばよいか、まず存在命題に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [Set.mem_iUnion]`"
+  Hint "和集合に属するために、どの添字で所属を示せばよいか、まず存在命題に直します。"
+  Hint (hidden := true) "入力例　`rw [Set.mem_iUnion]`"
   rw [Set.mem_iUnion]
-  Hint (strict := true) "すでに j 番目の集合に属しています。添字 j とその所属を一組にします。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨{j}, {hj}⟩`"
+  Hint "すでに j 番目の集合に属しています。添字 j とその所属を一組にします。"
+  Hint (hidden := true) "入力例　`exact ⟨{j}, {hj}⟩`"
   exact ⟨j, hj⟩
 
 Conclusion "

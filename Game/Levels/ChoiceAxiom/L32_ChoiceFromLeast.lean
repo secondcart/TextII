@@ -14,11 +14,11 @@ Introduction "
 
 /-- 最小元の存在条件から選択関数の存在。 -/
 Statement {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) : ∃ c : ι → α, TextII.IsChoiceFunction A c := by
-  Hint (strict := true) "各集合の最小元を選ぶ写像を証人とします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨TextII.leastChoice {r} {hw} {A} {hA}, ?_⟩`"
+  Hint "各集合の最小元を選ぶ写像を証人とします。"
+  Hint (hidden := true) "入力例　`refine ⟨TextII.leastChoice {r} {hw} {A} {hA}, ?_⟩`"
   refine ⟨TextII.leastChoice r hw A hA, ?_⟩
-  Hint (strict := true) "その写像の選択条件を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.leastChoiceValid {r} {hw} {A} {hA}`"
+  Hint "その写像の選択条件を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.leastChoiceValid {r} {hw} {A} {hA}`"
   exact TextII.leastChoiceValid r hw A hA
 
 NewTheorem TextII.choiceLeastUnique

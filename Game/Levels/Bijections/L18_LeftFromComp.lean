@@ -12,11 +12,11 @@ Introduction "
 
 /-- 合成の等号から左逆写像の条件へ。 -/
 Statement {α β : Type*} {f : α → β} {g : β → α} (hl : g ∘ f = id) : Function.LeftInverse g f := by
-  Hint (strict := true) "任意の入力 x を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "任意の入力 x を取ります。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "写像の等号の両辺を {x} に適用して点ごとの等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun k : {α} → {α} => k {x}) {hl}`"
+  Hint "写像の等号の両辺を {x} に適用して点ごとの等号を得ます。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun k : {α} → {α} => k {x}) {hl}`"
   exact congrArg (fun k : α → α => k x) hl
 
 Conclusion "

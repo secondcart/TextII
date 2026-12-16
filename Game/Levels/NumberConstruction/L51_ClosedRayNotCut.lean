@@ -14,8 +14,8 @@ Introduction "
 
 /-- 閉じた下方集合は切断でない。 -/
 Statement (r : ℚ) : ¬ TextII.IsCut {q : ℚ | q ≤ r} := by
-  Hint (strict := true) "切断であると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "切断であると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "境目自身が集合に入っています。途中で使う `{r} ∈ \{q | q ≤ {r}}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : {r} ∈ (\{q : ℚ | q ≤ {r}} : Set ℚ) := le_refl {r}`"
@@ -23,8 +23,8 @@ Statement (r : ℚ) : ¬ TextII.IsCut {q : ℚ | q ≤ r} := by
   Hint (strict := true) "境目より大きい元が存在するはずです。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {h}.2.2.2 {r} {hr} with ⟨y, hy, hlt⟩`"
   rcases h.2.2.2 r hr with ⟨y, hy, hlt⟩
-  Hint (strict := true) "両立しない二つの事実を組み合わせると矛盾が得られます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact (not_lt_of_ge {hy}) {hlt}`"
+  Hint "両立しない二つの事実を組み合わせると矛盾が得られます。"
+  Hint (hidden := true) "入力例　`exact (not_lt_of_ge {hy}) {hlt}`"
   exact (not_lt_of_ge hy) hlt
 
 NewTheorem TextII.cutTwoLarger

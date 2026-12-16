@@ -14,14 +14,14 @@ Introduction "
 
 /-- 3 の元は0、1、2。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.threeOf z s) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s := by
-  Hint (strict := true) "3 を2の後者に直します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change {E} {x} ({s} (TextII.twoOf {z} {s})) ↔ _`"
+  Hint "3 を2の後者に直します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change {E} {x} ({s} (TextII.twoOf {z} {s})) ↔ _`"
   change E x (s (TextII.twoOf z s)) ↔ _
-  Hint (strict := true) "後者の所属条件を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hs} (TextII.twoOf {z} {s}) {x}]`"
+  Hint "後者の所属条件を利用します。"
+  Hint (hidden := true) "入力例　`rw [{hs} (TextII.twoOf {z} {s}) {x}]`"
   rw [hs (TextII.twoOf z s) x]
-  Hint (strict := true) "2 の所属条件を代入します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.memTwo {E} {z} {s} {hz} {hs} {x}]`"
+  Hint "2 の所属条件を代入します。"
+  Hint (hidden := true) "入力例　`rw [TextII.memTwo {E} {z} {s} {hz} {hs} {x}]`"
   rw [TextII.memTwo E z s hz hs x]
 
 NewDefinition TextII.threeOf

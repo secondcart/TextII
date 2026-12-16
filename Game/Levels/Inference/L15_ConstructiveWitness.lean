@@ -10,11 +10,11 @@ Introduction "
 
 /-- 具体的な証人を与える存在証明。 -/
 Statement : ∃ x : ℤ, x + 1 = 3 := by
-  Hint (strict := true) "1 を足して 3 になる整数を、3 から 1 を引いて探しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨2, ?_⟩`"
+  Hint "1 を足して 3 になる整数を、3 から 1 を引いて探しましょう。"
+  Hint (hidden := true) "入力例　`refine ⟨2, ?_⟩`"
   refine ⟨2, ?_⟩
-  Hint (strict := true) "見つけた整数をもとの式に代入し、等号を計算で確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "見つけた整数をもとの式に代入し、等号を計算で確かめます。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 Conclusion "

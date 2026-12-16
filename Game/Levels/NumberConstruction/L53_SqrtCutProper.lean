@@ -14,14 +14,14 @@ Introduction "
 
 /-- 平方根の切断：真部分集合。 -/
 Statement : ∃ x : ℚ, x ∉ TextII.sqrtCut := by
-  Hint (strict := true) "2は切断に属しません。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨2, ?_⟩`"
+  Hint "2は切断に属しません。"
+  Hint (hidden := true) "入力例　`refine ⟨2, ?_⟩`"
   refine ⟨2, ?_⟩
-  Hint (strict := true) "所属条件を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.mem_sqrtCut]`"
+  Hint "所属条件を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut]`"
   rw [TextII.mem_sqrtCut]
-  Hint (strict := true) "どちらも偽です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "どちらも偽です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewTheorem TextII.sqrtCutNonempty

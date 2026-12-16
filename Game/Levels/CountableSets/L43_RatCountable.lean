@@ -14,8 +14,8 @@ Introduction "
 
 /-- 有理数全体は可算。 -/
 Statement : Countable ℚ := by
-  Hint (strict := true) "整数と正の自然数の直積からの全射を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Function.Surjective.countable TextII.fractionSurj`"
+  Hint "整数と正の自然数の直積からの全射を利用します。"
+  Hint (hidden := true) "入力例　`exact Function.Surjective.countable TextII.fractionSurj`"
   exact Function.Surjective.countable TextII.fractionSurj
 
 NewTheorem TextII.fractionSurj

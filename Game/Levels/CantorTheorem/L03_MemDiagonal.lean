@@ -14,8 +14,8 @@ Introduction "
 
 /-- 対角集合への所属条件。 -/
 Statement {α : Type*} (f : α → Set α) (a : α) : a ∈ TextII.cantorDiagonal f ↔ a ∉ f a := by
-  Hint (strict := true) "対角集合の定義を展開すると左右は同じ命題です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "対角集合の定義を展開すると左右は同じ命題です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.cantorDiagonal

@@ -12,23 +12,23 @@ a-b = 2*k なら b-a = 2*(-k) です。証人の符号を逆にします。
 
 /-- 対称性。 -/
 Statement : TextII.RelSymm TextII.evenDiff := by
-  Hint (strict := true) "対称性の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.RelSymm`"
+  Hint "対称性の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.RelSymm`"
   unfold TextII.RelSymm
-  Hint (strict := true) "a,b と aRb を仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b hab`"
+  Hint "a,b と aRb を仮定します。"
+  Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "{a}-{b} = 2*k を満たす整数 k を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hab} with ⟨k, hk⟩`"
+  Hint "{a}-{b} = 2*k を満たす整数 k を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hab} with ⟨k, hk⟩`"
   rcases hab with ⟨k, hk⟩
-  Hint (strict := true) "逆向きの関係の定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.evenDiff`"
+  Hint "逆向きの関係の定義を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.evenDiff`"
   unfold TextII.evenDiff
-  Hint (strict := true) "{b}-{a} = 2*(-{k}) なので証人 -{k} を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨-{k}, ?_⟩`"
+  Hint "{b}-{a} = 2*(-{k}) なので証人 -{k} を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨-{k}, ?_⟩`"
   refine ⟨-k, ?_⟩
-  Hint (strict := true) "{hk} と残った等式は整数の線形算術で結び付きます。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "{hk} と残った等式は整数の線形算術で結び付きます。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.evenDiffRefl

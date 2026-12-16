@@ -10,8 +10,8 @@ congrArg は等号の両辺に同じ関数を適用します。ここでは写�
 
 /-- 写像の等号から値の等号へ。 -/
 Statement {α β : Type*} (f g : α → β) (h : f = g) (x : α) : f x = g x := by
-  Hint (strict := true) "入力 {x} で評価する写像を等号の両辺に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact congrArg (fun k : {α} → {β} => k {x}) {h}`"
+  Hint "入力 {x} で評価する写像を等号の両辺に適用します。"
+  Hint (hidden := true) "入力例　`exact congrArg (fun k : {α} → {β} => k {x}) {h}`"
   exact congrArg (fun k : α → β => k x) h
 
 Conclusion "

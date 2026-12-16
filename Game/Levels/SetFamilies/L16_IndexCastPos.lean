@@ -10,8 +10,8 @@ n.property は自然数としての 0 < n.val の証明です。型変換後の�
 
 /-- 正の添字を実数として扱う。 -/
 Statement (n : TextII.PositiveIndex) : 0 < (n.val : ℝ) := by
-  Hint (strict := true) "正の添字は自然数の値とその正値性を持ちます。この正値性を自然数から実数へ移します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Nat.cast_pos.mpr {n}.property`"
+  Hint "正の添字は自然数の値とその正値性を持ちます。この正値性を自然数から実数へ移します。"
+  Hint (hidden := true) "入力例　`exact Nat.cast_pos.mpr {n}.property`"
   exact Nat.cast_pos.mpr n.property
 
 NewTheorem Nat.cast_pos TextII.existsPositiveIndexGt

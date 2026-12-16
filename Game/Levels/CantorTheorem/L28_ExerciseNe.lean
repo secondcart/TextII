@@ -16,14 +16,14 @@ Introduction "
 
 /-- 二つの像と異なる。 -/
 Statement : TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap false ∧ TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap true := by
-  Hint (strict := true) "二つの不一致を別々に示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの不一致を別々に示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "一般定理を false に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorTwoMap false`"
+  Hint "一般定理を false に適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorTwoMap false`"
   exact TextII.cantorDiagonalNe TextII.cantorTwoMap false
-  Hint (strict := true) "同じ一般定理を true に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorTwoMap true`"
+  Hint "同じ一般定理を true に適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorTwoMap true`"
   exact TextII.cantorDiagonalNe TextII.cantorTwoMap true
 
 NewTheorem TextII.cantorExerciseNe

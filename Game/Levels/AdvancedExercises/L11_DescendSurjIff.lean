@@ -14,14 +14,14 @@ Introduction "
 
 /-- 商型上の全射性の必要十分条件。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : Function.Surjective (TextII.descend s f h) ↔ Function.Surjective f := by
-  Hint (strict := true) "同値の二方向を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "同値の二方向を示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "直前の結果を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.descendSurjForward {s} {f} {h}`"
+  Hint "直前の結果を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.descendSurjForward {s} {f} {h}`"
   exact TextII.descendSurjForward s f h
-  Hint (strict := true) "第16ワールドの逆方向の定理を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.descendSurjective {s} {f} {h}`"
+  Hint "第16ワールドの逆方向の定理を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.descendSurjective {s} {f} {h}`"
   exact TextII.descendSurjective s f h
 
 NewTheorem TextII.descendSurjForward

@@ -12,14 +12,14 @@ Introduction "
 
 /-- Schröder–Bernsteinの定理。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (hf : Function.Injective f) (hg : Function.Injective g) : ∃ h : α → β, Function.Bijective h := by
-  Hint (strict := true) "構成した写像を証人にして単射性と全射性を分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨TextII.sbMap {f} {g}, ?_, ?_⟩`"
+  Hint "構成した写像を証人にして単射性と全射性を分けます。"
+  Hint (hidden := true) "入力例　`refine ⟨TextII.sbMap {f} {g}, ?_, ?_⟩`"
   refine ⟨TextII.sbMap f g, ?_, ?_⟩
-  Hint (strict := true) "証明済みの単射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sbInjective {f} {g} {hf}`"
+  Hint "証明済みの単射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.sbInjective {f} {g} {hf}`"
   exact TextII.sbInjective f g hf
-  Hint (strict := true) "証明済みの全射性を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sbSurjective {f} {g} {hg}`"
+  Hint "証明済みの全射性を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.sbSurjective {f} {g} {hg}`"
   exact TextII.sbSurjective f g hg
 
 NewTheorem TextII.sbSurjective

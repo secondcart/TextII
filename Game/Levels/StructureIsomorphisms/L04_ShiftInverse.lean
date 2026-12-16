@@ -14,14 +14,14 @@ Introduction "
 
 /-- 逆写像との合成。 -/
 Statement (n : ℤ) : TextII.shiftEquiv.symm (TextII.shiftEquiv n) = n ∧ TextII.shiftEquiv (TextII.shiftEquiv.symm n) = n := by
-  Hint (strict := true) "二つの合成を別々に確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの合成を別々に確認します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "逆写像を後から適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.shiftEquiv.symm_apply_apply {n}`"
+  Hint "逆写像を後から適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.shiftEquiv.symm_apply_apply {n}`"
   exact TextII.shiftEquiv.symm_apply_apply n
-  Hint (strict := true) "逆写像を先に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.shiftEquiv.apply_symm_apply {n}`"
+  Hint "逆写像を先に適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.shiftEquiv.apply_symm_apply {n}`"
   exact TextII.shiftEquiv.apply_symm_apply n
 
 NewTheorem TextII.shiftBijective

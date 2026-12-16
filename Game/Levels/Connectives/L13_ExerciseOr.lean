@@ -10,14 +10,14 @@ P(n) ∨ Q(n) を日本語で読みましょう。仮定は連言です。第3�
 
 /-- 選言。 -/
 Statement (n : ℤ) (h : Even n ∧ 3 ∣ n) : Even n ∨ 3 ∣ n := by
-  Hint (strict := true) "偶数性と 3 の倍数であることを、別々に使える形にします。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨he, h3⟩`"
+  Hint "偶数性と 3 の倍数であることを、別々に使える形にします。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨he, h3⟩`"
   rcases h with ⟨he, h3⟩
-  Hint (strict := true) "両方そろっているので、今度は右側の「3 の倍数」を選びましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "両方そろっているので、今度は右側の「3 の倍数」を選びましょう。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "連言から取り出した割り切れるという証明で終わります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h3}`"
+  Hint "連言から取り出した割り切れるという証明で終わります。"
+  Hint (hidden := true) "入力例　`exact {h3}`"
   exact h3
 
 Conclusion "

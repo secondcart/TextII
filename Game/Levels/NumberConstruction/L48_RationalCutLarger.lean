@@ -14,23 +14,23 @@ Introduction "
 
 /-- 有理数の切断：さらに大きい元。 -/
 Statement (r : ℚ) : ∀ x ∈ TextII.rationalCut r, ∃ y ∈ TextII.rationalCut r, x < y := by
-  Hint (strict := true) "任意の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "任意の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "境目より小さいことを展開します。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change {x} < {r} at {hx}`"
+  Hint "境目より小さいことを展開します。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change {x} < {r} at {hx}`"
   change x < r at hx
-  Hint (strict := true) "境目との中点を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨({x} + {r}) / 2, ?_, ?_⟩`"
+  Hint "境目との中点を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨({x} + {r}) / 2, ?_, ?_⟩`"
   refine ⟨(x + r) / 2, ?_, ?_⟩
-  Hint (strict := true) "中点の所属を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change ({x} + {r}) / 2 < {r}`"
+  Hint "中点の所属を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change ({x} + {r}) / 2 < {r}`"
   change (x + r) / 2 < r
-  Hint (strict := true) "中点は境目より小さいです。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "中点は境目より小さいです。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "中点は {x} より大きいです。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "中点は {x} より大きいです。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.rationalCutDownward

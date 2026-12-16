@@ -14,8 +14,8 @@ Introduction "
 
 /-- 可算無限性の定義。 -/
 Statement (α : Type*) : TextII.CountablyInfinite α ↔ Nonempty (ℕ ≃ α) := by
-  Hint (strict := true) "前回の濃度の一致の定義を展開すると同じ命題になります。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "前回の濃度の一致の定義を展開すると同じ命題になります。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.CountablyInfinite

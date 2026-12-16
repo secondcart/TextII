@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.ChoiceAxiom
 
 open Set
@@ -12,16 +13,17 @@ Introduction "
 
 /-- 空の添字集合なら選択関数は存在する。 -/
 Statement {α : Type*} (A : Empty → Set α) : ∃ c : Empty → α, TextII.IsChoiceFunction A c := by
-  Hint (strict := true) "空の型からの写像を証人に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨fun i => Empty.elim i, ?_⟩`"
+  Hint "空の型からの写像を証人に選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨fun i => Empty.elim i, ?_⟩`"
   refine ⟨fun i => Empty.elim i, ?_⟩
-  Hint (strict := true) "任意の添字について選択条件を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro i`"
+  Hint "任意の添字について選択条件を証明します。"
+  Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint (strict := true) "添字そのものが存在しないので任意の結論が従います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Empty.elim {i}`"
+  Hint "添字そのものが存在しないので任意の結論が従います。"
+  Hint (hidden := true) "入力例　`exact Empty.elim {i}`"
   exact Empty.elim i
 
+NewDefinition Empty Empty.elim
 NewTheorem TextII.noChoiceWithEmpty
 
 Conclusion "

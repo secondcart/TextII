@@ -14,20 +14,20 @@ Introduction "
 
 /-- 1からの帰納法：0を追加しても ω の部分集合。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (A : Set U) (hSub : A ⊆ TextII.positivePart z s I) : TextII.adjoinZero z A ⊆ TextII.omegaOf z s I := by
-  Hint (strict := true) "0を加えた集合の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "0を加えた集合の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "元の集合 {A} に属する場合と0の場合に分けます。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hx} with ha | heq`"
+  Hint "元の集合 {A} に属する場合と0の場合に分けます。"
+  Hint (hidden := true) "入力例　`rcases {hx} with ha | heq`"
   rcases hx with ha | heq
-  Hint (strict := true) "{A} の元は正の部分に属するので ω に属します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ({hSub} {ha}).1`"
+  Hint "{A} の元は正の部分に属するので ω に属します。"
+  Hint (hidden := true) "入力例　`exact ({hSub} {ha}).1`"
   exact (hSub ha).1
-  Hint (strict := true) "0に等しい場合は0に置き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{heq}]`"
+  Hint "0に等しい場合は0に置き換えます。"
+  Hint (hidden := true) "入力例　`rw [{heq}]`"
   rw [heq]
-  Hint (strict := true) "目標は `{z} ∈ TextII.omegaOf {z} {s} {I}` です。ω は0を含みます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.omegaZero {z} {s} {I}`"
+  Hint "目標は `{z} ∈ TextII.omegaOf {z} {s} {I}` です。ω は0を含みます。"
+  Hint (hidden := true) "入力例　`exact TextII.omegaZero {z} {s} {I}`"
   exact TextII.omegaZero z s I
 
 NewDefinition TextII.positivePart TextII.adjoinZero

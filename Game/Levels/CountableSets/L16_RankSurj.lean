@@ -14,17 +14,17 @@ Introduction "
 
 /-- 整数の番号付けは全射。 -/
 Statement : Function.Surjective TextII.intRank := by
-  Hint (strict := true) "任意の自然数の番号を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro k`"
+  Hint "任意の自然数の番号を取ります。"
+  Hint (hidden := true) "入力例　`intro k`"
   intro k
   Hint (strict := true) "偶数と奇数に分けます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hk : {k} % 2 = 0`"
   by_cases hk : k % 2 = 0
-  Hint (strict := true) "偶数には非正整数を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨-(({k} / 2 : ℕ) : ℤ), TextII.intRankEven {k} {hk}⟩`"
+  Hint "偶数には非正整数を選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨-(({k} / 2 : ℕ) : ℤ), TextII.intRankEven {k} {hk}⟩`"
   exact ⟨-((k / 2 : ℕ) : ℤ), TextII.intRankEven k hk⟩
-  Hint (strict := true) "目標は `∃ a, TextII.intRank a = {k}` です。奇数には正整数を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨(({k} / 2 : ℕ) : ℤ) + 1, TextII.intRankOdd {k} {hk}⟩`"
+  Hint "目標は `∃ a, TextII.intRank a = {k}` です。奇数には正整数を選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨(({k} / 2 : ℕ) : ℤ) + 1, TextII.intRankOdd {k} {hk}⟩`"
   exact ⟨((k / 2 : ℕ) : ℤ) + 1, TextII.intRankOdd k hk⟩
 
 NewTheorem TextII.intRankOdd

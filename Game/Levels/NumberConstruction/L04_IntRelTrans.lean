@@ -14,17 +14,17 @@ Introduction "
 
 /-- 整数の関係：推移性。 -/
 Statement (p q r : TextII.IntPair) (hpq : TextII.intRel p q) (hqr : TextII.intRel q r) : TextII.intRel p r := by
-  Hint (strict := true) "第一の等式を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff] at {hpq}`"
+  Hint "第一の等式を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff] at {hpq}`"
   rw [TextII.intRel_iff] at hpq
-  Hint (strict := true) "第二の等式を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff] at {hqr}`"
+  Hint "第二の等式を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff] at {hqr}`"
   rw [TextII.intRel_iff] at hqr
-  Hint (strict := true) "目標の等式を明示します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff]`"
+  Hint "目標の等式を明示します。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff]`"
   rw [TextII.intRel_iff]
-  Hint (strict := true) "共通の項を消去します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "共通の項を消去します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.intRelSymm

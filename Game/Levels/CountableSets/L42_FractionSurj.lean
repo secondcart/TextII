@@ -14,14 +14,14 @@ Introduction "
 
 /-- 符号付き分数写像は全射。 -/
 Statement : Function.Surjective TextII.fraction := by
-  Hint (strict := true) "任意の有理数を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro r`"
+  Hint "任意の有理数を取ります。"
+  Hint (hidden := true) "入力例　`intro r`"
   intro r
-  Hint (strict := true) "分子と正の分母を証人として選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨({r}.num, ⟨{r}.den, {r}.den_pos⟩), ?_⟩`"
+  Hint "分子と正の分母を証人として選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨({r}.num, ⟨{r}.den, {r}.den_pos⟩), ?_⟩`"
   refine ⟨(r.num, ⟨r.den, r.den_pos⟩), ?_⟩
-  Hint (strict := true) "分数表示を復元します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Rat.num_div_den {r}`"
+  Hint "分数表示を復元します。"
+  Hint (hidden := true) "入力例　`exact Rat.num_div_den {r}`"
   exact Rat.num_div_den r
 
 NewDefinition TextII.fraction

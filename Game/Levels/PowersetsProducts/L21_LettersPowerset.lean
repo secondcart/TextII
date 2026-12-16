@@ -10,8 +10,8 @@ TextII.Letter は a,b,c の三つの異なる元からなる型です。TextII.l
 
 /-- 三つの元の冪集合を列挙する。 -/
 Statement : TextII.letters.powerset = ({∅, {TextII.Letter.a}, {TextII.Letter.b}, {TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b}, {TextII.Letter.a, TextII.Letter.c}, {TextII.Letter.b, TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b, TextII.Letter.c}} : Finset (Finset TextII.Letter)) := by
-  Hint (strict := true) "Letter の等号は決定可能です。冪集合の列挙が一致するか計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "Letter の等号は決定可能です。冪集合の列挙が一致するか計算します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 NewDefinition TextII.Letter TextII.letters

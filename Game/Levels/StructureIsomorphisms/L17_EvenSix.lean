@@ -14,14 +14,14 @@ Introduction "
 
 /-- 部分型の元を構成する。 -/
 Statement : Nonempty TextII.EvenInt := by
-  Hint (strict := true) "値6とその性質を含む部分型の元を証人とします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨⟨6, ?_⟩⟩`"
+  Hint "値6とその性質を含む部分型の元を証人とします。"
+  Hint (hidden := true) "入力例　`refine ⟨⟨6, ?_⟩⟩`"
   refine ⟨⟨6, ?_⟩⟩
-  Hint (strict := true) "6は2の3倍なので、証人3を指定します。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨3, ?_⟩`"
+  Hint "6は2の3倍なので、証人3を指定します。"
+  Hint (hidden := true) "入力例　`refine ⟨3, ?_⟩`"
   refine ⟨3, ?_⟩
-  Hint (strict := true) "数値を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "数値を計算します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.EvenInt

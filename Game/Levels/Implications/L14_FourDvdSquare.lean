@@ -10,20 +10,20 @@ n が4の倍数であることは、n² が4の倍数となるための十分条
 
 /-- 十分条件の証明。 -/
 Statement (n : ℤ) : 4 ∣ n → 4 ∣ n ^ 2 := by
-  Hint (strict := true) "n が 4 の倍数であると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "n が 4 の倍数であると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "n = 4k となる整数 k を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
+  Hint "n = 4k となる整数 k を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint (strict := true) "n² は 16k² です。4 と何を掛けるとこの値になるでしょうか？"
-  Hint (hidden := true) (strict := true) "入力例　`use 4 * {k} ^ 2`"
+  Hint "n² は 16k² です。4 と何を掛けるとこの値になるでしょうか？"
+  Hint (hidden := true) "入力例　`use 4 * {k} ^ 2`"
   use 4 * k ^ 2
-  Hint (strict := true) "n に 4k を代入し、選んだ商で合うか確かめます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hk}]`"
+  Hint "n に 4k を代入し、選んだ商で合うか確かめます。"
+  Hint (hidden := true) "入力例　`rw [{hk}]`"
   rw [hk]
-  Hint (strict := true) "左の二乗と右の積の両方を展開すれば 16k² です。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "左の二乗と右の積の両方を展開すれば 16k² です。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 Conclusion "

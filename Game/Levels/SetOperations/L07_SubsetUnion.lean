@@ -12,14 +12,14 @@ Introduction "
 
 /-- 元の集合は和集合の部分集合。 -/
 Statement {α : Type*} (A B : Set α) : A ⊆ A ∪ B := by
-  Hint (strict := true) "A の任意の元を一つ取り、和集合へ移せることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "A の任意の元を一つ取り、和集合へ移せることを示します。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "和集合に入るには A か B のどちらかでよいので、A の側を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "和集合に入るには A か B のどちらかでよいので、A の側を選びます。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "元を選んだときに得た A への所属がそのまま使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hx}`"
+  Hint "元を選んだときに得た A への所属がそのまま使えます。"
+  Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
 
 Conclusion "

@@ -14,8 +14,8 @@ norm_num や omega に頼らず、加法の再帰規則を順に使って計算�
 
 /-- 再帰規則だけで2+2=4。 -/
 Statement : TextII.addRec 2 2 = 4 := by
-  Hint (strict := true) "後者の規則を2回、0の規則を1回使います。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.addRecSucc, TextII.addRecSucc, TextII.addRecZero]`"
+  Hint "後者の規則を2回、0の規則を1回使います。"
+  Hint (hidden := true) "入力例　`rw [TextII.addRecSucc, TextII.addRecSucc, TextII.addRecZero]`"
   rw [TextII.addRecSucc, TextII.addRecSucc, TextII.addRecZero]
 
 NewTheorem TextII.addRecSucc

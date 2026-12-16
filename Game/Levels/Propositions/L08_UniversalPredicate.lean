@@ -11,14 +11,14 @@ Introduction "
 
 /-- 全称量化で変数を束縛する。 -/
 Statement : ∀ x : ℝ, SquareNonnegative x := by
-  Hint (strict := true) "すべての実数に共通する性質を示すので、値を指定せず実数を一つ固定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x`"
+  Hint "すべての実数に共通する性質を示すので、値を指定せず実数を一つ固定します。"
+  Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint (strict := true) "選んだ実数についての述語を、0 と二乗を比べる不等式に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold SquareNonnegative`"
+  Hint "選んだ実数についての述語を、0 と二乗を比べる不等式に直します。"
+  Hint (hidden := true) "入力例　`unfold SquareNonnegative`"
   unfold SquareNonnegative
-  Hint (strict := true) "固定した実数の符号にかかわらず、二乗の非負性が使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact sq_nonneg {x}`"
+  Hint "固定した実数の符号にかかわらず、二乗の非負性が使えます。"
+  Hint (hidden := true) "入力例　`exact sq_nonneg {x}`"
   exact sq_nonneg x
 
 Conclusion "

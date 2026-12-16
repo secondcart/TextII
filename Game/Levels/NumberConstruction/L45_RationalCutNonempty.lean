@@ -14,14 +14,14 @@ Introduction "
 
 /-- 有理数の切断：非空。 -/
 Statement (r : ℚ) : (TextII.rationalCut r).Nonempty := by
-  Hint (strict := true) "境目より1小さい元を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{r} - 1, ?_⟩`"
+  Hint "境目より1小さい元を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨{r} - 1, ?_⟩`"
   refine ⟨r - 1, ?_⟩
-  Hint (strict := true) "所属を不等式にします。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change {r} - 1 < {r}`"
+  Hint "所属を不等式にします。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change {r} - 1 < {r}`"
   change r - 1 < r
-  Hint (strict := true) "不等式を証明します。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "不等式を証明します。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewDefinition TextII.rationalCut

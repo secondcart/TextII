@@ -10,11 +10,11 @@ Introduction "
 
 /-- 前件肯定：前向き推論。 -/
 Statement (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  Hint (strict := true) "今度は手元の情報を先に進めます。P の証明を含意に通し、同じ名前の仮定の中身を Q に変えます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {hpq} at {hp}`"
+  Hint "今度は手元の情報を先に進めます。P の証明を含意に通し、同じ名前の仮定の中身を Q に変えます。"
+  Hint (hidden := true) "入力例　`apply {hpq} at {hp}`"
   apply hpq at hp
-  Hint (strict := true) "仮定の名前は同じでも、型はすでに Q です。現在の目標に使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "仮定の名前は同じでも、型はすでに Q です。現在の目標に使えます。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
 
 Conclusion "

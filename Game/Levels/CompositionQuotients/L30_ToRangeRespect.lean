@@ -12,11 +12,11 @@ Introduction "
 
 /-- 補充：像への写像は代表元によらない。 -/
 Statement {α β : Type*} (f : α → β) (a b : α) (h : (TextII.fiberSetoid f).r a b) : TextII.toRange f a = TextII.toRange f b := by
-  Hint (strict := true) "Subtype.ext で値の等号に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Subtype.ext`"
+  Hint "Subtype.ext で値の等号に帰着します。"
+  Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "{h} は定義上、必要な値の等号です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "{h} は定義上、必要な値の等号です。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 Conclusion "

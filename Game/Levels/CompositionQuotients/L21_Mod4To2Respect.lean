@@ -12,11 +12,11 @@ Introduction "
 
 /-- 法2の商型の等号。 -/
 Statement (a b : ℤ) (h : (TextII.modSetoid 4).r a b) : TextII.qmod 2 a = TextII.qmod 2 b := by
-  Hint (strict := true) "同値性から商型の等号を得る Quotient.sound を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Quotient.sound`"
+  Hint "同値性から商型の等号を得る Quotient.sound を適用します。"
+  Hint (hidden := true) "入力例　`apply Quotient.sound`"
   apply Quotient.sound
-  Hint (strict := true) "前問の定理に法4の合同を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.mod4To2Rel {a} {b} {h}`"
+  Hint "前問の定理に法4の合同を渡します。"
+  Hint (hidden := true) "入力例　`exact TextII.mod4To2Rel {a} {b} {h}`"
   exact TextII.mod4To2Rel a b h
 
 NewTheorem TextII.mod4To2Rel

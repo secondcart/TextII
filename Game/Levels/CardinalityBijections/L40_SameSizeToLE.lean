@@ -14,17 +14,17 @@ Introduction "
 
 /-- 濃度の一致なら二方向の単射が存在する。 -/
 Statement {α β : Type*} (h : TextII.SameSize α β) : TextII.SizeLE α β ∧ TextII.SizeLE β α := by
-  Hint (strict := true) "全単射を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "全単射を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint (strict := true) "二方向の単射の存在を別々に示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二方向の単射の存在を別々に示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `TextII.SizeLE {α} {β}` です。{e} の単射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sizeLEOfInj {e} {e}.injective`"
+  Hint "目標は `TextII.SizeLE {α} {β}` です。{e} の単射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.sizeLEOfInj {e} {e}.injective`"
   exact TextII.sizeLEOfInj e e.injective
-  Hint (strict := true) "逆写像の単射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sizeLEOfInj {e}.symm {e}.symm.injective`"
+  Hint "逆写像の単射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.sizeLEOfInj {e}.symm {e}.symm.injective`"
   exact TextII.sizeLEOfInj e.symm e.symm.injective
 
 NewTheorem TextII.sizeLEAntisymm

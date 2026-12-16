@@ -10,8 +10,8 @@ Obj.single (Obj.num 1) は一点集合の符号です。実際の Set Obj 型の
 
 /-- 混合集合：一点集合の符号の所属。 -/
 Statement : TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedC := by
-  Hint (strict := true) "今度の対象は数 1 を一重に包んだものです。mixedC の二つ目の元と比較しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`simp [TextII.mixedC]`"
+  Hint "今度の対象は数 1 を一重に包んだものです。mixedC の二つ目の元と比較しましょう。"
+  Hint (hidden := true) "入力例　`simp [TextII.mixedC]`"
   simp [TextII.mixedC]
 
 Conclusion "

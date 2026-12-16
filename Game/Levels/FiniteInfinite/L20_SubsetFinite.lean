@@ -10,8 +10,8 @@ Introduction "
 
 /-- 有限集合の部分集合は有限。 -/
 Statement {α : Type*} [Finite α] (S : Set α) : Finite S := by
-  Hint (strict := true) "有限性の既存定理に包含写像と単射性を渡します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Finite.of_injective (TextII.inclusion {S}) (TextII.inclusionInjective {S})`"
+  Hint "有限性の既存定理に包含写像と単射性を渡します。"
+  Hint (hidden := true) "入力例　`exact Finite.of_injective (TextII.inclusion {S}) (TextII.inclusionInjective {S})`"
   exact Finite.of_injective (TextII.inclusion S) (TextII.inclusionInjective S)
 
 NewTheorem TextII.inclusionInjective Finite.of_injective

@@ -14,17 +14,17 @@ Introduction "
 
 /-- 加法を保つ全単射の逆も加法を保つ。 -/
 Statement {α β : Type*} [Add α] [Add β] (e : α ≃ β) (h : TextII.PreservesAdd e) : TextII.PreservesAdd e.symm := by
-  Hint (strict := true) "終域の二元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro u v`"
+  Hint "終域の二元を取ります。"
+  Hint (hidden := true) "入力例　`intro u v`"
   intro u v
-  Hint (strict := true) "単射を両辺に適用した等号を証明すれば十分です。"
-  Hint (hidden := true) (strict := true) "入力例　`apply {e}.injective`"
+  Hint "単射を両辺に適用した等号を証明すれば十分です。"
+  Hint (hidden := true) "入力例　`apply {e}.injective`"
   apply e.injective
-  Hint (strict := true) "右辺の加法を保存する仮定で書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{h} ({e}.symm {u}) ({e}.symm {v})]`"
+  Hint "右辺の加法を保存する仮定で書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{h} ({e}.symm {u}) ({e}.symm {v})]`"
   rw [h (e.symm u) (e.symm v)]
-  Hint (strict := true) "逆写像との合成を三箇所で書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{e}.apply_symm_apply ({u} + {v}), {e}.apply_symm_apply {u}, {e}.apply_symm_apply {v}]`"
+  Hint "逆写像との合成を三箇所で書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{e}.apply_symm_apply ({u} + {v}), {e}.apply_symm_apply {u}, {e}.apply_symm_apply {v}]`"
   rw [e.apply_symm_apply (u + v), e.apply_symm_apply u, e.apply_symm_apply v]
 
 NewTheorem TextII.evenDoubleAdd

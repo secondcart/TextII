@@ -15,8 +15,8 @@ Introduction "
 
 /-- 総仕上げ：自然数の冪集合は非可算。 -/
 Statement : ¬ Countable (Set ℕ) := by
-  Hint (strict := true) "0–1無限列から自然数の部分集合への全単射は特に単射です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.notCountableOfInj TextII.bitsSetEquiv TextII.bitsSetEquiv.injective TextII.bitSeqNotCountable`"
+  Hint "0–1無限列から自然数の部分集合への全単射は特に単射です。"
+  Hint (hidden := true) "入力例　`exact TextII.notCountableOfInj TextII.bitsSetEquiv TextII.bitsSetEquiv.injective TextII.bitSeqNotCountable`"
   exact TextII.notCountableOfInj TextII.bitsSetEquiv TextII.bitsSetEquiv.injective TextII.bitSeqNotCountable
 
 Conclusion "

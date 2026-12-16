@@ -14,14 +14,14 @@ ratSetoid は非零分母に制限した同値関係をまとめます。MyRat �
 
 /-- 1/2と2/4の一致。 -/
 Statement : TextII.mkRat (TextII.frac 1 2 (by norm_num)) = TextII.mkRat (TextII.frac 2 4 (by norm_num)) := by
-  Hint (strict := true) "同値関係に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Quotient.sound`"
+  Hint "同値関係に帰着します。"
+  Hint (hidden := true) "入力例　`apply Quotient.sound`"
   apply Quotient.sound
-  Hint (strict := true) "交差積を明示します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change (1 : ℤ) * 4 = 2 * 2`"
+  Hint "交差積を明示します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change (1 : ℤ) * 4 = 2 * 2`"
   change (1 : ℤ) * 4 = 2 * 2
-  Hint (strict := true) "整数の計算です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "整数の計算です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.MyRat TextII.frac TextII.ratSetoid TextII.mkRat

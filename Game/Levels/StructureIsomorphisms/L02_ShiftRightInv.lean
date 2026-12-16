@@ -14,8 +14,8 @@ Introduction "
 
 /-- 1だけ移動する写像の右逆。 -/
 Statement (n : ℤ) : (n - 1) + 1 = n := by
-  Hint (strict := true) "逆の順に操作しても元に戻ります。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "逆の順に操作しても元に戻ります。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.shiftLeftInv

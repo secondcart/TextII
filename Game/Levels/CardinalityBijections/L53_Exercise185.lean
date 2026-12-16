@@ -12,14 +12,14 @@ Introduction "
 
 /-- 自然数と整数の濃度は等しい。 -/
 Statement : TextII.SameSize TextII.PosNat ℤ := by
-  Hint (strict := true) "濃度の一致を二方向の単射の存在に帰着します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.sizeLEAntisymm`"
+  Hint "濃度の一致を二方向の単射の存在に帰着します。"
+  Hint (hidden := true) "入力例　`apply TextII.sizeLEAntisymm`"
   apply TextII.sizeLEAntisymm
-  Hint (strict := true) "正の自然数から整数への単射を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sizeLEOfInj TextII.posToInt TextII.posToIntInj`"
+  Hint "正の自然数から整数への単射を与えます。"
+  Hint (hidden := true) "入力例　`exact TextII.sizeLEOfInj TextII.posToInt TextII.posToIntInj`"
   exact TextII.sizeLEOfInj TextII.posToInt TextII.posToIntInj
-  Hint (strict := true) "整数から正の自然数への単射を与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sizeLEOfInj TextII.intToPos TextII.intToPosInj`"
+  Hint "整数から正の自然数への単射を与えます。"
+  Hint (hidden := true) "入力例　`exact TextII.sizeLEOfInj TextII.intToPos TextII.intToPosInj`"
   exact TextII.sizeLEOfInj TextII.intToPos TextII.intToPosInj
 
 NewTheorem TextII.intToPosInj

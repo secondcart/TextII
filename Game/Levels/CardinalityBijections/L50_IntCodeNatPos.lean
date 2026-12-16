@@ -20,8 +20,8 @@ Statement (z : ℤ) : 0 < (TextII.intCode z).toNat := by
   Hint (strict := true) "自然数に変換して整数に戻せることを得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hc := TextII.intCodeCast {z}`"
   have hc := TextII.intCodeCast z
-  Hint (strict := true) "型変換と整数の不等式から自然数としても正と分かります。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "型変換と整数の不等式から自然数としても正と分かります。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.intCodeCast

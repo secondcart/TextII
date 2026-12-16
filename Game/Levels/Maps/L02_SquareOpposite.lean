@@ -12,11 +12,11 @@ Introduction "
 
 /-- 異なる入力でも同じ値。 -/
 Statement (x : ℝ) : TextII.squareMap (-x) = TextII.squareMap x := by
-  Hint (strict := true) "両方の平方写像を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.squareMap`"
+  Hint "両方の平方写像を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.squareMap`"
   unfold TextII.squareMap
-  Hint (strict := true) "符号の異なる実数の平方は等しいです。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "符号の異なる実数の平方は等しいです。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 Conclusion "

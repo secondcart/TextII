@@ -10,14 +10,14 @@ Introduction "
 
 /-- 順序対の二つの成分。 -/
 Statement : ((3, true) : ℕ × Bool).1 = 3 ∧ ((3, true) : ℕ × Bool).2 = true := by
-  Hint (strict := true) "二つの成分についての等号を別々に示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの成分についての等号を別々に示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "第一成分を取り出せば 3 です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "第一成分を取り出せば 3 です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint (strict := true) "第二成分を取り出せば true です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "第二成分を取り出せば true です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewTheorem TextII.powersetCard

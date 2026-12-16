@@ -12,8 +12,8 @@ Introduction "
 
 /-- 総仕上げ：整数と偶数全体は加法同型。 -/
 Statement : TextII.AddIsoExists ℤ TextII.EvenInt := by
-  Hint (strict := true) "構成済みの加法同型を証人として与えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.evenAddEquiv⟩`"
+  Hint "構成済みの加法同型を証人として与えます。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.evenAddEquiv⟩`"
   exact ⟨TextII.evenAddEquiv⟩
 
 NewTheorem TextII.addIsoTrans TextII.intEvenAddIso

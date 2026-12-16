@@ -14,8 +14,8 @@ Introduction "
 
 /-- 具体例：包含と非所属を同時に証明する。 -/
 Statement : TextII.ObjectSubset TextII.toyMem true true ∧ ¬ TextII.toyMem true true := by
-  Hint (strict := true) "一般定理に具体的な関係と対象を代入します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.boundedRussellBoth TextII.toyMem true true TextII.toyBounded`"
+  Hint "一般定理に具体的な関係と対象を代入します。"
+  Hint (hidden := true) "入力例　`exact TextII.boundedRussellBoth TextII.toyMem true true TextII.toyBounded`"
   exact TextII.boundedRussellBoth TextII.toyMem true true TextII.toyBounded
 
 NewTheorem TextII.boundedRussellBoth TextII.toyBounded

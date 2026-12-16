@@ -18,11 +18,11 @@ Statement (ε : ℚ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |Tex
   Hint (strict := true) "有理数のArchimedes性から逆数より大きい自然数を取ります。"
   Hint (hidden := true) (strict := true) "入力例　`rcases exists_nat_gt (1 / {ε}) with ⟨N, hN⟩`"
   rcases exists_nat_gt (1 / ε) with ⟨N, hN⟩
-  Hint (strict := true) "この {N} を証人にします。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨{N}, ?_⟩`"
+  Hint "この {N} を証人にします。"
+  Hint (hidden := true) "入力例　`refine ⟨{N}, ?_⟩`"
   refine ⟨N, ?_⟩
-  Hint (strict := true) "十分先の添字を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n hn`"
+  Hint "十分先の添字を取ります。"
+  Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
   Hint (strict := true) "自然数の大小を有理数の大小に移します。途中で使う `↑{N} ≤ ↑{n}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hc : ({N} : ℚ) ≤ ({n} : ℚ) := by exact_mod_cast {hn}`"
@@ -33,20 +33,20 @@ Statement (ε : ℚ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |Tex
   Hint (strict := true) "逆数の非負性を示します。途中で使う `0 ≤ TextII.recip {n}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hpos : 0 ≤ TextII.recip {n} := by unfold TextII.recip; positivity`"
   have hpos : 0 ≤ TextII.recip n := by unfold TextII.recip; positivity
-  Hint (strict := true) "絶対値を外します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [abs_of_nonneg {hpos}]`"
+  Hint "絶対値を外します。"
+  Hint (hidden := true) "入力例　`rw [abs_of_nonneg {hpos}]`"
   rw [abs_of_nonneg hpos]
-  Hint (strict := true) "逆数を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.recip`"
+  Hint "逆数を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.recip`"
   unfold TextII.recip
-  Hint (strict := true) "正の分母を払います。"
-  Hint (hidden := true) (strict := true) "入力例　`apply (div_lt_iff₀ {hd}).mpr`"
+  Hint "正の分母を払います。"
+  Hint (hidden := true) "入力例　`apply (div_lt_iff₀ {hd}).mpr`"
   apply (div_lt_iff₀ hd).mpr
   Hint (strict := true) "Archimedes性で得た不等式も正の分母を払います。"
   Hint (hidden := true) (strict := true) "入力例　`have he := (div_lt_iff₀ {hε}).mp {hN}`"
   have he := (div_lt_iff₀ hε).mp hN
-  Hint (strict := true) "積の大小を導きます。"
-  Hint (hidden := true) (strict := true) "入力例　`nlinarith [mul_nonneg {hε}.le (show 0 ≤ ({n} : ℚ) - ({N} : ℚ) by linarith)]`"
+  Hint "積の大小を導きます。"
+  Hint (hidden := true) "入力例　`nlinarith [mul_nonneg {hε}.le (show 0 ≤ ({n} : ℚ) - ({N} : ℚ) by linarith)]`"
   nlinarith [mul_nonneg hε.le (show 0 ≤ (n : ℚ) - (N : ℚ) by linarith)]
 
 NewDefinition TextII.recip

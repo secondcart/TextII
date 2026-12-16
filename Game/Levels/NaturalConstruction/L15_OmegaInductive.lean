@@ -14,17 +14,17 @@ Introduction "
 
 /-- ω 自身は帰納的集合。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) : TextII.IsInductiveSet z s (TextII.omegaOf z s I) := by
-  Hint (strict := true) "0の所属と後者への閉性を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "0の所属と後者への閉性を示します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "目標は `{z} ∈ TextII.omegaOf {z} {s} {I}` です。0の所属は証明済みです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.omegaZero {z} {s} {I}`"
+  Hint "目標は `{z} ∈ TextII.omegaOf {z} {s} {I}` です。0の所属は証明済みです。"
+  Hint (hidden := true) "入力例　`exact TextII.omegaZero {z} {s} {I}`"
   exact TextII.omegaZero z s I
-  Hint (strict := true) "任意の ω の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x hx`"
+  Hint "任意の ω の元を取ります。"
+  Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "後者についての閉性を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.omegaSucc {z} {s} {I} {x} {hx}`"
+  Hint "後者についての閉性を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.omegaSucc {z} {s} {I} {x} {hx}`"
   exact TextII.omegaSucc z s I x hx
 
 NewTheorem TextII.omegaSucc

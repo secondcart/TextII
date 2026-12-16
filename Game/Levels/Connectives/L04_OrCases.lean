@@ -10,17 +10,17 @@ Introduction "
 
 /-- 選言を場合分けする。 -/
 Statement (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by
-  Hint (strict := true) "P が分かる場合と Q が分かる場合では、結論のどちら側を示すかが変わります。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with hp | hq`"
+  Hint "P が分かる場合と Q が分かる場合では、結論のどちら側を示すかが変わります。"
+  Hint (hidden := true) "入力例　`rcases {h} with hp | hq`"
   rcases h with hp | hq
-  Hint (strict := true) "P が得られたので、順序を入れ替えた選言の右側を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "P が得られたので、順序を入れ替えた選言の右側を選びます。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "いま選んだ側の証明は、この場合の仮定 {hp} です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "いま選んだ側の証明は、この場合の仮定 {hp} です。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
-  Hint (strict := true) "今度は Q が得られました。順序を入れ替えると左側です。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "今度は Q が得られました。順序を入れ替えると左側です。"
+  Hint (hidden := true) "入力例　`left`"
   left
   -- 第3手と共通のヒント（変数名はゴールに合わせて表示）
   exact hq

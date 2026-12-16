@@ -14,11 +14,11 @@ Introduction "
 
 /-- 半順序の反例：正方向は順序を保つ。 -/
 Statement : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
-  Hint (strict := true) "二元と元の関係を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro x y hxy`"
+  Hint "二元と元の関係を取ります。"
+  Hint (hidden := true) "入力例　`intro x y hxy`"
   intro x y hxy
-  Hint (strict := true) "等号の場合です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Or.inl {hxy}`"
+  Hint "等号の場合です。"
+  Hint (hidden := true) "入力例　`exact Or.inl {hxy}`"
   exact Or.inl hxy
 
 NewDefinition TextII.RelPreserving

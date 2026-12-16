@@ -14,11 +14,11 @@ Introduction "
 
 /-- 番号を整数に戻す。 -/
 Statement (z : ℤ) : (TextII.intRank z : ℤ) = TextII.intRankZ z := by
-  Hint (strict := true) "自然数への変換を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.intRank`"
+  Hint "自然数への変換を展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.intRank`"
   unfold TextII.intRank
-  Hint (strict := true) "非負性があるので整数に戻しても値が変わりません。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Int.toNat_of_nonneg (TextII.intRankNonneg {z})`"
+  Hint "非負性があるので整数に戻しても値が変わりません。"
+  Hint (hidden := true) "入力例　`exact Int.toNat_of_nonneg (TextII.intRankNonneg {z})`"
   exact Int.toNat_of_nonneg (TextII.intRankNonneg z)
 
 Conclusion "

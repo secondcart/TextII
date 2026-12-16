@@ -12,14 +12,14 @@ Introduction "
 
 /-- 総仕上げ：自然数の後続写像は全射でない。 -/
 Statement : ¬ Function.Surjective Nat.succ := by
-  Hint (strict := true) "全射と仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "全射と仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint (strict := true) "0に到達する入力を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {h} 0 with ⟨a, ha⟩`"
   rcases h 0 with ⟨a, ha⟩
-  Hint (strict := true) "後続が0になることはありません。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "後続が0になることはありません。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.succInjective TextII.succNotSurjective

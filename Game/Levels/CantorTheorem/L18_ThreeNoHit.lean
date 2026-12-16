@@ -16,8 +16,8 @@ Introduction "
 
 /-- 三元集合の例：対角集合はどの像とも異なる。 -/
 Statement (x : TextII.CantorThree) : TextII.cantorDiagonal TextII.cantorThreeMap ≠ TextII.cantorThreeMap x := by
-  Hint (strict := true) "すべての場合を再計算せず、一般定理を使います。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorThreeMap {x}`"
+  Hint "すべての場合を再計算せず、一般定理を使います。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorThreeMap {x}`"
   exact TextII.cantorDiagonalNe TextII.cantorThreeMap x
 
 Conclusion "

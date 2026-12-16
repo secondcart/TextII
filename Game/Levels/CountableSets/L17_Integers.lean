@@ -14,8 +14,8 @@ Introduction "
 
 /-- 整数は可算無限。 -/
 Statement : TextII.CountablyInfinite ℤ := by
-  Hint (strict := true) "定義が要求する自然数から整数への全単射を得るために逆写像を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.intEquiv.symm⟩`"
+  Hint "定義が要求する自然数から整数への全単射を得るために逆写像を選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.intEquiv.symm⟩`"
   exact ⟨TextII.intEquiv.symm⟩
 
 NewDefinition TextII.intEquiv

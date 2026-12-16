@@ -14,8 +14,8 @@ Introduction "
 
 /-- 後続写像は単射を与える。 -/
 Statement : TextII.SizeLE ℕ ℕ := by
-  Hint (strict := true) "既に証明した後続写像の単射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.sizeLEOfInj Nat.succ TextII.succInjective`"
+  Hint "既に証明した後続写像の単射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.sizeLEOfInj Nat.succ TextII.succInjective`"
   exact TextII.sizeLEOfInj Nat.succ TextII.succInjective
 
 NewTheorem TextII.sizeLEOfInj

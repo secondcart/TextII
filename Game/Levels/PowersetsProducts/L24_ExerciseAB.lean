@@ -10,8 +10,8 @@ TextII.exerciseA は 1,2,3、TextII.exerciseB は 4,5 からなる有限集合�
 
 /-- A × B の列挙。 -/
 Statement : TextII.exerciseA.product TextII.exerciseB = ({(1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)} : Finset (ℕ × ℕ)) := by
-  Hint (strict := true) "六つの順序対を列挙した有限集合と実際の直積の等号を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`decide`"
+  Hint "六つの順序対を列挙した有限集合と実際の直積の等号を確認します。"
+  Hint (hidden := true) "入力例　`decide`"
   decide
 
 NewDefinition TextII.exerciseA TextII.exerciseB

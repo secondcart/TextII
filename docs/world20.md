@@ -191,6 +191,17 @@ example (f : ℕ → TextII.BitSeq) : ¬ Function.Surjective f := by
   exact TextII.diagonalNe f n hn.symm
 ```
 
+### 途中結果に名前を付ける場合
+
+`hf` を反転対角列に適用して得られるのは、その列がどこかの行に現れるという存在命題です。`hpre` と名付け、行番号とその行の等式を取り出します。
+
+上の証明の `rcases` の一行を、次の二行に置き換えられます。
+
+```lean
+have hpre := hf (TextII.diagonal f)
+rcases hpre with ⟨n, hn⟩
+```
+
 </details>
 
 ## 第8問　0–1無限列全体は非可算
@@ -218,6 +229,17 @@ example : ¬ Countable TextII.BitSeq := by
   letI : Nonempty TextII.BitSeq := TextII.bitsNonempty
   rcases (TextII.countableIffEnumeration TextII.BitSeq).mp hc with ⟨f, hf⟩
   exact TextII.noSurjBitSeq f hf
+```
+
+### 途中結果に名前を付ける場合
+
+可算性から列挙を得るところと、具体的な列挙を一つ選ぶところを分けます。`henum` は列挙できるという証明で、`f` が実際の列挙です。
+
+上の証明の `rcases` の一行を、次の二行に置き換えられます。
+
+```lean
+have henum := (TextII.countableIffEnumeration TextII.BitSeq).mp hc
+rcases henum with ⟨f, hf⟩
 ```
 
 </details>

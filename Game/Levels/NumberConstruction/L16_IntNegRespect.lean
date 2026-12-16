@@ -14,14 +14,14 @@ Introduction "
 
 /-- 符号の反転も代表元によらない。 -/
 Statement (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.intRel (p.2, p.1) (q.2, q.1) := by
-  Hint (strict := true) "交差和の仮定を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff] at {h}`"
+  Hint "交差和の仮定を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff] at {h}`"
   rw [TextII.intRel_iff] at h
-  Hint (strict := true) "符号反転後の交差和です。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRel_iff]`"
+  Hint "符号反転後の交差和です。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRel_iff]`"
   rw [TextII.intRel_iff]
-  Hint (strict := true) "等号を反転させます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}.symm`"
+  Hint "等号を反転させます。"
+  Hint (hidden := true) "入力例　`exact {h}.symm`"
   exact h.symm
 
 NewTheorem TextII.intMulMk

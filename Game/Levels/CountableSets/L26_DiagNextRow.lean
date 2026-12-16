@@ -15,20 +15,20 @@ Introduction "
 
 /-- 全射性の準備：次の対角線へ。 -/
 Statement (a k : ℕ) (h : TextII.diagCode (a, 0) = k) : TextII.diagCode (0, a + 1) = k + 1 := by
-  Hint (strict := true) "現在の番号の式を展開します。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change TextII.tri ({a} + 0) + {a} = {k} at {h}`"
+  Hint "現在の番号の式を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change TextII.tri ({a} + 0) + {a} = {k} at {h}`"
   change TextII.tri (a + 0) + a = k at h
-  Hint (strict := true) "次の対角線の最初の組を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change TextII.tri (0 + ({a} + 1)) + 0 = {k} + 1`"
+  Hint "次の対角線の最初の組を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change TextII.tri (0 + ({a} + 1)) + 0 = {k} + 1`"
   change TextII.tri (0 + (a + 1)) + 0 = k + 1
-  Hint (strict := true) "0との加法だけを簡約します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [Nat.add_zero, Nat.zero_add] at {h} ⊢`"
+  Hint "0との加法だけを簡約します。"
+  Hint (hidden := true) "入力例　`simp only [Nat.add_zero, Nat.zero_add] at {h} ⊢`"
   simp only [Nat.add_zero, Nat.zero_add] at h ⊢
-  Hint (strict := true) "三角数の再帰定義を展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change TextII.tri {a} + ({a} + 1) = {k} + 1`"
+  Hint "三角数の再帰定義を展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change TextII.tri {a} + ({a} + 1) = {k} + 1`"
   change TextII.tri a + (a + 1) = k + 1
-  Hint (strict := true) "現在の番号より1大きいことを確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`omega`"
+  Hint "現在の番号より1大きいことを確認します。"
+  Hint (hidden := true) "入力例　`omega`"
   omega
 
 NewTheorem TextII.diagInj Nat.zero_add

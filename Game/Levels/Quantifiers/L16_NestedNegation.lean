@@ -10,11 +10,11 @@ Introduction "
 
 /-- 多重量化の否定。 -/
 Statement {α β : Type*} (A : Set α) (B : Set β) (P : α → β → Prop) : (¬ (∀ x ∈ A, ∃ y ∈ B, P x y)) ↔ (∃ x ∈ A, ∀ y ∈ B, ¬ P x y) := by
-  Hint (strict := true) "外側の「A のすべての x」を否定すると、内側が成立しない x が A に一つ見つかります。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.notBForall]`"
+  Hint "外側の「A のすべての x」を否定すると、内側が成立しない x が A に一つ見つかります。"
+  Hint (hidden := true) "入力例　`rw [TextII.notBForall]`"
   rw [TextII.notBForall]
-  Hint (strict := true) "その x を固定したまま、B の中の存在の否定を、B のすべての元に対する否定に直します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.notBExists]`"
+  Hint "その x を固定したまま、B の中の存在の否定を、B のすべての元に対する否定に直します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.notBExists]`"
   simp only [TextII.notBExists]
 
 NewTheorem TextII.notBForall TextII.notBExists

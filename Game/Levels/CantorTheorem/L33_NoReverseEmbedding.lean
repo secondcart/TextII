@@ -16,14 +16,14 @@ Introduction "
 
 /-- 総仕上げ：逆方向のEmbeddingも存在しない。 -/
 Statement (α : Type*) : ¬ TextII.SizeLE (Set α) α := by
-  Hint (strict := true) "逆方向の単射を備えた写像が存在すると仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro h`"
+  Hint "逆方向の単射を備えた写像が存在すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "Embedding e を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {h} with ⟨e⟩`"
+  Hint "Embedding e を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint (strict := true) "その単射性が前問の結論に矛盾します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.cantorNoReverseInj {e} {e}.injective`"
+  Hint "その単射性が前問の結論に矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.cantorNoReverseInj {e} {e}.injective`"
   exact TextII.cantorNoReverseInj e e.injective
 
 NewTheorem TextII.cantorNoReverseInj TextII.cantorNoReverseEmbedding

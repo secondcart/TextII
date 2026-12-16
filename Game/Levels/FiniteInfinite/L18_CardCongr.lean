@@ -10,8 +10,8 @@ Introduction "
 
 /-- 既存定理による要素数の一致。 -/
 Statement {α β : Type*} [Fintype α] [Fintype β] (e : α ≃ β) : Fintype.card α = Fintype.card β := by
-  Hint (strict := true) "全単射による要素数の一致を既存定理で得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Fintype.card_congr {e}`"
+  Hint "全単射による要素数の一致を既存定理で得ます。"
+  Hint (hidden := true) "入力例　`exact Fintype.card_congr {e}`"
   exact Fintype.card_congr e
 
 NewTheorem TextII.numberingUnique Fintype.card_congr

@@ -14,14 +14,14 @@ Introduction "
 
 /-- 発展：有理数の乗法と第二代表元。 -/
 Statement (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p q') := by
-  Hint (strict := true) "仮定を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.ratRel_iff] at {hq}`"
+  Hint "仮定を展開します。"
+  Hint (hidden := true) "入力例　`rw [TextII.ratRel_iff] at {hq}`"
   rw [TextII.ratRel_iff] at hq
-  Hint (strict := true) "目標を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.ratRel_iff, TextII.ratMulPair]`"
+  Hint "目標を展開します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.ratRel_iff, TextII.ratMulPair]`"
   simp only [TextII.ratRel_iff, TextII.ratMulPair]
-  Hint (strict := true) "第一の分子と分母を掛けます。"
-  Hint (hidden := true) (strict := true) "入力例　`linear_combination ({p}.1 * {p}.2.val) * {hq}`"
+  Hint "第一の分子と分母を掛けます。"
+  Hint (hidden := true) "入力例　`linear_combination ({p}.1 * {p}.2.val) * {hq}`"
   linear_combination (p.1 * p.2.val) * hq
 
 NewTheorem TextII.ratMulLeft

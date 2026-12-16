@@ -10,11 +10,11 @@ Introduction "
 
 /-- 実数の比較可能性。 -/
 Statement : TextII.IsTotalRel (fun a b : ℝ => a ≤ b) := by
-  Hint (strict := true) "任意の実数を二つ取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b`"
+  Hint "任意の実数を二つ取ります。"
+  Hint (hidden := true) "入力例　`intro a b`"
   intro a b
-  Hint (strict := true) "通常の実数の順序では少なくとも一方向に大小関係があります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact le_total {a} {b}`"
+  Hint "通常の実数の順序では少なくとも一方向に大小関係があります。"
+  Hint (hidden := true) "入力例　`exact le_total {a} {b}`"
   exact le_total a b
 
 NewDefinition TextII.IsTotalRel

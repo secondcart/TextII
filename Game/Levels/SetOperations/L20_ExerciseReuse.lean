@@ -10,8 +10,8 @@ Introduction "
 
 /-- 一般の定理を再利用する。 -/
 Statement {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
-  Hint (strict := true) "相対補集合の De Morgan の法則で、基準の集合を A、そこから除く二集合を B と C にすれば、同じ等式が得られます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.relativeDeMorganUnion {A} {B} {C}`"
+  Hint "相対補集合の De Morgan の法則で、基準の集合を A、そこから除く二集合を B と C にすれば、同じ等式が得られます。"
+  Hint (hidden := true) "入力例　`exact TextII.relativeDeMorganUnion {A} {B} {C}`"
   exact TextII.relativeDeMorganUnion A B C
 
 Conclusion "

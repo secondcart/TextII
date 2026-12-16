@@ -18,8 +18,8 @@ Statement {α : Type*} {R : α → α → Prop} {B : Set α} {m n : α} (hR : Te
   Hint (strict := true) "同様に {n} は {m} 以下です。途中で使う `{R} {n} {m}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hnm : {R} {n} {m} := {hm}.2 {n} {hn}.1`"
   have hnm : R n m := hm.2 n hn.1
-  Hint (strict := true) "半順序の反対称性から等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hR}.2.1 {m} {n} {hmn} {hnm}`"
+  Hint "半順序の反対称性から等号を得ます。"
+  Hint (hidden := true) "入力例　`exact {hR}.2.1 {m} {n} {hmn} {hnm}`"
   exact hR.2.1 m n hmn hnm
 
 NewDefinition TextII.GreatestIn

@@ -13,17 +13,17 @@ Statement (P : Prop) [Decidable P] : P ∨ ¬ P := by
   Hint (strict := true) "P を判定できるという情報が与えられています。判定の二つの結果に分かれましょう。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hp : {P}`"
   by_cases hp : P
-  Hint (strict := true) "真と判定された枝です。選言の左側を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`left`"
+  Hint "真と判定された枝です。選言の左側を示します。"
+  Hint (hidden := true) "入力例　`left`"
   left
-  Hint (strict := true) "真の枝で得た証明が P そのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "真の枝で得た証明が P そのものです。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
-  Hint (strict := true) "偽と判定された枝では、選言の右側を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`right`"
+  Hint "偽と判定された枝では、選言の右側を示します。"
+  Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "この判定結果には P が成立しないという証明が含まれています。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hp}`"
+  Hint "この判定結果には P が成立しないという証明が含まれています。"
+  Hint (hidden := true) "入力例　`exact {hp}`"
   exact hp
 
 Conclusion "

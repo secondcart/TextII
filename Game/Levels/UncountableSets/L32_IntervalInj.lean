@@ -15,14 +15,14 @@ Introduction "
 
 /-- 閉区間への写像も単射。 -/
 Statement : Function.Injective TextII.ternaryInterval := by
-  Hint (strict := true) "閉区間の元として出力が一致する二つの列を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b h`"
+  Hint "閉区間の元として出力が一致する二つの列を取ります。"
+  Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
   Hint (strict := true) "閉区間から実数への値の写像を等号の両辺に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : TextII.ternary {a} = TextII.ternary {b} := congrArg (fun x : ↥(Set.Icc (0 : ℝ) 1) => x.val) {h}`"
   have heq : TextII.ternary a = TextII.ternary b := congrArg (fun x : ↥(Set.Icc (0 : ℝ) 1) => x.val) h
-  Hint (strict := true) "三進級数の単射性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.ternaryInj {heq}`"
+  Hint "三進級数の単射性を利用します。"
+  Hint (hidden := true) "入力例　`exact TextII.ternaryInj {heq}`"
   exact TextII.ternaryInj heq
 
 NewDefinition TextII.ternaryInterval

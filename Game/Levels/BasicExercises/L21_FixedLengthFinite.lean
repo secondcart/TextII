@@ -14,8 +14,8 @@ Introduction "
 
 /-- 長さを固定すると有限。 -/
 Statement (n : ℕ) : Finite (Fin n → Bool) := by
-  Hint (strict := true) "有限型から有限型への写像の有限性を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`infer_instance`"
+  Hint "有限型から有限型への写像の有限性を利用します。"
+  Hint (hidden := true) "入力例　`infer_instance`"
   infer_instance
 
 NewTheorem TextII.parityBijective

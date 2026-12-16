@@ -14,14 +14,14 @@ Introduction "
 
 /-- 奇数と偶数への振り分け。 -/
 Statement (n : TextII.PosNat) : (TextII.parityMap (n, false)).val = 2 * n.val - 1 ∧ (TextII.parityMap (n, true)).val = 2 * n.val := by
-  Hint (strict := true) "二つの値を確認します。"
-  Hint (hidden := true) (strict := true) "入力例　`constructor`"
+  Hint "二つの値を確認します。"
+  Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint (strict := true) "奇数への振り分けは定義通りです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "奇数への振り分けは定義通りです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint (strict := true) "偶数への振り分けも定義通りです。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "偶数への振り分けも定義通りです。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.parityMap

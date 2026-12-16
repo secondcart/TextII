@@ -14,20 +14,20 @@ Introduction "
 
 /-- 代表元の乗法は可換。 -/
 Statement (p q : TextII.IntPair) : TextII.intMulPair p q = TextII.intMulPair q p := by
-  Hint (strict := true) "順序対の各成分を比較します。"
-  Hint (hidden := true) (strict := true) "入力例　`apply Prod.ext`"
+  Hint "順序対の各成分を比較します。"
+  Hint (hidden := true) "入力例　`apply Prod.ext`"
   apply Prod.ext
-  Hint (strict := true) "第一成分を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.intMulPair]`"
+  Hint "第一成分を展開します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.intMulPair]`"
   simp only [TextII.intMulPair]
-  Hint (strict := true) "交換法則で整理します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "交換法則で整理します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
-  Hint (strict := true) "第二成分も展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [TextII.intMulPair]`"
+  Hint "第二成分も展開します。"
+  Hint (hidden := true) "入力例　`simp only [TextII.intMulPair]`"
   simp only [TextII.intMulPair]
-  Hint (strict := true) "交換法則で整理します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "交換法則で整理します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewTheorem TextII.intMulLeft

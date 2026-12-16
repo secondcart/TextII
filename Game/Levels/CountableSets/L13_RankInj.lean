@@ -14,17 +14,17 @@ Introduction "
 
 /-- 自然数への番号付けは単射。 -/
 Statement : Function.Injective TextII.intRank := by
-  Hint (strict := true) "自然数としての番号が等しいと仮定します。"
-  Hint (hidden := true) (strict := true) "入力例　`intro a b hab`"
+  Hint "自然数としての番号が等しいと仮定します。"
+  Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
   Hint (strict := true) "等号の両辺を整数に変換します。途中で使う `↑(TextII.intRank {a}) = ↑(TextII.intRank {b})` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h := congrArg (fun n : ℕ => (n : ℤ)) {hab}`"
   have h := congrArg (fun n : ℕ => (n : ℤ)) hab
-  Hint (strict := true) "整数の番号付けの等号に戻します。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [TextII.intRankCast {a}, TextII.intRankCast {b}] at {h}`"
+  Hint "整数の番号付けの等号に戻します。"
+  Hint (hidden := true) "入力例　`rw [TextII.intRankCast {a}, TextII.intRankCast {b}] at {h}`"
   rw [TextII.intRankCast a, TextII.intRankCast b] at h
-  Hint (strict := true) "整数の番号付けの単射性を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.intRankZInj {h}`"
+  Hint "整数の番号付けの単射性を適用します。"
+  Hint (hidden := true) "入力例　`exact TextII.intRankZInj {h}`"
   exact TextII.intRankZInj h
 
 NewTheorem TextII.intRankZInj

@@ -10,8 +10,8 @@ Introduction "
 
 /-- Quotient.lift の計算規則。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : Quotient.lift (s := s) f h (Quotient.mk s a) = f a := by
-  Hint (strict := true) "商型の計算規則によって両辺が定義上等しくなります。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "商型の計算規則によって両辺が定義上等しくなります。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition Quotient.lift

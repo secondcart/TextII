@@ -15,8 +15,8 @@ Introduction "
 
 /-- 0–1無限列全体は空でない。 -/
 Statement : Nonempty TextII.BitSeq := by
-  Hint (strict := true) "すべての成分が0の列を証人に選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact ⟨TextII.zeroSeq⟩`"
+  Hint "すべての成分が0の列を証人に選びます。"
+  Hint (hidden := true) "入力例　`exact ⟨TextII.zeroSeq⟩`"
   exact ⟨TextII.zeroSeq⟩
 
 NewDefinition TextII.BitSeq

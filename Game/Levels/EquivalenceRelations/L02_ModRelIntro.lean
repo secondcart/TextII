@@ -10,14 +10,14 @@ Introduction "
 
 /-- 3を法とする合同：成立。 -/
 Statement : TextII.modRel 3 1 4 := by
-  Hint (strict := true) "合同関係を存在命題へ展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`unfold TextII.modRel`"
+  Hint "合同関係を存在命題へ展開します。"
+  Hint (hidden := true) "入力例　`unfold TextII.modRel`"
   unfold TextII.modRel
-  Hint (strict := true) "1-4=3*(-1) なので -1 を選びます。"
-  Hint (hidden := true) (strict := true) "入力例　`refine ⟨-1, ?_⟩`"
+  Hint "1-4=3*(-1) なので -1 を選びます。"
+  Hint (hidden := true) "入力例　`refine ⟨-1, ?_⟩`"
   refine ⟨-1, ?_⟩
-  Hint (strict := true) "残る等式を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "残る等式を計算します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.modRel

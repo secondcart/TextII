@@ -12,8 +12,8 @@ Set.range f を型として使うと、値と像への所属証明を持つ部�
 
 /-- 補充：終域を像に変更する。 -/
 Statement {α β : Type*} (f : α → β) (a : α) : (TextII.toRange f a).val = f a := by
-  Hint (strict := true) "部分型の第一成分は {f} {a} です。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "部分型の第一成分は {f} {a} です。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.toRange

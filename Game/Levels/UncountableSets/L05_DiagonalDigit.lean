@@ -13,11 +13,11 @@ f n は第n番目の列全体、f n n はその第n成分です。列の番号�
 
 /-- 対角成分の反転。 -/
 Statement (f : ℕ → TextII.BitSeq) (n : ℕ) : TextII.diagonal f n ≠ f n n := by
-  Hint (strict := true) "第n番目の列の第n成分を反転したという定義を展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`change (!({f} {n} {n})) ≠ {f} {n} {n}`"
+  Hint "第n番目の列の第n成分を反転したという定義を展開します。"
+  Hint (hidden := true) "入力例　`change (!({f} {n} {n})) ≠ {f} {n} {n}`"
   change (!(f n n)) ≠ f n n
-  Hint (strict := true) "反転前後の値は必ず異なります。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.flipNe ({f} {n} {n})`"
+  Hint "反転前後の値は必ず異なります。"
+  Hint (hidden := true) "入力例　`exact TextII.flipNe ({f} {n} {n})`"
   exact TextII.flipNe (f n n)
 
 NewDefinition TextII.diagonal

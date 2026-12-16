@@ -22,11 +22,11 @@ Statement (s : TextII.BitSeq) (n : ℕ) : TextII.bitTerm s n ≤ TextII.weight n
   Hint (strict := true) "非負の重みを左から掛ければ、不等号の向きは変わりません。"
   Hint (hidden := true) (strict := true) "入力例　`have h := mul_le_mul_of_nonneg_left {hd} {hw}`"
   have h := mul_le_mul_of_nonneg_left hd hw
-  Hint (strict := true) "右辺に残った 1 との積は、重みそのものです。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [mul_one] at {h}`"
+  Hint "右辺に残った 1 との積は、重みそのものです。"
+  Hint (hidden := true) "入力例　`rw [mul_one] at {h}`"
   rw [mul_one] at h
-  Hint (strict := true) "左辺は第 n 項の定義です。先ほど得た不等式が使えます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {h}`"
+  Hint "左辺は第 n 項の定義です。先ほど得た不等式が使えます。"
+  Hint (hidden := true) "入力例　`exact {h}`"
   exact h
 
 NewTheorem mul_le_mul_of_nonneg_left mul_one

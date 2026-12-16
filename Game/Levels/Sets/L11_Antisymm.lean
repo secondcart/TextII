@@ -10,8 +10,8 @@ Introduction "
 
 /-- 双方向の包含から等号を得る。 -/
 Statement {α : Type*} (A B : Set α) (hAB : A ⊆ B) (hBA : B ⊆ A) : A = B := by
-  Hint (strict := true) "二集合が互いに相手に含まれています。包含の反対称性に二つの仮定を順に渡せます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact Set.Subset.antisymm {hAB} {hBA}`"
+  Hint "二集合が互いに相手に含まれています。包含の反対称性に二つの仮定を順に渡せます。"
+  Hint (hidden := true) "入力例　`exact Set.Subset.antisymm {hAB} {hBA}`"
   exact Set.Subset.antisymm hAB hBA
 
 NewTheorem Set.Subset.antisymm TextII.eqIffSubsetBoth

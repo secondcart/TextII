@@ -23,11 +23,11 @@ Statement {α β : Type*} [Preorder α] [Preorder β] (f : α → β) (hm : Mono
   Hint (strict := true) "順序保存を利用します。途中で使う `{f} {a} ≤ {f} {x}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hfx : {f} {a} ≤ {f} {x} := {hm} {hax}`"
   have hfx : f a ≤ f x := hm hax
-  Hint (strict := true) "原像の性質で書き換えます。"
-  Hint (hidden := true) (strict := true) "入力例　`rw [{hx}] at {hfx}`"
+  Hint "原像の性質で書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{hx}] at {hfx}`"
   rw [hx] at hfx
-  Hint (strict := true) "目標は `{f} {a} ≤ {y}` です。求める不等式です。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hfx}`"
+  Hint "目標は `{f} {a} ≤ {y}` です。求める不等式です。"
+  Hint (hidden := true) "入力例　`exact {hfx}`"
   exact hfx
 
 NewTheorem TextII.posOneLeast

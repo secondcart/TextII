@@ -1,3 +1,4 @@
+import Game.Doc.CoreObjects
 import Game.Topics.Maps
 
 World "Maps"
@@ -10,12 +11,12 @@ Fin n は0から n−1 までの n 個の元を持つ型です。Finset は有�
 
 /-- 有限型の要素数。 -/
 Statement : Fintype.card (Fin 3) = 3 := by
-  Hint (strict := true) "Fin 3 の要素数の公式で簡約します。"
-  Hint (hidden := true) (strict := true) "入力例　`simp only [Fintype.card_fin]`"
+  Hint "Fin 3 の要素数の公式で簡約します。"
+  Hint (hidden := true) "入力例　`simp only [Fintype.card_fin]`"
   simp only [Fintype.card_fin]
 
 NewTheorem Fintype.card_fin TextII.graphUnique
-NewDefinition Fintype.card
+NewDefinition Fintype.card Fin Fintype
 
 Conclusion "
 ### 証明を振り返る

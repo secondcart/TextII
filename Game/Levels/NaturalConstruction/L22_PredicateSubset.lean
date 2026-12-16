@@ -14,11 +14,11 @@ Introduction "
 
 /-- 性質 P を満たす ω の元を集める。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (P : U → Prop) : TextII.omegaPredicate z s I P ⊆ TextII.omegaOf z s I := by
-  Hint (strict := true) "性質 {P} を満たす ω の元を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`intro n hn`"
+  Hint "性質 {P} を満たす ω の元を取ります。"
+  Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
-  Hint (strict := true) "定義の第一条件から ω に属します。"
-  Hint (hidden := true) (strict := true) "入力例　`exact {hn}.1`"
+  Hint "定義の第一条件から ω に属します。"
+  Hint (hidden := true) "入力例　`exact {hn}.1`"
   exact hn.1
 
 NewDefinition TextII.omegaPredicate

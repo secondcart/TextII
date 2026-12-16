@@ -17,8 +17,8 @@ Statement (a b c ε : ℚ) (ha : |a - b| < ε / 2) (hb : |b - c| < ε / 2) : |a 
   Hint (strict := true) "絶対値の三角不等式を用意します。途中で使う `|{a} - {c}| ≤ |{a} - {b}| + |{b} - {c}|` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have ht := abs_sub_le {a} {b} {c}`"
   have ht := abs_sub_le a b c
-  Hint (strict := true) "二つの誤差と三角不等式を合わせます。"
-  Hint (hidden := true) (strict := true) "入力例　`linarith`"
+  Hint "二つの誤差と三角不等式を合わせます。"
+  Hint (hidden := true) "入力例　`linarith`"
   linarith
 
 NewTheorem TextII.seqRelSymm abs_sub_le

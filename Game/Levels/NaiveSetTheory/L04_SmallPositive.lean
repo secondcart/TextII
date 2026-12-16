@@ -12,11 +12,11 @@ Introduction "
 
 /-- 具体例：2は限定した集合に属する。 -/
 Statement : (2 : ℤ) ∈ TextII.nonnegativeSmallInts := by
-  Hint (strict := true) "三つの不等式に展開します。目標を定義の中身で読み替えます。"
-  Hint (hidden := true) (strict := true) "入力例　`change (-3 ≤ (2 : ℤ) ∧ 2 ≤ 3) ∧ 0 ≤ 2`"
+  Hint "三つの不等式に展開します。目標を定義の中身で読み替えます。"
+  Hint (hidden := true) "入力例　`change (-3 ≤ (2 : ℤ) ∧ 2 ≤ 3) ∧ 0 ≤ 2`"
   change (-3 ≤ (2 : ℤ) ∧ 2 ≤ 3) ∧ 0 ≤ 2
-  Hint (strict := true) "具体的な数の大小関係を計算します。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "具体的な数の大小関係を計算します。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition TextII.smallInts TextII.nonnegativeSmallInts

@@ -12,8 +12,8 @@ Introduction "
 
 /-- 補充：商型から像への写像の値。 -/
 Statement {α β : Type*} (f : α → β) (a : α) : TextII.quotientToRange f (TextII.projection (TextII.fiberSetoid f) a) = TextII.toRange f a := by
-  Hint (strict := true) "商型の計算規則を利用します。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "商型の計算規則を利用します。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.quotientToRange

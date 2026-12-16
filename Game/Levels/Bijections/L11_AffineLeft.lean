@@ -10,14 +10,14 @@ Introduction "
 
 /-- 一次写像の逆：左から合成。 -/
 Statement : TextII.affineInv ∘ TextII.affine = id := by
-  Hint (strict := true) "写像の外延性により任意の入力 x での等号を示します。"
-  Hint (hidden := true) (strict := true) "入力例　`funext x`"
+  Hint "写像の外延性により任意の入力 x での等号を示します。"
+  Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint (strict := true) "affine の後に affineInv を作用させる式に展開します。"
-  Hint (hidden := true) (strict := true) "入力例　`change (2 * {x} + 1 - 1) / 2 = {x}`"
+  Hint "affine の後に affineInv を作用させる式に展開します。"
+  Hint (hidden := true) "入力例　`change (2 * {x} + 1 - 1) / 2 = {x}`"
   change (2 * x + 1 - 1) / 2 = x
-  Hint (strict := true) "計算によって元の {x} に戻ることを示します。"
-  Hint (hidden := true) (strict := true) "入力例　`ring`"
+  Hint "計算によって元の {x} に戻ることを示します。"
+  Hint (hidden := true) "入力例　`ring`"
   ring
 
 NewDefinition TextII.affineInv

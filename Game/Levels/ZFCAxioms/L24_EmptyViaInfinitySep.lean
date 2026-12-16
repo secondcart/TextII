@@ -12,11 +12,11 @@ Introduction "
 
 /-- 無限と分出から空集合を得る。 -/
 Statement {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
-  Hint (strict := true) "出発点となる対象 I を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases {hInf} with ⟨I, e, he, heI, hStep⟩`"
+  Hint "出発点となる対象 I を取り出します。"
+  Hint (hidden := true) "入力例　`rcases {hInf} with ⟨I, e, he, heI, hStep⟩`"
   rcases hInf with ⟨I, e, he, heI, hStep⟩
-  Hint (strict := true) "{I} に分出を適用して空集合を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`exact TextII.emptyExistsFromSeparation {E} {I} {hSep}`"
+  Hint "{I} に分出を適用して空集合を得ます。"
+  Hint (hidden := true) "入力例　`exact TextII.emptyExistsFromSeparation {E} {I} {hSep}`"
   exact TextII.emptyExistsFromSeparation E I hSep
 
 NewTheorem TextII.emptyExistsFromSeparation TextII.infinityFirstSuccessor

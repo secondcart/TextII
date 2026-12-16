@@ -14,8 +14,8 @@ Introduction "
 
 /-- 三角数の計算。 -/
 Statement : TextII.tri 4 = 10 := by
-  Hint (strict := true) "再帰定義を4から0まで展開すると10になります。"
-  Hint (hidden := true) (strict := true) "入力例　`rfl`"
+  Hint "再帰定義を4から0まで展開すると10になります。"
+  Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.tri

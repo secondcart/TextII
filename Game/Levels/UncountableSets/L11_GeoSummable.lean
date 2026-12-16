@@ -13,14 +13,14 @@ Introduction "
 
 /-- 幾何級数の収束。 -/
 Statement : Summable (fun n : ℕ => (1 / 3 : ℝ)^n) := by
-  Hint (strict := true) "各項は同じ数 1/3 の自然数乗です。等比級数の収束条件に帰着させます。"
-  Hint (hidden := true) (strict := true) "入力例　`apply TextII.geometricConverges`"
+  Hint "各項は同じ数 1/3 の自然数乗です。等比級数の収束条件に帰着させます。"
+  Hint (hidden := true) "入力例　`apply TextII.geometricConverges`"
   apply TextII.geometricConverges
-  Hint (strict := true) "まず公比は正なので 0 以上です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "まず公比は正なので 0 以上です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
-  Hint (strict := true) "次に 1/3 と 1 を比較します。分母を払えば 1 < 3 です。"
-  Hint (hidden := true) (strict := true) "入力例　`norm_num`"
+  Hint "次に 1/3 と 1 を比較します。分母を払えば 1 < 3 です。"
+  Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
 NewDefinition Summable
