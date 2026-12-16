@@ -10,33 +10,47 @@ Introduction "
 
 /-- 含意を選言で表す。表示された命題を証明してください。 -/
 Statement (P Q : Prop) : (P → Q) ↔ (¬ P ∨ Q) := by
-  Hint "`constructor` で同値の二方向を示します。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "`constructor` で同値の二方向を示します。"
   constructor
-  Hint "順方向です。`intro h` で P → Q を仮定します。"
+  Hint "順方向です。 で P → Q を仮定します。"
+  Hint (hidden := true) "順方向です。`intro h` で P → Q を仮定します。"
   intro h
-  Hint "`by_cases hp : P` で P と ¬ P の場合に分けます。"
+  Hint (strict := true) "命題の真偽で場合分けする。"
+  Hint (hidden := true) "`by_cases hp : P` で P と ¬ P の場合に分けます。"
   by_cases hp : P
-  Hint "P が成り立つ場合です。`right` で Q を選びます。"
+  Hint "P が成り立つ場合です。 で Q を選びます。"
+  Hint (hidden := true) "P が成り立つ場合です。`right` で Q を選びます。"
   right
-  Hint "`apply {h}` によってゴール Q を P に戻します。"
+  Hint "によってゴール Q を P に戻します。"
+  Hint (hidden := true) "`apply {h}` によってゴール Q を P に戻します。"
   apply h
-  Hint "`exact {hp}` で P を示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で P を示します。"
   exact hp
-  Hint "P が成り立たない場合です。`left` で ¬ P を選びます。"
+  Hint "P が成り立たない場合です。 で ¬ P を選びます。"
+  Hint (hidden := true) "P が成り立たない場合です。`left` で ¬ P を選びます。"
   left
-  Hint "`exact {hp}` で ¬ P を示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で ¬ P を示します。"
   exact hp
-  Hint "逆方向です。`intro h hp` で選言と P を仮定します。"
+  Hint "逆方向です。 で選言と P を仮定します。"
+  Hint (hidden := true) "逆方向です。`intro h hp` で選言と P を仮定します。"
   intro h hp
-  Hint "`rcases {h} with hnp | hq` で選言を分解します。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with hnp | hq` で選言を分解します。"
   rcases h with hnp | hq
-  Hint "¬ P の場合には P と矛盾します。`exfalso` を使います。"
+  Hint "¬ P の場合には P と矛盾します。 を使います。"
+  Hint (hidden := true) "¬ P の場合には P と矛盾します。`exfalso` を使います。"
   exfalso
-  Hint "`apply {hnp}` でゴールを P にします。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply {hnp}` でゴールを P にします。"
   apply hnp
-  Hint "`exact {hp}` で矛盾を示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で矛盾を示します。"
   exact hp
-  Hint "Q の場合は `exact {hq}` で終了します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "Q の場合は `exact {hq}` で終了します。"
   exact hq
 
 Conclusion "

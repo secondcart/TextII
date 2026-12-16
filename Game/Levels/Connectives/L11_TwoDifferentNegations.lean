@@ -10,25 +10,35 @@ Introduction "
 
 /-- 反例：両方は成り立たないと両方とも成り立たない。表示された命題を証明してください。 -/
 Statement : ¬ (Even (2 : ℤ) ∧ 3 ∣ (2 : ℤ)) ∧ ¬ (¬ Even (2 : ℤ) ∧ ¬ (3 ∣ (2 : ℤ))) := by
-  Hint "`constructor` で二つの否定を分けます。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "`constructor` で二つの否定を分けます。"
   constructor
-  Hint "`intro h` で偶数かつ3の倍数と仮定します。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro h` で偶数かつ3の倍数と仮定します。"
   intro h
-  Hint "`rcases {h} with ⟨he, h3⟩` で仮定を分解します。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with ⟨he, h3⟩` で仮定を分解します。"
   rcases h with ⟨he, h3⟩
-  Hint "`rcases {h3} with ⟨k, hk⟩` で 2 = 3 * k という等式を得ます。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h3} with ⟨k, hk⟩` で 2 = 3 * k という等式を得ます。"
   rcases h3 with ⟨k, hk⟩
-  Hint "そのような整数 k は存在しません。`omega` を使います。"
+  Hint "そのような整数 k は存在しません。 を使います。"
+  Hint (hidden := true) "そのような整数 k は存在しません。`omega` を使います。"
   omega
-  Hint "次は「偶数でも3の倍数でもない」を否定します。`intro h` とします。"
+  Hint "次は「偶数でも3の倍数でもない」を否定します。 とします。"
+  Hint (hidden := true) "次は「偶数でも3の倍数でもない」を否定します。`intro h` とします。"
   intro h
-  Hint "`rcases {h} with ⟨hne, hn3⟩` で分けます。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with ⟨hne, hn3⟩` で分けます。"
   rcases h with ⟨hne, hn3⟩
-  Hint "`apply {hne}` で偶数性をゴールにします。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply {hne}` で偶数性をゴールにします。"
   apply hne
-  Hint "`refine ⟨1, ?_⟩` で証人1を選びます。"
+  Hint "現在のゴールに対応する証明操作を行う。"
+  Hint (hidden := true) "`refine ⟨1, ?_⟩` で証人1を選びます。"
   refine ⟨1, ?_⟩
-  Hint "`norm_num` で 2 = 1 + 1 を示します。"
+  Hint "具体的な数値を計算する。"
+  Hint (hidden := true) "`norm_num` で 2 = 1 + 1 を示します。"
   norm_num
 
 

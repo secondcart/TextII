@@ -11,9 +11,11 @@ Introduction "
 
 /-- 演習：すべての実数で平方＋1は正。表示された命題を証明してください。 -/
 Statement : ∀ x : ℝ, x ^ 2 + 1 > 0 := by
-  Hint "`intro x` で任意の実数を取ります。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro x` で任意の実数を取ります。"
   intro x
-  Hint "`nlinarith [sq_nonneg {x}]` で平方の非負性を使い、不等式を示します。"
+  Hint "多項式の等式・不等式から結論を導く。"
+  Hint (hidden := true) "`nlinarith [sq_nonneg {x}]` で平方の非負性を使い、不等式を示します。"
   nlinarith [sq_nonneg x]
 
 NewTactic nlinarith

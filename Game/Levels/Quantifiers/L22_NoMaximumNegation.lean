@@ -10,9 +10,11 @@ Introduction "
 
 /-- 演習4.4(2)：自然数の最大元の否定。表示された命題を証明してください。 -/
 Statement : (¬ (∃ n : TextII.PosNat, ∀ m : TextII.PosNat, m.val ≤ n.val)) ↔ (∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val) := by
-  Hint "`rw [TextII.notExists]` で外側の存在量化を否定します。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [TextII.notExists]` で外側の存在量化を否定します。"
   rw [TextII.notExists]
-  Hint "`simp only [TextII.notAll, not_le]` で内側の全称量化と不等式を否定します。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp only [TextII.notAll, not_le]` で内側の全称量化と不等式を否定します。"
   simp only [TextII.notAll, not_le]
 
 NewDefinition TextII.PosNat

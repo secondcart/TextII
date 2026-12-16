@@ -11,23 +11,25 @@ abbrev IntPair := ℕ × ℕ
 
 def intRel (p q : IntPair) : Prop := p.1 + q.2 = p.2 + q.1
 
+theorem intRel_iff (p q : IntPair) : intRel p q ↔ p.1 + q.2 = p.2 + q.1 := Iff.rfl
+
 theorem intPairExample : TextII.intRel (3, 1) (5, 3) := by
-  change 3 + 3 = 1 + 5
+  rw [TextII.intRel_iff]
   norm_num
 
 theorem intRelRefl (p : TextII.IntPair) : TextII.intRel p p := by
-  change p.1 + p.2 = p.2 + p.1
+  rw [TextII.intRel_iff]
   exact Nat.add_comm p.1 p.2
 
 theorem intRelSymm (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.intRel q p := by
-  change p.1 + q.2 = p.2 + q.1 at h
-  change q.1 + p.2 = q.2 + p.1
+  rw [TextII.intRel_iff] at h
+  rw [TextII.intRel_iff]
   omega
 
 theorem intRelTrans (p q r : TextII.IntPair) (hpq : TextII.intRel p q) (hqr : TextII.intRel q r) : TextII.intRel p r := by
-  change p.1 + q.2 = p.2 + q.1 at hpq
-  change q.1 + r.2 = q.2 + r.1 at hqr
-  change p.1 + r.2 = p.2 + r.1
+  rw [TextII.intRel_iff] at hpq
+  rw [TextII.intRel_iff] at hqr
+  rw [TextII.intRel_iff]
   omega
 
 def intSetoid : Setoid IntPair where
@@ -726,3 +728,6 @@ TheoremDoc div_neg_of_neg_of_pos as "div_neg_of_neg_of_pos"
 TacticDoc «linear_combination»
 /-- 非零分母の証明を用いて分母を払う。 -/
 TacticDoc «field_simp»
+
+/-- 形式的な差の同値性を自然数の等式に展開します。 -/
+TheoremDoc TextII.intRel_iff as "TextII.intRel_iff"

@@ -10,15 +10,20 @@ Introduction "
 
 /-- 選言を場合分けする。表示された命題を証明してください。 -/
 Statement (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by
-  Hint "`rcases {h} with hp | hq` で場合分けします。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with hp | hq` で場合分けします。"
   rcases h with hp | hq
-  Hint "P の場合です。ゴール Q ∨ P の右側を `right` で選びます。"
+  Hint "P の場合です。ゴール Q ∨ P の右側を  で選びます。"
+  Hint (hidden := true) "P の場合です。ゴール Q ∨ P の右側を `right` で選びます。"
   right
-  Hint "`exact {hp}` で示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で示します。"
   exact hp
-  Hint "Q の場合です。左側を `left` で選びます。"
+  Hint "Q の場合です。左側を  で選びます。"
+  Hint (hidden := true) "Q の場合です。左側を `left` で選びます。"
   left
-  Hint "`exact {hq}` で示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hq}` で示します。"
   exact hq
 
 

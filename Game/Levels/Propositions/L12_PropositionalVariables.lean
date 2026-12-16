@@ -11,9 +11,11 @@ Introduction "
 
 /-- 命題変数PとQ。表示された命題を証明してください。 -/
 Statement (P Q : Prop) : (P ∧ Q) → P := by
-  Hint "`intro h` で P と Q がともに成り立つという仮定を受け取ります。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro h` で P と Q がともに成り立つという仮定を受け取ります。"
   intro h
-  Hint "`exact {h}.1` で連言の左側の証明を使いましょう。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {h}.1` で連言の左側の証明を使いましょう。"
   exact h.1
 
 

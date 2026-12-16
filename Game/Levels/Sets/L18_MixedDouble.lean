@@ -10,7 +10,8 @@ Introduction "
 
 /-- 混合集合：二重の一点集合は元ではない。表示された命題を証明してください。 -/
 Statement : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC := by
-  Hint "`simp [TextII.mixedC]` で所属の否定を確認します。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp [TextII.mixedC]` で所属の否定を確認します。"
   simp [TextII.mixedC]
 
 Conclusion "

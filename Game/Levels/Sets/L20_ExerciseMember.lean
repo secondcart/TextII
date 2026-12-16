@@ -10,7 +10,8 @@ Introduction "
 
 /-- 演習6.3(1)：数の所属。表示された命題を証明してください。 -/
 Statement : TextII.Obj.num 1 ∈ TextII.mixedA := by
-  Hint "`simp [TextII.mixedA]` で定義を展開します。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp [TextII.mixedA]` で定義を展開します。"
   simp [TextII.mixedA]
 
 NewDefinition TextII.mixedA

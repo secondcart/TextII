@@ -13,7 +13,8 @@ Leanの `Prop` は命題の型です。`(2 : ℕ) + 3 = 5` は自然数の等式
 
 /-- 真な命題：2 + 3 = 5。表示された命題を証明してください。 -/
 Statement : (2 : ℕ) + 3 = 5 := by
-  Hint "数値だけの等式です。`norm_num` で両辺を計算しましょう。"
+  Hint "数値だけの等式です。 で両辺を計算しましょう。"
+  Hint (hidden := true) "数値だけの等式です。`norm_num` で両辺を計算しましょう。"
   norm_num
 
 NewTactic norm_num rfl

@@ -10,11 +10,14 @@ Introduction "
 
 /-- 含意の否定を導く。表示された命題を証明してください。 -/
 Statement (P Q : Prop) : ¬ (P → Q) ↔ (P ∧ ¬ Q) := by
-  Hint "`rw [TextII.impAsOr P Q]` で含意を選言にします。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [TextII.impAsOr P Q]` で含意を選言にします。"
   rw [TextII.impAsOr P Q]
-  Hint "`rw [TextII.deMorganOr (¬ P) Q]` で選言の否定を連言にします。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [TextII.deMorganOr (¬ P) Q]` で選言の否定を連言にします。"
   rw [TextII.deMorganOr (¬ P) Q]
-  Hint "`rw [Classical.not_not]` で二重否定を取り除きます。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [Classical.not_not]` で二重否定を取り除きます。"
   rw [Classical.not_not]
 
 NewTheorem TextII.impAsOr Classical.not_not

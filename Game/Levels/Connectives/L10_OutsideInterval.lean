@@ -10,9 +10,11 @@ Introduction "
 
 /-- 開区間の外側を表す。表示された命題を証明してください。 -/
 Statement (x : ℝ) : ¬ (x > 0 ∧ x < 1) ↔ (x ≤ 0 ∨ x ≥ 1) := by
-  Hint "`rw [TextII.deMorganAnd (x > 0) (x < 1)]` で連言の否定を選言にします。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [TextII.deMorganAnd (x > 0) (x < 1)]` で連言の否定を選言にします。"
   rw [TextII.deMorganAnd (x > 0) (x < 1)]
-  Hint "`rw [not_lt, not_lt]` で二つの不等式の否定を書き換えます。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [not_lt, not_lt]` で二つの不等式の否定を書き換えます。"
   rw [not_lt, not_lt]
 
 NewTactic rw

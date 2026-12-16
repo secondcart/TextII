@@ -10,35 +10,50 @@ Introduction "
 
 /-- De Morganの法則：選言の否定。表示された命題を証明してください。 -/
 Statement (P Q : Prop) : (¬ (P ∨ Q)) ↔ (¬ P ∧ ¬ Q) := by
-  Hint "同値を `constructor` で二方向に分けます。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "同値を `constructor` で二方向に分けます。"
   constructor
-  Hint "選言の否定を仮定します。`intro h`。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "選言の否定を仮定します。`intro h`。"
   intro h
-  Hint "二つの否定を示すため `constructor` を使います。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "二つの否定を示すため `constructor` を使います。"
   constructor
-  Hint "P を仮定します。`intro hp`。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "P を仮定します。`intro hp`。"
   intro hp
-  Hint "`apply {h}` でゴールを P ∨ Q にします。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply {h}` でゴールを P ∨ Q にします。"
   apply h
-  Hint "`left` で P を選びます。"
+  Hint "選言の左側を示す。"
+  Hint (hidden := true) "`left` で P を選びます。"
   left
-  Hint "`exact {hp}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}`。"
   exact hp
-  Hint "次は Q を仮定します。`intro hq`。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "次は Q を仮定します。`intro hq`。"
   intro hq
-  Hint "`apply {h}` で選言を作る方針にします。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply {h}` で選言を作る方針にします。"
   apply h
-  Hint "`right` で Q を選びます。"
+  Hint "選言の右側を示す。"
+  Hint (hidden := true) "`right` で Q を選びます。"
   right
-  Hint "`exact {hq}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hq}`。"
   exact hq
-  Hint "逆方向では二つの否定と選言を仮定します。`intro h hpq`。"
+  Hint "逆方向では二つの否定と選言を仮定します。。"
+  Hint (hidden := true) "逆方向では二つの否定と選言を仮定します。`intro h hpq`。"
   intro h hpq
-  Hint "選言を分解します。`rcases {hpq} with hp | hq`。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "選言を分解します。`rcases {hpq} with hp | hq`。"
   rcases hpq with hp | hq
-  Hint "連言の左側は ¬P です。`exact {h}.1 {hp}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "連言の左側は ¬P です。`exact {h}.1 {hp}`。"
   exact h.1 hp
-  Hint "連言の右側は ¬Q です。`exact {h}.2 {hq}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "連言の右側は ¬Q です。`exact {h}.2 {hq}`。"
   exact h.2 hq
 
 Conclusion "

@@ -10,9 +10,11 @@ Introduction "
 
 /-- 同値から逆方向を取り出す。表示された命題を証明してください。 -/
 Statement (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by
-  Hint "`apply {h}.mpr` でゴール P を Q にします。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply {h}.mpr` でゴール P を Q にします。"
   apply h.mpr
-  Hint "`exact {hq}` で Q を示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hq}` で Q を示します。"
   exact hq
 
 NewTheorem Iff.mpr

@@ -10,17 +10,23 @@ Introduction "
 
 /-- 排中律：どちらか一方は成り立つ。表示された命題を証明してください。 -/
 Statement (P : Prop) : P ∨ ¬ P := by
-  Hint "古典論理を利用することを明示します。`classical`。"
+  Hint "古典論理を利用することを明示します。。"
+  Hint (hidden := true) "古典論理を利用することを明示します。`classical`。"
   classical
-  Hint "`by_cases hp : P` で P が成り立つ場合と成り立たない場合に分けます。"
+  Hint (strict := true) "命題の真偽で場合分けする。"
+  Hint (hidden := true) "`by_cases hp : P` で P が成り立つ場合と成り立たない場合に分けます。"
   by_cases hp : P
-  Hint "第1の場合には P が成り立っています。`left` で左側を選びます。"
+  Hint "第1の場合には P が成り立っています。 で左側を選びます。"
+  Hint (hidden := true) "第1の場合には P が成り立っています。`left` で左側を選びます。"
   left
-  Hint "`exact {hp}` で P を証明します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で P を証明します。"
   exact hp
-  Hint "第2の場合には ¬ P が成り立っています。`right` で右側を選びます。"
+  Hint "第2の場合には ¬ P が成り立っています。 で右側を選びます。"
+  Hint (hidden := true) "第2の場合には ¬ P が成り立っています。`right` で右側を選びます。"
   right
-  Hint "`exact {hp}`。同じ名前でもこの場合には ¬ P の証明です。"
+  Hint "。同じ名前でもこの場合には ¬ P の証明です。"
+  Hint (hidden := true) "`exact {hp}`。同じ名前でもこの場合には ¬ P の証明です。"
   exact hp
 
 NewTactic «classical»

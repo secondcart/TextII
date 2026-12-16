@@ -10,13 +10,17 @@ Introduction "
 
 /-- 一点集合の包含と subst。表示された命題を証明してください。 -/
 Statement : ({1} : Set ℤ) ⊆ {1, 2} := by
-  Hint "`intro x hx` で左側の集合の任意の元を取ります。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro x hx` で左側の集合の任意の元を取ります。"
   intro x hx
-  Hint "`have heq : {x} = 1 := Set.mem_singleton_iff.mp {hx}` で等号を得ます。"
+  Hint (strict := true) "後で利用する中間結果を証明する。"
+  Hint (hidden := true) "`have heq : {x} = 1 := Set.mem_singleton_iff.mp {hx}` で等号を得ます。"
   have heq : x = 1 := Set.mem_singleton_iff.mp hx
-  Hint "`subst {x}` で x を 1 に置き換えます。"
+  Hint "等しい対象を置き換える。"
+  Hint (hidden := true) "`subst {x}` で x を 1 に置き換えます。"
   subst x
-  Hint "1 が右の集合に属することは `simp` で確認できます。"
+  Hint "1 が右の集合に属することは  で確認できます。"
+  Hint (hidden := true) "1 が右の集合に属することは `simp` で確認できます。"
   simp
 
 NewTactic subst

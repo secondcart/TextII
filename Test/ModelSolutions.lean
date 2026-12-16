@@ -5596,22 +5596,22 @@ example (n k : ℕ) : TextII.addRec n k = n + k := by
   exact Nat.rec (motive := fun j => TextII.addRec n j = n + j) (TextII.addRecEqZero n) (TextII.addRecEqStep n) k
 
 example : TextII.intRel (3, 1) (5, 3) := by
-  change 3 + 3 = 1 + 5
+  rw [TextII.intRel_iff]
   norm_num
 
 example (p : TextII.IntPair) : TextII.intRel p p := by
-  change p.1 + p.2 = p.2 + p.1
+  rw [TextII.intRel_iff]
   exact Nat.add_comm p.1 p.2
 
 example (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.intRel q p := by
-  change p.1 + q.2 = p.2 + q.1 at h
-  change q.1 + p.2 = q.2 + p.1
+  rw [TextII.intRel_iff] at h
+  rw [TextII.intRel_iff]
   omega
 
 example (p q r : TextII.IntPair) (hpq : TextII.intRel p q) (hqr : TextII.intRel q r) : TextII.intRel p r := by
-  change p.1 + q.2 = p.2 + q.1 at hpq
-  change q.1 + r.2 = q.2 + r.1 at hqr
-  change p.1 + r.2 = p.2 + r.1
+  rw [TextII.intRel_iff] at hpq
+  rw [TextII.intRel_iff] at hqr
+  rw [TextII.intRel_iff]
   omega
 
 example (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.mkInt p = TextII.mkInt q := by

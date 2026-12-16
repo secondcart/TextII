@@ -3,3 +3,5 @@
 *.olean
 *.ilean
 __pycache__/
+
+*:Zone.Identifier

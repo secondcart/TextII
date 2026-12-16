@@ -11,11 +11,14 @@ Introduction "
 
 /-- 偽な命題：7は偶数ではない。表示された命題を証明してください。 -/
 Statement : ¬ Even (7 : ℤ) := by
-  Hint "`intro h` で7が偶数だと仮定します。ゴールは `False` です。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro h` で7が偶数だと仮定します。ゴールは `False` です。"
   intro h
-  Hint "`rcases {h} with ⟨k, hk⟩` で整数と等式を取り出しましょう。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with ⟨k, hk⟩` で整数と等式を取り出しましょう。"
   rcases h with ⟨k, hk⟩
-  Hint "整数を2回足して7にはなりません。`omega` は整数の線形算術からこの矛盾を示せます。"
+  Hint "整数を2回足して7にはなりません。 は整数の線形算術からこの矛盾を示せます。"
+  Hint (hidden := true) "整数を2回足して7にはなりません。`omega` は整数の線形算術からこの矛盾を示せます。"
   omega
 
 NewTactic intro rcases omega

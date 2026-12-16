@@ -10,9 +10,11 @@ Introduction "
 
 /-- 前件肯定：後ろ向き推論。表示された命題を証明してください。 -/
 Statement (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  Hint "`apply {hpq}` で結論 Q を得るために必要な前提 P をゴールにします。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply {hpq}` で結論 Q を得るために必要な前提 P をゴールにします。"
   apply hpq
-  Hint "P の証明が既にあります。`exact {hp}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "P の証明が既にあります。`exact {hp}`。"
   exact hp
 
 Conclusion "

@@ -10,9 +10,11 @@ Introduction "
 
 /-- 多重量化の否定。表示された命題を証明してください。 -/
 Statement {α β : Type*} (A : Set α) (B : Set β) (P : α → β → Prop) : (¬ (∀ x ∈ A, ∃ y ∈ B, P x y)) ↔ (∃ x ∈ A, ∀ y ∈ B, ¬ P x y) := by
-  Hint "`rw [TextII.notBForall]` で外側の全称量化を否定します。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [TextII.notBForall]` で外側の全称量化を否定します。"
   rw [TextII.notBForall]
-  Hint "`simp only [TextII.notBExists]` で量化の内側にある存在命題の否定を書き換えます。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp only [TextII.notBExists]` で量化の内側にある存在命題の否定を書き換えます。"
   simp only [TextII.notBExists]
 
 NewTheorem TextII.notBForall TextII.notBExists

@@ -10,11 +10,14 @@ Introduction "
 
 /-- 含意は一般には恒真式ではない。表示された命題を証明してください。 -/
 Statement : ¬ (∀ P Q : Prop, P → Q) := by
-  Hint "すべての命題に対して含意が成り立つと仮定します。`intro h`。"
+  Hint "すべての命題に対して含意が成り立つと仮定します。。"
+  Hint (hidden := true) "すべての命題に対して含意が成り立つと仮定します。`intro h`。"
   intro h
-  Hint "P を True、Q を False として具体化します。`apply {h} True False`。"
+  Hint "P を True、Q を False として具体化します。。"
+  Hint (hidden := true) "P を True、Q を False として具体化します。`apply {h} True False`。"
   apply h True False
-  Hint "ゴール True は `exact True.intro` で示せます。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "ゴール True は `exact True.intro` で示せます。"
   exact True.intro
 
 NewTheorem True.intro

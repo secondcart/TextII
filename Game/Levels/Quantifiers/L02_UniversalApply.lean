@@ -10,9 +10,11 @@ Introduction "
 
 /-- 全称命題を特定の元に適用する。表示された命題を証明してください。 -/
 Statement {α : Type*} (A : Set α) (P : α → Prop) (h : ∀ x ∈ A, P x) (a : α) (ha : a ∈ A) : P a := by
-  Hint "`{h}` を使ってゴールを所属条件に戻します。`apply {h}`。"
+  Hint "を使ってゴールを所属条件に戻します。。"
+  Hint (hidden := true) "`{h}` を使ってゴールを所属条件に戻します。`apply {h}`。"
   apply h
-  Hint "所属条件は `{ha}` です。`exact {ha}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "所属条件は `{ha}` です。`exact {ha}`。"
   exact ha
 
 Conclusion "

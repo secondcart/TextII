@@ -10,9 +10,11 @@ Introduction "
 
 /-- 演習4.4(1)：実数の平方の命題を否定する。表示された命題を証明してください。 -/
 Statement : (¬ (∀ x : ℝ, 0 ≤ x ^ 2)) ↔ (∃ x : ℝ, x ^ 2 < 0) := by
-  Hint "`rw [TextII.notAll]` で全称量化を否定します。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [TextII.notAll]` で全称量化を否定します。"
   rw [TextII.notAll]
-  Hint "`simp only [not_le]` で ¬(0≤x²) を x²<0 に変えます。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp only [not_le]` で ¬(0≤x²) を x²<0 に変えます。"
   simp only [not_le]
 
 NewTheorem TextII.notAll not_le

@@ -8,9 +8,10 @@ Introduction "Finite α は有限性を表す命題で、Fintype α は全要素
 
 /-- Fin n は有限型。 -/
 Statement (n : ℕ) : Finite (Fin n) := by
-  Hint "`infer_instance` で既に登録された有限性を利用します。"
+  Hint "現在のゴールに対応する証明操作を行う。"
+  Hint (hidden := true) "`infer_instance` で既に登録された有限性を利用します。"
   infer_instance
 
 NewTactic «infer_instance»
 
-Conclusion "Finite は具体的な列挙を保持しません。"
+Conclusion "Finite は具体的な列挙を保持しません。\n\n### 証明の流れとLeanの対応\n1. 現在のゴールに対応する証明操作を行う。 Lean：`infer_instance`"

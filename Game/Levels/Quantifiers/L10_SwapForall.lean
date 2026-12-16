@@ -10,15 +10,20 @@ Introduction "
 
 /-- 全称量化どうしの交換。表示された命題を証明してください。 -/
 Statement {α β : Type*} (P : α → β → Prop) : (∀ x : α, ∀ y : β, P x y) ↔ (∀ y : β, ∀ x : α, P x y) := by
-  Hint "`constructor` で2方向に分けます。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "`constructor` で2方向に分けます。"
   constructor
-  Hint "順方向です。`intro h y x` で仮定と新しい順序の変数を導入します。"
+  Hint "順方向です。 で仮定と新しい順序の変数を導入します。"
+  Hint (hidden := true) "順方向です。`intro h y x` で仮定と新しい順序の変数を導入します。"
   intro h y x
-  Hint "元の順序で仮定を適用します。`exact {h} {x} {y}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "元の順序で仮定を適用します。`exact {h} {x} {y}`。"
   exact h x y
-  Hint "逆方向です。`intro h x y`。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "逆方向です。`intro h x y`。"
   intro h x y
-  Hint "仮定の順序に合わせて `exact {h} {y} {x}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "仮定の順序に合わせて `exact {h} {y} {x}`。"
   exact h y x
 
 Conclusion "

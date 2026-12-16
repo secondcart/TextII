@@ -11,13 +11,17 @@ Introduction "
 /-- 場合分けによる存在証明の論理構造。表示された命題を証明してください。 -/
 Statement {α : Type*} (P : Prop) (R : α → Prop) (u v : α)
     (hu : P → R u) (hv : ¬ P → R v) : ∃ x : α, R x := by
-  Hint "古典論理を明示します。`classical`。"
+  Hint "古典論理の決定可能性を利用できるようにする。"
+  Hint (hidden := true) "古典論理を明示します。`classical`。"
   classical
-  Hint "`by_cases hp : P` で場合分けします。"
+  Hint (strict := true) "命題の真偽で場合分けする。"
+  Hint (hidden := true) "`by_cases hp : P` で場合分けします。"
   by_cases hp : P
-  Hint "P が成立する場合、u とその性質の証明を与えます。`exact ⟨{u}, {hu} {hp}⟩`。"
+  Hint "P が成立する場合、u とその性質の証明を与えます。。"
+  Hint (hidden := true) "P が成立する場合、u とその性質の証明を与えます。`exact ⟨{u}, {hu} {hp}⟩`。"
   exact ⟨u, hu hp⟩
-  Hint "P が成立しない場合は v を選びます。`exact ⟨{v}, {hv} {hp}⟩`。"
+  Hint "P が成立しない場合は v を選びます。。"
+  Hint (hidden := true) "P が成立しない場合は v を選びます。`exact ⟨{v}, {hv} {hp}⟩`。"
   exact ⟨v, hv hp⟩
 
 Conclusion "

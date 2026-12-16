@@ -10,7 +10,8 @@ Introduction "
 
 /-- 演習6.3(5)：空集合は元ではない。表示された命題を証明してください。 -/
 Statement : TextII.Obj.empty ∉ TextII.mixedA := by
-  Hint "`simp [TextII.mixedA]` で空集合の符号が数の符号と異なることを示します。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp [TextII.mixedA]` で空集合の符号が数の符号と異なることを示します。"
   simp [TextII.mixedA]
 
 Conclusion "

@@ -10,13 +10,17 @@ Introduction "
 
 /-- 空集合についての全称命題。表示された命題を証明してください。 -/
 Statement {α : Type*} (P : α → Prop) : ∀ x ∈ (∅ : Set α), P x := by
-  Hint "`intro x hx` で元と所属を仮定します。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro x hx` で元と所属を仮定します。"
   intro x hx
-  Hint "前回学んだ `exfalso` でゴールを False にします。"
+  Hint "前回学んだ  でゴールを False にします。"
+  Hint (hidden := true) "前回学んだ `exfalso` でゴールを False にします。"
   exfalso
-  Hint "空集合への所属は定義上 False です。`change False at {hx}`。"
+  Hint "空集合への所属は定義上 False です。。"
+  Hint (hidden := true) "空集合への所属は定義上 False です。`change False at {hx}`。"
   change False at hx
-  Hint "`exact {hx}` で矛盾を示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hx}` で矛盾を示します。"
   exact hx
 
 Conclusion "

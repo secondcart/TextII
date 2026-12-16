@@ -10,7 +10,8 @@ Introduction "
 
 /-- 演習5.2(2)：前件肯定を一行で表す。表示された命題を証明してください。 -/
 Statement (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  Hint "`exact {hpq} {hp}` と書くと、含意に P の証明を渡し Q を得られます。"
+  Hint "と書くと、含意に P の証明を渡し Q を得られます。"
+  Hint (hidden := true) "`exact {hpq} {hp}` と書くと、含意に P の証明を渡し Q を得られます。"
   exact hpq hp
 
 Conclusion "

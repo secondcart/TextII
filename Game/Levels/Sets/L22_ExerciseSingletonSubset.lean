@@ -10,13 +10,17 @@ Introduction "
 
 /-- 演習6.3(3)：一点集合は部分集合。表示された命題を証明してください。 -/
 Statement : ({TextII.Obj.num 1} : Set TextII.Obj) ⊆ TextII.mixedA := by
-  Hint "`intro x hx` で左の集合の任意の元を取ります。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro x hx` で左の集合の任意の元を取ります。"
   intro x hx
-  Hint "`rw [Set.mem_singleton_iff] at {hx}` で等号に変えます。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [Set.mem_singleton_iff] at {hx}` で等号に変えます。"
   rw [Set.mem_singleton_iff] at hx
-  Hint "`subst {x}` で唯一の元に置き換えます。"
+  Hint "等しい対象を置き換える。"
+  Hint (hidden := true) "`subst {x}` で唯一の元に置き換えます。"
   subst x
-  Hint "`simp [TextII.mixedA]` で所属を示します。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp [TextII.mixedA]` で所属を示します。"
   simp [TextII.mixedA]
 
 Conclusion "

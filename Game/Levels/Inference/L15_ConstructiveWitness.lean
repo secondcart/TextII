@@ -10,9 +10,11 @@ Introduction "
 
 /-- 具体的な証人を与える存在証明。表示された命題を証明してください。 -/
 Statement : ∃ x : ℤ, x + 1 = 3 := by
-  Hint "候補は x=2 です。`refine ⟨2, ?_⟩` で等式の証明を残します。"
+  Hint "候補は x=2 です。 で等式の証明を残します。"
+  Hint (hidden := true) "候補は x=2 です。`refine ⟨2, ?_⟩` で等式の証明を残します。"
   refine ⟨2, ?_⟩
-  Hint "具体的な整数の等式なので `norm_num` で確認します。"
+  Hint "具体的な整数の等式なので  で確認します。"
+  Hint (hidden := true) "具体的な整数の等式なので `norm_num` で確認します。"
   norm_num
 
 Conclusion "

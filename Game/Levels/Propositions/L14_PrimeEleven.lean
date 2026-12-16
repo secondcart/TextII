@@ -11,7 +11,8 @@ Introduction "
 
 /-- 演習：11は素数である。表示された命題を証明してください。 -/
 Statement : Nat.Prime 11 := by
-  Hint "計算で判定できる命題です。`decide` を使いましょう。"
+  Hint "計算で判定できる命題です。 を使いましょう。"
+  Hint (hidden := true) "計算で判定できる命題です。`decide` を使いましょう。"
   decide
 
 

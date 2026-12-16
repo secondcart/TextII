@@ -1,0 +1,31 @@
+PASS: Propositions: 16 levels, 92 hints
+PASS: Connectives: 16 levels, 238 hints
+PASS: Implications: 17 levels, 196 hints
+PASS: Quantifiers: 25 levels, 228 hints
+PASS: Inference: 21 levels, 192 hints
+PASS: Sets: 24 levels, 200 hints
+PASS: SetOperations: 20 levels, 290 hints
+PASS: SetFamilies: 27 levels, 364 hints
+PASS: PowersetsProducts: 29 levels, 200 hints
+PASS: Relations: 29 levels, 246 hints
+PASS: EquivalenceRelations: 33 levels, 446 hints
+PASS: OrderRelations: 41 levels, 554 hints
+PASS: Maps: 34 levels, 228 hints
+PASS: Bijections: 32 levels, 278 hints
+PASS: ImagesPreimages: 38 levels, 548 hints
+PASS: CompositionQuotients: 34 levels, 234 hints
+PASS: FiniteInfinite: 45 levels, 268 hints
+PASS: CardinalityBijections: 53 levels, 450 hints
+PASS: CountableSets: 56 levels, 440 hints
+PASS: UncountableSets: 44 levels, 226 hints
+PASS: CantorTheorem: 33 levels, 162 hints
+PASS: NaiveSetTheory: 27 levels, 142 hints
+PASS: ZFCAxioms: 35 levels, 296 hints
+PASS: ChoiceAxiom: 42 levels, 344 hints
+PASS: NaturalConstruction: 44 levels, 304 hints
+PASS: NumberConstruction: 66 levels, 526 hints
+PASS: StructureIsomorphisms: 39 levels, 280 hints
+PASS: BasicExercises: 39 levels, 370 hints
+PASS: AdvancedExercises: 37 levels, 260 hints
+PASS: 996 levels, 8602 hints, registered tactics/theorems/definitions, matching model solutions.
+Lean elaboration and actual game play are NOT checked by this script.

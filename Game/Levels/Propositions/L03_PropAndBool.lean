@@ -14,11 +14,14 @@ Introduction "
 /-- PropとBoolを区別する。表示された命題を証明してください。 -/
 Statement : decide ((2 : ℕ) + 3 = 5) = true ∧
     decide ((2 : ℕ) + 3 = 6) = false := by
-  Hint "`constructor` で二つの等式に分けましょう。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "`constructor` で二つの等式に分けましょう。"
   constructor
-  Hint "1つ目は真な等式の判定です。タクティク `decide` で確認できます。"
+  Hint "1つ目は真な等式の判定です。タクティク  で確認できます。"
+  Hint (hidden := true) "1つ目は真な等式の判定です。タクティク `decide` で確認できます。"
   decide
-  Hint "次は偽な等式の判定結果が `false` であることです。`decide` を実行しましょう。"
+  Hint "次は偽な等式の判定結果が  であることです。 を実行しましょう。"
+  Hint (hidden := true) "次は偽な等式の判定結果が `false` であることです。`decide` を実行しましょう。"
   decide
 
 NewTactic constructor decide

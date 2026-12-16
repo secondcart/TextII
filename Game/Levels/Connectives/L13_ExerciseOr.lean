@@ -10,11 +10,14 @@ P(n) ∨ Q(n) を日本語で読みましょう。仮定は連言です。第3�
 
 /-- 演習2.4(2)：選言。表示された命題を証明してください。 -/
 Statement (n : ℤ) (h : Even n ∧ 3 ∣ n) : Even n ∨ 3 ∣ n := by
-  Hint "`rcases {h} with ⟨he, h3⟩` で分けます。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with ⟨he, h3⟩` で分けます。"
   rcases h with ⟨he, h3⟩
-  Hint "`right` で3の倍数性を選びます。"
+  Hint "選言の右側を示す。"
+  Hint (hidden := true) "`right` で3の倍数性を選びます。"
   right
-  Hint "`exact {h3}` で示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {h3}` で示します。"
   exact h3
 
 

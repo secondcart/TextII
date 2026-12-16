@@ -10,9 +10,11 @@ Introduction "
 
 /-- 前件肯定：前向き推論。表示された命題を証明してください。 -/
 Statement (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  Hint "仮定 hp を Q の証明に変えます。`apply {hpq} at {hp}`。"
+  Hint "仮定 hp を Q の証明に変えます。。"
+  Hint (hidden := true) "仮定 hp を Q の証明に変えます。`apply {hpq} at {hp}`。"
   apply hpq at hp
-  Hint "今の hp は Q の証明です。`exact {hp}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "今の hp は Q の証明です。`exact {hp}`。"
   exact hp
 
 Conclusion "

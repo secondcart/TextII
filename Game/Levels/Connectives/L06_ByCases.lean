@@ -10,15 +10,20 @@ Introduction "
 
 /-- 命題の真偽による場合分け。表示された命題を証明してください。 -/
 Statement (P : Prop) : P ∨ ¬ P := by
-  Hint "`by_cases hp : P` で二つの場合に分けます。"
+  Hint (strict := true) "命題の真偽で場合分けする。"
+  Hint (hidden := true) "`by_cases hp : P` で二つの場合に分けます。"
   by_cases hp : P
-  Hint "最初は {hp} : P です。`left` を使います。"
+  Hint "最初は {hp} : P です。 を使います。"
+  Hint (hidden := true) "最初は {hp} : P です。`left` を使います。"
   left
-  Hint "`exact {hp}` で示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で示します。"
   exact hp
-  Hint "次は {hp} : ¬ P です。`right` を使います。"
+  Hint "次は {hp} : ¬ P です。 を使います。"
+  Hint (hidden := true) "次は {hp} : ¬ P です。`right` を使います。"
   right
-  Hint "`exact {hp}` で示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で示します。"
   exact hp
 
 NewTactic by_cases

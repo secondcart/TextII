@@ -10,13 +10,17 @@ Introduction "
 
 /-- 混合集合：二重の一点集合に対応する部分集合。表示された命題を証明してください。 -/
 Statement : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.mixedC := by
-  Hint "`intro x hx` で左の一点集合の元を取ります。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro x hx` で左の一点集合の元を取ります。"
   intro x hx
-  Hint "`rw [Set.mem_singleton_iff] at {hx}` で元が唯一の要素と等しいことを示します。"
+  Hint "等式または同値を用いて書き換える。"
+  Hint (hidden := true) "`rw [Set.mem_singleton_iff] at {hx}` で元が唯一の要素と等しいことを示します。"
   rw [Set.mem_singleton_iff] at hx
-  Hint "`subst {x}` で置き換えます。"
+  Hint "等しい対象を置き換える。"
+  Hint (hidden := true) "`subst {x}` で置き換えます。"
   subst x
-  Hint "`simp [TextII.mixedC]` で所属を確認します。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp [TextII.mixedC]` で所属を確認します。"
   simp [TextII.mixedC]
 
 Conclusion "

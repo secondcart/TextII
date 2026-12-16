@@ -12,11 +12,14 @@ Introduction "
 
 /-- 自由変数yと束縛変数x。表示された命題を証明してください。 -/
 Statement (y : ℝ) : HasGreater y := by
-  Hint "`unfold HasGreater` で存在命題を表示しましょう。"
+  Hint "定義を展開する。"
+  Hint (hidden := true) "`unfold HasGreater` で存在命題を表示しましょう。"
   unfold HasGreater
-  Hint "y より1だけ大きい数を選びます。`use y + 1` と入力してください。"
+  Hint "y より1だけ大きい数を選びます。 と入力してください。"
+  Hint (hidden := true) "y より1だけ大きい数を選びます。`use y + 1` と入力してください。"
   use y + 1
-  Hint "残った不等式 y + 1 > y を `linarith` で証明します。"
+  Hint "残った不等式 y + 1 > y を  で証明します。"
+  Hint (hidden := true) "残った不等式 y + 1 > y を `linarith` で証明します。"
   linarith
 
 NewTactic use linarith

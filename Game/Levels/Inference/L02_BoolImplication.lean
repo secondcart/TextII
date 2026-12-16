@@ -13,19 +13,26 @@ Statement : TextII.implicationBool true true = true ∧
     TextII.implicationBool true false = false ∧
     TextII.implicationBool false true = true ∧
     TextII.implicationBool false false = true := by
-  Hint "四つの等式は右結合の連言になっています。`constructor` で最初の等式と残りを分けます。"
+  Hint "四つの等式は右結合の連言になっています。 で最初の等式と残りを分けます。"
+  Hint (hidden := true) "四つの等式は右結合の連言になっています。`constructor` で最初の等式と残りを分けます。"
   constructor
-  Hint "具体的な Bool の計算なので `decide` が使えます。"
+  Hint "具体的な Bool の計算なので  が使えます。"
+  Hint (hidden := true) "具体的な Bool の計算なので `decide` が使えます。"
   decide
-  Hint "残り三つの連言を `constructor` で分けます。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "残り三つの連言を `constructor` で分けます。"
   constructor
-  Hint "真から偽への含意の値は偽です。`decide`。"
+  Hint "決定可能な命題を計算で確認する。"
+  Hint (hidden := true) "真から偽への含意の値は偽です。`decide`。"
   decide
-  Hint "残り二つを `constructor` で分けます。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "残り二つを `constructor` で分けます。"
   constructor
-  Hint "前件が偽、後件が真の場合です。`decide`。"
+  Hint "決定可能な命題を計算で確認する。"
+  Hint (hidden := true) "前件が偽、後件が真の場合です。`decide`。"
   decide
-  Hint "前件も後件も偽の場合です。`decide`。"
+  Hint "決定可能な命題を計算で確認する。"
+  Hint (hidden := true) "前件も後件も偽の場合です。`decide`。"
   decide
 
 NewDefinition TextII.implicationBool

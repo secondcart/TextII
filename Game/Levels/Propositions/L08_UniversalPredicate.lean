@@ -11,11 +11,14 @@ Introduction "
 
 /-- 全称量化で変数を束縛する。表示された命題を証明してください。 -/
 Statement : ∀ x : ℝ, SquareNonnegative x := by
-  Hint "`intro x` で任意の実数 x を仮定欄に導入します。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro x` で任意の実数 x を仮定欄に導入します。"
   intro x
-  Hint "`unfold SquareNonnegative` で定義を展開します。"
+  Hint "定義を展開する。"
+  Hint (hidden := true) "`unfold SquareNonnegative` で定義を展開します。"
   unfold SquareNonnegative
-  Hint "`exact sq_nonneg {x}` でその実数の平方の非負性を示しましょう。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact sq_nonneg {x}` でその実数の平方の非負性を示しましょう。"
   exact sq_nonneg x
 
 

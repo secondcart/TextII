@@ -10,15 +10,20 @@ Introduction "
 
 /-- 同値と双方向の含意：証明項で組み立てる。表示された命題を証明してください。 -/
 Statement (P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) := by
-  Hint "外側の同値を `constructor` で分けます。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "外側の同値を `constructor` で分けます。"
   constructor
-  Hint "P ↔ Q の証明を `intro h` で仮定します。"
+  Hint "P ↔ Q の証明を  で仮定します。"
+  Hint (hidden := true) "P ↔ Q の証明を `intro h` で仮定します。"
   intro h
-  Hint "二方向の含意で連言を構成します。`exact ⟨{h}.mp, {h}.mpr⟩`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "二方向の含意で連言を構成します。`exact ⟨{h}.mp, {h}.mpr⟩`。"
   exact ⟨h.mp, h.mpr⟩
-  Hint "逆方向では連言を仮定します。`intro h`。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "逆方向では連言を仮定します。`intro h`。"
   intro h
-  Hint "二方向の含意から同値を構成します。`exact ⟨{h}.1, {h}.2⟩`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "二方向の含意から同値を構成します。`exact ⟨{h}.1, {h}.2⟩`。"
   exact ⟨h.1, h.2⟩
 
 Conclusion "

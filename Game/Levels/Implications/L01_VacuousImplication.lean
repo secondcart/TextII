@@ -10,11 +10,14 @@ Introduction "
 
 /-- 偽の仮定を持つ含意。表示された命題を証明してください。 -/
 Statement : (4 : ℤ) ∣ 3 → Even (3 : ℤ) := by
-  Hint "含意を証明するため、`intro h` で 4 ∣ 3 を仮定します。"
+  Hint "含意を証明するため、 で 4 ∣ 3 を仮定します。"
+  Hint (hidden := true) "含意を証明するため、`intro h` で 4 ∣ 3 を仮定します。"
   intro h
-  Hint "仮定が偽なので、`exfalso` でゴールを False に変更します。"
+  Hint "仮定が偽なので、 でゴールを False に変更します。"
+  Hint (hidden := true) "仮定が偽なので、`exfalso` でゴールを False に変更します。"
   exfalso
-  Hint "`norm_num at {h}` で仮定 4 ∣ 3 を計算し、矛盾を示します。"
+  Hint "具体的な数値を計算する。"
+  Hint (hidden := true) "`norm_num at {h}` で仮定 4 ∣ 3 を計算し、矛盾を示します。"
   norm_num at h
 
 NewTactic exfalso

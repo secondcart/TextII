@@ -10,7 +10,8 @@ Introduction "
 
 /-- 混合集合：数の符号の所属。表示された命題を証明してください。 -/
 Statement : TextII.Obj.num 1 ∈ TextII.mixedC := by
-  Hint "`simp [TextII.mixedC]` で定義と所属条件を簡約します。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "`simp [TextII.mixedC]` で定義と所属条件を簡約します。"
   simp [TextII.mixedC]
 
 NewDefinition TextII.Obj TextII.mixedC

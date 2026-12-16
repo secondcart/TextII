@@ -10,25 +10,35 @@ Introduction "
 
 /-- 型全体での全称量化の否定。表示された命題を証明してください。 -/
 Statement {α : Type*} (P : α → Prop) : (¬ (∀ x : α, P x)) ↔ (∃ x : α, ¬ P x) := by
-  Hint "`constructor` で両方向に分けます。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "`constructor` で両方向に分けます。"
   constructor
-  Hint "`intro h` で全称命題の否定を仮定します。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro h` で全称命題の否定を仮定します。"
   intro h
-  Hint "`by_contra hnone` で反例がないと仮定します。"
+  Hint "結論の否定を仮定して矛盾を導く。"
+  Hint (hidden := true) "`by_contra hnone` で反例がないと仮定します。"
   by_contra hnone
-  Hint "`apply {h}` で全称命題をゴールにします。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply {h}` で全称命題をゴールにします。"
   apply h
-  Hint "`intro x` で任意の元を固定します。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro x` で任意の元を固定します。"
   intro x
-  Hint "`by_contra hx` で P x の否定を仮定します。"
+  Hint "結論の否定を仮定して矛盾を導く。"
+  Hint (hidden := true) "`by_contra hx` で P x の否定を仮定します。"
   by_contra hx
-  Hint "反例を作って矛盾させます。`exact {hnone} ⟨{x}, {hx}⟩`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "反例を作って矛盾させます。`exact {hnone} ⟨{x}, {hx}⟩`。"
   exact hnone ⟨x, hx⟩
-  Hint "逆方向です。`intro h hall`。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "逆方向です。`intro h hall`。"
   intro h hall
-  Hint "`rcases {h} with ⟨x, hx⟩` で反例を取り出します。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with ⟨x, hx⟩` で反例を取り出します。"
   rcases h with ⟨x, hx⟩
-  Hint "`exact {hx} ({hall} {x})` で矛盾します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hx} ({hall} {x})` で矛盾します。"
   exact hx (hall x)
 
 Conclusion "

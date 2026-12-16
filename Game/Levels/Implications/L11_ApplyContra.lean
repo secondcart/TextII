@@ -10,9 +10,11 @@ Introduction "
 
 /-- 対偶の定理を具体的な整数に使う。表示された命題を証明してください。 -/
 Statement (n : ℤ) : ¬ Even n → ¬ (4 ∣ n) := by
-  Hint "`apply (TextII.contraIff (4 ∣ n) (Even n)).mp` で元の命題に戻します。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply (TextII.contraIff (4 ∣ n) (Even n)).mp` で元の命題に戻します。"
   apply (TextII.contraIff (4 ∣ n) (Even n)).mp
-  Hint "`exact TextII.evenOfFour n` で証明済みの元の命題を利用します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact TextII.evenOfFour n` で証明済みの元の命題を利用します。"
   exact TextII.evenOfFour n
 
 NewTheorem TextII.contraIff TextII.evenOfFour

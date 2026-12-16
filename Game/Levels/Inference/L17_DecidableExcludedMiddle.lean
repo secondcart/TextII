@@ -10,15 +10,20 @@ Introduction "
 
 /-- 決定可能性が与えられた命題の排中律。表示された命題を証明してください。 -/
 Statement (P : Prop) [Decidable P] : P ∨ ¬ P := by
-  Hint "`by_cases hp : P` で二つの場合を作ります。"
+  Hint (strict := true) "命題の真偽で場合分けする。"
+  Hint (hidden := true) "`by_cases hp : P` で二つの場合を作ります。"
   by_cases hp : P
-  Hint "P の場合は `left`。"
+  Hint "選言の左側を示す。"
+  Hint (hidden := true) "P の場合は `left`。"
   left
-  Hint "`exact {hp}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}`。"
   exact hp
-  Hint "¬P の場合は `right`。"
+  Hint "選言の右側を示す。"
+  Hint (hidden := true) "¬P の場合は `right`。"
   right
-  Hint "`exact {hp}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}`。"
   exact hp
 
 Conclusion "

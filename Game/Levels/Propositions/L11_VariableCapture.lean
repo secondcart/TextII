@@ -11,11 +11,14 @@ Introduction "
 
 /-- 変数捕獲：名前を変えると意味が変わる例。表示された命題を証明してください。 -/
 Statement : ¬ (∃ y : ℝ, y > y) := by
-  Hint "`intro h` で自分自身より大きい実数が存在すると仮定します。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro h` で自分自身より大きい実数が存在すると仮定します。"
   intro h
-  Hint "`rcases {h} with ⟨y, hy⟩` で証人 y と不等式を取り出します。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with ⟨y, hy⟩` で証人 y と不等式を取り出します。"
   rcases h with ⟨y, hy⟩
-  Hint "`{hy}` は同じ実数どうしの厳密な大小関係です。`linarith` で矛盾を示しましょう。"
+  Hint "は同じ実数どうしの厳密な大小関係です。 で矛盾を示しましょう。"
+  Hint (hidden := true) "`{hy}` は同じ実数どうしの厳密な大小関係です。`linarith` で矛盾を示しましょう。"
   linarith
 
 

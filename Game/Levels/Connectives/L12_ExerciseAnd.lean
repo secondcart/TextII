@@ -10,11 +10,14 @@ Introduction "
 
 /-- 演習2.4(1)：連言。表示された命題を証明してください。 -/
 Statement (n : ℤ) (he : Even n) (h3 : 3 ∣ n) : Even n ∧ 3 ∣ n := by
-  Hint "最も外側は ∧ です。`constructor` を使います。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "最も外側は ∧ です。`constructor` を使います。"
   constructor
-  Hint "偶数性には `exact {he}` を使います。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "偶数性には `exact {he}` を使います。"
   exact he
-  Hint "3の倍数性には `exact {h3}` を使います。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "3の倍数性には `exact {h3}` を使います。"
   exact h3
 
 

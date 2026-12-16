@@ -83,7 +83,7 @@ for name in worlds:
         goal_end = src.index(' := by\n', start)+len(' := by')
         goal = src[start:goal_end]
         body = src[goal_end+1:].split('\n\n',1)[0].splitlines()
-        assert len(body)%2==0 and body, file
+        assert len(body)%3==0 and body, file
         steps=[]
         for kind, names in new_names.items():
             for n in names.intersection(occurrences(goal)):
@@ -93,8 +93,9 @@ for name in worlds:
             # New notation hides the definition name from the lexical checker.
             if "⁻¹'" in goal:
                 assert 'Set.preimage' in active['Definition'], (file, 'preimage not unlocked')
-        for hint, tactic in zip(body[::2], body[1::2]):
-            assert hint.startswith('  Hint "') and hint.endswith('"'), (file,hint)
+        for hint, hidden, tactic in zip(body[::3], body[1::3], body[2::3]):
+            assert hidden.startswith('  Hint (hidden := true) "') and hidden.endswith('"'), (file, hidden)
+            assert hint.startswith(('  Hint "', '  Hint (strict := true) "')) and hint.endswith('"'), (file,hint)
             assert not re.search(r'(?<![\\{])\{\s*\d+\s*\}', hint), (file, 'numeric Hint interpolation', hint)
             if name in ('PowersetsProducts','Relations','EquivalenceRelations','OrderRelations','Maps','Bijections','ImagesPreimages','CompositionQuotients','FiniteInfinite','CardinalityBijections','CountableSets','UncountableSets','CantorTheorem','NaiveSetTheory','ZFCAxioms','ChoiceAxiom','NaturalConstruction','NumberConstruction','StructureIsomorphisms','BasicExercises','AdvancedExercises'):
                 assert '{' not in hint and '}' not in hint, (file, 'literal braces in new Hint', hint)
@@ -120,7 +121,7 @@ for name in worlds:
                 if True:
                     assert definition in active['Definition'], (file, definition, 'new definition not yet unlocked')
             steps.append(tactic)
-            hints+=1
+            hints+=2
         assert all('·' not in step for step in steps), file
         expected.append('example '+goal+'\n'+'\n'.join(steps))
     print(f'PASS: {name}: {len(files)} levels, {hints-before} hints')

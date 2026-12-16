@@ -10,13 +10,17 @@ Introduction "
 
 /-- 命題関数と連言。表示された命題を証明してください。 -/
 Statement (x : ℝ) (h₀ : x > 0) (h₁ : x < 1) : TextII.inside x := by
-  Hint "`unfold TextII.inside` で定義を展開します。"
+  Hint "定義を展開する。"
+  Hint (hidden := true) "`unfold TextII.inside` で定義を展開します。"
   unfold TextII.inside
-  Hint "`constructor` で二つの不等式に分けます。"
+  Hint "結論を構成する条件を個別に示す。"
+  Hint (hidden := true) "`constructor` で二つの不等式に分けます。"
   constructor
-  Hint "最初のゴールは x > 0 です。`exact {h₀}` とします。"
+  Hint "最初のゴールは x > 0 です。 とします。"
+  Hint (hidden := true) "最初のゴールは x > 0 です。`exact {h₀}` とします。"
   exact h₀
-  Hint "次は x < 1 です。`exact {h₁}` とします。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "次は x < 1 です。`exact {h₁}` とします。"
   exact h₁
 
 NewDefinition TextII.inside

@@ -10,9 +10,11 @@ Introduction "
 
 /-- 同値から順方向を取り出す。表示された命題を証明してください。 -/
 Statement (P Q : Prop) (h : P ↔ Q) (hp : P) : Q := by
-  Hint "`apply {h}.mp` でゴール Q を P にします。"
+  Hint "結論を導く定理の前提を新たな目標とする。"
+  Hint (hidden := true) "`apply {h}.mp` でゴール Q を P にします。"
   apply h.mp
-  Hint "`exact {hp}` で P を示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で P を示します。"
   exact hp
 
 NewTheorem Iff.mp

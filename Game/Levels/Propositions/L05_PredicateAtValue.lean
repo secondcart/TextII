@@ -12,9 +12,11 @@ Introduction "
 
 /-- 命題関数に値を代入する。表示された命題を証明してください。 -/
 Statement : SquareNonnegative (-3) := by
-  Hint "`unfold SquareNonnegative` で名前を定義の内容に置き換えましょう。"
+  Hint "定義を展開する。"
+  Hint (hidden := true) "`unfold SquareNonnegative` で名前を定義の内容に置き換えましょう。"
   unfold SquareNonnegative
-  Hint "(-3) の2乗は9です。`norm_num` で不等式を確かめましょう。"
+  Hint "(-3) の2乗は9です。 で不等式を確かめましょう。"
+  Hint (hidden := true) "(-3) の2乗は9です。`norm_num` で不等式を確かめましょう。"
   norm_num
 
 NewTactic unfold

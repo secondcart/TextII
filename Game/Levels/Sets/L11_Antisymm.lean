@@ -10,7 +10,8 @@ Introduction "
 
 /-- 双方向の包含から等号を得る。表示された命題を証明してください。 -/
 Statement {α : Type*} (A B : Set α) (hAB : A ⊆ B) (hBA : B ⊆ A) : A = B := by
-  Hint "`exact Set.Subset.antisymm {hAB} {hBA}` で双方向の包含を渡します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact Set.Subset.antisymm {hAB} {hBA}` で双方向の包含を渡します。"
   exact Set.Subset.antisymm hAB hBA
 
 NewTheorem Set.Subset.antisymm TextII.eqIffSubsetBoth

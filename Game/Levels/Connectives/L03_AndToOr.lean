@@ -10,11 +10,14 @@ Introduction "
 
 /-- 連言から選言を導く。表示された命題を証明してください。 -/
 Statement (P Q : Prop) (h : P ∧ Q) : P ∨ Q := by
-  Hint "`rcases {h} with ⟨hp, hq⟩` で連言を分解します。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with ⟨hp, hq⟩` で連言を分解します。"
   rcases h with ⟨hp, hq⟩
-  Hint "`left` で選言の左側 P を示す方針を選びます。"
+  Hint "選言の左側を示す。"
+  Hint (hidden := true) "`left` で選言の左側 P を示す方針を選びます。"
   left
-  Hint "`exact {hp}` で示します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact {hp}` で示します。"
   exact hp
 
 NewTactic left right

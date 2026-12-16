@@ -10,7 +10,8 @@ Introduction "
 
 /-- 集合を要素とする集合。表示された命題を証明してください。 -/
 Statement : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
-  Hint "一点集合への所属を `simp` で簡約します。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "一点集合への所属を `simp` で簡約します。"
   simp
 
 Conclusion "

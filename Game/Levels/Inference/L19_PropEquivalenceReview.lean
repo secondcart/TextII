@@ -10,7 +10,8 @@ Introduction "
 
 /-- 演習5.2(1b)：Prop 上の同値を証明する。表示された命題を証明してください。 -/
 Statement (P Q : Prop) : (P → Q) ↔ (¬ P ∨ Q) := by
-  Hint "証明済みの定理に P、Q を渡すとゴールと一致します。`exact TextII.impAsOr {P} {Q}`。"
+  Hint "証明済みの定理に P、Q を渡すとゴールと一致します。。"
+  Hint (hidden := true) "証明済みの定理に P、Q を渡すとゴールと一致します。`exact TextII.impAsOr {P} {Q}`。"
   exact TextII.impAsOr P Q
 
 Conclusion "

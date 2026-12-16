@@ -10,11 +10,14 @@ Introduction "
 
 /-- 前件肯定を恒真式として表す。表示された命題を証明してください。 -/
 Statement (P Q : Prop) : (P ∧ (P → Q)) → Q := by
-  Hint "二つの前提が成立することを `intro h` で仮定します。"
+  Hint "二つの前提が成立することを  で仮定します。"
+  Hint (hidden := true) "二つの前提が成立することを `intro h` で仮定します。"
   intro h
-  Hint "`rcases {h} with ⟨hp, hpq⟩` で前提を分けます。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {h} with ⟨hp, hpq⟩` で前提を分けます。"
   rcases h with ⟨hp, hpq⟩
-  Hint "含意に前件の証明を渡します。`exact {hpq} {hp}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "含意に前件の証明を渡します。`exact {hpq} {hp}`。"
   exact hpq hp
 
 Conclusion "

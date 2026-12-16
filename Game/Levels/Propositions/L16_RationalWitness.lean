@@ -11,9 +11,11 @@ Introduction "
 
 /-- 演習：平方が9/4になる有理数が存在する。表示された命題を証明してください。 -/
 Statement : ∃ x : ℚ, x ^ 2 = 9 / 4 := by
-  Hint "3/2 は有理数です。`refine ⟨(3 / 2 : ℚ), ?_⟩` で証人を指定しましょう。"
+  Hint "3/2 は有理数です。 で証人を指定しましょう。"
+  Hint (hidden := true) "3/2 は有理数です。`refine ⟨(3 / 2 : ℚ), ?_⟩` で証人を指定しましょう。"
   refine ⟨(3 / 2 : ℚ), ?_⟩
-  Hint "残った等式 (3/2)² = 9/4 を `norm_num` で確かめます。"
+  Hint "残った等式 (3/2)² = 9/4 を  で確かめます。"
+  Hint (hidden := true) "残った等式 (3/2)² = 9/4 を `norm_num` で確かめます。"
   norm_num
 
 NewTactic refine

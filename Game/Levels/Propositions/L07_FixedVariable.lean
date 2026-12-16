@@ -11,9 +11,11 @@ x の値は具体的に分かりませんが、`SquareNonnegative x` はその�
 
 /-- 実数xを固定した命題。表示された命題を証明してください。 -/
 Statement (x : ℝ) : SquareNonnegative x := by
-  Hint "`unfold SquareNonnegative` で非負性を表す不等式にします。"
+  Hint "定義を展開する。"
+  Hint (hidden := true) "`unfold SquareNonnegative` で非負性を表す不等式にします。"
   unfold SquareNonnegative
-  Hint "`exact sq_nonneg {x}` で任意の実数の平方が非負であるという既知の定理を使います。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact sq_nonneg {x}` で任意の実数の平方が非負であるという既知の定理を使います。"
   exact sq_nonneg x
 
 NewTheorem sq_nonneg

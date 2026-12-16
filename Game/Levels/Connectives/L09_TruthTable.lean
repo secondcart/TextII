@@ -10,19 +10,26 @@ Introduction "
 
 /-- 真理値表をLeanで再現する。表示された命題を証明してください。 -/
 Statement (P Q : Prop) : ¬ (P ∧ Q) ↔ (¬ P ∨ ¬ Q) := by
-  Hint "`by_cases hp : P` で P の真偽を分けます。"
+  Hint (strict := true) "命題の真偽で場合分けする。"
+  Hint (hidden := true) "`by_cases hp : P` で P の真偽を分けます。"
   by_cases hp : P
-  Hint "P が真の場合、`by_cases hq : Q` でさらに分けます。"
+  Hint (strict := true) "命題の真偽で場合分けする。"
+  Hint (hidden := true) "P が真の場合、`by_cases hq : Q` でさらに分けます。"
   by_cases hq : Q
-  Hint "真・真の行では両辺が偽です。`simp [{hp}, {hq}]` とします。"
+  Hint "真・真の行では両辺が偽です。 とします。"
+  Hint (hidden := true) "真・真の行では両辺が偽です。`simp [{hp}, {hq}]` とします。"
   simp [hp, hq]
-  Hint "真・偽の行では両辺が真です。`simp [{hp}, {hq}]` とします。"
+  Hint "真・偽の行では両辺が真です。 とします。"
+  Hint (hidden := true) "真・偽の行では両辺が真です。`simp [{hp}, {hq}]` とします。"
   simp [hp, hq]
-  Hint "P が偽の場合にも `by_cases hq : Q` とします。"
+  Hint (strict := true) "命題の真偽で場合分けする。"
+  Hint (hidden := true) "P が偽の場合にも `by_cases hq : Q` とします。"
   by_cases hq : Q
-  Hint "偽・真の行です。`simp [{hp}, {hq}]` とします。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "偽・真の行です。`simp [{hp}, {hq}]` とします。"
   simp [hp, hq]
-  Hint "偽・偽の行です。`simp [{hp}, {hq}]` とします。"
+  Hint "指定された規則で式を簡約する。"
+  Hint (hidden := true) "偽・偽の行です。`simp [{hp}, {hq}]` とします。"
   simp [hp, hq]
 
 NewTactic simp

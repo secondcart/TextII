@@ -10,7 +10,8 @@ Introduction "
 
 /-- 演習2.4(4)：連言の否定。表示された命題を証明してください。 -/
 Statement (n : ℤ) : ¬ (Even n ∧ 3 ∣ n) ↔ (¬ Even n ∨ ¬ (3 ∣ n)) := by
-  Hint "`exact TextII.deMorganAnd (Even n) (3 ∣ n)` とします。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact TextII.deMorganAnd (Even n) (3 ∣ n)` とします。"
   exact TextII.deMorganAnd (Even n) (3 ∣ n)
 
 

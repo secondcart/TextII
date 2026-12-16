@@ -12,15 +12,20 @@ Introduction "
 
 /-- 反例：「すべての素数は奇数である」を否定する。表示された命題を証明してください。 -/
 Statement : ¬ (∀ n : ℕ, Nat.Prime n → Odd n) := by
-  Hint "`intro h` ですべての素数が奇数だと仮定します。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro h` ですべての素数が奇数だと仮定します。"
   intro h
-  Hint "`have hp : Nat.Prime 2 := by exact Nat.prime_two` と1行で入力して、2の素数性を確認します。"
+  Hint (strict := true) "と1行で入力して、2の素数性を確認します。"
+  Hint (hidden := true) "`have hp : Nat.Prime 2 := by exact Nat.prime_two` と1行で入力して、2の素数性を確認します。"
   have hp : Nat.Prime 2 := by exact Nat.prime_two
-  Hint "仮定 `{h}` に2と `{hp}` を与えます。`have ho : Odd (2 : ℕ) := {h} 2 {hp}` と書きましょう。"
+  Hint (strict := true) "仮定  に2と  を与えます。 と書きましょう。"
+  Hint (hidden := true) "仮定 `{h}` に2と `{hp}` を与えます。`have ho : Odd (2 : ℕ) := {h} 2 {hp}` と書きましょう。"
   have ho : Odd (2 : ℕ) := h 2 hp
-  Hint "`rcases {ho} with ⟨k, hk⟩` で奇数の定義から自然数 k と等式を得ます。"
+  Hint "仮定を分解し、必要な証人や条件を取り出す。"
+  Hint (hidden := true) "`rcases {ho} with ⟨k, hk⟩` で奇数の定義から自然数 k と等式を得ます。"
   rcases ho with ⟨k, hk⟩
-  Hint "2 = 2 * k + 1 は自然数 k では不可能です。`omega` で矛盾を示します。"
+  Hint "2 = 2 * k + 1 は自然数 k では不可能です。 で矛盾を示します。"
+  Hint (hidden := true) "2 = 2 * k + 1 は自然数 k では不可能です。`omega` で矛盾を示します。"
   omega
 
 NewTactic «have» exact

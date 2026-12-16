@@ -10,7 +10,8 @@ Introduction "
 
 /-- 演習6.3(4)：空集合の包含。表示された命題を証明してください。 -/
 Statement : (∅ : Set TextII.Obj) ⊆ TextII.mixedA := by
-  Hint "`exact TextII.emptySubset TextII.mixedA` で一般の定理を適用します。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "`exact TextII.emptySubset TextII.mixedA` で一般の定理を適用します。"
   exact TextII.emptySubset TextII.mixedA
 
 Conclusion "

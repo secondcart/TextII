@@ -10,11 +10,14 @@ Introduction "
 
 /-- 制限付き全称量化：正の実数。表示された命題を証明してください。 -/
 Statement : ∀ x ∈ ({x : ℝ | 0 < x}), 0 ≤ x := by
-  Hint "`intro x hx` で任意の実数 x と所属条件を導入します。"
+  Hint "仮定を置くか、任意の対象を固定する。"
+  Hint (hidden := true) "`intro x hx` で任意の実数 x と所属条件を導入します。"
   intro x hx
-  Hint "所属条件の意味を明示します。`change 0 < {x} at {hx}`。"
+  Hint "定義上等しい具体的な式に読み替える。"
+  Hint (hidden := true) "所属条件の意味を明示します。`change 0 < {x} at {hx}`。"
   change 0 < x at hx
-  Hint "正なら非負です。`exact le_of_lt {hx}`。"
+  Hint "得られた証明を現在の結論に適用する。"
+  Hint (hidden := true) "正なら非負です。`exact le_of_lt {hx}`。"
   exact le_of_lt hx
 
 NewTheorem le_of_lt
