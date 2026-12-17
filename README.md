@@ -54,7 +54,9 @@
 
 ## 開発と検証
 
-[第1回の改訂](REVIEW_CHANGES.md#第1回の改訂) では、第13問に全称仮定を使う手順を加えました。全996問の模範解答は計4,190手です。第10問の別解などを試すには、[第1回の補助教材](Test/World01Supplement.lean) を開いてください。
+[第1回の改訂](REVIEW_CHANGES.md#第1回の改訂) では、第13問に全称仮定を使う手順を加えました。第10問の別解などを試すには、[第1回の補助教材](Test/World01Supplement.lean) を開いてください。
+
+[第2回の改訂](REVIEW_CHANGES.md#第2回の改訂) では、連言の否定に関する反例と、De Morgan の法則を使う整除の問題を加えました。全996問の模範解答は計4,203手です。第12〜16問の紙の課題と解答例は [第2回の解説](docs/world02.md) に、排中律に関する補足は [第2回の補助教材](Test/World02Supplement.lean) にあります。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
@@ -66,6 +68,7 @@ lake exe cache get
 lake build
 lake env lean Test/ModelSolutions.lean
 lake env lean Test/World01Supplement.lean
+lake env lean Test/World02Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py

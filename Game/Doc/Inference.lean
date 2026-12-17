@@ -5,7 +5,5 @@ import Mathlib.Tactic.ApplyAt
 TacticDoc «classical»
 /-- `cases p` は Bool などの帰納型のコンストラクタに従って場合分けします。 -/
 TacticDoc «cases»
-/-- 任意の命題 P に対し P ∨ ¬ P を与える古典論理の排中律です。 -/
-TheoremDoc Classical.em as "排中律（Classical.em）"
 /-- True の証明を表すコンストラクタです。 -/
 TheoremDoc True.intro as "真の証明（True.intro）"

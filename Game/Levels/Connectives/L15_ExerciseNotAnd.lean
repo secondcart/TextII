@@ -2,19 +2,41 @@ import Game.Topics.Connectives
 
 World "Connectives"
 Level 15
-Title "連言の否定"
+Title "演習：6の倍数でない整数と連言の否定"
 
 Introduction "
-¬ (P(n) ∧ Q(n)) を日本語で読みましょう。第7問の一般法則を利用します。第14問の式との違いを意識してください。
+`n` は 6 の倍数でないとします。`n` が偶数である可能性は残っています。3 の倍数である可能性も残っています。では、二つが同時に起こることはあるでしょうか。
+
+ゴールは「少なくとも一方が成り立たない」という選言です。第7問の `TextII.deMorganAnd` を右から左に使って、連言の否定に戻してみましょう。`rw [← 定理名]` で同値を逆向きに使えます。
 "
 
-/-- 連言の否定。 -/
-Statement (n : ℤ) : ¬ (Even n ∧ 3 ∣ n) ↔ (¬ Even n ∨ ¬ (3 ∣ n)) := by
-  Hint "「両方は成り立たない」は少なくとも一つの否定が成り立つことです。連言の否定の法則をこの二条件に使います。"
-  Hint (hidden := true) "入力例　`exact TextII.deMorganAnd (Even {n}) (3 ∣ {n})`"
-  exact TextII.deMorganAnd (Even n) (3 ∣ n)
+/-- 演習：6の倍数でない整数と連言の否定。 -/
+Statement (n : ℤ) (h : ¬ (6 ∣ n)) : ¬ Even n ∨ ¬ (3 ∣ n) := by
+  Hint "どちらの条件が成り立たないかを決めずに済むように、二つが同時には成り立たないという形に戻します。"
+  Hint (hidden := true) "入力例　`rw [← TextII.deMorganAnd]`"
+  rw [← TextII.deMorganAnd]
+  Hint "連言を否定するには、偶数であり、かつ 3 の倍数でもあると仮定して矛盾を示します。"
+  Hint (hidden := true) "入力例　`intro hboth`"
+  intro hboth
+  Hint "`{h}` と矛盾させるには、`{n}` が何の倍数だと示せばよいでしょうか。"
+  Hint (hidden := true) "入力例　`apply {h}`"
+  apply h
+  Hint "連言から、偶数であることと 3 の倍数であることを別々に取り出しましょう。"
+  Hint (hidden := true) "入力例　`rcases {hboth} with ⟨he, h3⟩`"
+  rcases hboth with ⟨he, h3⟩
+  Hint "偶数であることを、ある整数を二つ足した数に等しいという形で取り出します。"
+  Hint (hidden := true) "入力例　`rcases {he} with ⟨k, hk⟩`"
+  rcases he with ⟨k, hk⟩
+  Hint "二倍の形に書ける整数が、3 でも割り切れます。整数の等式と整除の条件を一緒に使って 6 で割り切れることを確かめます。"
+  Hint (hidden := true) "入力例　`omega`"
+  omega
 
 Conclusion "
 ### 紙の証明
-両方同時には成り立たないとする。n が偶数でなければよい。偶数なら 3 の倍数ではあり得ない。逆にどちらか一つでも否定されれば、両方が成り立つという仮定に矛盾する。
+`n` が偶数で、かつ 3 の倍数だと仮定します。2 と 3 は互いに素なので、`n` はその積 6 の倍数です。これは仮定に反します。したがって `n` は偶数でないか、または 3 の倍数ではありません。
+
+`rw [← TextII.deMorganAnd]` で二つの否定の選言を、連言の否定に戻しました。偶数の定義から `n = k + k` を取り出すと、`omega` はこの等式と `3 ∣ n` から `6 ∣ n` を示せます。
+
+### 紙で考える課題
+`¬ (6 ∣ n)` を仮定しています。書き換え後の `¬ (Even n ∧ 3 ∣ n)` と、もとの結論 `¬ Even n ∨ ¬ (3 ∣ n)` をそれぞれ日本語で読みましょう。どちらの否定が成り立つかを先に決められないのはなぜでしょうか。
 "

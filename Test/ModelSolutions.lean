@@ -160,17 +160,16 @@ example (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by
 
 -- 2.5 両方真でも選言は真
 example : Even (6 : ℤ) ∧ (3 ∣ (6 : ℤ)) ∧ (Even (6 : ℤ) ∨ 3 ∣ (6 : ℤ)) := by
+  have he : Even (6 : ℤ) := ⟨3, by norm_num⟩
   constructor
-  refine ⟨3, ?_⟩
-  norm_num
+  exact he
   constructor
   refine ⟨2, ?_⟩
   norm_num
   left
-  refine ⟨3, ?_⟩
-  norm_num
+  exact he
 
--- 2.6 命題の真偽による場合分け
+-- 2.6 排中律と by_cases の仕組み
 example (P : Prop) : P ∨ ¬ P := by
   by_cases hp : P
   left
@@ -236,38 +235,52 @@ example (x : ℝ) : ¬ (x > 0 ∧ x < 1) ↔ (x ≤ 0 ∨ x ≥ 1) := by
   rw [TextII.deMorganAnd (x > 0) (x < 1)]
   rw [not_lt, not_lt]
 
--- 2.11 反例：両方は成り立たないと両方とも成り立たない
-example : ¬ (Even (2 : ℤ) ∧ 3 ∣ (2 : ℤ)) ∧ ¬ (¬ Even (2 : ℤ) ∧ ¬ (3 ∣ (2 : ℤ))) := by
-  constructor
+-- 2.11 反例：連言の否定から二つの否定が従うか
+example : ¬ (∀ n : ℤ, ¬ (Even n ∧ 3 ∣ n) → (¬ Even n ∧ ¬ (3 ∣ n))) := by
   intro h
-  rcases h with ⟨he, h3⟩
-  rcases h3 with ⟨k, hk⟩
-  omega
-  intro h
-  rcases h with ⟨hne, hn3⟩
-  apply hne
+  have h3 : ¬ (3 ∣ (2 : ℤ)) := by norm_num
+  have hNotBoth : ¬ (Even (2 : ℤ) ∧ 3 ∣ (2 : ℤ)) := by simp [h3]
+  have hbad := h 2 hNotBoth
+  apply hbad.1
   refine ⟨1, ?_⟩
   norm_num
 
--- 2.12 連言
+-- 2.12 演習：偶数かつ3の倍数
 example (n : ℤ) (he : Even n) (h3 : 3 ∣ n) : Even n ∧ 3 ∣ n := by
   constructor
   exact he
   exact h3
 
--- 2.13 選言
+-- 2.13 演習：偶数または3の倍数
 example (n : ℤ) (h : Even n ∧ 3 ∣ n) : Even n ∨ 3 ∣ n := by
   rcases h with ⟨he, h3⟩
   right
   exact h3
 
--- 2.14 選言の否定
-example (n : ℤ) : ¬ (Even n ∨ 3 ∣ n) ↔ (¬ Even n ∧ ¬ (3 ∣ n)) := by
-  exact TextII.deMorganOr (Even n) (3 ∣ n)
+-- 2.14 演習：4の倍数でも9の倍数でもないことを示す
+example (n : ℤ) (h : ¬ (Even n ∨ 3 ∣ n)) : ¬ (4 ∣ n ∨ 9 ∣ n) := by
+  rw [TextII.deMorganOr] at h
+  rw [TextII.deMorganOr]
+  constructor
+  intro h4
+  apply h.1
+  rcases h4 with ⟨k, hk⟩
+  refine ⟨2 * k, ?_⟩
+  omega
+  intro h9
+  apply h.2
+  rcases h9 with ⟨k, hk⟩
+  refine ⟨3 * k, ?_⟩
+  omega
 
--- 2.15 連言の否定
-example (n : ℤ) : ¬ (Even n ∧ 3 ∣ n) ↔ (¬ Even n ∨ ¬ (3 ∣ n)) := by
-  exact TextII.deMorganAnd (Even n) (3 ∣ n)
+-- 2.15 演習：6の倍数でない整数と連言の否定
+example (n : ℤ) (h : ¬ (6 ∣ n)) : ¬ Even n ∨ ¬ (3 ∣ n) := by
+  rw [← TextII.deMorganAnd]
+  intro hboth
+  apply h
+  rcases hboth with ⟨he, h3⟩
+  rcases he with ⟨k, hk⟩
+  omega
 
 -- 2.16 分配法則
 example (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by

@@ -28,7 +28,6 @@ Statement (P : Prop) : P ∨ ¬ P := by
   exact hp
 
 NewTactic «classical»
-NewTheorem Classical.em
 
 Conclusion "
 ### 証明を振り返る

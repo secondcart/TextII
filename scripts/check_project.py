@@ -5,6 +5,7 @@ import subprocess
 import json
 import re
 from functools import lru_cache
+from itertools import product
 
 from hint_paths import parse_steps
 
@@ -158,7 +159,8 @@ for number, name in enumerate(worlds, 1):
         intro = re.search(r'^Introduction "((?:[^"\\]|\\.)*)"', src, re.M)[1].strip()
         assert intro.replace('\\\\', '\\').replace(r'\"', '"') in section, (file, chapter, 'introduction')
         recap_md = recap.replace('\\\\', '\\').replace(r'\"', '"')
-        if name == 'Propositions' and i in (3, 14, 15, 16):
+        if ((name == 'Propositions' and i in (3, 14, 15, 16))
+                or (name == 'Connectives' and 12 <= i <= 16)):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -166,6 +168,16 @@ for number, name in enumerate(worlds, 1):
             prompt, answer = exercise.split('\n\n<details>\n<summary>紙の課題の解答例を開く</summary>\n\n')
             assert prompt == question and prompt.strip(), (file, 'paper exercise')
             assert re.fullmatch(r'\S.+\n\n</details>\s*', answer, re.S), (file, 'paper answer')
+            if name == 'Connectives' and i == 16:
+                # Check the intermediate columns as well as both sides of distributivity.
+                rows = [[v.strip() for v in line.strip('|').split('|')] for line in answer.splitlines()
+                        if re.match(r'^\|\s*[真偽]\s*\|', line)]
+                truth_table = []
+                for p, q, r in product((True, False), repeat=3):
+                    values = (p, q, r, q or r, p and (q or r), p and q, p and r,
+                              (p and q) or (p and r))
+                    truth_table.append(['真' if v else '偽' for v in values])
+                assert rows == truth_table, (file, 'truth table')
         else:
             assert recap_md in section, (file, chapter, 'recap')
         # Keep the counterexample and witness out of the initial, always-visible guidance.
@@ -174,6 +186,10 @@ for number, name in enumerate(worlds, 1):
             assert not re.search(clue, '\n'.join([intro, *prompts[:2]])), (file, 'counterexample')
         if name == 'Propositions' and i == 16:
             assert not re.search(r'3\s*[/／⁄]\s*2|1\.5', intro + prompts[0]), (file, 'witness')
+        if name == 'Connectives' and i == 6:
+            assert 'Classical.em' in active['Theorem'], (file, 'alternative proof locked')
+        if name == 'Connectives' and i == 11:
+            assert not re.search(r'2\s*は偶数|反例は\s*2|2\s*を選', '\n'.join([intro, *prompts[:2]])), file
         papers += int('### 紙の証明' in src)
         changes += int(any(s.startswith('  change ') for s in body))
         steps = ['  classical'] if prepared else []
