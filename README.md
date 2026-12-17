@@ -24,7 +24,7 @@
 |--:|:--|--:|:--|:--|
 | 1 | [命題と真理値](docs/world01.md) | 16 | なし | 真偽を問える式と、変数を代入して命題を作る式を区別する |
 | 2 | [否定・連言・選言](docs/world02.md) | 16 | 1 | 否定・連言・選言を組み立て、仮定から必要な情報を取り出す |
-| 3 | [含意と同値](docs/world03.md) | 17 | 2 | 含意の向きを読み、同値を二方向から証明する |
+| 3 | [含意と同値](docs/world03.md) | 17 | 2 | 逆・裏・対偶・否定を区別し、必要条件と十分条件を使い分ける |
 | 4 | [量化記号](docs/world04.md) | 25 | 3 | 証人がどの変数に依存できるかを量化の順序から判断する |
 | 5 | [恒真式と推論](docs/world05.md) | 21 | 4 | 推論が必ず正しいかを証明と反例で判定する |
 | 6 | [集合と要素](docs/world06.md) | 24 | 5 | 所属・包含・集合の等号を論理式に直す |
@@ -58,7 +58,9 @@
 
 [第2回の改訂](REVIEW_CHANGES.md#第2回の改訂) では、連言の否定に関する反例と、De Morgan の法則を使う整除の問題を加えました。第12〜16問の紙の課題と解答例は [第2回の解説](docs/world02.md) に、排中律に関する補足は [第2回の補助教材](Test/World02Supplement.lean) にあります。
 
-第2回第6問で仕組みを確かめた排中律を、[第5回](docs/world05.md) 第1問でパースの法則の証明に使います。[第5回の補助教材](Test/World05Axioms.lean) には、パースの法則から排中律を導く証明もあります。全996問の模範解答は計4,205手です。
+第2回第6問で仕組みを確かめた排中律を、[第5回](docs/world05.md) 第1問でパースの法則の証明に使います。[第5回の補助教材](Test/World05Axioms.lean) には、パースの法則から排中律を導く証明もあります。
+
+[第3回の改訂](REVIEW_CHANGES.md#第3回の改訂) では、二つの同値をつなぐ問題と、含意の裏を反例で調べる問題を入れました。[解説](docs/world03.md) では紙の課題6件の解答例を個別に開けます。[補助教材](Test/World03Supplement.lean) には別の整数を使った反例もあります。全996問の模範解答は計4,203手です。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
@@ -71,6 +73,7 @@ lake build
 lake env lean Test/ModelSolutions.lean
 lake env lean Test/World01Supplement.lean
 lake env lean Test/World02Supplement.lean
+lake env lean Test/World03Supplement.lean
 lake env lean Test/World05Axioms.lean
 lake build GameServer
 python3 scripts/check_hints.py

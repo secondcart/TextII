@@ -59,6 +59,17 @@ def main():
         path = DATA / f'doc__{kind.lower()}__{name}.json'
         doc = json.loads(path.read_text(encoding='utf-8'))
         assert doc['name'] == name and doc['content'].strip() and doc['introducedIn'], path
+    # These results are reused in later levels, including the quantifier world.
+    for lemma, world, number in [
+        ('impAsOr', 'Implications', 4), ('negImp', 'Quantifiers', 25),
+        ('contraIff', 'Implications', 11), ('evenOfFour', 'Implications', 11),
+        ('evenOfSquare', 'Implications', 16),
+    ]:
+        name = 'TextII.' + lemma
+        path = DATA / f'doc__theorem__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        assert doc['name'] == name and f'`{name} ' in doc['content'], path
+        assert {'world': world, 'level': number} in doc['introducedIn'], path
     chunks = [HEADER]
     # Keep a useful intermediate result in context for the entire proof.
     saved = {

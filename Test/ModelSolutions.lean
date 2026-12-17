@@ -366,10 +366,11 @@ example (P Q : Prop) (h : P ↔ Q) (hp : P) : Q := by
   apply h.mp
   exact hp
 
--- 3.9 同値から逆方向を取り出す
-example (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by
-  apply h.mpr
-  exact hq
+-- 3.9 二つの同値をつなぐ
+example (P Q R : Prop) (h : P ↔ Q) (k : R ↔ Q) (hp : P) : R := by
+  apply k.mpr
+  apply h.mp
+  exact hp
 
 -- 3.10 同値と双方向の含意
 example (P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) := by
@@ -387,23 +388,23 @@ example (n : ℤ) : ¬ Even n → ¬ (4 ∣ n) := by
   apply (TextII.contraIff (4 ∣ n) (Even n)).mp
   exact TextII.evenOfFour n
 
--- 3.12 逆を対偶で証明する
-example (n : ℤ) : Even (n ^ 2) → Even n := by
-  apply (TextII.contraIff (Even (n ^ 2)) (Even n)).mpr
-  rw [Int.not_even_iff_odd, Int.not_even_iff_odd]
-  intro h
-  rcases h with ⟨k, hk⟩
-  use 2 * k ^ 2 + 2 * k
-  rw [hk]
-  ring
-
--- 3.13 元の命題の対偶
+-- 3.12 「偶数の平方は偶数」とその対偶
 example (n : ℤ) : ¬ Even (n ^ 2) → ¬ Even n := by
   apply (TextII.contraIff (Even n) (Even (n ^ 2))).mp
   rw [even_iff_two_dvd, even_iff_two_dvd]
   intro h
   rcases h with ⟨k, hk⟩
   use 2 * k ^ 2
+  rw [hk]
+  ring
+
+-- 3.13 逆を対偶で示す　平方が偶数なら元も偶数
+example (n : ℤ) : Even (n ^ 2) → Even n := by
+  apply (TextII.contraIff (Even (n ^ 2)) (Even n)).mpr
+  rw [Int.not_even_iff_odd, Int.not_even_iff_odd]
+  intro h
+  rcases h with ⟨k, hk⟩
+  use 2 * k ^ 2 + 2 * k
   rw [hk]
   ring
 
@@ -436,15 +437,12 @@ example (n : ℤ) : Even n ↔ 4 ∣ n ^ 2 := by
   apply TextII.evenOfFour (n ^ 2)
   exact h
 
--- 3.17 偽の仮定から何が言えるか
-example : (Odd (2 : ℤ) → Even (3 : ℤ)) ∧ ¬ Even (3 : ℤ) := by
-  constructor
-  rw [TextII.impAsOr]
-  left
-  rw [Int.odd_iff]
-  norm_num
-  rw [Int.even_iff]
-  norm_num
+-- 3.17 反例で区別する含意の裏と否定
+example : ¬ (∀ n : ℤ, ¬ (4 ∣ n) → ¬ Even n) := by
+  intro h
+  have hn4 : ¬ (4 ∣ (2 : ℤ)) := by norm_num
+  apply h 2 hn4
+  exact ⟨1, rfl⟩
 
 -- 4.1 任意の実数の平方は非負
 example : ∀ x : ℝ, 0 ≤ x ^ 2 := by

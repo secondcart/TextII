@@ -1,16 +1,18 @@
 import Game.Topics.Implications
 
 World "Implications"
-Level 12
-Title "逆を対偶で証明する"
+Level 13
+Title "逆を対偶で示す　平方が偶数なら元も偶数"
 
 Introduction "
-「n が偶数なら n² は偶数」の逆は真でしょうか。今回は逆の対偶「n が偶数でなければ n² も偶数でない」を示します。整数について偶数でないことは奇数であることと同値です。
+第12問で「`n` が偶数ならば `n²` は偶数」を示しました。その逆「`n²` が偶数ならば `n` は偶数」も成り立つでしょうか。
+
+この逆の対偶は「`n` が偶数でなければ `n²` も偶数ではない」です。整数が偶数でないことを `Int.not_even_iff_odd` で奇数であることに書き換えると、奇数の平方を調べる問題になります。
 "
 
-/-- 逆を対偶で証明する。 -/
+/-- 逆を対偶で示す　平方が偶数なら元も偶数。 -/
 Statement (n : ℤ) : Even (n ^ 2) → Even n := by
-  Hint "二乗から元の数に戻る代わりに、対偶で n の偶奇から二乗の偶奇を調べます。"
+  Hint "今回は、対偶を証明してから目的の含意を得ます。`TextII.contraIff` の逆方向 `.mpr` を使いましょう。"
   Hint (hidden := true) "入力例　`apply (TextII.contraIff (Even ({n} ^ 2)) (Even {n})).mpr`"
   apply (TextII.contraIff (Even (n ^ 2)) (Even n)).mpr
   Hint "整数では、偶数でないことは奇数であることです。前提と結論を両方直します。"
@@ -32,9 +34,11 @@ Statement (n : ℤ) : Even (n ^ 2) → Even n := by
   Hint (hidden := true) "入力例　`ring`"
   ring
 
-NewTheorem Int.not_even_iff_odd
+NewTheorem Int.not_even_iff_odd Int.odd_iff
 
 Conclusion "
 ### 紙の証明
-n が奇数なら n = 2k+1 と書け、平方は 2(2k²+2k)+1 で奇数です。したがって平方が偶数なら元の整数も偶数です。対偶を使うと、偶数性についての逆向きの推論ができます。
+`n` が奇数なら、ある整数 `k` について `n = 2k + 1` と書けます。平方を展開すると `n² = 2(2k² + 2k) + 1` です。したがって `n²` も奇数です。対偶から、平方が偶数なら元の整数も偶数だと分かります。
+
+`Int.odd_iff` を使えば、奇数であることを `n % 2 = 1` とも表せます。ここでは平方を展開するため、`2k + 1` という形を使いました。
 "

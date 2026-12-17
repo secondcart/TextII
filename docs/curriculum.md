@@ -30,7 +30,7 @@
 |--:|:--|--:|:--|:--|
 | [1](https://adam.math.hhu.de/g/secondcart/textii/propositions) | [命題と真理値](world01.md) | 16 | なし | 真偽を問える式と、変数を代入して命題を作る式を区別する |
 | [2](https://adam.math.hhu.de/g/secondcart/textii/connectives) | [否定・連言・選言](world02.md) | 16 | 1 | 否定・連言・選言を組み立て、仮定から必要な情報を取り出す |
-| [3](https://adam.math.hhu.de/g/secondcart/textii/implications) | [含意と同値](world03.md) | 17 | 2 | 含意の向きを読み、同値を二方向から証明する |
+| [3](https://adam.math.hhu.de/g/secondcart/textii/implications) | [含意と同値](world03.md) | 17 | 2 | 逆・裏・対偶・否定を区別し、必要条件と十分条件を使い分ける |
 | [4](https://adam.math.hhu.de/g/secondcart/textii/quantifiers) | [量化記号](world04.md) | 25 | 3 | 証人がどの変数に依存できるかを量化の順序から判断する |
 | [5](https://adam.math.hhu.de/g/secondcart/textii/inference) | [恒真式と推論](world05.md) | 21 | 4 | 推論が必ず正しいかを証明と反例で判定する |
 | [6](https://adam.math.hhu.de/g/secondcart/textii/sets) | [集合と要素](world06.md) | 24 | 5 | 所属・包含・集合の等号を論理式に直す |

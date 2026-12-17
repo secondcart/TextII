@@ -37,7 +37,7 @@ theorem contraIff (P Q : Prop) : (P → Q) ↔ (¬ Q → ¬ P) := by
   apply h hnq
   exact hp
 
-/-- 必要条件と十分条件：4の倍数ならば偶数。 -/
+/-- 整数が 4 の倍数なら偶数である。 -/
 theorem evenOfFour : ∀ n : ℤ, 4 ∣ n → Even n := by
   intro n h
   rcases h with ⟨k, hk⟩
@@ -46,7 +46,7 @@ theorem evenOfFour : ∀ n : ℤ, 4 ∣ n → Even n := by
   rw [hk]
   ring
 
-/-- 逆を対偶で証明する。 -/
+/-- 整数の平方が偶数なら、元の整数も偶数である。 -/
 theorem evenOfSquare (n : ℤ) : Even (n ^ 2) → Even n := by
   apply (TextII.contraIff (Even (n ^ 2)) (Even n)).mpr
   rw [Int.not_even_iff_odd, Int.not_even_iff_odd]
@@ -58,13 +58,27 @@ theorem evenOfSquare (n : ℤ) : Even (n ^ 2) → Even n := by
 
 end TextII
 
-/-- 含意を選言で表すを証明した定理です。 -/
-TheoremDoc TextII.impAsOr as "含意を選言で表す（TextII.impAsOr）"
-/-- 含意の否定を導くを証明した定理です。 -/
-TheoremDoc TextII.negImp as "含意の否定を導く（TextII.negImp）"
-/-- 元の命題と対偶の同値を証明した定理です。 -/
-TheoremDoc TextII.contraIff as "元の命題と対偶の同値（TextII.contraIff）"
-/-- 必要条件と十分条件：4の倍数ならば偶数を証明した定理です。 -/
-TheoremDoc TextII.evenOfFour as "必要条件と十分条件：4の倍数ならば偶数（TextII.evenOfFour）"
-/-- 逆を対偶で証明するを証明した定理です。 -/
-TheoremDoc TextII.evenOfSquare as "逆を対偶で証明する（TextII.evenOfSquare）"
+/-- `TextII.impAsOr P Q : (P → Q) ↔ (¬ P ∨ Q)`
+古典論理では「`P` ならば `Q`」は「`P` が偽、または `Q` が真」と同値です。
+`rw [TextII.impAsOr P Q]` で含意を選言に書き換えられます。 -/
+TheoremDoc TextII.impAsOr as "含意と選言の同値（TextII.impAsOr）"
+
+/-- `TextII.negImp P Q : ¬ (P → Q) ↔ (P ∧ ¬ Q)`
+含意が偽になるのは、前提が真で結論が偽のときです。
+`h : ¬ (P → Q)` から `(TextII.negImp P Q).mp h` で `P ∧ ¬ Q` を取り出せます。 -/
+TheoremDoc TextII.negImp as "含意の否定（TextII.negImp）"
+
+/-- `TextII.contraIff P Q : (P → Q) ↔ (¬ Q → ¬ P)`
+`(TextII.contraIff P Q).mp` は元の含意から対偶を導きます。
+`(TextII.contraIff P Q).mpr` は対偶から元の含意を導きます。 -/
+TheoremDoc TextII.contraIff as "含意と対偶の同値（TextII.contraIff）"
+
+/-- `TextII.evenOfFour n : 4 ∣ n → Even n`
+整数 `n` が 4 の倍数なら、`n = 4 * k = 2 * (2 * k)` と書けるので偶数です。
+`h : 4 ∣ n` があれば `TextII.evenOfFour n h` で `Even n` が得られます。 -/
+TheoremDoc TextII.evenOfFour as "4の倍数は偶数（TextII.evenOfFour）"
+
+/-- `TextII.evenOfSquare n : Even (n ^ 2) → Even n`
+整数 `n` が奇数なら、その平方も奇数です。したがって平方が偶数なら、元の整数も偶数です。
+`apply TextII.evenOfSquare n` でゴール `Even n` を `Even (n ^ 2)` に変えられます。 -/
+TheoremDoc TextII.evenOfSquare as "平方が偶数なら元も偶数（TextII.evenOfSquare）"

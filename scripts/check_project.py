@@ -160,7 +160,8 @@ for number, name in enumerate(worlds, 1):
         assert intro.replace('\\\\', '\\').replace(r'\"', '"') in section, (file, chapter, 'introduction')
         recap_md = recap.replace('\\\\', '\\').replace(r'\"', '"')
         if ((name == 'Propositions' and i in (3, 14, 15, 16))
-                or (name == 'Connectives' and 12 <= i <= 16)):
+                or (name == 'Connectives' and 12 <= i <= 16)
+                or (name == 'Implications' and i in (2, 3, 14, 15, 16, 17))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -168,14 +169,20 @@ for number, name in enumerate(worlds, 1):
             prompt, answer = exercise.split('\n\n<details>\n<summary>紙の課題の解答例を開く</summary>\n\n')
             assert prompt == question and prompt.strip(), (file, 'paper exercise')
             assert re.fullmatch(r'\S.+\n\n</details>\s*', answer, re.S), (file, 'paper answer')
-            if name == 'Connectives' and i == 16:
-                # Check the intermediate columns as well as both sides of distributivity.
+            if (name, i) in {('Connectives', 16), ('Implications', 3)}:
+                # Check every row, including the intermediate columns.
                 rows = [[v.strip() for v in line.strip('|').split('|')] for line in answer.splitlines()
                         if re.match(r'^\|\s*[真偽]\s*\|', line)]
                 truth_table = []
-                for p, q, r in product((True, False), repeat=3):
-                    values = (p, q, r, q or r, p and (q or r), p and q, p and r,
-                              (p and q) or (p and r))
+                num_vars = 3 if name == 'Connectives' else 2
+                for assignment in product((True, False), repeat=num_vars):
+                    if name == 'Connectives':
+                        p, q, r = assignment
+                        values = (p, q, r, q or r, p and (q or r), p and q, p and r,
+                                  (p and q) or (p and r))
+                    else:
+                        p, q = assignment
+                        values = (p, q, not p, q if p else True, (not p) or q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
         else:
@@ -190,6 +197,11 @@ for number, name in enumerate(worlds, 1):
             assert 'Classical.em' in active['Theorem'], (file, 'alternative proof locked')
         if name == 'Connectives' and i == 11:
             assert not re.search(r'2\s*は偶数|反例は\s*2|2\s*を選', '\n'.join([intro, *prompts[:2]])), file
+        if name == 'Implications' and i in (6, 15, 17):
+            # Keep the witness in the hidden inputs and the post-level recap.
+            for line in (intro, *prompts):
+                prose = re.sub(r'第2[回問]|\^\s*2\b', '', line)
+                assert not re.search(r'[2２]|1\s*(?:\+|＋|と)\s*1', prose), (file, 'counterexample', line)
         papers += int('### 紙の証明' in src)
         changes += int(any(s.startswith('  change ') for s in body))
         steps = ['  classical'] if prepared else []
@@ -258,7 +270,9 @@ for i, lemma in [(7,'deMorganAnd'),(8,'deMorganOr')]:
     example = expected[16+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics2, lemma
 topics3 = (root/'Game/Topics/Implications.lean').read_text(encoding='utf-8')
-for i, lemma in [(3,'impAsOr'),(4,'negImp'),(5,'contraIff'),(7,'evenOfFour'),(12,'evenOfSquare')]:
+for i, lemma in [(3,'impAsOr'),(4,'negImp'),(5,'contraIff'),(7,'evenOfFour'),(13,'evenOfSquare')]:
+    doc = re.search(r'/-- ([^/]+?) -/\nTheoremDoc TextII\.' + lemma + r' as ', topics3)
+    assert doc and f'`TextII.{lemma} ' in doc[1] and ' : ' in doc[1], (lemma, 'inventory signature')
     example = expected[32+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics3, lemma
 topics4 = (root/'Game/Topics/Quantifiers.lean').read_text(encoding='utf-8')
