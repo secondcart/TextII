@@ -1,4 +1,4 @@
-import Game.Levels.Inference.L01_ExcludedMiddle
+import Game.Levels.Inference.L01_Peirce
 import Game.Levels.Inference.L02_BoolImplication
 import Game.Levels.Inference.L03_NotTautology
 import Game.Levels.Inference.L04_ImplicationConstructive
@@ -26,7 +26,7 @@ Introduction "
 ### 第5回：恒真式と推論
 どの真理値の組合せでも真になる論理式と、そうでない論理式を区別し、証明を支える推論規則を学びます。
 
-- 第1〜3問：恒真式、排中律、`Bool` の真理値表
+- 第1〜3問：排中律で示すパースの法則、`Bool` で作る含意の真理値表、恒真式にならない例
 - 第4〜8問：代表的な論理同値と古典論理の復習
 - 第9〜14問：前件肯定・後件否定、前向き推論と後ろ向き推論、誤った推論
 - 第15〜17問：存在証明と決定可能性

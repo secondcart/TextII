@@ -266,7 +266,12 @@ for i, lemma in [(12,'notBForall'),(13,'notBExists'),(19,'notAll'),(20,'notExist
     example = expected[49+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics4, lemma
 topics5 = (root/'Game/Topics/Inference.lean').read_text(encoding='utf-8')
-for i, lemma in [(1, 'excludedMiddle'), (5, 'doubleNeg'), (9, 'modusPonens'), (13, 'modusTollens'), (17, 'decidableExcludedMiddle')]:
+# The axiom comparison still uses the proof from 2.6, now distinct from 5.1.
+em = expected[16+6-1]
+assert em.split(' := by', 1)[0] != expected[74].split(' := by', 1)[0], '5.1 repeats 2.6'
+em = em.replace('example ', 'theorem excludedMiddle ', 1).replace(' := by\n', ' := by\n  classical\n', 1)
+assert em+'\n' in topics5, 'excludedMiddle'
+for i, lemma in [(1, 'peirce'), (5, 'doubleNeg'), (9, 'modusPonens'), (13, 'modusTollens'), (17, 'decidableExcludedMiddle')]:
     example = expected[74+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics5, lemma
 topics6 = (root/'Game/Topics/Sets.lean').read_text(encoding='utf-8')

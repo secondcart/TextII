@@ -8,7 +8,7 @@ def implicationBool (p q : Bool) : Bool := !p || q
 /-- 含意の真理値表を条件分岐として表す。 -/
 def implicationTable (p q : Bool) : Bool := if p then q else true
 
-/-- 排中律：どちらか一方は成り立つ。公理への依存関係を確認するための定理。 -/
+/-- 第2回第6問の排中律。第5回第17問の決定可能性を仮定した証明と比較する。 -/
 theorem excludedMiddle (P : Prop) : P ∨ ¬ P := by
   classical
   by_cases hp : P
@@ -16,6 +16,17 @@ theorem excludedMiddle (P : Prop) : P ∨ ¬ P := by
   exact hp
   right
   exact hp
+
+/-- 第5回第1問。パースの法則を、P についての排中律を使って示す。 -/
+theorem peirce (P Q : Prop) : ((P → Q) → P) → P := by
+  classical
+  intro h
+  by_cases hp : P
+  exact hp
+  apply h
+  intro hpos
+  exfalso
+  exact hp hpos
 
 /-- 二重否定の除去と導入。公理への依存関係を確認するための定理。 -/
 theorem doubleNeg (P : Prop) : (¬ ¬ P) ↔ P := by

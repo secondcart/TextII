@@ -639,14 +639,16 @@ example (a : TextII.PosNat → ℝ) (L : ℝ) :
   rcases hfail N with ⟨n, hge, hbad⟩
   exact (not_lt.mpr hbad) (hN n hge)
 
--- 5.1 排中律：どちらか一方は成り立つ
-example (P : Prop) : P ∨ ¬ P := by
+-- 5.1 排中律で示すパースの法則
+example (P Q : Prop) : ((P → Q) → P) → P := by
   classical
+  intro h
   by_cases hp : P
-  left
   exact hp
-  right
-  exact hp
+  apply h
+  intro hpos
+  exfalso
+  exact hp hpos
 
 -- 5.2 真理値表を計算する：Bool と decide
 example : TextII.implicationBool true true = true ∧
