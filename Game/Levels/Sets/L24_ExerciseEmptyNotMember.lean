@@ -12,7 +12,7 @@ Introduction "
 
 /-- 空集合は元ではない。 -/
 Statement : TextII.Obj.empty ∉ TextII.mixedA := by
-  Hint "空集合を表す一つの対象を調べています。mixedA に並ぶ二つの数の符号との違いを確かめます。"
+  Hint "空集合を表す一つの対象を調べています。`mixedA` に並ぶ二つの数の符号との違いを確かめます。"
   Hint (hidden := true) "入力例　`simp [TextII.mixedA]`"
   simp [TextII.mixedA]
 

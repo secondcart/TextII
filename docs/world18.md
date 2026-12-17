@@ -8,7 +8,7 @@
 
 ## 第1問　濃度の一致の定義
 
-集合そのものの等号と濃度の一致は異なります。SameSize は全単射の存在を表す命題です。
+集合そのものの等号と濃度の一致は異なります。`SameSize` は全単射の存在を表す命題です。
 
 ```lean
 example {α β : Type*} : TextII.SameSize α β ↔ Nonempty (α ≃ β) := by
@@ -32,7 +32,7 @@ example {α β : Type*} : TextII.SameSize α β ↔ Nonempty (α ≃ β) := by
 
 ## 第2問　全単射の存在と全単射性
 
-Equiv は写像と逆写像を持つ構造です。Nonempty はそのような構造が存在することを主張します。
+`Equiv` は写像と逆写像を持つ構造です。`Nonempty` はそのような構造が存在することを主張します。
 
 ```lean
 example {α β : Type*} : TextII.SameSize α β ↔ ∃ f : α → β, Function.Bijective f := by
@@ -64,7 +64,7 @@ example {α β : Type*} : TextII.SameSize α β ↔ ∃ f : α → β, Function.
 
 `SameSize α β` は二つの型に全単射が存在することです。全単射のデータと、それが存在するという命題を区別します。
 
-恒等写像は全単射です。Equiv.refl は恒等写像を全単射としてまとめたものです。
+恒等写像は全単射です。`Equiv.refl` は恒等写像を全単射としてまとめたものです。
 
 ```lean
 example (α : Type*) : TextII.SameSize α α := by
@@ -117,7 +117,7 @@ example {α β : Type*} (h : TextII.SameSize α β) : TextII.SameSize β α := b
 
 `SameSize α β` は二つの型に全単射が存在することです。全単射のデータと、それが存在するという命題を区別します。
 
-二つの全単射を合成すると全単射です。e.trans d は d を e の後に適用します。
+二つの全単射を合成すると全単射です。`e.trans d` は d を e の後に適用します。
 
 ```lean
 example {α β γ : Type*} (hab : TextII.SameSize α β) (hbc : TextII.SameSize β γ) : TextII.SameSize α γ := by
@@ -392,7 +392,7 @@ example {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∉ Tex
 
 ## 第15問　条件分岐：A* の中での値
 
-if ha : P then ... else ... は分岐内で条件の証明を利用できます。真の場合には dite_eq_left を使います。
+`if ha : P then ... else ...` は分岐内で条件の証明を利用できます。真の場合には `dite_eq_left` を使います。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 
@@ -420,7 +420,7 @@ example {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∈ Tex
 
 ## 第16問　条件分岐：A* の外での値
 
-偽の場合は g の原像を選びます。Classical.choose_spec により原像が条件を満たすことを得ます。
+偽の場合は g の原像を選びます。`Classical.choose_spec` により原像が条件を満たすことを得ます。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 
@@ -1189,7 +1189,7 @@ example {α β : Type*} : TextII.SameSize α β ↔ TextII.SizeLE α β ∧ Text
 
 濃度の大小を単射が存在する向きで読みます。両方向の単射を一つの全単射にまとめるときに先ほどの定理を使えます。
 
-m≤n なら Fin m の元は同じ番号で Fin n に送れます。
+m≤n なら `Fin m` の元は同じ番号で `Fin n` に送れます。
 
 ```lean
 example {m n : ℕ} (h : m ≤ n) : Function.Injective (TextII.finInclude h) := by
@@ -1305,7 +1305,7 @@ example {α β : Type*} [Fintype α] [Fintype β] : TextII.SizeLT α β ↔ Fint
 
 ## 第46問　正の自然数から整数への単射
 
-第4回で導入した PosNat を再利用します。自然数を整数へ変換しても異なる値は同一視されません。
+第4回で導入した `PosNat` を再利用します。自然数を整数へ変換しても異なる値は同一視されません。
 
 ```lean
 example : Function.Injective TextII.posToInt := by
@@ -1401,7 +1401,7 @@ example : Function.Injective TextII.intCode := by
 
 ## 第49問　型変換で値は失われない
 
-Int.toNat は負の整数に適用すると0になります。今回は符号化した値が正なので元に戻せます。
+`Int.toNat` は負の整数に適用すると0になります。今回は符号化した値が正なので元に戻せます。
 
 ```lean
 example (z : ℤ) : ((TextII.intCode z).toNat : ℤ) = TextII.intCode z := by
@@ -1427,7 +1427,7 @@ example (z : ℤ) : ((TextII.intCode z).toNat : ℤ) = TextII.intCode z := by
 
 0 以上の整数を奇数番、負の整数を偶数番に送ります。番号の偶奇から元の整数の符号を判定できることがポイントです。
 
-正の整数を自然数に変換しても値が正であることを示し、PosNat を構成する準備をします。
+正の整数を自然数に変換しても値が正であることを示し、`PosNat` を構成する準備をします。
 
 ```lean
 example (z : ℤ) : 0 < (TextII.intCode z).toNat := by
@@ -1455,7 +1455,7 @@ example (z : ℤ) : 0 < (TextII.intCode z).toNat := by
 
 0 以上の整数を奇数番、負の整数を偶数番に送ります。番号の偶奇から元の整数の符号を判定できることがポイントです。
 
-PosNat と整数の間の型変換を補助定理としてまとめます。
+`PosNat` と整数の間の型変換を補助定理としてまとめます。
 
 ```lean
 example (z : ℤ) : ((TextII.intToPos z).val : ℤ) = TextII.intCode z := by

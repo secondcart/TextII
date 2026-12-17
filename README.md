@@ -54,7 +54,9 @@
 
 ## 開発と検証
 
-2026年12月17日、`6f0d0b3` を基にしたこの版で、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。ブラウザで試した別解や検証範囲については [改訂内容](REVIEW_CHANGES.md) をご覧ください。
+[第1回の改訂](REVIEW_CHANGES.md#第1回の改訂) では、第13問に全称仮定を使う手順を加えました。全996問の模範解答は計4,190手です。第10問の別解などを試すには、[第1回の補助教材](Test/World01Supplement.lean) を開いてください。
+
+2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
 Lean 4.36.0、GameServer v4.36.0 と `lake-manifest.json` の依存関係を使います。WSL2 では Linux 側のホームディレクトリで作業できます。初回は mathlib のキャッシュを取得します。
 
@@ -63,12 +65,13 @@ python3 scripts/check_project.py
 lake exe cache get
 lake build
 lake env lean Test/ModelSolutions.lean
+lake env lean Test/World01Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py
 ```
 
-- `scripts/check_project.py` は全回の import、分岐ごとの解禁、各回の解説ページと模範解答の一致、二段ヒントの形式、`Branch` と通常の証明の合流点、連続する同文ヒントの有無を確認します。Git 管理中のパスにコロンが残っていれば停止します。
+- `scripts/check_project.py` は全回の import、分岐ごとの解禁、各回の解説ページと導入・模範解答・まとめの一致、Lean の名前のコード表示、二段ヒントの形式、`Branch` と通常の証明の合流点、連続する同文ヒントの有無を確認します。Git 管理中のパスにコロンが残っていれば停止します。
 - `Test/ModelSolutions.lean` で全問の解答を通常の Lean に通します。各回の `Game/Topics` には、次の問題で使う補題の証明と定義が入っています。
 - `scripts/check_hints.py` はビルド後に実行します。ゲームデータの経路・件数・言語を照合し、GameServer のヒント検索で模範解答の各段階に方針と正しい一行が一つずつ返ることを検査します。`have` を追加した例や、別の仮定名で `rcases` を使う例も検査します。ブラウザでのレイアウトやキー操作は対象外です。
 - `scripts/patch_gamedata_compat.py` は配布用 JSON に旧形式の `lemmas` 欄を補います。

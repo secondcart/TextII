@@ -10,7 +10,7 @@
 
 ## 第1問　0–1無限列の成分
 
-BitSeq は ℕ → Bool の別名です。自然数 n が列の位置、zeroSeq n がその成分です。
+`BitSeq` は `ℕ → Bool` の別名です。自然数 n が列の位置、`zeroSeq n` がその成分です。
 
 ```lean
 example (n : ℕ) : TextII.zeroSeq n = false := by
@@ -21,7 +21,7 @@ example (n : ℕ) : TextII.zeroSeq n = false := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-零列では、どの添字に対しても出力は false です。無限列全体を一つの関数として指定するには、このように各成分を決めれば十分です。
+零列では、どの添字に対しても出力は `false` です。無限列全体を一つの関数として指定するには、このように各成分を決めれば十分です。
 
 ### Lean での証明
 
@@ -34,7 +34,7 @@ example (n : ℕ) : TextII.zeroSeq n = false := by
 
 ## 第2問　交互に現れる0と1
 
-`BitSeq` は自然数から Bool への関数です。0 番目から順に false と true をそれぞれ 0 と 1 のように読んでください。
+`BitSeq` は自然数から `Bool` への関数です。0 番目から順に `false` と `true` をそれぞれ 0 と 1 のように読んでください。
 
 二つの成分を確認するため連言を分解します。
 
@@ -47,7 +47,7 @@ example : TextII.alternatingSeq 0 = false ∧ TextII.alternatingSeq 1 = true := 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-最初の二項は添字 0 と 1 に対応します。偶数位置が false、奇数位置が true という規則から、この二項の違いが分かります。
+最初の二項は添字 0 と 1 に対応します。偶数位置が `false`、奇数位置が `true` という規則から、この二項の違いが分かります。
 
 ### Lean での証明
 
@@ -62,7 +62,7 @@ example : TextII.alternatingSeq 0 = false ∧ TextII.alternatingSeq 1 = true := 
 
 ## 第3問　0–1無限列全体は空でない
 
-`BitSeq` は自然数から Bool への関数です。0 番目から順に false と true をそれぞれ 0 と 1 のように読んでください。
+`BitSeq` は自然数から `Bool` への関数です。0 番目から順に `false` と `true` をそれぞれ 0 と 1 のように読んでください。
 
 ここで示すのは `Nonempty TextII.BitSeq` です。
 
@@ -75,7 +75,7 @@ example : Nonempty TextII.BitSeq := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-無限列の全体が空でないことには、一列を具体的に与えれば十分です。すべての成分を false とする零列が使えます。
+無限列の全体が空でないことには、一列を具体的に与えれば十分です。すべての成分を `false` とする零列が使えます。
 
 ### Lean での証明
 
@@ -88,7 +88,7 @@ example : Nonempty TextII.BitSeq := by
 
 ## 第4問　反転した値は元と異なる
 
-`BitSeq` は自然数から Bool への関数です。0 番目から順に false と true をそれぞれ 0 と 1 のように読んでください。
+`BitSeq` は自然数から `Bool` への関数です。0 番目から順に `false` と `true` をそれぞれ 0 と 1 のように読んでください。
 
 ここで示すのは `(!b) ≠ b` です。
 
@@ -101,7 +101,7 @@ example (b : Bool) : (!b) ≠ b := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-false を反転すると true、true を反転すると false です。どちらの値でも必ず違いが生じることが対角線論法の鍵です。
+`false` を反転すると `true`、`true` を反転すると `false` です。どちらの値でも必ず違いが生じることが対角線論法の鍵です。
 
 ### Lean での証明
 
@@ -125,7 +125,7 @@ example (f : ℕ → TextII.BitSeq) (n : ℕ) : TextII.diagonal f n ≠ f n n :=
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-第 n 行の n 番目の値は false または true である。対角列の n 番目ではこの値を反転してある。どちらの場合も反転後の値は元の値と異なる。
+第 n 行の n 番目の値は `false` または `true` である。対角列の n 番目ではこの値を反転してある。どちらの場合も反転後の値は元の値と異なる。
 
 ### Lean での証明
 
@@ -1055,7 +1055,7 @@ example : ¬ TextII.irrationalReals.Countable := by
 
 ## 第39問　1の位置を部分集合にする
 
-二値列で true になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
 
 左側から右側を導くときと、右側から左側を導くときで、使える仮定はどう変わるでしょうか。
 
@@ -1068,7 +1068,7 @@ example (s : TextII.BitSeq) (n : ℕ) : n ∈ TextII.bitsToSet s ↔ s n = true 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二値列から true の位置だけを記録すれば、自然数の部分集合ができます。記録されなかった位置の値は false と分かります。
+二値列から `true` の位置だけを記録すれば、自然数の部分集合ができます。記録されなかった位置の値は `false` と分かります。
 
 ### Lean での証明
 
@@ -1081,7 +1081,7 @@ example (s : TextII.BitSeq) (n : ℕ) : n ∈ TextII.bitsToSet s ↔ s n = true 
 
 ## 第40問　列を集合に変換して復元する
 
-二値列で true になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
 
 ここで示すのは `TextII.setToBits (TextII.bitsToSet s) = s` です。
 
@@ -1094,7 +1094,7 @@ example (s : TextII.BitSeq) : TextII.setToBits (TextII.bitsToSet s) = s := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-true の位置を集めた集合に n が入るかどうかを調べると、元の第 n 成分が復元されます。各成分が戻るため列全体が元通りです。
+`true` の位置を集めた集合に n が入るかどうかを調べると、元の第 n 成分が復元されます。各成分が戻るため列全体が元通りです。
 
 ### Lean での証明
 
@@ -1108,7 +1108,7 @@ example (s : TextII.BitSeq) : TextII.setToBits (TextII.bitsToSet s) = s := by
 
 ## 第41問　集合を列に変換して復元する
 
-二値列で true になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
 
 任意の元を一つ選び、左右の集合への所属が同じ条件になるかを調べましょう。
 
@@ -1121,7 +1121,7 @@ example (S : Set ℕ) : TextII.bitsToSet (TextII.setToBits S) = S := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-集合への所属を二値で記録し、true の位置を集め直すと、各 n の所属条件が元に戻ります。外延性から二つの集合は等しくなります。
+集合への所属を二値で記録し、`true` の位置を集め直すと、各 n の所属条件が元に戻ります。外延性から二つの集合は等しくなります。
 
 ### Lean での証明
 
@@ -1136,7 +1136,7 @@ example (S : Set ℕ) : TextII.bitsToSet (TextII.setToBits S) = S := by
 
 ## 第42問　0–1無限列と冪集合の濃度は等しい
 
-二値列で true になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
 
 ここで示すのは `TextII.SameSize TextII.BitSeq (Set ℕ)` です。
 
@@ -1162,7 +1162,7 @@ example : TextII.SameSize TextII.BitSeq (Set ℕ) := by
 
 ## 第43問　対角線論法を集合の言葉で表す
 
-二値列で true になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
 
 式を整理して `(!f n n) = true ↔ ¬f n n = true` という形で考えてみましょう。
 
@@ -1191,7 +1191,7 @@ example (f : ℕ → TextII.BitSeq) : TextII.bitsToSet (TextII.diagonal f) = {n 
 
 ## 第44問　総仕上げ：自然数の冪集合は非可算
 
-二値列で true になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
 
 否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
 

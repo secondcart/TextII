@@ -17,13 +17,13 @@ Statement (b : Bool) (l : List Bool) : 0 < TextII.binaryCode (b :: l) := by
   Hint "先頭のビットで場合分けします。"
   Hint (hidden := true) "入力例　`cases {b}`"
   cases b
-  Hint "falseの再帰規則を展開します。目標を定義の中身で読み替えます。"
+  Hint "`false`の再帰規則を展開します。目標を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change 0 < 2 * TextII.binaryCode {l} + 1`"
   change 0 < 2 * TextII.binaryCode l + 1
   Hint "自然数の符号に1を足すので正です。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint "trueの再帰規則を展開します。目標を定義の中身で読み替えます。"
+  Hint "`true`の再帰規則を展開します。目標を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change 0 < 2 * TextII.binaryCode {l} + 2`"
   change 0 < 2 * TextII.binaryCode l + 2
   Hint "自然数の符号に2を足すので正です。"

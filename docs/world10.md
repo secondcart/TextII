@@ -8,7 +8,7 @@
 
 ## 第1問　順序対の集合：大小関係の成立
 
-二項関係は直積の部分集合です。lessPairs は自然数全体で第一成分が第二成分より小さい順序対を集めます。有限集合上の関係とは範囲が異なります。
+二項関係は直積の部分集合です。`lessPairs` は自然数全体で第一成分が第二成分より小さい順序対を集めます。有限集合上の関係とは範囲が異なります。
 
 ```lean
 example : ((1, 2) : ℕ × ℕ) ∈ TextII.lessPairs := by
@@ -60,7 +60,7 @@ example : ((2, 1) : ℕ × ℕ) ∉ TextII.lessPairs := by
 
 ## 第3問　有限集合上の関係は直積の部分集合
 
-smallSet は自然数 1,2,3 の集合です。smallLess は両成分が smallSet に属し、第一成分が第二成分より小さい順序対の集合です。
+`smallSet` は自然数 1,2,3 の集合です。`smallLess` は両成分が `smallSet` に属し、第一成分が第二成分より小さい順序対の集合です。
 
 ```lean
 example : TextII.smallLess ⊆ Set.prod TextII.smallSet TextII.smallSet := by
@@ -85,7 +85,7 @@ example : TextII.smallLess ⊆ Set.prod TextII.smallSet TextII.smallSet := by
 
 ## 第4問　命題関数としての二項関係
 
-R : α → β → Prop は二つの対象を順に受け取って命題を返します。lessRel は整数上の厳密な大小関係です。
+`R : α → β → Prop` は二つの対象を順に受け取って命題を返します。`lessRel` は整数上の厳密な大小関係です。
 
 ```lean
 example : TextII.lessRel 2 5 := by
@@ -110,7 +110,7 @@ example : TextII.lessRel 2 5 := by
 
 ## 第5問　命題関数から順序対の集合へ
 
-setOfRelation R は R を満たす順序対すべてからなる集合です。
+`setOfRelation R` は R を満たす順序対すべてからなる集合です。
 
 左側から右側を導くときと、右側から左側を導くときで、使える仮定はどう変わるでしょうか。
 
@@ -136,7 +136,7 @@ example {α β : Type*} (R : α → β → Prop) (a : α) (b : β) : (a, b) ∈ 
 
 ## 第6問　順序対の集合から命題関数へ
 
-relationOfSet S は二つの成分を受け取り、組が S に属するという命題を返します。
+`relationOfSet S` は二つの成分を受け取り、組が S に属するという命題を返します。
 
 ```lean
 example {α β : Type*} (S : Set (α × β)) (a : α) (b : β) : TextII.relationOfSet S a b ↔ (a, b) ∈ S := by
@@ -160,7 +160,7 @@ example {α β : Type*} (S : Set (α × β)) (a : α) (b : β) : TextII.relation
 
 ## 第7問　等号の反射性
 
-RelRefl R は任意の a について R a a が成立することです。fun a b : α => a = b は等号を関係として表す関数です。
+`RelRefl R` は任意の a について `R a a` が成立することです。`fun a b : α => a = b` は等号を関係として表す関数です。
 
 ```lean
 example {α : Type*} : TextII.RelRefl (fun a b : α => a = b) := by
@@ -186,7 +186,7 @@ example {α : Type*} : TextII.RelRefl (fun a b : α => a = b) := by
 
 ## 第8問　部分集合上の反射性
 
-RelReflOn A R は A の元だけについて反射性を要求します。型全体での反射性から、任意の部分集合上の反射性が従います。
+`RelReflOn A R` は A の元だけについて反射性を要求します。型全体での反射性から、任意の部分集合上の反射性が従います。
 
 ```lean
 example {α : Type*} (A : Set α) (R : α → α → Prop) (h : TextII.RelRefl R) : TextII.RelReflOn A R := by
@@ -213,7 +213,7 @@ example {α : Type*} (A : Set α) (R : α → α → Prop) (h : TextII.RelRefl R
 
 ## 第9問　等号の対称性
 
-RelSymm R は R a b なら R b a が成立することです。等号の向きを逆にする hab.symm は Eq.symm hab と同じ意味です。
+`RelSymm R` は `R a b` なら `R b a` が成立することです。等号の向きを逆にする `hab.symm` は `Eq.symm hab` と同じ意味です。
 
 ```lean
 example {α : Type*} : TextII.RelSymm (fun a b : α => a = b) := by
@@ -239,7 +239,7 @@ example {α : Type*} : TextII.RelSymm (fun a b : α => a = b) := by
 
 ## 第10問　等号の反対称性
 
-RelAntisymm R は R a b と R b a の両方が成立するなら a = b となることです。対称性の否定ではありません。
+`RelAntisymm R` は `R a b` と `R b a` の両方が成立するなら a = b となることです。対称性の否定ではありません。
 
 ```lean
 example {α : Type*} : TextII.RelAntisymm (fun a b : α => a = b) := by
@@ -265,7 +265,7 @@ example {α : Type*} : TextII.RelAntisymm (fun a b : α => a = b) := by
 
 ## 第11問　等号の推移性
 
-RelTrans R は R a b と R b c から R a c を導けることです。等号の場合は a=b, b=c をつなぎます。hab.trans hbc や calc でも書けますが、ゲームでは既習の rw を使います。
+`RelTrans R` は `R a b` と `R b c` から `R a c` を導けることです。等号の場合は a=b, b=c をつなぎます。`hab.trans hbc` や `calc` でも書けますが、ゲームでは既習の `rw` を使います。
 
 ```lean
 example {α : Type*} : TextII.RelTrans (fun a b : α => a = b) := by
@@ -292,7 +292,7 @@ example {α : Type*} : TextII.RelTrans (fun a b : α => a = b) := by
 
 ## 第12問　自然数の順序：反射性
 
-leRel a b は自然数 a ≤ b を表します。有限集合上の例を自然数全体に一般化します。
+`leRel a b` は自然数 a ≤ b を表します。有限集合上の例を自然数全体に一般化します。
 
 ```lean
 example : TextII.RelRefl TextII.leRel := by
@@ -405,7 +405,7 @@ example : TextII.RelTrans TextII.leRel := by
 
 ## 第16問　整数の整除関係：成立
 
-dvdRel a b は、ある整数 k が存在して b = a*k となることです。数学の a ∣ b と同じ意味です。
+`dvdRel a b` は、ある整数 k が存在して b = a*k となることです。数学の a ∣ b と同じ意味です。
 
 ```lean
 example : TextII.dvdRel 2 6 := by
@@ -580,7 +580,7 @@ example : ¬ TextII.RelAntisymm TextII.dvdRel := by
 
 ## 第22問　差が偶数となる関係：成立
 
-evenDiff a b は a-b = 2*k となる整数 k が存在することです。1 と 3 はどちらも奇数です。
+`evenDiff a b` は a-b = 2*k となる整数 k が存在することです。1 と 3 はどちらも奇数です。
 
 ```lean
 example : TextII.evenDiff 1 3 := by

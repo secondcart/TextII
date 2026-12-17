@@ -8,7 +8,7 @@
 
 ## 第1問　外延性公理を適用する
 
-E は抽象的な所属関係です。Extensional E は外延性を表す命題で、定義しただけで成立するわけではありません。hExt を仮定として受け取ります。
+E は抽象的な所属関係です。`Extensional E` は外延性を表す命題で、定義しただけで成立するわけではありません。`hExt` を仮定として受け取ります。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (h : ∀ x : U, E x A ↔ E x B) : A = B := by
@@ -32,7 +32,7 @@ example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : 
 
 ## 第2問　通常のLeanの集合の外延性
 
-通常の Set α の外延性は Lean 内で証明済みの定理です。抽象的な関係 E の外延性を仮定することとは区別します。
+通常の `Set α` の外延性は Lean 内で証明済みの定理です。抽象的な関係 E の外延性を仮定することとは区別します。
 
 ```lean
 example {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = B := by
@@ -57,7 +57,7 @@ example {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = 
 
 ## 第3問　外延性から空集合の一意性
 
-EmptySpec E A は A が元を持たないという定義です。今回は空集合の存在ではなく、二つ存在するなら等しいことを証明します。
+`EmptySpec E A` は A が元を持たないという定義です。今回は空集合の存在ではなく、二つ存在するなら等しいことを証明します。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (hA : TextII.EmptySpec E A) (hB : TextII.EmptySpec E B) : A = B := by
@@ -302,7 +302,7 @@ example {U : Type*} (E : U → U → Prop) (hPower : TextII.PowerAxiom E) (A : U
 
 ## 第11問　型付き集合における分出
 
-通常の Set α は述語であるため、部分集合を直接作れます。抽象的な所属関係では分出に相当する存在仮定が必要です。
+通常の `Set α` は述語であるため、部分集合を直接作れます。抽象的な所属関係では分出に相当する存在仮定が必要です。
 
 ```lean
 example {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α, x ∈ B ↔ x ∈ A ∧ P x := by
@@ -328,7 +328,7 @@ example {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α
 
 ## 第12問　分出で作られた対象は出発点の部分集合
 
-分出では出発点 A が不可欠です。SeparationFor は一つの述語に関する高階論理の教材用表現であり、一階の公理図式そのものではありません。
+分出では出発点 A が不可欠です。`SeparationFor` は一つの述語に関する高階論理の教材用表現であり、一階の公理図式そのものではありません。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (P : U → Prop) (A : U) (hSep : TextII.SeparationFor E P) : ∃ B : U, TextII.ObjectSubset E B A ∧ (∀ x : U, E x B ↔ E x A ∧ P x) := by
@@ -884,7 +884,7 @@ example {U : Type*} (E : U → U → Prop) (s : ℕ → U) (hStep : ∀ n : ℕ,
 
 ## 第32問　発展：値全体の存在を仮定した無限降下の排除
 
-抽象的な E では、関数 s を与えただけで値全体が対象 X になるとは限りません。ここでは hRange を別途仮定し、置換から導出したとは主張しません。
+抽象的な E では、関数 s を与えただけで値全体が対象 X になるとは限りません。ここでは `hRange` を別途仮定し、置換から導出したとは主張しません。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (hRange : ∃ X : U, ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : False := by
@@ -911,7 +911,7 @@ example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (
 
 ## 第33問　選択の原理：非空型から定数関数を作る
 
-chooseOne h は Classical.choice h を包んだ学習用の定義です。今回は β から選んだ元をすべての入力に返す定数関数を構成します。この単純な非空性の命題は存在の分解によっても証明できます。次問では添字ごとに異なる型から同時に選びます。
+`chooseOne h` は `Classical.choice h` を包んだ学習用の定義です。今回は β から選んだ元をすべての入力に返す定数関数を構成します。この単純な非空性の命題は存在の分解によっても証明できます。次問では添字ごとに異なる型から同時に選びます。
 
 ```lean
 example {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
@@ -937,7 +937,7 @@ example {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
 
 ## 第34問　選択の原理：非空型の族から同時に選ぶ
 
-添字ごとに型 B i が変わることを許した関数を作ります。chooseOne は Lean 自身の Classical.choice を使用します。ZFC の選択公理を直接証明したわけではありません。
+添字ごとに型 B i が変わることを許した関数を作ります。`chooseOne` は Lean 自身の `Classical.choice` を使用します。ZFC の選択公理を直接証明したわけではありません。
 
 ```lean
 example {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : Nonempty ((i : ι) → B i) := by

@@ -15,7 +15,7 @@ Statement (y : ℝ) : HasGreater y := by
   Hint "「より大きい数がある」とは、どんな数を一つ見つければよいという意味でしょうか。定義を開きます。"
   Hint (hidden := true) "入力例　`unfold HasGreater`"
   unfold HasGreater
-  Hint "実数 y がどれだけ大きくても、正の数を足せば超えられます。例えば 1 を足しましょう。"
+  Hint "どんな実数 `{y}` から出発しても、それより大きい数を作るには何を足せばよいでしょうか。"
   Hint (hidden := true) "入力例　`use {y} + 1`"
   use y + 1
   Hint "両辺から y を引けば、1 が正であることに帰着します。"

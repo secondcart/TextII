@@ -5,7 +5,7 @@ Level 15
 Title "商集合を通る写像の存在"
 
 Introduction "
-可換図式 f = F ∘ projection s を、具体的な候補 F = descend s f h について確認します。
+可換図式 `f = F ∘ projection s` を、具体的な候補 `F = descend s f h` について確認します。
 "
 
 /-- 商集合を通る写像の存在。 -/

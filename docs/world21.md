@@ -8,7 +8,7 @@
 
 ## 第1問　冪集合への所属条件
 
-Set α は型 α の部分集合全体、Set.powerset A は指定された集合 A の部分集合全体です。今回は両者を区別して使います。
+`Set α` は型 α の部分集合全体、`Set.powerset A` は指定された集合 A の部分集合全体です。今回は両者を区別して使います。
 
 ```lean
 example {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by
@@ -339,7 +339,7 @@ example (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
 
 ## 第13問　Cantorの定理
 
-濃度が真に小さいことは、単射の存在と全単射の不存在の二つを意味します。第18ワールドの SizeLT を再利用します。
+濃度が真に小さいことは、単射の存在と全単射の不存在の二つを意味します。第18ワールドの `SizeLT` を再利用します。
 
 ```lean
 example (α : Type*) : TextII.SizeLT α (Set α) := by
@@ -391,7 +391,7 @@ example : Nonempty (Set Empty) := by
 
 ## 第15問　空集合の部分集合は空集合だけ
 
-空集合と、空集合をただ一つの元として含む集合は異なります。Set Empty の元がすべて空集合と一致することを示します。
+空集合と、空集合をただ一つの元として含む集合は異なります。`Set Empty` の元がすべて空集合と一致することを示します。
 
 ```lean
 example (S : Set Empty) : S = ∅ := by
@@ -454,7 +454,7 @@ example : TextII.cantorDiagonal TextII.cantorThreeMap = ({TextII.CantorThree.two
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-三つの入力について、自分が自分の行き先に含まれるかを調べます。含まれなかったのは two だけなので、対角集合はその一点集合です。
+三つの入力について、自分が自分の行き先に含まれるかを調べます。含まれなかったのは `two` だけなので、対角集合はその一点集合です。
 
 ### Lean での証明
 
@@ -571,7 +571,7 @@ example (α : Type cantorU) : ∃ β : Type cantorU, TextII.SizeLT α β := by
 
 ## 第22問　二元集合から冪集合への単射
 
-二元集合を Bool で表します。false と true の二つを、それぞれ含めるかどうかで部分集合を区別できます。
+二元集合を `Bool` で表します。`false` と `true` の二つを、それぞれ含めるかどうかで部分集合を区別できます。
 
 二つの入力に対して出力が等しいと仮定します。出力のどの情報から元の入力を復元できるでしょうか。
 
@@ -584,7 +584,7 @@ example : Function.Injective (TextII.cantorSingleton (α := Bool)) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-false と true の行き先はそれぞれの一点集合である。二つの一点集合が等しければ、一方の唯一の元は他方にも入るので元が一致する。よってこの写像は単射である。
+`false` と `true` の行き先はそれぞれの一点集合である。二つの一点集合が等しければ、一方の唯一の元は他方にも入るので元が一致する。よってこの写像は単射である。
 
 ### Lean での証明
 
@@ -597,7 +597,7 @@ example : Function.Injective (TextII.cantorSingleton (α := Bool)) := by
 
 ## 第23問　Cantorの定理による証明
 
-二元集合を Bool で表します。false と true の二つを、それぞれ含めるかどうかで部分集合を区別できます。
+二元集合を `Bool` で表します。`false` と `true` の二つを、それぞれ含めるかどうかで部分集合を区別できます。
 
 否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
 
@@ -610,7 +610,7 @@ example : ¬ Nonempty (Bool ≃ Set Bool) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-Bool とその冪集合の間に全単射があれば、特に Bool から冪集合への全射がある。Cantor の定理はどの型にも適用でき、この全射の存在を否定する。
+`Bool` とその冪集合の間に全単射があれば、特に `Bool` から冪集合への全射がある。Cantor の定理はどの型にも適用でき、この全射の存在を否定する。
 
 ### Lean での証明
 
@@ -623,7 +623,7 @@ example : ¬ Nonempty (Bool ≃ Set Bool) := by
 
 ## 第24問　二元集合の要素数は2
 
-二元集合を Bool で表します。false と true の二つを、それぞれ含めるかどうかで部分集合を区別できます。
+二元集合を `Bool` で表します。`false` と `true` の二つを、それぞれ含めるかどうかで部分集合を区別できます。
 
 まず手で候補を挙げてから、有限個の計算で予想を確かめます。
 
@@ -649,7 +649,7 @@ example : Fintype.card Bool = 2 := by
 
 ## 第25問　二元集合の冪集合の要素数は4
 
-有限型の部分集合全体の個数は 2 の元の個数乗です。Fintype.card_set はこの公式を表します。
+有限型の部分集合全体の個数は 2 の元の個数乗です。`Fintype.card_set` はこの公式を表します。
 
 ```lean
 example : Fintype.card (Set Bool) = 4 := by
@@ -673,7 +673,7 @@ example : Fintype.card (Set Bool) = 4 := by
 
 ## 第26問　要素数による全単射の不存在
 
-二元集合を Bool で表します。false と true の二つを、それぞれ含めるかどうかで部分集合を区別できます。
+二元集合を `Bool` で表します。`false` と `true` の二つを、それぞれ含めるかどうかで部分集合を区別できます。
 
 ここではCantorの定理を使わず、有限集合の要素数を比較して同じ結論を得ます。
 
@@ -686,7 +686,7 @@ example : ¬ Nonempty (Bool ≃ Set Bool) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-Bool の元は二つである。各元を入れるかどうかの選択が独立に二通りあるので、冪集合には四つの元がある。有限な二集合の要素数が異なるから全単射は存在しない。
+`Bool` の元は二つである。各元を入れるかどうかの選択が独立に二通りあるので、冪集合には四つの元がある。有限な二集合の要素数が異なるから全単射は存在しない。
 
 ### Lean での証明
 
@@ -704,7 +704,7 @@ example : ¬ Nonempty (Bool ≃ Set Bool) := by
 
 ## 第27問　対角集合を求める
 
-false は自分の像に属し、true は自分の像に属しません。反転した対角集合は true だけを含みます。
+`false` は自分の像に属し、`true` は自分の像に属しません。反転した対角集合は `true` だけを含みます。
 
 ```lean
 example : TextII.cantorDiagonal TextII.cantorTwoMap = ({true} : Set Bool) := by
@@ -715,7 +715,7 @@ example : TextII.cantorDiagonal TextII.cantorTwoMap = ({true} : Set Bool) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-false の像は二元すべてを含むので false 自身も入る。true の像は false しか含まないので true 自身は入らない。よって自分の像に入らない元は true だけである。
+`false` の像は二元すべてを含むので `false` 自身も入る。`true` の像は `false` しか含まないので `true` 自身は入らない。よって自分の像に入らない元は `true` だけである。
 
 ### Lean での証明
 
@@ -730,7 +730,7 @@ example : TextII.cantorDiagonal TextII.cantorTwoMap = ({true} : Set Bool) := by
 
 ## 第28問　二つの像と異なる
 
-二元集合を Bool で表します。false と true の二つを、それぞれ含めるかどうかで部分集合を区別できます。
+二元集合を `Bool` で表します。`false` と `true` の二つを、それぞれ含めるかどうかで部分集合を区別できます。
 
 二つの不一致を別々に示します。
 
@@ -743,7 +743,7 @@ example : TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap fals
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-対角集合は false の所属について false の像と異なり、true の所属について true の像と異なる。どちらの場合も所属の違う元を一つ示せるので集合は等しくない。
+対角集合は `false` の所属について `false` の像と異なり、`true` の所属について `true` の像と異なる。どちらの場合も所属の違う元を一つ示せるので集合は等しくない。
 
 ### Lean での証明
 
@@ -788,7 +788,7 @@ example {α : Type*} (i : Set α → α) (x : α) (hx : ¬ ∃ S : Set α, i S =
 
 ## 第30問　単射で符号化した集合を復元できる
 
-単射なら符号 i S から元の集合 S が復元できます。Classical.choose は原像の存在証明から証人を選びます。
+単射なら符号 i S から元の集合 S が復元できます。`Classical.choose` は原像の存在証明から証人を選びます。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 

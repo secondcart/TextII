@@ -8,7 +8,7 @@ Level 35
 Title "Peanoの性質：後者写像は単射"
 
 Introduction "
-第17回の succInjective は Nat.succ の単射性でした。今回は抽象的な後者の単射性なので setSuccInjective と名付けます。
+第17回の `succInjective` は `Nat.succ` の単射性でした。今回は抽象的な後者の単射性なので `setSuccInjective` と名付けます。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 "

@@ -22,7 +22,7 @@ Statement : Nonempty ((ℝ × ℝ) ≃ ℝ) := by
   Hint (strict := true) "第18ワールドで証明した Schröder–Bernstein の定理を両方向の単射に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.schroederBernstein _ _ TextII.planeToLineInj TextII.lineToPlaneInj with ⟨g,hg⟩`"
   rcases TextII.schroederBernstein _ _ TextII.planeToLineInj TextII.lineToPlaneInj with ⟨g,hg⟩
-  Hint "全単射の存在から Equiv を構成します。"
+  Hint "全単射の存在から `Equiv` を構成します。"
   Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective {g} {hg}⟩`"
   exact ⟨Equiv.ofBijective g hg⟩
 

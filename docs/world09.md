@@ -6,7 +6,7 @@
 
 ## 第1問　冪集合の定義
 
-A の冪集合の元は A の部分集合です。A : Set α ならば冪集合の型は Set (Set α) です。
+A の冪集合の元は A の部分集合です。`A : Set α` ならば冪集合の型は `Set (Set α)` です。
 
 ```lean
 example {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by
@@ -148,7 +148,7 @@ example {α : Type*} : Set.powerset (∅ : Set α) = ({∅} : Set (Set α)) := b
 
 ## 第6問　冪集合の包含
 
-A ⊆ B なら A の部分集合は B の部分集合でもあります。集合を取る intro と元を取る intro を区別しましょう。
+A ⊆ B なら A の部分集合は B の部分集合でもあります。集合を取る `intro` と元を取る `intro` を区別しましょう。
 
 ```lean
 example {α : Type*} (A B : Set α) (hAB : A ⊆ B) : Set.powerset A ⊆ Set.powerset B := by
@@ -175,7 +175,7 @@ example {α : Type*} (A B : Set α) (hAB : A ⊆ B) : Set.powerset A ⊆ Set.pow
 
 ## 第7問　有限集合の要素数
 
-Finset α は有限集合です。Set α とは別の型で、card は要素数を自然数で返します。同じ元を二度列挙しても一度だけ数えます。
+`Finset α` は有限集合です。`Set α` とは別の型で、`card` は要素数を自然数で返します。同じ元を二度列挙しても一度だけ数えます。
 
 ```lean
 example : ({1, 1, 2, 3} : Finset ℕ).card = 3 := by
@@ -199,7 +199,7 @@ example : ({1, 1, 2, 3} : Finset ℕ).card = 3 := by
 
 ## 第8問　二つの元を持つ集合の冪集合
 
-TextII.two は自然数 1 と 2 からなる Finset です。空集合、二つの一点集合、集合自身の四つが部分集合です。
+`TextII.two` は自然数 1 と 2 からなる `Finset` です。空集合、二つの一点集合、集合自身の四つが部分集合です。
 
 ```lean
 example : TextII.two.powerset = ({∅, {1}, {2}, {1, 2}} : Finset (Finset ℕ)) := by
@@ -273,7 +273,7 @@ example {α : Type*} (A : Finset α) : A.powerset.card = 2 ^ A.card := by
 
 ## 第11問　順序対の二つの成分
 
-順序対は位置を区別します。第一成分と第二成分は異なる型でも構いません。今回は自然数と Bool の組です。
+順序対は位置を区別します。第一成分と第二成分は異なる型でも構いません。今回は自然数と `Bool` の組です。
 
 ```lean
 example : ((3, true) : ℕ × Bool).1 = 3 ∧ ((3, true) : ℕ × Bool).2 = true := by
@@ -284,7 +284,7 @@ example : ((3, true) : ℕ × Bool).1 = 3 ∧ ((3, true) : ℕ × Bool).2 = true
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-順序対 (3, true) は自然数と真理値を順に記録しています。成分を取り出すと、値とともにそれぞれの型も決まります。
+順序対 `(3, true)` は自然数と真理値を順に記録しています。成分を取り出すと、値とともにそれぞれの型も決まります。
 
 ### Lean での証明
 
@@ -299,7 +299,7 @@ example : ((3, true) : ℕ × Bool).1 = 3 ∧ ((3, true) : ℕ × Bool).2 = true
 
 ## 第12問　順序対の等号と成分の等号
 
-順序対が等しいことは、対応する二成分がそれぞれ等しいことと同値です。congrArg f h は等号 h の両辺に関数 f を適用します。
+順序対が等しいことは、対応する二成分がそれぞれ等しいことと同値です。`congrArg f h` は等号 h の両辺に関数 f を適用します。
 
 ```lean
 example {α β : Type*} (a c : α) (b d : β) : ((a, b) : α × β) = (c, d) ↔ a = c ∧ b = d := by
@@ -360,7 +360,7 @@ example : ((1, 2) : ℕ × ℕ) ≠ (2, 1) := by
 
 ## 第14問　補足：Kuratowski の構成と第一成分
 
-TextII.kuratowski a b は a の一点集合と a,b の集合を元とする集合です。通常の Prod とは別の構成です。ここでは完全な特徴付けではなく、第一成分 a が外側の集合のどの元にも属することを示します。
+`TextII.kuratowski a b` は a の一点集合と a,b の集合を元とする集合です。通常の `Prod` とは別の構成です。ここでは完全な特徴付けではなく、第一成分 a が外側の集合のどの元にも属することを示します。
 
 ```lean
 example {α : Type*} (a b : α) (S : Set α) (hS : S ∈ TextII.kuratowski a b) : a ∈ S := by
@@ -390,7 +390,7 @@ example {α : Type*} (a b : α) (S : Set α) (hS : S ∈ TextII.kuratowski a b) 
 
 ## 第15問　直積の定義
 
-A : Set α と B : Set β の直積は Set (α × β) 型です。順序対の型 α × β そのものとは異なります。
+`A : Set α` と `B : Set β` の直積は `Set (α × β)` 型です。順序対の型 α × β そのものとは異なります。
 
 ```lean
 example {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) : (a, b) ∈ Set.prod A B ↔ a ∈ A ∧ b ∈ B := by
@@ -442,7 +442,7 @@ example {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) (ha : a ∈ 
 
 ## 第17問　直積から第一成分の所属を取り出す
 
-p は順序対、hp は直積への所属の証明です。二種類の .1 の意味を意識します。
+p は順序対、`hp` は直積への所属の証明です。二種類の .1 の意味を意識します。
 
 ここで示すのは `p.1 ∈ A` です。
 
@@ -527,7 +527,7 @@ example : Set.prod ({1} : Set ℕ) ({2} : Set ℕ) ≠ Set.prod ({2} : Set ℕ) 
 
 ## 第20問　有限集合の直積の要素数
 
-A の元 m 通りのそれぞれに対して B の元 n 通りを選ぶので、直積は m*n 個です。Finset.product と Finset.card を使います。
+A の元 m 通りのそれぞれに対して B の元 n 通りを選ぶので、直積は m*n 個です。`Finset.product` と `Finset.card` を使います。
 
 ```lean
 example {α β : Type*} (A : Finset α) (B : Finset β) : (A.product B).card = A.card * B.card := by
@@ -551,7 +551,7 @@ example {α β : Type*} (A : Finset α) (B : Finset β) : (A.product B).card = A
 
 ## 第21問　三つの元の冪集合を列挙する
 
-TextII.Letter は a,b,c の三つの異なる元からなる型です。TextII.letters はそれらを集めた有限集合です。空集合、一元集合三つ、二元集合三つ、三元集合一つを列挙します。
+`TextII.Letter` は a,b,c の三つの異なる元からなる型です。`TextII.letters` はそれらを集めた有限集合です。空集合、一元集合三つ、二元集合三つ、三元集合一つを列挙します。
 
 ```lean
 example : TextII.letters.powerset = ({∅, {TextII.Letter.a}, {TextII.Letter.b}, {TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b}, {TextII.Letter.a, TextII.Letter.c}, {TextII.Letter.b, TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b, TextII.Letter.c}} : Finset (Finset TextII.Letter)) := by
@@ -602,7 +602,7 @@ example : TextII.letters.powerset.card = 8 := by
 
 ## 第23問　発展：相異なる三元の冪集合の要素数
 
-具体的な Letter から任意の型 α へ一般化します。等号が決定可能で、a,b,c が相異なるという仮定を使います。今回は三元集合の要素数に関する Mathlib の定理を利用します。
+具体的な `Letter` から任意の型 α へ一般化します。等号が決定可能で、a,b,c が相異なるという仮定を使います。今回は三元集合の要素数に関する Mathlib の定理を利用します。
 
 ```lean
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).powerset.card = 8 := by
@@ -627,7 +627,7 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 
 ## 第24問　A × B の列挙
 
-TextII.exerciseA は 1,2,3、TextII.exerciseB は 4,5 からなる有限集合です。各第一成分に対して二つの第二成分があります。
+`TextII.exerciseA` は 1,2,3、`TextII.exerciseB` は 4,5 からなる有限集合です。各第一成分に対して二つの第二成分があります。
 
 ```lean
 example : TextII.exerciseA.product TextII.exerciseB = ({(1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)} : Finset (ℕ × ℕ)) := by
@@ -755,7 +755,7 @@ example : TextII.exerciseB.powerset.card = 4 := by
 
 ## 第29問　空集合との直積
 
-任意の集合 A と空集合との直積は空集合です。第二成分を選べないためです。外延性を一段だけ適用し、連言と False の問題に変換します。
+任意の集合 A と空集合との直積は空集合です。第二成分を選べないためです。外延性を一段だけ適用し、連言と `False` の問題に変換します。
 
 ```lean
 example {α β : Type*} (A : Set α) : Set.prod A (∅ : Set β) = (∅ : Set (α × β)) := by

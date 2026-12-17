@@ -30,7 +30,7 @@ Statement (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46 u ↔ 12
   Hint "二つの整除条件を組み合わせます。"
   Hint (hidden := true) "入力例　`exact ⟨{h4}, {h6}⟩`"
   exact ⟨h4, h6⟩
-  Hint "12 の倍数と仮定し B46 の任意の元を取ります。"
+  Hint "12 の倍数と仮定し `B46` の任意の元を取ります。"
   Hint (hidden := true) "入力例　`intro h b hb`"
   intro h b hb
   Hint (strict := true) "4 と 6 が {u} の値を割り切ります。"
@@ -39,13 +39,13 @@ Statement (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46 u ↔ 12
   Hint "二つの場合に分けます。"
   Hint (hidden := true) "入力例　`rcases {hb} with heq | heq`"
   rcases hb with heq | heq
-  Hint "{b} を p4 に置き換えます。"
+  Hint "{b} を `p4` に置き換えます。"
   Hint (hidden := true) "入力例　`subst {b}`"
   subst b
   Hint "目標は `TextII.dvdOrder TextII.p4 {u}` です。4 の整除条件を使います。"
   Hint (hidden := true) "入力例　`exact {hd}.1`"
   exact hd.1
-  Hint "{b} を p6 に置き換えます。"
+  Hint "{b} を `p6` に置き換えます。"
   Hint (hidden := true) "入力例　`subst {b}`"
   subst b
   Hint "目標は `TextII.dvdOrder TextII.p6 {u}` です。6 の整除条件を使います。"

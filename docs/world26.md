@@ -119,7 +119,7 @@ example (p q r : TextII.IntPair) (hpq : TextII.intRel p q) (hqr : TextII.intRel 
 
 ## 第5問　同値関係から商型の等号
 
-intSetoid は反射性・対称性・推移性をまとめ、MyInt はその Quotient です。mkInt は代表元から同値類を作ります。
+`intSetoid` は反射性・対称性・推移性をまとめ、`MyInt` はその `Quotient` です。`mkInt` は代表元から同値類を作ります。
 
 ```lean
 example (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.mkInt p = TextII.mkInt q := by
@@ -253,7 +253,7 @@ example (p q p' q' : TextII.IntPair) (hp : TextII.intRel p p') (hq : TextII.intR
 
 ## 第10問　商型上の加法の計算
 
-intAdd は Quotient.liftOn₂ を使い、intAddRespect を根拠に加法を定義しています。代表元での計算規則を確かめます。
+`intAdd` は `Quotient.liftOn₂` を使い、`intAddRespect` を根拠に加法を定義しています。代表元での計算規則を確かめます。
 
 ```lean
 example : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkInt (7, 2) := by
@@ -522,7 +522,7 @@ example (p : TextII.RatPair) : TextII.ratRel p p := by
 
 ## 第20問　有理数の関係：対称性
 
-linear_combination は等式の左辺と右辺の差を指定した係数倍して足す操作です。ここでは仮定の差の符号を反転します。
+`linear_combination` は等式の左辺と右辺の差を指定した係数倍して足す操作です。ここでは仮定の差の符号を反転します。
 
 ```lean
 example (p q : TextII.RatPair) (h : TextII.ratRel p q) : TextII.ratRel q p := by
@@ -580,7 +580,7 @@ example (p q r : TextII.RatPair) (hp : TextII.ratRel p q) (hq : TextII.ratRel q 
 
 分母は 0 でないという証明を持たせます。`rw [TextII.ratRel_iff]` で分数の同値性を交差積の等式に直し、非零条件をどこで使うかに注目しましょう。
 
-ratSetoid は非零分母に制限した同値関係をまとめます。MyRat はその商型です。
+`ratSetoid` は非零分母に制限した同値関係をまとめます。`MyRat` はその商型です。
 
 ```lean
 example : TextII.mkRat (TextII.frac 1 2 (by norm_num)) = TextII.mkRat (TextII.frac 2 4 (by norm_num)) := by
@@ -1061,7 +1061,7 @@ example (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seqRe
 
 ## 第39問　Cauchy列の同値性から商型の等号
 
-seqSetoid は列の同値関係をまとめた Setoid です。MyReal はその商型で、実数の順序や完備性をまだ実装していません。
+`seqSetoid` は列の同値関係をまとめた `Setoid` です。`MyReal` はその商型で、実数の順序や完備性をまだ実装していません。
 
 ```lean
 example (q r : TextII.CauchySeq) (h : TextII.seqRel q r) : TextII.mkReal q = TextII.mkReal r := by
@@ -1536,7 +1536,7 @@ example : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCut 
 
 ## 第55問　発展：更新式と元の差
 
-field_simp は分母を払うタクティクです。非零分母を確認してから ring で整理します。
+`field_simp` は分母を払うタクティクです。非零分母を確認してから `ring` で整理します。
 
 ```lean
 example (q : ℚ) (h : 0 < q) : TextII.sqrtStep q - q = (2 - q ^ 2) / (q + 2) := by
@@ -1777,7 +1777,7 @@ example (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : 0 < TextII.sqrtStep s ∧ Tex
 
 ## 第63問　発展：有理数には上限が存在しない
 
-平方が2の有理数はないという既習の結果は hNoSquare として明示します。実数の存在や平方根は使用しません。
+平方が2の有理数はないという既習の結果は `hNoSquare` として明示します。実数の存在や平方根は使用しません。
 
 ```lean
 example (hNoSquare : ∀ s : ℚ, s ^ 2 ≠ 2) : ¬ ∃ s : ℚ, IsLUB TextII.sqrtCut s := by

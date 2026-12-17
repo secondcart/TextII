@@ -5,7 +5,7 @@ Level 9
 Title "等号の対称性"
 
 Introduction "
-RelSymm R は R a b なら R b a が成立することです。等号の向きを逆にする hab.symm は Eq.symm hab と同じ意味です。
+`RelSymm R` は `R a b` なら `R b a` が成立することです。等号の向きを逆にする `hab.symm` は `Eq.symm hab` と同じ意味です。
 "
 
 /-- 等号の対称性。 -/

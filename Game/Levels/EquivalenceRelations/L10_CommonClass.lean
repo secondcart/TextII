@@ -52,5 +52,5 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (
 
 Conclusion "
 ### 紙の証明
-R x a と R x b から、対称性と推移性により R a b が従います。任意の y について R y a なら R y b です。逆も R b a を使えば同様です。よって二つの類は同じ元をもち、一致します。
+R x a と R x b から、対称性と推移性により `R a b` が従います。任意の y について R y a なら R y b です。逆も `R b a` を使えば同様です。よって二つの類は同じ元をもち、一致します。
 "

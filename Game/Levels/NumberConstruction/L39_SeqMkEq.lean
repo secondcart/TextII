@@ -7,7 +7,7 @@ Level 39
 Title "Cauchy列の同値性から商型の等号"
 
 Introduction "
-seqSetoid は列の同値関係をまとめた Setoid です。MyReal はその商型で、実数の順序や完備性をまだ実装していません。
+`seqSetoid` は列の同値関係をまとめた `Setoid` です。`MyReal` はその商型で、実数の順序や完備性をまだ実装していません。
 "
 
 /-- Cauchy列の同値性から商型の等号。 -/

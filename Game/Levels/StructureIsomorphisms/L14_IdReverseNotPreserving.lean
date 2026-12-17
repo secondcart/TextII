@@ -17,7 +17,7 @@ Statement : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x
   Hint "逆方向も順序を保つと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "falseからtrueへの関係を作ります。"
+  Hint (strict := true) "`false`から`true`への関係を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩`"
   have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩
   Hint (strict := true) "保存の仮定を適用します。途中で使う `TextII.eqOrder ((fun x => x) false) ((fun x => x) true)` を先に示しましょう。"
@@ -31,5 +31,5 @@ NewTheorem TextII.idPreservesOrder
 
 Conclusion "
 ### 証明を振り返る
-鎖では false ≤ true ですが、等号だけの順序ではこの二元を比較できません。値を変えない全単射でも逆向きの順序保存は破れます。
+鎖では `false ≤ true` ですが、等号だけの順序ではこの二元を比較できません。値を変えない全単射でも逆向きの順序保存は破れます。
 "

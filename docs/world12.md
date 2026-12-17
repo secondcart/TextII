@@ -43,7 +43,7 @@ example {α : Type*} : TextII.IsPartialRel (fun S T : Set α => S ⊆ T) := by
 
 半順序の三条件は反射性、反対称性、推移性です。整除では符号が違う反例を避けるために正の自然数を使います。
 
-自然数は正の自然数です。第4回で定義した PosNat を使用します。
+自然数は正の自然数です。第4回で定義した `PosNat` を使用します。
 
 ```lean
 example : TextII.RelRefl TextII.dvdOrder := by
@@ -160,7 +160,7 @@ example : TextII.IsPartialRel TextII.dvdOrder := by
 
 ## 第6問　実数の比較可能性
 
-全順序は半順序に比較可能性を加えたものです。IsTotalRel は比較可能性だけを表します。
+全順序は半順序に比較可能性を加えたものです。`IsTotalRel` は比較可能性だけを表します。
 
 ```lean
 example : TextII.IsTotalRel (fun a b : ℝ => a ≤ b) := by
@@ -338,7 +338,7 @@ example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII
 
 ## 第12問　一点を除いた集合は真部分集合
 
-真部分集合全体 properSets X を定義します。元 a を一つ除けば真部分集合になります。
+真部分集合全体 `properSets X` を定義します。元 a を一つ除けば真部分集合になります。
 
 ```lean
 example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : X \ {a} ∈ TextII.properSets X := by
@@ -415,7 +415,7 @@ example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.MaximalIn (fu
 
 包含関係で集合を比べます。元をちょうど一つだけ除いた集合に、さらに元を加える余地があるかを考えてみましょう。
 
-X3 から 3 を除くと 1,2 だけが残ります。
+`X3` から 3 を除くと 1,2 だけが残ります。
 
 ```lean
 example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {3}) := by
@@ -442,7 +442,7 @@ example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets Tex
 
 包含関係で集合を比べます。元をちょうど一つだけ除いた集合に、さらに元を加える余地があるかを考えてみましょう。
 
-X3 から 2 を除くと 1,3 だけが残ります。
+`X3` から 2 を除くと 1,3 だけが残ります。
 
 ```lean
 example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {2}) := by
@@ -469,7 +469,7 @@ example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets Tex
 
 包含関係で集合を比べます。元をちょうど一つだけ除いた集合に、さらに元を加える余地があるかを考えてみましょう。
 
-X3 から 1 を除くと 2,3 だけが残ります。
+`X3` から 1 を除くと 2,3 だけが残ります。
 
 ```lean
 example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {1}) := by
@@ -533,7 +533,7 @@ example {α : Type*} (X : Set α) (a b : α) (hne : a ≠ b) : ¬ ∃ T ∈ Text
 
 包含関係で集合を比べます。元をちょうど一つだけ除いた集合に、さらに元を加える余地があるかを考えてみましょう。
 
-X に異なる二元がある場合、真部分集合全体に最大元は存在しません。 X3 に適用できます。
+X に異なる二元がある場合、真部分集合全体に最大元は存在しません。 `X3` に適用できます。
 
 ```lean
 example {α : Type*} (X : Set α) (a b : α) (ha : a ∈ X) (hb : b ∈ X) (hne : a ≠ b) : ¬ ∃ m, TextII.GreatestIn (fun S T : Set α => S ⊆ T) (TextII.properSets X) m := by
@@ -728,7 +728,7 @@ example {α : Type*} {R : α → α → Prop} {B : Set α} {s : α} (hs : TextII
 
 ## 第25問　一点集合二つの上界の条件
 
-本文177ページの例を Set ℕ 全体で考えます。台集合は 1,2,3 の冪集合なので、そこでの上界はさらにその部分集合に制限されます。
+本文177ページの例を `Set ℕ` 全体で考えます。台集合は 1,2,3 の冪集合なので、そこでの上界はさらにその部分集合に制限されます。
 
 ```lean
 example (U : Set ℕ) : TextII.Upper (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 U ↔ (1 ∈ U ∧ 2 ∈ U) := by
@@ -878,7 +878,7 @@ example : TextII.InfIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 (∅ :
 
 端点を含まない区間でも上限や下限は存在します。候補と端点の中点を取ると、より鋭い評価を探せます。
 
-u が負の場合もあるので max u 0 を使います。中点を選ぶ数学的な理由を考えます。
+u が負の場合もあるので `max u 0` を使います。中点を選ぶ数学的な理由を考えます。
 
 ```lean
 example (u : ℝ) (hu : u < 1) : ∃ x ∈ Set.Ioo (0 : ℝ) 1, u < x := by

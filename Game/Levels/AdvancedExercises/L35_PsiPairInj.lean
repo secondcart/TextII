@@ -20,13 +20,13 @@ Statement : Function.Injective TextII.psiPair := by
   Hint "二成分に分けます。"
   Hint (hidden := true) "入力例　`apply Prod.ext`"
   apply Prod.ext
-  Hint "第一成分について psi の単射性を適用します。"
+  Hint "第一成分について `psi` の単射性を適用します。"
   Hint (hidden := true) "入力例　`apply TextII.psiInj`"
   apply TextII.psiInj
   Hint "出力の第一成分の等号を取ります。"
   Hint (hidden := true) "入力例　`exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.1) {h}`"
   exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.1) h
-  Hint "第二成分も psi の単射性を適用します。"
+  Hint "第二成分も `psi` の単射性を適用します。"
   Hint (hidden := true) "入力例　`apply TextII.psiInj`"
   apply TextII.psiInj
   Hint "出力の第二成分の等号を取ります。"

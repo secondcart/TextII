@@ -29,7 +29,7 @@ Statement : TextII.RelAntisymm TextII.chainOrder := by
   Hint "目標は `{x} = {y}` です。逆向きの等号を反転します。"
   Hint (hidden := true) "入力例　`exact {he}.symm`"
   exact he.symm
-  Hint (strict := true) "xがfalseかつtrueになることに矛盾します。"
+  Hint (strict := true) "xが`false`かつ`true`になることに矛盾します。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : false = true := {hx}.symm.trans {hxt}`"
   have hbad : false = true := hx.symm.trans hxt
   Hint "異なる真理値の等号は不可能です。"
@@ -40,5 +40,5 @@ NewTheorem TextII.chainOrderRefl
 
 Conclusion "
 ### 証明を振り返る
-異なる二元の間で許されるのは false から true への向きだけです。両方向に比較できたなら、二元は等しいと分かります。
+異なる二元の間で許されるのは `false` から `true` への向きだけです。両方向に比較できたなら、二元は等しいと分かります。
 "

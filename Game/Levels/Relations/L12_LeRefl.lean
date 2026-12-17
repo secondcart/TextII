@@ -5,7 +5,7 @@ Level 12
 Title "自然数の順序：反射性"
 
 Introduction "
-leRel a b は自然数 a ≤ b を表します。有限集合上の例を自然数全体に一般化します。
+`leRel a b` は自然数 a ≤ b を表します。有限集合上の例を自然数全体に一般化します。
 "
 
 /-- 自然数の順序：反射性。 -/
@@ -16,7 +16,7 @@ Statement : TextII.RelRefl TextII.leRel := by
   Hint "任意の自然数 a を取ります。"
   Hint (hidden := true) "入力例　`intro a`"
   intro a
-  Hint "不等号の反射律 le_refl {a} を使います。"
+  Hint "不等号の反射律 `le_refl` {a} を使います。"
   Hint (hidden := true) "入力例　`exact le_refl {a}`"
   exact le_refl a
 

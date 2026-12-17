@@ -16,7 +16,7 @@ Introduction "
 
 /-- 冪集合をもう一度取ると濃度は増える。 -/
 Statement (α : Type*) : TextII.SizeLT (Set α) (Set (Set α)) := by
-  Hint "Cantorの定理で元の型を Set {α} とします。"
+  Hint "Cantorの定理で元の型を `Set {α}` とします。"
   Hint (hidden := true) "入力例　`exact TextII.cantorStrict (Set {α})`"
   exact TextII.cantorStrict (Set α)
 

@@ -7,12 +7,12 @@ Title "法4から法2への写像"
 Introduction "
 法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
 
-代表元によらない証明を使って定義した mod4To2 の値を確認します。
+代表元によらない証明を使って定義した `mod4To2` の値を確認します。
 "
 
 /-- 法4から法2への写像。 -/
 Statement (n : ℤ) : TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n := by
-  Hint "descend の計算規則から等号が成立します。"
+  Hint "`descend` の計算規則から等号が成立します。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

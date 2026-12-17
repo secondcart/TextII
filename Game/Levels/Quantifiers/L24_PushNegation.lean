@@ -5,7 +5,7 @@ Level 24
 Title "否定の自動変形：push Not"
 
 Introduction "
-量化の否定法則を理解した後で、自動化を試します。Mathlibの新しい記法 push Not を使い、仮定の否定を内側へ移します。
+量化の否定法則を理解した後で、自動化を試します。Mathlibの新しい記法 `push Not` を使い、仮定の否定を内側へ移します。
 "
 
 /-- 否定の自動変形：push Not。 -/

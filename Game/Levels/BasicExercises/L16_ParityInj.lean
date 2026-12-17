@@ -7,7 +7,7 @@ Level 16
 Title "単射性"
 
 Introduction "
-congrArg は部分型の値を比較し、Subtype.ext は値の等号から部分型の等号を作ります。
+`congrArg` は部分型の値を比較し、`Subtype.ext` は値の等号から部分型の等号を作ります。
 "
 
 /-- 単射性。 -/

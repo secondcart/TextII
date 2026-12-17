@@ -5,7 +5,7 @@ Level 20
 Title "有限集合の直積の要素数"
 
 Introduction "
-A の元 m 通りのそれぞれに対して B の元 n 通りを選ぶので、直積は m*n 個です。Finset.product と Finset.card を使います。
+A の元 m 通りのそれぞれに対して B の元 n 通りを選ぶので、直積は m*n 個です。`Finset.product` と `Finset.card` を使います。
 "
 
 /-- 有限集合の直積の要素数。 -/

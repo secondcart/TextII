@@ -7,7 +7,7 @@ Title "中間集合の反例：最後は非単射"
 Introduction "
 合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
 
-twoToOne は false と true をともに () に送ります。
+`twoToOne` は `false` と `true` をともに () に送ります。
 "
 
 /-- 中間集合の反例：最後は非単射。 -/
@@ -29,5 +29,5 @@ NewTheorem TextII.oneToTwoNotSurjective
 
 Conclusion "
 ### 証明を振り返る
-二つ目の写像は false と true を同じ値に送ります。合成の途中では一方しか使わないため、この衝突は合成の単射性を妨げません。
+二つ目の写像は `false` と `true` を同じ値に送ります。合成の途中では一方しか使わないため、この衝突は合成の単射性を妨げません。
 "

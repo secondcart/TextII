@@ -1,4 +1,5 @@
 import Game.Metadata
+import Mathlib.Tactic.NormNum.Prime
 
 /-- 実数 x の平方が0以上であるという命題関数。 -/
 def SquareNonnegative (x : ℝ) : Prop := 0 ≤ x ^ 2

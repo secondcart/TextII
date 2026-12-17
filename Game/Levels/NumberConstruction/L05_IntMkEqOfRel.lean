@@ -7,7 +7,7 @@ Level 5
 Title "同値関係から商型の等号"
 
 Introduction "
-intSetoid は反射性・対称性・推移性をまとめ、MyInt はその Quotient です。mkInt は代表元から同値類を作ります。
+`intSetoid` は反射性・対称性・推移性をまとめ、`MyInt` はその `Quotient` です。`mkInt` は代表元から同値類を作ります。
 "
 
 /-- 同値関係から商型の等号。 -/

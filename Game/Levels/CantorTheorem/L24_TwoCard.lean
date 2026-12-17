@@ -9,14 +9,14 @@ Level 24
 Title "二元集合の要素数は2"
 
 Introduction "
-二元集合を Bool で表します。false と true の二つを、それぞれ含めるかどうかで部分集合を区別できます。
+二元集合を `Bool` で表します。`false` と `true` の二つを、それぞれ含めるかどうかで部分集合を区別できます。
 
 まず手で候補を挙げてから、有限個の計算で予想を確かめます。
 "
 
 /-- 二元集合の要素数は2。 -/
 Statement : Fintype.card Bool = 2 := by
-  Hint "Bool の有限型インスタンスから要素数を計算します。"
+  Hint "`Bool` の有限型インスタンスから要素数を計算します。"
   Hint (hidden := true) "入力例　`decide`"
   decide
 

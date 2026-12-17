@@ -7,7 +7,7 @@ Level 10
 Title "商型上の加法の計算"
 
 Introduction "
-intAdd は Quotient.liftOn₂ を使い、intAddRespect を根拠に加法を定義しています。代表元での計算規則を確かめます。
+`intAdd` は `Quotient.liftOn₂` を使い、`intAddRespect` を根拠に加法を定義しています。代表元での計算規則を確かめます。
 "
 
 /-- 商型上の加法の計算。 -/

@@ -12,7 +12,7 @@ Introduction "
 
 /-- 像への所属を存在量化で読む。 -/
 Statement {α β : Type*} (f : α → β) (y : β) : y ∈ Set.range f ↔ ∃ x, f x = y := by
-  Hint "Set.range の定義そのものです。"
+  Hint "`Set.range` の定義そのものです。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

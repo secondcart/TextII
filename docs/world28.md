@@ -343,7 +343,7 @@ example {α β : Type*} (f : α → β) : (∀ T : Set β, f '' (f ⁻¹' T) = T
 
 ## 第12問　同値類の等号と同値関係
 
-第11ワールドの eqClass を再利用します。商型の等号ではなく、集合としての同値類の等号です。
+第11ワールドの `eqClass` を再利用します。商型の等号ではなく、集合としての同値類の等号です。
 
 ```lean
 example {α : Type*} (r : α → α → Prop) (hr : Equivalence r) (a b : α) : TextII.eqClass r a = TextII.eqClass r b ↔ r a b := by
@@ -380,7 +380,7 @@ example {α : Type*} (r : α → α → Prop) (hr : Equivalence r) (a b : α) : 
 
 正の自然数 n とビットの組に、2n−1 か 2n という連続した二つの番号を割り当てます。出力の偶奇を見ればどちらの式を使ったか分かります。
 
-自然数は1から始まります。falseを0、trueを1とみなします。
+自然数は1から始まります。`false`を0、`true`を1とみなします。
 
 ```lean
 example (n : ℕ) (hn : 0 < n) (b : Bool) : 0 < TextII.parityValue n b := by
@@ -391,7 +391,7 @@ example (n : ℕ) (hn : 0 < n) (b : Bool) : 0 < TextII.parityValue n b := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-n は正の自然数だから 1 以上である。ビットが false なら番号は 2n−1 で 1 以上、true なら 2n で 2 以上となる。どちらも正の番号である。
+n は正の自然数だから 1 以上である。ビットが `false` なら番号は 2n−1 で 1 以上、`true` なら 2n で 2 以上となる。どちらも正の番号である。
 
 ### Lean での証明
 
@@ -421,7 +421,7 @@ example (n : TextII.PosNat) : (TextII.parityMap (n, false)).val = 2 * n.val - 1 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-正の自然数 n に対して false には 2n − 1、true には 2n を割り当てます。真理値によって同じ番号から奇数と偶数を一つずつ作れます。
+正の自然数 n に対して `false` には 2n − 1、`true` には 2n を割り当てます。真理値によって同じ番号から奇数と偶数を一つずつ作れます。
 
 ### Lean での証明
 
@@ -449,7 +449,7 @@ example (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (b c : Bool) (h : TextII.parityVal
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-奇数の番号は false、偶数の番号は true からしか作れない。したがって等しい番号のビットは一致する。残った等式は 2n−1 = 2m−1 または 2n = 2m なので n = m を得る。
+奇数の番号は `false`、偶数の番号は `true` からしか作れない。したがって等しい番号のビットは一致する。残った等式は 2n−1 = 2m−1 または 2n = 2m なので n = m を得る。
 
 ### Lean での証明
 
@@ -470,7 +470,7 @@ example (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (b c : Bool) (h : TextII.parityVal
 
 ## 第16問　単射性
 
-congrArg は部分型の値を比較し、Subtype.ext は値の等号から部分型の等号を作ります。
+`congrArg` は部分型の値を比較し、`Subtype.ext` は値の等号から部分型の等号を作ります。
 
 ```lean
 example : Function.Injective TextII.parityMap := by
@@ -499,7 +499,7 @@ example : Function.Injective TextII.parityMap := by
 
 正の自然数 n とビットの組に、2n−1 か 2n という連続した二つの番号を割り当てます。出力の偶奇を見ればどちらの式を使ったか分かります。
 
-終域の正の偶数 y について、原像は (y/2, true) です。
+終域の正の偶数 y について、原像は `(y/2, true)` です。
 
 ```lean
 example (y : TextII.PosNat) (h : y.val % 2 = 0) : ∃ p : TextII.PosNat × Bool, TextII.parityMap p = y := by
@@ -510,7 +510,7 @@ example (y : TextII.PosNat) (h : y.val % 2 = 0) : ∃ p : TextII.PosNat × Bool,
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-正の偶数 y の半分は再び正の自然数です。これを番号にし、偶数側の true を選べば 2 倍されて y に戻ります。
+正の偶数 y の半分は再び正の自然数です。これを番号にし、偶数側の `true` を選べば 2 倍されて y に戻ります。
 
 ### Lean での証明
 
@@ -530,7 +530,7 @@ example (y : TextII.PosNat) (h : y.val % 2 = 0) : ∃ p : TextII.PosNat × Bool,
 
 正の自然数 n とビットの組に、2n−1 か 2n という連続した二つの番号を割り当てます。出力の偶奇を見ればどちらの式を使ったか分かります。
 
-終域の正の奇数 y について、原像は ((y+1)/2, false) です。
+終域の正の奇数 y について、原像は `((y+1)/2, false)` です。
 
 ```lean
 example (y : TextII.PosNat) (h : y.val % 2 ≠ 0) : ∃ p : TextII.PosNat × Bool, TextII.parityMap p = y := by
@@ -541,7 +541,7 @@ example (y : TextII.PosNat) (h : y.val % 2 ≠ 0) : ∃ p : TextII.PosNat × Boo
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-正の奇数 y に 1 を足して半分にすると正の自然数になります。この番号と false の組を写せば、2 倍してから 1 を引くので y に戻ります。
+正の奇数 y に 1 を足して半分にすると正の自然数になります。この番号と `false` の組を写せば、2 倍してから 1 を引くので y に戻ります。
 
 ### Lean での証明
 
@@ -572,7 +572,7 @@ example : Function.Surjective TextII.parityMap := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-正の番号 k を取る。偶数なら k/2 と true、奇数なら (k+1)/2 と false を組にする。どちらの商も正の自然数で、対応する式に代入すると元の k が得られる。
+正の番号 k を取る。偶数なら k/2 と `true`、奇数なら (k+1)/2 と `false` を組にする。どちらの商も正の自然数で、対応する式に代入すると元の k が得られる。
 
 ### Lean での証明
 
@@ -640,7 +640,7 @@ example (n : ℕ) : Finite (Fin n → Bool) := by
 
 ## 第22問　有限0–1列全体は可算
 
-Sigma は長さによって第二成分の型が変化する依存和型です。数学的には可算個の有限集合の非交和です。
+`Sigma` は長さによって第二成分の型が変化する依存和型です。数学的には可算個の有限集合の非交和です。
 
 ```lean
 example : Countable TextII.BinaryWords := by
@@ -666,7 +666,7 @@ example : Countable TextII.BinaryWords := by
 
 有限列を長さごとに分類する方法と、空列に 0 を割り当てて一文字ずつ符号化する方法を比べます。空列と先頭がある列を区別しましょう。
 
-List Bool は有限0–1列です。空列は []、先頭を追加する記法は :: です。
+`List Bool` は有限0–1列です。空列は []、先頭を追加する記法は :: です。
 
 ```lean
 example : TextII.binaryCode [false, true] = 5 := by
@@ -677,7 +677,7 @@ example : TextII.binaryCode [false, true] = 5 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-空列の符号は 0 です。末尾の true を付けると 2、さらに先頭の false を付けると 2 × 2 + 1 = 5 になります。
+空列の符号は 0 です。末尾の `true` を付けると 2、さらに先頭の `false` を付けると 2 × 2 + 1 = 5 になります。
 
 ### Lean での証明
 
@@ -818,7 +818,7 @@ example (b : Bool) (l : List Bool) (ih : ∀ r : List Bool, TextII.binaryCode l 
 
 ## 第28問　有限列の符号化は単射
 
-ゲームでは List.rec で帰納原理を使います。通常の induction を使った別解も補助教材に収録します。
+ゲームでは `List.rec` で帰納原理を使います。通常の `induction` を使った別解も補助教材に収録します。
 
 ```lean
 example : Function.Injective TextII.binaryCode := by
@@ -958,7 +958,7 @@ example {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R ↔ 
 
 整数の演算を代表元の組で計算します。右辺と成分ごとに一致しなくても、同じ差を表していれば商型では等しくなります。
 
-第26ワールドの MyInt と intAdd を再利用します。結果は整数0です。
+第26ワールドの `MyInt` と `intAdd` を再利用します。結果は整数0です。
 
 ```lean
 example : TextII.intAdd (TextII.mkInt (1, 4)) (TextII.mkInt (5, 2)) = TextII.mkInt (0, 0) := by
@@ -1042,7 +1042,7 @@ example (n : ℤ) : -(-n) = n := by
 
 符号を反転すると、もう一度反転して元に戻せます。加法と順序については各々の定義に従って保存されるかを調べてください。
 
-一つ前の問題の逆写像の性質で構成した Equiv を利用します。
+一つ前の問題の逆写像の性質で構成した `Equiv` を利用します。
 
 ```lean
 example : Function.Bijective TextII.negEquiv := by
@@ -1098,7 +1098,7 @@ example : TextII.PreservesAdd TextII.negEquiv := by
 
 符号を反転すると、もう一度反転して元に戻せます。加法と順序については各々の定義に従って保存されるかを調べてください。
 
-Equiv と加法保存から AddEquiv を構成しました。
+`Equiv` と加法保存から `AddEquiv` を構成しました。
 
 ```lean
 example (m n : ℤ) : TextII.negAddEquiv (m + n) = TextII.negAddEquiv m + TextII.negAddEquiv n := by

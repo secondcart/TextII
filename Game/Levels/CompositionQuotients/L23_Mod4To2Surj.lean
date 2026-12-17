@@ -5,7 +5,7 @@ Level 23
 Title "法4から法2への写像は全射"
 
 Introduction "
-整数から法2の商型への商写像は全射です。この事実を descendSurjective に渡します。
+整数から法2の商型への商写像は全射です。この事実を `descendSurjective` に渡します。
 "
 
 /-- 法4から法2への写像は全射。 -/

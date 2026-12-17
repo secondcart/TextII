@@ -19,7 +19,7 @@ Statement (α : Type*) : ¬ TextII.SizeLE (Set α) α := by
   Hint "逆方向の単射を備えた写像が存在すると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "Embedding e を取り出します。"
+  Hint "`Embedding e` を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
   Hint "その単射性が前問の結論に矛盾します。"

@@ -8,7 +8,7 @@
 
 ## 第1問　単射の定義を読む
 
-単射性は、出力の等号から入力の等号を導く性質です。Leanでは入力は暗黙引数ですが、intro で導入できます。
+単射性は、出力の等号から入力の等号を導く性質です。Leanでは入力は暗黙引数ですが、`intro` で導入できます。
 
 ```lean
 example {α β : Type*} (f : α → β) (h : ∀ a b, f a = f b → a = b) : Function.Injective f := by
@@ -33,7 +33,7 @@ example {α β : Type*} (f : α → β) (h : ∀ a b, f a = f b → a = b) : Fun
 
 ## 第2問　一次写像は単射
 
-affine は実数を 2x+1 に対応させる写像です。出力の等号から入力の等号を導きます。
+`affine` は実数を 2x+1 に対応させる写像です。出力の等号から入力の等号を導きます。
 
 ```lean
 example : Function.Injective TextII.affine := by
@@ -117,7 +117,7 @@ example : Function.Surjective TextII.affine := by
 
 単射は同じ出力を生む入力が高々一つであること、全射は各出力に少なくとも一つ入力があることです。
 
-第13ワールドの像 Set.range を用いて全射の定義を別の形で表現します。
+第13ワールドの像 `Set.range` を用いて全射の定義を別の形で表現します。
 
 ```lean
 example {α β : Type*} (f : α → β) : Function.Surjective f ↔ Set.range f = Set.univ := by
@@ -181,7 +181,7 @@ example : TextII.squareMap 1 = TextII.squareMap (-1) := by
 
 ## 第7問　平方写像は単射でない
 
-異なる入力 1 と -1 が同じ値を取ることを使います。hf の暗黙引数は出力の等号から推論されます。
+異なる入力 1 と -1 が同じ値を取ることを使います。`hf` の暗黙引数は出力の等号から推論されます。
 
 ```lean
 example : ¬ Function.Injective TextII.squareMap := by
@@ -308,7 +308,7 @@ example {α β : Type*} (f : α → β) : Function.Bijective f ↔ ∀ y : β, �
 
 ## 第11問　一次写像の逆：左から合成
 
-一次写像の逆の候補は y ↦ (y-1)/2 です。まず g ∘ f = id を確認します。
+一次写像の逆の候補は y ↦ (y-1)/2 です。まず `g ∘ f = id` を確認します。
 
 ```lean
 example : TextII.affineInv ∘ TextII.affine = id := by
@@ -336,7 +336,7 @@ example : TextII.affineInv ∘ TextII.affine = id := by
 
 `g (f x) = x` は入力を取り戻す条件、`f (g y) = y` は目的の出力を実現する条件です。どちらから使えるか考えてみましょう。
 
-もう一方の合成 f ∘ g = id も確認します。
+もう一方の合成 `f ∘ g = id` も確認します。
 
 ```lean
 example : TextII.affine ∘ TextII.affineInv = id := by
@@ -362,7 +362,7 @@ example : TextII.affine ∘ TextII.affineInv = id := by
 
 ## 第13問　存在証明から証人を選ぶ
 
-Classical.choose h は存在証明 h から対象を選びます。選んだ対象の性質は Classical.choose_spec h で得ます。選択は一般に計算アルゴリズムを与えません。
+`Classical.choose h` は存在証明 h から対象を選びます。選んだ対象の性質は `Classical.choose_spec h` で得ます。選択は一般に計算アルゴリズムを与えません。
 
 ```lean
 example {α : Type*} (P : α → Prop) (h : ∃ x, P x) : P (Classical.choose h) := by
@@ -386,7 +386,7 @@ example {α : Type*} (P : α → Prop) (h : ∃ x, P x) : P (Classical.choose h)
 
 ## 第14問　全射から構成した写像は右逆写像
 
-inverseOfSurj f hs y は全射性 hs が保証する入力から一つを選ぶ noncomputable def です。ここでは単射性は仮定しません。
+`inverseOfSurj f hs y` は全射性 `hs` が保証する入力から一つを選ぶ `noncomputable def` です。ここでは単射性は仮定しません。
 
 ```lean
 example {α β : Type*} (f : α → β) (hs : Function.Surjective f) (y : β) : f (TextII.inverseOfSurj f hs y) = y := by
@@ -438,7 +438,7 @@ example {α β : Type*} (f : α → β) (hi : Function.Injective f) (hs : Functi
 
 ## 第16問　左逆写像があれば単射
 
-左逆写像の条件は任意の x について g (f x) = x です。このゲームの calc を一手ずつの書き換えに直しています。
+左逆写像の条件は任意の x について g (f x) = x です。このゲームの `calc` を一手ずつの書き換えに直しています。
 
 ```lean
 example {α β : Type*} {f : α → β} {g : β → α} (hl : Function.LeftInverse g f) : Function.Injective f := by
@@ -495,7 +495,7 @@ example {α β : Type*} {f : α → β} {g : β → α} (hr : Function.RightInve
 
 `g (f x) = x` は入力を取り戻す条件、`f (g y) = y` は目的の出力を実現する条件です。どちらから使えるか考えてみましょう。
 
-第13ワールドの congrArg を利用して、合成写像の等号を値の等号に変えます。
+第13ワールドの `congrArg` を利用して、合成写像の等号を値の等号に変えます。
 
 ```lean
 example {α β : Type*} {f : α → β} {g : β → α} (hl : g ∘ f = id) : Function.LeftInverse g f := by
@@ -587,7 +587,7 @@ example {α β : Type*} (f : α → β) : Function.Bijective f ↔ ∃ g : β �
 
 ## 第21問　逆写像の一意性
 
-左逆写像 g と右逆写像 h があれば、その二つは等しくなります。このゲームの合成による calc 証明と同じ推論を、点ごとの等式で行います。
+左逆写像 g と右逆写像 h があれば、その二つは等しくなります。このゲームの合成による `calc` 証明と同じ推論を、点ごとの等式で行います。
 
 ```lean
 example {α β : Type*} (f : α → β) (g h : β → α) (hg : g ∘ f = id) (hh : f ∘ h = id) : g = h := by
@@ -616,7 +616,7 @@ example {α β : Type*} (f : α → β) (g h : β → α) (hg : g ∘ f = id) (h
 
 ## 第22問　片側逆写像の反例：左の合成
 
-Unit は一元型、Bool は二元型です。oneToTwo は false を返し、twoToOne は () を返します。
+`Unit` は一元型、`Bool` は二元型です。`oneToTwo` は `false` を返し、`twoToOne` は () を返します。
 
 ```lean
 example : TextII.twoToOne ∘ TextII.oneToTwo = id := by
@@ -655,7 +655,7 @@ example : TextII.oneToTwo ∘ TextII.twoToOne ≠ id := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二元の型から一元の型を通ると二つの入力が同じ値にまとめられます。実際に true が false に戻るため、この向きは恒等写像になりません。
+二元の型から一元の型を通ると二つの入力が同じ値にまとめられます。実際に `true` が `false` に戻るため、この向きは恒等写像になりません。
 
 ### Lean での証明
 
@@ -672,7 +672,7 @@ example : TextII.oneToTwo ∘ TextII.twoToOne ≠ id := by
 
 出力が重ならない写像でも、終域に届かない元があるかもしれません。反例にはそのような元が一つあれば十分です。
 
-doubleInt は整数から整数への写像 n ↦ 2n です。
+`doubleInt` は整数から整数への写像 n ↦ 2n です。
 
 ```lean
 example : Function.Injective TextII.doubleInt := by
@@ -729,7 +729,7 @@ example : ¬ Function.Surjective TextII.doubleInt := by
 
 平方写像について定義域と終域を別々に変えます。負の出力を除くことと、符号だけ違う二つの入力を除くことの効果を比べます。
 
-第13ワールドの squareToNonneg は終域だけを非負実数に変更した写像です。
+第13ワールドの `squareToNonneg` は終域だけを非負実数に変更した写像です。
 
 ```lean
 example : TextII.squareToNonneg 1 = TextII.squareToNonneg (-1) := by
@@ -784,7 +784,7 @@ example : ¬ Function.Injective TextII.squareToNonneg := by
 
 平方写像について定義域と終域を別々に変えます。負の出力を除くことと、符号だけ違う二つの入力を除くことの効果を比べます。
 
-終域の元 y は値 y.val と非負性 y.property を備えています。
+終域の元 y は値 `y.val` と非負性 `y.property` を備えています。
 
 ```lean
 example : Function.Surjective TextII.squareToNonneg := by
@@ -813,7 +813,7 @@ example : Function.Surjective TextII.squareToNonneg := by
 
 平方写像について定義域と終域を別々に変えます。負の出力を除くことと、符号だけ違う二つの入力を除くことの効果を比べます。
 
-定義域と終域の両方を非負実数にした squareOnNonneg を考えます。
+定義域と終域の両方を非負実数にした `squareOnNonneg` を考えます。
 
 ```lean
 example : Function.Injective TextII.squareOnNonneg := by

@@ -17,25 +17,25 @@ Statement (b c : Bool) (l r : List Bool) (h : TextII.binaryCode (b :: l) = TextI
   Hint "先頭の四通りを調べます。"
   Hint (hidden := true) "入力例　`cases {b} <;> cases {c}`"
   cases b <;> cases c
-  Hint "両方falseの再帰規則を展開します。"
+  Hint "両方`false`の再帰規則を展開します。"
   Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
   Hint "先頭の等号と残りの符号の等号です。"
   Hint (hidden := true) "入力例　`exact ⟨rfl, by omega⟩`"
   exact ⟨rfl, by omega⟩
-  Hint "falseとtrueの再帰規則を展開します。"
+  Hint "`false`と`true`の再帰規則を展開します。"
   Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
   Hint "奇数と偶数なので矛盾します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint "trueとfalseの再帰規則を展開します。"
+  Hint "`true`と`false`の再帰規則を展開します。"
   Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
   Hint "偶数と奇数なので矛盾します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint "両方trueの再帰規則を展開します。"
+  Hint "両方`true`の再帰規則を展開します。"
   Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
   Hint "先頭の等号と残りの符号の等号です。"

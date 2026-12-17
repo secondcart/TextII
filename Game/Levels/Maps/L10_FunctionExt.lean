@@ -5,12 +5,12 @@ Level 10
 Title "写像の外延性を使う"
 
 Introduction "
-集合の外延性は所属条件を比較します。写像の外延性 funext は、同じ定義域・終域を持つ写像について各入力の値を比較します。
+集合の外延性は所属条件を比較します。写像の外延性 `funext` は、同じ定義域・終域を持つ写像について各入力の値を比較します。
 "
 
 /-- 写像の外延性を使う。 -/
 Statement {α β : Type*} (f g : α → β) (h : ∀ x, f x = g x) : f = g := by
-  Hint "funext x で任意の入力 x における値の等号に帰着します。"
+  Hint "`funext` x で任意の入力 x における値の等号に帰着します。"
   Hint (hidden := true) "入力例　`funext x`"
   funext x
   Hint "仮定 {h} を入力 {x} に適用します。"

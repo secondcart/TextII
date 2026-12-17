@@ -207,7 +207,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Bijecti
 
 ## 第8問　中間集合の反例：合成は全単射
 
-第14回の oneToTwo と twoToOne を再利用します。Unit は一元型です。
+第14回の `oneToTwo` と `twoToOne` を再利用します。`Unit` は一元型です。
 
 ```lean
 example : Function.Bijective (TextII.twoToOne ∘ TextII.oneToTwo) := by
@@ -240,7 +240,7 @@ example : Function.Bijective (TextII.twoToOne ∘ TextII.oneToTwo) := by
 
 合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
 
-oneToTwo は常に false を返すため true に到達しません。
+`oneToTwo` は常に `false` を返すため `true` に到達しません。
 
 ```lean
 example : ¬ Function.Surjective TextII.oneToTwo := by
@@ -251,7 +251,7 @@ example : ¬ Function.Surjective TextII.oneToTwo := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-一つ目の写像が使う中間の値は false だけです。true には原像がないので、合成が全射でも一つ目は全射とは限りません。
+一つ目の写像が使う中間の値は `false` だけです。`true` には原像がないので、合成が全射でも一つ目は全射とは限りません。
 
 ### Lean での証明
 
@@ -268,7 +268,7 @@ example : ¬ Function.Surjective TextII.oneToTwo := by
 
 合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
 
-twoToOne は false と true をともに () に送ります。
+`twoToOne` は `false` と `true` をともに () に送ります。
 
 ```lean
 example : ¬ Function.Injective TextII.twoToOne := by
@@ -279,7 +279,7 @@ example : ¬ Function.Injective TextII.twoToOne := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二つ目の写像は false と true を同じ値に送ります。合成の途中では一方しか使わないため、この衝突は合成の単射性を妨げません。
+二つ目の写像は `false` と `true` を同じ値に送ります。合成の途中では一方しか使わないため、この衝突は合成の単射性を妨げません。
 
 ### Lean での証明
 
@@ -295,7 +295,7 @@ example : ¬ Function.Injective TextII.twoToOne := by
 
 ## 第11問　自然な射影
 
-第11回の Setoid と Quotient を復習します。商写像は各元をその同値類へ送ります。
+第11回の `Setoid` と `Quotient` を復習します。商写像は各元をその同値類へ送ります。
 
 ```lean
 example {α : Type*} (s : Setoid α) (a : α) : TextII.projection s a = Quotient.mk s a := by
@@ -319,7 +319,7 @@ example {α : Type*} (s : Setoid α) (a : α) : TextII.projection s a = Quotient
 
 ## 第12問　商写像は常に全射
 
-Quotient.inductionOn は商型の元についての命題を、すべての代表元についての命題に帰着します。自然数の帰納法ではありません。
+`Quotient.inductionOn` は商型の元についての命題を、すべての代表元についての命題に帰着します。自然数の帰納法ではありません。
 
 ```lean
 example {α : Type*} (s : Setoid α) : Function.Surjective (TextII.projection s) := by
@@ -372,7 +372,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
 
-descend は Quotient.lift を用いた学習用の定義です。
+`descend` は `Quotient.lift` を用いた学習用の定義です。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
@@ -396,7 +396,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 ## 第15問　商集合を通る写像の存在
 
-可換図式 f = F ∘ projection s を、具体的な候補 F = descend s f h について確認します。
+可換図式 `f = F ∘ projection s` を、具体的な候補 `F = descend s f h` について確認します。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : f = TextII.descend s f h ∘ TextII.projection s := by
@@ -482,7 +482,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
 
-元の写像が全射なら、合成の最後にある descend も全射です。
+元の写像が全射なら、合成の最後にある `descend` も全射です。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : Function.Surjective f) : Function.Surjective (TextII.descend s f h) := by
@@ -509,7 +509,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
 
-第11回の modSetoid を再利用して、法 d の商型 Mod d を定義します。
+第11回の `modSetoid` を再利用して、法 d の商型 `Mod d` を定義します。
 
 ```lean
 example (d n : ℤ) : TextII.qmod d n = Quotient.mk (TextII.modSetoid d) n := by
@@ -592,7 +592,7 @@ example (a b : ℤ) (h : (TextII.modSetoid 4).r a b) : TextII.qmod 2 a = TextII.
 
 法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
 
-代表元によらない証明を使って定義した mod4To2 の値を確認します。
+代表元によらない証明を使って定義した `mod4To2` の値を確認します。
 
 ```lean
 example (n : ℤ) : TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n := by
@@ -616,7 +616,7 @@ example (n : ℤ) : TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n := by
 
 ## 第23問　法4から法2への写像は全射
 
-整数から法2の商型への商写像は全射です。この事実を descendSurjective に渡します。
+整数から法2の商型への商写像は全射です。この事実を `descendSurjective` に渡します。
 
 ```lean
 example : Function.Surjective TextII.mod4To2 := by
@@ -759,7 +759,7 @@ example {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s) 
 
 ## 第28問　補充：同じ値を取る入力の同値関係
 
-写像 f に対して同じ値を取ることを同値関係にします。fiberSetoid の iseqv は等号の三つの性質で証明されています。
+写像 f に対して同じ値を取ることを同値関係にします。`fiberSetoid` の `iseqv` は等号の三つの性質で証明されています。
 
 ```lean
 example {α β : Type*} (f : α → β) (a b : α) : (TextII.fiberSetoid f).r a b ↔ f a = f b := by
@@ -785,7 +785,7 @@ example {α β : Type*} (f : α → β) (a b : α) : (TextII.fiberSetoid f).r a 
 
 同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
 
-Set.range f を型として使うと、値と像への所属証明を持つ部分型になります。
+`Set.range f` を型として使うと、値と像への所属証明を持つ部分型になります。
 
 ```lean
 example {α β : Type*} (f : α → β) (a : α) : (TextII.toRange f a).val = f a := by
@@ -838,7 +838,7 @@ example {α β : Type*} (f : α → β) (a b : α) (h : (TextII.fiberSetoid f).r
 
 同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
 
-先ほどの代表元によらない証明を使って quotientToRange を定義しました。
+先ほどの代表元によらない証明を使って `quotientToRange` を定義しました。
 
 ```lean
 example {α β : Type*} (f : α → β) (a : α) : TextII.quotientToRange f (TextII.projection (TextII.fiberSetoid f) a) = TextII.toRange f a := by

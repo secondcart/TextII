@@ -12,7 +12,7 @@ Introduction "
 
 /-- 逆像の所属条件。 -/
 Statement {α β : Type*} (f : α → β) (T : Set β) (x : α) : x ∈ f ⁻¹' T ↔ f x ∈ T := by
-  Hint "逆像 Set.preimage の定義から両辺は同じです。"
+  Hint "逆像 `Set.preimage` の定義から両辺は同じです。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

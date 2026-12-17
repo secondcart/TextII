@@ -17,25 +17,25 @@ Statement (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (b c : Bool) (h : TextII.parityV
   Hint "ビットの四通りの場合分けを行います。"
   Hint (hidden := true) "入力例　`cases {b} <;> cases {c}`"
   cases b <;> cases c
-  Hint "両方がfalseの場合です。仮定の型を定義の中身で読み替えます。"
+  Hint "両方が`false`の場合です。仮定の型を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change 2 * {n} - 1 = 2 * {m} - 1 at {h}`"
   change 2 * n - 1 = 2 * m - 1 at h
   Hint "自然数の等号とビットの等号を示します。"
   Hint (hidden := true) "入力例　`exact ⟨by omega, rfl⟩`"
   exact ⟨by omega, rfl⟩
-  Hint "falseとtrueの場合です。仮定の型を定義の中身で読み替えます。"
+  Hint "`false`と`true`の場合です。仮定の型を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change 2 * {n} - 1 = 2 * {m} at {h}`"
   change 2 * n - 1 = 2 * m at h
   Hint "正値性と偶奇により矛盾します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint "trueとfalseの場合です。仮定の型を定義の中身で読み替えます。"
+  Hint "`true`と`false`の場合です。仮定の型を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change 2 * {n} = 2 * {m} - 1 at {h}`"
   change 2 * n = 2 * m - 1 at h
   Hint "偶奇により矛盾します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint "両方がtrueの場合です。仮定の型を定義の中身で読み替えます。"
+  Hint "両方が`true`の場合です。仮定の型を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change 2 * {n} = 2 * {m} at {h}`"
   change 2 * n = 2 * m at h
   Hint "自然数とビットが一致します。"
@@ -46,5 +46,5 @@ NewTheorem TextII.parityMapValues
 
 Conclusion "
 ### 紙の証明
-奇数の番号は false、偶数の番号は true からしか作れない。したがって等しい番号のビットは一致する。残った等式は 2n−1 = 2m−1 または 2n = 2m なので n = m を得る。
+奇数の番号は `false`、偶数の番号は `true` からしか作れない。したがって等しい番号のビットは一致する。残った等式は 2n−1 = 2m−1 または 2n = 2m なので n = m を得る。
 "

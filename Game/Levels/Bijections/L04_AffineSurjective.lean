@@ -18,7 +18,7 @@ Statement : Function.Surjective TextII.affine := by
   Hint "2x+1={y} を x について解き、証人を ({y}-1)/2 と選びます。"
   Hint (hidden := true) "入力例　`refine ⟨({y} - 1) / 2, ?_⟩`"
   refine ⟨(y - 1) / 2, ?_⟩
-  Hint "affine の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint "`affine` の定義を展開します。目標を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change 2 * (({y} - 1) / 2) + 1 = {y}`"
   change 2 * ((y - 1) / 2) + 1 = y
   Hint "選んだ証人が実際に {y} を与えることを計算で確認します。"

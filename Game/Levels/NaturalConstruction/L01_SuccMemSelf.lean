@@ -7,7 +7,7 @@ Level 1
 Title "集合自身は後者に属する"
 
 Introduction "
-前のワールドの SuccessorSpec は一つの後者の条件です。SuccMapSpec はそれを全入力に要求します。E は抽象的な所属関係です。
+前のワールドの `SuccessorSpec` は一つの後者の条件です。`SuccMapSpec` はそれを全入力に要求します。E は抽象的な所属関係です。
 "
 
 /-- 集合自身は後者に属する。 -/

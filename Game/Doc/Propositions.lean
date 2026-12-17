@@ -33,7 +33,9 @@ TacticDoc nlinarith
 TacticDoc refine
 
 /-- `Nat.prime_two` は自然数2が素数であるという定理です。`exact Nat.prime_two` のように使います。 -/
-TheoremDoc Nat.prime_two as "2は素数（Nat.prime_two）"
+TheoremDoc Nat.prime_two as "素数の例"
+/-- `Iff.rfl` は `P ↔ P` の証明です。左右が定義上同じ命題なら、`exact Iff.rfl` と入力できます。 -/
+TheoremDoc Iff.rfl as "同値の反射律（Iff.rfl）"
 /-- `sq_nonneg x` は実数 x に対し `0 ≤ x ^ 2` を証明します。 -/
 TheoremDoc sq_nonneg as "平方は非負（sq_nonneg）"
 /-- `Even n` はある k が存在して n = k + k となる命題です。 -/

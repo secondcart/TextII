@@ -15,7 +15,7 @@ Statement : TextII.SameSize TextII.HalfInterval TextII.ClosedInterval := by
   Hint (strict := true) "二方向の単射から全単射を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.schroederBernstein _ _ TextII.halfToClosedInj TextII.closedToHalfInj with ⟨h, hh⟩`"
   rcases TextII.schroederBernstein _ _ TextII.halfToClosedInj TextII.closedToHalfInj with ⟨h, hh⟩
-  Hint "Equiv を作って濃度の一致を示します。"
+  Hint "`Equiv` を作って濃度の一致を示します。"
   Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective {h} {hh}⟩`"
   exact ⟨Equiv.ofBijective h hh⟩
 

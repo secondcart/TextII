@@ -49,6 +49,27 @@ patterns = {n: re.compile(r'(?<![\w.])'+re.escape(n)+r'(?![\w])') for group in [
 def occurrences(text):
     return {n for n, pattern in patterns.items() if pattern.search(text)}
 
+
+# Check the fields rendered as Markdown. Titles are plain text in the game.
+prose_fields = re.compile(
+    r'^[ \t]*(Introduction|Conclusion|Hint)\s+(?:\([^\n"]+\) )?"((?:[^"\\]|\\.)*)"', re.M
+)
+lean_name = re.compile(
+    r"(?:[A-Za-z][A-Za-z0-9_']*|\{\w+\})(?:\.[A-Za-z_][A-Za-z0-9_'₀-₉]+)+"
+    r'|\[IsEmpty\s+[^\]\n]+\]'
+)
+
+
+def check_prose(file, src):
+    for field, body in prose_fields.findall(src):
+        for line in body.splitlines():
+            # Leave link destinations, inline code and the proof itself alone.
+            plain = re.sub(r'`[^`]*`|\]\([^)]*\)|https?://\S+', ' ', line)
+            assert '`' not in plain, (file, field, 'unpaired backtick', line)
+            match = lean_name.search(plain)
+            assert not match, (file, field, 'use inline code for', match[0])
+
+
 def check_pair(file, hint, hidden, tactic):
     visible = re.fullmatch(r'  Hint (?:\(strict := true\) )?"(.+)"', hint)
     example = re.fullmatch(r'  Hint \(hidden := true\) (?:\(strict := true\) )?"入力例　`(.+)`"', hidden)
@@ -64,6 +85,7 @@ def check_pair(file, hint, hidden, tactic):
     return not strict
 
 
+check_prose(root / 'Game.lean', root_text)
 detours = set()
 flexible_pairs = 0
 hints = 0
@@ -84,6 +106,7 @@ for number, name in enumerate(worlds, 1):
     files = sorted((world.parent / name).glob('L*.lean'))
     assert files and len(sections) == len(files), (name, len(files), len(sections))
     world_text = world.read_text(encoding='utf-8')
+    check_prose(world, world_text)
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
@@ -94,6 +117,7 @@ for number, name in enumerate(worlds, 1):
     before = hints
     for i, file in enumerate(files, 1):
         src = file.read_text(encoding='utf-8')
+        check_prose(file, src)
         assert file.name.startswith(f'L{i:02}_'), file
         assert re.search(rf'^Level {i}$', src, re.M), file
         assert re.search(r'^World "'+name+r'"$', src, re.M), file
@@ -131,7 +155,25 @@ for number, name in enumerate(worlds, 1):
             assert recap.startswith('### 紙の証明'), file
         section = sections[i - 1]
         assert section.startswith(f'{i}問　{title}\n'), (file, chapter, 'title')
-        assert recap.replace('\\\\', '\\').replace(r'\"', '"') in section, (file, chapter, 'recap')
+        intro = re.search(r'^Introduction "((?:[^"\\]|\\.)*)"', src, re.M)[1].strip()
+        assert intro.replace('\\\\', '\\').replace(r'\"', '"') in section, (file, chapter, 'introduction')
+        recap_md = recap.replace('\\\\', '\\').replace(r'\"', '"')
+        if name == 'Propositions' and i in (3, 14, 15, 16):
+            # The exercise stays visible while both solutions can be opened independently.
+            recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
+            lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
+            assert recap_md in lesson and lesson.endswith('</details>'), (file, 'lesson')
+            prompt, answer = exercise.split('\n\n<details>\n<summary>紙の課題の解答例を開く</summary>\n\n')
+            assert prompt == question and prompt.strip(), (file, 'paper exercise')
+            assert re.fullmatch(r'\S.+\n\n</details>\s*', answer, re.S), (file, 'paper answer')
+        else:
+            assert recap_md in section, (file, chapter, 'recap')
+        # Keep the counterexample and witness out of the initial, always-visible guidance.
+        if name == 'Propositions' and i == 4:
+            clue = r'Nat\.prime_two|Nat\.Prime\s+2\b|反例は\s*2|2\s*[はが]\s*素数|2\s*を使いましょう'
+            assert not re.search(clue, '\n'.join([intro, *prompts[:2]])), (file, 'counterexample')
+        if name == 'Propositions' and i == 16:
+            assert not re.search(r'3\s*[/／⁄]\s*2|1\.5', intro + prompts[0]), (file, 'witness')
         papers += int('### 紙の証明' in src)
         changes += int(any(s.startswith('  change ') for s in body))
         steps = ['  classical'] if prepared else []

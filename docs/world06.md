@@ -6,7 +6,7 @@
 
 ## 第1問　列挙した集合への所属
 
-集合は要素の集まりです。Set ℤ は整数を元とする集合の型です。1 が 1, 2, 3 からなる集合に属することを、選言と等号の証明に帰着させます。
+集合は要素の集まりです。`Set ℤ` は整数を元とする集合の型です。1 が 1, 2, 3 からなる集合に属することを、選言と等号の証明に帰着させます。
 
 ```lean
 example : (1 : ℤ) ∈ ({1, 2, 3} : Set ℤ) := by
@@ -61,7 +61,7 @@ example : (4 : ℤ) ∉ ({1, 2, 3} : Set ℤ) := by
 
 ## 第3問　条件で定めた集合への所属
 
-Set α は定義上 α → Prop です。TextII.squareBelowFour は平方が4未満の実数全体を表します。要素を列挙しなくても集合を定義できます。
+`Set α` は定義上 `α → Prop` です。`TextII.squareBelowFour` は平方が4未満の実数全体を表します。要素を列挙しなくても集合を定義できます。
 
 ```lean
 example : (1 : ℝ) ∈ TextII.squareBelowFour := by
@@ -296,7 +296,7 @@ example {α : Type*} (A B : Set α) : A = B ↔ A ⊆ B ∧ B ⊆ A := by
 
 ## 第11問　双方向の包含から等号を得る
 
-前問で証明した内容は Mathlib にも Set.Subset.antisymm として用意されています。一般の定理を使う練習です。
+前問で証明した内容は Mathlib にも `Set.Subset.antisymm` として用意されています。一般の定理を使う練習です。
 
 ```lean
 example {α : Type*} (A B : Set α) (hAB : A ⊆ B) (hBA : B ⊆ A) : A = B := by
@@ -414,7 +414,7 @@ example {α : Type*} (E F : Set α) (hE : ∀ x : α, x ∉ E) (hF : ∀ x : α,
 
 ## 第15問　集合を要素とする集合
 
-整数を元とする集合 Set ℤ と、集合を元とする Set (Set ℤ) は別の型です。左辺は Set ℤ なので右辺の元になれます。
+整数を元とする集合 `Set ℤ` と、集合を元とする `Set (Set ℤ)` は別の型です。左辺は `Set ℤ` なので右辺の元になれます。
 
 ```lean
 example : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
@@ -438,7 +438,7 @@ example : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
 
 ## 第16問　混合集合：数の符号の所属
 
-C は数1と一点集合(1)を元に持ちます。Lean では元の型を統一するため、数・一点集合・空集合の符号を TextII.Obj という型にまとめます。mixedC は num 1 と single (num 1) の集合です。一般の集合論の実装ではありません。
+C は数1と一点集合(1)を元に持ちます。Lean では元の型を統一するため、数・一点集合・空集合の符号を `TextII.Obj` という型にまとめます。`mixedC` は `num 1` と `single (num 1)` の集合です。一般の集合論の実装ではありません。
 
 ```lean
 example : TextII.Obj.num 1 ∈ TextII.mixedC := by
@@ -449,7 +449,7 @@ example : TextII.Obj.num 1 ∈ TextII.mixedC := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-mixedC に列挙した一方は数 1 の符号です。もう一方は数 1 を一重に包んだ符号で、二つは異なる対象です。
+`mixedC` に列挙した一方は数 1 の符号です。もう一方は数 1 を一重に包んだ符号で、二つは異なる対象です。
 
 ### Lean での証明
 
@@ -462,7 +462,7 @@ example : TextII.Obj.num 1 ∈ TextII.mixedC := by
 
 ## 第17問　混合集合：一点集合の符号の所属
 
-Obj.single (Obj.num 1) は一点集合の符号です。実際の Set Obj 型の一点集合とは別の対象です。
+`Obj.single (Obj.num 1)` は一点集合の符号です。実際の `Set Obj` 型の一点集合とは別の対象です。
 
 ```lean
 example : TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedC := by
@@ -473,7 +473,7 @@ example : TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedC := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-数 1 を一重に包んだ符号は mixedC の第二の元です。数そのものと、数を含む一元集合を区別するために二種類の符号を使いました。
+数 1 を一重に包んだ符号は `mixedC` の第二の元です。数そのものと、数を含む一元集合を区別するために二種類の符号を使いました。
 
 ### Lean での証明
 
@@ -486,7 +486,7 @@ example : TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedC := by
 
 ## 第18問　混合集合：二重の一点集合は元ではない
 
-二重の一点集合の符号は mixedC の二つの元のどちらとも異なります。Obj の異なるコンストラクタは等しくなく、single の等号は中身の等号に帰着します。
+二重の一点集合の符号は `mixedC` の二つの元のどちらとも異なります。`Obj` の異なるコンストラクタは等しくなく、`single` の等号は中身の等号に帰着します。
 
 ```lean
 example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC := by
@@ -497,7 +497,7 @@ example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mi
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-mixedC に挙げたのは数 1 の符号と一重に包んだ符号だけです。二重に包むと、どちらとも異なる第三の対象になります。
+`mixedC` に挙げたのは数 1 の符号と一重に包んだ符号だけです。二重に包むと、どちらとも異なる第三の対象になります。
 
 ### Lean での証明
 
@@ -510,7 +510,7 @@ example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mi
 
 ## 第19問　混合集合：二重の一点集合に対応する部分集合
 
-前問と対になります。ここで左辺は Obj の符号そのものではなく、その符号を唯一の元とする Set Obj です。包含は元の所属を示すことです。
+前問と対になります。ここで左辺は `Obj` の符号そのものではなく、その符号を唯一の元とする `Set Obj` です。包含は元の所属を示すことです。
 
 ```lean
 example : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.mixedC := by
@@ -521,7 +521,7 @@ example : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.m
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-左の集合の唯一の元は一重に包んだ 1 の符号で、mixedC の元です。左の集合全体が mixedC の部分集合であることと、左の集合を表す符号が mixedC の元であることは別の主張です。
+左の集合の唯一の元は一重に包んだ 1 の符号で、`mixedC` の元です。左の集合全体が `mixedC` の部分集合であることと、左の集合を表す符号が `mixedC` の元であることは別の主張です。
 
 ### Lean での証明
 
@@ -537,7 +537,7 @@ example : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.m
 
 ## 第20問　数の所属
 
-A は数1と2の集合です。mixedA はこの二つの数の符号からなる集合です。まず元の命題の真偽を考えてから証明してください。
+A は数1と2の集合です。`mixedA` はこの二つの数の符号からなる集合です。まず元の命題の真偽を考えてから証明してください。
 
 ```lean
 example : TextII.Obj.num 1 ∈ TextII.mixedA := by
@@ -561,7 +561,7 @@ example : TextII.Obj.num 1 ∈ TextII.mixedA := by
 
 ## 第21問　一点集合は元ではない
 
-A の元は数の符号だけです。一点集合の符号は num コンストラクタで作られた対象と異なります。
+A の元は数の符号だけです。一点集合の符号は `num` コンストラクタで作られた対象と異なります。
 
 ```lean
 example : TextII.Obj.single (TextII.Obj.num 1) ∉ TextII.mixedA := by

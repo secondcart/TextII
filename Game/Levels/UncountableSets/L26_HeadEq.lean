@@ -15,19 +15,19 @@ Introduction "
 
 /-- 値が等しければ先頭が等しい。 -/
 Statement (a b : TextII.BitSeq) (h : TextII.ternary a = TextII.ternary b) : a 0 = b 0 := by
-  Hint "先頭をそれぞれ false または true の場合に分けます。"
+  Hint "先頭をそれぞれ `false` または `true` の場合に分けます。"
   Hint (hidden := true) "入力例　`cases ha : {a} 0 <;> cases hb : {b} 0`"
   cases ha : a 0 <;> cases hb : b 0
-  Hint "両方 false の場合は同じ値です。"
+  Hint "両方 `false` の場合は同じ値です。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint "false と true の場合は先ほどの不一致に矛盾します。"
+  Hint "`false` と `true` の場合は先ほどの不一致に矛盾します。"
   Hint (hidden := true) "入力例　`exact False.elim (TextII.headMixed {a} {b} {ha} {hb} {h})`"
   exact False.elim (TextII.headMixed a b ha hb h)
-  Hint "true と false の場合は順序を入れ替えて矛盾を導きます。"
+  Hint "`true` と `false` の場合は順序を入れ替えて矛盾を導きます。"
   Hint (hidden := true) "入力例　`exact False.elim (TextII.headMixed {b} {a} {hb} {ha} {h}.symm)`"
   exact False.elim (TextII.headMixed b a hb ha h.symm)
-  Hint "両方 true の場合も等しいです。"
+  Hint "両方 `true` の場合も等しいです。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

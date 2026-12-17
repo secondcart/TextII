@@ -34,5 +34,5 @@ NewTheorem even_iff_two_dvd
 
 Conclusion "
 ### 証明を振り返る
-偶数であることは4の倍数であるための必要条件です。`even_iff_two_dvd` は偶数の定義 n = k + k と2の倍数という表現を結び付けます。この証明を TextII.evenOfFour として利用します。
+偶数であることは4の倍数であるための必要条件です。`even_iff_two_dvd` は偶数の定義 n = k + k と2の倍数という表現を結び付けます。この証明を `TextII.evenOfFour` として利用します。
 "

@@ -29,5 +29,5 @@ NewTheorem TextII.parityValuePos
 
 Conclusion "
 ### 証明を振り返る
-正の自然数 n に対して false には 2n − 1、true には 2n を割り当てます。真理値によって同じ番号から奇数と偶数を一つずつ作れます。
+正の自然数 n に対して `false` には 2n − 1、`true` には 2n を割り当てます。真理値によって同じ番号から奇数と偶数を一つずつ作れます。
 "

@@ -37,5 +37,5 @@ NewTheorem TextII.toyNoSelf
 
 Conclusion "
 ### 証明を振り返る
-true の唯一の元 false は自分自身に属しません。絞り込みで取り除かれる元がないため、R(A) は A と同じ対象になります。
+`true` の唯一の元 `false` は自分自身に属しません。絞り込みで取り除かれる元がないため、R(A) は A と同じ対象になります。
 "

@@ -19,7 +19,7 @@ Statement (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
   Hint "全単射が存在すると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "Nonempty の証明から全単射 e を取り出します。"
+  Hint "`Nonempty` の証明から全単射 e を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
   Hint "全単射は全射なので、この性質の前半に矛盾します。"

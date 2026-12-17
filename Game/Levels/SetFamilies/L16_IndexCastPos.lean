@@ -5,7 +5,7 @@ Level 16
 Title "正の添字を実数として扱う"
 
 Introduction "
-n.property は自然数としての 0 < n.val の証明です。型変換後の正性は Nat.cast_pos から得られます。
+`n.property` は自然数としての `0 < n.val` の証明です。型変換後の正性は `Nat.cast_pos` から得られます。
 "
 
 /-- 正の添字を実数として扱う。 -/

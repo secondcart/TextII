@@ -12,7 +12,7 @@ Introduction "
 
 /-- 法2の商型の等号。 -/
 Statement (a b : ℤ) (h : (TextII.modSetoid 4).r a b) : TextII.qmod 2 a = TextII.qmod 2 b := by
-  Hint "同値性から商型の等号を得る Quotient.sound を適用します。"
+  Hint "同値性から商型の等号を得る `Quotient.sound` を適用します。"
   Hint (hidden := true) "入力例　`apply Quotient.sound`"
   apply Quotient.sound
   Hint "前問の定理に法4の合同を渡します。"

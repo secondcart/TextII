@@ -15,13 +15,13 @@ Statement : TextII.qmod 3 0 ≠ TextII.qmod 3 4 := by
   Hint "商型の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro heq`"
   intro heq
-  Hint (strict := true) "Quotient.exact で合同関係を取り出します。"
+  Hint (strict := true) "`Quotient.exact` で合同関係を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : TextII.modRel 3 0 4 := Quotient.exact {heq}`"
   have hr : TextII.modRel 3 0 4 := Quotient.exact heq
   Hint "整数の証人を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hr} with ⟨k, hk⟩`"
   rcases hr with ⟨k, hk⟩
-  Hint "整数の一次等式が不可能であることを omega で示します。"
+  Hint "整数の一次等式が不可能であることを `omega` で示します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 

@@ -7,7 +7,7 @@ Level 34
 Title "選択の原理：非空型の族から同時に選ぶ"
 
 Introduction "
-添字ごとに型 B i が変わることを許した関数を作ります。chooseOne は Lean 自身の Classical.choice を使用します。ZFC の選択公理を直接証明したわけではありません。
+添字ごとに型 B i が変わることを許した関数を作ります。`chooseOne` は Lean 自身の `Classical.choice` を使用します。ZFC の選択公理を直接証明したわけではありません。
 "
 
 /-- 選択の原理：非空型の族から同時に選ぶ。 -/

@@ -5,7 +5,7 @@ Level 24
 Title "A × B の列挙"
 
 Introduction "
-TextII.exerciseA は 1,2,3、TextII.exerciseB は 4,5 からなる有限集合です。各第一成分に対して二つの第二成分があります。
+`TextII.exerciseA` は 1,2,3、`TextII.exerciseB` は 4,5 からなる有限集合です。各第一成分に対して二つの第二成分があります。
 "
 
 /-- A × B の列挙。 -/

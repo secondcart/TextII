@@ -9,7 +9,7 @@ Level 10
 Title "有限選択：先頭と残りを組み合わせる"
 
 Introduction "
-Fin.cases x c は0で x、j.succ で c j を返す写像です。添字に依存する証明目標も Fin.cases で場合分けできます。
+`Fin.cases x c` は0で x、`j.succ` で c j を返す写像です。添字に依存する証明目標も `Fin.cases` で場合分けできます。
 "
 
 /-- 有限選択：先頭と残りを組み合わせる。 -/

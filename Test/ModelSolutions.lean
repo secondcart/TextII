@@ -50,7 +50,7 @@ example : decide ((2 : ℕ) + 3 = 5) = true ∧
 -- 1.4 反例：「すべての素数は奇数である」を否定する
 example : ¬ (∀ n : ℕ, Nat.Prime n → Odd n) := by
   intro h
-  have hp : Nat.Prime 2 := by exact Nat.prime_two
+  have hp : Nat.Prime 2 := Nat.prime_two
   have ho : Odd (2 : ℕ) := h 2 hp
   rcases ho with ⟨k, hk⟩
   omega
@@ -108,10 +108,12 @@ example (P Q : Prop) : (P ∧ Q) → P := by
   exact h.1
 
 -- 1.13 命題関数PとQ
-example (P Q : ℝ → Prop) (x : ℝ) :
-    (P x ∧ Q x) → P x := by
+example (P Q : ℝ → Prop) :
+    (∀ x, P x ∧ Q x) → ∀ x, P x := by
   intro h
-  exact h.1
+  intro x
+  have hx : P x ∧ Q x := h x
+  exact hx.1
 
 -- 1.14 演習：11は素数である
 example : Nat.Prime 11 := by

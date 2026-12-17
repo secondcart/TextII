@@ -7,7 +7,7 @@ Level 10
 Title "Russellの条件に自分自身を代入する"
 
 Introduction "
-E x y は抽象的な所属関係です。RussellSpec は満たすべき条件を表すだけで、そのような R の存在を認めてはいません。
+E x y は抽象的な所属関係です。`RussellSpec` は満たすべき条件を表すだけで、そのような R の存在を認めてはいません。
 "
 
 /-- Russellの条件に自分自身を代入する。 -/

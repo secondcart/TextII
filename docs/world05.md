@@ -73,7 +73,7 @@ example : TextII.implicationBool true true = true ∧
 
 ## 第3問　含意は一般には恒真式ではない
 
-すべての P、Q について P → Q が成立するわけではありません。反例となる真理値の組合せを選び、全称命題を否定します。`True.intro` は命題 True の証明です。
+すべての P、Q について P → Q が成立するわけではありません。反例となる真理値の組合せを選び、全称命題を否定します。`True.intro` は命題 `True` の証明です。
 
 ```lean
 example : ¬ (∀ P Q : Prop, P → Q) := by
@@ -128,7 +128,7 @@ example (P Q : Prop) : (¬ P ∨ Q) → (P → Q) := by
 
 ## 第5問　二重否定の除去と導入
 
-¬ ¬ P は (¬ P) → False です。古典論理では P と同値ですが、二方向で使う論理は異なります。順方向では背理法を、逆方向では否定の定義を使います。
+¬ ¬ P は (¬ P) → `False` です。古典論理では P と同値ですが、二方向で使う論理は異なります。順方向では背理法を、逆方向では否定の定義を使います。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 
@@ -281,7 +281,7 @@ example (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
 
 ## 第10問　前件肯定：前向き推論
 
-第9問と同じ命題を、あえて別の方法で解きます。`apply hpq at hp` は仮定 hp に含意 hpq を適用します。この単純な例では hp : P が hp : Q に置き換わり、ゴール Q は変わりません。
+第9問と同じ命題を、あえて別の方法で解きます。`apply hpq at hp` は仮定 `hp` に含意 `hpq` を適用します。この単純な例では `hp : P` が `hp : Q` に置き換わり、ゴール Q は変わりません。
 
 ```lean
 example (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
@@ -306,7 +306,7 @@ example (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
 
 ## 第11問　前件肯定：have で元の仮定も残す
 
-今回は結論 Q だけでなく、もともとの P の証明も必要です。`have` を使い、新しい仮定 hq を得た後も hp を残します。`hpq hp` は含意の証明に前件の証明を渡して得られる後件の証明です。
+今回は結論 Q だけでなく、もともとの P の証明も必要です。`have` を使い、新しい仮定 `hq` を得た後も `hp` を残します。`hpq hp` は含意の証明に前件の証明を渡して得られる後件の証明です。
 
 ```lean
 example (P Q : Prop) (hp : P) (hpq : P → Q) : P ∧ Q := by
@@ -359,7 +359,7 @@ example (P Q : Prop) : (P ∧ (P → Q)) → Q := by
 
 ## 第13問　後件否定：対偶による推論
 
-後件否定（modus tollens）は P → Q と ¬ Q から ¬ P を導く推論です。ゴールは否定なので P を仮定し False を示します。一般の古典的背理法を使う必要はありません。
+後件否定（modus tollens）は P → Q と ¬ Q から ¬ P を導く推論です。ゴールは否定なので P を仮定し `False` を示します。一般の古典的背理法を使う必要はありません。
 
 ```lean
 example (P Q : Prop) (hpq : P → Q) (hnq : ¬ Q) : ¬ P := by
@@ -496,7 +496,7 @@ example (P : Prop) [Decidable P] : P ∨ ¬ P := by
 
 ## 第18問　真理値表で同値を確認する
 
-`TextII.implicationTable p q` は `if p then q else true` と定義されています。第2問の `!p || q` と、任意の Bool の入力で一致することを示しましょう。Bool は false と true の二つのコンストラクタを持つため、`cases` で全場合を調べられます。
+`TextII.implicationTable p q` は `if p then q else true` と定義されています。第2問の `!p || q` と、任意の `Bool` の入力で一致することを示しましょう。`Bool` は `false` と `true` の二つのコンストラクタを持つため、`cases` で全場合を調べられます。
 
 ```lean
 example (p q : Bool) : TextII.implicationTable p q = (!p || q) := by
@@ -509,7 +509,7 @@ example (p q : Bool) : TextII.implicationTable p q = (!p || q) := by
 ### 紙の証明
 p と q の真偽には四通りあります。含意が偽になるのは p が真で q が偽の一通りです。「p でない、または q」もこの一通りに限って偽なので、二つの真理値は一致します。
 
-二つの Bool に対して四通りをすべて調べました。`decide` で個別の等式を証明しています。これは真理値表の確認であり、次の問題の任意の Prop に対する証明とは区別されます。
+二つの `Bool` に対して四通りをすべて調べました。`decide` で個別の等式を証明しています。これは真理値表の確認であり、次の問題の任意の `Prop` に対する証明とは区別されます。
 
 ### Lean での証明
 
@@ -528,7 +528,7 @@ example (p q : Bool) : TextII.implicationTable p q = (!p || q) := by
 
 ## 第19問　Prop 上の同値を証明する
 
-前問では Bool による真理値表を確認しました。ここでは任意の命題 P、Q について同値の証明を与えます。第3ワールドで証明した `TextII.impAsOr P Q` を再利用してみましょう。
+前問では `Bool` による真理値表を確認しました。ここでは任意の命題 P、Q について同値の証明を与えます。第3ワールドで証明した `TextII.impAsOr P Q` を再利用してみましょう。
 
 ```lean
 example (P Q : Prop) : (P → Q) ↔ (¬ P ∨ Q) := by

@@ -5,12 +5,12 @@ Level 3
 Title "有限集合上の関係は直積の部分集合"
 
 Introduction "
-smallSet は自然数 1,2,3 の集合です。smallLess は両成分が smallSet に属し、第一成分が第二成分より小さい順序対の集合です。
+`smallSet` は自然数 1,2,3 の集合です。`smallLess` は両成分が `smallSet` に属し、第一成分が第二成分より小さい順序対の集合です。
 "
 
 /-- 有限集合上の関係は直積の部分集合。 -/
 Statement : TextII.smallLess ⊆ Set.prod TextII.smallSet TextII.smallSet := by
-  Hint "任意の順序対 p と smallLess への所属 hp を導入します。"
+  Hint "任意の順序対 p と `smallLess` への所属 hp を導入します。"
   Hint (hidden := true) "入力例　`intro p hp`"
   intro p hp
   Hint "{hp} の最初の条件と、残りの連言の最初の条件を組み合わせます。"

@@ -38,7 +38,7 @@ Statement : Function.Injective TextII.block3 := by
   Hint (strict := true) "商が等しければ余りも等しくなります。途中で使う `↑{r} = ↑{s}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hrs : {r}.val = {s}.val := by omega`"
   have hrs : r.val = s.val := by omega
-  Hint (strict := true) "Finの値の等号から元の等号を得ます。途中で使う `{r} = {s}` を先に示しましょう。"
+  Hint (strict := true) "`Fin`の値の等号から元の等号を得ます。途中で使う `{r} = {s}` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he : {r} = {s} := Fin.ext {hrs}`"
   have he : r = s := Fin.ext hrs
   Hint "商を同じ値に置き換えます。"

@@ -8,7 +8,7 @@
 
 ## 第1問　集合自身は後者に属する
 
-前のワールドの SuccessorSpec は一つの後者の条件です。SuccMapSpec はそれを全入力に要求します。E は抽象的な所属関係です。
+前のワールドの `SuccessorSpec` は一つの後者の条件です。`SuccMapSpec` はそれを全入力に要求します。E は抽象的な所属関係です。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x : U) : E x (s x) := by
@@ -198,7 +198,7 @@ example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.Su
 
 ## 第8問　帰納的集合は1と2を含む
 
-ここからは対象同士の所属 E と通常の Lean の部分集合への所属を区別します。I は Set U です。
+ここからは対象同士の所属 E と通常の Lean の部分集合への所属を区別します。I は `Set U` です。
 
 ```lean
 example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) : s z ∈ I ∧ s (s z) ∈ I := by
@@ -741,7 +741,7 @@ example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hs
 
 ## 第27問　自然数の元は自然数
 
-通常の Nat に対する induction ではなく、先ほど最小性から導いた帰納原理を使います。
+通常の `Nat` に対する `induction` ではなく、先ほど最小性から導いた帰納原理を使います。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) : ∀ n ∈ TextII.omegaOf z s I, ∀ x : U, E x n → x ∈ TextII.omegaOf z s I := by
@@ -863,7 +863,7 @@ example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSe
 
 ## 第31問　教材用モデル：0には元がない
 
-natMem は既存の自然数の大小関係です。自然数を集合論から構成したモデルそのものではありません。
+`natMem` は既存の自然数の大小関係です。自然数を集合論から構成したモデルそのものではありません。
 
 ```lean
 example : TextII.EmptySpec TextII.natMem 0 := by
@@ -974,7 +974,7 @@ example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpe
 
 ## 第35問　Peanoの性質：後者写像は単射
 
-第17回の succInjective は Nat.succ の単射性でした。今回は抽象的な後者の単射性なので setSuccInjective と名付けます。
+第17回の `succInjective` は `Nat.succ` の単射性でした。今回は抽象的な後者の単射性なので `setSuccInjective` と名付けます。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 
@@ -1085,7 +1085,7 @@ example (m n : ℕ) (h : Nat.succ m = Nat.succ n) : m = n := by
 
 ## 第39問　再帰による加法：0を加える
 
-addRec は第二引数について再帰します。0では最初の数を返し、後者では一つ小さい第二引数の結果に Nat.succ を適用します。
+`addRec` は第二引数について再帰します。0では最初の数を返し、後者では一つ小さい第二引数の結果に `Nat.succ` を適用します。
 
 ```lean
 example (n : ℕ) : TextII.addRec n 0 = n := by
@@ -1137,7 +1137,7 @@ example (n k : ℕ) : TextII.addRec n (Nat.succ k) = Nat.succ (TextII.addRec n k
 
 第二引数が 0 なら第一引数を返し、第二引数が一つ増えると答えも一つ増えるように加法を定めます。通常の加法との一致は第二引数に関して帰納します。
 
-norm_num や omega に頼らず、加法の再帰規則を順に使って計算します。
+`norm_num` や `omega` に頼らず、加法の再帰規則を順に使って計算します。
 
 ```lean
 example : TextII.addRec 2 2 = 4 := by

@@ -43,7 +43,7 @@ example : TextII.IsChoiceFunction TextII.sampleChoiceFamily TextII.sampleChoiceV
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-false に対しては {1, 4} から 1 を、true に対しては {2, 3, 5} から 3 を選びました。添字はこの二つで尽くされます。
+`false` に対しては {1, 4} から 1 を、`true` に対しては {2, 3, 5} から 3 を選びました。添字はこの二つで尽くされます。
 
 ### Lean での証明
 
@@ -115,7 +115,7 @@ example {α : Type*} (A : Empty → Set α) : ∃ c : Empty → α, TextII.IsCho
 
 ## 第5問　一般の選択：選んだ元が条件を満たす
 
-chooseFrom は Classical.choose によって存在命題から元を選ぶ非計算的な定義です。choose_spec はその性質の証明を返します。
+`chooseFrom` は `Classical.choose` によって存在命題から元を選ぶ非計算的な定義です。`choose_spec` はその性質の証明を返します。
 
 ```lean
 example {ι α : Type*} (A : ι → Set α) (h : ∀ i, (A i).Nonempty) : TextII.IsChoiceFunction A (TextII.chooseFrom A h) := by
@@ -249,7 +249,7 @@ example {α : Type*} : ∀ A : Fin 0 → Set α, (∀ i, (A i).Nonempty) → ∃
 
 ## 第10問　有限選択：先頭と残りを組み合わせる
 
-Fin.cases x c は0で x、j.succ で c j を返す写像です。添字に依存する証明目標も Fin.cases で場合分けできます。
+`Fin.cases x c` は0で x、`j.succ` で c j を返す写像です。添字に依存する証明目標も `Fin.cases` で場合分けできます。
 
 ```lean
 example {α : Type*} (n : ℕ) (A : Fin (n + 1) → Set α) (x : α) (c : Fin n → α) (hx : x ∈ A 0) (hc : TextII.IsChoiceFunction (fun i => A i.succ) c) : TextII.IsChoiceFunction A (Fin.cases x c) := by
@@ -336,7 +336,7 @@ example {α : Type*} (n : ℕ) : ∀ A : Fin n → Set α, (∀ i, (A i).Nonempt
 
 ## 第13問　自然数の非空部分集合には最小元がある
 
-HasLeastMembers は最小元の存在だけを表します。整列順序には全順序も必要です。自然数の通常の順序は全順序であり、この条件も満たします。Lean の classical の依存性と ZF 上の証明可能性は区別します。
+`HasLeastMembers` は最小元の存在だけを表します。整列順序には全順序も必要です。自然数の通常の順序は全順序であり、この条件も満たします。Lean の `classical` の依存性と ZF 上の証明可能性は区別します。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 
@@ -594,7 +594,7 @@ example (m : TextII.ClosedInterval) (hm : 0 < m.val) : m.val / 2 ∈ Set.Icc (0 
 
 ## 第22問　閉区間の通常の順序は整列順序でない
 
-第18ワールドの ClosedInterval を再利用します。閉区間全体の最小元0の存在だけでは整列順序とはいえません。
+第18ワールドの `ClosedInterval` を再利用します。閉区間全体の最小元0の存在だけでは整列順序とはいえません。
 
 ```lean
 example : ¬ TextII.HasLeastMembers (fun a b : TextII.ClosedInterval => a.val ≤ b.val) := by
@@ -655,7 +655,7 @@ example : (∅ : Set (Fin 3)) ∈ TextII.properThree := by
 
 ## 第24問　鎖の二つの元は比較可能
 
-Mathlib の IsChain は異なる元の比較可能性を表します。反射的な関係 ≤ については total で同じ元の場合も含めた比較可能性が得られます。
+Mathlib の `IsChain` は異なる元の比較可能性を表します。反射的な関係 ≤ については `total` で同じ元の場合も含めた比較可能性が得られます。
 
 ```lean
 example (C : Set (Set (Fin 3))) (hC : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) (X Y : Set (Fin 3)) (hX : X ∈ C) (hY : Y ∈ C) : X ⊆ Y ∨ Y ⊆ X := by
@@ -679,7 +679,7 @@ example (C : Set (Set (Fin 3))) (hC : IsChain (fun X Y : Set (Fin 3) => X ≤ Y)
 
 ## 第25問　鎖の極大元は鎖の上界になる
 
-Maximal は集合への所属と極大性を表します。鎖では比較可能性があるため、鎖の極大元は最大元でもあります。
+`Maximal` は集合への所属と極大性を表します。鎖では比較可能性があるため、鎖の極大元は最大元でもあります。
 
 ```lean
 example (C : Set (Set (Fin 3))) (hC : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) (M : Set (Fin 3)) (hM : Maximal (fun X => X ∈ C) M) : ∀ X ∈ C, X ⊆ M := by
@@ -791,7 +791,7 @@ example : ∃ M : Set (Fin 3), Maximal (fun X => X ∈ TextII.properThree) M := 
 
 ## 第29問　整列順序の最小元による選択：証人の性質
 
-整列順序があれば各非空集合から最小元を選ぶ規則が得られます。ただしこの Lean 定義は Classical.choose を使います。ZF 上の選択公理の導出を公理依存性まで再現するものではありません。
+整列順序があれば各非空集合から最小元を選ぶ規則が得られます。ただしこの Lean 定義は `Classical.choose` を使います。ZF 上の選択公理の導出を公理依存性まで再現するものではありません。
 
 ```lean
 example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) (i : ι) : TextII.leastChoice r hw A hA i ∈ A i ∧ ∀ x ∈ A i, r (TextII.leastChoice r hw A hA i) x := by
@@ -885,7 +885,7 @@ example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r)
 ### 紙の証明
 各 A(i) は空でないので、仮定から最小元が存在する。各 i でその証人を返す関数を取る。最小元は A(i) に属するため、この関数は欲しかった選択関数である。
 
-ZF では整列順序による一意な最小元のグラフを分出で作れます。ここでの Lean コードはその構成を表現しますが、Classical.choose に依存します。
+ZF では整列順序による一意な最小元のグラフを分出で作れます。ここでの Lean コードはその構成を表現しますが、`Classical.choose` に依存します。
 
 ### Lean での証明
 
@@ -899,7 +899,7 @@ example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r)
 
 ## 第33問　発展：零イデアルは真のイデアル
 
-ここからは環論の先取りです。CommRing は単位元を持つ可換環、Nontrivial は0と1が異なる非自明性を保証します。ProperIdeal は四つの条件を直接表した学習用の定義です。
+ここからは環論の先取りです。`CommRing` は単位元を持つ可換環、`Nontrivial` は0と1が異なる非自明性を保証します。`ProperIdeal` は四つの条件を直接表した学習用の定義です。
 
 ```lean
 example {R : Type*} [CommRing R] [Nontrivial R] : TextII.ProperIdeal ({0} : Set R) := by
@@ -935,7 +935,7 @@ example {R : Type*} [CommRing R] [Nontrivial R] : TextII.ProperIdeal ({0} : Set 
 
 ## 第34問　鎖の合併：0を含む
 
-⋃₀ C は集合として与えられた族 C の合併です。Set.mem_sUnion は合併に属することを、族のある元に属することに帰着します。
+⋃₀ C は集合として与えられた族 C の合併です。`Set.mem_sUnion` は合併に属することを、族のある元に属することに帰着します。
 
 ```lean
 example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (hne : C.Nonempty) : (0 : R) ∈ ⋃₀ C := by

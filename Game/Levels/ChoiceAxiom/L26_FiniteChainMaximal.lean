@@ -13,7 +13,7 @@ Introduction "
 
 /-- 有限非空の鎖は極大元を持つ。 -/
 Statement (C : Set (Set (Fin 3))) (hne : C.Nonempty) : ∃ M : Set (Fin 3), Maximal (fun X => X ∈ C) M := by
-  Hint (strict := true) "有限型 Fin 3 の部分集合全体も有限なので、その部分集合 {C} も有限です。"
+  Hint (strict := true) "有限型 `Fin 3` の部分集合全体も有限なので、その部分集合 {C} も有限です。"
   Hint (hidden := true) (strict := true) "入力例　`have hfin : {C}.Finite := Set.toFinite {C}`"
   have hfin : C.Finite := Set.toFinite C
   Hint "有限非空集合には極大元が存在します。"

@@ -5,7 +5,7 @@ Level 5
 Title "命題関数から順序対の集合へ"
 
 Introduction "
-setOfRelation R は R を満たす順序対すべてからなる集合です。
+`setOfRelation R` は R を満たす順序対すべてからなる集合です。
 
 左側から右側を導くときと、右側から左側を導くときで、使える仮定はどう変わるでしょうか。
 "

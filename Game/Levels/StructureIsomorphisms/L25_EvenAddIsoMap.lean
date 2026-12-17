@@ -7,7 +7,7 @@ Level 25
 Title "AddEquivから加法の保存を取り出す"
 
 Introduction "
-AddEquiv は加法を保つ Equiv です。構造を含む型を用意すれば同じ性質を毎回証明し直す必要はありません。
+`AddEquiv` は加法を保つ `Equiv` です。構造を含む型を用意すれば同じ性質を毎回証明し直す必要はありません。
 "
 
 /-- AddEquivから加法の保存を取り出す。 -/

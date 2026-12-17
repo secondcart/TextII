@@ -5,7 +5,7 @@ Level 7
 Title "等号の反射性"
 
 Introduction "
-RelRefl R は任意の a について R a a が成立することです。fun a b : α => a = b は等号を関係として表す関数です。
+`RelRefl R` は任意の a について `R a a` が成立することです。`fun a b : α => a = b` は等号を関係として表す関数です。
 "
 
 /-- 等号の反射性。 -/

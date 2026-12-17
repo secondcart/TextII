@@ -5,7 +5,7 @@ Level 29
 Title "終域を正の偶数全体に変更する"
 
 Introduction "
-positiveEvens は正の自然数の部分集合です。doubleToEvens n の値は二重の部分型になっています。
+`positiveEvens` は正の自然数の部分集合です。`doubleToEvens n` の値は二重の部分型になっています。
 "
 
 /-- 終域を正の偶数全体に変更する。 -/

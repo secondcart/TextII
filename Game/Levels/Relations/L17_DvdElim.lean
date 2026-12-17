@@ -18,7 +18,7 @@ Statement : ¬ TextII.dvdRel 6 2 := by
   Hint "2 = 6*k を満たす整数 k を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨k, hk⟩`"
   rcases h with ⟨k, hk⟩
-  Hint "定数倍を含む整数の等式に矛盾があるので omega を使います。"
+  Hint "定数倍を含む整数の等式に矛盾があるので `omega` を使います。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 

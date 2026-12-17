@@ -38,7 +38,7 @@ example {α β : Type*} (S : Set α) (T : Set β) (a a' : α) (b b' : β) (h : (
 
 直積に二点が入っていれば、その第一成分と第二成分を取り替えた点も入ります。この性質を持たない集合を探すと全射性の反例が得られます。
 
-false は0、true は1に対応します。
+`false` は0、`true` は1に対応します。
 
 ```lean
 example : (false,false) ∈ TextII.diagonalTwo ∧ (true,true) ∈ TextII.diagonalTwo := by
@@ -49,7 +49,7 @@ example : (false,false) ∈ TextII.diagonalTwo ∧ (true,true) ∈ TextII.diagon
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二つの成分が一致するという条件は (false, false) でも (true, true) でも満たされます。両方が対角集合に入ります。
+二つの成分が一致するという条件は `(false, false)` でも `(true, true)` でも満たされます。両方が対角集合に入ります。
 
 ### Lean での証明
 
@@ -75,7 +75,7 @@ example : (false,true) ∉ TextII.diagonalTwo := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-(false, true) では成分が一致しないので、対角集合に入りません。直積なら可能な成分の組み替えが、対角集合では失敗します。
+`(false, true)` では成分が一致しないので、対角集合に入りません。直積なら可能な成分の組み替えが、対角集合では失敗します。
 
 ### Lean での証明
 
@@ -154,7 +154,7 @@ example (β : Type*) : Function.Surjective (TextII.productMap (α := Unit) (β :
 
 同値な元で同じ値を取る関数は商型上に移せます。商型で入力が等しいことは、代表元どうしが同値であることに対応します。
 
-第16ワールドで定義した descend と projection を再利用します。
+第16ワールドで定義した `descend` と `projection` を再利用します。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
@@ -207,7 +207,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 ## 第8問　同じ値なら同値という条件から単射性
 
-このゲームの Quotient.inductionOn による証明と同じく代表元を取ります。ゲームでは既習の商写像の全射性を利用します。
+このゲームの `Quotient.inductionOn` による証明と同じく代表元を取ります。ゲームでは既習の商写像の全射性を利用します。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : ∀ a b : α, f a = f b → s.r a b) : Function.Injective (TextII.descend s f h) := by
@@ -770,7 +770,7 @@ example {x y : ℝ} (hxy : x < y) : ∃ n : ℕ, x < (TextII.ratEnum n : ℝ) �
 
 有理数に番号を付け、実数と各有理数の大小を二値列に記録します。二つの異なる実数の間には有理数があるので、ある番号で二列に違いが現れます。
 
-ここでは false が数学の0に対応します。
+ここでは `false` が数学の0に対応します。
 
 ```lean
 example (x : ℝ) (n : ℕ) (h : ¬ (TextII.ratEnum n : ℝ) < x) : TextII.psi x n = false := by
@@ -781,7 +781,7 @@ example (x : ℝ) (n : ℕ) (h : ¬ (TextII.ratEnum n : ℝ) < x) : TextII.psi x
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-第 n 番の有理数が x より小さくなければ比較結果は false です。x とその有理数が等しい場合もこちらに入ります。
+第 n 番の有理数が x より小さくなければ比較結果は `false` です。x とその有理数が等しい場合もこちらに入ります。
 
 ### Lean での証明
 
@@ -796,7 +796,7 @@ example (x : ℝ) (n : ℕ) (h : ¬ (TextII.ratEnum n : ℝ) < x) : TextII.psi x
 
 有理数に番号を付け、実数と各有理数の大小を二値列に記録します。二つの異なる実数の間には有理数があるので、ある番号で二列に違いが現れます。
 
-ここでは true が数学の1に対応します。
+ここでは `true` が数学の1に対応します。
 
 ```lean
 example (x : ℝ) (n : ℕ) (h : (TextII.ratEnum n : ℝ) < x) : TextII.psi x n = true := by
@@ -807,7 +807,7 @@ example (x : ℝ) (n : ℕ) (h : (TextII.ratEnum n : ℝ) < x) : TextII.psi x n 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-第 n 番の有理数が x より小さいときは true を記録します。true の位置を集めると x より小さい有理数の番号が分かります。
+第 n 番の有理数が x より小さいときは `true` を記録します。`true` の位置を集めると x より小さい有理数の番号が分かります。
 
 ### Lean での証明
 
@@ -833,7 +833,7 @@ example {x y : ℝ} (hxy : x < y) : TextII.psi x ≠ TextII.psi y := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-x と y の間にある有理数を使うと、小さいほうとの比較は false、大きいほうとの比較は true です。その一か所で二つの列を区別できます。
+x と y の間にある有理数を使うと、小さいほうとの比較は `false`、大きいほうとの比較は `true` です。その一か所で二つの列を区別できます。
 
 ### Lean での証明
 

@@ -8,7 +8,7 @@
 
 ## 第1問　平方写像の値
 
-写像の型には定義域と終域が含まれます。squareMap は実数から実数への写像で、入力 x に x² を対応させます。
+写像の型には定義域と終域が含まれます。`squareMap` は実数から実数への写像で、入力 x に x² を対応させます。
 
 ```lean
 example : TextII.squareMap 3 = 9 := by
@@ -60,7 +60,7 @@ example (x : ℝ) : TextII.squareMap (-x) = TextII.squareMap x := by
 
 ## 第3問　写像のグラフの所属条件
 
-graphOf f は第一成分 a と第二成分 f a が対応する順序対の集合です。第10ワールドの二項関係の具体例です。
+`graphOf f` は第一成分 a と第二成分 f a が対応する順序対の集合です。第10ワールドの二項関係の具体例です。
 
 ```lean
 example {α β : Type*} (f : α → β) (a : α) (b : β) : (a, b) ∈ TextII.graphOf f ↔ f a = b := by
@@ -111,7 +111,7 @@ example {α β : Type*} (f : α → β) (a : α) : ∃! b : β, (a, b) ∈ TextI
 
 ## 第5問　有限型の要素数
 
-Fin n は0から n−1 までの n 個の元を持つ型です。Finset は有限集合を表し、Fintype は型全体が有限であることを表す仕組みです。
+`Fin n` は0から n−1 までの n 個の元を持つ型です。`Finset` は有限集合を表し、`Fintype` は型全体が有限であることを表す仕組みです。
 
 ```lean
 example : Fintype.card (Fin 3) = 3 := by
@@ -122,7 +122,7 @@ example : Fintype.card (Fin 3) = 3 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-Fin n の元は 0 以上 n 未満の自然数です。0 から数え始めるため、上端の n を含めずにちょうど n 個になります。
+`Fin n` の元は 0 以上 n 未満の自然数です。0 から数え始めるため、上端の n を含めずにちょうど n 個になります。
 
 ### Lean での証明
 
@@ -183,7 +183,7 @@ example : Fintype.card (Fin 2 → Fin 2) = 4 := by
 
 ## 第8問　無限列を写像として表す
 
-無限列は自然数から値の型への写像です。Leanの添字は0始まりです。alternating は偶数番目に0、奇数番目に1を返します。
+無限列は自然数から値の型への写像です。Leanの添字は0始まりです。`alternating` は偶数番目に0、奇数番目に1を返します。
 
 ```lean
 example (n : ℕ) (h : n % 2 = 0) : TextII.alternating n = 0 := by
@@ -208,7 +208,7 @@ example (n : ℕ) (h : n % 2 = 0) : TextII.alternating n = 0 := by
 
 ## 第9問　有限列を写像として表す
 
-triple : Fin 3 → ℕ は列 (10,11,12) です。添字1は第二項を指します。
+`triple : Fin 3 → ℕ` は列 (10,11,12) です。添字1は第二項を指します。
 
 ```lean
 example : TextII.triple 1 = 11 := by
@@ -233,7 +233,7 @@ example : TextII.triple 1 = 11 := by
 
 ## 第10問　写像の外延性を使う
 
-集合の外延性は所属条件を比較します。写像の外延性 funext は、同じ定義域・終域を持つ写像について各入力の値を比較します。
+集合の外延性は所属条件を比較します。写像の外延性 `funext` は、同じ定義域・終域を持つ写像について各入力の値を比較します。
 
 ```lean
 example {α β : Type*} (f g : α → β) (h : ∀ x, f x = g x) : f = g := by
@@ -258,7 +258,7 @@ example {α β : Type*} (f g : α → β) (h : ∀ x, f x = g x) : f = g := by
 
 ## 第11問　空の定義域からの写像は一つ
 
-定義域が空なら出力の選択肢はありません。Fin.elim0 は Fin 0 の元が存在しないことから任意の型の値を導きます。終域が空の場合も成立します。
+定義域が空なら出力の選択肢はありません。`Fin.elim0` は `Fin 0` の元が存在しないことから任意の型の値を導きます。終域が空の場合も成立します。
 
 ```lean
 example {β : Type*} : ∃! f : Fin 0 → β, True := by
@@ -346,7 +346,7 @@ example : Set.range TextII.squareMap = Set.Ici (0 : ℝ) := by
 
 ## 第14問　終域を非負実数に変更する
 
-squareToNonneg の終域 NonnegReal は非負性の証明を持つ部分型です。squareMap の終域は ℝ です。型が異なるので二つの写像をそのまま等号で比較できません。
+`squareToNonneg` の終域 `NonnegReal` は非負性の証明を持つ部分型です。`squareMap` の終域は ℝ です。型が異なるので二つの写像をそのまま等号で比較できません。
 
 ```lean
 example (x : ℝ) : (TextII.squareToNonneg x).val = TextII.squareMap x := by
@@ -397,7 +397,7 @@ example : (fun x : ℝ => |x|) = (fun x : ℝ => Real.sqrt (x ^ 2)) := by
 
 ## 第16問　写像の等号から値の等号へ
 
-congrArg は等号の両辺に同じ関数を適用します。ここでは写像を受け取り入力 x における値を返す関数を使います。
+`congrArg` は等号の両辺に同じ関数を適用します。ここでは写像を受け取り入力 x における値を返す関数を使います。
 
 ```lean
 example {α β : Type*} (f g : α → β) (h : f = g) (x : α) : f x = g x := by
@@ -423,7 +423,7 @@ example {α β : Type*} (f g : α → β) (h : f = g) (x : α) : f x = g x := by
 
 部分型の元 x は、値 `x.val` と条件の証明 `x.property` を持ちます。写像に渡す値と所属を示す証拠を区別しましょう。
 
-恒等写像 id は入力と出力が同じ写像です。
+恒等写像 `id` は入力と出力が同じ写像です。
 
 ```lean
 example {α : Type*} (x : α) : id x = x := by
@@ -447,7 +447,7 @@ example {α : Type*} (x : α) : id x = x := by
 
 ## 第18問　部分型による写像の制限
 
-制限は定義域を S の元からなる部分型に変更し、終域を維持します。x.val は元の型の値、x.property は所属証明です。
+制限は定義域を S の元からなる部分型に変更し、終域を維持します。`x.val` は元の型の値、`x.property` は所属証明です。
 
 ```lean
 example {α β : Type*} (f : α → β) (S : Set α) (x : {x : α // x ∈ S}) : TextII.restrictTo f S x = f x.val := by
@@ -473,7 +473,7 @@ example {α β : Type*} (f : α → β) (S : Set α) (x : {x : α // x ∈ S}) :
 
 部分型の元 x は、値 `x.val` と条件の証明 `x.property` を持ちます。写像に渡す値と所属を示す証拠を区別しましょう。
 
-range は定義域全体の像、image は部分集合の像です。
+`range` は定義域全体の像、`image` は部分集合の像です。
 
 ```lean
 example {α β : Type*} (f : α → β) (S : Set α) (y : β) : y ∈ Set.image f S ↔ ∃ x ∈ S, f x = y := by
@@ -553,7 +553,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (x : α) : (g ∘ f) 
 
 ## 第22問　足してから二乗する
 
-右にある addOne が入力に 1 を足し、その値を squareMap が受け取ります。括弧を付ける位置に注意しましょう。
+右にある `addOne` が入力に 1 を足し、その値を `squareMap` が受け取ります。括弧を付ける位置に注意しましょう。
 
 ```lean
 example (x : ℝ) : (TextII.squareMap ∘ TextII.addOne) x = (x + 1) ^ 2 := by
@@ -577,7 +577,7 @@ example (x : ℝ) : (TextII.squareMap ∘ TextII.addOne) x = (x + 1) ^ 2 := by
 
 ## 第23問　二乗してから足す
 
-今度は squareMap を先に適用します。x = 1 で試し、前の問題の答えと比べましょう。
+今度は `squareMap` を先に適用します。x = 1 で試し、前の問題の答えと比べましょう。
 
 ```lean
 example (x : ℝ) : (TextII.addOne ∘ TextII.squareMap) x = x ^ 2 + 1 := by
@@ -630,7 +630,7 @@ example : TextII.squareMap ∘ TextII.addOne ≠ TextII.addOne ∘ TextII.square
 
 ## 第25問　合成の結合律
 
-括弧の付け方を変えても作用順序 f、g、h は変わりません。定義上 rfl でも証明できますが、ここでは数学的証明に沿います。
+括弧の付け方を変えても作用順序 f、g、h は変わりません。定義上 `rfl` でも証明できますが、ここでは数学的証明に沿います。
 
 ```lean
 example {α β γ δ : Type*} (f : α → β) (g : β → γ) (h : γ → δ) : h ∘ (g ∘ f) = (h ∘ g) ∘ f := by

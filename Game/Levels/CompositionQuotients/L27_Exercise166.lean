@@ -21,7 +21,7 @@ Statement {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s
   Hint "単射性を利用して商型の等号に帰着します。"
   Hint (hidden := true) "入力例　`apply {hi}`"
   apply hi
-  Hint "Quotient.sound で同値性を等号へ変換します。"
+  Hint "`Quotient.sound` で同値性を等号へ変換します。"
   Hint (hidden := true) "入力例　`exact Quotient.sound {hab}`"
   exact Quotient.sound hab
   Hint "逆方向の仮定と単射性の証明に必要な二元を導入します。"
@@ -30,7 +30,7 @@ Statement {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s
   Hint "同値な元は等しいという仮定を適用します。"
   Hint (hidden := true) "入力例　`apply {h} {a} {b}`"
   apply h a b
-  Hint "Quotient.exact で商型の等号から同値性を得ます。"
+  Hint "`Quotient.exact` で商型の等号から同値性を得ます。"
   Hint (hidden := true) "入力例　`exact Quotient.exact {hab}`"
   exact Quotient.exact hab
 

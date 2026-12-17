@@ -17,7 +17,7 @@ Introduction "
 
 /-- 最初の番号に対応する値。 -/
 Statement {α : Type*} (e : ℕ → α) (he : Function.Surjective e) (a : α) : e (TextII.firstIndex e he a) = a := by
-  Hint "最初の番号をNat.findに展開します。"
+  Hint "最初の番号を`Nat.find`に展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.firstIndex`"
   unfold TextII.firstIndex
   Hint "最小の番号も指定された値を取ります。"

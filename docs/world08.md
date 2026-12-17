@@ -6,7 +6,7 @@
 
 ## 第1問　集合族：実数を添字とする一点集合
 
-集合族は添字 i に集合 A i を対応させる関数です。singletonFamily t は実数 t だけを含みます。添字と元の型は一般には異なります。
+集合族は添字 i に集合 A i を対応させる関数です。`singletonFamily t` は実数 t だけを含みます。添字と元の型は一般には異なります。
 
 ```lean
 example : (2 : ℝ) ∈ TextII.singletonFamily 2 := by
@@ -31,7 +31,7 @@ example : (2 : ℝ) ∈ TextII.singletonFamily 2 := by
 
 ## 第2問　添字付き和集合の所属条件
 
-A : ι → Set α は添字の型 ι から集合への関数です。x は α の元、i は ι の元です。和集合への所属は、少なくとも一つの添字が存在することです。
+`A : ι → Set α` は添字の型 ι から集合への関数です。x は α の元、i は ι の元です。和集合への所属は、少なくとも一つの添字が存在することです。
 
 ```lean
 example {α ι : Type*} (A : ι → Set α) (x : α) : x ∈ (⋃ i, A i) ↔ ∃ i, x ∈ A i := by
@@ -106,7 +106,7 @@ example {α ι : Type*} (A : ι → Set α) (x : α) (j : ι) (hj : x ∈ A j) :
 
 ## 第5問　和集合の所属から添字を取り出す
 
-和集合への所属が仮定にあります。rw を仮定に適用する練習です。
+和集合への所属が仮定にあります。`rw` を仮定に適用する練習です。
 
 最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
 
@@ -245,7 +245,7 @@ example {α ι : Type*} (A : ι → Set α) (j : ι) : (⋂ i, A i) ⊆ A j := b
 
 ## 第10問　空の添字型：和集合は空集合
 
-[IsEmpty ι] は添字が存在しないことを表します。IsEmpty.false i は仮に添字 i があれば矛盾を導きます。空の和集合には所属の証人がありません。
+`[IsEmpty ι]` は添字が存在しないことを表します。`IsEmpty.false i` は仮に添字 i があれば矛盾を導きます。空の和集合には所属の証人がありません。
 
 ```lean
 example {α ι : Type*} [IsEmpty ι] (A : ι → Set α) : (⋃ i, A i) = ∅ := by
@@ -309,7 +309,7 @@ example {α ι : Type*} [IsEmpty ι] (A : ι → Set α) : (⋂ i, A i) = Set.un
 
 ## 第12問　全体集合 U を明示した空の和集合
 
-relUnion U A は U に属し、かつある添字の集合に属する元を集めます。全体集合を定義の中に保持します。
+`relUnion U A` は U に属し、かつある添字の集合に属する元を集めます。全体集合を定義の中に保持します。
 
 ```lean
 example {α ι : Type*} [IsEmpty ι] (U : Set α) (A : ι → Set α) : TextII.relUnion U A = ∅ := by
@@ -340,7 +340,7 @@ example {α ι : Type*} [IsEmpty ι] (U : Set α) (A : ι → Set α) : TextII.r
 
 ## 第13問　全体集合 U を明示した空の共通部分
 
-relInter U A は U への所属と、すべての添字への所属を要求します。添字が空の場合にも U への条件は消えません。
+`relInter U A` は U への所属と、すべての添字への所属を要求します。添字が空の場合にも U への条件は消えません。
 
 ```lean
 example {α ι : Type*} [IsEmpty ι] (U : Set α) (A : ι → Set α) : TextII.relInter U A = U := by
@@ -396,7 +396,7 @@ example (x : ℝ) : ∃ n : ℕ, x < (n : ℝ) := by
 
 ## 第15問　正の自然数に関するArchimedes性
 
-自然数は1から始まります。PositiveIndex は第4ワールドの PosNat と同じ部分型です。exists_nat_gt から得た自然数 k を k+1 にして正性を保証します。
+自然数は1から始まります。`PositiveIndex` は第4ワールドの `PosNat` と同じ部分型です。`exists_nat_gt` から得た自然数 k を k+1 にして正性を保証します。
 
 ```lean
 example (x : ℝ) : ∃ n : TextII.PositiveIndex, x < (n.val : ℝ) := by
@@ -425,7 +425,7 @@ example (x : ℝ) : ∃ n : TextII.PositiveIndex, x < (n.val : ℝ) := by
 
 ## 第16問　正の添字を実数として扱う
 
-n.property は自然数としての 0 < n.val の証明です。型変換後の正性は Nat.cast_pos から得られます。
+`n.property` は自然数としての `0 < n.val` の証明です。型変換後の正性は `Nat.cast_pos` から得られます。
 
 ```lean
 example (n : TextII.PositiveIndex) : 0 < (n.val : ℝ) := by
@@ -449,7 +449,7 @@ example (n : TextII.PositiveIndex) : 0 < (n.val : ℝ) := by
 
 ## 第17問　半径 1/n は正である
 
-radius n は実数としての 1/n です。n は正の自然数なので、分母は0になりません。正の数同士の商は正です。
+`radius n` は実数としての 1/n です。n は正の自然数なので、分母は0になりません。正の数同士の商は正です。
 
 ```lean
 example (n : TextII.PositiveIndex) : 0 < TextII.radius n := by
@@ -619,7 +619,7 @@ example {α ι : Type*} (A : ι → Set α) : (⋃ i, A i)ᶜ = ⋂ i, (A i)ᶜ 
 
 ## 第22問　無限個のDe Morgan：共通部分の補集合
 
-集合族の De Morgan の法則の第二式。全称量化の否定から反例の存在を得ます。第4ワールドの TextII.notAll を再利用します。一般の全称量化の否定から反例を得る方向は古典論理に依存します。
+集合族の De Morgan の法則の第二式。全称量化の否定から反例の存在を得ます。第4ワールドの `TextII.notAll` を再利用します。一般の全称量化の否定から反例を得る方向は古典論理に依存します。
 
 ```lean
 example {α ι : Type*} (A : ι → Set α) : (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ := by
@@ -646,7 +646,7 @@ example {α ι : Type*} (A : ι → Set α) : (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ 
 
 ## 第23問　全体集合 U に関するDe Morgan：第一式
 
-任意の全体集合 U を明示します。両辺に U への所属を残します。relUnion と relInter が U への所属を要求するので、各 A i ⊆ U を追加仮定にする必要はありません。
+任意の全体集合 U を明示します。両辺に U への所属を残します。`relUnion` と `relInter` が U への所属を要求するので、各 A i ⊆ U を追加仮定にする必要はありません。
 
 ```lean
 example {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relUnion U A = TextII.relInter U (fun i => U \ A i) := by

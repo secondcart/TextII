@@ -12,7 +12,7 @@ Introduction "
 
 /-- 12は集合に属さない。 -/
 Statement : TextII.p12 ∉ TextII.B46 := by
-  Hint "12 が B46 に属すると仮定します。"
+  Hint "12 が `B46` に属すると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint "12 が 4 または 6 に等しいことになります。"

@@ -15,7 +15,7 @@ Statement {α β : Type*} (f : α → β) : f ∘ id = f := by
   Hint "任意の入力で値を比較します。"
   Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint "id {x} は {x} そのものです。"
+  Hint "`id {x}` は {x} そのものです。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

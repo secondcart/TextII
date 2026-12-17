@@ -14,7 +14,7 @@ Introduction "
 
 /-- 準備：半径2の上界。 -/
 Statement (x : ℝ) : x ^ 2 ≤ 4 ↔ -2 ≤ x ∧ x ≤ 2 := by
-  Hint (strict := true) "一般定理に r=2 を代入します。2 の非負性は norm_num で証明します。"
+  Hint (strict := true) "一般定理に r=2 を代入します。2 の非負性は `norm_num` で証明します。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.sqLeBound {x} 2 (by norm_num)`"
   have h := TextII.sqLeBound x 2 (by norm_num)
   Hint "2 の二乗を 4 に計算します。"

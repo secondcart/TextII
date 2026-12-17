@@ -33,7 +33,7 @@ example : ∀ x : ℝ, 0 ≤ x ^ 2 := by
 
 ## 第2問　全称命題を特定の元に適用する
 
-`∀ x ∈ A, P x` は `∀ x : α, x ∈ A → P x` の略記です。Set α は α の元からなる集合、∈ は所属を表します。
+`∀ x ∈ A, P x` は `∀ x : α, x ∈ A → P x` の略記です。`Set α` は α の元からなる集合、∈ は所属を表します。
 
 ```lean
 example {α : Type*} (A : Set α) (P : α → Prop) (h : ∀ x ∈ A, P x) (a : α) (ha : a ∈ A) : P a := by
@@ -601,7 +601,7 @@ example : (¬ (∀ x : ℝ, 0 ≤ x ^ 2)) ↔ (∃ x : ℝ, x ^ 2 < 0) := by
 
 ## 第22問　自然数の最大元の否定
 
-自然数は1,2,…です。Leanの ℕ は0を含むため、TextII.PosNat := {n : ℕ // 0 < n} を使います。n.val は自然数の値です。
+自然数は1,2,…です。Leanの ℕ は0を含むため、`TextII.PosNat := {n : ℕ // 0 < n}` を使います。`n.val` は自然数の値です。
 
 ```lean
 example : (¬ (∃ n : TextII.PosNat, ∀ m : TextII.PosNat, m.val ≤ n.val)) ↔ (∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val) := by
@@ -654,7 +654,7 @@ example : ∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val := by
 
 ## 第24問　否定の自動変形：push Not
 
-量化の否定法則を理解した後で、自動化を試します。Mathlibの新しい記法 push Not を使い、仮定の否定を内側へ移します。
+量化の否定法則を理解した後で、自動化を試します。Mathlibの新しい記法 `push Not` を使い、仮定の否定を内側へ移します。
 
 ```lean
 example {α : Type*} (P : α → Prop) (h : ¬ (∀ x : α, P x)) : ∃ x : α, ¬ P x := by

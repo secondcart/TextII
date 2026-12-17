@@ -8,7 +8,7 @@ Level 16
 Title "条件分岐：A* の外での値"
 
 Introduction "
-偽の場合は g の原像を選びます。Classical.choose_spec により原像が条件を満たすことを得ます。
+偽の場合は g の原像を選びます。`Classical.choose_spec` により原像が条件を満たすことを得ます。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 "

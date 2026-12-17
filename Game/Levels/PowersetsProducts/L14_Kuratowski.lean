@@ -5,7 +5,7 @@ Level 14
 Title "補足：Kuratowski の構成と第一成分"
 
 Introduction "
-TextII.kuratowski a b は a の一点集合と a,b の集合を元とする集合です。通常の Prod とは別の構成です。ここでは完全な特徴付けではなく、第一成分 a が外側の集合のどの元にも属することを示します。
+`TextII.kuratowski a b` は a の一点集合と a,b の集合を元とする集合です。通常の `Prod` とは別の構成です。ここでは完全な特徴付けではなく、第一成分 a が外側の集合のどの元にも属することを示します。
 "
 
 /-- 補足：Kuratowski の構成と第一成分。 -/

@@ -5,7 +5,7 @@ Level 14
 Title "終域を非負実数に変更する"
 
 Introduction "
-squareToNonneg の終域 NonnegReal は非負性の証明を持つ部分型です。squareMap の終域は ℝ です。型が異なるので二つの写像をそのまま等号で比較できません。
+`squareToNonneg` の終域 `NonnegReal` は非負性の証明を持つ部分型です。`squareMap` の終域は ℝ です。型が異なるので二つの写像をそのまま等号で比較できません。
 "
 
 /-- 終域を非負実数に変更する。 -/

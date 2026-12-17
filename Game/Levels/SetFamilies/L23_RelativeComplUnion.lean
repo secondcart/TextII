@@ -5,7 +5,7 @@ Level 23
 Title "全体集合 U に関するDe Morgan：第一式"
 
 Introduction "
-任意の全体集合 U を明示します。両辺に U への所属を残します。relUnion と relInter が U への所属を要求するので、各 A i ⊆ U を追加仮定にする必要はありません。
+任意の全体集合 U を明示します。両辺に U への所属を残します。`relUnion` と `relInter` が U への所属を要求するので、各 A i ⊆ U を追加仮定にする必要はありません。
 "
 
 /-- 全体集合 U に関するDe Morgan：第一式。 -/

@@ -6,7 +6,7 @@ Level 22
 Title "自然数の最大元の否定"
 
 Introduction "
-自然数は1,2,…です。Leanの ℕ は0を含むため、TextII.PosNat := {n : ℕ // 0 < n} を使います。n.val は自然数の値です。
+自然数は1,2,…です。Leanの ℕ は0を含むため、`TextII.PosNat := {n : ℕ // 0 < n}` を使います。`n.val` は自然数の値です。
 "
 
 /-- 自然数の最大元の否定。 -/

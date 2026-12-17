@@ -5,7 +5,7 @@ Level 11
 Title "対偶の定理を具体的な整数に使う"
 
 Introduction "
-既に証明した TextII.contraIff と TextII.evenOfFour を組み合わせます。偶数でなければ4の倍数でない、という命題は4の倍数ならば偶数であるという命題の対偶です。
+既に証明した `TextII.contraIff` と `TextII.evenOfFour` を組み合わせます。偶数でなければ4の倍数でない、という命題は4の倍数ならば偶数であるという命題の対偶です。
 "
 
 /-- 対偶の定理を具体的な整数に使う。 -/

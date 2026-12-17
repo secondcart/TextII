@@ -28,7 +28,7 @@ Statement (β : Type*) : Function.Surjective (TextII.productMap (α := Unit) (β
   Hint "順序対の成分を取り出します。"
   Hint (hidden := true) "入力例　`rcases {p} with ⟨a,b⟩`"
   rcases p with ⟨a,b⟩
-  Hint "Unit の元は一つしかありません。"
+  Hint "`Unit` の元は一つしかありません。"
   Hint (hidden := true) "入力例　`cases {a}`"
   cases a
   Hint "直積と逆方向の所属条件を具体化します。"

@@ -15,16 +15,16 @@ Statement : ¬ (∀ S ∈ Set.powerset TextII.X2, ∀ T ∈ Set.powerset TextII.
   Hint "冪集合で任意の二元が比較可能だと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "1 は X2 の元です。途中で使う `1 ∈ TextII.X2` を先に示しましょう。"
+  Hint (strict := true) "1 は `X2` の元です。途中で使う `1 ∈ TextII.X2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 : (1 : ℕ) ∈ TextII.X2 := Or.inl rfl`"
   have h1 : (1 : ℕ) ∈ TextII.X2 := Or.inl rfl
-  Hint (strict := true) "2 も X2 の元です。途中で使う `2 ∈ TextII.X2` を先に示しましょう。"
+  Hint (strict := true) "2 も `X2` の元です。途中で使う `2 ∈ TextII.X2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : (2 : ℕ) ∈ TextII.X2 := Or.inr rfl`"
   have h2 : (2 : ℕ) ∈ TextII.X2 := Or.inr rfl
-  Hint (strict := true) "1 の一点集合は X2 に含まれます。途中で使う `\{1} ∈ 𝒫 TextII.X2` を先に示しましょう。"
+  Hint (strict := true) "1 の一点集合は `X2` に含まれます。途中で使う `\{1} ∈ 𝒫 TextII.X2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hs : (\{1} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 1 {h1}`"
   have hs : ({1} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 1 h1
-  Hint (strict := true) "2 の一点集合も X2 に含まれます。途中で使う `\{2} ∈ 𝒫 TextII.X2` を先に示しましょう。"
+  Hint (strict := true) "2 の一点集合も `X2` に含まれます。途中で使う `\{2} ∈ 𝒫 TextII.X2` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have ht : (\{2} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 2 {h2}`"
   have ht : ({2} : Set ℕ) ∈ Set.powerset TextII.X2 := TextII.singletonSubset TextII.X2 2 h2
   Hint (strict := true) "比較可能性を二つの一点集合に適用します。"

@@ -5,7 +5,7 @@ Level 11
 Title "一次写像の逆：左から合成"
 
 Introduction "
-一次写像の逆の候補は y ↦ (y-1)/2 です。まず g ∘ f = id を確認します。
+一次写像の逆の候補は y ↦ (y-1)/2 です。まず `g ∘ f = id` を確認します。
 "
 
 /-- 一次写像の逆：左から合成。 -/
@@ -13,7 +13,7 @@ Statement : TextII.affineInv ∘ TextII.affine = id := by
   Hint "写像の外延性により任意の入力 x での等号を示します。"
   Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint "affine の後に affineInv を作用させる式に展開します。"
+  Hint "`affine` の後に `affineInv` を作用させる式に展開します。"
   Hint (hidden := true) "入力例　`change (2 * {x} + 1 - 1) / 2 = {x}`"
   change (2 * x + 1 - 1) / 2 = x
   Hint "計算によって元の {x} に戻ることを示します。"

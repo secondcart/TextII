@@ -10,7 +10,7 @@ Introduction "
 
 /-- 一点集合は部分集合。 -/
 Statement : ({TextII.Obj.num 1} : Set TextII.Obj) ⊆ TextII.mixedA := by
-  Hint "左側から元を一つ取ります。目標はその元が mixedA に属することです。"
+  Hint "左側から元を一つ取ります。目標はその元が `mixedA` に属することです。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
   Hint "左側の一元集合に入るという条件を、数 1 の符号との等号に直します。"
@@ -19,7 +19,7 @@ Statement : ({TextII.Obj.num 1} : Set TextII.Obj) ⊆ TextII.mixedA := by
   Hint "その等号で元を数 1 の符号に置き換えましょう。"
   Hint (hidden := true) "入力例　`subst {x}`"
   subst x
-  Hint "mixedA の列挙に、置き換えた対象があるか確認します。"
+  Hint "`mixedA` の列挙に、置き換えた対象があるか確認します。"
   Hint (hidden := true) "入力例　`simp [TextII.mixedA]`"
   simp [TextII.mixedA]
 

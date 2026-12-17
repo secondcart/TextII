@@ -9,12 +9,12 @@ Title "全単射の情報を取り出す"
 Introduction "
 全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
 
-Equiv は写像・逆写像・二つの逆写像の性質をまとめた型です。
+`Equiv` は写像・逆写像・二つの逆写像の性質をまとめた型です。
 "
 
 /-- 全単射の情報を取り出す。 -/
 Statement : Function.Bijective TextII.shiftEquiv := by
-  Hint "Equiv から単射性と全射性を得ます。"
+  Hint "`Equiv` から単射性と全射性を得ます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "目標は `Function.Injective ⇑TextII.shiftEquiv` です。単射性です。"

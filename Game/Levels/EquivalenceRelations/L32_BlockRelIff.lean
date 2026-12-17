@@ -52,7 +52,7 @@ Statement (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.odd
   Hint "奇数ブロックを証人に選びます。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.oddBlock, ?_, {ha}, {hb}⟩`"
   refine ⟨TextII.oddBlock, ?_, ha, hb⟩
-  Hint "blocks への所属を展開します。"
+  Hint "`blocks` への所属を展開します。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_blocks]`"
   rw [TextII.mem_blocks]
   Hint "最初の等号を選びます。"
@@ -64,7 +64,7 @@ Statement (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.odd
   Hint "偶数ブロックを証人に選びます。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.evenBlock, ?_, {ha}, {hb}⟩`"
   refine ⟨TextII.evenBlock, ?_, ha, hb⟩
-  Hint "blocks への所属を展開します。"
+  Hint "`blocks` への所属を展開します。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_blocks]`"
   rw [TextII.mem_blocks]
   Hint "二番目の等号を選びます。"

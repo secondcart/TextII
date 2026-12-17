@@ -32,7 +32,7 @@ Statement : TextII.squareMap ⁻¹' Set.Icc (-4 : ℝ) (-1) = ∅ := by
   Hint "平方の非負性と x² ≤ -1 は矛盾します。"
   Hint (hidden := true) "入力例　`linarith [{h}.2, sq_nonneg {x}]`"
   linarith [h.2, sq_nonneg x]
-  Hint "逆方向：False を仮定します。"
+  Hint "逆方向：`False` を仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint "矛盾から任意の命題が従います。"

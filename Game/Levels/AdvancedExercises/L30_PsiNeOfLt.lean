@@ -30,7 +30,7 @@ Statement {x y : ℝ} (hxy : x < y) : TextII.psi x ≠ TextII.psi y := by
   Hint (strict := true) "大きい実数の比較ビットは1です。途中で使う `TextII.psi {y} {n} = true` を先に示しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 := TextII.psiBitTrue {y} {n} {hy}`"
   have h1 := TextII.psiBitTrue y n hy
-  Hint "二つのビットの等号 false = true が得られるため、異なるコンストラクタの等号に矛盾します。"
+  Hint "二つのビットの等号 `false` = `true` が得られるため、異なるコンストラクタの等号に矛盾します。"
   Hint (hidden := true) "入力例　`exact Bool.noConfusion ({h0}.symm.trans ({hb}.trans {h1}))`"
   exact Bool.noConfusion (h0.symm.trans (hb.trans h1))
 
@@ -39,5 +39,5 @@ NewTheorem TextII.psiBitTrue
 
 Conclusion "
 ### 証明を振り返る
-x と y の間にある有理数を使うと、小さいほうとの比較は false、大きいほうとの比較は true です。その一か所で二つの列を区別できます。
+x と y の間にある有理数を使うと、小さいほうとの比較は `false`、大きいほうとの比較は `true` です。その一か所で二つの列を区別できます。
 "

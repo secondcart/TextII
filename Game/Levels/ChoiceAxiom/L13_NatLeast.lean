@@ -9,7 +9,7 @@ Level 13
 Title "自然数の非空部分集合には最小元がある"
 
 Introduction "
-HasLeastMembers は最小元の存在だけを表します。整列順序には全順序も必要です。自然数の通常の順序は全順序であり、この条件も満たします。Lean の classical の依存性と ZF 上の証明可能性は区別します。
+`HasLeastMembers` は最小元の存在だけを表します。整列順序には全順序も必要です。自然数の通常の順序は全順序であり、この条件も満たします。Lean の `classical` の依存性と ZF 上の証明可能性は区別します。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 "
@@ -25,7 +25,7 @@ Statement : TextII.HasLeastMembers (fun a b : ℕ => a ≤ b) := by
   Hint "{S} の任意の元を取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "Nat.find の最小性を使います。"
+  Hint "`Nat.find` の最小性を使います。"
   Hint (hidden := true) "入力例　`exact Nat.find_min' {hS} {hx}`"
   exact Nat.find_min' hS hx
 

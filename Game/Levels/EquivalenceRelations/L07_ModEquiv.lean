@@ -10,7 +10,7 @@ Introduction "
 
 /-- 合同関係は同値関係。 -/
 Statement (d : ℤ) : Equivalence (TextII.modRel d) := by
-  Hint "Equivalence の三条件を分けます。"
+  Hint "`Equivalence` の三条件を分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "目標は `∀ (x : ℤ), TextII.modRel {d} x x` です。反射性の定理を適用します。"

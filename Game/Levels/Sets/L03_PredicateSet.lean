@@ -5,7 +5,7 @@ Level 3
 Title "条件で定めた集合への所属"
 
 Introduction "
-Set α は定義上 α → Prop です。TextII.squareBelowFour は平方が4未満の実数全体を表します。要素を列挙しなくても集合を定義できます。
+`Set α` は定義上 `α → Prop` です。`TextII.squareBelowFour` は平方が4未満の実数全体を表します。要素を列挙しなくても集合を定義できます。
 "
 
 /-- 条件で定めた集合への所属。 -/

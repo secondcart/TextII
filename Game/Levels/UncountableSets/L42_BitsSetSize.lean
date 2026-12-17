@@ -8,14 +8,14 @@ Level 42
 Title "0–1無限列と冪集合の濃度は等しい"
 
 Introduction "
-二値列で true になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
 
 ここで示すのは `TextII.SameSize TextII.BitSeq (Set ℕ)` です。
 "
 
 /-- 0–1無限列と冪集合の濃度は等しい。 -/
 Statement : TextII.SameSize TextII.BitSeq (Set ℕ) := by
-  Hint "二つの逆写像条件から作った Equiv を証人にします。"
+  Hint "二つの逆写像条件から作った `Equiv` を証人にします。"
   Hint (hidden := true) "入力例　`exact ⟨TextII.bitsSetEquiv⟩`"
   exact ⟨TextII.bitsSetEquiv⟩
 

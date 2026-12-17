@@ -42,5 +42,5 @@ NewTactic by_contra
 
 Conclusion "
 ### 紙の証明
-順方向は古典論理なしで証明できます。逆方向では任意の命題 Q に対する古典的背理法を使いました。`exfalso` と異なり、`by_contra` は結論の否定を仮定します。定理 TextII.contraIff を後で使います。
+順方向は古典論理なしで証明できます。逆方向では任意の命題 Q に対する古典的背理法を使いました。`exfalso` と異なり、`by_contra` は結論の否定を仮定します。定理 `TextII.contraIff` を後で使います。
 "

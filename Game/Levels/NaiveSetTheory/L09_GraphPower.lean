@@ -15,7 +15,7 @@ Statement {α β : Type*} (f : α → β) : TextII.graphOf f ∈ Set.powerset (S
   Hint "グラフに属する順序対を取ります。"
   Hint (hidden := true) "入力例　`intro p hp`"
   intro p hp
-  Hint "型 {α} × {β} の全体集合に属することは定義上 True です。"
+  Hint "型 {α} × {β} の全体集合に属することは定義上 `True` です。"
   Hint (hidden := true) "入力例　`exact True.intro`"
   exact True.intro
 

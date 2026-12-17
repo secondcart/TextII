@@ -12,7 +12,7 @@ Introduction "
 
 /-- 写像の一意存在。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : ∃! F : Quotient s → β, f = F ∘ TextII.projection s := by
-  Hint "候補を descend {s} {f} {h} として選びます。"
+  Hint "候補を `descend` {s} {f} {h} として選びます。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.descend {s} {f} {h}, ?_, ?_⟩`"
   refine ⟨TextII.descend s f h, ?_, ?_⟩
   Hint "先ほど証明した可換図式を使います。"

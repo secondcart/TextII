@@ -7,7 +7,7 @@ Level 22
 Title "2倍する写像は加法を保つ"
 
 Introduction "
-偶数の加法は閉性を証明した後、instance : Add EvenInt で定義しました。Add だけでは結合性などは仮定されません。
+偶数の加法は閉性を証明した後、`instance : Add EvenInt` で定義しました。`Add` だけでは結合性などは仮定されません。
 "
 
 /-- 2倍する写像は加法を保つ。 -/

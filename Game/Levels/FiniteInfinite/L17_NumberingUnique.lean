@@ -5,7 +5,7 @@ Level 17
 Title "二つの番号付けの個数は等しい"
 
 Introduction "
-u : Fin m ≃ α と v : Fin n ≃ α を合成し、Fin m ≃ Fin n を作ります。
+`u : Fin m ≃ α` と `v : Fin n ≃ α` を合成し、`Fin m ≃ Fin n` を作ります。
 "
 
 /-- 二つの番号付けの個数は等しい。 -/

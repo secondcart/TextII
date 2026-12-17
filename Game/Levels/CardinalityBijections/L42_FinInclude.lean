@@ -10,7 +10,7 @@ Title "有限型の大小：番号の包含写像"
 Introduction "
 濃度の大小を単射が存在する向きで読みます。両方向の単射を一つの全単射にまとめるときに先ほどの定理を使えます。
 
-m≤n なら Fin m の元は同じ番号で Fin n に送れます。
+m≤n なら `Fin m` の元は同じ番号で `Fin n` に送れます。
 "
 
 /-- 有限型の大小：番号の包含写像。 -/
@@ -18,7 +18,7 @@ Statement {m n : ℕ} (h : m ≤ n) : Function.Injective (TextII.finInclude h) :
   Hint "二つの番号の出力が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint "Fin の等号を番号の等号に帰着します。"
+  Hint "`Fin` の等号を番号の等号に帰着します。"
   Hint (hidden := true) "入力例　`apply Fin.ext`"
   apply Fin.ext
   Hint "必要な仮定をそろえて使えば、結論が目標と一致します。"

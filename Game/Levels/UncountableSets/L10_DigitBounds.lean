@@ -13,7 +13,7 @@ Introduction "
 
 /-- 実数に変換した桁の範囲。 -/
 Statement (b : Bool) : 0 ≤ TextII.digit b ∧ TextII.digit b ≤ 1 := by
-  Hint "false と true の場合に定義を展開し、数値の不等式を確認します。"
+  Hint "`false` と `true` の場合に定義を展開し、数値の不等式を確認します。"
   Hint (hidden := true) "入力例　`cases {b} <;> norm_num [TextII.digit]`"
   cases b <;> norm_num [TextII.digit]
 

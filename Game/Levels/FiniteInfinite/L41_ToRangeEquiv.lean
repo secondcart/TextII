@@ -5,7 +5,7 @@ Level 41
 Title "像への全単射を作る"
 
 Introduction "
-元の写像の単射性と像への全射性を組み合わせ、Equiv.ofBijective に渡します。
+元の写像の単射性と像への全射性を組み合わせ、`Equiv.ofBijective` に渡します。
 "
 
 /-- 像への全単射を作る。 -/
@@ -13,7 +13,7 @@ Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty
   Hint (strict := true) "像への写像は全単射であることを確認します。"
   Hint (hidden := true) (strict := true) "入力例　`have hb : Function.Bijective (TextII.toRange {f}) := ⟨TextII.toRangeInjective {f} {hf}, TextII.toRangeSurjective {f}⟩`"
   have hb : Function.Bijective (TextII.toRange f) := ⟨TextII.toRangeInjective f hf, TextII.toRangeSurjective f⟩
-  Hint "全単射から Equiv を構成して証人にします。"
+  Hint "全単射から `Equiv` を構成して証人にします。"
   Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective (TextII.toRange {f}) {hb}⟩`"
   exact ⟨Equiv.ofBijective (TextII.toRange f) hb⟩
 

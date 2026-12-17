@@ -5,7 +5,7 @@ Level 10
 Title "等号の反対称性"
 
 Introduction "
-RelAntisymm R は R a b と R b a の両方が成立するなら a = b となることです。対称性の否定ではありません。
+`RelAntisymm R` は `R a b` と `R b a` の両方が成立するなら a = b となることです。対称性の否定ではありません。
 "
 
 /-- 等号の反対称性。 -/

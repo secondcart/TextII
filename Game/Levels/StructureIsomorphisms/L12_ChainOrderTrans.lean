@@ -32,10 +32,10 @@ Statement : TextII.RelTrans TextII.chainOrder := by
   Hint "最後の元を置き換えます。"
   Hint (hidden := true) "入力例　`subst {z}`"
   subst z
-  Hint (strict := true) "falseからtrueへの関係です。"
+  Hint (strict := true) "`false`から`true`への関係です。"
   Hint (hidden := true) (strict := true) "入力例　`exact Or.inr ⟨{hx}, {hy}⟩`"
   exact Or.inr ⟨hx, hy⟩
-  Hint (strict := true) "中間の元がtrueとfalseの両方になる矛盾です。"
+  Hint (strict := true) "中間の元が`true`と`false`の両方になる矛盾です。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : true = false := {hy}.symm.trans {hyf}`"
   have hbad : true = false := hy.symm.trans hyf
   Hint "異なる真理値の等号は不可能です。"

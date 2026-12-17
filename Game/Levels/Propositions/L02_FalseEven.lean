@@ -5,8 +5,9 @@ Level 2
 Title "偽な命題：7は偶数ではない"
 
 Introduction "
-`Even (7 : ℤ)` は7が偶数であるという命題です。偽であっても命題です。Leanでその偽性を示すには、否定 `¬ Even (7 : ℤ)` を証明します。
-`¬ P` は `P → False` の意味です。整数の偶数性は、ある整数 `k` について `7 = k + k` となることです。仮定からその整数を取り出し、矛盾を導きましょう。
+`Even (7 : ℤ)` は「7 は偶数である」という命題です。偽であっても命題です。これが偽だと示すには、否定 `¬ Even (7 : ℤ)` を証明します。
+
+Lean で否定 `¬ P` は `P → False` を意味します。そこで、`P` が成り立つと仮定して矛盾を導きます。7 が偶数なら、ある整数 `k` について `7 = k + k` となるはずです。そのような整数はあるでしょうか。
 "
 
 /-- 偽な命題：7は偶数ではない。 -/
@@ -22,7 +23,7 @@ Statement : ¬ Even (7 : ℤ) := by
   omega
 
 NewTactic intro rcases omega
-NewDefinition Even
+NewDefinition Not Even
 
 Conclusion "
 ### 紙の証明

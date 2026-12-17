@@ -165,7 +165,7 @@ example : (4 : ℤ) ∉ TextII.nonnegativeSmallInts := by
 
 ## 第7問　型で限定された内包的記法
 
-Set ℤ と書いた時点で、対象は整数に限られます。すべての集合に対する無制限な内包ではありません。
+`Set ℤ` と書いた時点で、対象は整数に限られます。すべての集合に対する無制限な内包ではありません。
 
 ```lean
 example (x : ℤ) : x ∈ TextII.allNonnegativeInts ↔ 0 ≤ x := by
@@ -191,7 +191,7 @@ example (x : ℤ) : x ∈ TextII.allNonnegativeInts ↔ 0 ≤ x := by
 
 関数 f のグラフを順序対の集合と見ます。どの直積の中に、何を満たす組だけを残せばよいでしょうか。
 
-写像のグラフは直積の部分集合です。前に定義した graphOf を再利用します。
+写像のグラフは直積の部分集合です。前に定義した `graphOf` を再利用します。
 
 ```lean
 example {α β : Type*} (f : α → β) (x : α) : (x, f x) ∈ TextII.graphOf f := by
@@ -240,7 +240,7 @@ example {α β : Type*} (f : α → β) : TextII.graphOf f ∈ Set.powerset (Set
 
 ## 第10問　Russellの条件に自分自身を代入する
 
-E x y は抽象的な所属関係です。RussellSpec は満たすべき条件を表すだけで、そのような R の存在を認めてはいません。
+E x y は抽象的な所属関係です。`RussellSpec` は満たすべき条件を表すだけで、そのような R の存在を認めてはいません。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : E R R ↔ ¬ E R R := by
@@ -319,7 +319,7 @@ example {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, TextII.RussellSpec E 
 
 ## 第13問　無制限な内包からRussellの条件を得る
 
-Unrestricted は条件を表す述語 P 全体を量化する教材用の高階論理による抽象化です。一階の公理図式そのものではありません。
+`Unrestricted` は条件を表す述語 P 全体を量化する教材用の高階論理による抽象化です。一階の公理図式そのものではありません。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (h : TextII.Unrestricted E) : ∃ R : U, TextII.RussellSpec E R := by
@@ -398,7 +398,7 @@ example {U : Type*} (E : U → U → Prop) (h : TextII.Unrestricted E) : ∃ V :
 
 ## 第16問　限定されたRussellの条件
 
-出発点 A に限定すると、R への所属は A への所属と自己所属の否定の連言になります。R の存在は hR を通じて仮定します。
+出発点 A に限定すると、R への所属は A への所属と自己所属の否定の連言になります。R の存在は `hR` を通じて仮定します。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A R x : U) (hR : TextII.BoundedRussellSpec E A R) : E x R ↔ E x A ∧ ¬ E x x := by
@@ -478,7 +478,7 @@ example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussell
 
 ## 第19問　追加仮定の下で自己所属と否定が同値になる
 
-R が A に属するという追加仮定 hRA を用いて、自己所属とその否定の同値を証明します。逆方向で hRA が必要になることを確認しましょう。
+R が A に属するという追加仮定 `hRA` を用いて、自己所属とその否定の同値を証明します。逆方向で `hRA` が必要になることを確認しましょう。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) (hRA : E R A) : E R R ↔ ¬ E R R := by
@@ -564,7 +564,7 @@ example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussell
 
 ## 第22問　具体例：空集合は空集合だけを含む集合に属する
 
-false を空集合、true を空集合だけを含む集合に見立てます。これは二対象の関係の例であり、ZFC のモデルではありません。
+`false` を空集合、`true` を空集合だけを含む集合に見立てます。これは二対象の関係の例であり、ZFC のモデルではありません。
 
 ```lean
 example : TextII.toyMem false true := by
@@ -575,7 +575,7 @@ example : TextII.toyMem false true := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-この二対象の模型では false が空集合、true が空集合だけを含む集合を表します。唯一成立する所属関係は前者から後者への所属です。
+この二対象の模型では `false` が空集合、`true` が空集合だけを含む集合を表します。唯一成立する所属関係は前者から後者への所属です。
 
 ### Lean での証明
 
@@ -601,7 +601,7 @@ example (x : Bool) : ¬ TextII.toyMem x x := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-所属には左が false で右が true という条件が要ります。同じ値が両方を満たすことはないので、どちらの対象にも自己所属はありません。
+所属には左が `false` で右が `true` という条件が要ります。同じ値が両方を満たすことはないので、どちらの対象にも自己所属はありません。
 
 ### Lean での証明
 
@@ -627,7 +627,7 @@ example : TextII.BoundedRussellSpec TextII.toyMem true true := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-true の唯一の元 false は自分自身に属しません。絞り込みで取り除かれる元がないため、R(A) は A と同じ対象になります。
+`true` の唯一の元 `false` は自分自身に属しません。絞り込みで取り除かれる元がないため、R(A) は A と同じ対象になります。
 
 ### Lean での証明
 
@@ -671,7 +671,7 @@ example : TextII.ObjectSubset TextII.toyMem true true ∧ ¬ TextII.toyMem true 
 
 ## 第26問　補充演習B：限定された集合形成から普遍集合を否定する
 
-hSep は今回必要な限定されたRussellの条件を満たす対象の存在仮定です。任意の関係 E がこの条件を満たすとは主張していません。
+`hSep` は今回必要な限定されたRussellの条件を満たす対象の存在仮定です。任意の関係 E がこの条件を満たすとは主張していません。
 
 ```lean
 example {U : Type*} (E : U → U → Prop) (hSep : ∀ A : U, ∃ R : U, TextII.BoundedRussellSpec E A R) : ¬ ∃ V : U, ∀ x : U, E x V := by

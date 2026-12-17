@@ -5,7 +5,7 @@ Level 11
 Title "双方向の包含から等号を得る"
 
 Introduction "
-前問で証明した内容は Mathlib にも Set.Subset.antisymm として用意されています。一般の定理を使う練習です。
+前問で証明した内容は Mathlib にも `Set.Subset.antisymm` として用意されています。一般の定理を使う練習です。
 "
 
 /-- 双方向の包含から等号を得る。 -/

@@ -8,7 +8,7 @@ Level 43
 Title "対角線論法を集合の言葉で表す"
 
 Introduction "
-二値列で true になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
 
 式を整理して `(!f n n) = true ↔ ¬f n n = true` という形で考えてみましょう。
 "
@@ -24,7 +24,7 @@ Statement (f : ℕ → TextII.BitSeq) : TextII.bitsToSet (TextII.diagonal f) = {
   Hint "対角成分の反転と集合への非所属を比較する形に展開します。"
   Hint (hidden := true) "入力例　`change (!({f} {n} {n})) = true ↔ ¬ {f} {n} {n} = true`"
   change (!(f n n)) = true ↔ ¬ f n n = true
-  Hint "false と true の二つの場合を調べます。"
+  Hint "`false` と `true` の二つの場合を調べます。"
   Hint (hidden := true) "入力例　`cases {f} {n} {n} <;> decide`"
   cases f n n <;> decide
 

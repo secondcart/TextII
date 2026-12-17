@@ -5,7 +5,7 @@ Level 29
 Title "空集合との直積"
 
 Introduction "
-任意の集合 A と空集合との直積は空集合です。第二成分を選べないためです。外延性を一段だけ適用し、連言と False の問題に変換します。
+任意の集合 A と空集合との直積は空集合です。第二成分を選べないためです。外延性を一段だけ適用し、連言と `False` の問題に変換します。
 "
 
 /-- 空集合との直積。 -/
@@ -22,10 +22,10 @@ Statement {α β : Type*} (A : Set α) : Set.prod A (∅ : Set β) = (∅ : Set 
   Hint "直積への所属条件を仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "第二成分の条件は False なので矛盾です。"
+  Hint "第二成分の条件は `False` なので矛盾です。"
   Hint (hidden := true) "入力例　`exact {h}.2`"
   exact h.2
-  Hint "逆方向では False を仮定します。"
+  Hint "逆方向では `False` を仮定します。"
   Hint (hidden := true) "入力例　`intro hf`"
   intro hf
   Hint "矛盾から任意の命題が従います。"

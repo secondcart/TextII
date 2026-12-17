@@ -5,7 +5,7 @@ Level 15
 Title "帰納段階"
 
 Introduction "
-Fin (m+1) は空ではありません。n が0なら矛盾し、後続なら前問の定理を適用します。
+`Fin (m+1)` は空ではありません。n が0なら矛盾し、後続なら前問の定理を適用します。
 "
 
 /-- 帰納段階。 -/
@@ -16,7 +16,7 @@ Statement (m : ℕ) (ih : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n) : ∀ n : �
   Hint "{n} が0か後続かに分けます。"
   Hint (hidden := true) "入力例　`cases {n}`"
   cases n
-  Hint "0 を {e} で送ると Fin 0 の元が得られるため矛盾します。"
+  Hint "0 を {e} で送ると `Fin 0` の元が得られるため矛盾します。"
   Hint (hidden := true) "入力例　`exact Fin.elim0 ({e} 0)`"
   exact Fin.elim0 (e 0)
   Hint "後続の場合は前問の帰納段階を使います。二番目の引数は {e} から推論できます。"

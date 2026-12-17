@@ -5,7 +5,7 @@ Level 16
 Title "整数の整除関係：成立"
 
 Introduction "
-dvdRel a b は、ある整数 k が存在して b = a*k となることです。数学の a ∣ b と同じ意味です。
+`dvdRel a b` は、ある整数 k が存在して b = a*k となることです。数学の a ∣ b と同じ意味です。
 "
 
 /-- 整数の整除関係：成立。 -/

@@ -5,12 +5,12 @@ Level 21
 Title "一点集合は元ではない"
 
 Introduction "
-A の元は数の符号だけです。一点集合の符号は num コンストラクタで作られた対象と異なります。
+A の元は数の符号だけです。一点集合の符号は `num` コンストラクタで作られた対象と異なります。
 "
 
 /-- 一点集合は元ではない。 -/
 Statement : TextII.Obj.single (TextII.Obj.num 1) ∉ TextII.mixedA := by
-  Hint "mixedA にあるのは数の符号だけです。一重に包んだ 1 がどちらの符号とも異なることを確かめます。"
+  Hint "`mixedA` にあるのは数の符号だけです。一重に包んだ 1 がどちらの符号とも異なることを確かめます。"
   Hint (hidden := true) "入力例　`simp [TextII.mixedA]`"
   simp [TextII.mixedA]
 

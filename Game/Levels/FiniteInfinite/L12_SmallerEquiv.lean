@@ -5,7 +5,7 @@ Level 12
 Title "帰納法の準備：一つ小さい全単射"
 
 Introduction "
-三つの全単射を合成します。e.trans d は e を適用してから d を適用する合成です。Fin.last m と e (Fin.last m) を取り除きます。
+三つの全単射を合成します。`e.trans d` は e を適用してから d を適用する合成です。`Fin.last m` と `e (Fin.last m)` を取り除きます。
 "
 
 /-- 帰納法の準備：一つ小さい全単射。 -/

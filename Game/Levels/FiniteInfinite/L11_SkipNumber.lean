@@ -5,12 +5,12 @@ Level 11
 Title "番号を一つ除いて詰め直す"
 
 Introduction "
-finSuccAboveEquiv p は Fin n から Fin (n+1) の p を除いた部分型への全単射です。番号を詰める写像はその逆向きです。
+`finSuccAboveEquiv p` は `Fin n` から `Fin (n+1)` の p を除いた部分型への全単射です。番号を詰める写像はその逆向きです。
 "
 
 /-- 番号を一つ除いて詰め直す。 -/
 Statement (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x ≠ p}) := by
-  Hint "全単射を Nonempty の証人にします。"
+  Hint "全単射を `Nonempty` の証人にします。"
   Hint (hidden := true) "入力例　`exact ⟨finSuccAboveEquiv {p}⟩`"
   exact ⟨finSuccAboveEquiv p⟩
 

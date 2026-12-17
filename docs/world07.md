@@ -273,7 +273,7 @@ example {α : Type*} (A : Set α) (x : α) : x ∈ Aᶜ ↔ x ∉ A := by
 
 ## 第11問　全体型と相対補集合
 
-Set.univ は型 α のすべての元からなる集合で、所属条件は True です。集合の外延性から証明します。
+`Set.univ` は型 α のすべての元からなる集合で、所属条件は `True` です。集合の外延性から証明します。
 
 ```lean
 example {α : Type*} (A : Set α) : (Set.univ : Set α) \ A = Aᶜ := by
@@ -497,7 +497,7 @@ example {α : Type*} (A B C : Set α) : A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C
 
 ## 第17問　対称差：どちらか一方だけに属する
 
-対称差は (A ∖ B) ∪ (B ∖ A) です。TextII.symDiffLocal はこの定義をそのまま表す講義用の集合です。両方に属する元は対称差には含まれません。
+対称差は (A ∖ B) ∪ (B ∖ A) です。`TextII.symDiffLocal` はこの定義をそのまま表す講義用の集合です。両方に属する元は対称差には含まれません。
 
 ```lean
 example {α : Type*} (A B : Set α) (x : α) : x ∈ TextII.symDiffLocal A B ↔ (x ∈ A ∧ x ∉ B) ∨ (x ∈ B ∧ x ∉ A) := by

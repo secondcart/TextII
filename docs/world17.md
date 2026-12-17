@@ -8,7 +8,7 @@
 
 ## 第1問　Fin n の元に含まれる範囲の証明
 
-番号は1から n、Leanの Fin n は0から n-1です。i.val は自然数、i.isLt は i.val < n の証明です。
+番号は1から n、Leanの `Fin n` は0から n-1です。`i.val` は自然数、`i.isLt` は `i.val < n` の証明です。
 
 ```lean
 example (n : ℕ) (i : Fin n) : i.val < n := by
@@ -19,7 +19,7 @@ example (n : ℕ) (i : Fin n) : i.val < n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-Fin n の元 i は自然数の値とその値が n 未満である証明を持ちます。範囲の条件は型の中にすでに用意されています。
+`Fin n` の元 i は自然数の値とその値が n 未満である証明を持ちます。範囲の条件は型の中にすでに用意されています。
 
 ### Lean での証明
 
@@ -32,7 +32,7 @@ example (n : ℕ) (i : Fin n) : i.val < n := by
 
 ## 第2問　Fin 0 に元は存在しない
 
-Nonempty は対象が少なくとも一つ存在するという命題です。Fin 0 の元が存在すると矛盾します。
+`Nonempty` は対象が少なくとも一つ存在するという命題です。`Fin 0` の元が存在すると矛盾します。
 
 ```lean
 example : ¬ Nonempty (Fin 0) := by
@@ -43,7 +43,7 @@ example : ¬ Nonempty (Fin 0) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-Fin 0 に元があれば、その値は 0 未満の自然数になります。そのような自然数はないので、Fin 0 には元がありません。
+`Fin 0` に元があれば、その値は 0 未満の自然数になります。そのような自然数はないので、`Fin 0` には元がありません。
 
 ### Lean での証明
 
@@ -59,7 +59,7 @@ example : ¬ Nonempty (Fin 0) := by
 
 ## 第3問　Fin n は有限型
 
-Finite α は有限性を表す命題で、Fintype α は全要素の列挙データを持つ型クラスです。infer_instance は既存の型クラスの証明を探索します。
+`Finite α` は有限性を表す命題で、`Fintype α` は全要素の列挙データを持つ型クラスです。`infer_instance` は既存の型クラスの証明を探索します。
 
 ```lean
 example (n : ℕ) : Finite (Fin n) := by
@@ -70,7 +70,7 @@ example (n : ℕ) : Finite (Fin n) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-0 から n 未満までの自然数は有限個しかありません。したがって Fin n は、有限集合を番号で表すときの基準になります。
+0 から n 未満までの自然数は有限個しかありません。したがって `Fin n` は、有限集合を番号で表すときの基準になります。
 
 ### Lean での証明
 
@@ -83,7 +83,7 @@ example (n : ℕ) : Finite (Fin n) := by
 
 ## 第4問　Fin n の要素数
 
-Fintype.card は列挙データをもとに要素数を表します。第13回で学んだ Fintype.card_fin を使います。
+`Fintype.card` は列挙データをもとに要素数を表します。第13回で学んだ `Fintype.card_fin` を使います。
 
 ```lean
 example (n : ℕ) : Fintype.card (Fin n) = n := by
@@ -94,7 +94,7 @@ example (n : ℕ) : Fintype.card (Fin n) = n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-Fin n の要素数は n です。n = 0 も同じ式に含まれるので、空集合から始める帰納法に使えます。
+`Fin n` の要素数は n です。n = 0 も同じ式に含まれるので、空集合から始める帰納法に使えます。
 
 ### Lean での証明
 
@@ -107,7 +107,7 @@ example (n : ℕ) : Fintype.card (Fin n) = n := by
 
 ## 第5問　有限性から番号付けを得る
 
-有限であることと列挙データは違います。letI で局所的な型クラスの情報を追加できます。Nonempty (α ≃ β) は全単射が存在するという命題で、α ≃ β は全単射と逆写像を持つ構造の型です。
+有限であることと列挙データは違います。`letI` で局所的な型クラスの情報を追加できます。`Nonempty (α ≃ β)` は全単射が存在するという命題で、α ≃ β は全単射と逆写像を持つ構造の型です。
 
 ```lean
 example {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
@@ -118,7 +118,7 @@ example {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-有限型には重複や欠番のない番号付けが存在します。どの番号付けを採用するかを決める前でも、ある Fin n と全単射があることは言えます。
+有限型には重複や欠番のない番号付けが存在します。どの番号付けを採用するかを決める前でも、ある `Fin n` と全単射があることは言えます。
 
 ### Lean での証明
 
@@ -133,7 +133,7 @@ example {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
 
 ## 第6問　対応する元を除く：順方向の値
 
-全単射 e の定義域から p を除き、終域から e p を除きます。e.injective は単射性です。
+全単射 e の定義域から p を除き、終域から e p を除きます。`e.injective` は単射性です。
 
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : e x.val ≠ e p := by
@@ -158,7 +158,7 @@ example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : e x
 
 ## 第7問　対応する元を除く：逆方向の値
 
-逆写像 e.symm も、除いた元に到達しないことを示します。e.apply_symm_apply y は e (e.symm y) = y です。
+逆写像 `e.symm` も、除いた元に到達しないことを示します。`e.apply_symm_apply y` は `e (e.symm y) = y` です。
 
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : e.symm y.val ≠ p := by
@@ -185,7 +185,7 @@ example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : e
 
 ## 第8問　対応する元を除く：全単射の構成
 
-removePair は順方向と逆方向の写像を部分型に制限し、両側の逆写像条件を Subtype.ext と元の全単射から証明した構造です。定義は補助教材にも収録します。
+`removePair` は順方向と逆方向の写像を部分型に制限し、両側の逆写像条件を `Subtype.ext` と元の全単射から証明した構造です。定義は補助教材にも収録します。
 
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : (TextII.removePair e p x).val = e x.val := by
@@ -263,7 +263,7 @@ example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : T
 
 ## 第11問　番号を一つ除いて詰め直す
 
-finSuccAboveEquiv p は Fin n から Fin (n+1) の p を除いた部分型への全単射です。番号を詰める写像はその逆向きです。
+`finSuccAboveEquiv p` は `Fin n` から `Fin (n+1)` の p を除いた部分型への全単射です。番号を詰める写像はその逆向きです。
 
 ```lean
 example (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x ≠ p}) := by
@@ -287,7 +287,7 @@ example (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x 
 
 ## 第12問　帰納法の準備：一つ小さい全単射
 
-三つの全単射を合成します。e.trans d は e を適用してから d を適用する合成です。Fin.last m と e (Fin.last m) を取り除きます。
+三つの全単射を合成します。`e.trans d` は e を適用してから d を適用する合成です。`Fin.last m` と `e (Fin.last m)` を取り除きます。
 
 ```lean
 example (m n : ℕ) (e : Fin (m + 1) ≃ Fin (n + 1)) : Nonempty (Fin m ≃ Fin n) := by
@@ -311,7 +311,7 @@ example (m n : ℕ) (e : Fin (m + 1) ≃ Fin (n + 1)) : Nonempty (Fin m ≃ Fin 
 
 ## 第13問　帰納法の基底段階
 
-Fin 0 と Fin n の全単射があれば n = 0 です。n=0 と後続の場合に分けます。
+`Fin 0` と `Fin n` の全単射があれば n = 0 です。n=0 と後続の場合に分けます。
 
 ```lean
 example : ∀ n : ℕ, (Fin 0 ≃ Fin n) → 0 = n := by
@@ -322,7 +322,7 @@ example : ∀ n : ℕ, (Fin 0 ≃ Fin n) → 0 = n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-全単射があり n が正なら、右側の番号 0 を逆写像で戻すと、空の型 Fin 0 に元ができてしまう。したがって n は 0 である。
+全単射があり n が正なら、右側の番号 0 を逆写像で戻すと、空の型 `Fin 0` に元ができてしまう。したがって n は 0 である。
 
 ### Lean での証明
 
@@ -338,7 +338,7 @@ example : ∀ n : ℕ, (Fin 0 ≃ Fin n) → 0 = n := by
 
 ## 第14問　両方が後続の場合
 
-帰納法の仮定 ih は任意の n に対する命題です。小さい全単射を作り、ih を適用します。
+帰納法の仮定 `ih` は任意の n に対する命題です。小さい全単射を作り、`ih` を適用します。
 
 ```lean
 example (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (m + 1) ≃ Fin (n + 1)) : m + 1 = n + 1 := by
@@ -349,7 +349,7 @@ example (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (m 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-対応する一組を取り去ると Fin m と Fin n の間の全単射が残る。帰納法の仮定より m = n である。両辺に 1 を足して求める等式を得る。
+対応する一組を取り去ると `Fin m` と `Fin n` の間の全単射が残る。帰納法の仮定より m = n である。両辺に 1 を足して求める等式を得る。
 
 ### Lean での証明
 
@@ -363,7 +363,7 @@ example (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (m 
 
 ## 第15問　帰納段階
 
-Fin (m+1) は空ではありません。n が0なら矛盾し、後続なら前問の定理を適用します。
+`Fin (m+1)` は空ではありません。n が0なら矛盾し、後続なら前問の定理を適用します。
 
 ```lean
 example (m : ℕ) (ih : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n) : ∀ n : ℕ, (Fin (m + 1) ≃ Fin n) → m + 1 = n := by
@@ -417,7 +417,7 @@ example (m : ℕ) : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n := by
 
 ## 第17問　二つの番号付けの個数は等しい
 
-u : Fin m ≃ α と v : Fin n ≃ α を合成し、Fin m ≃ Fin n を作ります。
+`u : Fin m ≃ α` と `v : Fin n ≃ α` を合成し、`Fin m ≃ Fin n` を作ります。
 
 ```lean
 example {α : Type*} (m n : ℕ) (u : Fin m ≃ α) (v : Fin n ≃ α) : m = n := by
@@ -519,7 +519,7 @@ example {α : Type*} [Finite α] (S : Set α) : Finite S := by
 
 S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
 
-Fintype α と Fintype S は両方の列挙データです。
+`Fintype α` と `Fintype S` は両方の列挙データです。
 
 ```lean
 example {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ Fintype.card α := by
@@ -545,7 +545,7 @@ example {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ 
 
 S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
 
-S ≠ Set.univ は S が型全体の真部分集合であることを表します。
+`S ≠ Set.univ` は S が型全体の真部分集合であることを表します。
 
 ```lean
 example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjective (TextII.inclusion S) := by
@@ -640,7 +640,7 @@ example (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ m 
 
 ## 第25問　終域を像に変更した写像は全射
 
-第16回の TextII.toRange を再利用します。元の写像 f 自体が全射である必要はありません。
+第16回の `TextII.toRange` を再利用します。元の写像 f 自体が全射である必要はありません。
 
 ```lean
 example {α β : Type*} (f : α → β) : Function.Surjective (TextII.toRange f) := by
@@ -727,7 +727,7 @@ example {α : Type*} [Finite α] (S : Set α) (hS : S ≠ Set.univ) : ¬ Nonempt
 
 ## 第28問　正の自然数を二倍する
 
-TextII.PosNat は第4回で導入した正の自然数の型です。doublePos の正値性は n.property と omega で証明されています。
+`TextII.PosNat` は第4回で導入した正の自然数の型です。`doublePos` の正値性は `n.property` と `omega` で証明されています。
 
 ```lean
 example (n : TextII.PosNat) : (TextII.doublePos n).val = 2 * n.val := by
@@ -751,7 +751,7 @@ example (n : TextII.PosNat) : (TextII.doublePos n).val = 2 * n.val := by
 
 ## 第29問　終域を正の偶数全体に変更する
 
-positiveEvens は正の自然数の部分集合です。doubleToEvens n の値は二重の部分型になっています。
+`positiveEvens` は正の自然数の部分集合です。`doubleToEvens n` の値は二重の部分型になっています。
 
 ```lean
 example (n : TextII.PosNat) : (TextII.doubleToEvens n).val.val = 2 * n.val := by
@@ -804,7 +804,7 @@ example : Function.Injective TextII.doubleToEvens := by
 
 ## 第31問　正の偶数への写像は全射
 
-正の偶数の定義から証人を選び、二重の部分型の等号を二回 Subtype.ext で展開します。
+正の偶数の定義から証人を選び、二重の部分型の等号を二回 `Subtype.ext` で展開します。
 
 ```lean
 example : Function.Surjective TextII.doubleToEvens := by
@@ -919,7 +919,7 @@ example : TextII.positiveEvens ≠ Set.univ := by
 
 ## 第35問　Dedekind無限なら無限
 
-Dedekind無限とは自分自身の真部分集合と全単射が存在することです。逆方向は選択に関する問題を含むので今回は証明しません。既存の Infinite.of_injective_to_set を使用し、公理依存性の検証は別途必要です。
+Dedekind無限とは自分自身の真部分集合と全単射が存在することです。逆方向は選択に関する問題を含むので今回は証明しません。既存の `Infinite.of_injective_to_set` を使用し、公理依存性の検証は別途必要です。
 
 ```lean
 example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinite α := by
@@ -971,7 +971,7 @@ example : Infinite TextII.PosNat := by
 
 有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
 
-三つの相異なる元を Fin 3、二つを Fin 2 として表します。
+三つの相異なる元を `Fin 3`、二つを `Fin 2` として表します。
 
 ```lean
 example : ¬ Nonempty (Fin 3 ≃ Fin 2) := by
@@ -998,7 +998,7 @@ example : ¬ Nonempty (Fin 3 ≃ Fin 2) := by
 
 ## 第38問　任意の相異なる三元の要素数
 
-第9回で利用した三元 Finset の要素数定理を再利用します。二元集合も同様に証明します。
+第9回で利用した三元 `Finset` の要素数定理を再利用します。二元集合も同様に証明します。
 
 ```lean
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).card = 3 ∧ ({a, b} : Finset α).card = 2 := by
@@ -1024,7 +1024,7 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 
 ## 第39問　三元集合と二元集合の間に全単射はない
 
-↥ は Finset をその元からなる型として使用する記法です。要素数の等号を Finset.card に書き換えます。
+↥ は `Finset` をその元からなる型として使用する記法です。要素数の等号を `Finset.card` に書き換えます。
 
 ```lean
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ¬ Nonempty (↥({a, b, c} : Finset α) ≃ ↥({a, b} : Finset α)) := by
@@ -1082,7 +1082,7 @@ example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Function.I
 
 ## 第41問　像への全単射を作る
 
-元の写像の単射性と像への全射性を組み合わせ、Equiv.ofBijective に渡します。
+元の写像の単射性と像への全射性を組み合わせ、`Equiv.ofBijective` に渡します。
 
 ```lean
 example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty (α ≃ Set.range f) := by
@@ -1137,7 +1137,7 @@ example {α : Type*} [Finite α] (f : α → α) (hf : Function.Injective f) : F
 
 有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
 
-有限型一般について証明した定理を Fin n に適用します。
+有限型一般について証明した定理を `Fin n` に適用します。
 
 ```lean
 example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.Surjective f := by
@@ -1148,7 +1148,7 @@ example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.S
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-Fin n は n 個の元を持つ有限な型である。同じ型への単射なので、有限集合上の単射が全射になるという結果を適用できる。n = 0 の場合も、取り残される元はない。
+`Fin n` は n 個の元を持つ有限な型である。同じ型への単射なので、有限集合上の単射が全射になるという結果を適用できる。n = 0 の場合も、取り残される元はない。
 
 ### Lean での証明
 
@@ -1163,7 +1163,7 @@ example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.S
 
 有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
 
-無限集合で有限集合の性質が失敗する例を扱います。Nat.succ n は n+1 です。
+無限集合で有限集合の性質が失敗する例を扱います。`Nat.succ n` は n+1 です。
 
 ```lean
 example : Function.Injective Nat.succ := by

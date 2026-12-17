@@ -7,7 +7,7 @@ Title "終域を変えると全射"
 Introduction "
 平方写像について定義域と終域を別々に変えます。負の出力を除くことと、符号だけ違う二つの入力を除くことの効果を比べます。
 
-終域の元 y は値 y.val と非負性 y.property を備えています。
+終域の元 y は値 `y.val` と非負性 `y.property` を備えています。
 "
 
 /-- 終域を変えると全射。 -/
@@ -21,7 +21,7 @@ Statement : Function.Surjective TextII.squareToNonneg := by
   Hint "部分型の等号を値の等号に帰着します。"
   Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint "{y}.property が非負性を保証するので平方根の定理を使えます。"
+  Hint "`{y}.property` が非負性を保証するので平方根の定理を使えます。"
   Hint (hidden := true) "入力例　`exact Real.sq_sqrt {y}.property`"
   exact Real.sq_sqrt y.property
 

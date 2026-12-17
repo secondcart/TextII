@@ -22,5 +22,5 @@ NewTheorem TextII.diagonalTwoMembers
 
 Conclusion "
 ### 証明を振り返る
-(false, true) では成分が一致しないので、対角集合に入りません。直積なら可能な成分の組み替えが、対角集合では失敗します。
+`(false, true)` では成分が一致しないので、対角集合に入りません。直積なら可能な成分の組み替えが、対角集合では失敗します。
 "

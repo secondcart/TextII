@@ -7,7 +7,7 @@ Level 5
 Title "一般の選択：選んだ元が条件を満たす"
 
 Introduction "
-chooseFrom は Classical.choose によって存在命題から元を選ぶ非計算的な定義です。choose_spec はその性質の証明を返します。
+`chooseFrom` は `Classical.choose` によって存在命題から元を選ぶ非計算的な定義です。`choose_spec` はその性質の証明を返します。
 "
 
 /-- 一般の選択：選んだ元が条件を満たす。 -/

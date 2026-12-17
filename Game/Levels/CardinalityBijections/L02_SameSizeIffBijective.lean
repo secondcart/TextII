@@ -7,7 +7,7 @@ Level 2
 Title "全単射の存在と全単射性"
 
 Introduction "
-Equiv は写像と逆写像を持つ構造です。Nonempty はそのような構造が存在することを主張します。
+`Equiv` は写像と逆写像を持つ構造です。`Nonempty` はそのような構造が存在することを主張します。
 "
 
 /-- 全単射の存在と全単射性。 -/
@@ -18,7 +18,7 @@ Statement {α β : Type*} : TextII.SameSize α β ↔ ∃ f : α → β, Functio
   Hint "全単射の存在を仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "存在する Equiv を取り出します。"
+  Hint "存在する `Equiv` を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
   Hint "{e} とその全単射性を証人として渡します。"
@@ -30,7 +30,7 @@ Statement {α β : Type*} : TextII.SameSize α β ↔ ∃ f : α → β, Functio
   Hint "写像と全単射性の証明を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨f, hf⟩`"
   rcases h with ⟨f, hf⟩
-  Hint "第17回で学んだ Equiv.ofBijective で構造を作ります。"
+  Hint "第17回で学んだ `Equiv.ofBijective` で構造を作ります。"
   Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective {f} {hf}⟩`"
   exact ⟨Equiv.ofBijective f hf⟩
 

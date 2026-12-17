@@ -29,5 +29,5 @@ NewTheorem TextII.eqOrderPartial
 
 Conclusion "
 ### 証明を振り返る
-二元の鎖では等しい場合も順序に含めています。したがって false も true も自分自身以下です。
+二元の鎖では等しい場合も順序に含めています。したがって `false` も `true` も自分自身以下です。
 "

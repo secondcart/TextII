@@ -62,7 +62,7 @@ example (n : ℤ) : (n - 1) + 1 = n := by
 
 全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
 
-Equiv は写像・逆写像・二つの逆写像の性質をまとめた型です。
+`Equiv` は写像・逆写像・二つの逆写像の性質をまとめた型です。
 
 ```lean
 example : Function.Bijective TextII.shiftEquiv := by
@@ -200,7 +200,7 @@ example (x y : ℤ) : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y :=
 
 全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
 
-Equiv は全単射のみ、OrderIso は順序の保存と反映まで含むデータです。
+`Equiv` は全単射のみ、`OrderIso` は順序の保存と反映まで含むデータです。
 
 ```lean
 example (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x ≤ y := by
@@ -269,7 +269,7 @@ example : TextII.RelRefl TextII.chainOrder := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二元の鎖では等しい場合も順序に含めています。したがって false も true も自分自身以下です。
+二元の鎖では等しい場合も順序に含めています。したがって `false` も `true` も自分自身以下です。
 
 ### Lean での証明
 
@@ -297,7 +297,7 @@ example : TextII.RelAntisymm TextII.chainOrder := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-異なる二元の間で許されるのは false から true への向きだけです。両方向に比較できたなら、二元は等しいと分かります。
+異なる二元の間で許されるのは `false` から `true` への向きだけです。両方向に比較できたなら、二元は等しいと分かります。
 
 ### Lean での証明
 
@@ -390,7 +390,7 @@ example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-鎖では false ≤ true ですが、等号だけの順序ではこの二元を比較できません。値を変えない全単射でも逆向きの順序保存は破れます。
+鎖では `false ≤ true` ですが、等号だけの順序ではこの二元を比較できません。値を変えない全単射でも逆向きの順序保存は破れます。
 
 ### Lean での証明
 
@@ -611,7 +611,7 @@ example : Function.Bijective TextII.evenDouble := by
 
 ## 第22問　2倍する写像は加法を保つ
 
-偶数の加法は閉性を証明した後、instance : Add EvenInt で定義しました。Add だけでは結合性などは仮定されません。
+偶数の加法は閉性を証明した後、`instance : Add EvenInt` で定義しました。`Add` だけでは結合性などは仮定されません。
 
 ```lean
 example : TextII.PreservesAdd TextII.evenDouble := by
@@ -694,7 +694,7 @@ example : TextII.PreservesAdd TextII.evenEquiv.symm := by
 
 ## 第25問　AddEquivから加法の保存を取り出す
 
-AddEquiv は加法を保つ Equiv です。構造を含む型を用意すれば同じ性質を毎回証明し直す必要はありません。
+`AddEquiv` は加法を保つ `Equiv` です。構造を含む型を用意すれば同じ性質を毎回証明し直す必要はありません。
 
 ```lean
 example (m n : ℤ) : TextII.evenAddEquiv (m + n) = TextII.evenAddEquiv m + TextII.evenAddEquiv n := by

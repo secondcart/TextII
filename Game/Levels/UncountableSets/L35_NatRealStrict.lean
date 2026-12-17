@@ -15,7 +15,7 @@ Introduction "
 
 /-- 自然数の濃度は実数の濃度より真に小さい。 -/
 Statement : TextII.SizeLT ℕ ℝ := by
-  Hint "SizeLT は単射の存在と全単射の不存在の連言です。"
+  Hint "`SizeLT` は単射の存在と全単射の不存在の連言です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "自然数から実数への単射を利用します。"

@@ -5,7 +5,7 @@ Level 15
 Title "正の自然数に関するArchimedes性"
 
 Introduction "
-自然数は1から始まります。PositiveIndex は第4ワールドの PosNat と同じ部分型です。exists_nat_gt から得た自然数 k を k+1 にして正性を保証します。
+自然数は1から始まります。`PositiveIndex` は第4ワールドの `PosNat` と同じ部分型です。`exists_nat_gt` から得た自然数 k を k+1 にして正性を保証します。
 "
 
 /-- 正の自然数に関するArchimedes性。 -/

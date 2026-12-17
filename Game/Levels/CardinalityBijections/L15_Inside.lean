@@ -8,7 +8,7 @@ Level 15
 Title "条件分岐：A* の中での値"
 
 Introduction "
-if ha : P then ... else ... は分岐内で条件の証明を利用できます。真の場合には dite_eq_left を使います。
+`if ha : P then ... else ...` は分岐内で条件の証明を利用できます。真の場合には `dite_eq_left` を使います。
 
 この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
 "
