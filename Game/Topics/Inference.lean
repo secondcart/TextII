@@ -10,7 +10,6 @@ def implicationTable (p q : Bool) : Bool := if p then q else true
 
 /-- 第2回第6問の排中律。第5回第17問の決定可能性を仮定した証明と比較する。 -/
 theorem excludedMiddle (P : Prop) : P ∨ ¬ P := by
-  classical
   by_cases hp : P
   left
   exact hp
@@ -19,7 +18,6 @@ theorem excludedMiddle (P : Prop) : P ∨ ¬ P := by
 
 /-- 第5回第1問。パースの法則を、P についての排中律を使って示す。 -/
 theorem peirce (P Q : Prop) : ((P → Q) → P) → P := by
-  classical
   intro h
   by_cases hp : P
   exact hp
@@ -30,7 +28,6 @@ theorem peirce (P Q : Prop) : ((P → Q) → P) → P := by
 
 /-- 二重否定の除去と導入。公理への依存関係を確認するための定理。 -/
 theorem doubleNeg (P : Prop) : (¬ ¬ P) ↔ P := by
-  classical
   constructor
   intro h
   by_contra hp
@@ -60,7 +57,7 @@ theorem decidableExcludedMiddle (P : Prop) [Decidable P] : P ∨ ¬ P := by
 
 end TextII
 
-/-- 否定と選言を用いて Bool 上の含意を計算します。 -/
+/-- `TextII.implicationBool p q` は `!p || q` を計算します。`p` が `true` で `q` が `false` のときだけ `false` になります。 -/
 DefinitionDoc TextII.implicationBool as "Bool の含意（TextII.implicationBool）"
-/-- 前件が true の場合は後件、false の場合は true を返します。 -/
+/-- `TextII.implicationTable p q` は `if p then q else true` です。前件 `p` が `true` なら後件 `q` を、`false` なら `true` を返します。 -/
 DefinitionDoc TextII.implicationTable as "含意の真理値表（TextII.implicationTable）"

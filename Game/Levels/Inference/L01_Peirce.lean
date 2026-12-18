@@ -1,5 +1,4 @@
 import Game.Topics.Inference
-open scoped Classical
 
 World "Inference"
 Level 1
@@ -8,9 +7,9 @@ Title "排中律で示すパースの法則"
 Introduction "
 命題変数にどのような真理値を割り当てても真になる論理式を**恒真式**といいます。今回は、含意が三つ重なったパースの法則 `((P → Q) → P) → P` を扱います。
 
-一番外側の含意に注目しましょう。仮定 `(P → Q) → P` は「`P → Q` を示せば `P` が得られる」と読めます。では、`P` が成り立たない場合、`P → Q` はどうなるでしょうか。第2回第6問の排中律と、第3回第1問の「偽の仮定を持つ含意」を思い出してください。
+一番外側の含意に注目しましょう。仮定 `(P → Q) → P` は「`P → Q` を示せば `P` が得られる」と読めます。では、`P` が成り立たない場合、`P → Q` はどうなるでしょうか。第3回第1問の「偽の仮定を持つ含意」を思い出してください。
 
-この問題では `open scoped Classical` をあらかじめ指定しているので、そのまま `by_cases` を使えます。
+ここでは `P` を判定する方法を仮定していません。第2回第6問と同じく、`by_cases hp : P` は排中律を使って場合を分けます。
 "
 
 /-- 排中律で示すパースの法則。 -/
@@ -36,8 +35,6 @@ Statement (P Q : Prop) : ((P → Q) → P) → P := by
   Hint "`{hp}` は `P → False` と読めます。これに `P` の証明 `{hpos}` を渡しましょう。"
   Hint (hidden := true) "入力例　`exact {hp} {hpos}`"
   exact hp hpos
-
-NewTactic «classical»
 
 Conclusion "
 ### 紙の証明

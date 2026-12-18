@@ -5,7 +5,16 @@ Level 2
 Title "真理値表を計算する：Bool と decide"
 
 Introduction "
-`Prop` は証明する命題、`Bool` は計算するデータです。`TextII.implicationBool p q` は `!p || q` と定義されています。四つの入力に対する計算結果を、等式という命題として確認します。`decide` は具体的で決定可能なゴールを計算して証明します。
+`Bool` の値 `true` と `false` を使って、含意の真理値を計算します。`TextII.implicationBool p q` の定義は `!p || q` です。`!` は否定、`||` は「または」を表します。
+
+| 前件 `p` | 後件 `q` | 含意の値 |
+| --- | --- | --- |
+| `true` | `true` | `true` |
+| `true` | `false` | `false` |
+| `false` | `true` | `true` |
+| `false` | `false` | `true` |
+
+ゴールには、表の上から順に四つの等式が `∧` で並んでいます。式の計算結果は `Bool` の値で、その値が表の値に等しいという主張は `Prop` です。各行の等式を `decide` で確かめましょう。
 "
 
 /-- 真理値表を計算する：Bool と decide。 -/
@@ -13,7 +22,7 @@ Statement : TextII.implicationBool true true = true ∧
     TextII.implicationBool true false = false ∧
     TextII.implicationBool false true = true ∧
     TextII.implicationBool false false = true := by
-  Hint "先頭の行と残りの三行を「かつ」の位置で分けます。"
+  Hint "表の1行目に対応する等式と、残り3行に対応する連言に分けましょう。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "前提も結論も真なら、含意は真です。"

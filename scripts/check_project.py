@@ -162,7 +162,8 @@ for number, name in enumerate(worlds, 1):
         if ((name == 'Propositions' and i in (3, 14, 15, 16))
                 or (name == 'Connectives' and 12 <= i <= 16)
                 or (name == 'Implications' and i in (2, 3, 14, 15, 16, 17))
-                or (name == 'Quantifiers' and i in (9, 18, 25))):
+                or (name == 'Quantifiers' and i in (9, 18, 25))
+                or (name == 'Inference' and i in (14, 16, 21))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -170,7 +171,7 @@ for number, name in enumerate(worlds, 1):
             prompt, answer = exercise.split('\n\n<details>\n<summary>紙の課題の解答例を開く</summary>\n\n')
             assert prompt == question and prompt.strip(), (file, 'paper exercise')
             assert re.fullmatch(r'\S.+\n\n</details>\s*', answer, re.S), (file, 'paper answer')
-            if (name, i) in {('Connectives', 16), ('Implications', 3)}:
+            if (name, i) in {('Connectives', 16), ('Implications', 3), ('Inference', 14), ('Inference', 21)}:
                 # Check every row, including the intermediate columns.
                 rows = [[v.strip() for v in line.strip('|').split('|')] for line in answer.splitlines()
                         if re.match(r'^\|\s*[真偽]\s*\|', line)]
@@ -181,9 +182,18 @@ for number, name in enumerate(worlds, 1):
                         p, q, r = assignment
                         values = (p, q, r, q or r, p and (q or r), p and q, p and r,
                                   (p and q) or (p and r))
-                    else:
+                    elif name == 'Implications':
                         p, q = assignment
                         values = (p, q, not p, q if p else True, (not p) or q)
+                    else:
+                        p, q = assignment
+                        implication = not p or q
+                        if i == 14:
+                            premises = implication and q
+                            values = (p, q, implication, premises, not premises or p)
+                        else:
+                            premises = implication and not p
+                            values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
         else:
@@ -215,6 +225,25 @@ for number, name in enumerate(worlds, 1):
                 assert {'Set.forall_mem_univ', 'Set.exists_mem_univ'} <= active['Theorem'], file
             if i in (22, 23):
                 assert '↑n' in intro and 'n.val' in intro, (file, 'coercion display')
+        if name == 'Inference':
+            assert not prepared and 'classical' not in active['Tactic'], (file, 'classical setup')
+            assert not re.search(r'第\d+ワールド', src), (file, 'world reference')
+            if i == 2:
+                rows = re.findall(r'^\| `(true|false)` \| `(true|false)` \| `(true|false)` \|$', intro, re.M)
+                assert rows == [(str(p).lower(), str(q).lower(), str(not p or q).lower())
+                                for p, q in product((True, False), repeat=2)], (file, 'Bool table')
+            if i in (3, 14, 21):
+                early = '\n'.join([intro, *prompts[:2]])
+                clues = (r'[PQ]\s*(?:[=＝]|には?|を|が|は)\s*(?:真|偽|True|False)'
+                         r'|前提を[真偽]、結論を[偽真]|(?:True False|False True)|6\s*は偶数')
+                assert not re.search(clues, early), (file, 'counterexample')
+                assert not any(re.search(r'\bfun\b', step) for step in body), (file, 'unexpected lambda')
+            if i in (16, 17, 19):
+                assert '排中律' in recap, (file, 'excluded middle')
+            if i == 19:
+                assert 'impAsOr' not in intro + ''.join(prompts), (file, 'theorem name revealed')
+            if i == 20:
+                assert '(P → Q) → (Q → R) → P → R' in goal, (file, 'forward reasoning')
         papers += int('### 紙の証明' in src)
         changes += int(any(s.startswith('  change ') for s in body))
         steps = ['  classical'] if prepared else []
@@ -299,7 +328,7 @@ topics5 = (root/'Game/Topics/Inference.lean').read_text(encoding='utf-8')
 # The axiom comparison still uses the proof from 2.6, now distinct from 5.1.
 em = expected[16+6-1]
 assert em.split(' := by', 1)[0] != expected[74].split(' := by', 1)[0], '5.1 repeats 2.6'
-em = em.replace('example ', 'theorem excludedMiddle ', 1).replace(' := by\n', ' := by\n  classical\n', 1)
+em = em.replace('example ', 'theorem excludedMiddle ', 1)
 assert em+'\n' in topics5, 'excludedMiddle'
 for i, lemma in [(1, 'peirce'), (5, 'doubleNeg'), (9, 'modusPonens'), (13, 'modusTollens'), (17, 'decidableExcludedMiddle')]:
     example = expected[74+i-1]

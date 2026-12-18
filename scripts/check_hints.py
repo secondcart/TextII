@@ -82,6 +82,12 @@ def main():
         assert {'world': 'Quantifiers', 'level': number} in doc['introducedIn'], path
         if name == 'TextII.PosNat':
             assert '↑n' in doc['content'] and 'n.val' in doc['content'], path
+    for key, number in [('implicationBool', 2), ('implicationTable', 18)]:
+        name = 'TextII.' + key
+        path = DATA / f'doc__definition__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        assert doc['name'] == name and f'`{name} p q`' in doc['content'], path
+        assert {'world': 'Inference', 'level': number} in doc['introducedIn'], path
     chunks = [HEADER]
     # Keep a useful intermediate result in context for the entire proof.
     saved = {
@@ -97,6 +103,9 @@ def main():
             src = file.read_text(encoding='utf-8')
             data = json.loads((DATA / f'level__{world}__{index}.json').read_text(encoding='utf-8'))
             assert data['module'] == f'Game.Levels.{world}.{file.stem}', file
+            if world == 'Inference':
+                assert not any(t['name'] == 'classical' for t in data['tactics']), file
+                assert any(t['name'] == 'by_cases' and not t['locked'] for t in data['tactics']), file
             assert data['title'] == re.search(r'^Title "(.*)"', src, re.M)[1], file
             assert data['introduction'].strip() and data['conclusion'].strip(), file
             if 'lemmas' in data:

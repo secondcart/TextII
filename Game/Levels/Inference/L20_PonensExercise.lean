@@ -2,19 +2,25 @@ import Game.Topics.Inference
 
 World "Inference"
 Level 20
-Title "前件肯定を一行で表す"
+Title "前向き推論で二つの含意をつなぐ"
 
 Introduction "
-真理値表では P と P → Q がともに真となる行は P と Q が真の場合だけです。第9・10問と同じ命題を、今回は証明項を直接渡して証明しましょう。
+`P` から `R` へ進む途中で、どの命題を示せばよいでしょうか。第10問の前向き推論と第11問の `have` を組み合わせ、途中の結論に名前を付けてみましょう。
 "
 
-/-- 前件肯定を一行で表す。 -/
-Statement (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  Hint "P から Q を得る規則と、その入力となる P がそろっています。一度の適用で Q を作れます。"
-  Hint (hidden := true) "入力例　`exact {hpq} {hp}`"
-  exact hpq hp
+/-- 前向き推論で二つの含意をつなぐ。 -/
+Statement (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by
+  Hint "矢印を外側から読み、二つの含意と出発点の証明を順に受け取ります。"
+  Hint (hidden := true) "入力例　`intro hpq hqr hp`"
+  intro hpq hqr hp
+  Hint (strict := true) "最初の含意に出発点の証明を渡すと、次の含意の前件が得られます。これに名前を付けましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hq : {Q} := {hpq} {hp}`"
+  have hq : Q := hpq hp
+  Hint "二つ目の含意に、今得た中間の結論を渡しましょう。"
+  Hint (hidden := true) "入力例　`exact {hqr} {hq}`"
+  exact hqr hq
 
 Conclusion "
 ### 紙の証明
-P が真であり、さらに P ならば Q であることが分かっています。含意の前提は満たされているので Q を得ます。この推論が前件肯定です。
+`P → Q` と `Q → R` が成り立つとし、`P` を仮定します。まず `P → Q` と `P` に前件肯定を使って `Q` を得ます。次に、`Q → R` とこの `Q` にもう一度前件肯定を使って `R` を得ます。前の推論の結論が、次の推論の前提になっています。
 "

@@ -630,7 +630,6 @@ example (a : TextII.PosNat → ℝ) (L : ℝ) :
 
 -- 5.1 排中律で示すパースの法則
 example (P Q : Prop) : ((P → Q) → P) → P := by
-  classical
   intro h
   by_cases hp : P
   exact hp
@@ -669,7 +668,6 @@ example (P Q : Prop) : (¬ P ∨ Q) → (P → Q) := by
 
 -- 5.5 二重否定の除去と導入
 example (P : Prop) : (¬ ¬ P) ↔ P := by
-  classical
   constructor
   intro h
   by_contra hp
@@ -677,7 +675,7 @@ example (P : Prop) : (¬ ¬ P) ↔ P := by
   intro hp hnp
   exact hnp hp
 
--- 5.6 De Morganの法則：連言の否定と古典論理
+-- 5.6 連言の否定：構成的な方向
 example (P Q : Prop) : (¬ P ∨ ¬ Q) → ¬ (P ∧ Q) := by
   intro h hpq
   rcases hpq with ⟨hp, hq⟩
@@ -746,8 +744,10 @@ example (P Q : Prop) (hpq : P → Q) (hnq : ¬ Q) : ¬ P := by
 -- 5.14 誤った推論：後件肯定の反例
 example : ¬ (∀ P Q : Prop, (P → Q) → Q → P) := by
   intro h
-  have hpq : False → True := fun _ => True.intro
-  exact h False True hpq True.intro
+  apply h False True
+  intro hf
+  exact True.intro
+  exact True.intro
 
 -- 5.15 具体的な証人を与える存在証明
 example : ∃ x : ℤ, x + 1 = 3 := by
@@ -757,7 +757,6 @@ example : ∃ x : ℤ, x + 1 = 3 := by
 -- 5.16 場合分けによる存在証明の論理構造
 example {α : Type*} (P : Prop) (R : α → Prop) (u v : α)
     (hu : P → R u) (hv : ¬ P → R v) : ∃ x : α, R x := by
-  classical
   by_cases hp : P
   exact ⟨u, hu hp⟩
   exact ⟨v, hv hp⟩
@@ -784,16 +783,21 @@ example (p q : Bool) : TextII.implicationTable p q = (!p || q) := by
 example (P Q : Prop) : (P → Q) ↔ (¬ P ∨ Q) := by
   exact TextII.impAsOr P Q
 
--- 5.20 前件肯定を一行で表す
-example (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
-  exact hpq hp
+-- 5.20 前向き推論で二つの含意をつなぐ
+example (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by
+  intro hpq hqr hp
+  have hq : Q := hpq hp
+  exact hqr hq
 
--- 5.21 前件否定の反例
+-- 5.21 誤った推論：前件否定の反例
 example : ¬ (∀ P Q : Prop, (P → Q) → ¬ P → ¬ Q) := by
   intro h
-  have hpq : False → True := fun _ => True.intro
-  have hnp : ¬ False := fun hf => hf
-  exact h False True hpq hnp True.intro
+  apply h False True
+  intro hf
+  exact True.intro
+  intro hf
+  exact hf
+  exact True.intro
 
 -- 6.1 列挙した集合への所属
 example : (1 : ℤ) ∈ ({1, 2, 3} : Set ℤ) := by
