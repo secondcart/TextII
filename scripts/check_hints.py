@@ -64,12 +64,24 @@ def main():
         ('impAsOr', 'Implications', 4), ('negImp', 'Quantifiers', 25),
         ('contraIff', 'Implications', 11), ('evenOfFour', 'Implications', 11),
         ('evenOfSquare', 'Implications', 16),
+        ('notBForall', 'Quantifiers', 16), ('notBExists', 'Quantifiers', 16),
+        ('notAll', 'Quantifiers', 21), ('notExists', 'Quantifiers', 22),
     ]:
         name = 'TextII.' + lemma
         path = DATA / f'doc__theorem__{name}.json'
         doc = json.loads(path.read_text(encoding='utf-8'))
         assert doc['name'] == name and f'`{name} ' in doc['content'], path
         assert {'world': world, 'level': number} in doc['introducedIn'], path
+    for kind, name, number in [
+        ('definition', 'Set.univ', 19), ('definition', 'TextII.PosNat', 22),
+        ('theorem', 'Set.forall_mem_univ', 19), ('theorem', 'Set.exists_mem_univ', 19),
+    ]:
+        path = DATA / f'doc__{kind}__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        assert doc['name'] == name and doc['content'].strip(), path
+        assert {'world': 'Quantifiers', 'level': number} in doc['introducedIn'], path
+        if name == 'TextII.PosNat':
+            assert '↑n' in doc['content'] and 'n.val' in doc['content'], path
     chunks = [HEADER]
     # Keep a useful intermediate result in context for the entire proof.
     saved = {

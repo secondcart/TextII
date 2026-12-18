@@ -161,7 +161,8 @@ for number, name in enumerate(worlds, 1):
         recap_md = recap.replace('\\\\', '\\').replace(r'\"', '"')
         if ((name == 'Propositions' and i in (3, 14, 15, 16))
                 or (name == 'Connectives' and 12 <= i <= 16)
-                or (name == 'Implications' and i in (2, 3, 14, 15, 16, 17))):
+                or (name == 'Implications' and i in (2, 3, 14, 15, 16, 17))
+                or (name == 'Quantifiers' and i in (9, 18, 25))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -202,6 +203,18 @@ for number, name in enumerate(worlds, 1):
             for line in (intro, *prompts):
                 prose = re.sub(r'第2[回問]|\^\s*2\b', '', line)
                 assert not re.search(r'[2２]|1\s*(?:\+|＋|と)\s*1', prose), (file, 'counterexample', line)
+        if name == 'Quantifiers':
+            clues = {8: r'\+\s*1|1\s*を足', 9: r'y\s*>\s*y|候補自身|自分自身を代入',
+                     17: r'[-−]\s*x|符号を反転|加法逆元'}
+            if i in clues:
+                assert not re.search(clues[i], '\n'.join([intro, *prompts])), (file, 'witness')
+            if i in (12, 13, 19, 20):
+                assert '排中律' in recap and not re.search('第[一二]式', intro), file
+            if i in (19, 20):
+                assert {'Set.univ'} <= active['Definition'], file
+                assert {'Set.forall_mem_univ', 'Set.exists_mem_univ'} <= active['Theorem'], file
+            if i in (22, 23):
+                assert '↑n' in intro and 'n.val' in intro, (file, 'coercion display')
         papers += int('### 紙の証明' in src)
         changes += int(any(s.startswith('  change ') for s in body))
         steps = ['  classical'] if prepared else []
@@ -277,6 +290,9 @@ for i, lemma in [(3,'impAsOr'),(4,'negImp'),(5,'contraIff'),(7,'evenOfFour'),(13
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics3, lemma
 topics4 = (root/'Game/Topics/Quantifiers.lean').read_text(encoding='utf-8')
 for i, lemma in [(12,'notBForall'),(13,'notBExists'),(19,'notAll'),(20,'notExists')]:
+    doc = re.search(r'/-- ([^/]+?) -/\nTheoremDoc TextII\.' + lemma + r' as ', topics4)
+    assert doc and f'`TextII.{lemma} ' in doc[1] and ' ↔ ' in doc[1], (lemma, 'inventory signature')
+    assert any(op in doc[1] for op in ('rw [', 'simp only [', '.mp ')), (lemma, 'inventory usage')
     example = expected[49+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics4, lemma
 topics5 = (root/'Game/Topics/Inference.lean').read_text(encoding='utf-8')

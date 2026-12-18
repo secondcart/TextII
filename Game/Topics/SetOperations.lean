@@ -115,8 +115,6 @@ theorem symDiffEmptyIff {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = 
 
 end TextII
 
-/-- 型 α のすべての元を含む集合。 -/
-DefinitionDoc Set.univ as "全体集合（Set.univ）"
 /-- 差集合の和として定義した対称差。 -/
 DefinitionDoc TextII.symDiffLocal as "対称差（symDiffLocal）"
 /-- 相対補集合のDe Morgan：和集合の否定。 -/

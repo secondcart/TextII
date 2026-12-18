@@ -495,7 +495,7 @@ example : ∀ x : ℝ, ∃ y : ℝ, y > x := by
 example : ¬ (∃ y : ℝ, ∀ x : ℝ, y > x) := by
   intro h
   rcases h with ⟨y, hy⟩
-  have hbad : y > y + 1 := hy (y + 1)
+  have hbad : y > y := hy y
   linarith
 
 -- 4.10 全称量化どうしの交換
@@ -572,37 +572,28 @@ example : ¬ (∃ x : ℝ, ∀ y : ℝ, x + y ≠ 0) := by
 
 -- 4.19 型全体での全称量化の否定
 example {α : Type*} (P : α → Prop) : (¬ (∀ x : α, P x)) ↔ (∃ x : α, ¬ P x) := by
-  constructor
-  intro h
-  by_contra hnone
-  apply h
-  intro x
-  by_contra hx
-  exact hnone ⟨x, hx⟩
-  intro h hall
-  rcases h with ⟨x, hx⟩
-  exact hx (hall x)
+  have h := TextII.notBForall Set.univ P
+  rw [Set.forall_mem_univ] at h
+  rw [Set.exists_mem_univ] at h
+  exact h
 
 -- 4.20 型全体での存在量化の否定
 example {α : Type*} (P : α → Prop) : (¬ (∃ x : α, P x)) ↔ (∀ x : α, ¬ P x) := by
-  constructor
-  intro h x hx
-  exact h ⟨x, hx⟩
-  intro h hex
-  rcases hex with ⟨x, hx⟩
-  exact h x hx
+  rw [← Set.exists_mem_univ]
+  rw [← Set.forall_mem_univ]
+  exact TextII.notBExists Set.univ P
 
 -- 4.21 実数の平方の命題を否定する
 example : (¬ (∀ x : ℝ, 0 ≤ x ^ 2)) ↔ (∃ x : ℝ, x ^ 2 < 0) := by
   rw [TextII.notAll]
   simp only [not_le]
 
--- 4.22 自然数の最大元の否定
+-- 4.22 正の自然数に最大元があるという主張の否定
 example : (¬ (∃ n : TextII.PosNat, ∀ m : TextII.PosNat, m.val ≤ n.val)) ↔ (∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val) := by
   rw [TextII.notExists]
   simp only [TextII.notAll, not_le]
 
--- 4.23 発展：自然数には最大元がない
+-- 4.23 発展：正の自然数には最大元がない
 example : ∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val := by
   intro n
   have hm : 0 < n.val + 1 := Nat.zero_lt_succ n.val

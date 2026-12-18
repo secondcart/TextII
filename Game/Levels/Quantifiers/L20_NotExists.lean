@@ -5,33 +5,24 @@ Level 20
 Title "型全体での存在量化の否定"
 
 Introduction "
-第13問から所属条件を除いた形です。後で多重量化の否定に使います。
-
-左側から右側を導くときと、右側から左側を導くときで、使える仮定はどう変わるでしょうか。
+今度はゴールを書き換え、第13問の定理を使える形にします。`rw [← 補題]` で、型全体を動く変数に「全体集合に属する」という条件を付けてみましょう。
 "
 
 /-- 型全体での存在量化の否定。 -/
 Statement {α : Type*} (P : α → Prop) : (¬ (∃ x : α, P x)) ↔ (∀ x : α, ¬ P x) := by
-  Hint "P を満たす元がないことと、どの元も P を満たさないことの両方向を示します。"
-  Hint (hidden := true) "入力例　`constructor`"
-  constructor
-  Hint "まず該当する元がないとします。一つの元を選び、それが P を満たすと仮定しましょう。"
-  Hint (hidden := true) "入力例　`intro h x hx`"
-  intro h x hx
-  Hint "その元自体を証人にすれば存在が示され、最初の仮定に反します。"
-  Hint (hidden := true) "入力例　`exact {h} ⟨{x}, {hx}⟩`"
-  exact h ⟨x, hx⟩
-  Hint "逆に、すべての元で P が偽だとし、P を満たす元があると仮定します。"
-  Hint (hidden := true) "入力例　`intro h hex`"
-  intro h hex
-  Hint "存在の仮定から、証人と P が成り立つという証明を取り出します。"
-  Hint (hidden := true) "入力例　`rcases {hex} with ⟨x, hx⟩`"
-  rcases hex with ⟨x, hx⟩
-  Hint "全称命題が与えるのは、まさにこの証人での P の否定です。両者を組み合わせます。"
-  Hint (hidden := true) "入力例　`exact {h} {x} {hx}`"
-  exact h x hx
+  Hint "左辺の否定の中にある存在命題に注目します。証人の範囲を全体集合と明記する向きに書き換えましょう。"
+  Hint (hidden := true) "入力例　`rw [← Set.exists_mem_univ]`"
+  rw [← Set.exists_mem_univ]
+  Hint "右辺でも同じ範囲を指定します。今度は全称量化についての補題を逆向きに使います。"
+  Hint (hidden := true) "入力例　`rw [← Set.forall_mem_univ]`"
+  rw [← Set.forall_mem_univ]
+  Hint "両辺の集合がそろいました。集合内の存在の否定を扱った第13問の定理を、この全体集合に適用しましょう。"
+  Hint (hidden := true) "入力例　`exact TextII.notBExists Set.univ {P}`"
+  exact TextII.notBExists Set.univ P
 
 Conclusion "
 ### 紙の証明
-条件を満たす対象が存在しなければ、どの対象についてもその条件は偽です。逆に、すべての対象について条件が偽なら、条件を満たす証人が存在するという仮定から矛盾が得られます。
+`P` を満たす元が型全体に存在しないことは、全体集合にそのような元が存在しないことと同じです。第13問により、これは全体集合のすべての元で `¬ P x` が成り立つことと同値です。すべての元が全体集合に属するので、`∀ x, ¬ P x` と読めます。
+
+第13問と同じく、存在の否定を扱うこの同値にはどちらの向きにも排中律は要りません。
 "

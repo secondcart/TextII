@@ -32,8 +32,6 @@ Statement {α : Type*} (A : Set α) : (Set.univ : Set α) \ A = Aᶜ := by
   Hint (hidden := true) "入力例　`exact ⟨True.intro, {h}⟩`"
   exact ⟨True.intro, h⟩
 
-NewDefinition Set.univ
-
 Conclusion "
 ### 証明を振り返る
 型全体のどの元も全体集合に入ります。全体集合から A を引いたときに残る条件は、ただ一つ、A に属さないことです。

@@ -13,3 +13,12 @@ TheoremDoc not_le as "広義不等式の否定（not_le）"
 TheoremDoc Nat.zero_lt_succ as "後者の正性（Nat.zero_lt_succ）"
 /-- ∃! x, P x は P を満たす元が存在し、その元以外に解がないという命題です。 -/
 DefinitionDoc ExistsUnique as "一意存在（ExistsUnique）"
+
+/-- `Set.univ : Set α` は型 `α` のすべての元を含む全体集合です。どの `x : α` も `x ∈ Set.univ` を満たします。 -/
+DefinitionDoc Set.univ as "全体集合（Set.univ）"
+/-- `(∀ x ∈ Set.univ, P x) ↔ ∀ x, P x`
+`rw [Set.forall_mem_univ]` で全称量化の範囲を型全体に書き換えます。 -/
+TheoremDoc Set.forall_mem_univ as "全体集合での全称量化（Set.forall_mem_univ）"
+/-- `(∃ x ∈ Set.univ, P x) ↔ ∃ x, P x`
+`rw [Set.exists_mem_univ]` で存在量化の範囲を型全体に書き換えます。 -/
+TheoremDoc Set.exists_mem_univ as "全体集合での存在量化（Set.exists_mem_univ）"

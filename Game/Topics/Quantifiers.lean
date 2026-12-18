@@ -2,7 +2,7 @@ import Game.Doc.Quantifiers
 
 namespace TextII
 
-/-- 自然数（正の自然数）。値と正性の証明を持つ部分型です。 -/
+/-- 正の自然数。自然数の値と、それが正である証明を持つ部分型です。 -/
 abbrev PosNat := {n : ℕ // 0 < n}
 
 /-- 全称量化の否定：反例が存在する。 -/
@@ -27,37 +27,41 @@ theorem notBExists {α : Type*} (A : Set α) (P : α → Prop) : (¬ (∃ x ∈ 
   rcases hex with ⟨x, hx, hp⟩
   exact h x hx hp
 
-/-- 型全体での全称量化の否定。 -/
+/-- 全体集合についての全称量化の否定を、型全体に読み替えます。 -/
 theorem notAll {α : Type*} (P : α → Prop) : (¬ (∀ x : α, P x)) ↔ (∃ x : α, ¬ P x) := by
-  constructor
-  intro h
-  by_contra hnone
-  apply h
-  intro x
-  by_contra hx
-  exact hnone ⟨x, hx⟩
-  intro h hall
-  rcases h with ⟨x, hx⟩
-  exact hx (hall x)
+  have h := TextII.notBForall Set.univ P
+  rw [Set.forall_mem_univ] at h
+  rw [Set.exists_mem_univ] at h
+  exact h
 
-/-- 型全体での存在量化の否定。 -/
+/-- 型全体での存在量化の否定を、全体集合の場合に帰着させます。 -/
 theorem notExists {α : Type*} (P : α → Prop) : (¬ (∃ x : α, P x)) ↔ (∀ x : α, ¬ P x) := by
-  constructor
-  intro h x hx
-  exact h ⟨x, hx⟩
-  intro h hex
-  rcases hex with ⟨x, hx⟩
-  exact h x hx
+  rw [← Set.exists_mem_univ]
+  rw [← Set.forall_mem_univ]
+  exact TextII.notBExists Set.univ P
 
 end TextII
 
-/-- 正の自然数だけを集めた部分型です。 -/
+/-- `TextII.PosNat` は正の自然数の型です。`n : TextII.PosNat` は自然数の値と、正である証明の組です。
+値を取り出す `n.val` は、画面では `↑n` と表示されます。例えば `↑m ≤ ↑n` は `m.val ≤ n.val` と入力できます。 -/
 DefinitionDoc TextII.PosNat as "正の自然数（TextII.PosNat）"
-/-- 全称量化の否定：反例が存在する。 -/
-TheoremDoc TextII.notBForall as "全称量化の否定：反例が存在する（TextII.notBForall）"
-/-- 存在量化の否定：どの元も満たさない。 -/
-TheoremDoc TextII.notBExists as "存在量化の否定：どの元も満たさない（TextII.notBExists）"
-/-- 型全体での全称量化の否定。 -/
-TheoremDoc TextII.notAll as "型全体での全称量化の否定（TextII.notAll）"
-/-- 型全体での存在量化の否定。 -/
-TheoremDoc TextII.notExists as "型全体での存在量化の否定（TextII.notExists）"
+
+/-- `TextII.notBForall A P : ¬ (∀ x ∈ A, P x) ↔ ∃ x ∈ A, ¬ P x`
+「すべての元が満たす」の否定は、集合 `A` の中に反例があることです。
+`rw [TextII.notBForall]` で、全称の否定を反例の存在に書き換えます。 -/
+TheoremDoc TextII.notBForall as "集合内の全称の否定（TextII.notBForall）"
+
+/-- `TextII.notBExists A P : ¬ (∃ x ∈ A, P x) ↔ ∀ x ∈ A, ¬ P x`
+条件を満たす元が集合 `A` に存在しないとき、`A` のどの元でも条件が成り立ちません。
+`simp only [TextII.notBExists]` で、量化記号の内側にある存在の否定も書き換えられます。 -/
+TheoremDoc TextII.notBExists as "集合内の存在の否定（TextII.notBExists）"
+
+/-- `TextII.notAll P : ¬ (∀ x, P x) ↔ ∃ x, ¬ P x`
+`rw [TextII.notAll]` で、型全体についての全称の否定を反例の存在に書き換えます。
+`h : ¬ (∀ x, P x)` があれば `(TextII.notAll P).mp h` で `∃ x, ¬ P x` を得ます。 -/
+TheoremDoc TextII.notAll as "型全体の全称の否定（TextII.notAll）"
+
+/-- `TextII.notExists P : ¬ (∃ x, P x) ↔ ∀ x, ¬ P x`
+`rw [TextII.notExists]` で、存在の否定を「どの元でも条件が成り立たない」に書き換えます。
+`h : ¬ (∃ x, P x)` があれば `(TextII.notExists P).mp h a` で特定の元 `a` について `¬ P a` を得ます。 -/
+TheoremDoc TextII.notExists as "型全体の存在の否定（TextII.notExists）"
