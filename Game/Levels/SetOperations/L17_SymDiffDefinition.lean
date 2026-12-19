@@ -16,6 +16,8 @@ Statement {α : Type*} (A B : Set α) (x : α) : x ∈ TextII.symDiffLocal A B �
 
 NewDefinition TextII.symDiffLocal
 
+NewTheorem TextII.unionDistribInter
+
 Conclusion "
 ### 証明を振り返る
 対称差には A だけの元と B だけの元が入り、両方に共通する元は入りません。通常の和集合から共通部分を取り除いたものと考えることもできます。

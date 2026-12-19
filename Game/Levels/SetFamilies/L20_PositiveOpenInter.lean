@@ -22,15 +22,12 @@ Statement : (⋂ n, TextII.positiveOpen n) = (∅ : Set ℝ) := by
   Hint "仮にすべての区間に属する実数があったとします。"
   Hint (hidden := true) "入力例　`intro hall`"
   intro hall
-  Hint (strict := true) "その実数が正だと知るために、一つだけ区間が必要です。0 より大きい添字を取ります。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases TextII.existsPositiveIndexGt 0 with ⟨k, hk⟩`"
-  rcases TextII.existsPositiveIndexGt 0 with ⟨k, hk⟩
-  Hint (strict := true) "すべての区間に入るという仮定を、選んだ添字に使います。"
-  Hint (hidden := true) (strict := true) "入力例　`have h1 := {hall} {k}`"
-  have h1 := hall k
-  Hint "左端が 0 なので、所属条件の前半からこの実数が正だと分かります。"
-  Hint (hidden := true) "入力例　`change 0 < {x} ∧ {x} < TextII.radius {k} at {h1}`"
-  change 0 < x ∧ x < TextII.radius k at h1
+  Hint (strict := true) "全区間への所属を使い、まず添字 1 の区間への所属を記録しましょう。正の添字は自然数の値と正性の証明の組です。"
+  Hint (hidden := true) (strict := true) "入力例　`have h1 := {hall} ⟨1, Nat.zero_lt_succ 0⟩`"
+  have h1 := hall ⟨1, Nat.zero_lt_succ 0⟩
+  Hint "その区間への所属を開区間の不等式に書き換えれば、前半からこの実数が正だと分かります。"
+  Hint (hidden := true) "入力例　`rw [TextII.positiveOpen, Set.mem_Ioo] at {h1}`"
+  rw [TextII.positiveOpen, Set.mem_Ioo] at h1
   Hint (strict := true) "正の実数だと分かったので、今度はそれより小さな半径をもつ添字を選べます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.existsRadiusLt {x} {h1}.1 with ⟨n, hn⟩`"
   rcases TextII.existsRadiusLt x h1.1 with ⟨n, hn⟩
@@ -55,5 +52,8 @@ NewTheorem TextII.centeredOpenInter
 
 Conclusion "
 ### 紙の証明
-すべての区間に入る x があれば、まず x > 0 です。そこで 1/n < x となる正の自然数 n を選べます。ところがその区間への所属から x < 1/n となり矛盾します。
+すべての区間に入る x があれば、添字 1 の区間への所属から x > 0 です。そこで 1/n < x となる正の自然数 n を選べます。ところがその区間への所属から x < 1/n となり矛盾します。最初から存在を仮定し、その仮定から直接矛盾を導くので、排中律は不要です。
+
+### 紙で考える課題
+正の自然数 n について、開区間 (0, 1/n) の共通部分と半開区間 (0, 1/n] の共通部分を比べましょう。右端を含めても共通部分が空になるのはなぜですか。
 "

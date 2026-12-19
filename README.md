@@ -68,7 +68,9 @@
 
 [第6回の改訂](REVIEW_CHANGES.md#第6回の改訂) では、列挙した集合の所属を等号の選言に直し、非所属はすべての候補を排除して示します。第16問で `TextII.Obj.single x` と `x.single` の関係を説明し、ゲームのゴールでは前置の形にそろえています。[解説](docs/world06.md) に紙の課題3件と解答例、[補助教材](Test/World06Supplement.lean) に因数分解の証明や型エラーの確認を収めました。
 
-[第7回の改訂](REVIEW_CHANGES.md#第7回の改訂) では、所属条件を論理式に直して集合の等式を示します。第19問は二度に分けて集合を除く等式、第20問は二つの De Morgan の法則を組み合わせる等式です。[解説](docs/world07.md) に紙の課題3件と解答例、[補助教材](Test/World07Calc.lean) に別解と公理の確認を収めました。全996問の模範解答は計4,236手です。
+[第7回の改訂](REVIEW_CHANGES.md#第7回の改訂) では、所属条件を論理式に直して集合の等式を示します。第19問は二度に分けて集合を除く等式、第20問は二つの De Morgan の法則を組み合わせる等式です。[解説](docs/world07.md) に紙の課題3件と解答例、[補助教材](Test/World07Calc.lean) に別解と公理の確認を収めました。
+
+[第8回の改訂](REVIEW_CHANGES.md#第8回の改訂) では、正の添字の値を実数に移す二段階の型変換と、集合族を作る `fun` の読み方を説明します。第20・22・24問は既習のタクティクで証明する形に整理しました。第7回の括弧表示と定理解禁も調整しています。[解説](docs/world08.md) に紙の課題3件と解答例、[補助教材](Test/World08Supplement.lean) に表示の回帰テスト、具体例と公理の確認を収めました。全996問の模範解答は計4,239手です。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 

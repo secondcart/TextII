@@ -129,6 +129,35 @@ def main():
             assert signature in doc['content'] and len(doc['content']) > len(signature), path
             operation_items.append(name)
     assert len(operation_items) == 50
+    family_items = []
+    topic = (ROOT / 'Game/Topics/SetFamilies.lean').read_text(encoding='utf-8')
+    for description, kind, name in re.findall(
+        r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic
+    ):
+        path = DATA / f'doc__{kind.lower()}__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        signature = re.search(r'`[^`]+`', description)[0]
+        assert doc['name'] == name and doc['introducedIn'], path
+        assert signature in doc['content'] and len(doc['content']) > len(signature), path
+        if name == 'TextII.PositiveIndex':
+            assert '↑↑n' in doc['content'] and '(n.val : ℝ)' in doc['content'], path
+        family_items.append(name)
+    assert len(family_items) == 33
+    for name, number in [('relativeDeMorganUnion', 13), ('relativeDeMorganInter', 14),
+                         ('interDistribUnion', 16), ('unionDistribInter', 17), ('symDiffEmptyIff', 19)]:
+        path = DATA / f'doc__theorem__TextII.{name}.json'
+        assert json.loads(path.read_text(encoding='utf-8'))['introducedIn'] == [
+            {'world': 'SetOperations', 'level': number}
+        ], path
+    for world, number, tokens in [
+        ('SetOperations', 12, (r'`U \ A ∩ (U \ B)`', '同じ優先順位で左から結合')),
+        ('SetOperations', 20, (r'`U \ A ∪ U \ B ∩ (U \ C)`',)),
+        ('SetFamilies', 15, ('↑↑n', '(n.val : ℝ)', '第4回')),
+        ('SetFamilies', 16, ('↑↑n', '(n.val : ℝ)')),
+        ('SetFamilies', 23, (r'`fun i => U \ A i`', '束縛変数')),
+    ]:
+        path = DATA / f'level__{world}__{number}.json'
+        assert all(token in json.loads(path.read_text(encoding='utf-8'))['introduction'] for token in tokens), path
     renamed = 0
     chunks = [HEADER]
     # Keep a useful intermediate result in context for the entire proof.
@@ -199,6 +228,7 @@ def main():
     print(f'PASS: {flexible} extra-fact probes, {detours} renamed detours, {with_saved} saved results.')
     print(f'PASS: {len(set_items)} revised world 6 inventory entries and {renamed} proofs with renamed locals.')
     print(f'PASS: {len(operation_items)} revised world 7 and shared inventory descriptions.')
+    print(f'PASS: {len(family_items)} world 8 inventory descriptions, 5 world 7 unlocks, 5 exported introductions.')
 
 
 if __name__ == '__main__':

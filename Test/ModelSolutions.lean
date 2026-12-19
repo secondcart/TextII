@@ -1360,9 +1360,8 @@ example : (⋂ n, TextII.positiveOpen n) = (∅ : Set ℝ) := by
   rw [Set.mem_iInter]
   constructor
   intro hall
-  rcases TextII.existsPositiveIndexGt 0 with ⟨k, hk⟩
-  have h1 := hall k
-  change 0 < x ∧ x < TextII.radius k at h1
+  have h1 := hall ⟨1, Nat.zero_lt_succ 0⟩
+  rw [TextII.positiveOpen, Set.mem_Ioo] at h1
   rcases TextII.existsRadiusLt x h1.1 with ⟨n, hn⟩
   have hx := hall n
   change 0 < x ∧ x < TextII.radius n at hx
@@ -1388,9 +1387,10 @@ example {α ι : Type*} (A : ι → Set α) : (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ 
   ext x
   rw [Set.mem_compl_iff]
   rw [Set.mem_iInter, Set.mem_iUnion]
-  exact TextII.notAll (fun i => x ∈ A i)
+  rw [TextII.notAll]
+  rfl
 
--- 8.23 全体集合 U に関するDe Morgan：第一式
+-- 8.23 全体集合 U に関する De Morgan：和集合を除く場合
 example {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relUnion U A = TextII.relInter U (fun i => U \ A i) := by
   ext x
   constructor
@@ -1408,16 +1408,19 @@ example {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relUnion U
   rcases hex with ⟨_, i, hi⟩
   exact (hall i).2 hi
 
--- 8.24 全体集合 U に関するDe Morgan：第二式
+-- 8.24 全体集合 U に関する De Morgan：共通部分を除く場合
 example {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relInter U A = TextII.relUnion U (fun i => U \ A i) := by
   ext x
   constructor
   intro h
   rcases h with ⟨hu, hn⟩
   refine ⟨hu, ?_⟩
-  have hbad : ¬ (∀ i, x ∈ A i) := fun hall => hn ⟨hu, hall⟩
-  rcases (TextII.notAll (fun i => x ∈ A i)).mp hbad with ⟨i, hi⟩
-  exact ⟨i, hu, hi⟩
+  by_contra hne
+  apply hn
+  refine ⟨hu, ?_⟩
+  intro i
+  by_contra hi
+  exact hne ⟨i, hu, hi⟩
   intro h
   rcases h with ⟨hu, i, _, hi⟩
   refine ⟨hu, ?_⟩

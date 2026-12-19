@@ -165,7 +165,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'Quantifiers' and i in (9, 18, 25))
                 or (name == 'Inference' and i in (14, 16, 21))
                 or (name == 'Sets' and i in (12, 19, 24))
-                or (name == 'SetOperations' and i in (11, 13, 18))):
+                or (name == 'SetOperations' and i in (11, 13, 18))
+                or (name == 'SetFamilies' and i in (11, 20, 26))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -419,11 +420,35 @@ for src in (topics7, (root/'Game/Doc/Support.lean').read_text(encoding='utf-8'))
     for item in names:
         doc = re.search(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Theorem|Definition)Doc '+re.escape(item)+r' as ', src)
         assert doc and re.search(r'`[^\n`]+(?:=|↔|≤|<|∈|≠|Finite)[^\n`]*`', doc[1]) and len(doc[1].strip()) > 50, (item, 'world 7 / support inventory')
+# Release the proved World 7 lemmas at the next level, not in a final batch.
+for number, name in [(13,'relativeDeMorganUnion'),(14,'relativeDeMorganInter'),(16,'interDistribUnion'),(17,'unionDistribInter'),(19,'symDiffEmptyIff')]:
+    holders = [i for i, src in enumerate(texts7, 1) if re.search(r'^NewTheorem .*\bTextII\.'+name+r'\b', src, re.M)]
+    assert holders == [number], (name, holders)
+assert r'`U \\ A ∩ (U \\ B)`' in texts7[11] and '同じ優先順位で左から結合' in texts7[11]
 topics8 = (root/'Game/Topics/SetFamilies.lean').read_text(encoding='utf-8')
+levels8 = sorted((root/'Game/Levels/SetFamilies').glob('L*.lean'))
+texts8 = [p.read_text(encoding='utf-8') for p in levels8]
+assert '↑↑n' in texts8[14] and '↑↑n' in texts8[15] and '↑↑n' in topics8
+assert r'`fun i => U \\ A i`' in texts8[22] and '束縛変数' in texts8[22]
+for i in (20, 22, 24):
+    proof = expected[139+i-1].split(' := by\n',1)[1]
+    assert not re.search(r'\bfun\b', proof), (i, 'world 8 proof uses tactics')
+assert 'have h1 := hall ⟨1, Nat.zero_lt_succ 0⟩' in expected[139+20-1]
+assert 'rw [TextII.notAll]\n  rfl' in expected[139+22-1]
+assert 'by_contra hne' in expected[139+24-1] and 'by_contra hi' in expected[139+24-1]
+assert all('第4ワールド' not in src and '第一式' not in src and '第二式' not in src for src in [topics8,*texts8])
+for item in re.findall(r'^(?:Theorem|Definition)Doc (\S+) as ', topics8, re.M):
+    doc = re.search(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Theorem|Definition)Doc '+re.escape(item)+r' as ', topics8)
+    assert doc and re.search(r'`[^\n`]+(?:=|↔|≤|<|∈|≠|False)[^\n`]*`', doc[1]) and len(doc[1].strip()) > 50, (item, 'world 8 inventory')
+
 for i, lemma in [(15,'existsPositiveIndexGt'),(16,'indexCastPos'),(17,'radiusPos'),(18,'existsRadiusLt'),(19,'centeredOpenInter'),(20,'positiveOpenInter'),(21,'complIUnion'),(22,'complIInter'),(23,'relativeComplUnion'),(24,'relativeComplInter')]:
     example = expected[139+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics8, lemma
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/SetFamilies').glob('L*.lean'))
+supplement8 = (root/'Test/World08Supplement.lean').read_text(encoding='utf-8')
+assert 'hn : 1 / r < ↑↑n' in supplement8 and 'hnpos : 0 < ↑↑n' in supplement8
+assert supplement8.count('#guard_msgs') >= 7 and 'Set.Ioc' in supplement8
+
 topics9 = (root/'Game/Topics/PowersetsProducts.lean').read_text(encoding='utf-8')
 for i, lemma in [(10,'powersetCard'), (12,'pairEqIff')]:
     example = expected[166+i-1]

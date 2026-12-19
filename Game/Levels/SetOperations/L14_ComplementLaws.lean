@@ -26,6 +26,8 @@ Statement {α : Type*} (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ ∧ (A ∩ 
   Hint (hidden := true) "入力例　`exact TextII.deMorganAnd ({x} ∈ {A}) ({x} ∈ {B})`"
   exact TextII.deMorganAnd (x ∈ A) (x ∈ B)
 
+NewTheorem TextII.relativeDeMorganInter
+
 Conclusion "
 ### 証明を振り返る
 集合版の法則は、外延性と論理版の法則から導けます。和集合の補集合の等式には排中律が不要です。共通部分の補集合の等式では、連言の否定から選言を導く向きで利用した論理版の定理を通じて古典論理を使います。

@@ -41,7 +41,7 @@ Statement {α : Type*} (A B C : Set α) : (A \ B) \ C = A \ (B ∪ C) := by
   Hint (hidden := true) "入力例　`exact ⟨⟨{ha}, {hnb}⟩, {hnc}⟩`"
   exact ⟨⟨ha, hnb⟩, hnc⟩
 
-NewTheorem TextII.symDiffEmptyIff TextII.interDistribUnion TextII.unionDistribInter TextII.relativeDeMorganInter
+NewTheorem TextII.symDiffEmptyIff
 
 Conclusion "
 ### 紙の証明

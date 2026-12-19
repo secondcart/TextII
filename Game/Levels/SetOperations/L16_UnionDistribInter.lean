@@ -53,6 +53,8 @@ Statement {α : Type*} (A B C : Set α) : A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪
   Hint (hidden := true) "入力例　`exact Or.inr ⟨{hb}, {hc}⟩`"
   exact Or.inr ⟨hb, hc⟩
 
+NewTheorem TextII.interDistribUnion
+
 Conclusion "
 ### 紙の証明
 x が A に入れば二つの和集合の両方に入り、B と C に入る場合も両方に入ります。逆に A ∪ B と A ∪ C の両方に属するなら、まず前者の所属を A に入る場合と B に入る場合に分けます。A の枝では結論が従います。B の枝では後者の所属を分け、A の枝なら結論が従い、C の枝なら B と C の両方に属します。ここでは既に証明された選言を分けるだけなので、どちらの向きも排中律は不要です。

@@ -39,5 +39,5 @@ NewTheorem div_lt_iff₀ mul_comm TextII.radiusPos
 
 Conclusion "
 ### 紙の証明
-r > 0 とします。アルキメデス性から 1/r より大きな正の整数 n を取れます。両辺に r を掛けて 1 < nr、さらに n で割って 1/n < r を得ます。
+r > 0 とします。Archimedes 性から 1/r より大きな正の自然数 n を取れます。両辺に r を掛けて 1 < nr、さらに n で割って 1/n < r を得ます。
 "

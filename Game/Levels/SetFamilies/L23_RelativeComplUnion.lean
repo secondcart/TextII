@@ -2,13 +2,15 @@ import Game.Topics.SetFamilies
 
 World "SetFamilies"
 Level 23
-Title "全体集合 U に関するDe Morgan：第一式"
+Title "全体集合 U に関する De Morgan：和集合を除く場合"
 
 Introduction "
-任意の全体集合 U を明示します。両辺に U への所属を残します。`relUnion` と `relInter` が U への所属を要求するので、各 A i ⊆ U を追加仮定にする必要はありません。
+任意の全体集合 U を明示し、両辺に U への所属を残します。`TextII.relUnion` と `TextII.relInter` が U への所属を要求するので、各 A i ⊆ U という追加仮定は不要です。
+
+ここで関数を作る構文 `fun i => U \\ A i` を導入します。これは添字 i を受け取って集合 `U \\ A i` を返す関数、つまり各集合を U 内の補集合に取り替えた新しい集合族です。i は束縛変数です。例えば `fun t : ℝ => ({t} : Set ℝ)` は t に一点集合を対応させる関数です。今回はゴールの式を読むための構文で、証明はこれまでのタクティクで進めます。
 "
 
-/-- 全体集合 U に関するDe Morgan：第一式。 -/
+/-- 全体集合 U に関する De Morgan：和集合を除く場合。 -/
 Statement {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relUnion U A = TextII.relInter U (fun i => U \ A i) := by
   Hint "相対的な和集合と共通部分では、U に属する条件がどこに残るかを元ごとに調べます。"
   Hint (hidden := true) "入力例　`ext x`"
@@ -60,5 +62,5 @@ NewTheorem TextII.complIInter
 
 Conclusion "
 ### 証明を振り返る
-U 内で和集合から外れるには、どの添字でも元がその集合に入らないことが必要十分です。U への所属を外側に残すので、添字が空でも両辺は U になります。
+U 内で和集合から外れるには、どの添字でも元がその集合に入らないことが必要十分です。U への所属を外側に残すので、添字が空でも両辺は U になります。第21問と同じく、排中律は不要です。
 "

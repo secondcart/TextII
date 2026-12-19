@@ -2,13 +2,13 @@ import Game.Topics.SetFamilies
 
 World "SetFamilies"
 Level 24
-Title "全体集合 U に関するDe Morgan：第二式"
+Title "全体集合 U に関する De Morgan：共通部分を除く場合"
 
 Introduction "
-第一式と同様に全体集合 U を保持します。順方向では「すべての A i に属するわけではない」ことから反例の添字を得ます。
+前問と同様に全体集合 U を保持します。順方向では、反例となる添字がないと仮定して矛盾を導きます。第22問と同じく古典論理に依存しますが、今回は `notAll` に頼らず、既習の `by_contra` で証明します。
 "
 
-/-- 全体集合 U に関するDe Morgan：第二式。 -/
+/-- 全体集合 U に関する De Morgan：共通部分を除く場合。 -/
 Statement {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relInter U A = TextII.relUnion U (fun i => U \ A i) := by
   Hint "U に属するという条件を保ちながら、左右の所属条件を比較します。"
   Hint (hidden := true) "入力例　`ext x`"
@@ -25,15 +25,24 @@ Statement {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relInter
   Hint "相対的な和集合が要求する U への所属を先に満たします。"
   Hint (hidden := true) "入力例　`refine ⟨{hu}, ?_⟩`"
   refine ⟨hu, ?_⟩
-  Hint (strict := true) "もし全添字で所属が成立すれば、U への所属と組にして共通部分に入れます。よって全称命題は偽です。"
-  Hint (hidden := true) (strict := true) "入力例　`have hbad : ¬ (∀ i, {x} ∈ {A} i) := fun hall => {hn} ⟨{hu}, hall⟩`"
-  have hbad : ¬ (∀ i, x ∈ A i) := fun hall => hn ⟨hu, hall⟩
-  Hint (strict := true) "全称の否定から、実際に所属が失敗する添字を一つ取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.notAll (fun i => {x} ∈ {A} i)).mp {hbad} with ⟨i, hi⟩`"
-  rcases (TextII.notAll (fun i => x ∈ A i)).mp hbad with ⟨i, hi⟩
-  Hint "その添字で U への所属と個別の非所属がそろうので、差集合に入ります。"
-  Hint (hidden := true) "入力例　`exact ⟨{i}, {hu}, {hi}⟩`"
-  exact ⟨i, hu, hi⟩
+  Hint "求める添字が存在しないと仮定し、矛盾を示しましょう。"
+  Hint (hidden := true) "入力例　`by_contra hne`"
+  by_contra hne
+  Hint (strict := true) "共通部分への非所属が既にあります。そこへの所属を示せば矛盾になります。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hn}`"
+  apply hn
+  Hint "U への所属を使い、残る全称条件を示します。"
+  Hint (hidden := true) "入力例　`refine ⟨{hu}, ?_⟩`"
+  refine ⟨hu, ?_⟩
+  Hint "全称条件なので、任意の添字を受け取ります。"
+  Hint (hidden := true) "入力例　`intro i`"
+  intro i
+  Hint "この添字の集合に属さないと仮定して、矛盾を導きましょう。"
+  Hint (hidden := true) "入力例　`by_contra hi`"
+  by_contra hi
+  Hint "この添字と U への所属、集合への非所属を組にすれば、存在しないと仮定した証拠が得られます。"
+  Hint (hidden := true) "入力例　`exact {hne} ⟨{i}, {hu}, {hi}⟩`"
+  exact hne ⟨i, hu, hi⟩
   Hint "今度は U の中でどれかの差集合に入っていると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
@@ -54,5 +63,5 @@ NewTheorem TextII.relativeComplUnion
 
 Conclusion "
 ### 証明を振り返る
-U に属し、すべての集合に属するわけではないということは、ある添字で U 内の補集合に入るということです。添字が空なら、どちらも空集合になります。
+U に属し、相対的な共通部分には入らない元を考えます。どの差集合にも入らないと仮定すると、任意の添字で元が A i に属さないとした場合に矛盾します。そこで各 A i への所属が得られ、U への所属と合わせて相対的な共通部分に入ってしまいます。この順方向は `by_contra` で排中律を使います。逆向きは与えられた反例から直接矛盾を導くので不要です。添字が空なら、どちらも空集合になります。
 "

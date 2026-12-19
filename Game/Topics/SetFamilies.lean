@@ -15,7 +15,7 @@ def relUnion {α ι : Type*} (U : Set α) (A : ι → Set α) : Set α :=
 def relInter {α ι : Type*} (U : Set α) (A : ι → Set α) : Set α :=
   {x | x ∈ U ∧ ∀ i, x ∈ A i}
 
-/-- 第4ワールドの正の自然数の部分型を再利用する。 -/
+/-- 第4回の正の自然数の部分型を、集合族の添字として再利用する。 -/
 abbrev PositiveIndex := PosNat
 
 /-- 正の自然数 n に対する実数の半径 1/n。 -/
@@ -86,9 +86,8 @@ theorem positiveOpenInter : (⋂ n, TextII.positiveOpen n) = (∅ : Set ℝ) := 
   rw [Set.mem_iInter]
   constructor
   intro hall
-  rcases TextII.existsPositiveIndexGt 0 with ⟨k, hk⟩
-  have h1 := hall k
-  change 0 < x ∧ x < TextII.radius k at h1
+  have h1 := hall ⟨1, Nat.zero_lt_succ 0⟩
+  rw [TextII.positiveOpen, Set.mem_Ioo] at h1
   rcases TextII.existsRadiusLt x h1.1 with ⟨n, hn⟩
   have hx := hall n
   change 0 < x ∧ x < TextII.radius n at hx
@@ -114,9 +113,10 @@ theorem complIInter {α ι : Type*} (A : ι → Set α) : (⋂ i, A i)ᶜ = ⋃ 
   ext x
   rw [Set.mem_compl_iff]
   rw [Set.mem_iInter, Set.mem_iUnion]
-  exact TextII.notAll (fun i => x ∈ A i)
+  rw [TextII.notAll]
+  rfl
 
-/-- 全体集合 U に関するDe Morgan：第一式。 -/
+/-- 全体集合 U に関する De Morgan：和集合を除く場合。 -/
 theorem relativeComplUnion {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relUnion U A = TextII.relInter U (fun i => U \ A i) := by
   ext x
   constructor
@@ -134,16 +134,19 @@ theorem relativeComplUnion {α ι : Type*} (U : Set α) (A : ι → Set α) : U 
   rcases hex with ⟨_, i, hi⟩
   exact (hall i).2 hi
 
-/-- 全体集合 U に関するDe Morgan：第二式。 -/
+/-- 全体集合 U に関する De Morgan：共通部分を除く場合。 -/
 theorem relativeComplInter {α ι : Type*} (U : Set α) (A : ι → Set α) : U \ TextII.relInter U A = TextII.relUnion U (fun i => U \ A i) := by
   ext x
   constructor
   intro h
   rcases h with ⟨hu, hn⟩
   refine ⟨hu, ?_⟩
-  have hbad : ¬ (∀ i, x ∈ A i) := fun hall => hn ⟨hu, hall⟩
-  rcases (TextII.notAll (fun i => x ∈ A i)).mp hbad with ⟨i, hi⟩
-  exact ⟨i, hu, hi⟩
+  by_contra hne
+  apply hn
+  refine ⟨hu, ?_⟩
+  intro i
+  by_contra hi
+  exact hne ⟨i, hu, hi⟩
   intro h
   rcases h with ⟨hu, i, _, hi⟩
   refine ⟨hu, ?_⟩
@@ -152,69 +155,201 @@ theorem relativeComplInter {α ι : Type*} (U : Set α) (A : ι → Set α) : U 
 
 end TextII
 
-/-- 添字 t に一点集合 {t} を対応させる。 -/
+/--
+`TextII.singletonFamily t = {t}`
+
+実数 t に一点集合を対応させる集合族です。`unfold TextII.singletonFamily` で定義を展開できます。添字の型と集合の元の型は一般には異なります。
+-/
 DefinitionDoc TextII.singletonFamily as "TextII.singletonFamily"
-/-- 添字付き和集合の所属と存在量化の同値。 -/
+/--
+`Set.mem_iUnion : x ∈ (⋃ i, A i) ↔ ∃ i, x ∈ A i`
+
+和集合への所属は、元を含む添字の存在です。`rw [Set.mem_iUnion] at hx` で仮定を存在命題に変換し、`rcases hx with ⟨i, hi⟩` で証人と所属を取り出せます。
+-/
 TheoremDoc Set.mem_iUnion as "Set.mem_iUnion"
-/-- 添字付き共通部分の所属と全称量化の同値。 -/
+/--
+`Set.mem_iInter : x ∈ (⋂ i, A i) ↔ ∀ i, x ∈ A i`
+
+共通部分への所属は、任意の添字での所属です。`rw [Set.mem_iInter] at hx` の後、`exact hx j` で指定した添字 j の所属を証明できます。
+-/
 TheoremDoc Set.mem_iInter as "Set.mem_iInter"
-/-- 元を持たない型であることを表す型クラス。 -/
+/--
+`[IsEmpty ι]：∀ (i : ι), False`
+
+添字を一つも持たない型であることを表す型クラスです。`[IsEmpty ι]` が仮定にあれば `IsEmpty.false i` で矛盾を得られます。
+-/
 DefinitionDoc IsEmpty as "IsEmpty"
-/-- 空の型の元を仮定すると False が従う。 -/
+/--
+`IsEmpty.false (i : ι) : False`
+
+`[IsEmpty ι]` のもとで仮に i が ι の元だとすると矛盾します。`exact IsEmpty.false i` で False を示し、任意のゴールには `exact False.elim (IsEmpty.false i)` を使えます。
+-/
 TheoremDoc IsEmpty.false as "IsEmpty.false"
-/-- U への所属とある添字への所属を要求する。 -/
+/--
+`TextII.relUnion U A = {x | x ∈ U ∧ ∃ i, x ∈ A i}`
+
+集合 U 内の相対的な和集合です。所属を仮定したとき `rcases hx with ⟨hu, i, hi⟩` で U への所属、添字、個別の所属を取り出せます。
+-/
 DefinitionDoc TextII.relUnion as "TextII.relUnion"
-/-- U への所属と全添字への所属を要求する。 -/
+/--
+`TextII.relInter U A = {x | x ∈ U ∧ ∀ i, x ∈ A i}`
+
+集合 U 内の相対的な共通部分です。所属の証明 hx から `hx.1` で U への所属、`hx.2 i` で添字 i の所属を得ます。
+-/
 DefinitionDoc TextII.relInter as "TextII.relInter"
-/-- 任意の実数より大きい自然数が存在する。 -/
+/--
+`exists_nat_gt (x : ℝ) : ∃ n : ℕ, x < (n : ℝ)`
+
+Archimedes 性により実数 x を超える自然数が取れます。`rcases exists_nat_gt x with ⟨n, hn⟩` と使います。n は 0 以上ですが、正であるとは限りません。
+-/
 TheoremDoc exists_nat_gt as "exists_nat_gt"
-/-- 正の自然数の部分型。PosNat の別名。 -/
+/--
+`TextII.PositiveIndex = TextII.PosNat = {n : ℕ // 0 < n}`
+
+第4回の正の自然数の部分型の別名です。集合族の添字という役割を明示するために使います。`n.val` は画面では `↑n`、`(n.val : ℝ)` は `↑↑n` と表示されます。内側は正の自然数から自然数へ、外側は自然数から実数への型変換です。例えば `⟨1, Nat.zero_lt_succ 0⟩` で添字 1 を作れます。
+-/
 DefinitionDoc TextII.PositiveIndex as "TextII.PositiveIndex"
-/-- 自然数の後者を型変換すると型変換した元に1を加えたものになる。 -/
+/--
+`Nat.cast_succ n : (↑(n.succ) : ℝ) = (n : ℝ) + 1`
+
+自然数の後者の型変換です。`rw [Nat.cast_succ]` で自然数に 1 を加えた後の実数への変換を、実数で 1 を加える形に直せます。実数以外の適切な型でも使えます。
+-/
 TheoremDoc Nat.cast_succ as "Nat.cast_succ"
-/-- 自然数の正性と型変換先での正性の同値。 -/
+/--
+`Nat.cast_pos : 0 < (n : ℝ) ↔ 0 < n`
+
+n は自然数です。自然数で正だという証明 h があれば、`exact Nat.cast_pos.mpr h` で実数としての正性を得ます。
+-/
 TheoremDoc Nat.cast_pos as "Nat.cast_pos"
-/-- 正の自然数に関するArchimedes性。 -/
+/--
+`TextII.existsPositiveIndexGt x : ∃ n : TextII.PositiveIndex, x < (n.val : ℝ)`
+
+実数 x を超える正の添字が存在します。`rcases TextII.existsPositiveIndexGt x with ⟨n, hn⟩` で値と不等式を取り出せます。
+-/
 TheoremDoc TextII.existsPositiveIndexGt as "TextII.existsPositiveIndexGt"
-/-- 正の添字 n に対して実数 1/n を与える。 -/
+/--
+`TextII.radius n = 1 / (n.val : ℝ)`
+
+正の添字に対する実数の半径です。`unfold TextII.radius` または `change 0 < 1 / (n.val : ℝ)` で定義に戻せます。半径を小さくするには添字を大きく取ります。
+-/
 DefinitionDoc TextII.radius as "TextII.radius"
-/-- 二つの正の数の商は正。 -/
+/--
+`div_pos (ha : 0 < a) (hb : 0 < b) : 0 < a / b`
+
+実数などで分子と分母がともに正なら商も正です。`exact div_pos ha hb`、または `apply div_pos` で二つの正性を示します。
+-/
 TheoremDoc div_pos as "div_pos"
-/-- 正の添字を実数として扱う。 -/
+/--
+`TextII.indexCastPos n : 0 < (n.val : ℝ)`
+
+正の添字 n を実数に変換しても正です。`have hn := TextII.indexCastPos n` で分母を払うための正性を用意できます。
+-/
 TheoremDoc TextII.indexCastPos as "TextII.indexCastPos"
-/-- 正の分母を払う不等式の同値。 -/
+/--
+`div_lt_iff₀ (hc : 0 < c) : a / c < b ↔ a < b * c`
+
+正の分母 c で不等号の向きを変えずに分母を払えます。`(div_lt_iff₀ hc).mp h` は左から右へ、`(div_lt_iff₀ hc).mpr h` は右から左へ変換します。
+-/
 TheoremDoc div_lt_iff₀ as "div_lt_iff₀"
-/-- 積の交換法則。 -/
+/--
+`mul_comm a b : a * b = b * a`
+
+可換な乗法で積の順序を交換できます。`rw [mul_comm a b]` で指定した積だけを書き換えます。
+-/
 TheoremDoc mul_comm as "mul_comm"
-/-- 半径 1/n は正である。 -/
+/--
+`TextII.radiusPos n : 0 < TextII.radius n`
+
+どの正の添字でも半径は正です。`have hp := TextII.radiusPos n` で 0 が開区間の内部に入ることなどを示せます。
+-/
 TheoremDoc TextII.radiusPos as "TextII.radiusPos"
-/-- 原点を中心とする半径 1/n の開区間。 -/
+/--
+`TextII.centeredOpen n = Set.Ioo (-TextII.radius n) (TextII.radius n)`
+
+原点を中心とする開区間です。`rw [TextII.centeredOpen, Set.mem_Ioo] at hx` で両端との厳密不等式を得ます。
+-/
 DefinitionDoc TextII.centeredOpen as "TextII.centeredOpen"
-/-- 絶対値が正であることと元が0でないことの同値。 -/
+/--
+`abs_pos : 0 < |x| ↔ x ≠ 0`
+
+絶対値の正性と非零性が同値です。`exact abs_pos.mpr hne` で x ≠ 0 から距離の正性を示します。
+-/
 TheoremDoc abs_pos as "abs_pos"
-/-- 絶対値の上界と両側の厳密不等式の同値。 -/
+/--
+`abs_lt : |x| < r ↔ -r < x ∧ x < r`
+
+絶対値の上界は二つの厳密不等式と同値です。`have habs := abs_lt.mpr hx` で両側の不等式から絶対値の上界を得ます。逆は `abs_lt.mp habs` です。
+-/
 TheoremDoc abs_lt as "abs_lt"
-/-- 任意の正の実数より小さい 1/n を選ぶ。 -/
+/--
+`TextII.existsRadiusLt r (hr : 0 < r) : ∃ n : TextII.PositiveIndex, TextII.radius n < r`
+
+任意の正の実数 r より小さい半径を選べます。`rcases TextII.existsRadiusLt r hr with ⟨n, hn⟩` でその添字と不等式を取り出します。
+-/
 TheoremDoc TextII.existsRadiusLt as "TextII.existsRadiusLt"
-/-- 0 と 1/n の間の開区間。 -/
+/--
+`TextII.positiveOpen n = Set.Ioo 0 (TextII.radius n)`
+
+0 と半径の間の開区間です。`rw [TextII.positiveOpen, Set.mem_Ioo] at hx` で `0 < x ∧ x < TextII.radius n` を得ます。
+-/
 DefinitionDoc TextII.positiveOpen as "TextII.positiveOpen"
-/-- 原点を中心とする開区間の共通部分。 -/
+/--
+`TextII.centeredOpenInter : (⋂ n, TextII.centeredOpen n) = ({0} : Set ℝ)`
+
+原点を中心とする開区間すべてに共通するのは 0 です。`rw [TextII.centeredOpenInter]` でこの共通部分を一点集合に直せます。順方向の証明では排中律を使います。
+-/
 TheoremDoc TextII.centeredOpenInter as "TextII.centeredOpenInter"
-/-- 正の開区間の共通部分は空。 -/
+/--
+`TextII.positiveOpenInter : (⋂ n, TextII.positiveOpen n) = (∅ : Set ℝ)`
+
+正の開区間の共通部分は空です。`rw [TextII.positiveOpenInter]` で書き換えられます。共通部分への所属から直接矛盾を導くので排中律は不要です。
+-/
 TheoremDoc TextII.positiveOpenInter as "TextII.positiveOpenInter"
-/-- 無限個のDe Morgan：和集合の補集合。 -/
+/--
+`TextII.complIUnion A : (⋃ i, A i)ᶜ = ⋂ i, (A i)ᶜ`
+
+和集合の補集合は補集合の共通部分です。`rw [TextII.complIUnion A]` で左から右に書き換えます。排中律は不要です。
+-/
 TheoremDoc TextII.complIUnion as "TextII.complIUnion"
-/-- 無限個のDe Morgan：共通部分の補集合。 -/
+/--
+`TextII.complIInter A : (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ`
+
+共通部分の補集合は補集合の和集合です。`rw [TextII.complIInter A]` で書き換えられます。順方向は全称の否定から反例を得るので排中律に依存します。
+-/
 TheoremDoc TextII.complIInter as "TextII.complIInter"
-/-- 全体集合 U に関するDe Morgan：第一式。 -/
+/--
+`TextII.relativeComplUnion U A : U \ TextII.relUnion U A = TextII.relInter U (fun i => U \ A i)`
+
+U の中で和集合を除く法則です。`rw [TextII.relativeComplUnion U A]` と使います。新しい集合族は添字 i に U から A i を除いた集合を対応させます。排中律は不要です。
+-/
 TheoremDoc TextII.relativeComplUnion as "TextII.relativeComplUnion"
-/-- 両端を含む閉区間。 -/
+/--
+`Set.Icc a b = {x | a ≤ x ∧ x ≤ b}`
+
+閉区間は両端を含みます。`change a ≤ x ∧ x ≤ b` で所属を二つの不等式として示せます。
+-/
 DefinitionDoc Set.Icc as "Set.Icc"
-/-- 閉区間 [-n,n] の集合族。 -/
+/--
+`TextII.closedFamily n = Set.Icc (-(n.val : ℝ)) (n.val : ℝ)`
+
+正の添字 n に閉区間 [-n,n] を対応させます。所属条件は `-(n.val : ℝ) ≤ x ∧ x ≤ (n.val : ℝ)` です。
+-/
 DefinitionDoc TextII.closedFamily as "TextII.closedFamily"
-/-- 全体集合 U に関するDe Morgan：第二式。 -/
+/--
+`TextII.relativeComplInter U A : U \ TextII.relInter U A = TextII.relUnion U (fun i => U \ A i)`
+
+U の中で共通部分を除く法則です。`rw [TextII.relativeComplInter U A]` と使います。順方向では排中律を使い、逆方向は不要です。
+-/
 TheoremDoc TextII.relativeComplInter as "TextII.relativeComplInter"
-/-- 下端を含む半無限区間。 -/
+/--
+`Set.Ici a = {x | a ≤ x}`
+
+下端を含み、上端を持たない区間です。`change a ≤ x` で所属条件を不等式に直せます。
+-/
 DefinitionDoc Set.Ici as "Set.Ici"
-/-- 半無限区間 [n,∞) の集合族。 -/
+/--
+`TextII.rayFamily n = Set.Ici (n.val : ℝ)`
+
+正の添字 n に半直線 [n,∞) を対応させます。仮定 hx なら `change (n.val : ℝ) ≤ x at hx` で所属条件を取り出せます。
+-/
 DefinitionDoc TextII.rayFamily as "TextII.rayFamily"
