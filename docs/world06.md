@@ -471,6 +471,8 @@ C は数 1 と一点集合 {1} を元に持ちます。Lean では元の型を�
 - `TextII.Obj.single x` は符号 x を一つだけ含む一点集合の符号です。
 - `TextII.Obj.empty` は空集合の符号です。
 
+このゲームでは包む順序が分かるように、`TextII.Obj.single x` を前置の形で表示します。通常の Lean では `x.single` と表示されることもあります。`(TextII.Obj.num 1).single.single` は `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` と同じ符号で、数 1 の符号を内側から二重に包んだものです。
+
 `TextII.mixedC` は `TextII.Obj.num 1` と `TextII.Obj.single (TextII.Obj.num 1)` の集合です。`Obj` はこの区別を練習するための簡易的な型です。一般の集合論を実装した型ではありません。
 
 第1問と同じように、所属を列挙された候補との等号に直してから選言を証明します。

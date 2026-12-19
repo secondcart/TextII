@@ -66,7 +66,7 @@
 
 [第5回の改訂](REVIEW_CHANGES.md#第5回の改訂) では、`by_cases` が使う根拠と、真理値表で反例を探す方法を説明します。[第5回の解説](docs/world05.md) には第14・16・21問の紙の課題と解答例があります。第20問では二つの含意をつないで前向きに推論します。
 
-[第6回の改訂](REVIEW_CHANGES.md#第6回の改訂) では、列挙した集合の所属を等号の選言に直し、非所属はすべての候補を排除して示します。[解説](docs/world06.md) に紙の課題3件と解答例、[補助教材](Test/World06Supplement.lean) に因数分解の証明や型エラーの確認を収めました。全996問の模範解答は計4,232手です。
+[第6回の改訂](REVIEW_CHANGES.md#第6回の改訂) では、列挙した集合の所属を等号の選言に直し、非所属はすべての候補を排除して示します。第16問で `TextII.Obj.single x` と `x.single` の関係を説明し、ゲームのゴールでは前置の形にそろえています。[解説](docs/world06.md) に紙の課題3件と解答例、[補助教材](Test/World06Supplement.lean) に因数分解の証明や型エラーの確認を収めました。全996問の模範解答は計4,232手です。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 

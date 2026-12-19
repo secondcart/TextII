@@ -12,6 +12,9 @@ inductive Obj where
   | empty
   deriving DecidableEq
 
+-- 一点集合を包む順序が見えるように、ゴールでも前置の形で表示する。
+attribute [pp_nodot] TextII.Obj.single
+
 /-- 数1と一点集合の符号からなる集合。 -/
 def mixedC : Set Obj := {Obj.num 1, Obj.single (Obj.num 1)}
 
@@ -57,6 +60,8 @@ DefinitionDoc TextII.squareBelowFour as "squareBelowFour"
 - `TextII.Obj.num (n : ℤ)` は整数の符号です。
 - `TextII.Obj.single (x : TextII.Obj)` は一点集合の符号です。
 - `TextII.Obj.empty` は空集合の符号です。
+
+このゲームでは包む順序が分かるように、`TextII.Obj.single x` を前置の形で表示します。通常の Lean では `x.single` と表示されることもあります。`(TextII.Obj.num 1).single.single` は `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` と同じ符号で、数 1 の符号を内側から二重に包んだものです。
 
 異なるコンストラクタから作った符号は等しくなく、`single` 同士の等号からは中身の等号が従います。例えば `h : TextII.Obj.num 1 = TextII.Obj.empty` のような仮定は `cases h` で矛盾として処理できます。この型は数と集合を区別する練習用です。任意の集合を表現する型ではありません。
 -/

@@ -108,6 +108,11 @@ def main():
         doc = json.loads(path.read_text(encoding='utf-8'))
         assert doc['name'] == name and doc['introducedIn'] == [{'world': 'Sets', 'level': number}], path
         assert '`' in doc['content'] and len(doc['content']) > 50, path
+        if name == 'TextII.Obj':
+            note = '`(TextII.Obj.num 1).single.single` は `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` と同じ符号'
+            assert note in doc['content'], path
+            level = json.loads((DATA / 'level__Sets__16.json').read_text(encoding='utf-8'))
+            assert note in level['introduction'], 'Missing Obj notation in exported introduction'
     renamed = 0
     chunks = [HEADER]
     # Keep a useful intermediate result in context for the entire proof.

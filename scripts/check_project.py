@@ -387,7 +387,14 @@ for kind, name, parts in [
 ]:
     doc = re.search(r'/--((?:(?!-/)[\s\S])*?)-/\n'+kind+r'Doc '+re.escape(name)+r'(?= as |\n)', docs6)
     assert doc and all(part in doc[1] for part in parts), (name, 'inventory formula and usage')
-assert 'fail_if_success' in (root/'Test/World06Supplement.lean').read_text(encoding='utf-8')
+supplement6 = (root/'Test/World06Supplement.lean').read_text(encoding='utf-8')
+assert 'fail_if_success' in supplement6
+assert 'attribute [pp_nodot] TextII.Obj.single' in topics6, 'Obj.single display'
+single_note = '`(TextII.Obj.num 1).single.single` は `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` と同じ符号'
+assert single_note in topics6, 'Obj inventory notation'
+assert single_note in (root/'Game/Levels/Sets/L16_MixedNumber.lean').read_text(encoding='utf-8'), 'Obj introduction notation'
+assert single_note in (root/'docs/world06.md').read_text(encoding='utf-8'), 'Obj world guide notation'
+assert '#guard_msgs (whitespace := lax) in' in supplement6 and 'trace: ⊢ TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))' in supplement6, 'Obj display regression'
 topics7 = (root/'Game/Topics/SetOperations.lean').read_text(encoding='utf-8')
 for i, lemma in [(12,'relativeDeMorganUnion'), (13,'relativeDeMorganInter'), (15,'interDistribUnion'), (16,'unionDistribInter'), (18,'symDiffEmptyIff')]:
     example = expected[119+i-1]

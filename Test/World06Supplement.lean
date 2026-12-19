@@ -161,3 +161,28 @@ example :
     · cases h2
 
 end TextII.World06
+
+-- 第18問。別モジュールを import した後でも single が前置で表示されることを検査します。
+-- trace_state は検査のための通常の Lean のタクティクで、ゲームには追加しません。
+/--
+trace: ⊢ TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC
+---
+trace: ⊢ ¬(TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) = TextII.Obj.num 1 ∨
+      TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) = TextII.Obj.single (TextII.Obj.num 1))
+-/
+#guard_msgs (whitespace := lax) in
+example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC := by
+  trace_state
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  trace_state
+  intro h
+  rcases h with h1 | h2
+  · cases h1
+  · cases h2
+
+-- 後置の記法で入力しても同じ符号です。pp_nodot は表示だけを変更します。
+example :
+    (TextII.Obj.num 1).single.single =
+      TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) := by
+  rfl
