@@ -1,14 +1,11 @@
 import Game.Topics.SetOperations
-open scoped Classical
 
 World "SetOperations"
 Level 18
 Title "対称差が空集合であるための必要十分条件"
 
 Introduction "
-対称差が空なら、A だけに属する元も B だけに属する元もありません。順方向では背理法で所属を示し、逆方向では等しい集合の差が空であることを示します。選言の証明 h に対して `h.elim` に二つの枝の処理を順に渡せます。どちらの枝も所属とその否定の組 p なので、`p.2 p.1` で矛盾が出ます。
-
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+対称差が空なら、A だけに属する元も B だけに属する元もありません。順方向では `by_contra` による古典論理の背理法を使います。逆方向では、等しい集合の対称差に属するという仮定を第2回で学んだ `rcases` で二つに分け、矛盾を導きます。
 "
 
 /-- 対称差が空集合であるための必要十分条件。 -/
@@ -70,9 +67,17 @@ Statement {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = ∅ ↔ A = B 
   Hint "同じ集合どうしの対称差に入ったと仮定します。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "どちらの枝でも一つの組に A への所属とその否定があります。各枝の第二成分に第一成分を渡せば矛盾です。"
-  Hint (hidden := true) "入力例　`exact {hx}.elim (fun h => h.2 h.1) (fun h => h.2 h.1)`"
-  exact hx.elim (fun h => h.2 h.1) (fun h => h.2 h.1)
+  Hint "対称差への所属を二つの候補に分け、最初の候補の所属と非所属を取り出しましょう。"
+  Hint (hidden := true) "入力例　`rcases {hx} with ⟨ha, hna⟩ | hright`"
+  rcases hx with ⟨ha, hna⟩ | hright
+  Hint "同じ元の所属とその否定がそろいました。否定の証明に所属の証明を渡せば矛盾します。"
+  Hint (hidden := true) "入力例　`exact {hna} {ha}`"
+  exact hna ha
+  Hint "残った候補も、所属と非所属の組に分解しましょう。"
+  Hint (hidden := true) "入力例　`rcases {hright} with ⟨hb, hnb⟩`"
+  rcases hright with ⟨hb, hnb⟩
+  -- 第21手と共通のヒント（変数名はゴールに合わせて表示）
+  exact hnb hb
   Hint "最後は、仮に空集合に属したとします。"
   Hint (hidden := true) "入力例　`intro hf`"
   intro hf
@@ -82,5 +87,8 @@ Statement {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = ∅ ↔ A = B 
 
 Conclusion "
 ### 紙の証明
-対称差が空なら、一方だけに属する元がありません。したがって両方向の包含が成り立ち、二集合は等しくなります。逆に等しい二集合で、一方だけに属する元はありません。
+対称差が空なら、A に入る元が B に入らないと仮定すると、その元が対称差に入って矛盾します。逆の包含も同じ背理法で示し、外延性で等号を得ます。この順方向では `by_contra` を2回用い、排中律を使いました。逆向きは A = B で置き換えると、どちらの差集合への所属も同じ元についての所属と非所属を要求して矛盾します。逆向きには排中律は不要です。
+
+### 紙で考える課題
+A = {1, 2}、B = {2, 3} とします。対称差を二つの差集合の和として計算し、(A ∪ B) ∖ (A ∩ B) と一致することを確かめましょう。
 "

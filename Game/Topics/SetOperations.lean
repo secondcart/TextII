@@ -31,7 +31,6 @@ theorem relativeDeMorganUnion {α : Type*} (U A B : Set α) : U \ (A ∪ B) = (U
 
 /-- 相対補集合のDe Morgan：共通部分の否定。 -/
 theorem relativeDeMorganInter {α : Type*} (U A B : Set α) : U \ (A ∩ B) = (U \ A) ∪ (U \ B) := by
-  classical
   ext x
   simp only [Set.mem_sdiff, Set.mem_union, Set.mem_inter_iff]
   constructor
@@ -89,7 +88,6 @@ theorem unionDistribInter {α : Type*} (A B C : Set α) : A ∪ (B ∩ C) = (A �
 
 /-- 対称差が空集合であるための必要十分条件。 -/
 theorem symDiffEmptyIff {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = ∅ ↔ A = B := by
-  classical
   constructor
   intro h
   ext x
@@ -109,21 +107,48 @@ theorem symDiffEmptyIff {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = 
   ext x
   constructor
   intro hx
-  exact hx.elim (fun h => h.2 h.1) (fun h => h.2 h.1)
+  rcases hx with ⟨ha, hna⟩ | hright
+  exact hna ha
+  rcases hright with ⟨hb, hnb⟩
+  exact hnb hb
   intro hf
   exact False.elim hf
 
 end TextII
 
-/-- 差集合の和として定義した対称差。 -/
+/--
+`TextII.symDiffLocal A B = (A \ B) ∪ (B \ A)`
+
+対称差はどちらか一方にだけ属する元の集合です。`unfold TextII.symDiffLocal` で差集合の和に展開できます。
+-/
 DefinitionDoc TextII.symDiffLocal as "対称差（symDiffLocal）"
-/-- 相対補集合のDe Morgan：和集合の否定。 -/
+/--
+`TextII.relativeDeMorganUnion U A B : U \ (A ∪ B) = (U \ A) ∩ (U \ B)`
+
+和集合を除く法則です。例えば `exact TextII.relativeDeMorganUnion A B C` で基準の集合を A とした等式が得られます。`rw [TextII.relativeDeMorganUnion]` で左辺を右辺に直すこともできます。排中律は不要です。
+-/
 TheoremDoc TextII.relativeDeMorganUnion as "relativeDeMorganUnion"
-/-- 相対補集合のDe Morgan：共通部分の否定。 -/
+/--
+`TextII.relativeDeMorganInter U A B : U \ (A ∩ B) = (U \ A) ∪ (U \ B)`
+
+共通部分を除く法則です。`rw [TextII.relativeDeMorganInter U A B]` で書き換えられます。左から右への所属では排中律を使った証明です。
+-/
 TheoremDoc TextII.relativeDeMorganInter as "relativeDeMorganInter"
-/-- 分配法則：共通部分が外側。 -/
+/--
+`TextII.interDistribUnion A B C : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)`
+
+外側が共通部分の分配法則です。`rw [TextII.interDistribUnion A B C]` で分配し、`rw [← TextII.interDistribUnion A B C]` で共通条件をくくれます。
+-/
 TheoremDoc TextII.interDistribUnion as "interDistribUnion"
-/-- 分配法則：和集合が外側。 -/
+/--
+`TextII.unionDistribInter A B C : A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)`
+
+外側が和集合の分配法則です。`rw [TextII.unionDistribInter A B C]` で分配します。既にある選言を分ける証明なので排中律は不要です。
+-/
 TheoremDoc TextII.unionDistribInter as "unionDistribInter"
-/-- 対称差が空集合であるための必要十分条件。 -/
+/--
+`TextII.symDiffEmptyIff A B : TextII.symDiffLocal A B = ∅ ↔ A = B`
+
+対称差が空であることと集合の等号は同値です。対称差が空という仮定 h から `exact (TextII.symDiffEmptyIff A B).mp h` で集合の等号を得ます。逆向きには `(TextII.symDiffEmptyIff A B).mpr h` を使います（この場合 h は A = B）。
+-/
 TheoremDoc TextII.symDiffEmptyIff as "symDiffEmptyIff"

@@ -2,19 +2,22 @@ import Game.Topics.SetOperations
 
 World "SetOperations"
 Level 20
-Title "一般の定理を再利用する"
+Title "二つの De Morgan の法則をつなぐ"
 
 Introduction "
-前問と同じ命題を、今度は第12問の一般定理から導きます。相対補集合の全体集合 U に何を代入すればよいか考えてください。
+共通部分と和集合が入れ子になった集合を U から除きます。これまでに証明した集合の等式を順に使い、所属条件を毎回展開せずに処理しましょう。まず外側から考えてください。
 "
 
-/-- 一般の定理を再利用する。 -/
-Statement {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
-  Hint "相対補集合の De Morgan の法則で、基準の集合を A、そこから除く二集合を B と C にすれば、同じ等式が得られます。"
-  Hint (hidden := true) "入力例　`exact TextII.relativeDeMorganUnion {A} {B} {C}`"
-  exact TextII.relativeDeMorganUnion A B C
+/-- 二つの De Morgan の法則をつなぐ。 -/
+Statement {α : Type*} (U A B C : Set α) : U \ (A ∩ (B ∪ C)) = (U \ A) ∪ ((U \ B) ∩ (U \ C)) := by
+  Hint "まず外側の共通部分を除く式を、第13問の等式で書き換えましょう。どの集合が共通部分の二つの因子ですか。"
+  Hint (hidden := true) "入力例　`rw [TextII.relativeDeMorganInter {U} {A} ({B} ∪ {C})]`"
+  rw [TextII.relativeDeMorganInter U A (B ∪ C)]
+  Hint "残った和集合を除く式を、第12問の等式で書き換えましょう。"
+  Hint (hidden := true) "入力例　`rw [TextII.relativeDeMorganUnion {U} {B} {C}]`"
+  rw [TextII.relativeDeMorganUnion U B C]
 
 Conclusion "
 ### 紙の証明
-全体集合を U とする相対補集合の公式で U に A、残る二集合に B と C を代入します。得られる等式が求める結論です。このように全称命題は具体的な場合にそのまま使えます。
+まず共通部分を除く法則により、U から A を除いた集合と、U から B ∪ C を除いた集合との和集合になります。さらに和集合を除く法則を後者に適用すると、右辺が得られます。最初の書き換えの根拠となる第13問の定理が古典論理に依存し、二番目の定理は排中律を使いません。
 "

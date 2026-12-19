@@ -164,7 +164,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'Implications' and i in (2, 3, 14, 15, 16, 17))
                 or (name == 'Quantifiers' and i in (9, 18, 25))
                 or (name == 'Inference' and i in (14, 16, 21))
-                or (name == 'Sets' and i in (12, 19, 24))):
+                or (name == 'Sets' and i in (12, 19, 24))
+                or (name == 'SetOperations' and i in (11, 13, 18))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -402,6 +403,22 @@ for i, lemma in [(12,'relativeDeMorganUnion'), (13,'relativeDeMorganInter'), (15
 # Ensure no new tactic is first unlocked in World 07. Explicit world order is acyclic;
 # this lexical check is not GameServer's elaborated dependency analysis.
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/SetOperations').glob('L*.lean'))
+# World 7: nonduplicated exercises, constructive proof style, and informative inventory.
+levels7 = sorted((root/'Game/Levels/SetOperations').glob('L*.lean'))
+texts7 = [p.read_text(encoding='utf-8') for p in levels7]
+assert not any('open scoped Classical' in src for src in texts7)
+assert not re.search(r'^  classical\b', topics7, re.M)
+assert not re.search(r'\bfun\b|(?<!False)\.elim\b', expected[119+18-1]), '7.18 uses familiar rcases'
+assert 'rcases hx with ⟨ha, hna⟩ | hright' in expected[119+18-1]
+assert r'(A \ B) \ C = A \ (B ∪ C)' in expected[119+19-1] and 'rw [TextII.deMorganOr' in expected[119+19-1]
+assert r'U \ (A ∩ (B ∪ C)) = (U \ A) ∪ ((U \ B) ∩ (U \ C))' in expected[119+20-1]
+assert 'rw [TextII.relativeDeMorganInter U A (B ∪ C)]' in expected[119+20-1]
+assert 'rw [TextII.relativeDeMorganUnion U B C]' in expected[119+20-1]
+for src in (topics7, (root/'Game/Doc/Support.lean').read_text(encoding='utf-8')):
+    names = re.findall(r'^(?:Theorem|Definition)Doc (\S+) as ', src, re.M)
+    for item in names:
+        doc = re.search(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Theorem|Definition)Doc '+re.escape(item)+r' as ', src)
+        assert doc and re.search(r'`[^\n`]+(?:=|↔|≤|<|∈|≠|Finite)[^\n`]*`', doc[1]) and len(doc[1].strip()) > 50, (item, 'world 7 / support inventory')
 topics8 = (root/'Game/Topics/SetFamilies.lean').read_text(encoding='utf-8')
 for i, lemma in [(15,'existsPositiveIndexGt'),(16,'indexCastPos'),(17,'radiusPos'),(18,'existsRadiusLt'),(19,'centeredOpenInter'),(20,'positiveOpenInter'),(21,'complIUnion'),(22,'complIInter'),(23,'relativeComplUnion'),(24,'relativeComplInter')]:
     example = expected[139+i-1]

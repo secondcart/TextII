@@ -113,6 +113,22 @@ def main():
             assert note in doc['content'], path
             level = json.loads((DATA / 'level__Sets__16.json').read_text(encoding='utf-8'))
             assert note in level['introduction'], 'Missing Obj notation in exported introduction'
+    # Compare the new set-operation and shared theorem documentation to
+    # GameServer's exported inventory, not just the Lean source.
+    operation_items = []
+    for source in ('Game/Doc/Support.lean', 'Game/Topics/SetOperations.lean'):
+        content = (ROOT / source).read_text(encoding='utf-8')
+        for description, kind, item in re.findall(
+            r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', content
+        ):
+            name = item.strip('«»')
+            path = DATA / f'doc__{kind.lower()}__{name}.json'
+            doc = json.loads(path.read_text(encoding='utf-8'))
+            signature = re.search(r'`[^`]+`', description)[0]
+            assert doc['name'] == name and doc['introducedIn'], path
+            assert signature in doc['content'] and len(doc['content']) > len(signature), path
+            operation_items.append(name)
+    assert len(operation_items) == 50
     renamed = 0
     chunks = [HEADER]
     # Keep a useful intermediate result in context for the entire proof.
@@ -182,6 +198,7 @@ def main():
     print(f'PASS: {levels} levels, {steps} model steps with one strategy and one matching hidden input.')
     print(f'PASS: {flexible} extra-fact probes, {detours} renamed detours, {with_saved} saved results.')
     print(f'PASS: {len(set_items)} revised world 6 inventory entries and {renamed} proofs with renamed locals.')
+    print(f'PASS: {len(operation_items)} revised world 7 and shared inventory descriptions.')
 
 
 if __name__ == '__main__':

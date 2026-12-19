@@ -1089,7 +1089,6 @@ example {α : Type*} (U A B : Set α) : U \ (A ∪ B) = (U \ A) ∩ (U \ B) := b
 
 -- 7.13 相対補集合のDe Morgan：共通部分の否定
 example {α : Type*} (U A B : Set α) : U \ (A ∩ B) = (U \ A) ∪ (U \ B) := by
-  classical
   ext x
   simp only [Set.mem_sdiff, Set.mem_union, Set.mem_inter_iff]
   constructor
@@ -1159,7 +1158,6 @@ example {α : Type*} (A B : Set α) (x : α) : x ∈ TextII.symDiffLocal A B ↔
 
 -- 7.18 対称差が空集合であるための必要十分条件
 example {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = ∅ ↔ A = B := by
-  classical
   constructor
   intro h
   ext x
@@ -1179,26 +1177,30 @@ example {α : Type*} (A B : Set α) : TextII.symDiffLocal A B = ∅ ↔ A = B :=
   ext x
   constructor
   intro hx
-  exact hx.elim (fun h => h.2 h.1) (fun h => h.2 h.1)
+  rcases hx with ⟨ha, hna⟩ | hright
+  exact hna ha
+  rcases hright with ⟨hb, hnb⟩
+  exact hnb hb
   intro hf
   exact False.elim hf
 
--- 7.19 和集合を引く差集合
-example {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
+-- 7.19 二度に分けて差集合を取る
+example {α : Type*} (A B C : Set α) : (A \ B) \ C = A \ (B ∪ C) := by
   ext x
-  simp only [Set.mem_sdiff, Set.mem_union, Set.mem_inter_iff]
+  simp only [Set.mem_sdiff, Set.mem_union]
   rw [TextII.deMorganOr (x ∈ B) (x ∈ C)]
   constructor
   intro h
-  rcases h with ⟨ha, hnb, hnc⟩
-  exact ⟨⟨ha, hnb⟩, ⟨ha, hnc⟩⟩
-  intro h
-  rcases h with ⟨⟨ha, hnb⟩, ⟨_, hnc⟩⟩
+  rcases h with ⟨⟨ha, hnb⟩, hnc⟩
   exact ⟨ha, hnb, hnc⟩
+  intro h
+  rcases h with ⟨ha, hnb, hnc⟩
+  exact ⟨⟨ha, hnb⟩, hnc⟩
 
--- 7.20 一般の定理を再利用する
-example {α : Type*} (A B C : Set α) : A \ (B ∪ C) = (A \ B) ∩ (A \ C) := by
-  exact TextII.relativeDeMorganUnion A B C
+-- 7.20 二つの De Morgan の法則をつなぐ
+example {α : Type*} (U A B C : Set α) : U \ (A ∩ (B ∪ C)) = (U \ A) ∪ ((U \ B) ∩ (U \ C)) := by
+  rw [TextII.relativeDeMorganInter U A (B ∪ C)]
+  rw [TextII.relativeDeMorganUnion U B C]
 
 -- 8.1 集合族：実数を添字とする一点集合
 example : (2 : ℝ) ∈ TextII.singletonFamily 2 := by
