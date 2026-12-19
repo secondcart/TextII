@@ -37,4 +37,7 @@ NewDefinition TextII.kuratowski
 Conclusion "
 ### 証明を振り返る
 Kuratowski の組を構成する集合は {a} と {a, b} です。どちらにも a が属するので、a と b が等しい場合も同じ結論になります。
+
+### 紙で考える課題
+a = b のとき、Kuratowski の組 {{a}, {a, b}} はどのような集合になるでしょうか。外側の元の個数と、その元の個数を区別してください。
 "

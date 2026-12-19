@@ -36,55 +36,93 @@ theorem pairEqIff {α β : Type*} (a c : α) (b d : β) : ((a, b) : α × β) = 
   constructor
   intro h
   constructor
-  exact congrArg (fun p : α × β => p.1) h
-  exact congrArg (fun p : α × β => p.2) h
+  exact congrArg Prod.fst h
+  exact congrArg Prod.snd h
   intro h
   rcases h with ⟨hac, hbd⟩
-  subst c
-  subst d
-  rfl
+  apply Prod.ext
+  exact hac
+  exact hbd
 
 end TextII
 
-/-- 集合のすべての部分集合からなる集合。 -/
+/-- `Set.powerset A = {B : Set α | B ⊆ A}` です。表示は `𝒫 A` になります。所属 `B ∈ 𝒫 A` は包含 `B ⊆ A` と定義上同じ条件です。 -/
 DefinitionDoc Set.powerset as "Set.powerset"
-/-- 有限集合を表す型。 -/
+
+/-- `A : Finset α` は型 α の有限集合です。`{1, 1, 2} : Finset ℕ` には相異なる元が二つあります。列挙では重複を数えず、一般の集合 `Set α` とは型が異なります。 -/
 DefinitionDoc Finset as "Finset"
-/-- 有限集合の要素数。 -/
+
+/-- `A.card : ℕ` は A の相異なる元の個数です。例えば `({1, 2} : Finset ℕ).card = 2` です。要素数を与える等式で `rw [hA]` と書き換えられます。 -/
 DefinitionDoc Finset.card as "Finset.card"
-/-- 自然数 1 と 2 の有限集合。 -/
+
+/-- `TextII.two = ({1, 2} : Finset ℕ)` です。`unfold TextII.two at h` で仮定の有限集合を列挙に直せます。 -/
 DefinitionDoc TextII.two as "TextII.two"
-/-- 有限集合の全部分集合からなる有限集合。 -/
+
+/-- `A.powerset : Finset (Finset α)` は A の全有限部分集合を集めた有限集合です。`S ∈ A.powerset ↔ S ⊆ A` は `Finset.mem_powerset` で書き換えます。 -/
 DefinitionDoc Finset.powerset as "Finset.powerset"
-/-- Kuratowski の順序対を表す集合による構成。 -/
+
+/-- `TextII.kuratowski a b = {{a}, {a, b}}` です。外側の型は `Set (Set α)` で、Lean の通常の順序対 `(a, b) : α × α` とは別です。`unfold TextII.kuratowski at hS` で所属条件を展開します。 -/
 DefinitionDoc TextII.kuratowski as "TextII.kuratowski"
-/-- 二つの集合の直積。 -/
+
+/-- `Set.prod A B = {p : α × β | p.1 ∈ A ∧ p.2 ∈ B}` です。一般の集合の直積で、`A.prod B` と表示されます。`constructor` で二成分の所属に分けられます。 -/
 DefinitionDoc Set.prod as "Set.prod"
-/-- 有限集合の直積。 -/
+
+/-- `Finset.product A B = A ×ˢ B` です。型は `Finset (α × β)` で、`(A ×ˢ B).card = A.card * B.card` は `Finset.card_product` で書き換えます。 -/
 DefinitionDoc Finset.product as "Finset.product"
-/-- 三つの異なる元 a,b,c を持つ型。 -/
+
+/-- `TextII.Letter` は三つの異なる構成子 `TextII.Letter.a`、`TextII.Letter.b`、`TextII.Letter.c` を持ちます。等号の判定ができ、`DecidableEq TextII.Letter` が用意されています。 -/
 DefinitionDoc TextII.Letter as "TextII.Letter"
-/-- Letter の三つの元からなる有限集合。 -/
+
+/-- `TextII.letters = ({TextII.Letter.a, TextII.Letter.b, TextII.Letter.c} : Finset TextII.Letter)` です。所属条件は定義を `unfold` してから `Finset.mem_insert` などで展開できます。 -/
 DefinitionDoc TextII.letters as "TextII.letters"
-/-- この問題の有限集合 A。 -/
+
+/-- `TextII.exerciseA = ({1, 2, 3} : Finset ℕ)` です。`unfold TextII.exerciseA` で集合の元を列挙した式になります。 -/
 DefinitionDoc TextII.exerciseA as "TextII.exerciseA"
-/-- この問題の有限集合 B。 -/
+
+/-- `TextII.exerciseB = ({4, 5} : Finset ℕ)` です。`unfold TextII.exerciseB at h` で仮定中の集合を展開できます。 -/
 DefinitionDoc TextII.exerciseB as "TextII.exerciseB"
-/-- 冪集合の要素数は 2 の元の集合の要素数乗。 -/
+
+/-- `Prod.fst (a, b) = a` です。任意の順序対 p の第一成分を返す関数で、`p.1` とも書けます。順序対の等号 h に `congrArg Prod.fst h` を使うと第一成分の等号が得られます。 -/
+DefinitionDoc Prod.fst as "Prod.fst"
+
+/-- `Prod.snd (a, b) = b` です。任意の順序対 p の第二成分を返す関数で、`p.2` とも書けます。順序対の等号 h に `congrArg Prod.snd h` を使うと第二成分の等号が得られます。 -/
+DefinitionDoc Prod.snd as "Prod.snd"
+
+/-- `Finset.insert_eq_of_mem : a ∈ A → insert a A = A` です。型 α の等号が判定できるとき、所属の証明 ha から `Finset.insert_eq_of_mem ha` で集合の等号が得られます。 -/
+TheoremDoc Finset.insert_eq_of_mem as "Finset.insert_eq_of_mem"
+
+/-- `Finset.mem_powerset : S ∈ A.powerset ↔ S ⊆ A` です。`rw [Finset.mem_powerset] at hS` は冪集合への所属の仮定を包含に書き換えます。ゴールでも同様に使えます。 -/
+TheoremDoc Finset.mem_powerset as "Finset.mem_powerset"
+
+/-- `Finset.mem_singleton : x ∈ ({a} : Finset α) ↔ x = a` です。`rw [Finset.mem_singleton] at hx` で一点集合への所属を等号に変えられます。 -/
+TheoremDoc Finset.mem_singleton as "Finset.mem_singleton"
+
+/-- `Finset.mem_insert : x ∈ insert a A ↔ x = a ∨ x ∈ A` です。等号が判定できる型の有限集合について、挿入への所属を選言に書き換えます。`rw [Finset.mem_insert] at hx` の後に `rcases hx with he | hx` で候補を分けられます。 -/
+TheoremDoc Finset.mem_insert as "Finset.mem_insert"
+
+/-- `Finset.mem_product : p ∈ A ×ˢ B ↔ p.1 ∈ A ∧ p.2 ∈ B` です。`rw [Finset.mem_product]` で有限集合の直積への所属を二成分の連言に直します。 -/
+TheoremDoc Finset.mem_product as "Finset.mem_product"
+
+/-- `Finset.card_powerset A : A.powerset.card = 2 ^ A.card` です。`rw [Finset.card_powerset]` で冪集合の要素数を 2 のべきに書き換えます。 -/
 TheoremDoc Finset.card_powerset as "Finset.card_powerset"
-/-- 等号の両辺に同じ関数を適用して得られる等号。 -/
+
+/-- `h : a = b` に対して `congrArg f h : f a = f b` です。例えば順序対の等号 h から `congrArg Prod.fst h` で第一成分の等号を得られます。 -/
 TheoremDoc congrArg as "congrArg"
-/-- 順序対の等号と成分ごとの等号の連言は同値。 -/
+
+/-- `TextII.pairEqIff a c b d : (a, b) = (c, d) ↔ a = c ∧ b = d` です。例えば `(TextII.pairEqIff a c b d).mp h` で順序対の等号 h から二成分の等号を取り出せます。 -/
 TheoremDoc TextII.pairEqIff as "TextII.pairEqIff"
-/-- 直積の要素数は両有限集合の要素数の積。 -/
+
+/-- `Finset.card_product A B : (A ×ˢ B).card = A.card * B.card` です。`rw [Finset.card_product]` で直積の要素数を積に書き換えます。ゴールも `A ×ˢ B` の記法で書くと直接照合できます。 -/
 TheoremDoc Finset.card_product as "Finset.card_product"
-/-- 三元の列挙集合の要素数が3であることは、三元が相異なることと同値。 -/
+
+/-- `Finset.card_triple_eq_three_iff : ({a, b, c} : Finset α).card = 3 ↔ a ≠ b ∧ a ≠ c ∧ b ≠ c` です。`Finset.card_triple_eq_three_iff.mpr ⟨hab, hac, hbc⟩` で異なる三元から要素数 3 を得られます。 -/
 TheoremDoc Finset.card_triple_eq_three_iff as "Finset.card_triple_eq_three_iff"
-/-- 有限集合の冪集合の要素数。 -/
+
+/-- `TextII.powersetCard A : A.powerset.card = 2 ^ A.card` です。第10問の公式をこの名前で再利用します。`rw [TextII.powersetCard, hA]` で既知の要素数に書き換えられます。 -/
 TheoremDoc TextII.powersetCard as "TextII.powersetCard"
 
-/-- 部分型の元の値が等しければ元が等しい。 -/
+/-- 部分型について `Subtype.ext : x.val = y.val → x = y` です。元の値が等しいことから部分型の元の等号が従います。`apply Subtype.ext` で値の等号に帰着できます。 -/
 TheoremDoc Subtype.ext as "Subtype.ext"
 
-/-- 順序対の各成分が等しければ順序対が等しい。 -/
+/-- 順序対について `Prod.ext : p.1 = q.1 → p.2 = q.2 → p = q` です。`apply Prod.ext` で組全体の等号を二成分の等号に分けます。 -/
 TheoremDoc Prod.ext as "Prod.ext"

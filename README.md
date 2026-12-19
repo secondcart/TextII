@@ -70,7 +70,9 @@
 
 [第7回の改訂](REVIEW_CHANGES.md#第7回の改訂) では、所属条件を論理式に直して集合の等式を示します。第19問は二度に分けて集合を除く等式、第20問は二つの De Morgan の法則を組み合わせる等式です。[解説](docs/world07.md) に紙の課題3件と解答例、[補助教材](Test/World07Calc.lean) に別解と公理の確認を収めました。
 
-[第8回の改訂](REVIEW_CHANGES.md#第8回の改訂) では、正の添字の値を実数に移す二段階の型変換と、集合族を作る `fun` の読み方を説明します。第20・22・24問は既習のタクティクで証明する形に整理しました。第7回の括弧表示と定理解禁も調整しています。[解説](docs/world08.md) に紙の課題3件と解答例、[補助教材](Test/World08Supplement.lean) に表示の回帰テスト、具体例と公理の確認を収めました。全996問の模範解答は計4,239手です。
+[第8回の改訂](REVIEW_CHANGES.md#第8回の改訂) では、正の添字の値を実数に移す二段階の型変換と、集合族を作る `fun` の読み方を説明します。第20・22・24問は既習のタクティクで証明する形に整理しました。第7回の括弧表示と定理解禁も調整しています。[解説](docs/world08.md) に紙の課題3件と解答例、[補助教材](Test/World08Supplement.lean) に表示の回帰テスト、具体例と公理の確認を収めました。第23問では関数を添字に適用したゴールの読み方も説明しています。
+
+[第9回の改訂](REVIEW_CHANGES.md#第9回の改訂) では、具体的な列挙と自動判定を中心にした問題を、所属条件の証明と一般の有限集合の要素数の公式を使う演習に改めました。[解説](docs/world09.md) に紙の課題4件と解答例、[補助教材](Test/World09Supplement.lean) に列挙、表示と公式を使う証明を収めました。全996問の模範解答は計4,282手です。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
@@ -87,6 +89,9 @@ lake env lean Test/World03Supplement.lean
 lake env lean Test/World04Supplement.lean
 lake env lean Test/World05Axioms.lean
 lake env lean Test/World06Supplement.lean
+lake env lean Test/World07Calc.lean
+lake env lean Test/World08Supplement.lean
+lake env lean Test/World09Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py

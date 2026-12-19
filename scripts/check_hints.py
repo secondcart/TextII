@@ -143,6 +143,57 @@ def main():
             assert '↑↑n' in doc['content'] and '(n.val : ℝ)' in doc['content'], path
         family_items.append(name)
     assert len(family_items) == 33
+    power_items = []
+    topic = (ROOT / 'Game/Topics/PowersetsProducts.lean').read_text(encoding='utf-8')
+    for description, kind, name in re.findall(
+        r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic
+    ):
+        path = DATA / f'doc__{kind.lower()}__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        signature = re.search(r'`[^`]+`', description)[0]
+        assert doc['name'] == name and doc['introducedIn'], path
+        assert signature in doc['content'] and len(doc['content']) > len(signature), path
+        power_items.append(name)
+    assert len(power_items) == 27
+    insert_doc = json.loads((DATA / 'doc__definition__Insert.insert.json').read_text(encoding='utf-8'))
+    assert 'x ∈ insert a A ↔ x = a ∨ x ∈ A' in insert_doc['content']
+
+    for kind, name, number in [
+        ('theorem', 'Finset.insert_eq_of_mem', 7), ('definition', 'Insert.insert', 7),
+        ('theorem', 'Finset.mem_powerset', 8),
+        ('theorem', 'Finset.mem_singleton', 8),
+        ('theorem', 'Finset.mem_insert', 9),
+        ('definition', 'Prod.fst', 12), ('definition', 'Prod.snd', 12),
+        ('theorem', 'Prod.ext', 12), ('theorem', 'Finset.mem_product', 24),
+        ('theorem', 'Subtype.ext', 29), ('theorem', 'trans', 29),
+        ('definition', 'Trans.trans', 29),
+    ]:
+        path = DATA / f'doc__{kind}__{name}.json'
+        assert json.loads(path.read_text(encoding='utf-8'))['introducedIn'] == [
+            {'world': 'PowersetsProducts', 'level': number}
+        ], path
+
+    # The items must be usable at the actual first exercises, not merely documented.
+    for world, number, kind, name, locked in [
+        ('PowersetsProducts', 7, 'theorems', 'Finset.insert_eq_of_mem', False),
+        ('PowersetsProducts', 7, 'definitions', 'Insert.insert', False),
+        ('PowersetsProducts', 8, 'theorems', 'Finset.mem_powerset', False),
+        ('PowersetsProducts', 12, 'theorems', 'Prod.ext', False),
+        ('PowersetsProducts', 12, 'definitions', 'Prod.fst', False),
+        ('PowersetsProducts', 24, 'theorems', 'Finset.mem_product', False),
+        ('PowersetsProducts', 28, 'theorems', 'Subtype.ext', True),
+        ('PowersetsProducts', 28, 'theorems', 'trans', True),
+        ('PowersetsProducts', 29, 'theorems', 'Subtype.ext', False),
+        ('PowersetsProducts', 29, 'theorems', 'trans', False),
+        ('EquivalenceRelations', 10, 'theorems', 'trans', False),
+        ('Bijections', 10, 'theorems', 'trans', False),
+        ('OrderRelations', 3, 'theorems', 'Subtype.ext', False),
+        ('Maps', 31, 'theorems', 'Subtype.ext', False),
+    ]:
+        path = DATA / f'level__{world}__{number}.json'
+        items = json.loads(path.read_text(encoding='utf-8'))[kind]
+        matching = [item for item in items if item['name'] == name]
+        assert len(matching) == 1 and matching[0]['locked'] == locked, (path, name, matching)
     for name, number in [('relativeDeMorganUnion', 13), ('relativeDeMorganInter', 14),
                          ('interDistribUnion', 16), ('unionDistribInter', 17), ('symDiffEmptyIff', 19)]:
         path = DATA / f'doc__theorem__TextII.{name}.json'
@@ -154,7 +205,9 @@ def main():
         ('SetOperations', 20, (r'`U \ A ∪ U \ B ∩ (U \ C)`',)),
         ('SetFamilies', 15, ('↑↑n', '(n.val : ℝ)', '第4回')),
         ('SetFamilies', 16, ('↑↑n', '(n.val : ℝ)')),
-        ('SetFamilies', 23, (r'`fun i => U \ A i`', '束縛変数')),
+        ('SetFamilies', 23, (r'`fun i => U \ A i`', '束縛変数', r'`(fun i => U \ A i) i`')),
+        ('PowersetsProducts', 1, ('`𝒫 A`',)),
+        ('PowersetsProducts', 20, ('`A ×ˢ B`',)),
     ]:
         path = DATA / f'level__{world}__{number}.json'
         assert all(token in json.loads(path.read_text(encoding='utf-8'))['introduction'] for token in tokens), path
@@ -228,7 +281,8 @@ def main():
     print(f'PASS: {flexible} extra-fact probes, {detours} renamed detours, {with_saved} saved results.')
     print(f'PASS: {len(set_items)} revised world 6 inventory entries and {renamed} proofs with renamed locals.')
     print(f'PASS: {len(operation_items)} revised world 7 and shared inventory descriptions.')
-    print(f'PASS: {len(family_items)} world 8 inventory descriptions, 5 world 7 unlocks, 5 exported introductions.')
+    print(f'PASS: {len(family_items)} world 8 inventory descriptions, 5 world 7 unlocks, 7 exported introductions.')
+    print(f'PASS: {len(power_items)} world 9 inventory descriptions and 12 unlock positions.')
 
 
 if __name__ == '__main__':

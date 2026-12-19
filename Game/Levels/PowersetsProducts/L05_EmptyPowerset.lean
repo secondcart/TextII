@@ -5,17 +5,14 @@ Level 5
 Title "空集合の冪集合は一点集合"
 
 Introduction "
-空集合の冪集合には空集合そのものが一つだけ含まれます。集合の集合なので外延性は一段だけ使います。
+空集合の部分集合にはどのような集合があり得るでしょうか。第6回の外延性と、互いの包含から集合の等号を得る方法を組み合わせます。
 "
 
 /-- 空集合の冪集合は一点集合。 -/
 Statement {α : Type*} : Set.powerset (∅ : Set α) = ({∅} : Set (Set α)) := by
-  Hint "結論が目標に合う規則を選び、残る前提を確かめます。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "冪集合の元として任意の集合 B を取ります。"
-  Hint (hidden := true) "入力例　`intro B`"
-  intro B
+  Hint "外延性で任意の部分集合候補 B について、両方の集合への所属を比べます。"
+  Hint (hidden := true) "入力例　`ext B`"
+  ext B
   Hint "同値を二方向に分けます。最初は `{B} ∈ 𝒫 ∅ → {B} ∈ \{∅}` です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor

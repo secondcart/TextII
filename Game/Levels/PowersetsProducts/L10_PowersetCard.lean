@@ -10,7 +10,7 @@ Introduction "
 
 /-- 冪集合の要素数。 -/
 Statement {α : Type*} (A : Finset α) : A.powerset.card = 2 ^ A.card := by
-  Hint "必要な仮定をそろえて使えば、結論が目標と一致します。"
+  Hint "有限集合の冪集合の要素数を与える Mathlib の公式を探しましょう。"
   Hint (hidden := true) "入力例　`exact Finset.card_powerset {A}`"
   exact Finset.card_powerset A
 

@@ -166,7 +166,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'Inference' and i in (14, 16, 21))
                 or (name == 'Sets' and i in (12, 19, 24))
                 or (name == 'SetOperations' and i in (11, 13, 18))
-                or (name == 'SetFamilies' and i in (11, 20, 26))):
+                or (name == 'SetFamilies' and i in (11, 20, 26))
+                or (name == 'PowersetsProducts' and i in (9, 14, 25, 29))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -430,6 +431,7 @@ levels8 = sorted((root/'Game/Levels/SetFamilies').glob('L*.lean'))
 texts8 = [p.read_text(encoding='utf-8') for p in levels8]
 assert '↑↑n' in texts8[14] and '↑↑n' in texts8[15] and '↑↑n' in topics8
 assert r'`fun i => U \\ A i`' in texts8[22] and '束縛変数' in texts8[22]
+assert r'`(fun i => U \\ A i) i`' in texts8[22] and r'`U \\ A i` と同じ意味' in texts8[22]
 for i in (20, 22, 24):
     proof = expected[139+i-1].split(' := by\n',1)[1]
     assert not re.search(r'\bfun\b', proof), (i, 'world 8 proof uses tactics')
@@ -455,6 +457,29 @@ for i, lemma in [(10,'powersetCard'), (12,'pairEqIff')]:
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics9, lemma
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/PowersetsProducts').glob('L*.lean'))
 assert len(list((root/'Game/Levels/PowersetsProducts').glob('L*.lean'))) == 29
+levels9 = sorted((root/'Game/Levels/PowersetsProducts').glob('L*.lean'))
+texts9 = [p.read_text(encoding='utf-8') for p in levels9]
+proofs9 = [example.split(' := by\n',1)[1] for example in expected[166:195]]
+for i in (7, 8, 9, 21, 22, 24, 25, 26, 27, 28):
+    assert len(proofs9[i-1].splitlines()) >= 2 and 'decide' not in proofs9[i-1], (i, 'reason about the sets')
+assert proofs9[4].startswith('  ext B\n') and proofs9[28].startswith('  ext p\n')
+assert 'congrArg Prod.fst' in proofs9[11] and 'congrArg Prod.snd' in proofs9[11]
+assert 'apply Prod.ext' in proofs9[11]
+assert '𝒫 A' in texts9[0]
+for i in (22, 26, 28):
+    assert 'hA : A.card = 3' in texts9[i-1], (i, 'use general finite sets')
+    assert 'rw [TextII.powersetCard' in proofs9[i-1] or 'rw [Finset.card_product]' in proofs9[i-1]
+for i in (20, 24, 25, 26, 28):
+    assert '×ˢ' in texts9[i-1].split('\nStatement ')[1].split(' := by')[0]
+assert '.trans' not in proofs9[25]
+assert 'Subtype.ext' not in texts9[11].split('NewTheorem ')[1].splitlines()[0]
+assert 'NewTheorem Subtype.ext «trans»' in texts9[28]
+for item in re.findall(r'^(?:Theorem|Definition)Doc (\S+) as ', topics9, re.M):
+    doc = re.search(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Theorem|Definition)Doc '+re.escape(item)+r' as ', topics9)
+    assert doc and '`' in doc[1] and len(doc[1].strip()) > 50, (item, 'world 9 inventory')
+supplement9 = (root/'Test/World09Supplement.lean').read_text(encoding='utf-8')
+assert supplement9.count('fail_if_success decide') == 3 and '𝒫 A' in supplement9
+
 topics10 = (root/'Game/Topics/Relations.lean').read_text(encoding='utf-8')
 for i, lemma in [(18, 'dvdRelRefl'), (19, 'dvdRelTrans'), (20, 'dvdRelNotSymm'), (21, 'dvdRelNotAntisymm'), (23, 'evenDiffRefl'), (24, 'evenDiffSymm'), (25, 'evenDiffNotAntisymm'), (26, 'evenDiffTrans')]:
     example = expected[195+i-1]

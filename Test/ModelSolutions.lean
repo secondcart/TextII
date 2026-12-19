@@ -1488,8 +1488,7 @@ example {α : Type*} (A : Set α) (a : α) : ({a} : Set α) ∈ Set.powerset A �
 
 -- 9.5 空集合の冪集合は一点集合
 example {α : Type*} : Set.powerset (∅ : Set α) = ({∅} : Set (Set α)) := by
-  apply Set.ext
-  intro B
+  ext B
   constructor
   intro hB
   exact Set.Subset.antisymm hB (Set.empty_subset B)
@@ -1504,17 +1503,26 @@ example {α : Type*} (A B : Set α) (hAB : A ⊆ B) : Set.powerset A ⊆ Set.pow
   have hxA : x ∈ A := hS hx
   exact hAB hxA
 
--- 9.7 有限集合の要素数
-example : ({1, 1, 2, 3} : Finset ℕ).card = 3 := by
-  decide
+-- 9.7 有限集合では重複を数えない
+example {α : Type*} [DecidableEq α] (A : Finset α) (a : α) (ha : a ∈ A) : (insert a A).card = A.card := by
+  have he : insert a A = A := Finset.insert_eq_of_mem ha
+  rw [he]
 
--- 9.8 二つの元を持つ集合の冪集合
-example : TextII.two.powerset = ({∅, {1}, {2}, {1, 2}} : Finset (Finset ℕ)) := by
-  decide
+-- 9.8 一点集合は有限集合の冪集合に属するか
+example (n : ℕ) (hn : n ∈ TextII.two) : ({n} : Finset ℕ) ∈ TextII.two.powerset := by
+  rw [Finset.mem_powerset]
+  intro x hx
+  rw [Finset.mem_singleton] at hx
+  subst x
+  exact hn
 
--- 9.9 二つの元から作る部分集合の個数
-example : TextII.two.powerset.card = 4 := by
-  decide
+-- 9.9 冪集合から元の候補を取り出す
+example (S : Finset ℕ) (hS : S ∈ TextII.two.powerset) (x : ℕ) (hx : x ∈ S) : x = 1 ∨ x = 2 := by
+  rw [Finset.mem_powerset] at hS
+  have ht : x ∈ TextII.two := hS hx
+  unfold TextII.two at ht
+  rw [Finset.mem_insert, Finset.mem_singleton] at ht
+  exact ht
 
 -- 9.10 冪集合の要素数
 example {α : Type*} (A : Finset α) : A.powerset.card = 2 ^ A.card := by
@@ -1531,18 +1539,18 @@ example {α β : Type*} (a c : α) (b d : β) : ((a, b) : α × β) = (c, d) ↔
   constructor
   intro h
   constructor
-  exact congrArg (fun p : α × β => p.1) h
-  exact congrArg (fun p : α × β => p.2) h
+  exact congrArg Prod.fst h
+  exact congrArg Prod.snd h
   intro h
   rcases h with ⟨hac, hbd⟩
-  subst c
-  subst d
-  rfl
+  apply Prod.ext
+  exact hac
+  exact hbd
 
 -- 9.13 順序対は順番を区別する
 example : ((1, 2) : ℕ × ℕ) ≠ (2, 1) := by
   intro h
-  have hbad : (1 : ℕ) = 2 := congrArg (fun p : ℕ × ℕ => p.1) h
+  have hbad : (1 : ℕ) = 2 := congrArg Prod.fst h
   norm_num at hbad
 
 -- 9.14 補足：Kuratowski の構成と第一成分
@@ -1589,49 +1597,84 @@ example : Set.prod ({1} : Set ℕ) ({2} : Set ℕ) ≠ Set.prod ({2} : Set ℕ) 
   norm_num at hbad
 
 -- 9.20 有限集合の直積の要素数
-example {α β : Type*} (A : Finset α) (B : Finset β) : (A.product B).card = A.card * B.card := by
+example {α β : Type*} (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.card * B.card := by
   exact Finset.card_product A B
 
--- 9.21 三つの元の冪集合を列挙する
-example : TextII.letters.powerset = ({∅, {TextII.Letter.a}, {TextII.Letter.b}, {TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b}, {TextII.Letter.a, TextII.Letter.c}, {TextII.Letter.b, TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b, TextII.Letter.c}} : Finset (Finset TextII.Letter)) := by
-  decide
+-- 9.21 三元集合の冪集合に二元集合が属する
+example : ({TextII.Letter.a, TextII.Letter.c} : Finset TextII.Letter) ∈ TextII.letters.powerset := by
+  rw [Finset.mem_powerset]
+  intro x hx
+  rw [Finset.mem_insert, Finset.mem_singleton] at hx
+  rcases hx with ha | hc
+  subst x
+  unfold TextII.letters
+  rw [Finset.mem_insert]
+  left
+  rfl
+  subst x
+  unfold TextII.letters
+  rw [Finset.mem_insert, Finset.mem_insert, Finset.mem_singleton]
+  right
+  right
+  rfl
 
--- 9.22 三つの元の冪集合の要素数
-example : TextII.letters.powerset.card = 8 := by
+-- 9.22 三元の有限集合に冪集合の公式を適用する
+example {α : Type*} (A : Finset α) (hA : A.card = 3) : A.powerset.card = 8 := by
   rw [TextII.powersetCard]
-  decide
+  rw [hA]
+  norm_num
 
 -- 9.23 発展：相異なる三元の冪集合の要素数
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).powerset.card = 8 := by
   have hcard : ({a, b, c} : Finset α).card = 3 := Finset.card_triple_eq_three_iff.mpr ⟨hab, hac, hbc⟩
   norm_num [TextII.powersetCard, hcard]
 
--- 9.24 A × B の列挙
-example : TextII.exerciseA.product TextII.exerciseB = ({(1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)} : Finset (ℕ × ℕ)) := by
-  decide
+-- 9.24 有限集合の直積への所属
+example : (2, 5) ∈ TextII.exerciseA ×ˢ TextII.exerciseB := by
+  rw [Finset.mem_product]
+  constructor
+  unfold TextII.exerciseA
+  rw [Finset.mem_insert, Finset.mem_insert, Finset.mem_singleton]
+  right
+  left
+  rfl
+  unfold TextII.exerciseB
+  rw [Finset.mem_insert, Finset.mem_singleton]
+  right
+  rfl
 
--- 9.25 B × A の列挙
-example : TextII.exerciseB.product TextII.exerciseA = ({(4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3)} : Finset (ℕ × ℕ)) := by
-  decide
+-- 9.25 直積の順序を入れ替える
+example (a b : ℕ) (hab : (a, b) ∈ TextII.exerciseA ×ˢ TextII.exerciseB) : (b, a) ∈ TextII.exerciseB ×ˢ TextII.exerciseA := by
+  rw [Finset.mem_product] at hab
+  rw [Finset.mem_product]
+  exact ⟨hab.2, hab.1⟩
 
--- 9.26 直積の要素数
-example : (TextII.exerciseA.product TextII.exerciseB).card = 6 := by
-  refine (Finset.card_product TextII.exerciseA TextII.exerciseB).trans ?_
-  decide
+-- 9.26 直積の公式を要素数の仮定に適用する
+example {α β : Type*} (A : Finset α) (B : Finset β) (hA : A.card = 3) (hB : B.card = 2) : (A ×ˢ B).card = 6 := by
+  rw [Finset.card_product]
+  rw [hA, hB]
 
--- 9.27 B の冪集合を列挙する
-example : TextII.exerciseB.powerset = ({∅, {4}, {5}, {4, 5}} : Finset (Finset ℕ)) := by
-  decide
+-- 9.27 部分集合にならない有限集合
+example (S : Finset ℕ) (h : 6 ∈ S) : S ∉ TextII.exerciseB.powerset := by
+  intro hS
+  rw [Finset.mem_powerset] at hS
+  have h6 : 6 ∈ TextII.exerciseB := hS h
+  unfold TextII.exerciseB at h6
+  rw [Finset.mem_insert, Finset.mem_singleton] at h6
+  rcases h6 with h4 | h5
+  norm_num at h4
+  norm_num at h5
 
--- 9.28 B の冪集合の要素数
-example : TextII.exerciseB.powerset.card = 4 := by
-  rw [TextII.powersetCard]
-  decide
+-- 9.28 冪集合と直積の公式を組み合わせる
+example {α β : Type*} (A : Finset α) (B : Finset β) (hA : A.card = 3) (hB : B.card = 2) : (A.powerset ×ˢ B.powerset).card = 32 := by
+  rw [Finset.card_product]
+  rw [TextII.powersetCard, TextII.powersetCard]
+  rw [hA, hB]
+  norm_num
 
 -- 9.29 空集合との直積
 example {α β : Type*} (A : Set α) : Set.prod A (∅ : Set β) = (∅ : Set (α × β)) := by
-  apply Set.ext
-  intro p
+  ext p
   constructor
   intro h
   exact h.2

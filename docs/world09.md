@@ -2,11 +2,12 @@
 
 [学習ルート](curriculum.md)　｜　[教材トップ](../README.md)
 
-全29問。部分集合を一つの元として扱い、順序対から直積を調べることが目標です。各問の解答は必要なときだけ開いてください。
+全29問。部分集合を一つの元として扱い、順序対から直積を調べます。有限集合の列挙は紙で、数え上げは一般の公式でも確かめましょう。各問の解答は必要なときだけ開いてください。
+
 
 ## 第1問　冪集合の定義
 
-A の冪集合の元は A の部分集合です。`A : Set α` ならば冪集合の型は `Set (Set α)` です。
+A の冪集合の元は A の部分集合です。`A : Set α` ならば冪集合の型は `Set (Set α)` です。`Set.powerset A` はゴールでは `𝒫 A` と表示されます。元が一つもない集合の冪集合には何が入るでしょうか。
 
 ```lean
 example {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by
@@ -30,9 +31,7 @@ example {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by
 
 ## 第2問　空集合は冪集合の元
 
-空集合はどんな集合の部分集合でもあります。冪集合の定義からこの事実を使います。
-
-ここで示すのは `∅ ∈ 𝒫 A` です。
+空集合はどんな集合の部分集合でもあります。第1問の所属と包含の対応を使い、第6回で得た空集合の包含の定理を思い出しましょう。
 
 ```lean
 example {α : Type*} (A : Set α) : (∅ : Set α) ∈ Set.powerset A := by
@@ -56,9 +55,7 @@ example {α : Type*} (A : Set α) : (∅ : Set α) ∈ Set.powerset A := by
 
 ## 第3問　集合自身は冪集合の元
 
-A 自身も A の部分集合です。包含の定義に戻って証明します。
-
-ここで示すのは `A ∈ 𝒫 A` です。
+今回は元の集合 A 自身を、冪集合の一つの元として扱います。A の任意の元はどの集合に属しますか。
 
 ```lean
 example {α : Type*} (A : Set α) : A ∈ Set.powerset A := by
@@ -83,9 +80,7 @@ example {α : Type*} (A : Set α) : A ∈ Set.powerset A := by
 
 ## 第4問　一点集合が冪集合に属する条件
 
-a 一つからなる集合が A の部分集合であることと、a が A に属することは同値です。
-
-途中で `x = a` が分かると、どの条件に使えるでしょうか。
+一点集合が A の部分集合であることを、唯一の元が A に属するという条件に置き換えます。第6回の一点集合への所属の定理を使いましょう。
 
 ```lean
 example {α : Type*} (A : Set α) (a : α) : ({a} : Set α) ∈ Set.powerset A ↔ a ∈ A := by
@@ -117,7 +112,7 @@ example {α : Type*} (A : Set α) (a : α) : ({a} : Set α) ∈ Set.powerset A �
 
 ## 第5問　空集合の冪集合は一点集合
 
-空集合の冪集合には空集合そのものが一つだけ含まれます。集合の集合なので外延性は一段だけ使います。
+空集合の部分集合にはどのような集合があり得るでしょうか。第6回の外延性と、互いの包含から集合の等号を得る方法を組み合わせます。
 
 ```lean
 example {α : Type*} : Set.powerset (∅ : Set α) = ({∅} : Set (Set α)) := by
@@ -134,8 +129,7 @@ example {α : Type*} : Set.powerset (∅ : Set α) = ({∅} : Set (Set α)) := b
 
 ```lean
 example {α : Type*} : Set.powerset (∅ : Set α) = ({∅} : Set (Set α)) := by
-  apply Set.ext
-  intro B
+  ext B
   constructor
   intro hB
   exact Set.Subset.antisymm hB (Set.empty_subset B)
@@ -173,12 +167,12 @@ example {α : Type*} (A B : Set α) (hAB : A ⊆ B) : Set.powerset A ⊆ Set.pow
 
 </details>
 
-## 第7問　有限集合の要素数
+## 第7問　有限集合では重複を数えない
 
-`Finset α` は有限集合です。`Set α` とは別の型で、`card` は要素数を自然数で返します。同じ元を二度列挙しても一度だけ数えます。
+`Finset α` は有限集合の型、`A.card` はその要素数です。等号を判定できる型 `[DecidableEq α]` では `insert a A` と書いて新しい元を加えられます。すでに入っている元なら集合は変わりません。例えば 1, 1, 2, 3 を列挙しても異なる元は三つです。今回は具体的な数によらず、重複を加えても要素数が変わらないことを示します。
 
 ```lean
-example : ({1, 1, 2, 3} : Finset ℕ).card = 3 := by
+example {α : Type*} [DecidableEq α] (A : Finset α) (a : α) (ha : a ∈ A) : (insert a A).card = A.card := by
   -- ここから証明
 ```
 
@@ -186,23 +180,24 @@ example : ({1, 1, 2, 3} : Finset ℕ).card = 3 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-有限集合の元を列挙するとき、同じ数を二度書いても元は増えません。異なる数は 1、2、3 の三つです。
+a が既に A に入っているなら、a を加えても元は増えず集合は A のままです。集合の等号を要素数の式に代入すると、要素数も同じになります。
 
 ### Lean での証明
 
 ```lean
-example : ({1, 1, 2, 3} : Finset ℕ).card = 3 := by
-  decide
+example {α : Type*} [DecidableEq α] (A : Finset α) (a : α) (ha : a ∈ A) : (insert a A).card = A.card := by
+  have he : insert a A = A := Finset.insert_eq_of_mem ha
+  rw [he]
 ```
 
 </details>
 
-## 第8問　二つの元を持つ集合の冪集合
+## 第8問　一点集合は有限集合の冪集合に属するか
 
-`TextII.two` は自然数 1 と 2 からなる `Finset` です。空集合、二つの一点集合、集合自身の四つが部分集合です。
+`TextII.two` は自然数 1 と 2 からなる有限集合です。`A.powerset` も有限集合で、元は A の有限部分集合です。第4問と同様に、一点集合への所属を等号に直して考えます。
 
 ```lean
-example : TextII.two.powerset = ({∅, {1}, {2}, {1, 2}} : Finset (Finset ℕ)) := by
+example (n : ℕ) (hn : n ∈ TextII.two) : ({n} : Finset ℕ) ∈ TextII.two.powerset := by
   -- ここから証明
 ```
 
@@ -210,25 +205,27 @@ example : TextII.two.powerset = ({∅, {1}, {2}, {1, 2}} : Finset (Finset ℕ)) 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-1 と 2 をそれぞれ入れるかどうかで部分集合が決まります。どちらも入れない場合と両方を入れる場合も含めて四通りです。
+一点集合の元は n だけです。n がもとの有限集合に属するなら一点集合はその部分集合になり、冪集合の元になります。
 
 ### Lean での証明
 
 ```lean
-example : TextII.two.powerset = ({∅, {1}, {2}, {1, 2}} : Finset (Finset ℕ)) := by
-  decide
+example (n : ℕ) (hn : n ∈ TextII.two) : ({n} : Finset ℕ) ∈ TextII.two.powerset := by
+  rw [Finset.mem_powerset]
+  intro x hx
+  rw [Finset.mem_singleton] at hx
+  subst x
+  exact hn
 ```
 
 </details>
 
-## 第9問　二つの元から作る部分集合の個数
+## 第9問　冪集合から元の候補を取り出す
 
-1 と 2 のそれぞれを入れるか入れないかで四通りになります。
-
-まず手で候補を挙げてから、有限個の計算で予想を確かめます。
+有限集合の冪集合の元 S を一つ取り、さらに S の元 x を取ります。x がもとの集合の元に限られることを、包含と列挙された有限集合への所属を使って示しましょう。有限集合の所属にも、第6回の集合と同様に挿入した元との等号か、残りの集合への所属か、という選言が現れます。
 
 ```lean
-example : TextII.two.powerset.card = 4 := by
+example (S : Finset ℕ) (hS : S ∈ TextII.two.powerset) (x : ℕ) (hx : x ∈ S) : x = 1 ∨ x = 2 := by
   -- ここから証明
 ```
 
@@ -236,14 +233,36 @@ example : TextII.two.powerset.card = 4 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二つの元ごとに「選ぶ」「選ばない」の二通りがあります。各部分集合が一通りに数えられるので、個数は 2 × 2 = 4 です。
+S はもとの集合の部分集合なので、S のどの元も 1 または 2 です。したがって、1 と 2 のそれぞれを含めるかどうかで四つの部分集合ができます。有限集合の具体的な列挙は紙でも確かめられます。
 
 ### Lean での証明
 
 ```lean
-example : TextII.two.powerset.card = 4 := by
-  decide
+example (S : Finset ℕ) (hS : S ∈ TextII.two.powerset) (x : ℕ) (hx : x ∈ S) : x = 1 ∨ x = 2 := by
+  rw [Finset.mem_powerset] at hS
+  have ht : x ∈ TextII.two := hS hx
+  unfold TextII.two at ht
+  rw [Finset.mem_insert, Finset.mem_singleton] at ht
+  exact ht
 ```
+
+</details>
+
+### 紙で考える課題
+
+集合 A = {1, 2, 3} の部分集合を要素数 0、1、2、3 ごとにすべて書き出し、全部で何個あるか確かめましょう。また、A の列挙で 1 をもう一度書いても部分集合の個数が変わらない理由を説明しましょう。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+| 要素数 | 部分集合 | 個数 |
+| --- | --- | ---: |
+| 0 | ∅ | 1 |
+| 1 | {1}, {2}, {3} | 3 |
+| 2 | {1, 2}, {1, 3}, {2, 3} | 3 |
+| 3 | {1, 2, 3} | 1 |
+
+全部で 1 + 3 + 3 + 1 = 8 個です。1 を重複して列挙しても元の集合は変わらず、部分集合も増えません。
 
 </details>
 
@@ -299,7 +318,7 @@ example : ((3, true) : ℕ × Bool).1 = 3 ∧ ((3, true) : ℕ × Bool).2 = true
 
 ## 第12問　順序対の等号と成分の等号
 
-順序対が等しいことは、対応する二成分がそれぞれ等しいことと同値です。`congrArg f h` は等号 h の両辺に関数 f を適用します。
+順序対が等しいことは、対応する二成分がそれぞれ等しいことと同値です。`congrArg f h` は等号 h の両辺に関数 f を適用します。`Prod.fst` と `Prod.snd` はそれぞれ第一成分と第二成分を取り出す関数です。逆向きでは、二成分の等号から組全体の等号を作る `Prod.ext` を使います。
 
 ```lean
 example {α β : Type*} (a c : α) (b d : β) : ((a, b) : α × β) = (c, d) ↔ a = c ∧ b = d := by
@@ -319,22 +338,20 @@ example {α β : Type*} (a c : α) (b d : β) : ((a, b) : α × β) = (c, d) ↔
   constructor
   intro h
   constructor
-  exact congrArg (fun p : α × β => p.1) h
-  exact congrArg (fun p : α × β => p.2) h
+  exact congrArg Prod.fst h
+  exact congrArg Prod.snd h
   intro h
   rcases h with ⟨hac, hbd⟩
-  subst c
-  subst d
-  rfl
+  apply Prod.ext
+  exact hac
+  exact hbd
 ```
 
 </details>
 
 ## 第13問　順序対は順番を区別する
 
-(1, 2) と (2, 1) が等しいと仮定すると、第一成分が等しくなり矛盾します。
-
-途中で `1 = 2` が分かると、どの条件に使えるでしょうか。
+成分を入れ替えると順序対は一般に別物になります。第12問のように等号の両辺から第一成分を取り出し、仮にこの二組が等しいとしたら何が従うか考えましょう。
 
 ```lean
 example : ((1, 2) : ℕ × ℕ) ≠ (2, 1) := by
@@ -352,7 +369,7 @@ example : ((1, 2) : ℕ × ℕ) ≠ (2, 1) := by
 ```lean
 example : ((1, 2) : ℕ × ℕ) ≠ (2, 1) := by
   intro h
-  have hbad : (1 : ℕ) = 2 := congrArg (fun p : ℕ × ℕ => p.1) h
+  have hbad : (1 : ℕ) = 2 := congrArg Prod.fst h
   norm_num at hbad
 ```
 
@@ -388,6 +405,17 @@ example {α : Type*} (a b : α) (S : Set α) (hS : S ∈ TextII.kuratowski a b) 
 
 </details>
 
+### 紙で考える課題
+
+a = b のとき、Kuratowski の組 {{a}, {a, b}} はどのような集合になるでしょうか。外側の元の個数と、その元の個数を区別してください。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+a = b なら {a, b} = {a} です。したがって {{a}, {a, b}} = {{a}} です。外側の集合には一点集合 {a} が唯一の元として入り、その内側の集合にも a が唯一の元として入ります。Kuratowski の組自体が a や {a} に等しいという意味ではありません。
+
+</details>
+
 ## 第15問　直積の定義
 
 `A : Set α` と `B : Set β` の直積は `Set (α × β)` 型です。順序対の型 α × β そのものとは異なります。
@@ -414,9 +442,7 @@ example {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) : (a, b) ∈
 
 ## 第16問　直積への所属を証明する
 
-第一成分が A に属し、第二成分が B に属するとき、順序対は直積の元です。
-
-ここで示すのは `(a, b) ∈ A.prod B` です。
+第15問の直積の定義を、所属の証明を組み立てるために使います。第2回の連言の作り方と比較しましょう。
 
 ```lean
 example {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) (ha : a ∈ A) (hb : b ∈ B) : (a, b) ∈ Set.prod A B := by
@@ -427,7 +453,7 @@ example {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) (ha : a ∈ 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-順序対 (a,b) の第一成分 a は A に入り、第二成分 b は B に入る。この二つの事実が直積の所属条件のすべてなので、両方の仮定をその順に組み合わせて証明が完成する。
+順序対 (a,b) の第一成分 a は A に入り、第二成分 b は B に入ります。この二つの事実が直積の所属条件のすべてなので、両方の仮定をその順に組み合わせて証明が完成します。
 
 ### Lean での証明
 
@@ -442,9 +468,7 @@ example {α β : Type*} (A : Set α) (B : Set β) (a : α) (b : β) (ha : a ∈ 
 
 ## 第17問　直積から第一成分の所属を取り出す
 
-p は順序対、`hp` は直積への所属の証明です。二種類の .1 の意味を意識します。
-
-ここで示すのは `p.1 ∈ A` です。
+p は順序対、`hp` は直積への所属の証明です。`p.1` は第一成分そのものですが、`hp.1` は第一成分が指定された集合に属するという証明です。
 
 ```lean
 example {α β : Type*} (A : Set α) (B : Set β) (p : α × β) (hp : p ∈ Set.prod A B) : p.1 ∈ A := by
@@ -527,10 +551,10 @@ example : Set.prod ({1} : Set ℕ) ({2} : Set ℕ) ≠ Set.prod ({2} : Set ℕ) 
 
 ## 第20問　有限集合の直積の要素数
 
-A の元 m 通りのそれぞれに対して B の元 n 通りを選ぶので、直積は m*n 個です。`Finset.product` と `Finset.card` を使います。
+A の元 m 通りのそれぞれに対して B の元 n 通りを選ぶので、直積は m × n 個です。ここから有限集合の直積は `A ×ˢ B` と書きます。`Finset.product A B` と同じ直積ですが、Mathlib の定理の表記に合わせると `rw [Finset.card_product]` で直接書き換えられます。型が `Finset (α × β)` になる点にも注意しましょう。
 
 ```lean
-example {α β : Type*} (A : Finset α) (B : Finset β) : (A.product B).card = A.card * B.card := by
+example {α β : Type*} (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.card * B.card := by
   -- ここから証明
 ```
 
@@ -543,18 +567,18 @@ A の各元に対して、組にする B の元は B の要素数だけ選べま
 ### Lean での証明
 
 ```lean
-example {α β : Type*} (A : Finset α) (B : Finset β) : (A.product B).card = A.card * B.card := by
+example {α β : Type*} (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.card * B.card := by
   exact Finset.card_product A B
 ```
 
 </details>
 
-## 第21問　三つの元の冪集合を列挙する
+## 第21問　三元集合の冪集合に二元集合が属する
 
-`TextII.Letter` は a,b,c の三つの異なる元からなる型です。`TextII.letters` はそれらを集めた有限集合です。空集合、一元集合三つ、二元集合三つ、三元集合一つを列挙します。
+`TextII.Letter` は a,b,c の三つの異なる元を持つ型、`TextII.letters` はそれらを集めた有限集合です。第8・9問の方法で、a と c の二元集合がこの冪集合に属することを確かめましょう。所属条件の選言でどの枝に進むかを考えます。
 
 ```lean
-example : TextII.letters.powerset = ({∅, {TextII.Letter.a}, {TextII.Letter.b}, {TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b}, {TextII.Letter.a, TextII.Letter.c}, {TextII.Letter.b, TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b, TextII.Letter.c}} : Finset (Finset TextII.Letter)) := by
+example : ({TextII.Letter.a, TextII.Letter.c} : Finset TextII.Letter) ∈ TextII.letters.powerset := by
   -- ここから証明
 ```
 
@@ -562,25 +586,37 @@ example : TextII.letters.powerset = ({∅, {TextII.Letter.a}, {TextII.Letter.b},
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-a, b, c のそれぞれを入れるか決めます。元の個数で分ければ、空集合が一つ、一点集合が三つ、二点集合が三つ、全体が一つです。これで過不足なく八つになります。
+二元集合の任意の元は a または c です。a は三元集合の最初の候補、c は最後の候補に一致します。両方の枝で所属を示したので二元集合は部分集合であり、冪集合の元です。
 
 ### Lean での証明
 
 ```lean
-example : TextII.letters.powerset = ({∅, {TextII.Letter.a}, {TextII.Letter.b}, {TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b}, {TextII.Letter.a, TextII.Letter.c}, {TextII.Letter.b, TextII.Letter.c}, {TextII.Letter.a, TextII.Letter.b, TextII.Letter.c}} : Finset (Finset TextII.Letter)) := by
-  decide
+example : ({TextII.Letter.a, TextII.Letter.c} : Finset TextII.Letter) ∈ TextII.letters.powerset := by
+  rw [Finset.mem_powerset]
+  intro x hx
+  rw [Finset.mem_insert, Finset.mem_singleton] at hx
+  rcases hx with ha | hc
+  subst x
+  unfold TextII.letters
+  rw [Finset.mem_insert]
+  left
+  rfl
+  subst x
+  unfold TextII.letters
+  rw [Finset.mem_insert, Finset.mem_insert, Finset.mem_singleton]
+  right
+  right
+  rfl
 ```
 
 </details>
 
-## 第22問　三つの元の冪集合の要素数
+## 第22問　三元の有限集合に冪集合の公式を適用する
 
-部分集合を要素数ごとに分類すると 1+3+3+1=8 個です。
-
-式を整理して `2 ^ TextII.letters.card = 8` という形で考えてみましょう。
+元の並び方や具体的な値は知らず、集合 A の要素数が 3 という情報だけが与えられています。部分集合を全部列挙するのではなく、第10問で得た公式と要素数の仮定を組み合わせます。
 
 ```lean
-example : TextII.letters.powerset.card = 8 := by
+example {α : Type*} (A : Finset α) (hA : A.card = 3) : A.powerset.card = 8 := by
   -- ここから証明
 ```
 
@@ -588,21 +624,22 @@ example : TextII.letters.powerset.card = 8 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-a, b, c は相異なるので元の個数は 3 です。各元に対して入れる・入れないの二通りがあります。したがって冪集合の要素数は 2³ = 8 です。
+A の元は具体的に分からなくても、要素数が 3 と分かれば、冪集合の要素数は 2³ = 8 と求められます。
 
 ### Lean での証明
 
 ```lean
-example : TextII.letters.powerset.card = 8 := by
+example {α : Type*} (A : Finset α) (hA : A.card = 3) : A.powerset.card = 8 := by
   rw [TextII.powersetCard]
-  decide
+  rw [hA]
+  norm_num
 ```
 
 </details>
 
 ## 第23問　発展：相異なる三元の冪集合の要素数
 
-具体的な `Letter` から任意の型 α へ一般化します。等号が決定可能で、a,b,c が相異なるという仮定を使います。今回は三元集合の要素数に関する Mathlib の定理を利用します。
+前問では要素数 3 を仮定しました。今回は任意の型 α で、列挙した三元が相異なるという仮定から要素数 3 自体を導きます。等号を判定できる `[DecidableEq α]` と三元集合の要素数に関する Mathlib の定理を利用します。
 
 ```lean
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).powerset.card = 8 := by
@@ -625,12 +662,12 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 
 </details>
 
-## 第24問　A × B の列挙
+## 第24問　有限集合の直積への所属
 
-`TextII.exerciseA` は 1,2,3、`TextII.exerciseB` は 4,5 からなる有限集合です。各第一成分に対して二つの第二成分があります。
+`TextII.exerciseA = {1, 2, 3}`、`TextII.exerciseB = {4, 5}` です。直積への所属はどちらの成分について、どの集合への所属を示せばよいでしょうか。第16問の考え方を、有限集合についての書き換えで試します。
 
 ```lean
-example : TextII.exerciseA.product TextII.exerciseB = ({(1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)} : Finset (ℕ × ℕ)) := by
+example : (2, 5) ∈ TextII.exerciseA ×ˢ TextII.exerciseB := by
   -- ここから証明
 ```
 
@@ -638,23 +675,33 @@ example : TextII.exerciseA.product TextII.exerciseB = ({(1, 4), (1, 5), (2, 4), 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-第一成分を 1, 2, 3 のどれかに固定し、それぞれに第二成分 4, 5 を組み合わせます。どの順序対もこのどれかに一致し、列挙した六組はすべて直積に属します。
+第一成分 2 は A の二番目の候補です。第二成分 5 は B の二番目の候補です。両方の所属が成り立つので (2,5) は直積に属します。
 
 ### Lean での証明
 
 ```lean
-example : TextII.exerciseA.product TextII.exerciseB = ({(1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)} : Finset (ℕ × ℕ)) := by
-  decide
+example : (2, 5) ∈ TextII.exerciseA ×ˢ TextII.exerciseB := by
+  rw [Finset.mem_product]
+  constructor
+  unfold TextII.exerciseA
+  rw [Finset.mem_insert, Finset.mem_insert, Finset.mem_singleton]
+  right
+  left
+  rfl
+  unfold TextII.exerciseB
+  rw [Finset.mem_insert, Finset.mem_singleton]
+  right
+  rfl
 ```
 
 </details>
 
-## 第25問　B × A の列挙
+## 第25問　直積の順序を入れ替える
 
-先ほどの A × B と順序を交換します。A は 1, 2, 3 から、B は 4, 5 からなる有限集合です。
+A と B の直積に属する任意の組を考えます。集合の順序を入れ替えるなら組の成分をどのように対応させればよいでしょうか。第24問と同じ所属条件を、今度は仮定にも使います。
 
 ```lean
-example : TextII.exerciseB.product TextII.exerciseA = ({(4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3)} : Finset (ℕ × ℕ)) := by
+example (a b : ℕ) (hab : (a, b) ∈ TextII.exerciseA ×ˢ TextII.exerciseB) : (b, a) ∈ TextII.exerciseB ×ˢ TextII.exerciseA := by
   -- ここから証明
 ```
 
@@ -662,25 +709,39 @@ example : TextII.exerciseB.product TextII.exerciseA = ({(4, 1), (4, 2), (4, 3), 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-B × A は第一成分が 4 の三組 (4,1), (4,2), (4,3) と、5 の三組 (5,1), (5,2), (5,3) からなります。どの組も第一成分は B、第二成分は A に入ります。例えば (4,1) は A × B には入りません。
+(a,b) が A × B に属するなら、a は A、b は B に属します。したがって、順序を入れ替えた (b,a) は B × A に属します。A × B と B × A が等しいという意味ではありません。
 
 ### Lean での証明
 
 ```lean
-example : TextII.exerciseB.product TextII.exerciseA = ({(4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3)} : Finset (ℕ × ℕ)) := by
-  decide
+example (a b : ℕ) (hab : (a, b) ∈ TextII.exerciseA ×ˢ TextII.exerciseB) : (b, a) ∈ TextII.exerciseB ×ˢ TextII.exerciseA := by
+  rw [Finset.mem_product] at hab
+  rw [Finset.mem_product]
+  exact ⟨hab.2, hab.1⟩
 ```
 
 </details>
 
-## 第26問　直積の要素数
+### 紙で考える課題
 
-元の集合の要素数は 3 と 2 です。直積の要素数の公式を再利用します。
+A = {1, 2, 3}、B = {4, 5} として、A × B と B × A の元をすべて列挙しましょう。二つの直積に共通の元はありますか。理由も説明してください。
 
-ここで示すのは `(TextII.exerciseA.product TextII.exerciseB).card = 6` です。
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+- A × B = {(1,4), (1,5), (2,4), (2,5), (3,4), (3,5)}。
+- B × A = {(4,1), (4,2), (4,3), (5,1), (5,2), (5,3)}。
+
+共通の元はありません。共通の順序対であれば、その第一成分が A と B の両方に属するはずですが、A と B は共通の元を持たないからです。成分の順序を交換すれば対応付けられますが、二つの直積は同じ集合ではありません。
+
+</details>
+
+## 第26問　直積の公式を要素数の仮定に適用する
+
+今度は具体的な元を指定せず、二つの有限集合の要素数だけを仮定します。`A ×ˢ B` の記法なら、第20問の公式でその要素数を直接書き換えられます。
 
 ```lean
-example : (TextII.exerciseA.product TextII.exerciseB).card = 6 := by
+example {α β : Type*} (A : Finset α) (B : Finset β) (hA : A.card = 3) (hB : B.card = 2) : (A ×ˢ B).card = 6 := by
   -- ここから証明
 ```
 
@@ -688,26 +749,24 @@ example : (TextII.exerciseA.product TextII.exerciseB).card = 6 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-第一成分の選び方は三通りです。どの第一成分に対しても第二成分の選び方は二通りなので、積の法則から直積の要素数は 3 × 2 = 6 です。
+第一成分の選び方は三通り、第二成分の選び方は二通りです。直積の公式で要素数の積に直せば、具体的な元を知らなくても 3 × 2 = 6 と求められます。
 
 ### Lean での証明
 
 ```lean
-example : (TextII.exerciseA.product TextII.exerciseB).card = 6 := by
-  refine (Finset.card_product TextII.exerciseA TextII.exerciseB).trans ?_
-  decide
+example {α β : Type*} (A : Finset α) (B : Finset β) (hA : A.card = 3) (hB : B.card = 2) : (A ×ˢ B).card = 6 := by
+  rw [Finset.card_product]
+  rw [hA, hB]
 ```
 
 </details>
 
-## 第27問　B の冪集合を列挙する
+## 第27問　部分集合にならない有限集合
 
-B の元は 4 と 5 です。今度は順序対ではなく、B の全ての部分集合を数えます。
-
-まず手で候補を挙げてから、有限個の計算で予想を確かめます。
+B の元は 4 と 5 です。任意の有限集合 S が 6 を含むと仮定します。S が B の冪集合の元ではないことを証明しましょう。第9問のように冪集合の所属を包含に直し、B の元の候補を調べます。
 
 ```lean
-example : TextII.exerciseB.powerset = ({∅, {4}, {5}, {4, 5}} : Finset (Finset ℕ)) := by
+example (S : Finset ℕ) (h : 6 ∈ S) : S ∉ TextII.exerciseB.powerset := by
   -- ここから証明
 ```
 
@@ -715,25 +774,30 @@ example : TextII.exerciseB.powerset = ({∅, {4}, {5}, {4, 5}} : Finset (Finset 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-B の元は 4 と 5 です。どちらも選ばない、4 だけを選ぶ、5 だけを選ぶ、両方を選ぶ、の四通りがすべてです。空集合と B 自身も部分集合に含まれます。
+S が B の部分集合なら、S の元 6 は B の元にもなります。しかし B の元は 4 と 5 だけで、6 はどちらにも等しくありません。したがって S は B の冪集合に属しません。
 
 ### Lean での証明
 
 ```lean
-example : TextII.exerciseB.powerset = ({∅, {4}, {5}, {4, 5}} : Finset (Finset ℕ)) := by
-  decide
+example (S : Finset ℕ) (h : 6 ∈ S) : S ∉ TextII.exerciseB.powerset := by
+  intro hS
+  rw [Finset.mem_powerset] at hS
+  have h6 : 6 ∈ TextII.exerciseB := hS h
+  unfold TextII.exerciseB at h6
+  rw [Finset.mem_insert, Finset.mem_singleton] at h6
+  rcases h6 with h4 | h5
+  norm_num at h4
+  norm_num at h5
 ```
 
 </details>
 
-## 第28問　B の冪集合の要素数
+## 第28問　冪集合と直積の公式を組み合わせる
 
-二つの元を持つ B の冪集合には 2^2 = 4 個の部分集合が含まれます。
-
-式を整理して `2 ^ TextII.exerciseB.card = 4` という形で考えてみましょう。
+要素数が 3 と 2 の有限集合から、それぞれ一つの部分集合を選ぶ場合を考えます。二つの冪集合の直積の個数は、元の集合を列挙せずに、二つの公式を組み合わせて求められます。
 
 ```lean
-example : TextII.exerciseB.powerset.card = 4 := by
+example {α β : Type*} (A : Finset α) (B : Finset β) (hA : A.card = 3) (hB : B.card = 2) : (A.powerset ×ˢ B.powerset).card = 32 := by
   -- ここから証明
 ```
 
@@ -741,14 +805,16 @@ example : TextII.exerciseB.powerset.card = 4 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-B は二つの異なる元をもちます。冪集合の個数の公式を使うと 2² = 4 です。全候補を列挙しなくても、各元の採否で個数を確かめられました。
+A の部分集合は 2³ = 8 通り、B の部分集合は 2² = 4 通りです。一つずつ選ぶ順序対は積の法則から 8 × 4 = 32 通りになります。
 
 ### Lean での証明
 
 ```lean
-example : TextII.exerciseB.powerset.card = 4 := by
-  rw [TextII.powersetCard]
-  decide
+example {α β : Type*} (A : Finset α) (B : Finset β) (hA : A.card = 3) (hB : B.card = 2) : (A.powerset ×ˢ B.powerset).card = 32 := by
+  rw [Finset.card_product]
+  rw [TextII.powersetCard, TextII.powersetCard]
+  rw [hA, hB]
+  norm_num
 ```
 
 </details>
@@ -768,17 +834,29 @@ example {α β : Type*} (A : Set α) : Set.prod A (∅ : Set β) = (∅ : Set (�
 ### 紙の証明
 仮に直積に元があると、その第二成分は空集合に属さなくてはなりません。これは不可能なので直積に元はありません。外延性によって直積は空集合と一致します。
 
+次の回以降の分岐に備えて、二つの値の等式から部分型の元の等式を作る `Subtype.ext` と、中間の元を介して関係をつなぐ `trans` も解放します。例えば等式 h : x = y と k : y = z があれば `h.trans k` は x = z の証明になります。今回は使用する必要はありません。
+
 ### Lean での証明
 
 ```lean
 example {α β : Type*} (A : Set α) : Set.prod A (∅ : Set β) = (∅ : Set (α × β)) := by
-  apply Set.ext
-  intro p
+  ext p
   constructor
   intro h
   exact h.2
   intro hf
   exact False.elim hf
 ```
+
+</details>
+
+### 紙で考える課題
+
+空集合どうしの直積は何でしょうか。一般に A × B が空集合になるのはどのようなときでしょうか。必要条件と十分条件の両方を、成分を選べるかどうかから説明しましょう。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+∅ × ∅ = ∅ です。一般に A × B = ∅ であることは、A = ∅ または B = ∅ であることと同値です。一方の集合が空なら、その成分を選べないので直積は空になります。逆に、A と B がともに空でないなら、それぞれから a と b を一つ選べて (a,b) が直積に属します。よって直積は空ではありません。この逆向きの一般的な読み替えには古典論理を使います。ゲームの第29問（片方が空なら直積は空）は排中律を使わずに示せます。
 
 </details>
