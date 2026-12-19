@@ -2,7 +2,9 @@
 
 [学習ルート](curriculum.md)　｜　[教材トップ](../README.md)
 
-全24問。所属・包含・集合の等号を論理式に直すことが目標です。各問の解答は必要なときだけ開いてください。
+全24問。所属・包含・集合の等号を論理式に直すことが目標です。第12・19・24問には、模範解答とは別に開ける紙の課題の解答例があります。
+
+[補助教材](../Test/World06Supplement.lean) では、型の確認、一点集合への所属の別解、因数分解による不等式の証明、符号の等式の矛盾などを Lean で確かめられます。
 
 ## 第1問　列挙した集合への所属
 
@@ -173,7 +175,7 @@ example : ({1, 1, 2, 3} : Set ℤ) = {1, 2, 3} := by
 
 ## 第7問　部分集合の定義
 
-部分集合は制限付き全称量化です。Lean の包含では対象 x は暗黙引数ですが、右辺では明示引数です。
+部分集合は制限付き全称量化です。左辺の包含を仮定 `h` とすると、元 `x` は所属の証明 `hx : x ∈ A` から Lean が読み取れるため、`h hx` と渡します。右辺の全称命題を仮定 `h` とした場合には、元を先に指定して `h x hx` と渡します。
 
 ```lean
 example {α : Type*} (A B : Set α) : (A ⊆ B) ↔ (∀ x : α, x ∈ A → x ∈ B) := by
@@ -230,7 +232,7 @@ example : ({1} : Set ℤ) ⊆ {1, 2} := by
 
 ## 第9問　部分集合の推移性
 
-A の任意の元は B に属し、B の任意の元は C に属します。前ワールドの前件肯定を二回使います。
+A の任意の元は B に属し、B の任意の元は C に属します。第5回第9問で学んだ前件肯定を二回使います。
 
 ```lean
 example {α : Type*} (A B C : Set α) (hAB : A ⊆ B) (hBC : B ⊆ C) : A ⊆ C := by
@@ -330,8 +332,8 @@ example : TextII.squareBelowFour = Set.Ioo (-2 : ℝ) 2 := by
 <details>
 <summary>解説と模範解答を開く</summary>
 
-### 証明を振り返る
-x² < 4 なら x ≤ −2 と x ≥ 2 はともに不可能なので −2 < x < 2 です。逆にこの区間では 2−x と 2+x がともに正で、積 4−x² も正です。等号になる二つの端点は含まれません。
+### 紙の証明
+x² < 4 なら x ≤ −2 と x ≥ 2 はともに不可能なので −2 < x < 2 です。Lean ではこの二つの可能性を排除するために `by_contra` を2回使いました。ここでは実数の順序について排中律による背理法を使っています。逆にこの区間では 2−x と 2+x がともに正で、積 4−x² も正です。この向きは二つの正の差から直接示せます。等号になる二つの端点は含まれません。
 
 ### Lean での証明
 
@@ -352,6 +354,26 @@ example : TextII.squareBelowFour = Set.Ioo (-2 : ℝ) 2 := by
   rcases h with ⟨hl, hr⟩
   nlinarith [mul_pos (sub_pos.mpr hr) (sub_pos.mpr hl)]
 ```
+
+</details>
+
+### 紙で考える課題
+
+任意の実数 x について、`x ^ 2 < 4` と `-2 < x ∧ x < 2` が同値であることを紙で証明しましょう。因数分解 $(2-x)(2+x)=4-x^2$ を利用し、積が正のときに二つの因数がともに負になる可能性も調べてください。端点で何が起きるかも確かめましょう。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+任意の実数 $x$ について、`x ^ 2 < 4` は $4-x^2>0$ と同値です。
+
+$$
+4-x^2=(2-x)(2+x).
+$$
+
+- $x^2<4$ とします。右辺の積が正なので、二つの因数はともに正であるか、ともに負です。ともに負なら $2-x<0$ から $x>2$、$2+x<0$ から $x<-2$ となり矛盾します。したがって両方が正で、$-2<x<2$ が従います。
+- 逆に $-2<x<2$ とします。$2-x>0$ と $2+x>0$ が得られるので、積も正です。よって $4-x^2>0$、すなわち $x^2<4$ です。
+
+$x=-2$ または $x=2$ のときは積が 0 になり、$x^2=4$ です。どちらの端点も含まれません。[補助教材](../Test/World06Supplement.lean) では、第12問と同じ同値を因数分解から証明しています。
 
 </details>
 
@@ -414,7 +436,9 @@ example {α : Type*} (E F : Set α) (hE : ∀ x : α, x ∉ E) (hF : ∀ x : α,
 
 ## 第15問　集合を要素とする集合
 
-整数を元とする集合 `Set ℤ` と、集合を元とする `Set (Set ℤ)` は別の型です。左辺は `Set ℤ` なので右辺の元になれます。
+整数を元とする集合 `Set ℤ` と、集合を元とする `Set (Set ℤ)` は別の型です。例えば `({1} : Set ℤ) ∈ ({1, 2} : Set ℤ)` は型エラーです。右側が要求する元は整数ですが、左側は整数の集合だからです。一方、今回の右側は集合を元に持つので、左側を元として比較できます。
+
+第5問で学んだ `Set.mem_singleton_iff` が表すように、一点集合への所属は唯一の元との等号です。まずその等号をゴールに表示させましょう。
 
 ```lean
 example : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
@@ -425,20 +449,31 @@ example : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-外側の一元集合の唯一の元は、1 だけを含む集合です。所属の左側にある対象も集合なので、二つの集合の等号を確かめることになります。
+外側の集合の唯一の元は、1 だけを含む集合です。`change` で所属を二つの集合の等号に直し、`rfl` で証明しました。`rw [Set.mem_singleton_iff]` を使っても、書き換えた等号が反射的なのでその一手で証明できます。
+
+所属の左側にどの型の対象を置けるかは、右側の集合の元の型で決まります。型の正しい命題が偽である場合には否定の証明を作れます。型エラーの場合は命題を作る段階で型を直す必要があります。
 
 ### Lean での証明
 
 ```lean
 example : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
-  simp
+  change ({1} : Set ℤ) = {1}
+  rfl
 ```
 
 </details>
 
 ## 第16問　混合集合：数の符号の所属
 
-C は数1と一点集合(1)を元に持ちます。Lean では元の型を統一するため、数・一点集合・空集合の符号を `TextII.Obj` という型にまとめます。`mixedC` は `num 1` と `single (num 1)` の集合です。一般の集合論の実装ではありません。
+C は数 1 と一点集合 {1} を元に持ちます。Lean では元の型を統一するため、数・一点集合・空集合の符号を `TextII.Obj` という型にまとめます。
+
+- `TextII.Obj.num n` は整数 n の符号です。
+- `TextII.Obj.single x` は符号 x を一つだけ含む一点集合の符号です。
+- `TextII.Obj.empty` は空集合の符号です。
+
+`TextII.mixedC` は `TextII.Obj.num 1` と `TextII.Obj.single (TextII.Obj.num 1)` の集合です。`Obj` はこの区別を練習するための簡易的な型です。一般の集合論を実装した型ではありません。
+
+第1問と同じように、所属を列挙された候補との等号に直してから選言を証明します。
 
 ```lean
 example : TextII.Obj.num 1 ∈ TextII.mixedC := by
@@ -449,13 +484,16 @@ example : TextII.Obj.num 1 ∈ TextII.mixedC := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-`mixedC` に列挙した一方は数 1 の符号です。もう一方は数 1 を一重に包んだ符号で、二つは異なる対象です。
+`TextII.mixedC` に列挙した一方は数 1 の符号です。もう一方は数 1 を一重に包んだ符号で、二つは異なる対象です。`unfold` で集合の定義を開き、二つの所属の定理を `rw` で使うと、どの候補と等しいかを表す選言になります。今回は左側の等号を証明しました。
 
 ### Lean での証明
 
 ```lean
 example : TextII.Obj.num 1 ∈ TextII.mixedC := by
-  simp [TextII.mixedC]
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  left
+  rfl
 ```
 
 </details>
@@ -473,20 +511,23 @@ example : TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedC := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-数 1 を一重に包んだ符号は `mixedC` の第二の元です。数そのものと、数を含む一元集合を区別するために二種類の符号を使いました。
+数 1 を一重に包んだ符号は `TextII.mixedC` の第二の元です。数そのものと一点集合の符号を区別し、表示された選言の右側の等号を証明しました。
 
 ### Lean での証明
 
 ```lean
 example : TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedC := by
-  simp [TextII.mixedC]
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  right
+  rfl
 ```
 
 </details>
 
 ## 第18問　混合集合：二重の一点集合は元ではない
 
-二重の一点集合の符号は `mixedC` の二つの元のどちらとも異なります。`Obj` の異なるコンストラクタは等しくなく、`single` の等号は中身の等号に帰着します。
+二重の一点集合の符号は `TextII.mixedC` の二つの元のどちらとも異なります。`Obj` の異なるコンストラクタは等しくなく、`single` 同士の等号は中身の等号に帰着します。第5回第18問で使った `cases` は、等式の仮定にも使えます。等式がこれらの性質と矛盾する場合、`cases h` でその枝を閉じられます。
 
 ```lean
 example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC := by
@@ -497,20 +538,25 @@ example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mi
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-`mixedC` に挙げたのは数 1 の符号と一重に包んだ符号だけです。二重に包むと、どちらとも異なる第三の対象になります。
+`TextII.mixedC` に挙げた元は `TextII.Obj.num 1` と `TextII.Obj.single (TextII.Obj.num 1)` です。二重の一点集合の符号は前者と外側のコンストラクタが異なります。後者との等号を仮定しても、外側の `single` を取り除くと、一重の一点集合の符号と数の符号が等しいことになり矛盾します。Lean の `cases` はこれらの等号から矛盾する枝を処理します。
 
 ### Lean での証明
 
 ```lean
 example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC := by
-  simp [TextII.mixedC]
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  intro h
+  rcases h with h1 | h2
+  cases h1
+  cases h2
 ```
 
 </details>
 
 ## 第19問　混合集合：二重の一点集合に対応する部分集合
 
-前問と対になります。ここで左辺は `Obj` の符号そのものではなく、その符号を唯一の元とする `Set Obj` です。包含は元の所属を示すことです。
+第18問では {{1}} そのものを表す二重の一点集合の符号を調べました。今回は、`Set TextII.Obj` 型の一点集合を左辺に置きます。その唯一の元は `TextII.Obj.single (TextII.Obj.num 1)` です。包含では左の集合の各元が右にも属するかを調べます。
 
 ```lean
 example : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.mixedC := by
@@ -521,7 +567,7 @@ example : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.m
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-左の集合の唯一の元は一重に包んだ 1 の符号で、`mixedC` の元です。左の集合全体が `mixedC` の部分集合であることと、左の集合を表す符号が `mixedC` の元であることは別の主張です。
+左の集合の唯一の元は一重に包んだ 1 の符号で、これは第17問で示したように `TextII.mixedC` の元です。したがって包含が成り立ちます。左の集合 {{1}} を表す二重の符号 `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` は、第18問のとおり `TextII.mixedC` の元ではありません。
 
 ### Lean での証明
 
@@ -530,14 +576,33 @@ example : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.m
   intro x hx
   rw [Set.mem_singleton_iff] at hx
   subst x
-  simp [TextII.mixedC]
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  right
+  rfl
 ```
+
+</details>
+
+### 紙で考える課題
+
+C = {1, {1}} とします。第18問の {{1}} ∉ C と第19問の {{1}} ⊆ C が両立する理由を説明してください。それぞれ何を C の元かどうか調べていますか。Lean の `Obj` の符号と実際の集合の対応も考えてみましょう。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+C = {1, {1}} の元は 1 と {1} の二つです。
+
+- **所属**　{{1}} ∈ C は、二重の一点集合 {{1}} という対象が C の元であることを主張します。{{1}} は 1 とも {1} とも異なるので偽です。
+- **包含**　{{1}} ⊆ C は、{{1}} に属するすべての元が C に属することを主張します。{{1}} の唯一の元は {1} であり、{1} ∈ C は真です。したがってこの包含は真です。
+
+Lean の第18問では、二重の一点集合自体を `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` と符号化して所属を調べています。第19問では `({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj)` を左辺に置き、その唯一の元の所属を証明しています。第18問と第19問は同時に成り立ちます。
 
 </details>
 
 ## 第20問　数の所属
 
-A は数1と2の集合です。`mixedA` はこの二つの数の符号からなる集合です。まず元の命題の真偽を考えてから証明してください。
+A は数 1 と 2 の集合です。`TextII.mixedA` はこの二つの数の符号からなる集合です。まず元の命題の真偽を考えてください。第16・17問の方法で、元がどの候補に一致するか説明しましょう。
 
 ```lean
 example : TextII.Obj.num 1 ∈ TextII.mixedA := by
@@ -554,7 +619,10 @@ example : TextII.Obj.num 1 ∈ TextII.mixedA := by
 
 ```lean
 example : TextII.Obj.num 1 ∈ TextII.mixedA := by
-  simp [TextII.mixedA]
+  unfold TextII.mixedA
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  left
+  rfl
 ```
 
 </details>
@@ -578,7 +646,12 @@ example : TextII.Obj.single (TextII.Obj.num 1) ∉ TextII.mixedA := by
 
 ```lean
 example : TextII.Obj.single (TextII.Obj.num 1) ∉ TextII.mixedA := by
-  simp [TextII.mixedA]
+  unfold TextII.mixedA
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  intro h
+  rcases h with h1 | h2
+  cases h1
+  cases h2
 ```
 
 </details>
@@ -596,7 +669,7 @@ example : ({TextII.Obj.num 1} : Set TextII.Obj) ⊆ TextII.mixedA := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-一点集合の任意の元 x を取ると、x は数 1 の記号に等しくなります。1 の記号は元の集合に属するので、x も属します。この包含は一点集合の記号そのものの所属とは別の主張です。
+一点集合の任意の元 x を取ると、x は数 1 の符号に等しくなります。1 の記号は第20問で示したように元の集合に属するので、x も属します。一点集合を表す符号そのものが元になるかどうかは、第21問で調べました。
 
 ### Lean での証明
 
@@ -605,16 +678,17 @@ example : ({TextII.Obj.num 1} : Set TextII.Obj) ⊆ TextII.mixedA := by
   intro x hx
   rw [Set.mem_singleton_iff] at hx
   subst x
-  simp [TextII.mixedA]
+  unfold TextII.mixedA
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  left
+  rfl
 ```
 
 </details>
 
 ## 第23問　空集合の包含
 
-空集合はどの集合にも含まれます。先ほど証明した一般の定理を具体的な集合に適用します。
-
-左側から任意の元を一つ取り、右側の所属条件を満たすことを確かめましょう。
+空集合はどの集合にも含まれます。第13問で証明した一般の定理を具体的な集合に適用します。
 
 ```lean
 example : (∅ : Set TextII.Obj) ⊆ TextII.mixedA := by
@@ -638,9 +712,7 @@ example : (∅ : Set TextII.Obj) ⊆ TextII.mixedA := by
 
 ## 第24問　空集合は元ではない
 
-空集合の符号は A の二つの元のどちらでもありません。前問の包含とは異なる命題です。
-
-ここで示すのは `TextII.Obj.empty ∉ TextII.mixedA` です。
+空集合の符号は、空集合そのものを一つの対象として扱うための符号です。第23問の包含と比べながら、A の二つの元に一致する候補があるか確かめましょう。
 
 ```lean
 example : TextII.Obj.empty ∉ TextII.mixedA := by
@@ -651,13 +723,37 @@ example : TextII.Obj.empty ∉ TextII.mixedA := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-空集合を表す記号は、列挙したどの候補とも一致しません。したがってその記号は元ではありません。空集合を部分集合として含むこととは両立します。
+空集合を表す記号は、列挙したどの候補とも一致しません。したがってその記号は集合 A の元ではありません。空集合には元がないので、空集合が A の部分集合であることとは両立します。
 
 ### Lean での証明
 
 ```lean
 example : TextII.Obj.empty ∉ TextII.mixedA := by
-  simp [TextII.mixedA]
+  unfold TextII.mixedA
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  intro h
+  rcases h with h1 | h2
+  cases h1
+  cases h2
 ```
+
+</details>
+
+### 紙で考える課題
+
+A = {1, 2} とします。1 ∈ A、{1} ∈ A、{1} ⊆ A、∅ ⊆ A、∅ ∈ A の真偽を表にして、理由を書きましょう。ここでは数と集合を区別して扱う通常の数学の集合を考えます。Lean で対応する主張を書くときは第20〜24問のように `Obj` の符号と `Set TextII.Obj` を使い分けます。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+| 主張 | 真偽 | 理由 |
+| --- | --- | --- |
+| `1 ∈ A` | 真 | 1 は A の元の一つです。 |
+| `{1} ∈ A` | 偽 | A の元は 1 と 2 の二つです。一点集合 {1} はどちらの数とも異なります。 |
+| `{1} ⊆ A` | 真 | 左辺の唯一の元である 1 は A に属します。 |
+| `∅ ⊆ A` | 真 | 空集合は元を持たず、包含の反例となる元は存在しません。 |
+| `∅ ∈ A` | 偽 | 空集合という対象は A の二つの元のいずれでもありません。 |
+
+第20〜24問で述べた主張に順番に対応しています。Lean では、例えば `TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedA` は第21問で否定した所属の命題です。包含では左を `({TextII.Obj.num 1} : Set TextII.Obj)` と書きます。第23問で使った `(∅ : Set TextII.Obj)` は本当に元を持たない集合であり、第24問で使った `TextII.Obj.empty` は空集合を表す一つの符号です。
 
 </details>

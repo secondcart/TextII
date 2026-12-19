@@ -52,7 +52,7 @@ example (P Q : Prop) : ((P → Q) → P) → P := by
 
 `Bool` の値 `true` と `false` を使って、含意の真理値を計算します。`TextII.implicationBool p q` の定義は `!p || q` です。`!` は否定、`||` は「または」を表します。
 
-| 前件 `p` | 後件 `q` | 含意の値 |
+| `p` | `q` | `p → q` |
 | --- | --- | --- |
 | `true` | `true` | `true` |
 | `true` | `false` | `false` |
@@ -688,7 +688,7 @@ example : ¬ (∀ P Q : Prop, (P → Q) → ¬ P → ¬ Q) := by
 
 例えば、4 の倍数が必ず偶数でも、4 の倍数でない数が奇数とは限りません。6 が反例です。
 
-Lean では `apply h False True` によって、含意と前件の否定を示し、さらに後件の証明を渡すことになります。`¬ False` は `False → False` なので、二つ目の前提は受け取った仮定をそのまま返せば示せます。最後の一手は、得られた `¬ True` を `True.intro` に適用して矛盾を作るためです。
+Lean では `apply h False True` によって、含意と前件の否定を示し、さらに後件の証明を渡すことになります。`¬ False` は `False → False` なので、二つ目の前提は受け取った仮定をそのまま返せば示せます。最後の一手は、得られた `¬ True` に `True.intro` を渡して矛盾を作るためです。
 
 ### Lean での証明
 

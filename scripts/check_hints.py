@@ -88,6 +88,27 @@ def main():
         doc = json.loads(path.read_text(encoding='utf-8'))
         assert doc['name'] == name and f'`{name} p q`' in doc['content'], path
         assert {'world': 'Inference', 'level': number} in doc['introducedIn'], path
+    # Check that every revised glossary entry is exported with its full description
+    # and the same first level where it was previously introduced.
+    set_items = [
+        ('tactic', 'ext', 5), ('tactic', 'subst', 8),
+        ('theorem', 'Set.mem_insert_iff', 5), ('theorem', 'Set.mem_singleton_iff', 5),
+        ('theorem', 'or_assoc', 6), ('theorem', 'or_self', 6),
+        ('theorem', 'Set.Subset.antisymm', 11), ('theorem', 'le_of_not_gt', 12),
+        ('theorem', 'mul_pos', 12), ('theorem', 'sub_pos', 12),
+        ('theorem', 'False.elim', 13), ('theorem', 'Set.empty_subset', 14),
+        ('theorem', 'Set.ext', 5), ('theorem', 'TextII.eqIffSubsetBoth', 11),
+        ('theorem', 'TextII.emptySubset', 14),
+        ('definition', 'Set.Ioo', 12), ('definition', 'TextII.squareBelowFour', 3),
+        ('definition', 'TextII.Obj', 16), ('definition', 'TextII.mixedC', 16),
+        ('definition', 'TextII.mixedA', 20),
+    ]
+    for kind, name, number in set_items:
+        path = DATA / f'doc__{kind}__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        assert doc['name'] == name and doc['introducedIn'] == [{'world': 'Sets', 'level': number}], path
+        assert '`' in doc['content'] and len(doc['content']) > 50, path
+    renamed = 0
     chunks = [HEADER]
     # Keep a useful intermediate result in context for the entire proof.
     saved = {
@@ -128,6 +149,13 @@ def main():
                     chunks.append('  ' + tactic)
 
             replay(proof, model=True)
+            if world == 'Sets' and index in (18, 19, 21, 22, 24):
+                names = ({'h': 'claim', 'h1': 'firstEq', 'h2': 'secondEq'}
+                         if index in (18, 21, 24) else {'x': 'element', 'hx': 'member'})
+                alt = [re.sub(r'\b(?:'+'|'.join(names)+r')\b', lambda m: names[m[0]], t)
+                       for t in proof]
+                replay(alt, check_from=4 if index in (18, 21, 24) else 1)
+                renamed += 1
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -140,7 +168,7 @@ def main():
             levels += 1
             steps += len(proof)
     assert levels == game['tile']['levels'] == len(list(DATA.glob('level__*.json')))
-    assert detours >= 4 and with_saved == len(saved)
+    assert detours >= 4 and with_saved == len(saved) and renamed == 5
     with tempfile.TemporaryDirectory(dir=ROOT / '.lake') as folder:
         target = Path(folder) / 'CheckHints.lean'
         target.write_text('\n'.join(chunks) + '\n', encoding='utf-8')
@@ -148,6 +176,7 @@ def main():
     print(f'PASS: {len(entries)} glossary items with descriptions and introductions.')
     print(f'PASS: {levels} levels, {steps} model steps with one strategy and one matching hidden input.')
     print(f'PASS: {flexible} extra-fact probes, {detours} renamed detours, {with_saved} saved results.')
+    print(f'PASS: {len(set_items)} revised world 6 inventory entries and {renamed} proofs with renamed locals.')
 
 
 if __name__ == '__main__':

@@ -927,41 +927,67 @@ example {α : Type*} (E F : Set α) (hE : ∀ x : α, x ∉ E) (hF : ∀ x : α,
 
 -- 6.15 集合を要素とする集合
 example : ({1} : Set ℤ) ∈ ({{1}} : Set (Set ℤ)) := by
-  simp
+  change ({1} : Set ℤ) = {1}
+  rfl
 
 -- 6.16 混合集合：数の符号の所属
 example : TextII.Obj.num 1 ∈ TextII.mixedC := by
-  simp [TextII.mixedC]
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  left
+  rfl
 
 -- 6.17 混合集合：一点集合の符号の所属
 example : TextII.Obj.single (TextII.Obj.num 1) ∈ TextII.mixedC := by
-  simp [TextII.mixedC]
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  right
+  rfl
 
 -- 6.18 混合集合：二重の一点集合は元ではない
 example : TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1)) ∉ TextII.mixedC := by
-  simp [TextII.mixedC]
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  intro h
+  rcases h with h1 | h2
+  cases h1
+  cases h2
 
 -- 6.19 混合集合：二重の一点集合に対応する部分集合
 example : ({TextII.Obj.single (TextII.Obj.num 1)} : Set TextII.Obj) ⊆ TextII.mixedC := by
   intro x hx
   rw [Set.mem_singleton_iff] at hx
   subst x
-  simp [TextII.mixedC]
+  unfold TextII.mixedC
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  right
+  rfl
 
 -- 6.20 数の所属
 example : TextII.Obj.num 1 ∈ TextII.mixedA := by
-  simp [TextII.mixedA]
+  unfold TextII.mixedA
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  left
+  rfl
 
 -- 6.21 一点集合は元ではない
 example : TextII.Obj.single (TextII.Obj.num 1) ∉ TextII.mixedA := by
-  simp [TextII.mixedA]
+  unfold TextII.mixedA
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  intro h
+  rcases h with h1 | h2
+  cases h1
+  cases h2
 
 -- 6.22 一点集合は部分集合
 example : ({TextII.Obj.num 1} : Set TextII.Obj) ⊆ TextII.mixedA := by
   intro x hx
   rw [Set.mem_singleton_iff] at hx
   subst x
-  simp [TextII.mixedA]
+  unfold TextII.mixedA
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  left
+  rfl
 
 -- 6.23 空集合の包含
 example : (∅ : Set TextII.Obj) ⊆ TextII.mixedA := by
@@ -969,7 +995,12 @@ example : (∅ : Set TextII.Obj) ⊆ TextII.mixedA := by
 
 -- 6.24 空集合は元ではない
 example : TextII.Obj.empty ∉ TextII.mixedA := by
-  simp [TextII.mixedA]
+  unfold TextII.mixedA
+  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+  intro h
+  rcases h with h1 | h2
+  cases h1
+  cases h2
 
 -- 7.1 和集合の定義
 example {α : Type*} (A B : Set α) (x : α) : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B := by

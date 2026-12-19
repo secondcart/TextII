@@ -163,7 +163,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'Connectives' and 12 <= i <= 16)
                 or (name == 'Implications' and i in (2, 3, 14, 15, 16, 17))
                 or (name == 'Quantifiers' and i in (9, 18, 25))
-                or (name == 'Inference' and i in (14, 16, 21))):
+                or (name == 'Inference' and i in (14, 16, 21))
+                or (name == 'Sets' and i in (12, 19, 24))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -196,6 +197,11 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if (name, i) == ('Sets', 24):
+                rows = re.findall(r'^\| `([^`]+)` \| ([真偽]) \| (.+) \|$', answer, re.M)
+                assert [(claim, value) for claim, value, _ in rows] == [
+                    ('1 ∈ A', '真'), ('{1} ∈ A', '偽'), ('{1} ⊆ A', '真'),
+                    ('∅ ⊆ A', '真'), ('∅ ∈ A', '偽')], (file, 'membership table')
         else:
             assert recap_md in section, (file, chapter, 'recap')
         # Keep the counterexample and witness out of the initial, always-visible guidance.
@@ -244,6 +250,25 @@ for number, name in enumerate(worlds, 1):
                 assert 'impAsOr' not in intro + ''.join(prompts), (file, 'theorem name revealed')
             if i == 20:
                 assert '(P → Q) → (Q → R) → P → R' in goal, (file, 'forward reasoning')
+        if name == 'Sets':
+            proof = [row[2].strip() for row in groups]
+            if i == 12:
+                assert '排中律' in recap and proof.count('by_contra hn') == 2, (file, 'classical reasoning')
+                assert not any(re.search(r'\(x[+−-]2\)²|2−x と x\+2|4−x²', text) for text in prompts), (file, 'formula revealed')
+            if i == 15:
+                assert proof == ['change ({1} : Set ℤ) = {1}', 'rfl'], (file, 'singleton equality')
+                assert '`({1} : Set ℤ) ∈ ({1, 2} : Set ℤ)` は型エラー' in intro, (file, 'type error')
+            if i in (16, 17, 18, 19, 20, 21, 22, 24):
+                start = ['unfold TextII.mixed' + ('C' if i < 20 else 'A'),
+                         'rw [Set.mem_insert_iff, Set.mem_singleton_iff]']
+                if i in (18, 21, 24):
+                    assert proof == start + ['intro h', 'rcases h with h1 | h2', 'cases h1', 'cases h2'], (file, 'nonmembership branches')
+                else:
+                    assert proof[-4:] == start + ['right' if i in (17, 19) else 'left', 'rfl'], (file, 'membership equality')
+            if i == 23:
+                assert '第13問' in intro and '左側から任意の元' not in intro, (file, 'uses previous theorem')
+        if (name, i) == ('Inference', 21):
+            assert '`¬ True` に `True.intro` を渡して' in recap, (file, 'application direction')
         papers += int('### 紙の証明' in src)
         changes += int(any(s.startswith('  change ') for s in body))
         steps = ['  classical'] if prepared else []
@@ -337,6 +362,32 @@ topics6 = (root/'Game/Topics/Sets.lean').read_text(encoding='utf-8')
 for i, lemma in [(10, 'eqIffSubsetBoth'), (13, 'emptySubset')]:
     example = expected[95+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics6, lemma
+docs6 = (root/'Game/Doc/Sets.lean').read_text(encoding='utf-8') + '\n' + topics6
+for kind, name, parts in [
+    ('Tactic', 'ext', ('`ext x`', '`x ∈ A ↔ x ∈ B`')),
+    ('Tactic', 'subst', ('`h : x = a`', '`h : a = x`', '`subst x`')),
+    ('Theorem', 'Set.mem_insert_iff', ('x ∈ insert a S ↔ x = a ∨ x ∈ S', 'rw [Set.mem_insert_iff] at hx')),
+    ('Theorem', 'Set.mem_singleton_iff', ('a ∈ {b} ↔ a = b', 'rw [Set.mem_singleton_iff] at hx')),
+    ('Theorem', 'or_assoc', ('((P ∨ Q) ∨ R) ↔ (P ∨ (Q ∨ R))', 'rw [or_assoc]')),
+    ('Theorem', 'or_self', ('(P ∨ P) = P', 'simp only [or_self]')),
+    ('Theorem', 'Set.Subset.antisymm', ('hAB : A ⊆ B', 'hBA : B ⊆ A', 'Set.Subset.antisymm hAB hBA : A = B')),
+    ('Theorem', 'le_of_not_gt', ('¬ (b < a) → a ≤ b', 'le_of_not_gt h')),
+    ('Theorem', 'mul_pos', ('0 < a * b', 'mul_pos ha hb')),
+    ('Theorem', 'sub_pos', ('0 < a - b ↔ b < a', 'sub_pos.mpr h')),
+    ('Theorem', 'False.elim', ('False.elim h : C', 'exact False.elim h')),
+    ('Theorem', 'Set.empty_subset', ('Set.empty_subset A : ∅ ⊆ A', 'exact Set.empty_subset A')),
+    ('Theorem', 'Set.ext', ('h : ∀ x, x ∈ A ↔ x ∈ B', 'apply Set.ext')),
+    ('Theorem', 'TextII.eqIffSubsetBoth', ('A = B ↔ A ⊆ B ∧ B ⊆ A', '.mp h', '.mpr h')),
+    ('Theorem', 'TextII.emptySubset', ('TextII.emptySubset A : ∅ ⊆ A', 'exact TextII.emptySubset TextII.mixedA')),
+    ('Definition', 'Set.Ioo', ('Set.Ioo a b = {x | a < x ∧ x < b}', 'change -2 < x ∧ x < 2')),
+    ('Definition', 'TextII.squareBelowFour', ('TextII.squareBelowFour = {x : ℝ | x ^ 2 < 4}', 'change x ^ 2 < 4')),
+    ('Definition', 'TextII.Obj', ('TextII.Obj.num (n : ℤ)', 'TextII.Obj.single (x : TextII.Obj)', 'TextII.Obj.empty', 'cases h')),
+    ('Definition', 'TextII.mixedC', ('TextII.mixedC = {TextII.Obj.num 1, TextII.Obj.single (TextII.Obj.num 1)}', 'unfold TextII.mixedC')),
+    ('Definition', 'TextII.mixedA', ('TextII.mixedA = {TextII.Obj.num 1, TextII.Obj.num 2}', 'unfold TextII.mixedA')),
+]:
+    doc = re.search(r'/--((?:(?!-/)[\s\S])*?)-/\n'+kind+r'Doc '+re.escape(name)+r'(?= as |\n)', docs6)
+    assert doc and all(part in doc[1] for part in parts), (name, 'inventory formula and usage')
+assert 'fail_if_success' in (root/'Test/World06Supplement.lean').read_text(encoding='utf-8')
 topics7 = (root/'Game/Topics/SetOperations.lean').read_text(encoding='utf-8')
 for i, lemma in [(12,'relativeDeMorganUnion'), (13,'relativeDeMorganInter'), (15,'interDistribUnion'), (16,'unionDistribInter'), (18,'symDiffEmptyIff')]:
     example = expected[119+i-1]

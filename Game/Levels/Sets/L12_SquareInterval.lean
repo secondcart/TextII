@@ -31,7 +31,7 @@ Statement : TextII.squareBelowFour = Set.Ioo (-2 : ℝ) 2 := by
   Hint (strict := true) "−2 より大きくなければ、x は −2 以下です。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {x} ≤ -2 := le_of_not_gt {hn}`"
   have h : x ≤ -2 := le_of_not_gt hn
-  Hint "x ≤ −2 と (x+2)² ≥ 0 を合わせると x² ≥ 4 です。最初の仮定に反します。"
+  Hint "x が −2 以下なら、二乗はどれほどの大きさになりますか。端点までの差の平方が非負であることを利用しましょう。"
   Hint (hidden := true) "入力例　`nlinarith [sq_nonneg ({x} + 2)]`"
   nlinarith [sq_nonneg (x + 2)]
   Hint "今度は上側の不等式が破れたと仮定します。"
@@ -40,7 +40,7 @@ Statement : TextII.squareBelowFour = Set.Ioo (-2 : ℝ) 2 := by
   Hint (strict := true) "2 より小さくないので、x は 2 以上です。"
   Hint (hidden := true) (strict := true) "入力例　`have h : 2 ≤ {x} := le_of_not_gt {hn}`"
   have h : 2 ≤ x := le_of_not_gt hn
-  Hint "x ≥ 2 と (x−2)² ≥ 0 からも x² ≥ 4 が従い、やはり矛盾です。"
+  Hint "今度は x が 2 以上です。上側の端点までの差の平方の非負性から、最初の仮定に矛盾する評価を作りましょう。"
   Hint (hidden := true) "入力例　`nlinarith [sq_nonneg ({x} - 2)]`"
   nlinarith [sq_nonneg (x - 2)]
   Hint "逆向きでは x が二つの端点の間にあるとします。"
@@ -49,7 +49,7 @@ Statement : TextII.squareBelowFour = Set.Ioo (-2 : ℝ) 2 := by
   Hint "左右の端点までの距離が正になるよう、二つの不等式を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨hl, hr⟩`"
   rcases h with ⟨hl, hr⟩
-  Hint "2−x と x+2 はともに正です。積を展開すると 4−x² になることを使います。"
+  Hint "二つの端点との不等式から、それぞれ正の差を作れます。差の積を展開すると、二乗の評価につながるでしょうか。"
   Hint (hidden := true) "入力例　`nlinarith [mul_pos (sub_pos.mpr {hr}) (sub_pos.mpr {hl})]`"
   nlinarith [mul_pos (sub_pos.mpr hr) (sub_pos.mpr hl)]
 
@@ -57,6 +57,9 @@ NewDefinition Set.Ioo
 NewTheorem le_of_not_gt mul_pos sub_pos
 
 Conclusion "
-### 証明を振り返る
-x² < 4 なら x ≤ −2 と x ≥ 2 はともに不可能なので −2 < x < 2 です。逆にこの区間では 2−x と 2+x がともに正で、積 4−x² も正です。等号になる二つの端点は含まれません。
+### 紙の証明
+x² < 4 なら x ≤ −2 と x ≥ 2 はともに不可能なので −2 < x < 2 です。Lean ではこの二つの可能性を排除するために `by_contra` を2回使いました。ここでは実数の順序について排中律による背理法を使っています。逆にこの区間では 2−x と 2+x がともに正で、積 4−x² も正です。この向きは二つの正の差から直接示せます。等号になる二つの端点は含まれません。
+
+### 紙で考える課題
+任意の実数 x について、`x ^ 2 < 4` と `-2 < x ∧ x < 2` が同値であることを紙で証明しましょう。因数分解 $(2-x)(2+x)=4-x^2$ を利用し、積が正のときに二つの因数がともに負になる可能性も調べてください。端点で何が起きるかも確かめましょう。
 "

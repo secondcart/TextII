@@ -7,7 +7,7 @@ Title "真理値表を計算する：Bool と decide"
 Introduction "
 `Bool` の値 `true` と `false` を使って、含意の真理値を計算します。`TextII.implicationBool p q` の定義は `!p || q` です。`!` は否定、`||` は「または」を表します。
 
-| 前件 `p` | 後件 `q` | 含意の値 |
+| `p` | `q` | `p → q` |
 | --- | --- | --- |
 | `true` | `true` | `true` |
 | `true` | `false` | `false` |

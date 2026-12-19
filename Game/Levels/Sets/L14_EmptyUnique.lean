@@ -10,7 +10,7 @@ E と F がともに元を持たないと仮定します。空集合の存在自
 
 /-- 空集合の一意性。 -/
 Statement {α : Type*} (E F : Set α) (hE : ∀ x : α, x ∉ E) (hF : ∀ x : α, x ∉ F) : E = F := by
-  Hint "相手の集合に元がなくても示せる包含に注目します。双方向の包含から等号を得る向きを使いましょう。"
+  Hint "双方向の包含を示せば等号が得られます。第10問の定理の逆方向を使いましょう。"
   Hint (hidden := true) "入力例　`apply (TextII.eqIffSubsetBoth {E} {F}).mpr`"
   apply (TextII.eqIffSubsetBoth E F).mpr
   Hint "二つの包含に分けます。どちらも出発点に元がいないのが鍵です。"
