@@ -5,7 +5,7 @@ Level 2
 Title "3を法とする合同：成立"
 
 Introduction "
-`modRel d m n` は m−n が d の整数倍であるという関係です。1 と 4 の順番に注意して、差を 3 倍で表す整数を探しましょう。
+`TextII.modRel d m n` は、差 `m - n` が d の整数倍になるという関係です。これを「m と n は d を法として合同」と読みます。1 と 4 をこの順に比べ、差を 3 の整数倍で表しましょう。
 "
 
 /-- 3を法とする合同：成立。 -/
@@ -13,7 +13,7 @@ Statement : TextII.modRel 3 1 4 := by
   Hint "合同関係を存在命題へ展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.modRel`"
   unfold TextII.modRel
-  Hint "1-4=3*(-1) なので -1 を選びます。"
+  Hint "1 − 4 は 3 の何倍ですか。差を取る順序を確かめて、整数の証人を選びましょう。"
   Hint (hidden := true) "入力例　`refine ⟨-1, ?_⟩`"
   refine ⟨-1, ?_⟩
   Hint "残る等式を計算します。"

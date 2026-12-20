@@ -40,7 +40,7 @@ Statement (n : ℤ) : TextII.class4 n = TextII.class4 0 ∨ TextII.class4 n = Te
   Hint "剰余を1へ書き換えます。"
   Hint (hidden := true) "入力例　`rw [{h1}] at {heq}`"
   rw [h1] at heq
-  Hint "仮定の中から、目標と同じ命題を探してください。"
+  Hint "余りを置き換えた等号を使って、二番目の同値類との一致を示します。"
   Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
   Hint "剰余2の場合、最初の候補を除きます。"
@@ -55,7 +55,7 @@ Statement (n : ℤ) : TextII.class4 n = TextII.class4 0 ∨ TextII.class4 n = Te
   Hint "剰余を2へ書き換えます。"
   Hint (hidden := true) "入力例　`rw [{h2}] at {heq}`"
   rw [h2] at heq
-  Hint "仮定の中から、目標と同じ命題を探してください。"
+  Hint "三番目の類に書き換わった等号を使いましょう。"
   Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
   Hint "剰余3の場合、最初の候補を除きます。"
@@ -70,7 +70,7 @@ Statement (n : ℤ) : TextII.class4 n = TextII.class4 0 ∨ TextII.class4 n = Te
   Hint "剰余を3へ書き換えます。"
   Hint (hidden := true) "入力例　`rw [{h3}] at {heq}`"
   rw [h3] at heq
-  Hint "仮定の中から、目標と同じ命題を探してください。"
+  Hint "最後の候補との一致を、余りを置き換えた等号で示します。"
   Hint (hidden := true) "入力例　`exact {heq}`"
   exact heq
 

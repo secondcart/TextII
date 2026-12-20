@@ -2,13 +2,15 @@
 
 [学習ルート](curriculum.md)　｜　[教材トップ](../README.md)
 
-全33問。同値類の一致を証明し、分割と商集合の関係を説明することが目標です。各問の解答は必要なときだけ開いてください。
+全33問。同値類の一致を証明し、分割と商集合の関係を説明することが目標です。各問の解答は必要なときだけ開いてください。第3・16・25・30問の紙の課題は、模範解答と解答例を別々に開けます。
 
-[通常の Lean で試す補充教材](../Test/World11Supplement.lean)
+[通常の Lean で試す補助教材](../Test/World11Supplement.lean) には、等式の変形を追う別解や、紙の課題と商型の表示を確認できる例があります。
 
 ## 第1問　三つの性質から同値関係へ
 
-整数を偶奇で分けます。たとえば 1 と 5 は違う整数ですが、差は偶数です。二項関係を同値関係として扱うには、どの三つの性質をそろえればよいでしょうか。
+第10回の最後に、差が偶数となる関係の反射性・対称性・推移性を示しました。この三つを備えた関係を**同値関係**といいます。Lean では `Equivalence R` と書き、`constructor` で三つの性質に分けます。
+
+対称性のゴールは `∀ {x y : ℤ}, TextII.evenDiff x y → TextII.evenDiff y x` です。波括弧の中は、定理を使うときに Lean が関係の証明から推論できる引数です。証明するときは `intro a b hab` で二つの整数と仮定を受け取れます。推移性では、いくつの整数と仮定を受け取るでしょうか。
 
 ```lean
 example : Equivalence TextII.evenDiff := by
@@ -19,7 +21,7 @@ example : Equivalence TextII.evenDiff := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-差が 0 なら偶数です。差が 2k なら逆向きの差は −2k で、二つの差が 2k と 2l なら両端の差は 2(k+l) です。よって反射性・対称性・推移性がすべて成り立ちます。
+自分自身との差は 0 です。差が 2k なら逆向きの差は 2(−k) で、二つの差が 2k と 2l なら両端の差は 2(k+l) です。したがって反射性・対称性・推移性がそろい、差が偶数となる関係は同値関係です。
 
 ### Lean での証明
 
@@ -27,15 +29,17 @@ example : Equivalence TextII.evenDiff := by
 example : Equivalence TextII.evenDiff := by
   constructor
   exact TextII.evenDiffRefl
-  exact fun {a b} hab => TextII.evenDiffSymm a b hab
-  exact fun {a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc
+  intro a b hab
+  exact TextII.evenDiffSymm a b hab
+  intro a b c hab hbc
+  exact TextII.evenDiffTrans a b c hab hbc
 ```
 
 </details>
 
 ## 第2問　3を法とする合同：成立
 
-`modRel d m n` は m−n が d の整数倍であるという関係です。1 と 4 の順番に注意して、差を 3 倍で表す整数を探しましょう。
+`TextII.modRel d m n` は、差 `m - n` が d の整数倍になるという関係です。これを「m と n は d を法として合同」と読みます。1 と 4 をこの順に比べ、差を 3 の整数倍で表しましょう。
 
 ```lean
 example : TextII.modRel 3 1 4 := by
@@ -85,9 +89,30 @@ example : ¬ TextII.modRel 3 1 2 := by
 
 </details>
 
+### 紙で考える課題
+
+0 から 8 までの九つの整数を、法 3 で合同なものどうしに分けてください。各グループの元をすべて書き、異なるグループに属する二数が合同にならない理由を説明しましょう。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+3 で割った余りが同じものをまとめます。
+
+| 余り | 0 から 8 までで同じ類に入る整数 |
+| --- | --- |
+| 0 | `{0, 3, 6}` |
+| 1 | `{1, 4, 7}` |
+| 2 | `{2, 5, 8}` |
+
+二数を `3q + r` と `3p + s` と書くと、差は `3(q - p) + (r - s)` です。余りが同じなら差は 3 の倍数です。余りが異なれば `r - s` は ±1 または ±2 なので、差は 3 の倍数になりません。
+
+ここでは各類のうち指定された範囲の元だけを書きました。整数全体で考えると、例えば余り 1 の類には −2 や 10 も入ります。
+
+</details>
+
 ## 第4問　任意の法についての反射性
 
-法 d を任意の整数に広げます。どの m についても m と自分自身との差は同じです。その差を d 倍で表してください。
+第10回の「差が偶数となる関係」は、法 2 の合同関係 `TextII.modRel 2` です。ここからは法 d を任意の整数に広げます。どの d でも使えるように、割り算をせずに自分自身との合同を示しましょう。
 
 ```lean
 example (d : ℤ) : TextII.RelRefl (TextII.modRel d) := by
@@ -114,7 +139,9 @@ example (d : ℤ) : TextII.RelRefl (TextII.modRel d) := by
 
 ## 第5問　任意の法についての対称性
 
-m と n の順を交換したとき、差はどのように変化するでしょうか。元の合同を示す整数 k を取り出して、新しい証人を作ります。
+二つの整数を入れ替えると、差はどう変わるでしょうか。元の合同から倍率 k と等式を取り出し、逆向きの合同を考えます。
+
+第10回では倍率に掛ける数が定数 2 でした。ここでは `d * k` のように変数どうしの積を扱うので、最後の等式の確認に `nlinarith` を使います。`only [hk]` は、使う仮定を等式 hk に絞る指定です。
 
 ```lean
 example (d : ℤ) : TextII.RelSymm (TextII.modRel d) := by
@@ -125,7 +152,7 @@ example (d : ℤ) : TextII.RelSymm (TextII.modRel d) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-m−n = dk とします。両辺の符号を反転すれば n−m = d(−k) です。−k も整数なので、n と m は同じ法で合同です。これが対称性です。
+m − n = dk とします。両辺の符号を反転すれば n − m = d(−k) です。−k も整数なので、同じ法で n と m は合同です。`nlinarith only [hk]` は、選んだ証人でこの等式が成り立つことを確かめています。
 
 ### Lean での証明
 
@@ -142,7 +169,7 @@ example (d : ℤ) : TextII.RelSymm (TextII.modRel d) := by
 
 ## 第6問　任意の法についての推移性
 
-m と n、n と p の二つの合同から m と p の合同を示します。二つの差を並べ、途中の n を消す演算を考えましょう。
+m と n、n と p がそれぞれ法 d で合同だとします。二つの差をどう組み合わせれば、中間の n が消えるでしょうか。最後に二つの等式を使うときは、前問の `only` の角括弧に両方の仮定を並べます。
 
 ```lean
 example (d : ℤ) : TextII.RelTrans (TextII.modRel d) := by
@@ -153,7 +180,7 @@ example (d : ℤ) : TextII.RelTrans (TextII.modRel d) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-m−n = dk、n−p = dl となる整数 k, l を取ります。辺々を足せば m−p = d(k+l) です。整数 k+l が証人となるので推移性が従います。
+m − n = dk、n − p = dl となる整数 k, l を取ります。二つの等式を足すと中間の n が消え、m − p = dk + dl = d(k + l) です。`nlinarith only [hk, hl]` で使った二つの等式は、この計算の出発点です。
 
 ### Lean での証明
 
@@ -171,7 +198,7 @@ example (d : ℤ) : TextII.RelTrans (TextII.modRel d) := by
 
 ## 第7問　合同関係は同値関係
 
-固定した d に対し、合同を同値関係としてまとめます。`Equivalence` は反射性・対称性・推移性をこの順で受け取ります。
+第4〜6問の結果を `Equivalence` にまとめます。第1問と同じく、対称性と推移性では `∀ {x y : ℤ}, …` のように波括弧で表示された変数も `intro` で受け取れます。
 
 ```lean
 example (d : ℤ) : Equivalence (TextII.modRel d) := by
@@ -190,15 +217,17 @@ example (d : ℤ) : Equivalence (TextII.modRel d) := by
 example (d : ℤ) : Equivalence (TextII.modRel d) := by
   constructor
   exact TextII.modRelRefl d
-  exact fun {m n} hmn => TextII.modRelSymm d m n hmn
-  exact fun {m n p} hmn hnp => TextII.modRelTrans d m n p hmn hnp
+  intro m n hmn
+  exact TextII.modRelSymm d m n hmn
+  intro m n p hmn hnp
+  exact TextII.modRelTrans d m n p hmn hnp
 ```
 
 </details>
 
 ## 第8問　同値類への所属の定義
 
-代表元 a を固定します。`eqClass R a` は a と関係 R で結ばれる x の集合です。集合に属するという言葉を関係の言葉に直しましょう。
+代表元 a を固定すると、a と同値な元を一つの集合にまとめられます。`TextII.eqClass R a` の所属条件では、x と a のどちらが関係 R の最初の引数でしょうか。
 
 ```lean
 example {α : Type*} (R : α → α → Prop) (a x : α) : x ∈ TextII.eqClass R a ↔ R x a := by
@@ -222,7 +251,7 @@ example {α : Type*} (R : α → α → Prop) (a x : α) : x ∈ TextII.eqClass 
 
 ## 第9問　代表元自身は同値類に属する
 
-a は自分の同値類に入るでしょうか。所属条件を関係に戻すと、同値関係の三条件のうち必要な一つが分かります。
+a は自分の同値類に入るでしょうか。`h : Equivalence R` の三つの性質は `h.refl`、`h.symm`、`h.trans` で取り出せます。所属を関係に戻すと、どれを使うかが分かります。
 
 ```lean
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a : α) : a ∈ TextII.eqClass R a := by
@@ -247,7 +276,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a : α) : a �
 
 ## 第10問　共通の元を持つ同値類は一致
 
-二つの類に共通の元 x があるとします。まず a と b を x 経由で結び、次に任意の y の所属を比べます。x と y の役割を分けてください。
+二つの類に共通の元 x があるとします。まず a と b を x 経由で結び、次に任意の y の所属を比べます。`h.symm hxa` は関係の向きを逆にし、`h.trans hax hxb` は二つの関係をつなぎます。どちらも途中の元を Lean が推論します。
 
 ```lean
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (hc : ∃ x : α, x ∈ TextII.eqClass R a ∧ x ∈ TextII.eqClass R b) : TextII.eqClass R a = TextII.eqClass R b := by
@@ -258,7 +287,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (hc
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-R x a と R x b から、対称性と推移性により `R a b` が従います。任意の y について R y a なら R y b です。逆も `R b a` を使えば同様です。よって二つの類は同じ元をもち、一致します。
+`R x a` と `R x b` のうち前者の向きを逆にし、推移性を使うと `R a b` が従います。任意の y について `R y a` なら `R y b` です。逆向きも `R b a` を使えば同様です。したがって二つの類は一致します。
 
 ### Lean での証明
 
@@ -269,8 +298,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (hc
   simp only [TextII.mem_eqClass] at hxb
   have hax : R a x := h.symm hxa
   have hab : R a b := h.trans hax hxb
-  apply Set.ext
-  intro y
+  ext y
   simp only [TextII.mem_eqClass]
   constructor
   intro hya
@@ -342,7 +370,7 @@ example : TextII.eqClass (TextII.modRel 3) 3 = TextII.eqClass (TextII.modRel 3) 
 
 ## 第13問　分割の準備：各同値類は空でない
 
-`classes R` の元 S は一つの同値類、つまり集合です。S が空でないことを示すために、どんな元を取り出せるでしょうか。
+型全体を、空でなく互いに重ならない部分集合に分けたものを**分割**といい、各部分集合を**ブロック**と呼びます。第16問に向けて、同値類全体 `TextII.classes R` が分割になることを三段階で調べます。まず、一つの同値類 S に元があることを確かめます。
 
 ```lean
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S : Set α) (hS : S ∈ TextII.classes R) : ∃ x, x ∈ S := by
@@ -368,7 +396,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S : Set α) (
 
 ## 第14問　分割の準備：交わるブロックは一致する
 
-分割の二番目の条件です。二つのブロック S, T に共通の元 x が与えられています。それぞれを代表元で表してから、既に示した結果を使います。
+二つのブロック S と T が交わるとき、それらが一致すると示せば、異なるブロックには共通の元がないことが分かります。第10問で使った「共通の元」を、今回はどこから得られますか。
 
 ```lean
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S T : Set α) (hS : S ∈ TextII.classes R) (hT : T ∈ TextII.classes R) (x : α) (hxS : x ∈ S) (hxT : x ∈ T) : S = T := by
@@ -422,7 +450,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (x : α) : ∃
 
 ## 第16問　同値関係から分割を作る
 
-分割の条件をまとめます。各ブロックが空でないこと、交わるブロックは一致すること、全体を覆うことの三つを前の三問と対応させましょう。
+`TextII.IsPartition P` は、各ブロックが空でないこと、共通の元を持つ二つのブロックは一致すること、型の全体を覆うことの三条件をこの順に並べた連言です。前の三問をそれぞれどこで使いますか。
 
 ```lean
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) : TextII.IsPartition (TextII.classes R) := by
@@ -452,9 +480,29 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) : TextII.IsPar
 
 </details>
 
+### 紙で考える課題
+
+台集合を `{1, 2, 3, 4}` として、その分割を一つ作り、三条件を確かめましょう。「同じブロックに属する」という関係を満たすすべての順序対を列挙してください。各ブロックの大きさから組の総数も確認しましょう。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+例えば `{1, 4}` と `{2, 3}` の二つに分けます。どちらも空でなく、異なるブロックには共通の元がなく、合わせると台集合の四つの元をすべて覆います。よって分割の三条件を満たします。
+
+| ブロック | 同じブロックに入る順序対 |
+| --- | --- |
+| `{1, 4}` | `(1, 1)`、`(1, 4)`、`(4, 1)`、`(4, 4)` |
+| `{2, 3}` | `(2, 2)`、`(2, 3)`、`(3, 2)`、`(3, 3)` |
+
+各ブロックの中で第一成分と第二成分を独立に選びます。同じ元を二度使う組も含めて `2² + 2² = 8` 組です。異なるブロックから一つずつ取った組は含みません。
+
+ほかの分け方でも構いません。例えば大きさ 1 と 3 のブロックなら `1² + 3² = 10` 組になります。
+
+</details>
+
 ## 第17問　分割から作る関係：反射性
 
-今度は分割 P から関係を作ります。`sameBlock P a b` は両方を含むブロックが少なくとも一つあるという意味です。a と a の場合を考えます。
+分割 P から二項関係を作ります。`TextII.sameBlock P a b` は a と b の両方を含むブロックがあるという意味です。`hP : TextII.IsPartition P` の三条件は `hP.1`、`hP.2.1`、`hP.2.2` で順に取り出せます。a を含むブロックを探すにはどの条件が必要ですか。
 
 ```lean
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.RelRefl (TextII.sameBlock P) := by
@@ -535,7 +583,7 @@ example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.Rel
 
 ## 第20問　分割から同値関係を作る
 
-同じブロックに属するという関係について、反射性、対称性、推移性をまとめます。どの性質が分割のどの条件を使ったかを振り返りましょう。
+第17〜19問で示した三つの性質をまとめます。`intro` で元と仮定を受け取ったら、使いたい定理には分割の証明 `hP` が必要か、集合族 P だけでよいかを確かめましょう。
 
 ```lean
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivalence (TextII.sameBlock P) := by
@@ -554,8 +602,10 @@ example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivalenc
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivalence (TextII.sameBlock P) := by
   constructor
   exact TextII.sameBlockRefl hP
-  exact fun {a b} hab => TextII.sameBlockSymm P a b hab
-  exact fun {a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc
+  intro a b hab
+  exact TextII.sameBlockSymm P a b hab
+  intro a b c hab hbc
+  exact TextII.sameBlockTrans hP a b c hab hbc
 ```
 
 </details>
@@ -612,8 +662,7 @@ a と x を含むブロック T があれば、T と S は a を共有するの�
 
 ```lean
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α) (hS : S ∈ P) (a : α) (ha : a ∈ S) : TextII.eqClass (TextII.sameBlock P) a = S := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [TextII.mem_eqClass]
   constructor
   intro hx
@@ -629,7 +678,7 @@ example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α)
 
 ## 第23問　分割を一往復して復元する
 
-分割 P に戻れるかを、集合族の等号として示します。外延性の後に取る S は元の型の要素ではなく、その型の部分集合です。
+分割 P から関係を作り、その同値類を集めると元の P に戻るでしょうか。集合族を外延性で比べるとき、任意に取る S の型は `Set α` です。どの元を代表元にできるかは分割の条件から考えましょう。
 
 ```lean
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.classes (TextII.sameBlock P) = P := by
@@ -646,8 +695,7 @@ example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.cla
 
 ```lean
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.classes (TextII.sameBlock P) = P := by
-  apply Set.ext
-  intro S
+  ext S
   constructor
   intro hS
   rcases hS with ⟨a, heq⟩
@@ -663,9 +711,13 @@ example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.cla
 
 </details>
 
-## 第24問　商型：同値な代表元は等しい
+## 第24問　商型：同値な代表元から作った商の元は等しい
 
-`q3` は整数を法 3 の商型に送る写像です。`Quotient.sound` を使うと、商型の等号を代表元の合同に帰着できます。
+整数上の法 3 の合同関係と、それが同値関係である証明を `TextII.modSetoid 3` にまとめます。これを使って、互いに合同な整数を一つの元として扱う商型 `TextII.ModThree` を作ります。
+
+`TextII.q3 a` は整数 a から商の元を作ります。`unfold TextII.q3` の後、`Quotient.mk _ a` は画面では `⟦a⟧` と表示されます。`⟦1⟧ = ⟦4⟧` は、1 と 4 が同じ商の元を表すという意味です。
+
+`apply Quotient.sound` の後の `1 ≈ 4` は、この `Setoid` が定める関係です。ここでは `TextII.modRel 3 1 4` を意味します。第2問の合同の証明を思い出しましょう。
 
 ```lean
 example : TextII.q3 1 = TextII.q3 4 := by
@@ -676,7 +728,7 @@ example : TextII.q3 1 = TextII.q3 4 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-1−4 = 3×(−1) なので 1 と 4 は法 3 で合同です。よって商型の元としては一致します。代表元として選んだ整数そのものは異なっています。
+1 − 4 = 3 × (−1) なので 1 と 4 は法 3 で合同です。整数としては `1 ≠ 4` ですが、商型では `⟦1⟧ = ⟦4⟧` です。代表元を取り替えても同じ商の元を表せます。
 
 ### Lean での証明
 
@@ -691,9 +743,9 @@ example : TextII.q3 1 = TextII.q3 4 := by
 
 </details>
 
-## 第25問　商型：同値でない代表元は異なる
+## 第25問　商型：同値でない代表元から作った商の元は異なる
 
-逆に `Quotient.exact` は商型の等号から代表元の関係を取り出します。1 と 2 が同じ類を表すと仮定して矛盾を探します。
+第24問とは逆向きに、`Quotient.exact` で商の元の等号から代表元の関係を取り出します。仮定に現れる `⟦1⟧ = ⟦2⟧` が真なら、`1 ≈ 2`、つまり `TextII.modRel 3 1 2` が成り立つはずです。第3問と比べてください。
 
 ```lean
 example : TextII.q3 1 ≠ TextII.q3 2 := by
@@ -704,7 +756,7 @@ example : TextII.q3 1 ≠ TextII.q3 2 := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-もし二つの商型の元が等しければ 1 と 2 は法 3 で合同です。すなわち −1 が 3 の整数倍になり、矛盾します。したがって二つの商型の元は異なります。
+もし `⟦1⟧ = ⟦2⟧` なら、`Quotient.exact` によって `1 ≈ 2` が従います。ところが 1 − 2 = −1 は 3 の整数倍ではありません。したがって二つの商の元は異なります。
 
 ### Lean での証明
 
@@ -719,9 +771,24 @@ example : TextII.q3 1 ≠ TextII.q3 2 := by
 
 </details>
 
+### 紙で考える課題
+
+法 3 の商型 `TextII.ModThree` の元はいくつありますか。すべての整数を代表できる候補を挙げ、その候補で十分な理由と、異なる候補が同じ商の元を表さない理由を分けて説明しましょう。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+`TextII.ModThree` の元は `⟦0⟧`、`⟦1⟧`、`⟦2⟧` の **3 個**です。
+
+**この三つで十分な理由**　商の元には整数の代表元 n があります。負の整数も含め、`n = 3q + r` と書けて、余り r は 0、1、2 のいずれかです。`n - r = 3q` なので `n ≈ r` です。第24問の `Quotient.sound` によって `⟦n⟧ = ⟦r⟧` となります。
+
+**三つが異なる理由**　異なる二つの余りの差は ±1 または ±2 です。もし商の元が等しいなら、第25問の `Quotient.exact` によって差が 3 の倍数になります。これは矛盾です。したがって、候補に重複はありません。
+
+</details>
+
 ## 第26問　法4の同値類の具体的な形
 
-法 4 で r を代表元とする類を、整数 k を使って記述します。差の形と和の形を行き来するとき、証人 k はそのまま使えます。
+法 4 で r を代表元とする類を、整数 k を使って記述します。差の形と和の形を行き来するとき、倍率を変える必要はあるでしょうか。
 
 ```lean
 example (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := by
@@ -738,8 +805,7 @@ example (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := 
 
 ```lean
 example (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [TextII.class4, TextII.mem_eqClass, TextII.modRel, Set.mem_ofPred_eq]
   constructor
   intro h
@@ -756,7 +822,7 @@ example (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := 
 
 ## 第27問　整数は剰余と合同
 
-整数 n に対する余り `n % 4` を代表元にできる理由を示します。差が 4 の何倍になるか、商と余りの等式から読み取ってください。
+整数 n を 4 で割った余り `n % 4` が、n と同じ類を表すことを示します。商と余りの等式のどこに、4 の倍数が現れますか。
 
 ```lean
 example (n : ℤ) : TextII.modRel 4 n (n % 4) := by
@@ -781,7 +847,7 @@ example (n : ℤ) : TextII.modRel 4 n (n % 4) := by
 
 ## 第28問　剰余は四通り
 
-負の整数も含めて考えます。正の 4 で割った余りにはどのような範囲の制約があるでしょうか。
+整数を正の 4 で割ります。負の整数を割るときも、余りはどの範囲に入るでしょうか。計算に進む前に、その範囲に入る整数を数えてみてください。
 
 ```lean
 example (n : ℤ) : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 := by
@@ -849,7 +915,7 @@ example (n : ℤ) : TextII.class4 n = TextII.class4 0 ∨ TextII.class4 n = Text
 
 ## 第30問　四つの同値類は互いに異なる
 
-候補に重複がないことを確認します。範囲を限定しないと、たとえば 0 と 4 は違う整数でも同じ類になります。
+第29問では候補が四つあれば足りることを示しました。今度はその四つがすべて異なることを示します。代表元の範囲から、二つの代表元の差をどこまで絞れますか。
 
 ```lean
 example (r s : ℤ) (hr0 : 0 ≤ r) (hr4 : r < 4) (hs0 : 0 ≤ s) (hs4 : s < 4) (hne : r ≠ s) : TextII.class4 r ≠ TextII.class4 s := by
@@ -874,6 +940,19 @@ example (r s : ℤ) (hr0 : 0 ≤ r) (hr4 : r < 4) (hs0 : 0 ≤ s) (hs4 : s < 4) 
 
 </details>
 
+### 紙で考える課題
+
+`0 ≤ r < 4` と `0 ≤ s < 4` を両方とも外すと、異なる整数 r, s は必ず異なる同値類を表すでしょうか。反例を一組挙げ、法 4 での合同と同値類の等号を結び付けて説明してください。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+例えば `r = 0`、`s = 4` とします。二つは異なりますが、`0 - 4 = 4 × (−1)` なので法 4 で合同です。第11問の同値の順方向から `TextII.class4 0 = TextII.class4 4` が従います。
+
+範囲を `0 ≤ r < 4`、`0 ≤ s < 4` に限ったときには、差の絶対値は 4 より小さく、4 の倍数なら 0 に限られます。範囲を外すと、例のように零でない 4 の倍数が差に現れます。
+
+</details>
+
 ## 第31問　商集合を列挙する
 
 同値類全体という集合と、四つの同値類を並べた集合を比べます。各候補を実際に生む代表元を示す向きも忘れないようにしましょう。
@@ -893,8 +972,7 @@ example : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1,
 
 ```lean
 example : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1, TextII.class4 2, TextII.class4 3} : Set (Set ℤ)) := by
-  apply Set.ext
-  intro S
+  ext S
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   intro hS
@@ -915,9 +993,11 @@ example : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1,
 
 </details>
 
-## 第32問　二つのブロックへの所属条件
+## 第32問　ブロック族が定める関係の所属条件
 
-二つのブロックは {1,3} と {2,4} です。これらは自然数全体を覆いません。ここでは同じブロックに入る条件だけを調べます。
+`TextII.blocks` は `{1, 3}` と `{2, 4}` からなるブロック族です。`{1, 2, 3, 4}` を分けていますが、例えば 0 を覆わないため、台集合を ℕ とする `TextII.IsPartition` は満たしません。
+
+`TextII.sameBlock` はどんな集合族にも定義できます。二つの自然数が共通のブロックに入る条件を、二つの候補に分けて書きましょう。
 
 ```lean
 example (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBlock ∧ b ∈ TextII.oddBlock) ∨ (a ∈ TextII.evenBlock ∧ b ∈ TextII.evenBlock) := by
@@ -928,7 +1008,7 @@ example (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBl
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-共通のブロック S を取ると、それは {1,3} または {2,4} なので、対応する二つの所属を得ます。逆にどちらか一方に両方の数が入れば、そのブロックを証人に選べます。
+共通のブロック S は `{1, 3}` か `{2, 4}` なので、どちらか一方に二つの数がともに属します。逆に、両方を含む候補があればそれが共通のブロックです。例えば 0 はどちらにも入らず、自分自身とも関係しません。この関係は ℕ 全体では反射的でないことも分かります。
 
 ### Lean での証明
 
@@ -959,9 +1039,11 @@ example (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBl
 
 </details>
 
-## 第33問　分割が定める関係を列挙する
+## 第33問　ブロック族が定める関係を列挙する
 
-各ブロック内で順序対を作ります。同じ数を二度使う場合も数えます。長い列挙を再入力せず、`Set.mem_ofPred_eq` で左辺の条件だけを開きます。
+第32問のブロック族が ℕ 上に定める関係を、順序対の集合として表します。どちらのブロックにも属さない数は、順序対の成分になれるでしょうか。同じ数を二度使う組も数えてみましょう。
+
+`Set.mem_ofPred_eq` を使うと、右辺の列挙を入力し直さずに左辺の所属条件を取り出せます。
 
 ```lean
 example : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
@@ -972,14 +1054,13 @@ example : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-{1,3} からは (1,1), (1,3), (3,1), (3,3) が得られ、{2,4} からも同様に四組が得られます。二つの成分が同じブロックに属する条件はこの八組で尽き、各組は実際に条件を満たします。
+`{1, 3}` の中では `(1, 1)`、`(1, 3)`、`(3, 1)`、`(3, 3)` の四組を作れます。`{2, 4}` でも同様に四組です。二つのブロックは交わらず、外の数はどちらの成分にも現れないので、関係に属する順序対はちょうど八組です。
 
 ### Lean での証明
 
 ```lean
 example : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
-  apply Set.ext
-  intro p
+  ext p
   rcases p with ⟨a, b⟩
   rw [Set.mem_ofPred_eq]
   rw [TextII.blockRelIff]
@@ -988,5 +1069,24 @@ example : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (
   simp only [TextII.pairEqIff]
   omega
 ```
+
+### 第11回のまとめ
+
+#### 関係と分割の二つの往復
+
+反射性・対称性・推移性を備えた関係が同値関係です。ある元と同値な元を集めた集合を同値類といい、同値類全体は元の型を重なりなく覆う分割になります。逆に、分割があれば「同じブロックに入る」という同値関係を作れます。
+
+- 第21問では、関係から分割を作り、もう一度関係に戻しました。どの二つの元についても、同じ類に入ることと元の関係が成り立つことは同値です。
+- 第23問では、分割から関係を作り、同値類を集め直しました。各ブロックはその中の元を代表元とする同値類に一致するので、元の分割が戻ります。
+
+#### 代表元を取り替える
+
+第12問では法 3 の同値類の代表元を 3 から 0 に、第29問では法 4 の同値類の代表元を整数 n から余り `n % 4` に替えました。同値類全体の集合が商集合です。Lean の商型 `Quotient` では一つの類を一つの元として扱い、代表元が同値なとき、ちょうど `⟦a⟧ = ⟦b⟧` が成り立ちます。
+
+#### 証明を振り返る
+
+この回では排中律による場合分けを使わず、定義や仮定から関係と所属を取り出して証明しました。第29問の四つの場合は、第28問で示した余りについての選言を分けたものです。
+
+第14回「単射・全射・全単射」も終えたら、第16回「写像の合成と商集合」で、代表元を取り替えても写像の値が変わらないための条件を調べましょう。
 
 </details>

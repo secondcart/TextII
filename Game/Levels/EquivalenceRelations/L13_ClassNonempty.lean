@@ -5,7 +5,7 @@ Level 13
 Title "分割の準備：各同値類は空でない"
 
 Introduction "
-`classes R` の元 S は一つの同値類、つまり集合です。S が空でないことを示すために、どんな元を取り出せるでしょうか。
+型全体を、空でなく互いに重ならない部分集合に分けたものを**分割**といい、各部分集合を**ブロック**と呼びます。第16問に向けて、同値類全体 `TextII.classes R` が分割になることを三段階で調べます。まず、一つの同値類 S に元があることを確かめます。
 "
 
 /-- 分割の準備：各同値類は空でない。 -/
@@ -16,7 +16,7 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S : Set α)
   Hint "{S} をその同値類に置き換えます。"
   Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint "{a} 自身を存在命題の証人として与えます。"
+  Hint "反射性によって、どの元が必ずその類に入りますか。"
   Hint (hidden := true) "入力例　`exact ⟨{a}, {h}.refl {a}⟩`"
   exact ⟨a, h.refl a⟩
 

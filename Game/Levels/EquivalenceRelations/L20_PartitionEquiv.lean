@@ -5,7 +5,7 @@ Level 20
 Title "分割から同値関係を作る"
 
 Introduction "
-同じブロックに属するという関係について、反射性、対称性、推移性をまとめます。どの性質が分割のどの条件を使ったかを振り返りましょう。
+第17〜19問で示した三つの性質をまとめます。`intro` で元と仮定を受け取ったら、使いたい定理には分割の証明 `hP` が必要か、集合族 P だけでよいかを確かめましょう。
 "
 
 /-- 分割から同値関係を作る。 -/
@@ -16,12 +16,18 @@ Statement {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivale
   Hint "分割から作る関係の反射性を使います。"
   Hint (hidden := true) "入力例　`exact TextII.sameBlockRefl {hP}`"
   exact TextII.sameBlockRefl hP
-  Hint "同じブロックに属する関係の対称性を使います。"
-  Hint (hidden := true) "入力例　`exact fun \{a b} hab => TextII.sameBlockSymm {P} a b hab`"
-  exact fun {a b} hab => TextII.sameBlockSymm P a b hab
-  Hint "分割の第二条件に基づく推移性を使います。"
-  Hint (hidden := true) "入力例　`exact fun \{a b c} hab hbc => TextII.sameBlockTrans {hP} a b c hab hbc`"
-  exact fun {a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc
+  Hint "対称性を示すため、二つの元と同じブロックに入るという仮定を受け取ります。"
+  Hint (hidden := true) "入力例　`intro a b hab`"
+  intro a b hab
+  Hint "第18問の対称性には集合族 {P} を渡します。分割の証明は必要でしたか。"
+  Hint (hidden := true) "入力例　`exact TextII.sameBlockSymm {P} {a} {b} {hab}`"
+  exact TextII.sameBlockSymm P a b hab
+  Hint "推移性に必要な三つの元と、二組の元がそれぞれ同じブロックに入るという仮定を受け取ります。"
+  Hint (hidden := true) "入力例　`intro a b c hab hbc`"
+  intro a b c hab hbc
+  Hint "中間の元を共有するブロックの一致には分割の条件が必要です。第19問の定理に {hP} を渡しましょう。"
+  Hint (hidden := true) "入力例　`exact TextII.sameBlockTrans {hP} {a} {b} {c} {hab} {hbc}`"
+  exact TextII.sameBlockTrans hP a b c hab hbc
 
 NewTheorem TextII.sameBlockRefl TextII.sameBlockSymm TextII.sameBlockTrans
 

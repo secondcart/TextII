@@ -1887,8 +1887,10 @@ example : TextII.RelRefl TextII.evenDiff ∧ TextII.RelSymm TextII.evenDiff ∧ 
 example : Equivalence TextII.evenDiff := by
   constructor
   exact TextII.evenDiffRefl
-  exact fun {a b} hab => TextII.evenDiffSymm a b hab
-  exact fun {a b c} hab hbc => TextII.evenDiffTrans a b c hab hbc
+  intro a b hab
+  exact TextII.evenDiffSymm a b hab
+  intro a b c hab hbc
+  exact TextII.evenDiffTrans a b c hab hbc
 
 -- 11.2 3を法とする合同：成立
 example : TextII.modRel 3 1 4 := by
@@ -1930,8 +1932,10 @@ example (d : ℤ) : TextII.RelTrans (TextII.modRel d) := by
 example (d : ℤ) : Equivalence (TextII.modRel d) := by
   constructor
   exact TextII.modRelRefl d
-  exact fun {m n} hmn => TextII.modRelSymm d m n hmn
-  exact fun {m n p} hmn hnp => TextII.modRelTrans d m n p hmn hnp
+  intro m n hmn
+  exact TextII.modRelSymm d m n hmn
+  intro m n p hmn hnp
+  exact TextII.modRelTrans d m n p hmn hnp
 
 -- 11.8 同値類への所属の定義
 example {α : Type*} (R : α → α → Prop) (a x : α) : x ∈ TextII.eqClass R a ↔ R x a := by
@@ -1949,8 +1953,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (hc
   simp only [TextII.mem_eqClass] at hxb
   have hax : R a x := h.symm hxa
   have hab : R a b := h.trans hax hxb
-  apply Set.ext
-  intro y
+  ext y
   simp only [TextII.mem_eqClass]
   constructor
   intro hya
@@ -2034,8 +2037,10 @@ example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.Rel
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivalence (TextII.sameBlock P) := by
   constructor
   exact TextII.sameBlockRefl hP
-  exact fun {a b} hab => TextII.sameBlockSymm P a b hab
-  exact fun {a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc
+  intro a b hab
+  exact TextII.sameBlockSymm P a b hab
+  intro a b c hab hbc
+  exact TextII.sameBlockTrans hP a b c hab hbc
 
 -- 11.21 同値関係を一往復して復元する
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) : TextII.sameBlock (TextII.classes R) a b ↔ R a b := by
@@ -2052,8 +2057,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) : T
 
 -- 11.22 分割の復元の準備：ブロックと同値類の一致
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α) (hS : S ∈ P) (a : α) (ha : a ∈ S) : TextII.eqClass (TextII.sameBlock P) a = S := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [TextII.mem_eqClass]
   constructor
   intro hx
@@ -2066,8 +2070,7 @@ example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α)
 
 -- 11.23 分割を一往復して復元する
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.classes (TextII.sameBlock P) = P := by
-  apply Set.ext
-  intro S
+  ext S
   constructor
   intro hS
   rcases hS with ⟨a, heq⟩
@@ -2080,7 +2083,7 @@ example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.cla
   refine ⟨a, ?_⟩
   rw [TextII.blockClassEq hP S hS a ha]
 
--- 11.24 商型：同値な代表元は等しい
+-- 11.24 商型：同値な代表元から作った商の元は等しい
 example : TextII.q3 1 = TextII.q3 4 := by
   unfold TextII.q3
   apply Quotient.sound
@@ -2088,7 +2091,7 @@ example : TextII.q3 1 = TextII.q3 4 := by
   refine ⟨-1, ?_⟩
   norm_num
 
--- 11.25 商型：同値でない代表元は異なる
+-- 11.25 商型：同値でない代表元から作った商の元は異なる
 example : TextII.q3 1 ≠ TextII.q3 2 := by
   intro h
   unfold TextII.q3 at h
@@ -2098,8 +2101,7 @@ example : TextII.q3 1 ≠ TextII.q3 2 := by
 
 -- 11.26 法4の同値類の具体的な形
 example (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [TextII.class4, TextII.mem_eqClass, TextII.modRel, Set.mem_ofPred_eq]
   constructor
   intro h
@@ -2153,8 +2155,7 @@ example (r s : ℤ) (hr0 : 0 ≤ r) (hr4 : r < 4) (hs0 : 0 ≤ s) (hs4 : s < 4) 
 
 -- 11.31 商集合を列挙する
 example : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1, TextII.class4 2, TextII.class4 3} : Set (Set ℤ)) := by
-  apply Set.ext
-  intro S
+  ext S
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   intro hS
@@ -2172,7 +2173,7 @@ example : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1,
   subst S
   exact ⟨3, rfl⟩
 
--- 11.32 二つのブロックへの所属条件
+-- 11.32 ブロック族が定める関係の所属条件
 example (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBlock ∧ b ∈ TextII.oddBlock) ∨ (a ∈ TextII.evenBlock ∧ b ∈ TextII.evenBlock) := by
   constructor
   intro h
@@ -2196,10 +2197,9 @@ example (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBl
   right
   rfl
 
--- 11.33 分割が定める関係を列挙する
+-- 11.33 ブロック族が定める関係を列挙する
 example : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
-  apply Set.ext
-  intro p
+  ext p
   rcases p with ⟨a, b⟩
   rw [Set.mem_ofPred_eq]
   rw [TextII.blockRelIff]

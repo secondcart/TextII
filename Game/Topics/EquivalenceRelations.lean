@@ -54,8 +54,10 @@ theorem modRelTrans (d : ℤ) : TextII.RelTrans (TextII.modRel d) := by
 theorem modRelEquiv (d : ℤ) : Equivalence (TextII.modRel d) := by
   constructor
   exact TextII.modRelRefl d
-  exact fun {m n} hmn => TextII.modRelSymm d m n hmn
-  exact fun {m n p} hmn hnp => TextII.modRelTrans d m n p hmn hnp
+  intro m n hmn
+  exact TextII.modRelSymm d m n hmn
+  intro m n p hmn hnp
+  exact TextII.modRelTrans d m n p hmn hnp
 
 def modSetoid (d : ℤ) : Setoid ℤ where
   r := modRel d
@@ -72,8 +74,7 @@ theorem classEqOfCommon {α : Type*} {R : α → α → Prop} (h : Equivalence R
   simp only [TextII.mem_eqClass] at hxb
   have hax : R a x := h.symm hxa
   have hab : R a b := h.trans hax hxb
-  apply Set.ext
-  intro y
+  ext y
   simp only [TextII.mem_eqClass]
   constructor
   intro hya
@@ -151,8 +152,10 @@ theorem sameBlockTrans {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition 
 theorem partitionEquiv {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : Equivalence (TextII.sameBlock P) := by
   constructor
   exact TextII.sameBlockRefl hP
-  exact fun {a b} hab => TextII.sameBlockSymm P a b hab
-  exact fun {a b c} hab hbc => TextII.sameBlockTrans hP a b c hab hbc
+  intro a b hab
+  exact TextII.sameBlockSymm P a b hab
+  intro a b c hab hbc
+  exact TextII.sameBlockTrans hP a b c hab hbc
 
 /-- 同値関係を一往復して復元する。 -/
 theorem relationRoundTrip {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) : TextII.sameBlock (TextII.classes R) a b ↔ R a b := by
@@ -169,8 +172,7 @@ theorem relationRoundTrip {α : Type*} {R : α → α → Prop} (h : Equivalence
 
 /-- 分割の復元の準備：ブロックと同値類の一致。 -/
 theorem blockClassEq {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α) (hS : S ∈ P) (a : α) (ha : a ∈ S) : TextII.eqClass (TextII.sameBlock P) a = S := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [TextII.mem_eqClass]
   constructor
   intro hx
@@ -183,8 +185,7 @@ theorem blockClassEq {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P)
 
 /-- 分割を一往復して復元する。 -/
 theorem partitionRoundTrip {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.classes (TextII.sameBlock P) = P := by
-  apply Set.ext
-  intro S
+  ext S
   constructor
   intro hS
   rcases hS with ⟨a, heq⟩
@@ -199,8 +200,7 @@ theorem partitionRoundTrip {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartit
 
 /-- 法4の同値類の具体的な形。 -/
 theorem class4Description (r : ℤ) : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r} := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [TextII.class4, TextII.mem_eqClass, TextII.modRel, Set.mem_ofPred_eq]
   constructor
   intro h
@@ -254,8 +254,7 @@ theorem mod4Distinct (r s : ℤ) (hr0 : 0 ≤ r) (hr4 : r < 4) (hs0 : 0 ≤ s) (
 
 /-- 商集合を列挙する。 -/
 theorem mod4Classes : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1, TextII.class4 2, TextII.class4 3} : Set (Set ℤ)) := by
-  apply Set.ext
-  intro S
+  ext S
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   intro hS
@@ -297,10 +296,9 @@ theorem blockRelIff (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ 
   right
   rfl
 
-/-- 分割が定める関係を列挙する。 -/
+/-- ブロック族が定める関係を列挙する。 -/
 theorem blockPairs : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
-  apply Set.ext
-  intro p
+  ext p
   rcases p with ⟨a, b⟩
   rw [Set.mem_ofPred_eq]
   rw [TextII.blockRelIff]
@@ -311,93 +309,140 @@ theorem blockPairs : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} =
 
 end TextII
 
-/-- 反射性・対称性・推移性をまとめた述語。h.refl、h.symm、h.trans で各性質を利用する。 -/
+/-- `h : Equivalence R` は反射性・対称性・推移性をまとめた証明です。`h.refl a : R a a`、`h.symm : R a b → R b a`、`h.trans : R a b → R b c → R a c` と使えます。例えば `h.trans hab hbc` では a, b, c を二つの証明から Lean が推論します。逆に `constructor` で三条件を証明するときは、対称性の `∀ {x y}, …` も `intro a b hab` で受け取れます。 -/
 DefinitionDoc Equivalence as "Equivalence"
-/-- m-n=d*k となる整数 k が存在する合同関係。 -/
+
+/-- `TextII.modRel d m n ↔ ∃ k : ℤ, m - n = d * k` です。`rcases h with ⟨k, hk⟩` で倍率と差の等式を取り出します。d は整数で、法が 0 の場合には等号と同じ関係になります。 -/
 DefinitionDoc TextII.modRel as "TextII.modRel"
-/-- R x a を満たす x 全体の集合。 -/
+
+/-- `TextII.eqClass R a = {x | R x a}` です。a を代表元として、a と関係する元を集めます。`x ∈ TextII.eqClass R a` は `R x a` と読めます。引数の順に注意しましょう。 -/
 DefinitionDoc TextII.eqClass as "TextII.eqClass"
-/-- ある代表元の同値類として表せる集合全体。 -/
+
+/-- `TextII.classes R = {S | ∃ a, S = TextII.eqClass R a}` です。ここでの元 S は集合です。`rcases hS with ⟨a, heq⟩` で代表元 a と等式 heq を取り出せます。 -/
 DefinitionDoc TextII.classes as "TextII.classes"
-/-- 非空性、共通の元があれば一致、全体を覆うという三条件。台集合は型全体。 -/
+
+/-- `TextII.IsPartition P` は、型全体を次の三条件で分割するという命題です。
+
+- 非空性 `∀ S ∈ P, ∃ x, x ∈ S`
+- 共通の元があれば一致すること `∀ S ∈ P, ∀ T ∈ P, ∀ x, x ∈ S → x ∈ T → S = T`
+- 全体を覆うこと `∀ x, ∃ S ∈ P, x ∈ S`
+
+`hP : TextII.IsPartition P` から順に `hP.1`、`hP.2.1`、`hP.2.2` で取り出します。例えば `hP.2.2 a` を使うと a を含むブロックが得られます。 -/
 DefinitionDoc TextII.IsPartition as "TextII.IsPartition"
-/-- 共通のブロックに属するという関係。 -/
+
+/-- `TextII.sameBlock P a b ↔ ∃ S ∈ P, a ∈ S ∧ b ∈ S` です。`rcases hab with ⟨S, hS, ha, hb⟩` で二つの元に共通するブロックと三つの所属条件を取り出します。P が分割でなくてもこの関係は定義できます。 -/
 DefinitionDoc TextII.sameBlock as "TextII.sameBlock"
-/-- 型上の関係と同値性の証明をまとめる構造。 -/
+
+/-- `s : Setoid α` には、関係 `s.r : α → α → Prop` と証明 `s.iseqv : Equivalence s.r` が入ります。s が使われているとき、画面の `a ≈ b` は `s.r a b` と読みます。 -/
 DefinitionDoc Setoid as "Setoid"
-/-- Setoid から作る商型。Quotient.mk は代表元を商の元へ移す。 -/
+
+/-- `Quotient s` は `s : Setoid α` で定めた商型です。`Quotient.mk s a : Quotient s` は代表元 a から作る商の元で、画面では `⟦a⟧` と表示されます。`apply Quotient.sound` で商の等号を代表元の関係に帰着できます。 -/
 DefinitionDoc Quotient as "Quotient"
-/-- 整数上の合同関係をまとめた Setoid。 -/
+
+/-- `(TextII.modSetoid d).r a b ↔ TextII.modRel d a b` です。整数上の合同関係とその同値性の証明 `TextII.modRelEquiv d` をまとめます。`Quotient (TextII.modSetoid d)` が対応する商型です。 -/
 DefinitionDoc TextII.modSetoid as "TextII.modSetoid"
-/-- 法3の合同関係で割った商型。 -/
+
+/-- `TextII.ModThree = Quotient (TextII.modSetoid 3)` です。法 3 で合同な整数を同じ元として扱う型です。`TextII.q3 a : TextII.ModThree` で整数をこの型の元に移します。 -/
 DefinitionDoc TextII.ModThree as "TextII.ModThree"
-/-- 代表元から法3の商型の元を作る関数。 -/
+
+/-- `TextII.q3 a = Quotient.mk (TextII.modSetoid 3) a` です。`unfold TextII.q3` で `⟦a⟧` という表示になります。ここで商の等号に `Quotient.sound` を使うと、`a ≈ b` は `TextII.modRel 3 a b` を意味します。 -/
 DefinitionDoc TextII.q3 as "TextII.q3"
-/-- 法4の合同関係の同値類。 -/
+
+/-- `TextII.class4 r = TextII.eqClass (TextII.modRel 4) r` です。`simp only [TextII.class4, TextII.mem_eqClass]` で同値類への所属を法 4 の合同に直せます。 -/
 DefinitionDoc TextII.class4 as "TextII.class4"
-/-- 自然数1と3からなるブロック。 -/
+
+/-- `TextII.oddBlock = ({1, 3} : Set ℕ)` です。`unfold TextII.oddBlock` で二つの候補を確認できます。自然数の奇数をすべて集めた集合とは異なります。 -/
 DefinitionDoc TextII.oddBlock as "TextII.oddBlock"
-/-- 自然数2と4からなるブロック。 -/
+
+/-- `TextII.evenBlock = ({2, 4} : Set ℕ)` です。`unfold TextII.evenBlock` で二つの候補を確認できます。自然数の偶数をすべて集めた集合とは異なります。 -/
 DefinitionDoc TextII.evenBlock as "TextII.evenBlock"
-/-- 奇数ブロックと偶数ブロック。自然数全体の分割ではない。 -/
+
+/-- `TextII.blocks = {TextII.oddBlock, TextII.evenBlock}` です。`{1, 2, 3, 4}` を二つに分けますが、ℕ 全体を覆わないので `TextII.IsPartition TextII.blocks` は成り立ちません。`TextII.sameBlock TextII.blocks a b` で共通のブロックがあるか調べます。 -/
 DefinitionDoc TextII.blocks as "TextII.blocks"
-/-- 代表元の同値性から商型の等号を導く。 -/
+
+/-- `Quotient.sound : a ≈ b → ⟦a⟧ = ⟦b⟧` です。`apply Quotient.sound` で商の元の等号を代表元の同値性に戻します。法 3 では `1 ≈ 4` は `TextII.modRel 3 1 4` です。 -/
 TheoremDoc Quotient.sound as "Quotient.sound"
-/-- 商型の等号から代表元の同値性を導く。 -/
+
+/-- `Quotient.exact : ⟦a⟧ = ⟦b⟧ → a ≈ b` です。商の元が等しいという仮定 h に対し、`Quotient.exact h` で代表元が関係を満たすことを取り出します。 -/
 TheoremDoc Quotient.exact as "Quotient.exact"
-/-- 任意の法についての反射性。 -/
+
+/-- `TextII.modRelRefl d : TextII.RelRefl (TextII.modRel d)` です。`TextII.modRelRefl d m` で m とそれ自身が法 d で合同だと示せます。 -/
 TheoremDoc TextII.modRelRefl as "TextII.modRelRefl"
-/-- 任意の法についての対称性。 -/
+
+/-- `TextII.modRelSymm d : TextII.RelSymm (TextII.modRel d)` です。`TextII.modRelSymm d m n hmn` で合同の向きを逆にします。 -/
 TheoremDoc TextII.modRelSymm as "TextII.modRelSymm"
-/-- 任意の法についての推移性。 -/
+
+/-- `TextII.modRelTrans d : TextII.RelTrans (TextII.modRel d)` です。`TextII.modRelTrans d m n p hmn hnp` で中間の n を通して m と p の合同を得ます。 -/
 TheoremDoc TextII.modRelTrans as "TextII.modRelTrans"
-/-- 合同関係は同値関係。 -/
+
+/-- `TextII.modRelEquiv d : Equivalence (TextII.modRel d)` です。例えば `(TextII.modRelEquiv d).symm hmn` で合同の向きを逆にできます。`TextII.classEqIff` にも同値性の証明として渡せます。 -/
 TheoremDoc TextII.modRelEquiv as "TextII.modRelEquiv"
-/-- 共通の元を持つ同値類は一致。 -/
+
+/-- `TextII.classEqOfCommon h a b : (∃ x, x ∈ TextII.eqClass R a ∧ x ∈ TextII.eqClass R b) → TextII.eqClass R a = TextII.eqClass R b` です。`h : Equivalence R` のもとで、共通の元 x が見つかれば `TextII.classEqOfCommon h a b ⟨x, hxa, hxb⟩` と使います。 -/
 TheoremDoc TextII.classEqOfCommon as "TextII.classEqOfCommon"
-/-- 同値性と同値類の等号。 -/
+
+/-- `TextII.classEqIff h a b : R a b ↔ TextII.eqClass R a = TextII.eqClass R b` です。`h : Equivalence R` のもとで、`(TextII.classEqIff h a b).mp hab` は関係から類の等号へ、`(TextII.classEqIff h a b).mpr heq` はその逆へ進みます。 -/
 TheoremDoc TextII.classEqIff as "TextII.classEqIff"
-/-- 分割の準備：各同値類は空でない。 -/
+
+/-- `TextII.classNonempty h S hS : ∃ x, x ∈ S` です。`h : Equivalence R` と `hS : S ∈ TextII.classes R` から、代表元を使って S が空でないと示します。 -/
 TheoremDoc TextII.classNonempty as "TextII.classNonempty"
-/-- 分割の準備：交わるブロックは一致する。 -/
+
+/-- `TextII.classOverlap h S T hS hT x hxS hxT : S = T` です。`h : Equivalence R` のもとで、二つの同値類と共通の元 x を指定します。`hxS : x ∈ S` と `hxT : x ∈ T` が最後の二つの引数です。 -/
 TheoremDoc TextII.classOverlap as "TextII.classOverlap"
-/-- 分割の準備：同値類で全体を覆う。 -/
+
+/-- `TextII.classCover h x : ∃ S ∈ TextII.classes R, x ∈ S` です。`h : Equivalence R` があれば、`rcases TextII.classCover h x with ⟨S, hS, hx⟩` で x を含む同値類が得られます。 -/
 TheoremDoc TextII.classCover as "TextII.classCover"
-/-- 同値関係から分割を作る。 -/
+
+/-- `TextII.classesPartition h : TextII.IsPartition (TextII.classes R)` です。`h : Equivalence R` から同値類全体が分割だと分かります。例えば `(TextII.classesPartition h).2.2 x` で x を覆う類の存在が従います。 -/
 TheoremDoc TextII.classesPartition as "TextII.classesPartition"
-/-- 分割から作る関係：反射性。 -/
+
+/-- `TextII.sameBlockRefl hP : TextII.RelRefl (TextII.sameBlock P)` です。`hP : TextII.IsPartition P` のとき、`TextII.sameBlockRefl hP a` で a とそれ自身を含むブロックの存在を示せます。 -/
 TheoremDoc TextII.sameBlockRefl as "TextII.sameBlockRefl"
-/-- 分割から作る関係：対称性。 -/
+
+/-- `TextII.sameBlockSymm P : TextII.RelSymm (TextII.sameBlock P)` です。`TextII.sameBlockSymm P a b hab` で二つの元を入れ替えます。P が分割であるという仮定は不要です。 -/
 TheoremDoc TextII.sameBlockSymm as "TextII.sameBlockSymm"
-/-- 分割から作る関係：推移性。 -/
+
+/-- `TextII.sameBlockTrans hP : TextII.RelTrans (TextII.sameBlock P)` です。`hP : TextII.IsPartition P` があれば、`TextII.sameBlockTrans hP a b c hab hbc` で両端の元が同じブロックに属すると分かります。 -/
 TheoremDoc TextII.sameBlockTrans as "TextII.sameBlockTrans"
-/-- 分割から同値関係を作る。 -/
+
+/-- `TextII.partitionEquiv hP : Equivalence (TextII.sameBlock P)` です。`hP : TextII.IsPartition P` から同値関係を作ります。`(TextII.partitionEquiv hP).trans hab hbc` で推移性を使えます。 -/
 TheoremDoc TextII.partitionEquiv as "TextII.partitionEquiv"
-/-- 同値関係を一往復して復元する。 -/
+
+/-- `TextII.relationRoundTrip h a b : TextII.sameBlock (TextII.classes R) a b ↔ R a b` です。`h : Equivalence R` があれば、`rw [TextII.relationRoundTrip h]` で同じ類に入るという条件を元の関係に戻せます。 -/
 TheoremDoc TextII.relationRoundTrip as "TextII.relationRoundTrip"
-/-- 分割の復元の準備：ブロックと同値類の一致。 -/
+
+/-- `TextII.blockClassEq hP S hS a ha : TextII.eqClass (TextII.sameBlock P) a = S` です。分割のブロック `hS : S ∈ P` と `ha : a ∈ S` を使って、a の同値類を S に書き換えます。 -/
 TheoremDoc TextII.blockClassEq as "TextII.blockClassEq"
-/-- 分割を一往復して復元する。 -/
+
+/-- `TextII.partitionRoundTrip hP : TextII.classes (TextII.sameBlock P) = P` です。`hP : TextII.IsPartition P` なら `rw [TextII.partitionRoundTrip hP]` で作り直したブロック族を元の分割に戻せます。 -/
 TheoremDoc TextII.partitionRoundTrip as "TextII.partitionRoundTrip"
-/-- 法4の同値類の具体的な形。 -/
+
+/-- `TextII.class4Description r : TextII.class4 r = {x : ℤ | ∃ k : ℤ, x = 4 * k + r}` です。`rw [TextII.class4Description]` で合同類を整数の式で記述した集合に直せます。 -/
 TheoremDoc TextII.class4Description as "TextII.class4Description"
-/-- 整数は剰余と合同。 -/
+
+/-- `TextII.mod4Remainder n : TextII.modRel 4 n (n % 4)` です。`(TextII.classEqIff (TextII.modRelEquiv 4) _ _).mp (TextII.mod4Remainder n)` で代表元を余りに替えられます。 -/
 TheoremDoc TextII.mod4Remainder as "TextII.mod4Remainder"
-/-- 剰余は四通り。 -/
+
+/-- `TextII.mod4RemainderCases n : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3` です。`rcases TextII.mod4RemainderCases n with h0 | h1 | h2 | h3` で余りに応じて場合分けします。 -/
 TheoremDoc TextII.mod4RemainderCases as "TextII.mod4RemainderCases"
-/-- 同値類は四つの候補に限られる。 -/
+
+/-- `TextII.mod4Four n : TextII.class4 n = TextII.class4 0 ∨ TextII.class4 n = TextII.class4 1 ∨ TextII.class4 n = TextII.class4 2 ∨ TextII.class4 n = TextII.class4 3` です。`exact TextII.mod4Four n` で n の同値類を四つの候補に絞れます。 -/
 TheoremDoc TextII.mod4Four as "TextII.mod4Four"
-/-- 四つの同値類は互いに異なる。 -/
+
+/-- `TextII.mod4Distinct r s hr0 hr4 hs0 hs4 hne : TextII.class4 r ≠ TextII.class4 s` です。`0 ≤ r`、`r < 4`、`0 ≤ s`、`s < 4`、`r ≠ s` の証明を順に渡して、類が異なることを示します。 -/
 TheoremDoc TextII.mod4Distinct as "TextII.mod4Distinct"
-/-- 商集合を列挙する。 -/
+
+/-- `TextII.mod4Classes : TextII.classes (TextII.modRel 4) = {TextII.class4 0, TextII.class4 1, TextII.class4 2, TextII.class4 3}` です。`rw [TextII.mod4Classes]` で法 4 の同値類の集合を列挙に直します。 -/
 TheoremDoc TextII.mod4Classes as "TextII.mod4Classes"
-/-- 二つのブロックへの所属条件。 -/
+
+/-- `TextII.blockRelIff a b : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBlock ∧ b ∈ TextII.oddBlock) ∨ (a ∈ TextII.evenBlock ∧ b ∈ TextII.evenBlock)` です。`rw [TextII.blockRelIff]` で共通のブロックがどちらかを調べられます。 -/
 TheoremDoc TextII.blockRelIff as "TextII.blockRelIff"
-/-- 分割が定める関係を列挙する。 -/
+
+/-- `TextII.blockPairs : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = {(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)}` です。`rw [TextII.blockPairs]` でこの関係を順序対の集合として列挙できます。 -/
 TheoremDoc TextII.blockPairs as "TextII.blockPairs"
 
-/-- `rw [TextII.mem_eqClass]` で同値類への所属を二項関係に直せます。複数の箇所なら `simp only [TextII.mem_eqClass]` が便利です。 -/
+/-- `TextII.mem_eqClass : x ∈ TextII.eqClass R a ↔ R x a` です。`rw [TextII.mem_eqClass]` で所属を関係に戻します。複数の箇所には `simp only [TextII.mem_eqClass]` が使えます。 -/
 TheoremDoc TextII.mem_eqClass as "TextII.mem_eqClass"
 
-/-- ブロック族への所属を二つの集合のどちらかに等しいという選言に直します。 -/
+/-- `TextII.mem_blocks : S ∈ TextII.blocks ↔ S = TextII.oddBlock ∨ S = TextII.evenBlock` です。`rw [TextII.mem_blocks] at hS` で所属の仮定を二つの等号の選言に直します。 -/
 TheoremDoc TextII.mem_blocks as "TextII.mem_blocks"

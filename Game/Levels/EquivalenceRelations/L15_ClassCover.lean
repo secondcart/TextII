@@ -10,10 +10,10 @@ Introduction "
 
 /-- 分割の準備：同値類で全体を覆う。 -/
 Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (x : α) : ∃ S ∈ TextII.classes R, x ∈ S := by
-  Hint "{x} を代表元とする同値類を選びます。"
+  Hint "{x} を含むことが反射性からすぐに分かるのは、誰を代表元とする類でしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.eqClass {R} {x}, ?_, ?_⟩`"
   refine ⟨TextII.eqClass R x, ?_, ?_⟩
-  Hint "選んだ集合が同値類全体の集合に属することを示します。"
+  Hint "この集合を同値類として表す代表元と、そのことを示す等号を与えましょう。"
   Hint (hidden := true) "入力例　`exact ⟨{x}, rfl⟩`"
   exact ⟨x, rfl⟩
   Hint "反射性より {x} は選んだ集合に属します。"

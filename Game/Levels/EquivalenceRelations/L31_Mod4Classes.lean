@@ -10,12 +10,9 @@ Introduction "
 
 /-- 商集合を列挙する。 -/
 Statement : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 1, TextII.class4 2, TextII.class4 3} : Set (Set ℤ)) := by
-  Hint "集合の集合の外延性を一段だけ適用します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の整数集合 S を取ります。"
-  Hint (hidden := true) "入力例　`intro S`"
-  intro S
+  Hint "集合族を外延性で比べるために、整数の集合 S を任意に取ります。"
+  Hint (hidden := true) "入力例　`ext S`"
+  ext S
   Hint "右辺の列挙集合への所属を四つの等号の選言にします。"
   Hint (hidden := true) "入力例　`simp only [Set.mem_insert_iff, Set.mem_singleton_iff]`"
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
@@ -31,7 +28,7 @@ Statement : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 
   Hint "{S} を {n} の同値類に置き換えます。"
   Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint "前問の列挙の完全性を使います。"
+  Hint "第29問で得た、どの代表元の類も四候補のどれかに一致するという結果を使いましょう。"
   Hint (hidden := true) "入力例　`exact TextII.mod4Four {n}`"
   exact TextII.mod4Four n
   Hint "逆方向では {S} が四つの候補のいずれかと仮定します。"
@@ -43,25 +40,25 @@ Statement : TextII.classes (TextII.modRel 4) = ({TextII.class4 0, TextII.class4 
   Hint "最初の候補へ置き換えます。"
   Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint "代表元0を与えます。"
+  Hint "最初の類を定義するときに使った代表元は何ですか。"
   Hint (hidden := true) "入力例　`exact ⟨0, rfl⟩`"
   exact ⟨0, rfl⟩
   Hint "二番目の候補へ置き換えます。"
   Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint "代表元1を与えます。"
+  Hint "二番目の類を定める代表元を選びましょう。"
   Hint (hidden := true) "入力例　`exact ⟨1, rfl⟩`"
   exact ⟨1, rfl⟩
   Hint "三番目の候補へ置き換えます。"
   Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint "代表元2を与えます。"
+  Hint "三番目の類を作るには、どの整数を使いますか。"
   Hint (hidden := true) "入力例　`exact ⟨2, rfl⟩`"
   exact ⟨2, rfl⟩
   Hint "四番目の候補へ置き換えます。"
   Hint (hidden := true) "入力例　`subst {S}`"
   subst S
-  Hint "代表元3を与えます。"
+  Hint "最後の類に対応する代表元を与えましょう。"
   Hint (hidden := true) "入力例　`exact ⟨3, rfl⟩`"
   exact ⟨3, rfl⟩
 

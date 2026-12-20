@@ -5,7 +5,7 @@ Level 6
 Title "任意の法についての推移性"
 
 Introduction "
-m と n、n と p の二つの合同から m と p の合同を示します。二つの差を並べ、途中の n を消す演算を考えましょう。
+m と n、n と p がそれぞれ法 d で合同だとします。二つの差をどう組み合わせれば、中間の n が消えるでしょうか。最後に二つの等式を使うときは、前問の `only` の角括弧に両方の仮定を並べます。
 "
 
 /-- 任意の法についての推移性。 -/
@@ -22,14 +22,14 @@ Statement (d : ℤ) : TextII.RelTrans (TextII.modRel d) := by
   Hint "結論を存在命題へ展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.modRel`"
   unfold TextII.modRel
-  Hint "二つの証人の和を選びます。"
+  Hint "中間の {n} を消すには、{k} と {l} をどのように組み合わせればよいでしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨{k} + {l}, ?_⟩`"
   refine ⟨k + l, ?_⟩
-  Hint "二つの等式を足し、分配法則を用いれば結論が得られます。"
+  Hint "{hk} と {hl} を使い、両端の差についての等式を確かめましょう。"
   Hint (hidden := true) "入力例　`nlinarith only [{hk}, {hl}]`"
   nlinarith only [hk, hl]
 
 Conclusion "
 ### 紙の証明
-m−n = dk、n−p = dl となる整数 k, l を取ります。辺々を足せば m−p = d(k+l) です。整数 k+l が証人となるので推移性が従います。
+m − n = dk、n − p = dl となる整数 k, l を取ります。二つの等式を足すと中間の n が消え、m − p = dk + dl = d(k + l) です。`nlinarith only [hk, hl]` で使った二つの等式は、この計算の出発点です。
 "

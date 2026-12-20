@@ -111,7 +111,7 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name == 'Relations':
+    if name in ('Relations', 'EquivalenceRelations'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
         assert summary.replace('### ', '#### ') in final_solution, (world, 'summary')
@@ -172,7 +172,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'SetOperations' and i in (11, 13, 18))
                 or (name == 'SetFamilies' and i in (11, 20, 26))
                 or (name == 'PowersetsProducts' and i in (9, 14, 25, 29))
-                or (name == 'Relations' and i in (15, 21, 28))):
+                or (name == 'Relations' and i in (15, 21, 28))
+                or (name == 'EquivalenceRelations' and i in (3, 16, 25, 30))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -226,6 +227,27 @@ for number, name in enumerate(worlds, 1):
                 assert not re.search(clues[i], guidance), (file, 'visible witness or counterexample')
             if 23 <= i <= 26:
                 assert title.startswith('差が偶数となる関係：'), (file, 'relation missing from title')
+        if name == 'EquivalenceRelations':
+            proof11 = [tactic.strip() for _, _, tactic in groups]
+            assert not any('fun {' in t or 'apply Set.ext' in t for t in proof11), file
+            if i in (1, 7, 20):
+                assert [t.split()[0] for t in proof11] == [
+                    'constructor', 'exact', 'intro', 'exact', 'intro', 'exact'], (file, 'implicit binders')
+            if i in (10, 22, 23, 26, 31, 33):
+                assert any(t.startswith('ext ') for t in proof11), file
+            guidance = re.sub(r'第\d+[回問]', '', '\n'.join([intro, *prompts])).replace('{', '').replace('}', '')
+            clues = {
+                2: r'[-−]\s*1', 4: r'\b0\b', 5: r'[-−]\s*k|証人の符号',
+                6: r'k\s*\+\s*l|証人の和', 12: r'\b1\b|証人は1', 24: r'[-−]\s*1',
+            }
+            if i in clues:
+                assert not re.search(clues[i], guidance), (file, 'visible witness')
+            assert '途中で使う' not in guidance, (file, 'generic hint')
+            if i in (24, 25):
+                b = 4 if i == 24 else 2
+                assert all(t in intro for t in (f'⟦1⟧ = ⟦{b}⟧', f'1 ≈ {b}', f'TextII.modRel 3 1 {b}')), file
+            if i in (32, 33):
+                assert 'ブロック族' in title, file
         if name == 'Propositions' and i == 4:
             clue = r'Nat\.prime_two|Nat\.Prime\s+2\b|反例は\s*2|2\s*[はが]\s*素数|2\s*を使いましょう'
             assert not re.search(clue, '\n'.join([intro, *prompts[:2]])), (file, 'counterexample')
@@ -519,6 +541,12 @@ for i, lemma in [(4, 'modRelRefl'), (5, 'modRelSymm'), (6, 'modRelTrans'), (7, '
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics11, lemma
 assert len(list((root/'Game/Levels/EquivalenceRelations').glob('L*.lean'))) == 33
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/EquivalenceRelations').glob('L*.lean'))
+entries11 = re.findall(r'/-- ((?:(?!-/)[\s\S])*?) -/\n(?:Theorem|Definition)Doc (\S+) as ', topics11)
+assert len(entries11) == 44
+for doc, item in entries11:
+    formulas = re.findall(r'`([^`]+)`', doc)
+    assert len(formulas) >= 2 and item in formulas[0], (item, 'world 11 formula and usage')
+    assert any(op in doc for op in (' = ', ' ↔ ', ' : ', '∀ ')), (item, 'world 11 formula')
 topics12 = (root/'Game/Topics/OrderRelations.lean').read_text(encoding='utf-8')
 for i, lemma in [(1, 'subsetPartial'), (2, 'dvdOrderRefl'), (3, 'dvdOrderAnti'), (4, 'dvdOrderTrans'), (5, 'dvdPartial'), (7, 'greatestUnique'), (8, 'leastUnique'), (9, 'greatestMaximal'), (10, 'leastMinimal'), (11, 'maximalGreatest'), (12, 'omitProper'), (13, 'omitMaximal'), (17, 'noUpperOmissions'), (18, 'noGreatestProper'), (19, 'supUnique'), (20, 'infUnique'), (21, 'greatestSup'), (22, 'supMemGreatest'), (23, 'leastInf'), (25, 'singletonUpperIff'), (26, 'singletonSup'), (27, 'singletonLowerIff'), (28, 'singletonInf'), (29, 'intervalWitness'), (30, 'openSup'), (31, 'reflectInterval'), (32, 'openInf'), (33, 'powersetGreatest'), (34, 'powersetLeast'), (35, 'singletonSubset'), (36, 'powersetTwoNotTotal'), (37, 'dvd12Iff'), (38, 'upper46Iff'), (39, 'sup46'), (40, 'p12NotMem')]:
     example = expected[257+i-1]

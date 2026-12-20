@@ -19,7 +19,7 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) :
   Hint "前問の定理に帰着します。"
   Hint (hidden := true) "入力例　`apply TextII.classEqOfCommon {h} {a} {b}`"
   apply TextII.classEqOfCommon h a b
-  Hint "共通の元として {a} を選びます。"
+  Hint "反射性と仮定を組み合わせると、どの元が両方の類に入ると分かりますか。"
   Hint (hidden := true) "入力例　`refine ⟨{a}, ?_, ?_⟩`"
   refine ⟨a, ?_, ?_⟩
   Hint "{a} は自身の同値類に属します。"
@@ -31,7 +31,7 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) :
   Hint "逆方向では同値類の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro heq`"
   intro heq
-  Hint (strict := true) "{a} 自身の同値類への所属を得ます。途中で使う `{a} ∈ TextII.eqClass {R} {a}` を先に示しましょう。"
+  Hint (strict := true) "二つの類の等号を使う前に、反射性から {a} が自分の類に属することを記録しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have ha : {a} ∈ TextII.eqClass {R} {a} := {h}.refl {a}`"
   have ha : a ∈ TextII.eqClass R a := h.refl a
   Hint "{ha} の集合を等号で書き換えます。"

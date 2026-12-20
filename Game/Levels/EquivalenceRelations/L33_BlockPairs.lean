@@ -2,20 +2,19 @@ import Game.Topics.EquivalenceRelations
 
 World "EquivalenceRelations"
 Level 33
-Title "分割が定める関係を列挙する"
+Title "ブロック族が定める関係を列挙する"
 
 Introduction "
-各ブロック内で順序対を作ります。同じ数を二度使う場合も数えます。長い列挙を再入力せず、`Set.mem_ofPred_eq` で左辺の条件だけを開きます。
+第32問のブロック族が ℕ 上に定める関係を、順序対の集合として表します。どちらのブロックにも属さない数は、順序対の成分になれるでしょうか。同じ数を二度使う組も数えてみましょう。
+
+`Set.mem_ofPred_eq` を使うと、右辺の列挙を入力し直さずに左辺の所属条件を取り出せます。
 "
 
-/-- 分割が定める関係を列挙する。 -/
+/-- ブロック族が定める関係を列挙する。 -/
 Statement : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1), (1,3), (3,1), (3,3), (2,2), (2,4), (4,2), (4,4)} : Set (ℕ × ℕ)) := by
-  Hint "関係を表す集合の等号に外延性を適用します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の順序対 p を取ります。"
-  Hint (hidden := true) "入力例　`intro p`"
-  intro p
+  Hint "順序対 p を任意に取り、外延性で左辺の関係と右辺の列挙を比べましょう。"
+  Hint (hidden := true) "入力例　`ext p`"
+  ext p
   Hint "順序対を二つの成分に分けます。"
   Hint (hidden := true) "入力例　`rcases {p} with ⟨a, b⟩`"
   rcases p with ⟨a, b⟩
@@ -42,5 +41,5 @@ NewTheorem TextII.blockRelIff TextII.blockPairs
 
 Conclusion "
 ### 紙の証明
-{1,3} からは (1,1), (1,3), (3,1), (3,3) が得られ、{2,4} からも同様に四組が得られます。二つの成分が同じブロックに属する条件はこの八組で尽き、各組は実際に条件を満たします。
+`{1, 3}` の中では `(1, 1)`、`(1, 3)`、`(3, 1)`、`(3, 3)` の四組を作れます。`{2, 4}` でも同様に四組です。二つのブロックは交わらず、外の数はどちらの成分にも現れないので、関係に属する順序対はちょうど八組です。
 "

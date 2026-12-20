@@ -13,7 +13,7 @@ Statement : TextII.eqClass (TextII.modRel 3) 3 = TextII.eqClass (TextII.modRel 3
   Hint "同値性から同値類の等号を導く方向を使います。"
   Hint (hidden := true) "入力例　`apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp`"
   apply (TextII.classEqIff (TextII.modRelEquiv 3) 3 0).mp
-  Hint "3-0=3*1 なので証人は1です。"
+  Hint "3 から 0 を引いた差は、法 3 の何倍でしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨1, ?_⟩`"
   refine ⟨1, ?_⟩
   Hint "等式を数値計算で確認します。"

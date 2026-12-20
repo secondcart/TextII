@@ -5,7 +5,7 @@ Level 10
 Title "共通の元を持つ同値類は一致"
 
 Introduction "
-二つの類に共通の元 x があるとします。まず a と b を x 経由で結び、次に任意の y の所属を比べます。x と y の役割を分けてください。
+二つの類に共通の元 x があるとします。まず a と b を x 経由で結び、次に任意の y の所属を比べます。`h.symm hxa` は関係の向きを逆にし、`h.trans hax hxb` は二つの関係をつなぎます。どちらも途中の元を Lean が推論します。
 "
 
 /-- 共通の元を持つ同値類は一致。 -/
@@ -25,12 +25,9 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (
   Hint (strict := true) "{a} から {x}、{x} から {b} を推移性でつなぎます。"
   Hint (hidden := true) (strict := true) "入力例　`have hab : {R} {a} {b} := {h}.trans {hax} {hxb}`"
   have hab : R a b := h.trans hax hxb
-  Hint "外延性を一段適用して集合の等号を所属の同値に変えます。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の元 y を取ります。"
-  Hint (hidden := true) "入力例　`intro y`"
-  intro y
+  Hint "共通の元とは別に任意の元 y を取り、外延性で二つの類への所属を比べます。"
+  Hint (hidden := true) "入力例　`ext y`"
+  ext y
   Hint "両側の所属を関係に翻訳します。"
   Hint (hidden := true) "入力例　`simp only [TextII.mem_eqClass]`"
   simp only [TextII.mem_eqClass]
@@ -52,5 +49,5 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) (
 
 Conclusion "
 ### 紙の証明
-R x a と R x b から、対称性と推移性により `R a b` が従います。任意の y について R y a なら R y b です。逆も `R b a` を使えば同様です。よって二つの類は同じ元をもち、一致します。
+`R x a` と `R x b` のうち前者の向きを逆にし、推移性を使うと `R a b` が従います。任意の y について `R y a` なら `R y b` です。逆向きも `R b a` を使えば同様です。したがって二つの類は一致します。
 "

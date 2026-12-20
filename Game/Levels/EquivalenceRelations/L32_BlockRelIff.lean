@@ -2,13 +2,15 @@ import Game.Topics.EquivalenceRelations
 
 World "EquivalenceRelations"
 Level 32
-Title "二つのブロックへの所属条件"
+Title "ブロック族が定める関係の所属条件"
 
 Introduction "
-二つのブロックは {1,3} と {2,4} です。これらは自然数全体を覆いません。ここでは同じブロックに入る条件だけを調べます。
+`TextII.blocks` は `{1, 3}` と `{2, 4}` からなるブロック族です。`{1, 2, 3, 4}` を分けていますが、例えば 0 を覆わないため、台集合を ℕ とする `TextII.IsPartition` は満たしません。
+
+`TextII.sameBlock` はどんな集合族にも定義できます。二つの自然数が共通のブロックに入る条件を、二つの候補に分けて書きましょう。
 "
 
-/-- 二つのブロックへの所属条件。 -/
+/-- ブロック族が定める関係の所属条件。 -/
 Statement (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.oddBlock ∧ b ∈ TextII.oddBlock) ∨ (a ∈ TextII.evenBlock ∧ b ∈ TextII.evenBlock) := by
   Hint "双方向を証明します。"
   Hint (hidden := true) "入力例　`constructor`"
@@ -49,7 +51,7 @@ Statement (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.odd
   Hint "どちらのブロックに属するかで場合分けします。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨ha, hb⟩ | ⟨ha, hb⟩`"
   rcases h with ⟨ha, hb⟩ | ⟨ha, hb⟩
-  Hint "奇数ブロックを証人に選びます。"
+  Hint "最初の枝の二つの所属に共通するブロックはどちらですか。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.oddBlock, ?_, {ha}, {hb}⟩`"
   refine ⟨TextII.oddBlock, ?_, ha, hb⟩
   Hint "`blocks` への所属を展開します。"
@@ -61,7 +63,7 @@ Statement (a b : ℕ) : TextII.sameBlock TextII.blocks a b ↔ (a ∈ TextII.odd
   Hint "同じ集合の等号です。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint "偶数ブロックを証人に選びます。"
+  Hint "残った枝ではどちらのブロックが両方の元を含んでいますか。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.evenBlock, ?_, {ha}, {hb}⟩`"
   refine ⟨TextII.evenBlock, ?_, ha, hb⟩
   Hint "`blocks` への所属を展開します。"
@@ -79,5 +81,5 @@ NewTheorem TextII.mod4Classes TextII.mem_blocks
 
 Conclusion "
 ### 紙の証明
-共通のブロック S を取ると、それは {1,3} または {2,4} なので、対応する二つの所属を得ます。逆にどちらか一方に両方の数が入れば、そのブロックを証人に選べます。
+共通のブロック S は `{1, 3}` か `{2, 4}` なので、どちらか一方に二つの数がともに属します。逆に、両方を含む候補があればそれが共通のブロックです。例えば 0 はどちらにも入らず、自分自身とも関係しません。この関係は ℕ 全体では反射的でないことも分かります。
 "

@@ -5,12 +5,12 @@ Level 8
 Title "同値類への所属の定義"
 
 Introduction "
-代表元 a を固定します。`eqClass R a` は a と関係 R で結ばれる x の集合です。集合に属するという言葉を関係の言葉に直しましょう。
+代表元 a を固定すると、a と同値な元を一つの集合にまとめられます。`TextII.eqClass R a` の所属条件では、x と a のどちらが関係 R の最初の引数でしょうか。
 "
 
 /-- 同値類への所属の定義。 -/
 Statement {α : Type*} (R : α → α → Prop) (a x : α) : x ∈ TextII.eqClass R a ↔ R x a := by
-  Hint "左辺と右辺は定義上同じ命題です。"
+  Hint "代表元を固定すると、左辺の集合への所属条件は定義だけで右辺に一致しますか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

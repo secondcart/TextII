@@ -5,17 +5,14 @@ Level 23
 Title "分割を一往復して復元する"
 
 Introduction "
-分割 P に戻れるかを、集合族の等号として示します。外延性の後に取る S は元の型の要素ではなく、その型の部分集合です。
+分割 P から関係を作り、その同値類を集めると元の P に戻るでしょうか。集合族を外延性で比べるとき、任意に取る S の型は `Set α` です。どの元を代表元にできるかは分割の条件から考えましょう。
 "
 
 /-- 分割を一往復して復元する。 -/
 Statement {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) : TextII.classes (TextII.sameBlock P) = P := by
-  Hint "集合の集合の等号なので外延性を一段だけ適用します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の集合 S を取ります。"
-  Hint (hidden := true) "入力例　`intro S`"
-  intro S
+  Hint "集合族の外延性を使います。比べるのは任意の集合 S がどちらの族に属するかです。"
+  Hint (hidden := true) "入力例　`ext S`"
+  ext S
   Hint "同値を二方向に分けます。最初は `{S} ∈ TextII.classes (TextII.sameBlock {P}) → {S} ∈ {P}` です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor

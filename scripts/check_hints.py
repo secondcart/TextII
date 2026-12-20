@@ -166,6 +166,17 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
+    equivalence_items = []
+    topic = (ROOT / 'Game/Topics/EquivalenceRelations.lean').read_text(encoding='utf-8')
+    for description, kind, name in re.findall(
+        r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic
+    ):
+        path = DATA / f'doc__{kind.lower()}__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        assert doc['name'] == name and doc['introducedIn'], path
+        assert description.strip() in doc['content'], path
+        equivalence_items.append(name)
+    assert len(equivalence_items) == 44
     for number in range(1, 30):
         path = DATA / f'level__PowersetsProducts__{number}.json'
         items = json.loads(path.read_text(encoding='utf-8'))['tactics']
@@ -225,6 +236,8 @@ def main():
         ('SetFamilies', 23, (r'`fun i => U \ A i`', '束縛変数', r'`(fun i => U \ A i) i`')),
         ('PowersetsProducts', 1, ('`𝒫 A`',)),
         ('PowersetsProducts', 20, ('`A ×ˢ B`',)),
+        ('EquivalenceRelations', 24, ('⟦1⟧ = ⟦4⟧', '1 ≈ 4', 'TextII.modRel 3 1 4')),
+        ('EquivalenceRelations', 25, ('⟦1⟧ = ⟦2⟧', '1 ≈ 2', 'Quotient.exact')),
     ]:
         path = DATA / f'level__{world}__{number}.json'
         assert all(token in json.loads(path.read_text(encoding='utf-8'))['introduction'] for token in tokens), path
@@ -298,9 +311,10 @@ def main():
     print(f'PASS: {flexible} extra-fact probes, {detours} renamed detours, {with_saved} saved results.')
     print(f'PASS: {len(set_items)} revised world 6 inventory entries and {renamed} proofs with renamed locals.')
     print(f'PASS: {len(operation_items)} revised world 7 and shared inventory descriptions.')
-    print(f'PASS: {len(family_items)} world 8 inventory descriptions, 5 world 7 unlocks, 7 exported introductions.')
+    print(f'PASS: {len(family_items)} world 8 inventory descriptions, 5 world 7 unlocks, 9 exported introductions.')
     print(f'PASS: {len(power_items)} world 9 inventory descriptions and 12 unlock positions.')
     print(f'PASS: {len(relation_items)} world 10 descriptions. World 9 disables decide only at levels 21 and 24.')
+    print(f'PASS: {len(equivalence_items)} world 11 inventory descriptions.')
 
 
 if __name__ == '__main__':

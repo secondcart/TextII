@@ -37,7 +37,7 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) :
   Hint "逆向きでは {R} {a} {b} を仮定します。"
   Hint (hidden := true) "入力例　`intro hab`"
   intro hab
-  Hint "{b} の同値類を共通のブロックとして選びます。"
+  Hint "仮定と反射性だけで両方の所属を示せるのは、どの元を代表元とする類でしょうか。"
   Hint (hidden := true) "入力例　`exact ⟨TextII.eqClass {R} {b}, ⟨{b}, rfl⟩, {hab}, {h}.refl {b}⟩`"
   exact ⟨TextII.eqClass R b, ⟨b, rfl⟩, hab, h.refl b⟩
 

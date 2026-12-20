@@ -10,12 +10,9 @@ Introduction "
 
 /-- 分割の復元の準備：ブロックと同値類の一致。 -/
 Statement {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α) (hS : S ∈ P) (a : α) (ha : a ∈ S) : TextII.eqClass (TextII.sameBlock P) a = S := by
-  Hint "集合の外延性を一段適用します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の元 x を取ります。"
-  Hint (hidden := true) "入力例　`intro x`"
-  intro x
+  Hint "外延性を使い、任意の元 x が同値類とブロックに属する条件を比べましょう。"
+  Hint (hidden := true) "入力例　`ext x`"
+  ext x
   Hint "左側の同値類の定義を展開します。"
   Hint (hidden := true) "入力例　`simp only [TextII.mem_eqClass]`"
   simp only [TextII.mem_eqClass]
@@ -28,7 +25,7 @@ Statement {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set �
   Hint "共通のブロック T を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hx} with ⟨T, hT, hxT, haT⟩`"
   rcases hx with ⟨T, hT, hxT, haT⟩
-  Hint (strict := true) "{a} が双方に属するので {T}={S} です。途中で使う `{T} = {S}` を先に示しましょう。"
+  Hint (strict := true) "{T} と {S} の共通の元は {a} です。分割のどの条件から二つのブロックの等号を得られますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hTS : {T} = {S} := {hP}.2.1 {T} {hT} {S} {hS} {a} {haT} {ha}`"
   have hTS : T = S := hP.2.1 T hT S hS a haT ha
   Hint "目標を {x} が {T} に属することに変えます。"
@@ -40,7 +37,7 @@ Statement {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set �
   Hint "逆向きでは {x} が {S} に属すると仮定します。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "{x} と {a} を含むブロックとして {S} を選びます。"
+  Hint "いまある二つの所属の証明をそのまま使えるブロックはどれでしょうか。"
   Hint (hidden := true) "入力例　`exact ⟨{S}, {hS}, {hx}, {ha}⟩`"
   exact ⟨S, hS, hx, ha⟩
 
