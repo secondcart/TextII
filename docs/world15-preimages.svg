@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 294" width="760" height="294" role="img" aria-labelledby="title desc">
+  <title id="title">平方写像での三つの逆像</title>
+  <desc id="desc">出力が 4 のとき入力は −2 と 2。出力が 1 以上 4 以下なら入力は −2 以上 −1 以下または 1 以上 2 以下。出力が負のとき入力はありません。</desc>
+  <defs>
+    <g id="axis" fill="#364962" font-size="17" text-anchor="middle">
+      <path stroke="#72849a" stroke-width="1.6" fill="none" d="M170 0H714m-9 -5l9 5 -9 5 M240 -7v14 M340 -7v14 M440 -7v14 M540 -7v14 M640 -7v14"/>
+      <text x="240" y="29">−2</text><text x="340" y="29">−1</text><text x="440" y="29">0</text>
+      <text x="540" y="29">1</text><text x="640" y="29">2</text><text x="729" y="6" font-style="italic">x</text>
+    </g>
+    <circle id="point" r="6.5" fill="#006960"/>
+  </defs>
+  <rect width="760" height="294" rx="12" fill="#f4f8fc"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="19" fill="#192f45">
+    <g fill="#e1edf6"><rect width="760" height="1" y="98"/><rect width="760" height="1" y="190"/></g>
+    <g transform="translate(0 43)">
+      <text x="24" y="6">T = {4}</text><use href="#axis"/>
+      <use href="#point" x="240"/><use href="#point" x="640"/>
+    </g>
+    <g transform="translate(0 135)">
+      <text x="24" y="6">T = [1, 4]</text><use href="#axis"/>
+      <path d="M240 0H340 M540 0H640" stroke="#006960" stroke-width="6"/>
+      <use href="#point" x="240"/><use href="#point" x="340"/><use href="#point" x="540"/><use href="#point" x="640"/>
+    </g>
+    <g transform="translate(0 231)">
+      <text x="24" y="6">T = [−4, −1]</text><use href="#axis"/>
+      <text x="440" y="-15" fill="#006960" font-size="23" text-anchor="middle">∅</text>
+    </g>
+  </g>
+</svg>

@@ -29,7 +29,7 @@ Statement : ¬ Function.Surjective (TextII.productMap (α := Bool) (β := Bool))
   Hint "直積側の所属に書き換えます。"
   Hint (hidden := true) "入力例　`rw [← {h}] at {h00} {h11}`"
   rw [← h] at h00 h11
-  Hint (strict := true) "成分を組み替える補助定理を使います。途中で使う `(false, true) ∈ {S} ×ˢ {T}` を先に示しましょう。"
+  Hint (strict := true) "成分を組み替える補助定理を使います。"
   Hint (hidden := true) (strict := true) "入力例　`have h01 := TextII.productCross {S} {T} false true false true {h00} {h11}`"
   have h01 := TextII.productCross S T false true false true h00 h11
   Hint "対角集合側に書き換えます。"

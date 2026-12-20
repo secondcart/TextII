@@ -20,7 +20,7 @@ Statement : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x
   Hint (strict := true) "`false`から`true`への関係を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩`"
   have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩
-  Hint (strict := true) "保存の仮定を適用します。途中で使う `TextII.eqOrder ((fun x => x) false) ((fun x => x) true)` を先に示しましょう。"
+  Hint (strict := true) "保存の仮定を適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad := {h} false true {hft}`"
   have hbad := h false true hft
   Hint "異なる真理値の等号は不可能です。"

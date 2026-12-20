@@ -20,7 +20,7 @@ Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r
   Hint (strict := true) "値の等号を商型上の写像についての等号に直します。"
   Hint (hidden := true) (strict := true) "入力例　`have he : TextII.descend {s} {f} {h} (TextII.projection {s} {a}) = TextII.descend {s} {f} {h} (TextII.projection {s} {b}) := {hab}`"
   have he : TextII.descend s f h (TextII.projection s a) = TextII.descend s f h (TextII.projection s b) := hab
-  Hint (strict := true) "単射性で同値類の等号を得ます。途中で使う `TextII.projection {s} {a} = TextII.projection {s} {b}` を先に示しましょう。"
+  Hint (strict := true) "単射性で同値類の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hq := {hf} {he}`"
   have hq := hf he
   Hint "代表元の同値関係に戻します。"

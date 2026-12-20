@@ -4,7 +4,7 @@ open Set
 
 World "CardinalityBijections"
 Level 24
-Title "全射性の準備：g(b) が外側の場合"
+Title "全射性：g(b) が外側の場合"
 
 Introduction "
 出力 b を固定して g b の場所で場合分けします。星印の集合に入るなら、出発点にはなれないので一段階戻れます。
@@ -12,7 +12,7 @@ Introduction "
 外側では a=g(b) が原像です。g の単射性で目的の等号を得ます。
 "
 
-/-- 全射性の準備：g(b) が外側の場合。 -/
+/-- 全射性：g(b) が外側の場合。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∉ TextII.sbStar f g) : ∃ a : α, TextII.sbMap f g a = b := by
   Hint "{g} {b} を原像の候補にします。"
   Hint (hidden := true) "入力例　`refine ⟨{g} {b}, ?_⟩`"

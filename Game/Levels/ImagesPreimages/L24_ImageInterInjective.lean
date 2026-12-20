@@ -7,9 +7,7 @@ Level 24
 Title "単射なら共通部分の像で等号"
 
 Introduction "
-逆像では同じ入力 x を追えます。像では同じ y を生む入力が一つとは限りません。二つの証人を同一視できる条件を探します。
-
-逆向きの包含では別々の入力が現れます。単射性により同じ入力だと示せます。
+第23問の逆向きでは、同じ y に対して S の中と T の中で別々に入力が見つかります。第14回の単射性があれば、一つの入力にまとめられるのはなぜでしょうか。
 "
 
 /-- 単射なら共通部分の像で等号。 -/
@@ -29,7 +27,7 @@ Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set
   Hint (strict := true) "二つの出力は同じ {y} に等しいので一致します。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {f} {s} = {f} {t} := {hsy}.trans {hty}.symm`"
   have heq : f s = f t := hsy.trans hty.symm
-  Hint (strict := true) "単射性を使って入力の等号を得ます。途中で使う `{s} = {t}` を先に示しましょう。"
+  Hint (strict := true) "二つの証人の出力が一致しました。仮定 {hf} から入力について何が言えますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hst : {s} = {t} := {hf} {heq}`"
   have hst : s = t := hf heq
   Hint "{t} が {T} に入るという仮定の {t} を {s} に書き換えます。"
@@ -44,4 +42,8 @@ NewTheorem TextII.imageInterSubset
 Conclusion "
 ### 証明を振り返る
 二つの像に共通する値の原像をそれぞれ選ぶと、単射性により同じ入力になります。これで共通部分の中に証人が得られます。
+
+### 紙で考える課題
+
+平方写像以外で、`f '' (S ∩ T) ≠ f '' S ∩ f '' T` となる例を作りましょう。定義域が `{1, 2}`、終域が `{a}` の写像で試してください。なぜ第19問の逆像では同じ問題が起きないのでしょうか。
 "

@@ -19,7 +19,7 @@ Statement (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ 
   Hint "m として {T} の要素数を選び、番号付けの逆写像を与えます。"
   Hint (hidden := true) "入力例　`refine ⟨Fintype.card {T}, ⟨(Fintype.equivFin {T}).symm⟩, ?_, ?_⟩`"
   refine ⟨Fintype.card T, ⟨(Fintype.equivFin T).symm⟩, ?_, ?_⟩
-  Hint (strict := true) "部分集合の要素数比較を取り出します。途中で使う `Fintype.card ↑{T} ≤ Fintype.card (Fin {n})` を先に示しましょう。"
+  Hint (strict := true) "部分集合の要素数比較を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hle := TextII.subsetCardLe {T}`"
   have hle := TextII.subsetCardLe T
   Hint "`Fin {n}` の要素数だけを {n} に置き換えます。"
@@ -31,7 +31,7 @@ Statement (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ 
   Hint "真部分集合だと仮定します。"
   Hint (hidden := true) "入力例　`intro hT`"
   intro hT
-  Hint (strict := true) "真部分集合の狭義不等式を取り出します。途中で使う `Fintype.card ↑{T} < Fintype.card (Fin {n})` を先に示しましょう。"
+  Hint (strict := true) "真部分集合の狭義不等式を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hlt := TextII.subsetCardLt {T} {hT}`"
   have hlt := TextII.subsetCardLt T hT
   Hint "`Fin {n}` の要素数だけを {n} に置き換えます。"

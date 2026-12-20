@@ -2,13 +2,13 @@ import Game.Topics.EquivalenceRelations
 
 World "EquivalenceRelations"
 Level 14
-Title "分割の準備：交わるブロックは一致する"
+Title "分割：交わるブロックは一致する"
 
 Introduction "
 二つのブロック S と T が交わるとき、それらが一致すると示せば、異なるブロックには共通の元がないことが分かります。第10問で使った「共通の元」を、今回はどこから得られますか。
 "
 
-/-- 分割の準備：交わるブロックは一致する。 -/
+/-- 分割：交わるブロックは一致する。 -/
 Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S T : Set α) (hS : S ∈ TextII.classes R) (hT : T ∈ TextII.classes R) (x : α) (hxS : x ∈ S) (hxT : x ∈ T) : S = T := by
   Hint "{S} の代表元 a と等号を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hS} with ⟨a, ha⟩`"

@@ -14,7 +14,7 @@ Introduction "
 
 /-- 自然数に変換しても正。 -/
 Statement (z : ℤ) : 0 < (TextII.intCode z).toNat := by
-  Hint (strict := true) "整数として正であることを得ます。途中で使う `0 < TextII.intCode {z}` を先に示しましょう。"
+  Hint (strict := true) "整数として正であることを得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hp := TextII.intCodePos {z}`"
   have hp := TextII.intCodePos z
   Hint (strict := true) "自然数に変換して整数に戻せることを得ます。"

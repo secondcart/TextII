@@ -7,9 +7,7 @@ Level 9
 Title "平方の上界と区間の同値"
 
 Introduction "
-平方の上界は原点からの距離の上限です。平方の下界を考えるときは、負の側の区間も残ることに注意してください。
-
-このゲームの補助定理 `sqLeBound` を、二つの境界を別々に示した後にまとめます。
+第7・8問で、平方が r² 以下なら入力は [−r, r] に入ると分かりました。逆向きも成り立つでしょうか。区間の両端からの距離を掛けると、平方の差が現れます。
 "
 
 /-- 平方の上界と区間の同値。 -/
@@ -41,16 +39,16 @@ Statement (x r : ℝ) (hr : 0 ≤ r) : x ^ 2 ≤ r ^ 2 ↔ -r ≤ x ∧ x ≤ r 
   Hint (strict := true) "上側の境界から {r}-{x} の非負性を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : 0 ≤ {r} - {x} := by linarith`"
   have h2 : 0 ≤ r - x := by linarith
-  Hint (strict := true) "二つの非負の因子の積は非負です。途中で使う `0 ≤ ({x} + {r}) * ({r} - {x})` を先に示しましょう。"
+  Hint (strict := true) "両端からの距離が非負なら、その積について何が言えますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 ≤ ({x} + {r}) * ({r} - {x}) := mul_nonneg {h1} {h2}`"
   have hp : 0 ≤ (x + r) * (r - x) := mul_nonneg h1 h2
   Hint "積は r²-x² に等しいので目的の不等式が従います。"
   Hint (hidden := true) "入力例　`nlinarith only [{hp}]`"
   nlinarith only [hp]
 
-NewTheorem TextII.sqLeLower TextII.sqLeUpper
+NewTheorem TextII.sqLeUpper
 
 Conclusion "
 ### 証明を振り返る
-r ≥ 0 のとき、x² ≤ r² は原点からの距離が r 以下という条件です。上下の境界を同時に満たす閉区間になります。
+順方向は第7・8問を通じて排中律を使っています。逆方向では区間の両端からの距離 x + r と r − x がともに非負です。その積 r² − x² も非負なので、x² ≤ r² が従います。
 "

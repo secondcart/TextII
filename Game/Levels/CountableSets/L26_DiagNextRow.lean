@@ -5,7 +5,7 @@ open Set
 
 World "CountableSets"
 Level 26
-Title "全射性の準備：次の対角線へ"
+Title "全射性：次の対角線へ"
 
 Introduction "
 組 (a,b) の次は、b が正なら右隣の (a+1,b−1) です。b が 0 なら次の対角線の先頭に移ります。この規則で飛ばす番号がないか調べます。
@@ -13,7 +13,7 @@ Introduction "
 式を整理して `TextII.tri (0 + (a + 1)) + 0 = k + 1` という形で考えてみましょう。
 "
 
-/-- 全射性の準備：次の対角線へ。 -/
+/-- 全射性：次の対角線へ。 -/
 Statement (a k : ℕ) (h : TextII.diagCode (a, 0) = k) : TextII.diagCode (0, a + 1) = k + 1 := by
   Hint "現在の番号の式を展開します。仮定の型を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change TextII.tri ({a} + 0) + {a} = {k} at {h}`"

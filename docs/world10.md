@@ -263,7 +263,7 @@ example {α : Type*} : TextII.RelAntisymm (fun a b : α => a = b) := by
 
 ## 第11問　等号の推移性
 
-`RelTrans R` は `R a b` と `R b c` から `R a c` を導けることです。等号の場合は a=b, b=c をつなぎます。`hab.trans hbc` や `calc` でも書けますが、ゲームでは既習の `rw` を使います。
+`RelTrans R` は `R a b` と `R b c` から `R a c` を導けることです。等号の場合は a=b, b=c をつなぎます。`hab.trans hbc` でも書けますが、ゲームでは既習の `rw` を使います。
 
 ```lean
 example {α : Type*} : TextII.RelTrans (fun a b : α => a = b) := by

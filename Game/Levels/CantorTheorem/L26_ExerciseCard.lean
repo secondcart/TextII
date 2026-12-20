@@ -25,10 +25,10 @@ Statement : ¬ Nonempty (Bool ≃ Set Bool) := by
   Hint (strict := true) "全単射なら両側の有限型の要素数は等しくなります。"
   Hint (hidden := true) (strict := true) "入力例　`have heq := Fintype.card_congr {e}`"
   have heq := Fintype.card_congr e
-  Hint (strict := true) "`Bool` の要素数は2です。途中で使う `Fintype.card Bool = 2` を先に示しましょう。"
+  Hint (strict := true) "`Bool` の要素数は2です。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 := TextII.cantorTwoCard`"
   have h2 := TextII.cantorTwoCard
-  Hint (strict := true) "`Set Bool` の要素数は4です。途中で使う `Fintype.card (Set Bool) = 4` を先に示しましょう。"
+  Hint (strict := true) "`Set Bool` の要素数は4です。"
   Hint (hidden := true) (strict := true) "入力例　`have h4 := TextII.cantorTwoPowerCard`"
   have h4 := TextII.cantorTwoPowerCard
   Hint "2と4が等しいという矛盾を導きます。"

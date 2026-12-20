@@ -32,10 +32,10 @@ Statement : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCu
   Hint "正の場合には平方を比較します。"
   Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "途中で使う `0 < {x}` を先に示しましょう。"
+  Hint (strict := true) "正の側で平方の大小を比べるため、上の数 {x} も正であることを確かめます。"
   Hint (hidden := true) (strict := true) "入力例　`have hx0 : 0 < {x} := by linarith`"
   have hx0 : 0 < x := by linarith
-  Hint (strict := true) "{x} の平方は2未満です。途中で使う `{x} ^ 2 < 2` を先に示しましょう。"
+  Hint (strict := true) "{x} の平方は2未満です。"
   Hint (hidden := true) (strict := true) "入力例　`have hs := {hx}.resolve_left (not_le_of_gt {hx0})`"
   have hs := hx.resolve_left (not_le_of_gt hx0)
   Hint "正の数の平方の比較から結論します。"

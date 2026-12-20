@@ -2,7 +2,7 @@ import Game.Topics.CompositionQuotients
 
 World "CompositionQuotients"
 Level 31
-Title "補充：商型から像への写像の値"
+Title "商型から像への写像の値"
 
 Introduction "
 同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
@@ -10,7 +10,7 @@ Introduction "
 先ほどの代表元によらない証明を使って `quotientToRange` を定義しました。
 "
 
-/-- 補充：商型から像への写像の値。 -/
+/-- 商型から像への写像の値。 -/
 Statement {α β : Type*} (f : α → β) (a : α) : TextII.quotientToRange f (TextII.projection (TextII.fiberSetoid f) a) = TextII.toRange f a := by
   Hint "商型の計算規則を利用します。"
   Hint (hidden := true) "入力例　`rfl`"

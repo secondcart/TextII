@@ -17,7 +17,7 @@ Statement : (∅ : Set (Fin 3)) ∈ TextII.properThree := by
   Hint "空集合が全体集合と等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "全体集合は0を含みます。途中で使う `0 ∈ univ` を先に示しましょう。"
+  Hint (strict := true) "全体集合は0を含みます。"
   Hint (hidden := true) (strict := true) "入力例　`have hx : (0 : Fin 3) ∈ (Set.univ : Set (Fin 3)) := Set.mem_univ 0`"
   have hx : (0 : Fin 3) ∈ (Set.univ : Set (Fin 3)) := Set.mem_univ 0
   Hint "等号で空集合への所属に書き換えます。"

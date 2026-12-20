@@ -24,13 +24,13 @@ Statement (ε : ℚ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |Tex
   Hint "十分先の添字を取ります。"
   Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
-  Hint (strict := true) "自然数の大小を有理数の大小に移します。途中で使う `↑{N} ≤ ↑{n}` を先に示しましょう。"
+  Hint (strict := true) "自然数の大小を有理数の大小に移します。"
   Hint (hidden := true) (strict := true) "入力例　`have hc : ({N} : ℚ) ≤ ({n} : ℚ) := by exact_mod_cast {hn}`"
   have hc : (N : ℚ) ≤ (n : ℚ) := by exact_mod_cast hn
-  Hint (strict := true) "途中で使う `0 < ↑{n} + 1` を先に示しましょう。"
+  Hint (strict := true) "逆数の不等式で分母を払うので、自然数 {n} に 1 を加えた分母が正であることを確認します。"
   Hint (hidden := true) (strict := true) "入力例　`have hd : 0 < ({n} : ℚ) + 1 := by positivity`"
   have hd : 0 < (n : ℚ) + 1 := by positivity
-  Hint (strict := true) "逆数の非負性を示します。途中で使う `0 ≤ TextII.recip {n}` を先に示しましょう。"
+  Hint (strict := true) "逆数の非負性を示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hpos : 0 ≤ TextII.recip {n} := by unfold TextII.recip; positivity`"
   have hpos : 0 ≤ TextII.recip n := by unfold TextII.recip; positivity
   Hint "絶対値を外します。"

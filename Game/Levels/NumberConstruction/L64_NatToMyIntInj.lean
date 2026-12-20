@@ -17,7 +17,7 @@ Statement : Function.Injective TextII.natToMyInt := by
   Hint "二つの像の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro n m h`"
   intro n m h
-  Hint (strict := true) "同値関係に戻します。途中で使う `TextII.intRel ({n}, 0) ({m}, 0)` を先に示しましょう。"
+  Hint (strict := true) "同値関係に戻します。"
   Hint (hidden := true) (strict := true) "入力例　`have hr := TextII.intRelOfMkEq ({n}, 0) ({m}, 0) {h}`"
   have hr := TextII.intRelOfMkEq (n, 0) (m, 0) h
   Hint "自然数の等式を展開します。仮定の型を定義の中身で読み替えます。"

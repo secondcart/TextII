@@ -22,10 +22,10 @@ Statement {R : Type*} [CommRing R] [Nontrivial R] : TextII.ProperIdeal ({0} : Se
   Hint "含意の前提を仮定に移し、結論を目標に残します。"
   Hint (hidden := true) "入力例　`intro a b ha hb`"
   intro a b ha hb
-  Hint (strict := true) "{a} が0であることを取り出します。途中で使う `{a} = 0` を先に示しましょう。"
+  Hint (strict := true) "{a} が0であることを取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have ha0 : {a} = 0 := Set.mem_singleton_iff.mp {ha}`"
   have ha0 : a = 0 := Set.mem_singleton_iff.mp ha
-  Hint (strict := true) "途中で使う `{b} = 0` を先に示しましょう。"
+  Hint (strict := true) "零イデアルに属するという条件から、{b} の値を特定できますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hb0 : {b} = 0 := Set.mem_singleton_iff.mp {hb}`"
   have hb0 : b = 0 := Set.mem_singleton_iff.mp hb
   Hint "和が0と等しいことに帰着します。"
@@ -37,7 +37,7 @@ Statement {R : Type*} [CommRing R] [Nontrivial R] : TextII.ProperIdeal ({0} : Se
   Hint "環の元による乗法の閉性を示します。"
   Hint (hidden := true) "入力例　`intro r a ha`"
   intro r a ha
-  Hint (strict := true) "{a} が0であることを使います。途中で使う `{a} = 0` を先に示しましょう。"
+  Hint (strict := true) "{a} が0であることを使います。"
   Hint (hidden := true) (strict := true) "入力例　`have ha0 : {a} = 0 := Set.mem_singleton_iff.mp {ha}`"
   have ha0 : a = 0 := Set.mem_singleton_iff.mp ha
   Hint "積が0と等しいことに帰着します。"

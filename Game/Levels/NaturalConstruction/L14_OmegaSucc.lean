@@ -20,7 +20,7 @@ Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (x : U) (hx : x ∈ Text
   Hint "任意の帰納的部分集合を取ります。"
   Hint (hidden := true) "入力例　`intro J hJI hJ`"
   intro J hJI hJ
-  Hint (strict := true) "共通部分の元は {J} にも属します。途中で使う `{x} ∈ {J}` を先に示しましょう。"
+  Hint (strict := true) "共通部分の元は {J} にも属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hxJ : {x} ∈ {J} := (TextII.memOmega {z} {s} {I} {x}).mp {hx} {J} {hJI} {hJ}`"
   have hxJ : x ∈ J := (TextII.memOmega z s I x).mp hx J hJI hJ
   Hint "目標は `{s} {x} ∈ {J}` です。{J} の帰納性を利用します。"

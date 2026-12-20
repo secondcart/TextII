@@ -18,7 +18,7 @@ Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRusse
   Hint "まず {R} が自身に属すると仮定します。"
   Hint (hidden := true) "入力例　`intro hRR`"
   intro hRR
-  Hint (strict := true) "所属条件から連言を取り出します。途中で使う `{E} {R} {A} ∧ ¬{E} {R} {R}` を先に示しましょう。"
+  Hint (strict := true) "所属条件から連言を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {R} {A} ∧ ¬ {E} {R} {R} := ({hR} {R}).mp {hRR}`"
   have h : E R A ∧ ¬ E R R := (hR R).mp hRR
   Hint "第二成分が自己所属の否定です。"

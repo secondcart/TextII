@@ -19,7 +19,7 @@ Statement : Nonempty ((ℝ × ℝ) ≃ ℝ) := by
     Hint "{hbij} から平面と直線を結ぶ写像と、それが全単射であることの証明を取り出しましょう。"
     Hint (hidden := true) "入力例　`rcases {hbij} with ⟨g, hg⟩`"
     rcases hbij with ⟨g, hg⟩
-  Hint (strict := true) "第18ワールドで証明した Schröder–Bernstein の定理を両方向の単射に適用します。"
+  Hint (strict := true) "第18回で証明した Schröder–Bernstein の定理を両方向の単射に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.schroederBernstein _ _ TextII.planeToLineInj TextII.lineToPlaneInj with ⟨g,hg⟩`"
   rcases TextII.schroederBernstein _ _ TextII.planeToLineInj TextII.lineToPlaneInj with ⟨g,hg⟩
   Hint "全単射の存在から `Equiv` を構成します。"

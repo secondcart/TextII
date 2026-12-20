@@ -23,7 +23,7 @@ Statement {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFo
   Hint "任意の x が {e} に属すると仮定します。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "所属条件の第二成分を取り出します。途中で使う `{x} ≠ {x}` を先に示しましょう。"
+  Hint (strict := true) "所属条件の第二成分を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : {x} ≠ {x} := (({he} {x}).mp {hx}).2`"
   have hn : x ≠ x := ((he x).mp hx).2
   Hint "反射律と矛盾するので {e} に元はありません。"

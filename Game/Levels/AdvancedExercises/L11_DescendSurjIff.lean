@@ -20,7 +20,7 @@ Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r
   Hint "直前の結果を利用します。"
   Hint (hidden := true) "入力例　`exact TextII.descendSurjForward {s} {f} {h}`"
   exact TextII.descendSurjForward s f h
-  Hint "第16ワールドの逆方向の定理を利用します。"
+  Hint "第16回の逆方向の定理を利用します。"
   Hint (hidden := true) "入力例　`exact TextII.descendSurjective {s} {f} {h}`"
   exact TextII.descendSurjective s f h
 

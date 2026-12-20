@@ -17,7 +17,7 @@ Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.
   Hint "この集合が帰納的だと仮定します。"
   Hint (hidden := true) "入力例　`intro hI`"
   intro hI
-  Hint (strict := true) "2 は集合の元です。途中で使う `TextII.twoOf {z} {s} ∈ \{{z}, TextII.oneOf {z} {s}, TextII.twoOf {z} {s}}` を先に示しましょう。"
+  Hint (strict := true) "2 は集合の元です。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : TextII.twoOf {z} {s} ∈ (\{{z}, TextII.oneOf {z} {s}, TextII.twoOf {z} {s}} : Set {U}) := by simp`"
   have h2 : TextII.twoOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by simp
   Hint (strict := true) "後者の閉性から3も属することになります。"

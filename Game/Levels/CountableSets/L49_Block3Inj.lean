@@ -26,19 +26,19 @@ Statement : Function.Injective TextII.block3 := by
   Hint "番号付けの式を展開します。仮定の型を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change 3 * {a} + {r}.val = 3 * {b} + {s}.val at {h}`"
   change 3 * a + r.val = 3 * b + s.val at h
-  Hint (strict := true) "第一の余りは3未満です。途中で使う `↑{r} < 3` を先に示しましょう。"
+  Hint (strict := true) "第一の余りは3未満です。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : {r}.val < 3 := {r}.isLt`"
   have hr : r.val < 3 := r.isLt
-  Hint (strict := true) "第二の余りも3未満です。途中で使う `↑{s} < 3` を先に示しましょう。"
+  Hint (strict := true) "第二の余りも3未満です。"
   Hint (hidden := true) (strict := true) "入力例　`have hs : {s}.val < 3 := {s}.isLt`"
   have hs : s.val < 3 := s.isLt
-  Hint (strict := true) "商の一意性を算術で確認します。途中で使う `{a} = {b}` を先に示しましょう。"
+  Hint (strict := true) "商の一意性を算術で確認します。"
   Hint (hidden := true) (strict := true) "入力例　`have hab : {a} = {b} := by omega`"
   have hab : a = b := by omega
-  Hint (strict := true) "商が等しければ余りも等しくなります。途中で使う `↑{r} = ↑{s}` を先に示しましょう。"
+  Hint (strict := true) "商が等しければ余りも等しくなります。"
   Hint (hidden := true) (strict := true) "入力例　`have hrs : {r}.val = {s}.val := by omega`"
   have hrs : r.val = s.val := by omega
-  Hint (strict := true) "`Fin`の値の等号から元の等号を得ます。途中で使う `{r} = {s}` を先に示しましょう。"
+  Hint (strict := true) "`Fin`の値の等号から元の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have he : {r} = {s} := Fin.ext {hrs}`"
   have he : r = s := Fin.ext hrs
   Hint "商を同じ値に置き換えます。"

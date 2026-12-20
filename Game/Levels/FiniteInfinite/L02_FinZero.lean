@@ -17,7 +17,7 @@ Statement : ¬ Nonempty (Fin 0) := by
   Hint "存在する元 i を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨i⟩`"
   rcases h with ⟨i⟩
-  Hint (strict := true) "{i} の範囲条件を取り出します。途中で使う `↑{i} < 0` を先に示しましょう。"
+  Hint (strict := true) "{i} の範囲条件を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hi : {i}.val < 0 := {i}.isLt`"
   have hi : i.val < 0 := i.isLt
   Hint "自然数が0未満になることはありません。"

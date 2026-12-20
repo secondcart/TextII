@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -229,6 +229,15 @@ def main():
         ('Bijections', 15, 'theorems', 'TextII.inverseRight', False),
         ('Bijections', 18, 'theorems', 'congrFun', False),
         ('Bijections', 32, 'theorems', 'TextII.bijectiveIffInverse', False),
+        ('ImagesPreimages', 3, 'definitions', 'Set.preimage', False),
+        ('ImagesPreimages', 8, 'theorems', 'TextII.sqLeLower', False),
+        ('ImagesPreimages', 11, 'theorems', 'TextII.imageSubsetIff', False),
+        ('ImagesPreimages', 12, 'theorems', 'TextII.squareImageSubset', False),
+        ('ImagesPreimages', 13, 'theorems', 'TextII.squarePreimageRay', False),
+        ('ImagesPreimages', 15, 'theorems', 'TextII.sqLeTwo', True),
+        ('ImagesPreimages', 15, 'theorems', 'TextII.oneLeSq', True),
+        ('ImagesPreimages', 16, 'theorems', 'TextII.sqLeTwo', False),
+        ('ImagesPreimages', 16, 'theorems', 'TextII.oneLeSq', False),
         ('OrderRelations', 3, 'theorems', 'Subtype.ext', False),
         ('Maps', 15, 'theorems', 'Eq.symm', False),
         ('Maps', 15, 'theorems', 'symm', False),
@@ -334,6 +343,12 @@ def main():
                 if index == 23:
                     # A new have-name is chosen by the learner only after seeing its hint.
                     replay([t.replace('hbad', 'impossible') for t in alt], check_from=2)
+            if world == 'ImagesPreimages' and index in (5, 12, 13, 15, 22, 37):
+                # ext binds a point. Later examples must use the name chosen by the learner.
+                first = proof[0].split()
+                assert first[0] == 'ext', file
+                alt = [re.sub(r'\b' + first[1] + r'\b', 'point', t) for t in proof]
+                replay(alt, check_from=1)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -360,8 +375,9 @@ def main():
     print(f'PASS: {len(power_items)} world 9 inventory descriptions and 12 unlock positions.')
     print(f'PASS: {len(relation_items)} world 10 descriptions. World 9 disables decide only at levels 21 and 24.')
     print(f'PASS: 44 world 11 and 64 world 12 inventory descriptions, level 16 unlock and {order_renamed} renamed proofs.')
-    print('PASS: 43 world 14 inventory descriptions, 6 unlocks and 4 renamed proofs.')
     print('PASS: 34 world 13 inventory descriptions, funext, symmetry display and 2 renamed proofs.')
+    print('PASS: 43 world 14 inventory descriptions, 6 unlocks and 4 renamed proofs.')
+    print('PASS: 35 world 15 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
 
 
 if __name__ == '__main__':

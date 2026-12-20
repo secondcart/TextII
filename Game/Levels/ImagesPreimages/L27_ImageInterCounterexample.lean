@@ -7,9 +7,7 @@ Level 27
 Title "共通部分の像の反例"
 
 Introduction "
-1 と −1 は異なるのに平方は一致します。像を取るときにどの情報が失われるか、この二つの入力で調べましょう。
-
-平方写像で二つの異なる一点集合を考えます。右辺にだけ現れる具体的な値 1 を使います。
+第25・26問の二つの一点集合は交わるでしょうか。一方、それぞれを写したあとの共通部分にはどんな元が入りますか。片方にしか属さない値を探しましょう。
 "
 
 /-- 共通部分の像の反例。 -/
@@ -17,7 +15,7 @@ Statement : TextII.squareMap '' (({-1} : Set ℝ) ∩ {1}) ≠ TextII.squareMap 
   Hint "二つの集合が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "前二問の所属を組み合わせ、右辺の元 1 を得ます。"
+  Hint (strict := true) "第25・26問のどの値が二つの像に共通しますか。二つの所属の証明を組にしましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hy := And.intro TextII.squareImageMinusOne TextII.squareImageOne`"
   have hy := And.intro TextII.squareImageMinusOne TextII.squareImageOne
   Hint "両方の像に属するという連言を、共通部分への所属に戻します。"

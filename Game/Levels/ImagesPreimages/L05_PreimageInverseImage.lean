@@ -7,17 +7,14 @@ Level 5
 Title "逆写像による像と逆像"
 
 Introduction "
-前回の両側の逆写像の条件を使います。逆像そのものは全単射性なしに定義できますが、逆写像があればその像と一致します。
+第14回のように g が f の両側の逆写像だとします。T に届く入力を集める方法と、T の元を g で写す方法が同じ集合を与えることを示しましょう。左右の逆の条件をどこで使い分けますか。
 "
 
 /-- 逆写像による像と逆像。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (hl : Function.LeftInverse g f) (hr : Function.RightInverse g f) (T : Set β) : f ⁻¹' T = g '' T := by
-  Hint "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "定義域の任意の入力 x を取ります。"
-  Hint (hidden := true) "入力例　`intro x`"
-  intro x
+  Hint "集合の外延性で、任意の入力 x について左右の所属条件を比べましょう。"
+  Hint (hidden := true) "入力例　`ext x`"
+  ext x
   Hint "左辺は逆像、右辺は逆写像による像の所属です。"
   Hint (hidden := true) "入力例　`change {f} {x} ∈ {T} ↔ ∃ y ∈ {T}, {g} y = {x}`"
   change f x ∈ T ↔ ∃ y ∈ T, g y = x
@@ -27,7 +24,7 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (hl : Function.LeftInv
   Hint "{f} {x} が {T} に属すると仮定します。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "像の証人に {f} {x} を選びます。"
+  Hint "`{g}` で写したときに {x} に戻り、しかも {T} に入る値は何でしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨{f} {x}, {hx}, ?_⟩`"
   refine ⟨f x, hx, ?_⟩
   Hint "左逆写像の条件で {g} ({f} {x}) = {x} を示します。"

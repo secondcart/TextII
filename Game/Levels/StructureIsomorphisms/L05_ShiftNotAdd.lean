@@ -15,7 +15,7 @@ Statement : ¬ TextII.PreservesAdd TextII.shiftEquiv := by
   Hint "加法を保つと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "0と0を代入して反例を作ります。途中で使う `TextII.shiftEquiv (0 + 0) = TextII.shiftEquiv 0 + TextII.shiftEquiv 0` を先に示しましょう。"
+  Hint (strict := true) "0と0を代入して反例を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have h0 := {h} 0 0`"
   have h0 := h 0 0
   Hint "写像の定義を展開して整数の等式にします。"

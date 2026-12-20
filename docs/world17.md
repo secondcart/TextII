@@ -285,7 +285,7 @@ example (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x 
 
 </details>
 
-## 第12問　帰納法の準備：一つ小さい全単射
+## 第12問　帰納法：一つ小さい全単射
 
 三つの全単射を合成します。`e.trans d` は e を適用してから d を適用する合成です。`Fin.last m` と `e (Fin.last m)` を取り除きます。
 
@@ -1159,7 +1159,7 @@ example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.S
 
 </details>
 
-## 第44問　補充：自然数の後続写像は単射
+## 第44問　自然数の後続写像は単射
 
 有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
 

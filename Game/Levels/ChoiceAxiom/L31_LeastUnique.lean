@@ -14,10 +14,10 @@ Introduction "
 
 /-- 反対称性から最小元は一意。 -/
 Statement {α : Type*} (r : α → α → Prop) (hanti : TextII.RelAntisymm r) (S : Set α) (a b : α) (ha : a ∈ S) (hb : b ∈ S) (hminA : ∀ x ∈ S, r a x) (hminB : ∀ x ∈ S, r b x) : a = b := by
-  Hint (strict := true) "{a} の最小性を {b} に適用します。途中で使う `{r} {a} {b}` を先に示しましょう。"
+  Hint (strict := true) "{a} の最小性を {b} に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have hab : {r} {a} {b} := {hminA} {b} {hb}`"
   have hab : r a b := hminA b hb
-  Hint (strict := true) "{b} の最小性を {a} に適用します。途中で使う `{r} {b} {a}` を先に示しましょう。"
+  Hint (strict := true) "{b} の最小性を {a} に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have hba : {r} {b} {a} := {hminB} {a} {ha}`"
   have hba : r b a := hminB a ha
   Hint "反対称性から等号が従います。"

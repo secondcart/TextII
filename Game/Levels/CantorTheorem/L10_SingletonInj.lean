@@ -19,7 +19,7 @@ Statement {α : Type*} : Function.Injective (TextII.cantorSingleton (α := α)) 
   Hint "二つの入力と出力の等号を取ります。"
   Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
-  Hint (strict := true) "元 {a} は自身の一元集合に属します。途中で使う `{a} ∈ TextII.cantorSingleton {a}` を先に示しましょう。"
+  Hint (strict := true) "元 {a} は自身の一元集合に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have ha : {a} ∈ TextII.cantorSingleton {a} := TextII.cantorSingletonMem {a}`"
   have ha : a ∈ TextII.cantorSingleton a := TextII.cantorSingletonMem a
   Hint "一元集合の等号を所属条件に適用します。"

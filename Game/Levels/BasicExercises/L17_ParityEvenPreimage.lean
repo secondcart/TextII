@@ -14,10 +14,10 @@ Introduction "
 
 /-- 偶数の原像を構成する。 -/
 Statement (y : TextII.PosNat) (h : y.val % 2 = 0) : ∃ p : TextII.PosNat × Bool, TextII.parityMap p = y := by
-  Hint (strict := true) "終域の値の正値性を取ります。途中で使う `0 < ↑{y}` を先に示しましょう。"
+  Hint (strict := true) "終域の値の正値性を取ります。"
   Hint (hidden := true) (strict := true) "入力例　`have hy := {y}.property`"
   have hy := y.property
-  Hint (strict := true) "偶数なので半分も正です。途中で使う `0 < ↑{y} / 2` を先に示しましょう。"
+  Hint (strict := true) "偶数なので半分も正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < {y}.val / 2 := by omega`"
   have hp : 0 < y.val / 2 := by omega
   Hint "偶数の原像を証人にします。"

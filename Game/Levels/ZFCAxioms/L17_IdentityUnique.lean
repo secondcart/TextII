@@ -4,7 +4,7 @@ open Set
 
 World "ZFCAxioms"
 Level 17
-Title "置換の準備：恒等対応の一意存在"
+Title "置換：恒等対応の一意存在"
 
 Introduction "
 入力ごとに値がただ一つ決まる関係を考えます。置換は、ある集合の元に対応する値全体が再び集合になるという原理です。
@@ -12,7 +12,7 @@ Introduction "
 最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
 "
 
-/-- 置換の準備：恒等対応の一意存在。 -/
+/-- 置換：恒等対応の一意存在。 -/
 Statement {U : Type*} (x : U) : ∃! y : U, y = x := by
   Hint "証人 {x} と条件の証明を与え、一意性を残します。"
   Hint (hidden := true) "入力例　`refine ⟨{x}, rfl, ?_⟩`"

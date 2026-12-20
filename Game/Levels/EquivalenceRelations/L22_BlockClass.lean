@@ -2,13 +2,13 @@ import Game.Topics.EquivalenceRelations
 
 World "EquivalenceRelations"
 Level 22
-Title "分割の復元の準備：ブロックと同値類の一致"
+Title "分割の復元：ブロックと同値類の一致"
 
 Introduction "
 分割の一つのブロック S とその元 a を固定します。新しい関係での a の同値類に入る x と、S の元 x を比べてください。
 "
 
-/-- 分割の復元の準備：ブロックと同値類の一致。 -/
+/-- 分割の復元：ブロックと同値類の一致。 -/
 Statement {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α) (hS : S ∈ P) (a : α) (ha : a ∈ S) : TextII.eqClass (TextII.sameBlock P) a = S := by
   Hint "外延性を使い、任意の元 x が同値類とブロックに属する条件を比べましょう。"
   Hint (hidden := true) "入力例　`ext x`"

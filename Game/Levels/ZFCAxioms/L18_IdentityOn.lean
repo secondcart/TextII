@@ -4,7 +4,7 @@ open Set
 
 World "ZFCAxioms"
 Level 18
-Title "置換の準備：各入力で一意に定まる"
+Title "置換：各入力で一意に定まる"
 
 Introduction "
 入力ごとに値がただ一つ決まる関係を考えます。置換は、ある集合の元に対応する値全体が再び集合になるという原理です。
@@ -12,7 +12,7 @@ Introduction "
 ここで示すのは `∀ (x : U), E x A → ∃! y, y = x` です。
 "
 
-/-- 置換の準備：各入力で一意に定まる。 -/
+/-- 置換：各入力で一意に定まる。 -/
 Statement {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y : U, y = x := by
   Hint "{A} の任意の元を取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"

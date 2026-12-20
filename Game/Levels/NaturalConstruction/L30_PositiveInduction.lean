@@ -30,7 +30,7 @@ Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductive
   Hint "正の部分の任意の元を取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "正の部分は ω に含まれます。途中で使う `{x} ∈ TextII.omegaOf {z} {s} {I}` を先に示しましょう。"
+  Hint (strict := true) "正の部分は ω に含まれます。"
   Hint (hidden := true) (strict := true) "入力例　`have hxO : {x} ∈ TextII.omegaOf {z} {s} {I} := {hx}.1`"
   have hxO : x ∈ TextII.omegaOf z s I := hx.1
   Hint "0を加えた集合への所属に変換します。"

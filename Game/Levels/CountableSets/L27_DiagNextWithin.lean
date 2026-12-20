@@ -4,7 +4,7 @@ open Set
 
 World "CountableSets"
 Level 27
-Title "全射性の準備：同じ対角線を進む"
+Title "全射性：同じ対角線を進む"
 
 Introduction "
 組 (a,b) の次は、b が正なら右隣の (a+1,b−1) です。b が 0 なら次の対角線の先頭に移ります。この規則で飛ばす番号がないか調べます。
@@ -12,7 +12,7 @@ Introduction "
 式を整理して `TextII.tri (a + 1 + b) + (a + 1) = k + 1` という形で考えてみましょう。
 "
 
-/-- 全射性の準備：同じ対角線を進む。 -/
+/-- 全射性：同じ対角線を進む。 -/
 Statement (a b k : ℕ) (h : TextII.diagCode (a, b + 1) = k) : TextII.diagCode (a + 1, b) = k + 1 := by
   Hint "現在の番号の式を展開します。仮定の型を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change TextII.tri ({a} + ({b} + 1)) + {a} = {k} at {h}`"
@@ -20,7 +20,7 @@ Statement (a b k : ℕ) (h : TextII.diagCode (a, b + 1) = k) : TextII.diagCode (
   Hint "次の組の番号の式を展開します。目標を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change TextII.tri ({a} + 1 + {b}) + ({a} + 1) = {k} + 1`"
   change TextII.tri (a + 1 + b) + (a + 1) = k + 1
-  Hint (strict := true) "対角線の和は変わりません。途中で使う `{a} + 1 + {b} = {a} + ({b} + 1)` を先に示しましょう。"
+  Hint (strict := true) "対角線の和は変わりません。"
   Hint (hidden := true) (strict := true) "入力例　`have hs : {a} + 1 + {b} = {a} + ({b} + 1) := by omega`"
   have hs : a + 1 + b = a + (b + 1) := by omega
   Hint "三角数の引数を共通にします。"

@@ -14,10 +14,10 @@ Introduction "
 
 /-- 奇数添字から第二の列を復元する。 -/
 Statement (p : TextII.BitSeq × TextII.BitSeq) (n : ℕ) : TextII.interleave p (2 * n + 1) = p.2 n := by
-  Hint (strict := true) "奇数の余りを計算します。途中で使う `(2 * {n} + 1) % 2 = 1` を先に示しましょう。"
+  Hint (strict := true) "奇数の余りを計算します。"
   Hint (hidden := true) (strict := true) "入力例　`have hm : (2 * {n} + 1) % 2 = 1 := by omega`"
   have hm : (2 * n + 1) % 2 = 1 := by omega
-  Hint (strict := true) "自然数の除法では余りを切り捨てます。途中で使う `(2 * {n} + 1) / 2 = {n}` を先に示しましょう。"
+  Hint (strict := true) "自然数の除法では余りを切り捨てます。"
   Hint (hidden := true) (strict := true) "入力例　`have hd : (2 * {n} + 1) / 2 = {n} := by omega`"
   have hd : (2 * n + 1) / 2 = n := by omega
   Hint "交互配置の定義を整理します。"

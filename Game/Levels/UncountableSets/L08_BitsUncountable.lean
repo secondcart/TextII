@@ -26,7 +26,7 @@ Statement : ¬ Countable TextII.BitSeq := by
     Hint "{henum} はすべての二値列を列挙できるという主張です。列挙の規則と、その全射性を取り出しましょう。"
     Hint (hidden := true) "入力例　`rcases {henum} with ⟨f, hf⟩`"
     rcases henum with ⟨f, hf⟩
-  Hint (strict := true) "第19ワールドの非空集合の可算性と列挙の同値を使います。"
+  Hint (strict := true) "第19回の非空集合の可算性と列挙の同値を使います。"
   Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.countableIffEnumeration TextII.BitSeq).mp {hc} with ⟨f, hf⟩`"
   rcases (TextII.countableIffEnumeration TextII.BitSeq).mp hc with ⟨f, hf⟩
   Hint "どの列挙も全射になれないことに矛盾します。"

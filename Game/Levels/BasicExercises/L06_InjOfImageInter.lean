@@ -32,10 +32,10 @@ Statement {α β : Type*} (f : α → β) (h : ∀ S T : Set α, f '' (S ∩ T) 
   Hint "共通部分に属する原像を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hy} with ⟨x, hx, _⟩`"
   rcases hy with ⟨x, hx, _⟩
-  Hint (strict := true) "一元集合への所属を等号に直します。途中で使う `{x} = {a}` を先に示しましょう。"
+  Hint (strict := true) "一元集合への所属を等号に直します。"
   Hint (hidden := true) (strict := true) "入力例　`have hxa : {x} = {a} := Set.mem_singleton_iff.mp {hx}.1`"
   have hxa : x = a := Set.mem_singleton_iff.mp hx.1
-  Hint (strict := true) "もう一方も等号に直します。途中で使う `{x} = {b}` を先に示しましょう。"
+  Hint (strict := true) "もう一方も等号に直します。"
   Hint (hidden := true) (strict := true) "入力例　`have hxb : {x} = {b} := Set.mem_singleton_iff.mp {hx}.2`"
   have hxb : x = b := Set.mem_singleton_iff.mp hx.2
   Hint "目標は `{a} = {b}` です。等号をつなぎます。"

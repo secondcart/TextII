@@ -4,30 +4,27 @@ open Set
 
 World "ImagesPreimages"
 Level 12
-Title "準備：半径1の下界"
+Title "半直線の逆像を二つの範囲に分ける"
 
 Introduction "
-平方の上界は原点からの距離の上限です。平方の下界を考えるときは、負の側の区間も残ることに注意してください。
-
-平方が1以上となる範囲を準備します。
+今度は出力の範囲を半直線 `Set.Ici (r ^ 2)`、つまり [r², ∞) と指定します。その逆像を求めるには、第9・10問のどちらを使いますか。原点の左右に分けて考えましょう。
 "
 
-/-- 準備：半径1の下界。 -/
-Statement (x : ℝ) : 1 ≤ x ^ 2 ↔ x ≤ -1 ∨ 1 ≤ x := by
-  Hint (strict := true) "一般定理に r=1 を代入します。途中で使う `1 ^ 2 ≤ {x} ^ 2 ↔ {x} ≤ -1 ∨ 1 ≤ {x}` を先に示しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`have h := TextII.boundLeSq {x} 1 (by norm_num)`"
-  have h := TextII.boundLeSq x 1 (by norm_num)
-  Hint (strict := true) "途中で使う `1 ^ 2 = 1` を先に示しましょう。"
-  Hint (hidden := true) (strict := true) "入力例　`have hone : (1 : ℝ) ^ 2 = 1 := by norm_num`"
-  have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
-  Hint "等式または同値の一方を他方に置き換えて、既知の形に直します。"
-  Hint (hidden := true) "入力例　`rw [{hone}] at {h}`"
-  rw [hone] at h
-  Hint "得られた同値関係を使います。"
-  Hint (hidden := true) "入力例　`exact {h}`"
-  exact h
+/-- 半直線の逆像を二つの範囲に分ける。 -/
+Statement (r : ℝ) (hr : 0 ≤ r) : TextII.squareMap ⁻¹' Set.Ici (r ^ 2) = {x | x ≤ -r} ∪ Set.Ici r := by
+  Hint "集合の外延性で、入力ごとの所属条件を比べます。"
+  Hint (hidden := true) "入力例　`ext x`"
+  ext x
+  Hint "半直線では端点を含めます。右辺の和集合を選言に直しましょう。"
+  Hint (hidden := true) "入力例　`change {r} ^ 2 ≤ {x} ^ 2 ↔ {x} ≤ -{r} ∨ {r} ≤ {x}`"
+  change r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x
+  Hint "平方の下界を二つの範囲で表した同値を使いましょう。"
+  Hint (hidden := true) "入力例　`exact TextII.boundLeSq {x} {r} {hr}`"
+  exact TextII.boundLeSq x r hr
+
+NewTheorem TextII.squareImageSubset
 
 Conclusion "
 ### 証明を振り返る
-平方が 1 以上なら x は −1 以下または 1 以上です。平方が小さすぎる開区間の内側だけが除かれます。
+入力の条件は r² ≤ x² です。第10問の同値で、左の半直線か右の半直線に入ることに直せます。順方向では第10問を通じて排中律を使います。r = 0 でも結論は成り立ち、二つの半直線は原点で重なります。
 "

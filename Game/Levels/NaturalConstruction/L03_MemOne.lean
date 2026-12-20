@@ -18,7 +18,7 @@ Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.
   Hint "後者の所属条件を使います。"
   Hint (hidden := true) "入力例　`rw [{hs} {z} {x}]`"
   rw [hs z x]
-  Hint (strict := true) "0 は元を持ちません。途中で使う `¬{E} {x} {z}` を先に示しましょう。"
+  Hint (strict := true) "0 は元を持ちません。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : ¬ {E} {x} {z} := {hz} {x}`"
   have hn : ¬ E x z := hz x
   Hint "偽との選言を簡約します。"

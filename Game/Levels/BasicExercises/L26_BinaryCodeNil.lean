@@ -23,7 +23,7 @@ Statement : ∀ r : List Bool, TextII.binaryCode [] = TextII.binaryCode r → ([
   Hint "空列同士なら等しいです。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint (strict := true) "空でない列の符号は正です。途中で使う `0 < TextII.binaryCode ({b} :: {r})` を先に示しましょう。"
+  Hint (strict := true) "空でない列の符号は正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hp := TextII.binaryCodeConsPos {b} {r}`"
   have hp := TextII.binaryCodeConsPos b r
   Hint "空列の符号を0に展開します。仮定の型を定義の中身で読み替えます。"

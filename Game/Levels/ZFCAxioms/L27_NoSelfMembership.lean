@@ -18,7 +18,7 @@ Statement {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFoun
   Hint (strict := true) "唯一の元が {x} である対象 C を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.singletonExists {E} {hPair} {x} with ⟨C, hC⟩`"
   rcases TextII.singletonExists E hPair x with ⟨C, hC⟩
-  Hint (strict := true) "{x} は {C} の元です。途中で使う `{E} {x} {C}` を先に示しましょう。"
+  Hint (strict := true) "{x} は {C} の元です。"
   Hint (hidden := true) (strict := true) "入力例　`have hxC : {E} {x} {C} := ({hC} {x}).mpr rfl`"
   have hxC : E x C := (hC x).mpr rfl
   Hint "{C} は非空なので正則性を適用します。"

@@ -2,7 +2,7 @@ import Game.Topics.CompositionQuotients
 
 World "CompositionQuotients"
 Level 25
-Title "反例の準備：法3で0と4は異なる"
+Title "法3で0と4は異なる"
 
 Introduction "
 法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
@@ -10,7 +10,7 @@ Introduction "
 法3では 0 - 4 が3の倍数ではありません。
 "
 
-/-- 反例の準備：法3で0と4は異なる。 -/
+/-- 法3で0と4は異なる。 -/
 Statement : TextII.qmod 3 0 ≠ TextII.qmod 3 4 := by
   Hint "商型の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro heq`"

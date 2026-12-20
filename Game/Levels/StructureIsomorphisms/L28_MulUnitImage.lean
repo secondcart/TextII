@@ -17,7 +17,7 @@ Statement (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m 
   Hint (strict := true) "全射性から任意の偶数の原像を取ります。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hs} {y} with ⟨n, hn⟩`"
   rcases hs y with ⟨n, hn⟩
-  Hint (strict := true) "乗法保存を1と原像に適用します。途中で使う `↑({f} (1 * {n})) = ↑({f} 1) * ↑({f} {n})` を先に示しましょう。"
+  Hint (strict := true) "乗法保存を1と原像に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have he := {hm} 1 {n}`"
   have he := hm 1 n
   Hint "1は整数の乗法の単位元です。"

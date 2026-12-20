@@ -2,7 +2,7 @@ import Game.Topics.CompositionQuotients
 
 World "CompositionQuotients"
 Level 30
-Title "補充：像への写像は代表元によらない"
+Title "像への写像は代表元によらない"
 
 Introduction "
 同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
@@ -10,7 +10,7 @@ Introduction "
 同じ出力を取る二元から、部分型の元としての等号を証明します。
 "
 
-/-- 補充：像への写像は代表元によらない。 -/
+/-- 像への写像は代表元によらない。 -/
 Statement {α β : Type*} (f : α → β) (a b : α) (h : (TextII.fiberSetoid f).r a b) : TextII.toRange f a = TextII.toRange f b := by
   Hint "`Subtype.ext` で値の等号に帰着します。"
   Hint (hidden := true) "入力例　`apply Subtype.ext`"

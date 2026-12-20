@@ -17,7 +17,7 @@ Statement {α : Type*} (e : ℕ → α) (he : Function.Surjective e) : Function.
   Hint "二つの最初の番号が一致すると仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "同じ番号に列挙写像を適用します。途中で使う `{e} (TextII.firstIndex {e} {he} {a}) = {e} (TextII.firstIndex {e} {he} {b})` を先に示しましょう。"
+  Hint (strict := true) "同じ番号に列挙写像を適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have h := congrArg {e} {hab}`"
   have h := congrArg e hab
   Hint "それぞれ元の値に戻します。"

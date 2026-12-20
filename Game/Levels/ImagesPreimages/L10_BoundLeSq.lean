@@ -7,7 +7,7 @@ Level 10
 Title "平方の下界と二つの範囲の同値"
 
 Introduction "
-平方が r² 以上なら、入力は -r 以下か r 以上です。積の符号に帰着する点は前問と同じです。
+第9問の不等号を逆にすると、どの点が残るでしょうか。両端も含むことに注意します。順方向では `by_cases` で左の範囲に入るかを分け、残った場合に `by_contra` を使います。
 "
 
 /-- 平方の下界と二つの範囲の同値。 -/
@@ -42,7 +42,7 @@ Statement (x r : ℝ) (hr : 0 ≤ r) : r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x 
   Hint (strict := true) "上側の厳密な不等式から正の因子を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : 0 < {r} - {x} := by linarith`"
   have h2 : 0 < r - x := by linarith
-  Hint (strict := true) "途中で使う `0 < ({x} + {r}) * ({r} - {x})` を先に示しましょう。"
+  Hint (strict := true) "両端からの距離がどちらも正です。積が正であることから平方の大小を比べましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < ({x} + {r}) * ({r} - {x}) := mul_pos {h1} {h2}`"
   have hp : 0 < (x + r) * (r - x) := mul_pos h1 h2
   Hint "r²-x² が正になり平方の下界と矛盾します。"
@@ -60,7 +60,7 @@ Statement (x r : ℝ) (hr : 0 ≤ r) : r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x 
   Hint (strict := true) "{r} の非負性も使って二番目の因子の非負性を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : 0 ≤ {r} - {x} := by linarith`"
   have h2 : 0 ≤ r - x := by linarith
-  Hint (strict := true) "途中で使う `0 ≤ (-{r} - {x}) * ({r} - {x})` を先に示しましょう。"
+  Hint (strict := true) "負の側で得た二つの非負の差を掛けます。展開するとどちらの平方が先に来ますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 ≤ (-{r} - {x}) * ({r} - {x}) := mul_nonneg {h1} {h2}`"
   have hp : 0 ≤ (-r - x) * (r - x) := mul_nonneg h1 h2
   Hint "x²-r² が非負であることを示します。"
@@ -72,7 +72,7 @@ Statement (x r : ℝ) (hr : 0 ≤ r) : r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x 
   Hint (strict := true) "{r} の非負性も使って二番目の因子の非負性を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : 0 ≤ {x} + {r} := by linarith`"
   have h2 : 0 ≤ x + r := by linarith
-  Hint (strict := true) "途中で使う `0 ≤ ({x} - {r}) * ({x} + {r})` を先に示しましょう。"
+  Hint (strict := true) "正の側でも、二つの非負の因子を掛けて平方の差を作れます。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 ≤ ({x} - {r}) * ({x} + {r}) := mul_nonneg {h1} {h2}`"
   have hp : 0 ≤ (x - r) * (x + r) := mul_nonneg h1 h2
   Hint "x²-r² が非負であることを示します。"
@@ -83,5 +83,5 @@ NewTheorem TextII.sqLeBound
 
 Conclusion "
 ### 証明を振り返る
-x² ≥ r² は、非負の r について原点からの距離が r 以上という条件です。左側と右側の二つの範囲のどちらかに入れば十分です。
+順方向では `by_cases` と `by_contra` で排中律を使います。−r < x < r なら両端からの距離の積 r² − x² は正となり、仮定に反します。逆方向は与えられた選言を分け、どちらの側でも x² − r² が非負になることを示しました。
 "

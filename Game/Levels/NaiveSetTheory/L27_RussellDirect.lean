@@ -14,13 +14,13 @@ Introduction "
 
 /-- 補充演習C：Russellの逆理を直接証明する。 -/
 Statement {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : False := by
-  Hint (strict := true) "{R} 自身を全称命題に代入します。途中で使う `{E} {R} {R} ↔ ¬{E} {R} {R}` を先に示しましょう。"
+  Hint (strict := true) "{R} 自身を全称命題に代入します。"
   Hint (hidden := true) (strict := true) "入力例　`have hi : {E} {R} {R} ↔ ¬ {E} {R} {R} := {hR} {R}`"
   have hi : E R R ↔ ¬ E R R := hR R
   Hint (strict := true) "自己所属 hp を仮定すると同値の順方向から否定が得られ、hp と矛盾します。関数として否定の証明を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : ¬ {E} {R} {R} := fun hp => ({hi}.mp hp) hp`"
   have hn : ¬ E R R := fun hp => (hi.mp hp) hp
-  Hint (strict := true) "同値の逆方向で自己所属が得られます。途中で使う `{E} {R} {R}` を先に示しましょう。"
+  Hint (strict := true) "同値の逆方向で自己所属が得られます。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : {E} {R} {R} := {hi}.mpr {hn}`"
   have hp : E R R := hi.mpr hn
   Hint "自己所属とその否定の矛盾で証明を終えます。"

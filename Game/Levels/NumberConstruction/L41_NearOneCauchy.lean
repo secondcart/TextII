@@ -27,13 +27,13 @@ Statement : TextII.RatCauchy TextII.nearOne := by
   Hint "二つの十分先の添字を取ります。"
   Hint (hidden := true) "入力例　`intro m n hm hn`"
   intro m n hm hn
-  Hint (strict := true) "第一の逆数の評価です。途中で使う `|TextII.recip {m}| < {ε} / 2` を先に示しましょう。"
+  Hint (strict := true) "第一の逆数の評価です。"
   Hint (hidden := true) (strict := true) "入力例　`have ha := {hN} {m} {hm}`"
   have ha := hN m hm
-  Hint (strict := true) "第二の逆数の評価です。途中で使う `|TextII.recip {n}| < {ε} / 2` を先に示しましょう。"
+  Hint (strict := true) "第二の逆数の評価です。"
   Hint (hidden := true) (strict := true) "入力例　`have hb := {hN} {n} {hn}`"
   have hb := hN n hn
-  Hint (strict := true) "定数1が打ち消し合います。途中で使う `TextII.nearOne {m} - TextII.nearOne {n} = TextII.recip {m} - TextII.recip {n}` を先に示しましょう。"
+  Hint (strict := true) "定数1が打ち消し合います。"
   Hint (hidden := true) (strict := true) "入力例　`have he : TextII.nearOne {m} - TextII.nearOne {n} = TextII.recip {m} - TextII.recip {n} := by unfold TextII.nearOne; ring`"
   have he : TextII.nearOne m - TextII.nearOne n = TextII.recip m - TextII.recip n := by unfold TextII.nearOne; ring
   Hint "差を書き換えます。"

@@ -4,15 +4,13 @@ open Set
 
 World "ImagesPreimages"
 Level 7
-Title "準備：平方の上界から下側の境界"
+Title "平方の上界から左端を求める"
 
 Introduction "
-平方の上界は原点からの距離の上限です。平方の下界を考えるときは、負の側の区間も残ることに注意してください。
-
-r が非負のとき、平方の上界から x が -r より小さくないことを示します。
+平方写像で r² 以下になる入力は、左へどこまで広がるでしょうか。`0 ≤ r` のもとで、もし x が −r より小さければ、平方の差の符号はどうなるか考えます。`by_contra` で背理法を使います。
 "
 
-/-- 準備：平方の上界から下側の境界。 -/
+/-- 平方の上界から左端を求める。 -/
 Statement (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : -r ≤ x := by
   Hint "-{r} ≤ {x} が成り立たないと仮定します。"
   Hint (hidden := true) "入力例　`by_contra hn`"
@@ -26,7 +24,7 @@ Statement (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : -r ≤ x := by
   Hint (strict := true) "{r} が非負であることと {x} < -{r} を使います。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : 0 < {r} - {x} := by linarith`"
   have h2 : 0 < r - x := by linarith
-  Hint (strict := true) "二つの正の因子の積は正です。途中で使う `0 < (-{r} - {x}) * ({r} - {x})` を先に示しましょう。"
+  Hint (strict := true) "二つの正の差を掛けると、平方の差の符号が分かります。どの定理で積の正値性を得られますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < (-{r} - {x}) * ({r} - {x}) := mul_pos {h1} {h2}`"
   have hp : 0 < (-r - x) * (r - x) := mul_pos h1 h2
   Hint "積は x²-r² に等しく、平方の上界と矛盾します。"
@@ -35,5 +33,5 @@ Statement (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : -r ≤ x := by
 
 Conclusion "
 ### 証明を振り返る
-x が −r より小さいと、−x は非負の r より大きくなり、x² > r² です。したがって平方の上限から x の下側にも境界が生まれます。
+`by_contra` で排中律を使いました。x < −r とすると、−r − x と r − x はともに正です。積を展開すると x² − r² > 0 となり、仮定に矛盾します。よって −r ≤ x です。
 "

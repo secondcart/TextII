@@ -4,7 +4,7 @@ open Set
 
 World "CardinalityBijections"
 Level 21
-Title "全射性の準備：後続段階から一つ戻る"
+Title "全射性：後続段階から一つ戻る"
 
 Introduction "
 出力 b を固定して g b の場所で場合分けします。星印の集合に入るなら、出発点にはなれないので一段階戻れます。
@@ -12,7 +12,7 @@ Introduction "
 g(b) が後続段階に属するとき、g の単射性から f(a)=b となる元を取り出せます。
 "
 
-/-- 全射性の準備：後続段階から一つ戻る。 -/
+/-- 全射性：後続段階から一つ戻る。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (n : ℕ) (hn : g b ∈ TextII.sbStage f g (n + 1)) : ∃ a : α, a ∈ TextII.sbStar f g ∧ f a = b := by
   Hint "像の証人 a とその所属、等号を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hn} with ⟨a, ha, heq⟩`"

@@ -7,7 +7,7 @@ Level 36
 Title "実数平面から実数直線への単射"
 
 Introduction "
-三進級数の収束性と単射性は第20ワールドで既に証明しました。新たに仮定する必要はありません。
+三進級数の収束性と単射性は第20回で既に証明しました。新たに仮定する必要はありません。
 "
 
 /-- 実数平面から実数直線への単射。 -/
@@ -21,7 +21,7 @@ Statement : Function.Injective TextII.planeToLine := by
   Hint "交互配置の単射性を使います。"
   Hint (hidden := true) "入力例　`apply TextII.interleaveInj`"
   apply TextII.interleaveInj
-  Hint "第20ワールドの三進級数の単射性を使います。"
+  Hint "第20回の三進級数の単射性を使います。"
   Hint (hidden := true) "入力例　`apply TextII.ternaryInj`"
   apply TextII.ternaryInj
   Hint "合成写像の値の等号が仮定そのものです。"

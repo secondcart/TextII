@@ -12,7 +12,7 @@ Introduction "
 
 /-- 発展：更新式と元の差。 -/
 Statement (q : ℚ) (h : 0 < q) : TextII.sqrtStep q - q = (2 - q ^ 2) / (q + 2) := by
-  Hint (strict := true) "分母が非零です。途中で使う `{q} + 2 ≠ 0` を先に示しましょう。"
+  Hint (strict := true) "分母が非零です。"
   Hint (hidden := true) (strict := true) "入力例　`have hd : {q} + 2 ≠ 0 := by linarith`"
   have hd : q + 2 ≠ 0 := by linarith
   Hint "更新式を展開します。"

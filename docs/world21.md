@@ -81,7 +81,7 @@ example {α : Type*} (f : α → Set α) (a : α) : a ∈ TextII.cantorDiagonal 
 
 </details>
 
-## 第4問　論理の準備：P と否定の同値から否定を得る
+## 第4問　論理：P と否定の同値から否定を得る
 
 同値 P ↔ ¬ P を仮定して、その順方向だけを使って ¬ P を証明します。排中律は必要ありません。
 
@@ -339,7 +339,7 @@ example (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
 
 ## 第13問　Cantorの定理
 
-濃度が真に小さいことは、単射の存在と全単射の不存在の二つを意味します。第18ワールドの `SizeLT` を再利用します。
+濃度が真に小さいことは、単射の存在と全単射の不存在の二つを意味します。第18回の `SizeLT` を再利用します。
 
 ```lean
 example (α : Type*) : TextII.SizeLT α (Set α) := by

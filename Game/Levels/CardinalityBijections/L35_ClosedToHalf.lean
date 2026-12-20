@@ -17,7 +17,7 @@ Statement : Function.Injective TextII.closedToHalf := by
   Hint "出力が等しい二つの入力を取ります。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "部分型の値の等号を取り出します。途中で使う `↑{a} / 2 = ↑{b} / 2` を先に示しましょう。"
+  Hint (strict := true) "部分型の値の等号を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {a}.val / 2 = {b}.val / 2 := congrArg Subtype.val {hab}`"
   have h : a.val / 2 = b.val / 2 := congrArg Subtype.val hab
   Hint "入力の値の等号を示せば十分です。"

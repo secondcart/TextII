@@ -15,7 +15,7 @@ Statement {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Inje
   Hint "任意の入力 a, b と合成の値の等号を導入します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "中間の値の等号を得ます。途中で使う `{f} {a} = {f} {b}` を先に示しましょう。"
+  Hint (strict := true) "中間の値の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hmid : {f} {a} = {f} {b} := {hg} {hab}`"
   have hmid : f a = f b := hg hab
   Hint "入力の等号を中間の値の等号に帰着します。"

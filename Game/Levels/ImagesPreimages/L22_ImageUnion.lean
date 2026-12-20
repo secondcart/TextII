@@ -7,17 +7,14 @@ Level 22
 Title "像と和集合"
 
 Introduction "
-像の場合は存在量化と選言を組み替えます。逆像の場合と違い、定義を展開するだけでは終わりません。
+第18問では一つの入力を固定できました。今度は和集合の像です。出力 y を生む入力を一つ取り出せたとき、その入力の所属からどちらの像に y が入るか判断できますか。
 "
 
 /-- 像と和集合。 -/
 Statement {α β : Type*} (f : α → β) (S T : Set α) : f '' (S ∪ T) = f '' S ∪ f '' T := by
-  Hint "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の出力 y を取ります。"
-  Hint (hidden := true) "入力例　`intro y`"
-  intro y
+  Hint "集合の外延性で、任意の出力 y について左右の所属条件を比べましょう。"
+  Hint (hidden := true) "入力例　`ext y`"
+  ext y
   Hint "同値を二方向に分けます。最初は `{y} ∈ {f} '' ({S} ∪ {T}) → {y} ∈ {f} '' {S} ∪ {f} '' {T}` です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
@@ -39,7 +36,7 @@ Statement {α β : Type*} (f : α → β) (S T : Set α) : f '' (S ∪ T) = f ''
   Hint "{T} の像への所属を示します。"
   Hint (hidden := true) "入力例　`right`"
   right
-  -- 第8手と共通のヒント（変数名はゴールに合わせて表示）
+  -- 第7手と共通のヒント（変数名はゴールに合わせて表示）
   exact ⟨x, ht, heq⟩
   Hint "逆方向：{S} の像か {T} の像への所属を仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
@@ -56,5 +53,5 @@ Statement {α β : Type*} (f : α → β) (S T : Set α) : f '' (S ∪ T) = f ''
 
 Conclusion "
 ### 証明を振り返る
-和集合の元を一つ選ぶと、少なくとも片方の集合の元です。逆にどちらの集合から得た出力にも、和集合の中に同じ証人がいます。
+和集合の元がどちらに属するか、与えられた選言を分ければ、その入力を対応する像の証人にできます。逆に、片方の像の証人は和集合の像の証人にもなります。新たな真偽の判定はせず、排中律も使いません。
 "

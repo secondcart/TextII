@@ -18,7 +18,7 @@ Statement (n : ℕ) (ih : ∀ a b : TextII.BitSeq, TextII.ternary a = TextII.ter
   Hint "列を任意のものとして取り、値の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
-  Hint (strict := true) "尾部の値の一致を取り出します。途中で使う `TextII.ternary (TextII.tailSeq {a}) = TextII.ternary (TextII.tailSeq {b})` を先に示しましょう。"
+  Hint (strict := true) "尾部の値の一致を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have ht := TextII.tailEq {a} {b} {h}`"
   have ht := TextII.tailEq a b h
   Hint "尾部に帰納法の仮定を適用します。尾部の第n成分は元の第n+1成分です。"

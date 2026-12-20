@@ -21,7 +21,7 @@ Statement {U : Type*} (E : U → U → Prop) (hSep : ∀ A : U, ∃ R : U, TextI
   Hint (strict := true) "限定された集合形成の存在仮定を {V} に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hSep} {V} with ⟨R, hR⟩`"
   rcases hSep V with ⟨R, hR⟩
-  Hint (strict := true) "この問題から {R} が {V} の元でないことが分かります。途中で使う `¬{E} {R} {V}` を先に示しましょう。"
+  Hint (strict := true) "この問題から {R} が {V} の元でないことが分かります。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : ¬ {E} {R} {V} := TextII.boundedRussellNotMem {E} {V} {R} {hR}`"
   have hn : ¬ E R V := TextII.boundedRussellNotMem E V R hR
   Hint "普遍集合の仮定からは {R} が {V} の元なので矛盾します。"

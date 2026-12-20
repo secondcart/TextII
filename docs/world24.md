@@ -394,7 +394,7 @@ example (a b : ℝ) (h : a ≤ b) : (a + b) / 2 ∈ Set.Icc a b := by
 
 ## 第15問　一般の選択を可算族に特殊化する
 
-可算選択は一般の選択の特殊な場合です。第19ワールドで可算個の可算集合の和を扱ったときには、列挙写像を同時に選ぶ必要がありました。
+可算選択は一般の選択の特殊な場合です。第19回で可算個の可算集合の和を扱ったときには、列挙写像を同時に選ぶ必要がありました。
 
 ```lean
 example {α : Type*} (A : ℕ → Set α) (hA : ∀ n, (A n).Nonempty) : ∃ c : ℕ → α, TextII.IsChoiceFunction A c := by
@@ -594,7 +594,7 @@ example (m : TextII.ClosedInterval) (hm : 0 < m.val) : m.val / 2 ∈ Set.Icc (0 
 
 ## 第22問　閉区間の通常の順序は整列順序でない
 
-第18ワールドの `ClosedInterval` を再利用します。閉区間全体の最小元0の存在だけでは整列順序とはいえません。
+第18回の `ClosedInterval` を再利用します。閉区間全体の最小元0の存在だけでは整列順序とはいえません。
 
 ```lean
 example : ¬ TextII.HasLeastMembers (fun a b : TextII.ClosedInterval => a.val ≤ b.val) := by

@@ -9,7 +9,7 @@ Title "単射なら像の共通部分の等式が成立"
 Introduction "
 集合への作用から写像の性質を読み取ります。「すべての集合について」と言われたとき、特に一点集合に適用すると、元についての情報を取り出せます。
 
-第15ワールドの要素追跡を復習します。一方向の包含は単射性なしで成立します。
+第15回の要素追跡を復習します。一方向の包含は単射性なしで成立します。
 "
 
 /-- 単射なら像の共通部分の等式が成立。 -/
@@ -29,7 +29,7 @@ Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set
   Hint (strict := true) "二つの原像が同じ値に写ることを示します。"
   Hint (hidden := true) (strict := true) "入力例　`have he : {f} {s} = {f} {t} := {hsy}.trans {hty}.symm`"
   have he : f s = f t := hsy.trans hty.symm
-  Hint (strict := true) "単射性で元の等号に戻します。途中で使う `{s} = {t}` を先に示しましょう。"
+  Hint (strict := true) "単射性で元の等号に戻します。"
   Hint (hidden := true) (strict := true) "入力例　`have hst : {s} = {t} := {hf} {he}`"
   have hst : s = t := hf he
   Hint "{t} が {T} に入るという仮定の {t} を {s} に書き換えます。"

@@ -15,7 +15,7 @@ Statement {α β : Type*} (f : α → β) (h : ∀ T : Set β, f '' (f ⁻¹' T)
   Hint "終域の任意の元を取ります。"
   Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint (strict := true) "終域全体には任意の元が属します。途中で使う `{y} ∈ univ` を先に示しましょう。"
+  Hint (strict := true) "終域全体には任意の元が属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hy : {y} ∈ (Set.univ : Set {β}) := Set.mem_univ {y}`"
   have hy : y ∈ (Set.univ : Set β) := Set.mem_univ y
   Hint "全称命題を終域全体に適用します。"

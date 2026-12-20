@@ -17,7 +17,7 @@ Statement (r : ℚ) : ¬ TextII.IsCut {q : ℚ | q ≤ r} := by
   Hint "切断であると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "境目自身が集合に入っています。途中で使う `{r} ∈ \{q | q ≤ {r}}` を先に示しましょう。"
+  Hint (strict := true) "境目自身が集合に入っています。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : {r} ∈ (\{q : ℚ | q ≤ {r}} : Set ℚ) := le_refl {r}`"
   have hr : r ∈ ({q : ℚ | q ≤ r} : Set ℚ) := le_refl r
   Hint (strict := true) "境目より大きい元が存在するはずです。"

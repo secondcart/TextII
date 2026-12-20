@@ -35,10 +35,10 @@ Statement : ∀ q ∈ TextII.sqrtCut, ∃ r ∈ TextII.sqrtCut, q < r := by
   Hint "1は {q} より大きいです。"
   Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "正の場合は更新式を選びます。途中で使う `0 < {q}` を先に示しましょう。"
+  Hint (strict := true) "正の場合は更新式を選びます。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < {q} := lt_of_not_ge {h}`"
   have hp : 0 < q := lt_of_not_ge h
-  Hint (strict := true) "平方の条件を取り出します。途中で使う `{q} ^ 2 < 2` を先に示しましょう。"
+  Hint (strict := true) "平方の条件を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hs := {hq}.resolve_left {h}`"
   have hs := hq.resolve_left h
   Hint "更新式を証人にします。"

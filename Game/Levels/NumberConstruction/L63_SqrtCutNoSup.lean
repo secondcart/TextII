@@ -20,13 +20,13 @@ Statement (hNoSquare : ∀ s : ℚ, s ^ 2 ≠ 2) : ¬ ∃ s : ℚ, IsLUB TextII.
   Hint "上限とその性質を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨s, hs⟩`"
   rcases h with ⟨s, hs⟩
-  Hint (strict := true) "1は切断に属します。途中で使う `1 ∈ TextII.sqrtCut` を先に示しましょう。"
+  Hint (strict := true) "1は切断に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 : (1 : ℚ) ∈ TextII.sqrtCut := by change (1 : ℚ) ≤ 0 ∨ (1 : ℚ) ^ 2 < 2; norm_num`"
   have h1 : (1 : ℚ) ∈ TextII.sqrtCut := by change (1 : ℚ) ≤ 0 ∨ (1 : ℚ) ^ 2 < 2; norm_num
-  Hint (strict := true) "上限は上界なので1以上です。途中で使う `1 ≤ {s}` を先に示しましょう。"
+  Hint (strict := true) "上限は上界なので1以上です。"
   Hint (hidden := true) (strict := true) "入力例　`have hle : (1 : ℚ) ≤ {s} := {hs}.1 {h1}`"
   have hle : (1 : ℚ) ≤ s := hs.1 h1
-  Hint (strict := true) "したがって正です。途中で使う `0 < {s}` を先に示しましょう。"
+  Hint (strict := true) "したがって正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < {s} := by linarith`"
   have hp : 0 < s := by linarith
   Hint (strict := true) "平方が2未満かどうかで分けます。"
@@ -44,7 +44,7 @@ Statement (hNoSquare : ∀ s : ℚ, s ^ 2 ≠ 2) : ¬ ∃ s : ℚ, IsLUB TextII.
   Hint (strict := true) "更新式の三つの性質を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.sqrtStepAbove {s} {hp} {hgt} with ⟨hp', hlt', hsq'⟩`"
   rcases TextII.sqrtStepAbove s hp hgt with ⟨hp', hlt', hsq'⟩
-  Hint (strict := true) "更新式も上界です。途中で使う `TextII.sqrtStep {s} ∈ upperBounds TextII.sqrtCut` を先に示しましょう。"
+  Hint (strict := true) "更新式も上界です。"
   Hint (hidden := true) (strict := true) "入力例　`have hub : TextII.sqrtStep {s} ∈ upperBounds TextII.sqrtCut := TextII.sqrtCutUpper _ {hp'} {hsq'}`"
   have hub : TextII.sqrtStep s ∈ upperBounds TextII.sqrtCut := TextII.sqrtCutUpper _ hp' hsq'
   Hint "上限は全ての上界以下であることに矛盾します。"

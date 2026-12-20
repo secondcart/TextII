@@ -20,7 +20,7 @@ Statement : Countable (List Bool) ∧ ¬ Countable TextII.BitSeq := by
   Hint "有限列の符号化を利用した定理です。"
   Hint (hidden := true) "入力例　`exact TextII.binaryListsCountable`"
   exact TextII.binaryListsCountable
-  Hint "第20ワールドの対角線論法の結果です。"
+  Hint "第20回の対角線論法の結果です。"
   Hint (hidden := true) "入力例　`exact TextII.bitSeqNotCountable`"
   exact TextII.bitSeqNotCountable
 

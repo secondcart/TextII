@@ -14,7 +14,7 @@ Introduction "
 
 /-- 奇数の原像を構成する。 -/
 Statement (y : TextII.PosNat) (h : y.val % 2 ≠ 0) : ∃ p : TextII.PosNat × Bool, TextII.parityMap p = y := by
-  Hint (strict := true) "終域の値の正値性を取ります。途中で使う `0 < ↑{y}` を先に示しましょう。"
+  Hint (strict := true) "終域の値の正値性を取ります。"
   Hint (hidden := true) (strict := true) "入力例　`have hy := {y}.property`"
   have hy := y.property
   Hint (strict := true) "奇数の原像の第一成分が正であることを示します。"

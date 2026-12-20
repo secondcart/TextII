@@ -17,7 +17,7 @@ Statement (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seq
   Hint "正の誤差を取ります。"
   Hint (hidden := true) "入力例　`intro ε hε`"
   intro ε hε
-  Hint (strict := true) "途中で使う `0 < {ε} / 2` を先に示しましょう。"
+  Hint (strict := true) "誤差を二つに分けます。元の許容誤差 {ε} が正なら、その半分も正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hh : 0 < {ε} / 2 := by linarith`"
   have hh : 0 < ε / 2 := by linarith
   Hint (strict := true) "第一の同値性を半分の誤差で使います。"
@@ -32,10 +32,10 @@ Statement (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seq
   Hint "含意の前提を仮定に移し、結論を目標に残します。"
   Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
-  Hint (strict := true) "第一の評価を得ます。途中で使う `|↑{q} {n} - ↑{r} {n}| < {ε} / 2` を先に示しましょう。"
+  Hint (strict := true) "第一の評価を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have ha := {h₁} {n} (le_trans (le_max_left {N₁} {N₂}) {hn})`"
   have ha := h₁ n (le_trans (le_max_left N₁ N₂) hn)
-  Hint (strict := true) "第二の評価を得ます。途中で使う `|↑{r} {n} - ↑{s} {n}| < {ε} / 2` を先に示しましょう。"
+  Hint (strict := true) "第二の評価を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hb := {h₂} {n} (le_trans (le_max_right {N₁} {N₂}) {hn})`"
   have hb := h₂ n (le_trans (le_max_right N₁ N₂) hn)
   Hint "目標は `|↑{q} {n} - ↑{s} {n}| < {ε}` です。二つの誤差を足します。"

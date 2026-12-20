@@ -17,7 +17,7 @@ Statement {α : Type*} (i : Set α → α) : ¬ Function.Injective i := by
   Hint "符号化 {i} が単射だと仮定します。"
   Hint (hidden := true) "入力例　`intro hi`"
   intro hi
-  Hint (strict := true) "単射から復号写像の全射性を導きます。途中で使う `Function.Surjective (TextII.cantorDecode {i})` を先に示しましょう。"
+  Hint (strict := true) "単射から復号写像の全射性を導きます。"
   Hint (hidden := true) (strict := true) "入力例　`have hs := TextII.cantorDecodeSurj {i} {hi}`"
   have hs := TextII.cantorDecodeSurj i hi
   Hint "しかし、元の型から冪集合への全射は存在しません。"

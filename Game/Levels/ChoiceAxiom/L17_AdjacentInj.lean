@@ -17,10 +17,10 @@ Statement : Function.Injective TextII.adjacentFamily := by
   Hint "二つの添字の集合が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro n m h`"
   intro n m h
-  Hint (strict := true) "{n} は自分の集合に属します。途中で使う `{n} ∈ TextII.adjacentFamily {n}` を先に示しましょう。"
+  Hint (strict := true) "{n} は自分の集合に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : {n} ∈ TextII.adjacentFamily {n} := TextII.adjacentChoice {n}`"
   have hn : n ∈ TextII.adjacentFamily n := TextII.adjacentChoice n
-  Hint (strict := true) "{m} も自分の集合に属します。途中で使う `{m} ∈ TextII.adjacentFamily {m}` を先に示しましょう。"
+  Hint (strict := true) "{m} も自分の集合に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hm : {m} ∈ TextII.adjacentFamily {m} := TextII.adjacentChoice {m}`"
   have hm : m ∈ TextII.adjacentFamily m := TextII.adjacentChoice m
   Hint "集合の等号で {n} の所属を書き換えます。"

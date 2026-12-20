@@ -129,7 +129,7 @@ example : (¬ ∃ x : ℚ, x ^ 2 = 2) ↔ (∀ x : ℚ, x ^ 2 ≠ 2) := by
 
 集合への作用から写像の性質を読み取ります。「すべての集合について」と言われたとき、特に一点集合に適用すると、元についての情報を取り出せます。
 
-第15ワールドの要素追跡を復習します。一方向の包含は単射性なしで成立します。
+第15回の要素追跡を復習します。一方向の包含は単射性なしで成立します。
 
 ```lean
 example {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set α) : f '' (S ∩ T) = f '' S ∩ f '' T := by
@@ -343,7 +343,7 @@ example {α β : Type*} (f : α → β) : (∀ T : Set β, f '' (f ⁻¹' T) = T
 
 ## 第12問　同値類の等号と同値関係
 
-第11ワールドの `eqClass` を再利用します。商型の等号ではなく、集合としての同値類の等号です。
+第11回の `eqClass` を再利用します。商型の等号ではなく、集合としての同値類の等号です。
 
 ```lean
 example {α : Type*} (r : α → α → Prop) (hr : Equivalence r) (a b : α) : TextII.eqClass r a = TextII.eqClass r b ↔ r a b := by
@@ -899,7 +899,7 @@ example : Countable (List Bool) ∧ ¬ Countable TextII.BitSeq := by
 
 ## 第31問　Cantorの定理と全単射の不存在
 
-第21ワールドのCantorの定理を適切に再利用しましょう。今回は濃度の不等号ではなく等しくないことだけが目標です。
+第21回のCantorの定理を適切に再利用しましょう。今回は濃度の不等号ではなく等しくないことだけが目標です。
 
 ```lean
 example (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
@@ -958,7 +958,7 @@ example {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R ↔ 
 
 整数の演算を代表元の組で計算します。右辺と成分ごとに一致しなくても、同じ差を表していれば商型では等しくなります。
 
-第26ワールドの `MyInt` と `intAdd` を再利用します。結果は整数0です。
+第26回の `MyInt` と `intAdd` を再利用します。結果は整数0です。
 
 ```lean
 example : TextII.intAdd (TextII.mkInt (1, 4)) (TextII.mkInt (5, 2)) = TextII.mkInt (0, 0) := by

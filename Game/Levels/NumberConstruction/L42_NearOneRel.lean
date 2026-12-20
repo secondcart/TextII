@@ -29,7 +29,7 @@ Statement : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
   Hint "差を展開します。目標を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change |1 - (1 + TextII.recip {n})| < {ε}`"
   change |1 - (1 + TextII.recip n)| < ε
-  Hint (strict := true) "差は逆数の符号反転です。途中で使う `1 - (1 + TextII.recip {n}) = -TextII.recip {n}` を先に示しましょう。"
+  Hint (strict := true) "差は逆数の符号反転です。"
   Hint (hidden := true) (strict := true) "入力例　`have he : 1 - (1 + TextII.recip {n}) = -TextII.recip {n} := by ring`"
   have he : 1 - (1 + TextII.recip n) = -TextII.recip n := by ring
   Hint "絶対値では符号が消えます。"

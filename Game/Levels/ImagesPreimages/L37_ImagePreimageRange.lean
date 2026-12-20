@@ -4,22 +4,17 @@ open Set
 
 World "ImagesPreimages"
 Level 37
-Title "補足：逆像の像は値域との共通部分"
+Title "逆像の像は値域との共通部分"
 
 Introduction "
-T のうち実際に写像が届く値はどれでしょうか。逆像に戻ってもう一度写すと、原像をもつ元だけが残ります。
-
-逆像を取ってから像を取ると、T のうち実際に値として現れる元だけが残ります。
+全射性を仮定しないとき、T のどの部分が戻ってくるでしょうか。第13回の `Set.range f` を使い、元の集合に入る条件と、実際に出力できる条件に分けて考えます。
 "
 
-/-- 補足：逆像の像は値域との共通部分。 -/
+/-- 逆像の像は値域との共通部分。 -/
 Statement {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) = T ∩ Set.range f := by
-  Hint "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の出力 y を取ります。"
-  Hint (hidden := true) "入力例　`intro y`"
-  intro y
+  Hint "集合の外延性で、任意の出力 y について左右の所属条件を比べましょう。"
+  Hint (hidden := true) "入力例　`ext y`"
+  ext y
   Hint "同値を二方向に分けます。最初は `{y} ∈ {f} '' {f} ⁻¹' {T} → {y} ∈ {T} ∩ range {f}` です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
@@ -66,4 +61,8 @@ Statement {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) = T �
 Conclusion "
 ### 証明を振り返る
 T の逆像を写し直して得られるのは、T の中で実際に出力として現れる値です。したがって残る部分は T と値域の共通部分です。
+
+### 紙で考える課題
+
+整数を 2 倍する写像 `f : ℤ → ℤ` と `T = {1, 2, 3, 4}` について、T の逆像、その像、T と値域の共通部分をそれぞれ求めましょう。元に戻らない点にはどんな特徴がありますか。
 "

@@ -12,7 +12,7 @@ Introduction "
 
 /-- 後者が等しく元が異なるなら所属が成立する。 -/
 Statement {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x y : U) (h : s x = s y) (hne : x ≠ y) : E x y := by
-  Hint (strict := true) "{x} は自身の後者に属します。途中で使う `{E} {x} ({s} {x})` を先に示しましょう。"
+  Hint (strict := true) "{x} は自身の後者に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hx : {E} {x} ({s} {x}) := TextII.selfMemSucc {E} {s} {hs} {x}`"
   have hx : E x (s x) := TextII.selfMemSucc E s hs x
   Hint "後者の等号を利用します。"

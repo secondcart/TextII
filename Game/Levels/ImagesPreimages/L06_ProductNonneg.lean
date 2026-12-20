@@ -4,21 +4,40 @@ open Set
 
 World "ImagesPreimages"
 Level 6
-Title "準備：非負の二数の積"
+Title "像の包含を逆像の包含に読み替える"
 
 Introduction "
-平方の上界は原点からの距離の上限です。平方の下界を考えるときは、負の側の区間も残ることに注意してください。
-
-平方の大小を示す際、差を積に分解して符号を調べます。
+S の元を写すと必ず T に入るという条件を、出力の側と入力の側から表してみましょう。第5問のような逆写像がなくても、二つの包含を言い換えられるでしょうか。
 "
 
-/-- 準備：非負の二数の積。 -/
-Statement (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
-  Hint "非負の二数の積は非負です。`mul_nonneg` に二つの非負性を渡します。"
-  Hint (hidden := true) "入力例　`exact mul_nonneg {ha} {hb}`"
-  exact mul_nonneg ha hb
+/-- 像の包含を逆像の包含に読み替える。 -/
+Statement {α β : Type*} (f : α → β) (S : Set α) (T : Set β) : f '' S ⊆ T ↔ S ⊆ f ⁻¹' T := by
+  Hint "出力についての包含から入力についての包含を導き、その逆も確かめます。"
+  Hint (hidden := true) "入力例　`constructor`"
+  constructor
+  Hint "像が {T} に含まれると仮定し、{S} の元を一つ取ります。"
+  Hint (hidden := true) "入力例　`intro h x hx`"
+  intro h x hx
+  Hint "逆像の条件を出力の所属として読み、仮定 {h} を使います。"
+  Hint (hidden := true) "入力例　`apply {h}`"
+  apply h
+  Hint "どの入力を使うと、{S} の像への所属を示せますか。"
+  Hint (hidden := true) "入力例　`exact ⟨{x}, {hx}, rfl⟩`"
+  exact ⟨x, hx, rfl⟩
+  Hint "逆方向では、入力についての包含を仮定し、像の元を一つ取ります。"
+  Hint (hidden := true) "入力例　`intro h y hy`"
+  intro h y hy
+  Hint "出力 {y} を与えた入力と、二つの条件を取り出しましょう。"
+  Hint (hidden := true) "入力例　`rcases {hy} with ⟨x, hx, heq⟩`"
+  rcases hy with ⟨x, hx, heq⟩
+  Hint "出力 {y} を、入力 {x} を使った式に戻します。"
+  Hint (hidden := true) "入力例　`rw [← {heq}]`"
+  rw [← heq]
+  Hint "入力の所属 {hx} に包含の仮定を使います。逆像への所属を出力側で読みましょう。"
+  Hint (hidden := true) "入力例　`exact {h} {hx}`"
+  exact h hx
 
 Conclusion "
 ### 証明を振り返る
-二つの因子がともに非負なら積も非負です。平方の差を因数分解した後は、各因子の符号から不等式を示せます。
+左から右へは、`x ∈ S` なら `f x` が S の像に入るので、仮定から `f x ∈ T` です。逆に S が T の逆像に含まれれば、S のどの入力も T に届きます。したがって S の像は T に含まれます。どちらの方向にも逆写像は不要です。
 "

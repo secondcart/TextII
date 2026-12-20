@@ -17,7 +17,7 @@ Statement : Function.Surjective TextII.block3 := by
   Hint "任意の番号を取ります。"
   Hint (hidden := true) "入力例　`intro m`"
   intro m
-  Hint (strict := true) "3で割った余りは3未満です。途中で使う `{m} % 3 < 3` を先に示しましょう。"
+  Hint (strict := true) "3で割った余りは3未満です。"
   Hint (hidden := true) (strict := true) "入力例　`have hm : {m} % 3 < 3 := by omega`"
   have hm : m % 3 < 3 := by omega
   Hint "商と余りを証人にします。"

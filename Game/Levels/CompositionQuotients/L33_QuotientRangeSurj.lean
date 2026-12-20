@@ -2,7 +2,7 @@ import Game.Topics.CompositionQuotients
 
 World "CompositionQuotients"
 Level 33
-Title "補充：商型から像への写像は全射"
+Title "商型から像への写像は全射"
 
 Introduction "
 同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
@@ -10,7 +10,7 @@ Introduction "
 像の任意の元には、その値を与える入力が存在します。
 "
 
-/-- 補充：商型から像への写像は全射。 -/
+/-- 商型から像への写像は全射。 -/
 Statement {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientToRange f) := by
   Hint "像の任意の元 y を取ります。"
   Hint (hidden := true) "入力例　`intro y`"

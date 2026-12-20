@@ -18,7 +18,7 @@ Statement : Function.Injective TextII.parityMap := by
   Hint (strict := true) "出力の部分型から自然数の値の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hv := congrArg (fun k : TextII.PosNat => k.val) {h}`"
   have hv := congrArg (fun k : TextII.PosNat => k.val) h
-  Hint (strict := true) "算術的な補助定理を使います。途中で使う `↑{p}.1 = ↑{q}.1 ∧ {p}.2 = {q}.2` を先に示しましょう。"
+  Hint (strict := true) "算術的な補助定理を使います。"
   Hint (hidden := true) (strict := true) "入力例　`have he := TextII.parityValueInj {p}.1.val {q}.1.val {p}.1.property {q}.1.property {p}.2 {q}.2 {hv}`"
   have he := TextII.parityValueInj p.1.val q.1.val p.1.property q.1.property p.2 q.2 hv
   Hint "部分型の等号とビットの等号から順序対の等号を作ります。"

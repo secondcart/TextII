@@ -23,7 +23,7 @@ Statement : Function.Injective TextII.diagCode := by
   Hint "第二の組を分解します。"
   Hint (hidden := true) "入力例　`rcases {q} with ⟨c, d⟩`"
   rcases q with ⟨c, d⟩
-  Hint (strict := true) "等しい番号は同じ対角線に属します。途中で使う `{a} + {b} = {c} + {d}` を先に示しましょう。"
+  Hint (strict := true) "等しい番号は同じ対角線に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hs := TextII.diagSame {a} {b} {c} {d} {h}`"
   have hs := TextII.diagSame a b c d h
   Hint "番号の定義を展開します。"
@@ -32,10 +32,10 @@ Statement : Function.Injective TextII.diagCode := by
   Hint "三角数の部分を共通にします。"
   Hint (hidden := true) "入力例　`rw [{hs}] at {h}`"
   rw [hs] at h
-  Hint (strict := true) "第一成分が一致します。途中で使う `{a} = {c}` を先に示しましょう。"
+  Hint (strict := true) "第一成分が一致します。"
   Hint (hidden := true) (strict := true) "入力例　`have ha : {a} = {c} := by omega`"
   have ha : a = c := by omega
-  Hint (strict := true) "和の一致から第二成分も一致します。途中で使う `{b} = {d}` を先に示しましょう。"
+  Hint (strict := true) "和の一致から第二成分も一致します。"
   Hint (hidden := true) (strict := true) "入力例　`have hb : {b} = {d} := by omega`"
   have hb : b = d := by omega
   Hint "二成分の等号をそれぞれ左辺に適用すれば、両辺は同じ組になります。"

@@ -21,13 +21,13 @@ Statement {x y : ℝ} (hxy : x < y) : TextII.psi x ≠ TextII.psi y := by
   Hint (strict := true) "二つの実数の間の有理数の添字を選びます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.ratIndexBetween {hxy} with ⟨n,hx,hy⟩`"
   rcases TextII.ratIndexBetween hxy with ⟨n,hx,hy⟩
-  Hint (strict := true) "等しい関数の第n成分を比較します。途中で使う `TextII.psi {x} {n} = TextII.psi {y} {n}` を先に示しましょう。"
+  Hint (strict := true) "等しい関数の第n成分を比較します。"
   Hint (hidden := true) (strict := true) "入力例　`have hb : TextII.psi {x} {n} = TextII.psi {y} {n} := congrArg (fun s : TextII.BitSeq => s {n}) {h}`"
   have hb : TextII.psi x n = TextII.psi y n := congrArg (fun s : TextII.BitSeq => s n) h
-  Hint (strict := true) "小さい実数の比較ビットは0です。途中で使う `TextII.psi {x} {n} = false` を先に示しましょう。"
+  Hint (strict := true) "小さい実数の比較ビットは0です。"
   Hint (hidden := true) (strict := true) "入力例　`have h0 := TextII.psiBitFalse {x} {n} (not_lt_of_ge (le_of_lt {hx}))`"
   have h0 := TextII.psiBitFalse x n (not_lt_of_ge (le_of_lt hx))
-  Hint (strict := true) "大きい実数の比較ビットは1です。途中で使う `TextII.psi {y} {n} = true` を先に示しましょう。"
+  Hint (strict := true) "大きい実数の比較ビットは1です。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 := TextII.psiBitTrue {y} {n} {hy}`"
   have h1 := TextII.psiBitTrue y n hy
   Hint "二つのビットの等号 `false` = `true` が得られるため、異なるコンストラクタの等号に矛盾します。"

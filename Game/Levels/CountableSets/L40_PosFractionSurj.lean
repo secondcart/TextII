@@ -17,10 +17,10 @@ Statement : Function.Surjective TextII.posFraction := by
   Hint "任意の正の有理数を取ります。"
   Hint (hidden := true) "入力例　`intro r`"
   intro r
-  Hint (strict := true) "分子の正値性を利用します。途中で使う `0 < (↑{r}).num` を先に示しましょう。"
+  Hint (strict := true) "分子の正値性を利用します。"
   Hint (hidden := true) (strict := true) "入力例　`have hn := TextII.posRatNumPos {r}`"
   have hn := TextII.posRatNumPos r
-  Hint (strict := true) "分子を自然数に変換しても正です。途中で使う `0 < (↑{r}).num.toNat` を先に示しましょう。"
+  Hint (strict := true) "分子を自然数に変換しても正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < {r}.val.num.toNat := by omega`"
   have hp : 0 < r.val.num.toNat := by omega
   Hint "分子と分母の組を証人に選びます。"
@@ -32,10 +32,10 @@ Statement : Function.Surjective TextII.posFraction := by
   Hint "分数写像の定義を展開します。目標を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change ({r}.val.num.toNat : ℚ) / ({r}.val.den : ℚ) = {r}.val`"
   change (r.val.num.toNat : ℚ) / (r.val.den : ℚ) = r.val
-  Hint (strict := true) "自然数から整数に戻しても元の分子です。途中で使う `↑(↑{r}).num.toNat = (↑{r}).num` を先に示しましょう。"
+  Hint (strict := true) "自然数から整数に戻しても元の分子です。"
   Hint (hidden := true) (strict := true) "入力例　`have hc : ({r}.val.num.toNat : ℤ) = {r}.val.num := Int.toNat_of_nonneg (le_of_lt {hn})`"
   have hc : (r.val.num.toNat : ℤ) = r.val.num := Int.toNat_of_nonneg (le_of_lt hn)
-  Hint (strict := true) "有理数に変換しても値は同じです。途中で使う `↑(↑{r}).num.toNat = ↑(↑{r}).num` を先に示しましょう。"
+  Hint (strict := true) "有理数に変換しても値は同じです。"
   Hint (hidden := true) (strict := true) "入力例　`have hcq : ({r}.val.num.toNat : ℚ) = ({r}.val.num : ℚ) := by exact_mod_cast {hc}`"
   have hcq : (r.val.num.toNat : ℚ) = (r.val.num : ℚ) := by exact_mod_cast hc
   Hint "分子を元の整数の値に置き換えます。"

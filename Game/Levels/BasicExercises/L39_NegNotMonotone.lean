@@ -15,10 +15,10 @@ Statement : ¬ Monotone (fun n : ℤ => -n) := by
   Hint "順序保存を仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "0と1の大小関係を用意します。途中で使う `0 ≤ 1` を先に示しましょう。"
+  Hint (strict := true) "0と1の大小関係を用意します。"
   Hint (hidden := true) (strict := true) "入力例　`have h01 : (0 : ℤ) ≤ 1 := by norm_num`"
   have h01 : (0 : ℤ) ≤ 1 := by norm_num
-  Hint (strict := true) "仮定の単調性を利用します。途中で使う `(fun n => -n) 0 ≤ (fun n => -n) 1` を先に示しましょう。"
+  Hint (strict := true) "仮定の単調性を利用します。"
   Hint (hidden := true) (strict := true) "入力例　`have he := {h} {h01}`"
   have he := h h01
   Hint "0が−1以下であることは矛盾です。"

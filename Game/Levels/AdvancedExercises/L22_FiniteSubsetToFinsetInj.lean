@@ -20,7 +20,7 @@ Statement (α : Type*) : Function.Injective (TextII.finiteSubsetToFinset (α := 
   Hint "部分型の等号を集合の等号に帰着します。"
   Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "両辺を通常の集合に変換します。途中で使う `↑(TextII.finiteSubsetToFinset {S}) = ↑(TextII.finiteSubsetToFinset {T})` を先に示しましょう。"
+  Hint (strict := true) "両辺を通常の集合に変換します。"
   Hint (hidden := true) (strict := true) "入力例　`have he := congrArg (fun U : Finset {α} => (U : Set {α})) {h}`"
   have he := congrArg (fun U : Finset α => (U : Set α)) h
   Hint "往復変換によって元の集合の等号を得ます。"

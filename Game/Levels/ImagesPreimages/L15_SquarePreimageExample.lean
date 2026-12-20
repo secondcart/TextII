@@ -8,25 +8,35 @@ Level 15
 Title "区間 [1,4] の逆像"
 
 Introduction "
-平方の上界は原点からの距離の上限です。平方の下界を考えるときは、負の側の区間も残ることに注意してください。
-
-像と異なり新しい入力を選ばず、固定した入力の所属条件を変形します。
+第14問では入力の区間を指定しました。今度は出力を [1, 4] に指定します。二乗した値についての下限と上限は、それぞれ数直線のどこを残すでしょうか。第9・10問を必要な半径で使います。
 "
 
 /-- 区間 [1,4] の逆像。 -/
 Statement : TextII.squareMap ⁻¹' Set.Icc (1 : ℝ) 4 = Set.Icc (-2 : ℝ) (-1) ∪ Set.Icc 1 2 := by
-  Hint "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の入力 x を取ります。"
-  Hint (hidden := true) "入力例　`intro x`"
-  intro x
+  Hint "集合の外延性で、任意の入力 x について左右の所属条件を比べましょう。"
+  Hint (hidden := true) "入力例　`ext x`"
+  ext x
   Hint "逆像・閉区間・和集合の所属を展開します。"
   Hint (hidden := true) "入力例　`simp only [Set.mem_preimage, Set.mem_Icc, Set.mem_union, TextII.squareMap]`"
   simp only [Set.mem_preimage, Set.mem_Icc, Set.mem_union, TextII.squareMap]
-  Hint "平方の上下の不等式を一次不等式に変換します。"
-  Hint (hidden := true) "入力例　`rw [TextII.oneLeSq {x}, TextII.sqLeTwo {x}]`"
-  rw [TextII.oneLeSq x, TextII.sqLeTwo x]
+  Hint (strict := true) "先に下限 1 を扱います。第10問でどの半径を使えばよいでしょうか。"
+  Hint (hidden := true) (strict := true) "入力例　`have lower := TextII.boundLeSq {x} 1 (by norm_num)`"
+  have lower := TextII.boundLeSq x 1 (by norm_num)
+  Hint (strict := true) "変数の平方には触れず、定数の二乗だけを計算する等式を用意します。"
+  Hint (hidden := true) (strict := true) "入力例　`have hone : (1 : ℝ) ^ 2 = 1 := by norm_num`"
+  have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
+  Hint "その等式で、下界についての同値の左辺を整えましょう。"
+  Hint (hidden := true) "入力例　`rw [{hone}] at {lower}`"
+  rw [hone] at lower
+  Hint (strict := true) "上限 4 に対応する半径で第9問を使います。"
+  Hint (hidden := true) (strict := true) "入力例　`have upper := TextII.sqLeBound {x} 2 (by norm_num)`"
+  have upper := TextII.sqLeBound x 2 (by norm_num)
+  Hint "上界に現れる定数の二乗を計算しましょう。"
+  Hint (hidden := true) "入力例　`norm_num at {upper}`"
+  norm_num at upper
+  Hint "二つの同値で、平方の条件を入力についての条件に書き換えます。"
+  Hint (hidden := true) "入力例　`rw [{lower}, {upper}]`"
+  rw [lower, upper]
   Hint "同値の二方向を分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
@@ -68,5 +78,5 @@ NewTheorem Set.mem_preimage
 
 Conclusion "
 ### 紙の証明
-条件は 1 ≤ x² ≤ 4 です。上の制約は −2 ≤ x ≤ 2、下の制約は x ≤ −1 または 1 ≤ x に相当します。両方を満たすのは [−2,−1] と [1,2] の和集合です。
+条件は 1 ≤ x² ≤ 4 です。第9問を半径 2 で使うと −2 ≤ x ≤ 2、第10問を半径 1 で使うと x ≤ −1 または 1 ≤ x です。両方を満たすのは [−2, −1] と [1, 2] の和集合です。入力の範囲を絞る向きでは両定理を通じて排中律を使いました。
 "

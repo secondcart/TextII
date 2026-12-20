@@ -17,7 +17,7 @@ Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.
   Hint "後者が0に等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "集合自身は後者に属します。途中で使う `{E} {x} ({s} {x})` を先に示しましょう。"
+  Hint (strict := true) "集合自身は後者に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hx : {E} {x} ({s} {x}) := TextII.selfMemSucc {E} {s} {hs} {x}`"
   have hx : E x (s x) := TextII.selfMemSucc E s hs x
   Hint "後者を0に置き換えます。"

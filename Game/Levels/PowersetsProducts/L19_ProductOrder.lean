@@ -13,7 +13,7 @@ Statement : Set.prod ({1} : Set ℕ) ({2} : Set ℕ) ≠ Set.prod ({2} : Set ℕ
   Hint "二つの直積が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "途中で使う `(1, 2) ∈ \{1}.prod \{2}` を先に示しましょう。"
+  Hint (strict := true) "二つの成分をそれぞれ対応する一点集合に入れ、左の直積に属する組を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : ((1, 2) : ℕ × ℕ) ∈ Set.prod (\{1} : Set ℕ) (\{2} : Set ℕ) := ⟨rfl, rfl⟩`"
   have hp : ((1, 2) : ℕ × ℕ) ∈ Set.prod ({1} : Set ℕ) ({2} : Set ℕ) := ⟨rfl, rfl⟩
   Hint "集合の等号 {h} を使い、{hp} を逆順の直積への所属に書き換えます。"

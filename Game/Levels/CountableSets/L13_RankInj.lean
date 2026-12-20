@@ -17,7 +17,7 @@ Statement : Function.Injective TextII.intRank := by
   Hint "自然数としての番号が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "等号の両辺を整数に変換します。途中で使う `↑(TextII.intRank {a}) = ↑(TextII.intRank {b})` を先に示しましょう。"
+  Hint (strict := true) "等号の両辺を整数に変換します。"
   Hint (hidden := true) (strict := true) "入力例　`have h := congrArg (fun n : ℕ => (n : ℤ)) {hab}`"
   have h := congrArg (fun n : ℕ => (n : ℤ)) hab
   Hint "整数の番号付けの等号に戻します。"

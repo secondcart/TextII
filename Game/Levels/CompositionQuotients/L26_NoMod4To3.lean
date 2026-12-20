@@ -19,7 +19,7 @@ Statement : ¬ ∃ F : TextII.Mod 4 → TextII.Mod 3, ∀ n : ℤ, F (TextII.qmo
   Hint "法3で0と4が等しいことを示せば矛盾します。"
   Hint (hidden := true) "入力例　`apply TextII.q3ZeroNeFour`"
   apply TextII.q3ZeroNeFour
-  Hint (strict := true) "法4の等号の両辺に {F} を適用します。途中で使う `{F} (TextII.qmod 4 0) = {F} (TextII.qmod 4 4)` を先に示しましょう。"
+  Hint (strict := true) "法4の等号の両辺に {F} を適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have heq := congrArg {F} TextII.q4ZeroEqFour`"
   have heq := congrArg F TextII.q4ZeroEqFour
   Hint "指定された対応に従って出力を書き換えます。"

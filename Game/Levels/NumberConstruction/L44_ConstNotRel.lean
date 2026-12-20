@@ -18,16 +18,16 @@ Statement (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.constSeq q) (Te
   Hint "同値と仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "差が0でないことを示します。途中で使う `{q} - {r} ≠ 0` を先に示しましょう。"
+  Hint (strict := true) "差が0でないことを示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hd : {q} - {r} ≠ 0 := sub_ne_zero.mpr {hne}`"
   have hd : q - r ≠ 0 := sub_ne_zero.mpr hne
-  Hint (strict := true) "絶対値は正です。途中で使う `0 < |{q} - {r}|` を先に示しましょう。"
+  Hint (strict := true) "絶対値は正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < |{q} - {r}| := abs_pos.mpr {hd}`"
   have hp : 0 < |q - r| := abs_pos.mpr hd
   Hint (strict := true) "その絶対値を誤差として指定します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {h} |{q} - {r}| {hp} with ⟨N, hN⟩`"
   rcases h |q - r| hp with ⟨N, hN⟩
-  Hint (strict := true) "添字 {N} で評価します。途中で使う `|↑(TextII.constSeq {q}) {N} - ↑(TextII.constSeq {r}) {N}| < |{q} - {r}|` を先に示しましょう。"
+  Hint (strict := true) "添字 {N} で評価します。"
   Hint (hidden := true) (strict := true) "入力例　`have he := {hN} {N} (le_refl {N})`"
   have he := hN N (le_refl N)
   Hint "厳密な大小関係の反射性の否定に矛盾します。"

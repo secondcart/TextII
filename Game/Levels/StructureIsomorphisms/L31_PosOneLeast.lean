@@ -14,7 +14,7 @@ Introduction "
 
 /-- 正の自然数の最小元は1。 -/
 Statement (n : TextII.PosNat) : TextII.posOne ≤ n := by
-  Hint (strict := true) "部分型に含まれる正値性を取り出します。途中で使う `0 < ↑{n}` を先に示しましょう。"
+  Hint (strict := true) "部分型に含まれる正値性を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hn := {n}.property`"
   have hn := n.property
   Hint "正の自然数の順序を通常の自然数の順序に直します。"

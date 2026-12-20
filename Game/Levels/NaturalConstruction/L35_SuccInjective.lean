@@ -24,7 +24,7 @@ Statement {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapS
   Hint (strict := true) "後者の等号から {x} は {y} に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have hxy : {E} {x} {y} := TextII.succEqualMem {E} {s} {hs} {x} {y} {h} {hn}`"
   have hxy : E x y := TextII.succEqualMem E s hs x y h hn
-  Hint (strict := true) "逆方向の所属も同じ補題から得ます。途中で使う `{E} {y} {x}` を先に示しましょう。"
+  Hint (strict := true) "逆方向の所属も同じ補題から得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hyx : {E} {y} {x} := TextII.succEqualMem {E} {s} {hs} {y} {x} {h}.symm (fun heq => {hn} heq.symm)`"
   have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (fun heq => hn heq.symm)
   Hint "二元の所属循環は禁止されているので矛盾します。"

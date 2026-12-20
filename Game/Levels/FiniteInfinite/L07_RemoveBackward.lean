@@ -13,7 +13,7 @@ Statement {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) :
   Hint "逆写像の値が {p} だと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "等号に {e} を作用させます。途中で使う `{e} ({e}.symm ↑{y}) = {e} {p}` を先に示しましょう。"
+  Hint (strict := true) "等号に {e} を作用させます。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {e} ({e}.symm {y}.val) = {e} {p} := congrArg (fun x : {α} => {e} x) {h}`"
   have heq : e (e.symm y.val) = e p := congrArg (fun x : α => e x) h
   Hint "逆写像の条件により左辺を `{y}.val` に直します。"

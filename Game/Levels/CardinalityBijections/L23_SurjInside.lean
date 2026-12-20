@@ -4,7 +4,7 @@ open Set
 
 World "CardinalityBijections"
 Level 23
-Title "全射性の準備：g(b) が中側の場合"
+Title "全射性：g(b) が中側の場合"
 
 Introduction "
 出力 b を固定して g b の場所で場合分けします。星印の集合に入るなら、出発点にはなれないので一段階戻れます。
@@ -12,7 +12,7 @@ Introduction "
 一つ前の段階から得られる a を証人とします。
 "
 
-/-- 全射性の準備：g(b) が中側の場合。 -/
+/-- 全射性：g(b) が中側の場合。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∈ TextII.sbStar f g) : ∃ a : α, TextII.sbMap f g a = b := by
   Hint (strict := true) "A* の元で {f} a = {b} となる証人を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.sbStepBack {f} {g} {hg} {b} {hb} with ⟨a, ha, heq⟩`"

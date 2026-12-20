@@ -20,7 +20,7 @@ Statement : Function.Injective TextII.ratToMyReal := by
   Hint "異なる有理数だと仮定します。"
   Hint (hidden := true) "入力例　`by_contra hne`"
   by_contra hne
-  Hint (strict := true) "商型の等号から代表元の同値性を得ます。途中で使う `TextII.seqRel (TextII.constSeq {q}) (TextII.constSeq {r})` を先に示しましょう。"
+  Hint (strict := true) "商型の等号から代表元の同値性を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : TextII.seqRel (TextII.constSeq {q}) (TextII.constSeq {r}) := Quotient.exact {h}`"
   have hr : TextII.seqRel (TextII.constSeq q) (TextII.constSeq r) := Quotient.exact h
   Hint "異なる定数列が同値でないことに矛盾します。"

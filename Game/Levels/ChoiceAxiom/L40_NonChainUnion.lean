@@ -15,10 +15,10 @@ Statement : ¬ TextII.ProperIdeal (TextII.choiceMultiples 2 ∪ TextII.choiceMul
   Hint "和集合が真のイデアルであると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "2 は2の倍数なので和集合に属します。途中で使う `2 ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3` を先に示しましょう。"
+  Hint (strict := true) "2 は2の倍数なので和集合に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : (2 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inl ⟨1, by norm_num⟩`"
   have h2 : (2 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inl ⟨1, by norm_num⟩
-  Hint (strict := true) "3 は3の倍数なので和集合に属します。途中で使う `3 ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3` を先に示しましょう。"
+  Hint (strict := true) "3 は3の倍数なので和集合に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have h3 : (3 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inr ⟨1, by norm_num⟩`"
   have h3 : (3 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inr ⟨1, by norm_num⟩
   Hint (strict := true) "加法の閉性から2+3が和集合に属するはずです。"

@@ -154,7 +154,7 @@ example (β : Type*) : Function.Surjective (TextII.productMap (α := Unit) (β :
 
 同値な元で同じ値を取る関数は商型上に移せます。商型で入力が等しいことは、代表元どうしが同値であることに対応します。
 
-第16ワールドで定義した `descend` と `projection` を再利用します。
+第16回で定義した `descend` と `projection` を再利用します。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
@@ -385,7 +385,7 @@ example {α β : Type*} (f : α → β) (a b : α) (h : TextII.toRange f a = Tex
 
 同値な元で同じ値を取る関数は商型上に移せます。商型で入力が等しいことは、代表元どうしが同値であることに対応します。
 
-第16ワールドの定理を今回の一般的な単射条件で再構成します。
+第16回の定理を今回の一般的な単射条件で再構成します。
 
 ```lean
 example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
@@ -1003,7 +1003,7 @@ example : Function.Injective TextII.psiPair := by
 
 ## 第36問　実数平面から実数直線への単射
 
-三進級数の収束性と単射性は第20ワールドで既に証明しました。新たに仮定する必要はありません。
+三進級数の収束性と単射性は第20回で既に証明しました。新たに仮定する必要はありません。
 
 ```lean
 example : Function.Injective TextII.planeToLine := by

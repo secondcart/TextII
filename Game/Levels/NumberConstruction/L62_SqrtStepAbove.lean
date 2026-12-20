@@ -14,19 +14,19 @@ Introduction "
 
 /-- 平方が2より大きいときの更新式。 -/
 Statement (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : 0 < TextII.sqrtStep s ∧ TextII.sqrtStep s < s ∧ 2 < (TextII.sqrtStep s) ^ 2 := by
-  Hint (strict := true) "正の数の商なので更新式は正です。途中で使う `0 < TextII.sqrtStep {s}` を先に示しましょう。"
+  Hint (strict := true) "正の数の商なので更新式は正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < TextII.sqrtStep {s} := by unfold TextII.sqrtStep; positivity`"
   have hp : 0 < TextII.sqrtStep s := by unfold TextII.sqrtStep; positivity
-  Hint (strict := true) "途中で使う `TextII.sqrtStep {s} - {s} = (2 - {s} ^ 2) / ({s} + 2)` を先に示しましょう。"
+  Hint (strict := true) "新しい値から {s} を引いて通分すると、分子に平方の不足分が現れます。"
   Hint (hidden := true) (strict := true) "入力例　`have hd := TextII.sqrtStepDiff {s} {hs}`"
   have hd := TextII.sqrtStepDiff s hs
-  Hint (strict := true) "差の右辺は負です。途中で使う `(2 - {s} ^ 2) / ({s} + 2) < 0` を先に示しましょう。"
+  Hint (strict := true) "差の右辺は負です。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : (2 - {s} ^ 2) / ({s} + 2) < 0 := div_neg_of_neg_of_pos (by linarith) (by linarith)`"
   have hn : (2 - s ^ 2) / (s + 2) < 0 := div_neg_of_neg_of_pos (by linarith) (by linarith)
-  Hint (strict := true) "平方の差の公式です。途中で使う `TextII.sqrtStep {s} ^ 2 - 2 = 2 * ({s} ^ 2 - 2) / ({s} + 2) ^ 2` を先に示しましょう。"
+  Hint (strict := true) "平方の差の公式です。"
   Hint (hidden := true) (strict := true) "入力例　`have he := TextII.sqrtStepSquare {s} {hs}`"
   have he := TextII.sqrtStepSquare s hs
-  Hint (strict := true) "平方の差は正です。途中で使う `0 < 2 * ({s} ^ 2 - 2) / ({s} + 2) ^ 2` を先に示しましょう。"
+  Hint (strict := true) "平方の差は正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hpos : 0 < 2 * ({s} ^ 2 - 2) / ({s} + 2) ^ 2 := div_pos (by linarith) (by positivity)`"
   have hpos : 0 < 2 * (s ^ 2 - 2) / (s + 2) ^ 2 := div_pos (by linarith) (by positivity)
   Hint "三つの条件をまとめます。"

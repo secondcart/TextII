@@ -23,7 +23,7 @@ Statement : Function.Injective TextII.interleave := by
   Hint "第一の列を関数の外延性で比較します。"
   Hint (hidden := true) "入力例　`funext n`"
   funext n
-  Hint (strict := true) "偶数添字での等号を得ます。途中で使う `TextII.interleave {p} (2 * {n}) = TextII.interleave {q} (2 * {n})` を先に示しましょう。"
+  Hint (strict := true) "偶数添字での等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have he := congrFun {h} (2 * {n})`"
   have he := congrFun h (2 * n)
   Hint "第一の列に戻します。"
@@ -35,7 +35,7 @@ Statement : Function.Injective TextII.interleave := by
   Hint "第二の列も関数の外延性で比較します。"
   Hint (hidden := true) "入力例　`funext n`"
   funext n
-  Hint (strict := true) "奇数添字での等号を得ます。途中で使う `TextII.interleave {p} (2 * {n} + 1) = TextII.interleave {q} (2 * {n} + 1)` を先に示しましょう。"
+  Hint (strict := true) "奇数添字での等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have he := congrFun {h} (2 * {n} + 1)`"
   have he := congrFun h (2 * n + 1)
   Hint "第二の列に戻します。"

@@ -21,7 +21,7 @@ Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r
   Hint "{q} を射影された {a} に置き換えます。"
   Hint (hidden := true) "入力例　`rw [← {ha}]`"
   rw [← ha]
-  Hint (strict := true) "写像の等号に入力 {a} を適用します。途中で使う `{f} {a} = {H} (TextII.projection {s} {a})` を先に示しましょう。"
+  Hint (strict := true) "写像の等号に入力 {a} を適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have hv : {f} {a} = {H} (TextII.projection {s} {a}) := congrArg (fun k : {α} → {β} => k {a}) {hH}`"
   have hv : f a = H (TextII.projection s a) := congrArg (fun k : α → β => k a) hH
   Hint "等号の向きを逆にします。"

@@ -17,7 +17,7 @@ Statement {α : Type*} (f : α → Set α) (a : α) : TextII.cantorDiagonal f �
   Hint "集合が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "対角集合の所属条件を取り出します。途中で使う `{a} ∈ TextII.cantorDiagonal {f} ↔ {a} ∉ {f} {a}` を先に示しましょう。"
+  Hint (strict := true) "対角集合の所属条件を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hi : {a} ∈ TextII.cantorDiagonal {f} ↔ {a} ∉ {f} {a} := TextII.cantorMemDiagonal {f} {a}`"
   have hi : a ∈ TextII.cantorDiagonal f ↔ a ∉ f a := TextII.cantorMemDiagonal f a
   Hint "仮定 {h} を逆方向に使い、右側の {f} {a} を対角集合に置き換えます。"

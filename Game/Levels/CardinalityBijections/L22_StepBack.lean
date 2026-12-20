@@ -4,13 +4,13 @@ open Set
 
 World "CardinalityBijections"
 Level 22
-Title "全射性の準備：g(b) が中側なら一つ戻れる"
+Title "全射性：g(b) が中側なら一つ戻れる"
 
 Introduction "
 g(b) は g の像なので A₀ には属せません。段階が0か後続かで場合分けし、前問の定理を使います。
 "
 
-/-- 全射性の準備：g(b) が中側なら一つ戻れる。 -/
+/-- 全射性：g(b) が中側なら一つ戻れる。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∈ TextII.sbStar f g) : ∃ a : α, a ∈ TextII.sbStar f g ∧ f a = b := by
   Hint (strict := true) "所属する段階を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases (TextII.sbStarMem {f} {g} ({g} {b})).mp {hb} with ⟨n, hn⟩`"

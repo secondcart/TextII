@@ -18,7 +18,7 @@ Statement {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInducti
   Hint (strict := true) "{I} と {K} の共通部分は {I} の部分集合です。"
   Hint (hidden := true) (strict := true) "入力例　`have hSub : {I} ∩ {K} ⊆ {I} := TextII.natInterSubset {I} {K}`"
   have hSub : I ∩ K ⊆ I := TextII.natInterSubset I K
-  Hint (strict := true) "共通部分も帰納的です。途中で使う `TextII.IsInductiveSet {z} {s} ({I} ∩ {K})` を先に示しましょう。"
+  Hint (strict := true) "共通部分も帰納的です。"
   Hint (hidden := true) (strict := true) "入力例　`have hInd : TextII.IsInductiveSet {z} {s} ({I} ∩ {K}) := TextII.interInductive {z} {s} {I} {K} {hI} {hK}`"
   have hInd : TextII.IsInductiveSet z s (I ∩ K) := TextII.interInductive z s I K hI hK
   Hint (strict := true) "共通部分は ω を定める候補の一つです。"

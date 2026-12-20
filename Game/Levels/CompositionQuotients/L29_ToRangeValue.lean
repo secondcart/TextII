@@ -2,7 +2,7 @@ import Game.Topics.CompositionQuotients
 
 World "CompositionQuotients"
 Level 29
-Title "補充：終域を像に変更する"
+Title "終域を像に変更する"
 
 Introduction "
 同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
@@ -10,7 +10,7 @@ Introduction "
 `Set.range f` を型として使うと、値と像への所属証明を持つ部分型になります。
 "
 
-/-- 補充：終域を像に変更する。 -/
+/-- 終域を像に変更する。 -/
 Statement {α β : Type*} (f : α → β) (a : α) : (TextII.toRange f a).val = f a := by
   Hint "部分型の第一成分は {f} {a} です。"
   Hint (hidden := true) "入力例　`rfl`"

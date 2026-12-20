@@ -24,10 +24,10 @@ Statement {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf
   Hint (strict := true) "順序保存を使って終域で逆向きの不等式を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hfyx : {f} {y} ≤ {f} {x} := {hm} (le_of_lt {hyx})`"
   have hfyx : f y ≤ f x := hm (le_of_lt hyx)
-  Hint (strict := true) "終域の反対称性を使います。途中で使う `{f} {x} = {f} {y}` を先に示しましょう。"
+  Hint (strict := true) "終域の反対称性を使います。"
   Hint (hidden := true) (strict := true) "入力例　`have he : {f} {x} = {f} {y} := le_antisymm {hxy} {hfyx}`"
   have he : f x = f y := le_antisymm hxy hfyx
-  Hint (strict := true) "単射性で元の等号に戻ります。途中で使う `{x} = {y}` を先に示しましょう。"
+  Hint (strict := true) "単射性で元の等号に戻ります。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {x} = {y} := {hf} {he}`"
   have heq : x = y := hf he
   Hint "元の等号から広義不等式を得て矛盾します。"

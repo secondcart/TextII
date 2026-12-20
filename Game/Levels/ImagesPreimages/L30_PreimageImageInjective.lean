@@ -7,9 +7,7 @@ Level 30
 Title "単射なら像の逆像は元の集合"
 
 Introduction "
-1 と −1 は異なるのに平方は一致します。像を取るときにどの情報が失われるか、この二つの入力で調べましょう。
-
-単射の場合は余計な入力が追加されません。
+第29問で余分な元が生じた理由を考えましょう。f が単射なら、S の外の入力に S の中の入力と同じ値を取らせることはできますか。
 "
 
 /-- 単射なら像の逆像は元の集合。 -/
@@ -23,7 +21,7 @@ Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) (S : Set �
   Hint "{S} に属し {f} {x} と同じ値を与える入力 s を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hx} with ⟨s, hs, heq⟩`"
   rcases hx with ⟨s, hs, heq⟩
-  Hint (strict := true) "単射性から入力の等号を得ます。途中で使う `{s} = {x}` を先に示しましょう。"
+  Hint (strict := true) "二つの入力の出力が等しいとき、単射性からどんな等式を得られますか。"
   Hint (hidden := true) (strict := true) "入力例　`have he : {s} = {x} := {hf} {heq}`"
   have he : s = x := hf heq
   Hint "{x} を {s} に書き換えます。"

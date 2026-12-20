@@ -14,13 +14,13 @@ Introduction "
 
 /-- 乗法を保つ全射は存在しない。 -/
 Statement (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val) : False := by
-  Hint (strict := true) "左単位元の性質を偶数2に適用します。途中で使う `↑({f} 1) * ↑(TextII.evenDouble 1) = ↑(TextII.evenDouble 1)` を先に示しましょう。"
+  Hint (strict := true) "左単位元の性質を偶数2に適用します。"
   Hint (hidden := true) (strict := true) "入力例　`have he := TextII.mulUnitImage {f} {hs} {hm} (TextII.evenDouble 1)`"
   have he := TextII.mulUnitImage f hs hm (TextII.evenDouble 1)
   Hint "偶数2の値を展開します。仮定の型を定義の中身で読み替えます。"
   Hint (hidden := true) "入力例　`change ({f} 1).val * 2 = 2 at {he}`"
   change (f 1).val * 2 = 2 at he
-  Hint (strict := true) "整数の消去により1の像の値は1です。途中で使う `↑({f} 1) = 1` を先に示しましょう。"
+  Hint (strict := true) "整数の消去により1の像の値は1です。"
   Hint (hidden := true) (strict := true) "入力例　`have hone : ({f} 1).val = 1 := by omega`"
   have hone : (f 1).val = 1 := by omega
   Hint (strict := true) "1の像は偶数であるという証明を取ります。"

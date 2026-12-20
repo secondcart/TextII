@@ -17,10 +17,10 @@ Statement {α β : Type*} [Preorder α] [Preorder β] (f : α → β) (hm : Mono
   Hint (strict := true) "全射性から終域の元の原像を取ります。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hs} {y} with ⟨x, hx⟩`"
   rcases hs y with ⟨x, hx⟩
-  Hint (strict := true) "原像は最小元以上です。途中で使う `{a} ≤ {x}` を先に示しましょう。"
+  Hint (strict := true) "原像は最小元以上です。"
   Hint (hidden := true) (strict := true) "入力例　`have hax : {a} ≤ {x} := {ha} {x}`"
   have hax : a ≤ x := ha x
-  Hint (strict := true) "順序保存を利用します。途中で使う `{f} {a} ≤ {f} {x}` を先に示しましょう。"
+  Hint (strict := true) "順序保存を利用します。"
   Hint (hidden := true) (strict := true) "入力例　`have hfx : {f} {a} ≤ {f} {x} := {hm} {hax}`"
   have hfx : f a ≤ f x := hm hax
   Hint "原像の性質で書き換えます。"

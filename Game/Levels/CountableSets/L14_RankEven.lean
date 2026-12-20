@@ -14,10 +14,10 @@ Introduction "
 
 /-- 偶数番号の原像。 -/
 Statement (k : ℕ) (hk : k % 2 = 0) : TextII.intRank (-((k / 2 : ℕ) : ℤ)) = k := by
-  Hint (strict := true) "商は非負なのでその負数は非正です。途中で使う `¬0 < -↑({k} / 2)` を先に示しましょう。"
+  Hint (strict := true) "商は非負なのでその負数は非正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hz : ¬ 0 < -(({k} / 2 : ℕ) : ℤ) := by omega`"
   have hz : ¬ 0 < -((k / 2 : ℕ) : ℤ) := by omega
-  Hint (strict := true) "整数への変換の等式を得ます。途中で使う `↑(TextII.intRank (-↑({k} / 2))) = TextII.intRankZ (-↑({k} / 2))` を先に示しましょう。"
+  Hint (strict := true) "整数への変換の等式を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.intRankCast (-(({k} / 2 : ℕ) : ℤ))`"
   have h := TextII.intRankCast (-((k / 2 : ℕ) : ℤ))
   Hint "非正整数の番号は-2倍です。"

@@ -2,7 +2,7 @@ import Game.Topics.CompositionQuotients
 
 World "CompositionQuotients"
 Level 24
-Title "反例の準備：法4で0と4は同値"
+Title "法4で0と4は同値"
 
 Introduction "
 法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
@@ -10,7 +10,7 @@ Introduction "
 法4では 0 - 4 = 4 × (-1) です。
 "
 
-/-- 反例の準備：法4で0と4は同値。 -/
+/-- 法4で0と4は同値。 -/
 Statement : TextII.qmod 4 0 = TextII.qmod 4 4 := by
   Hint "同値性の証明に帰着します。"
   Hint (hidden := true) "入力例　`apply Quotient.sound`"

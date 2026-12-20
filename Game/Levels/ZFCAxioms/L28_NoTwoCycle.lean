@@ -21,10 +21,10 @@ Statement {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFoun
   Hint (strict := true) "対の公理で {x} と {y} からなる C を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hPair} {x} {y} with ⟨C, hC⟩`"
   rcases hPair x y with ⟨C, hC⟩
-  Hint (strict := true) "{x} が {C} に属することを示します。途中で使う `{E} {x} {C}` を先に示しましょう。"
+  Hint (strict := true) "{x} が {C} に属することを示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hxC : {E} {x} {C} := ({hC} {x}).mpr (Or.inl rfl)`"
   have hxC : E x C := (hC x).mpr (Or.inl rfl)
-  Hint (strict := true) "{y} が {C} に属することを示します。途中で使う `{E} {y} {C}` を先に示しましょう。"
+  Hint (strict := true) "{y} が {C} に属することを示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hyC : {E} {y} {C} := ({hC} {y}).mpr (Or.inr rfl)`"
   have hyC : E y C := (hC y).mpr (Or.inr rfl)
   Hint "{C} に共通の元を持たない元 z を得ます。"

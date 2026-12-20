@@ -2,13 +2,13 @@ import Game.Topics.CompositionQuotients
 
 World "CompositionQuotients"
 Level 32
-Title "補充：商型から像への写像は単射"
+Title "商型から像への写像は単射"
 
 Introduction "
 商写像の全射性で二つの商型の元を代表元で表し、同じ値を取れば同値であるという定義に戻ります。
 "
 
-/-- 補充：商型から像への写像は単射。 -/
+/-- 商型から像への写像は単射。 -/
 Statement {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
   Hint "任意の二つの商型の元と出力の等号を導入します。"
   Hint (hidden := true) "入力例　`intro q r hqr`"
@@ -25,7 +25,7 @@ Statement {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientT
   Hint "目標も代表元の形に書き換えます。"
   Hint (hidden := true) "入力例　`rw [← {ha}, ← {hb}]`"
   rw [← ha, ← hb]
-  Hint (strict := true) "部分型の値の等号を取り出します。途中で使う `{f} {a} = {f} {b}` を先に示しましょう。"
+  Hint (strict := true) "部分型の値の等号を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {f} {a} = {f} {b} := congrArg (fun y : Set.range {f} => y.val) {hqr}`"
   have heq : f a = f b := congrArg (fun y : Set.range f => y.val) hqr
   Hint "同値性から商型の等号を導きます。"

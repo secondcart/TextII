@@ -27,10 +27,10 @@ Statement {α : Type*} [Finite α] (S : Set α) (hS : S ≠ Set.univ) : ¬ Nonem
   Hint (strict := true) "{S} の列挙データを構成します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Fintype {S} := Fintype.ofFinite {S}`"
   letI : Fintype S := Fintype.ofFinite S
-  Hint (strict := true) "真部分集合の狭義不等式を得ます。途中で使う `Fintype.card ↑{S} < Fintype.card {α}` を先に示しましょう。"
+  Hint (strict := true) "真部分集合の狭義不等式を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hlt := TextII.subsetCardLt {S} {hS}`"
   have hlt := TextII.subsetCardLt S hS
-  Hint (strict := true) "全単射による要素数の等号を得ます。途中で使う `Fintype.card {α} = Fintype.card ↑{S}` を先に示しましょう。"
+  Hint (strict := true) "全単射による要素数の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have heq := Fintype.card_congr {e}`"
   have heq := Fintype.card_congr e
   Hint "狭義不等式と等号は矛盾します。"

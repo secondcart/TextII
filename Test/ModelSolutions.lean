@@ -1553,7 +1553,7 @@ example : ((1, 2) : ℕ × ℕ) ≠ (2, 1) := by
   have hbad : (1 : ℕ) = 2 := congrArg Prod.fst h
   norm_num at hbad
 
--- 9.14 補足：Kuratowski の構成と第一成分
+-- 9.14 Kuratowski の構成と第一成分
 example {α : Type*} (a b : α) (S : Set α) (hS : S ∈ TextII.kuratowski a b) : a ∈ S := by
   unfold TextII.kuratowski at hS
   rcases hS with h1 | h2
@@ -1980,13 +1980,13 @@ example : TextII.eqClass (TextII.modRel 3) 3 = TextII.eqClass (TextII.modRel 3) 
   refine ⟨1, ?_⟩
   norm_num
 
--- 11.13 分割の準備：各同値類は空でない
+-- 11.13 分割：各同値類は空でない
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S : Set α) (hS : S ∈ TextII.classes R) : ∃ x, x ∈ S := by
   rcases hS with ⟨a, heq⟩
   subst S
   exact ⟨a, h.refl a⟩
 
--- 11.14 分割の準備：交わるブロックは一致する
+-- 11.14 分割：交わるブロックは一致する
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S T : Set α) (hS : S ∈ TextII.classes R) (hT : T ∈ TextII.classes R) (x : α) (hxS : x ∈ S) (hxT : x ∈ T) : S = T := by
   rcases hS with ⟨a, ha⟩
   subst S
@@ -1994,7 +1994,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (S T : Set α)
   subst T
   exact TextII.classEqOfCommon h a b ⟨x, hxS, hxT⟩
 
--- 11.15 分割の準備：同値類で全体を覆う
+-- 11.15 分割：同値類で全体を覆う
 example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (x : α) : ∃ S ∈ TextII.classes R, x ∈ S := by
   refine ⟨TextII.eqClass R x, ?_, ?_⟩
   exact ⟨x, rfl⟩
@@ -2055,7 +2055,7 @@ example {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) : T
   intro hab
   exact ⟨TextII.eqClass R b, ⟨b, rfl⟩, hab, h.refl b⟩
 
--- 11.22 分割の復元の準備：ブロックと同値類の一致
+-- 11.22 分割の復元：ブロックと同値類の一致
 example {α : Type*} {P : Set (Set α)} (hP : TextII.IsPartition P) (S : Set α) (hS : S ∈ P) (a : α) (ha : a ∈ S) : TextII.eqClass (TextII.sameBlock P) a = S := by
   ext x
   simp only [TextII.mem_eqClass]
@@ -3060,8 +3060,7 @@ example {α β : Type*} (f : α → β) (T : Set β) (x : α) (hx : f x ∈ T) :
 
 -- 15.5 逆写像による像と逆像
 example {α β : Type*} (f : α → β) (g : β → α) (hl : Function.LeftInverse g f) (hr : Function.RightInverse g f) (T : Set β) : f ⁻¹' T = g '' T := by
-  apply Set.ext
-  intro x
+  ext x
   change f x ∈ T ↔ ∃ y ∈ T, g y = x
   constructor
   intro hx
@@ -3072,11 +3071,18 @@ example {α β : Type*} (f : α → β) (g : β → α) (hl : Function.LeftInver
   rw [← hgy, hr y]
   exact hy
 
--- 15.6 準備：非負の二数の積
-example (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
-  exact mul_nonneg ha hb
+-- 15.6 像の包含を逆像の包含に読み替える
+example {α β : Type*} (f : α → β) (S : Set α) (T : Set β) : f '' S ⊆ T ↔ S ⊆ f ⁻¹' T := by
+  constructor
+  intro h x hx
+  apply h
+  exact ⟨x, hx, rfl⟩
+  intro h y hy
+  rcases hy with ⟨x, hx, heq⟩
+  rw [← heq]
+  exact h hx
 
--- 15.7 準備：平方の上界から下側の境界
+-- 15.7 平方の上界から左端を求める
 example (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : -r ≤ x := by
   by_contra hn
   have hlt : x < -r := lt_of_not_ge hn
@@ -3085,14 +3091,11 @@ example (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : -r ≤ x := by
   have hp : 0 < (-r - x) * (r - x) := mul_pos h1 h2
   nlinarith only [h, hp]
 
--- 15.8 準備：平方の上界から上側の境界
+-- 15.8 符号を反転して右端を求める
 example (x r : ℝ) (hr : 0 ≤ r) (h : x ^ 2 ≤ r ^ 2) : x ≤ r := by
-  by_contra hn
-  have hlt : r < x := lt_of_not_ge hn
-  have h1 : 0 < x - r := by linarith
-  have h2 : 0 < x + r := by linarith
-  have hp : 0 < (x - r) * (x + r) := mul_pos h1 h2
-  nlinarith only [h, hp]
+  have hneg : (-x) ^ 2 ≤ r ^ 2 := by nlinarith only [h]
+  have hl := TextII.sqLeLower (-x) r hr hneg
+  linarith only [hl]
 
 -- 15.9 平方の上界と区間の同値
 example (x r : ℝ) (hr : 0 ≤ r) : x ^ 2 ≤ r ^ 2 ↔ -r ≤ x ∧ x ≤ r := by
@@ -3133,23 +3136,24 @@ example (x r : ℝ) (hr : 0 ≤ r) : r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x :=
   have hp : 0 ≤ (x - r) * (x + r) := mul_nonneg h1 h2
   nlinarith only [hp]
 
--- 15.11 準備：半径2の上界
-example (x : ℝ) : x ^ 2 ≤ 4 ↔ -2 ≤ x ∧ x ≤ 2 := by
-  have h := TextII.sqLeBound x 2 (by norm_num)
-  norm_num at h
-  exact h
+-- 15.11 原点を中心とする閉区間の像の範囲
+example (r : ℝ) (hr : 0 ≤ r) : TextII.squareMap '' Set.Icc (-r) r ⊆ Set.Icc 0 (r ^ 2) := by
+  rw [TextII.imageSubsetIff]
+  intro x hx
+  change 0 ≤ x ^ 2 ∧ x ^ 2 ≤ r ^ 2
+  constructor
+  exact sq_nonneg x
+  exact (TextII.sqLeBound x r hr).mpr hx
 
--- 15.12 準備：半径1の下界
-example (x : ℝ) : 1 ≤ x ^ 2 ↔ x ≤ -1 ∨ 1 ≤ x := by
-  have h := TextII.boundLeSq x 1 (by norm_num)
-  have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
-  rw [hone] at h
-  exact h
+-- 15.12 半直線の逆像を二つの範囲に分ける
+example (r : ℝ) (hr : 0 ≤ r) : TextII.squareMap ⁻¹' Set.Ici (r ^ 2) = {x | x ≤ -r} ∪ Set.Ici r := by
+  ext x
+  change r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x
+  exact TextII.boundLeSq x r hr
 
--- 15.13 区間の像：負の平方根を選ぶ一般形
+-- 15.13 原点をまたぐ閉区間の像
 example (r s : ℝ) (hr : 0 ≤ r) (hs : 0 ≤ s) (hsr : s ≤ r) : TextII.squareMap '' Set.Icc (-r) s = Set.Icc 0 (r ^ 2) := by
-  apply Set.ext
-  intro y
+  ext y
   simp only [Set.mem_image, Set.mem_Icc, TextII.squareMap]
   constructor
   intro h
@@ -3162,13 +3166,14 @@ example (r s : ℝ) (hr : 0 ≤ r) (hs : 0 ≤ s) (hsr : s ≤ r) : TextII.squar
   nlinarith only [hb, heq]
   intro h
   rcases h with ⟨hy0, hyr⟩
+  refine ⟨-Real.sqrt y, ?_, ?_⟩
   have hroot : 0 ≤ Real.sqrt y := Real.sqrt_nonneg y
   have hsq : (Real.sqrt y) ^ 2 = y := Real.sq_sqrt hy0
   have hb : (-Real.sqrt y) ^ 2 ≤ r ^ 2 := by nlinarith only [hsq, hyr]
   have hx := (TextII.sqLeBound (-Real.sqrt y) r hr).mp hb
-  refine ⟨-Real.sqrt y, ⟨hx.1, ?_⟩, ?_⟩
+  refine ⟨hx.1, ?_⟩
   linarith only [hroot, hs]
-  nlinarith only [hsq]
+  nlinarith only [Real.sq_sqrt hy0]
 
 -- 15.14 区間 [-2,1] の像
 example : TextII.squareMap '' Set.Icc (-2 : ℝ) 1 = Set.Icc 0 4 := by
@@ -3178,10 +3183,14 @@ example : TextII.squareMap '' Set.Icc (-2 : ℝ) 1 = Set.Icc 0 4 := by
 
 -- 15.15 区間 [1,4] の逆像
 example : TextII.squareMap ⁻¹' Set.Icc (1 : ℝ) 4 = Set.Icc (-2 : ℝ) (-1) ∪ Set.Icc 1 2 := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [Set.mem_preimage, Set.mem_Icc, Set.mem_union, TextII.squareMap]
-  rw [TextII.oneLeSq x, TextII.sqLeTwo x]
+  have lower := TextII.boundLeSq x 1 (by norm_num)
+  have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
+  rw [hone] at lower
+  have upper := TextII.sqLeBound x 2 (by norm_num)
+  norm_num at upper
+  rw [lower, upper]
   constructor
   intro h
   rcases h with ⟨h, hl, hu⟩
@@ -3197,8 +3206,7 @@ example : TextII.squareMap ⁻¹' Set.Icc (1 : ℝ) 4 = Set.Icc (-2 : ℝ) (-1) 
 
 -- 15.16 負の区間の逆像は空集合
 example : TextII.squareMap ⁻¹' Set.Icc (-4 : ℝ) (-1) = ∅ := by
-  apply Set.ext
-  intro x
+  ext x
   change (-4 ≤ x ^ 2 ∧ x ^ 2 ≤ -1) ↔ False
   constructor
   intro h
@@ -3208,8 +3216,7 @@ example : TextII.squareMap ⁻¹' Set.Icc (-4 : ℝ) (-1) = ∅ := by
 
 -- 15.17 一点集合の逆像は二点になる
 example : TextII.squareMap ⁻¹' ({4} : Set ℝ) = ({-2, 2} : Set ℝ) := by
-  apply Set.ext
-  intro x
+  ext x
   change x ^ 2 = 4 ↔ x ∈ ({-2, 2} : Set ℝ)
   rw [Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
@@ -3232,32 +3239,27 @@ example : TextII.squareMap ⁻¹' ({4} : Set ℝ) = ({-2, 2} : Set ℝ) := by
 
 -- 15.18 和集合の逆像
 example {α β : Type*} (f : α → β) (C D : Set β) : f ⁻¹' (C ∪ D) = (f ⁻¹' C) ∪ (f ⁻¹' D) := by
-  apply Set.ext
-  intro x
+  ext x
   rfl
 
 -- 15.19 共通部分の逆像
 example {α β : Type*} (f : α → β) (C D : Set β) : f ⁻¹' (C ∩ D) = (f ⁻¹' C) ∩ (f ⁻¹' D) := by
-  apply Set.ext
-  intro x
+  ext x
   rfl
 
 -- 15.20 補集合の逆像
 example {α β : Type*} (f : α → β) (C : Set β) : f ⁻¹' Cᶜ = (f ⁻¹' C)ᶜ := by
-  apply Set.ext
-  intro x
+  ext x
   rfl
 
--- 15.21 補足：差集合の逆像
+-- 15.21 差集合の逆像
 example {α β : Type*} (f : α → β) (C D : Set β) : f ⁻¹' (C \ D) = (f ⁻¹' C) \ (f ⁻¹' D) := by
-  apply Set.ext
-  intro x
+  ext x
   rfl
 
 -- 15.22 像と和集合
 example {α β : Type*} (f : α → β) (S T : Set α) : f '' (S ∪ T) = f '' S ∪ f '' T := by
-  apply Set.ext
-  intro y
+  ext y
   constructor
   intro h
   rcases h with ⟨x, hx, heq⟩
@@ -3290,14 +3292,14 @@ example {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set �
   rw [← hst] at ht
   exact ⟨s, ⟨hs, ht⟩, hsy⟩
 
--- 15.25 反例の準備：-1 の像に 1 が属する
+-- 15.25 負の一点集合の像への所属
 example : (1 : ℝ) ∈ TextII.squareMap '' ({-1} : Set ℝ) := by
   refine ⟨-1, ?_, ?_⟩
   rfl
   change (-1 : ℝ) ^ 2 = 1
   norm_num
 
--- 15.26 反例の準備：1 の像に 1 が属する
+-- 15.26 正の一点集合の像への所属
 example : (1 : ℝ) ∈ TextII.squareMap '' ({1} : Set ℝ) := by
   refine ⟨1, ?_, ?_⟩
   rfl
@@ -3320,7 +3322,7 @@ example {α β : Type*} (f : α → β) (S : Set α) : S ⊆ f ⁻¹' (f '' S) :
   intro x hx
   exact TextII.imageIntro f S x hx
 
--- 15.29 等号が成立しない例
+-- 15.29 像の逆像に元が増える例
 example : TextII.squareMap ⁻¹' (TextII.squareMap '' ({1} : Set ℝ)) ≠ ({1} : Set ℝ) := by
   intro h
   have hx : (-1 : ℝ) ∈ TextII.squareMap ⁻¹' (TextII.squareMap '' ({1} : Set ℝ)) := ⟨1, rfl, TextII.squareEqualValues⟩
@@ -3355,8 +3357,7 @@ example {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) ⊆ T :
 
 -- 15.33 区間 [-1,1] の逆像
 example : TextII.squareMap ⁻¹' Set.Icc (-1 : ℝ) 1 = Set.Icc (-1 : ℝ) 1 := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [Set.mem_preimage, Set.mem_Icc, TextII.squareMap]
   have hb := TextII.sqLeBound x 1 (by norm_num)
   have hone : (1 : ℝ) ^ 2 = 1 := by norm_num
@@ -3394,10 +3395,9 @@ example {α β : Type*} (f : α → β) (hf : Function.Surjective f) (T : Set β
   rw [heq]
   exact hy
 
--- 15.37 補足：逆像の像は値域との共通部分
+-- 15.37 逆像の像は値域との共通部分
 example {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) = T ∩ Set.range f := by
-  apply Set.ext
-  intro y
+  ext y
   constructor
   intro h
   rcases h with ⟨x, hx, heq⟩
@@ -3560,13 +3560,13 @@ example : Function.Surjective TextII.mod4To2 := by
   apply TextII.descendSurjective (TextII.modSetoid 4) (TextII.qmod 2) TextII.mod4To2Respect
   exact TextII.projectionSurjective (TextII.modSetoid 2)
 
--- 16.24 反例の準備：法4で0と4は同値
+-- 16.24 法4で0と4は同値
 example : TextII.qmod 4 0 = TextII.qmod 4 4 := by
   apply Quotient.sound
   refine ⟨-1, ?_⟩
   norm_num
 
--- 16.25 反例の準備：法3で0と4は異なる
+-- 16.25 法3で0と4は異なる
 example : TextII.qmod 3 0 ≠ TextII.qmod 3 4 := by
   intro heq
   have hr : TextII.modRel 3 0 4 := Quotient.exact heq
@@ -3592,24 +3592,24 @@ example {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s) 
   apply h a b
   exact Quotient.exact hab
 
--- 16.28 補充：同じ値を取る入力の同値関係
+-- 16.28 同じ値を取る入力の同値関係
 example {α β : Type*} (f : α → β) (a b : α) : (TextII.fiberSetoid f).r a b ↔ f a = f b := by
   rfl
 
--- 16.29 補充：終域を像に変更する
+-- 16.29 終域を像に変更する
 example {α β : Type*} (f : α → β) (a : α) : (TextII.toRange f a).val = f a := by
   rfl
 
--- 16.30 補充：像への写像は代表元によらない
+-- 16.30 像への写像は代表元によらない
 example {α β : Type*} (f : α → β) (a b : α) (h : (TextII.fiberSetoid f).r a b) : TextII.toRange f a = TextII.toRange f b := by
   apply Subtype.ext
   exact h
 
--- 16.31 補充：商型から像への写像の値
+-- 16.31 商型から像への写像の値
 example {α β : Type*} (f : α → β) (a : α) : TextII.quotientToRange f (TextII.projection (TextII.fiberSetoid f) a) = TextII.toRange f a := by
   rfl
 
--- 16.32 補充：商型から像への写像は単射
+-- 16.32 商型から像への写像は単射
 example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
   intro q r hqr
   rcases TextII.projectionSurjective (TextII.fiberSetoid f) q with ⟨a, ha⟩
@@ -3619,7 +3619,7 @@ example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToR
   have heq : f a = f b := congrArg (fun y : Set.range f => y.val) hqr
   exact Quotient.sound heq
 
--- 16.33 補充：商型から像への写像は全射
+-- 16.33 商型から像への写像は全射
 example {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientToRange f) := by
   intro y
   rcases y.property with ⟨a, ha⟩
@@ -3688,7 +3688,7 @@ example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : T
 example (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x ≠ p}) := by
   exact ⟨finSuccAboveEquiv p⟩
 
--- 17.12 帰納法の準備：一つ小さい全単射
+-- 17.12 帰納法：一つ小さい全単射
 example (m n : ℕ) (e : Fin (m + 1) ≃ Fin (n + 1)) : Nonempty (Fin m ≃ Fin n) := by
   exact ⟨TextII.smallerFinEquiv m n e⟩
 
@@ -3892,7 +3892,7 @@ example {α : Type*} [Finite α] (f : α → α) (hf : Function.Injective f) : F
 example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.Surjective f := by
   exact TextII.finiteSelfSurjective f hf
 
--- 17.44 補充：自然数の後続写像は単射
+-- 17.44 自然数の後続写像は単射
 example : Function.Injective Nat.succ := by
   intro a b hab
   omega
@@ -3996,12 +3996,12 @@ example {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∉ Tex
   rw [dite_eq_right ha]
   exact Classical.choose_spec (TextII.sbOutsideRange f g a ha)
 
--- 18.17 単射性の準備：両方とも中側
+-- 18.17 単射性：両方とも中側
 example {α β : Type*} (f : α → β) (g : β → α) (hf : Function.Injective f) (a b : α) (ha : a ∈ TextII.sbStar f g) (hb : b ∈ TextII.sbStar f g) (heq : TextII.sbMap f g a = TextII.sbMap f g b) : a = b := by
   rw [TextII.sbInside f g a ha, TextII.sbInside f g b hb] at heq
   exact hf heq
 
--- 18.18 単射性の準備：両方とも外側
+-- 18.18 単射性：両方とも外側
 example {α β : Type*} (f : α → β) (g : β → α) (a b : α) (ha : a ∉ TextII.sbStar f g) (hb : b ∉ TextII.sbStar f g) (heq : TextII.sbMap f g a = TextII.sbMap f g b) : a = b := by
   have h := congrArg g heq
   rw [TextII.sbOutside f g a ha, TextII.sbOutside f g b hb] at h
@@ -4028,7 +4028,7 @@ example {α β : Type*} (f : α → β) (g : β → α) (hf : Function.Injective
   exact False.elim (TextII.sbMixed f g b a hb ha hab.symm)
   exact TextII.sbBothOutside f g a b ha hb hab
 
--- 18.21 全射性の準備：後続段階から一つ戻る
+-- 18.21 全射性：後続段階から一つ戻る
 example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (n : ℕ) (hn : g b ∈ TextII.sbStage f g (n + 1)) : ∃ a : α, a ∈ TextII.sbStar f g ∧ f a = b := by
   rcases hn with ⟨a, ha, heq⟩
   refine ⟨a, ?_, ?_⟩
@@ -4036,21 +4036,21 @@ example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective
   apply hg
   exact heq
 
--- 18.22 全射性の準備：g(b) が中側なら一つ戻れる
+-- 18.22 全射性：g(b) が中側なら一つ戻れる
 example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∈ TextII.sbStar f g) : ∃ a : α, a ∈ TextII.sbStar f g ∧ f a = b := by
   rcases (TextII.sbStarMem f g (g b)).mp hb with ⟨n, hn⟩
   cases n
   exact False.elim (hn ⟨b, rfl⟩)
   exact TextII.sbStepBackSucc f g hg b _ hn
 
--- 18.23 全射性の準備：g(b) が中側の場合
+-- 18.23 全射性：g(b) が中側の場合
 example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∈ TextII.sbStar f g) : ∃ a : α, TextII.sbMap f g a = b := by
   rcases TextII.sbStepBack f g hg b hb with ⟨a, ha, heq⟩
   refine ⟨a, ?_⟩
   rw [TextII.sbInside f g a ha]
   exact heq
 
--- 18.24 全射性の準備：g(b) が外側の場合
+-- 18.24 全射性：g(b) が外側の場合
 example {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injective g) (b : β) (hb : g b ∉ TextII.sbStar f g) : ∃ a : α, TextII.sbMap f g a = b := by
   refine ⟨g b, ?_⟩
   apply hg
@@ -4462,7 +4462,7 @@ example : Function.Injective TextII.diagCode := by
   have hb : b = d := by omega
   rw [ha, hb]
 
--- 19.26 全射性の準備：次の対角線へ
+-- 19.26 全射性：次の対角線へ
 example (a k : ℕ) (h : TextII.diagCode (a, 0) = k) : TextII.diagCode (0, a + 1) = k + 1 := by
   change TextII.tri (a + 0) + a = k at h
   change TextII.tri (0 + (a + 1)) + 0 = k + 1
@@ -4470,7 +4470,7 @@ example (a k : ℕ) (h : TextII.diagCode (a, 0) = k) : TextII.diagCode (0, a + 1
   change TextII.tri a + (a + 1) = k + 1
   omega
 
--- 19.27 全射性の準備：同じ対角線を進む
+-- 19.27 全射性：同じ対角線を進む
 example (a b k : ℕ) (h : TextII.diagCode (a, b + 1) = k) : TextII.diagCode (a + 1, b) = k + 1 := by
   change TextII.tri (a + (b + 1)) + a = k at h
   change TextII.tri (a + 1 + b) + (a + 1) = k + 1
@@ -4939,7 +4939,7 @@ example {α : Type*} (A : Set α) : A ∈ Set.powerset A := by
 example {α : Type*} (f : α → Set α) (a : α) : a ∈ TextII.cantorDiagonal f ↔ a ∉ f a := by
   rfl
 
--- 21.4 論理の準備：P と否定の同値から否定を得る
+-- 21.4 論理：P と否定の同値から否定を得る
 example (P : Prop) (h : P ↔ ¬ P) : ¬ P := by
   intro hp
   have hn : ¬ P := h.mp hp
@@ -5368,13 +5368,13 @@ example {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFor 
   have hn : x ≠ x := ((he x).mp hx).2
   exact hn rfl
 
--- 23.17 置換の準備：恒等対応の一意存在
+-- 23.17 置換：恒等対応の一意存在
 example {U : Type*} (x : U) : ∃! y : U, y = x := by
   refine ⟨x, rfl, ?_⟩
   intro y hy
   exact hy
 
--- 23.18 置換の準備：各入力で一意に定まる
+-- 23.18 置換：各入力で一意に定まる
 example {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y : U, y = x := by
   intro x hx
   exact TextII.identityUnique x
@@ -6208,12 +6208,12 @@ example : TextII.mkRat (TextII.frac 1 2 (by norm_num)) = TextII.mkRat (TextII.fr
   change (1 : ℤ) * 4 = 2 * 2
   norm_num
 
--- 26.23 反例の準備：第一の関係
+-- 26.23 分母が 0 の組を介する関係 (1, 1) から (0, 0) へ
 example : TextII.rawRatRel (1, 1) (0, 0) := by
   change (1 : ℤ) * 0 = 1 * 0
   norm_num
 
--- 26.24 反例の準備：第二の関係
+-- 26.24 分母が 0 の組を介する関係 (0, 0) から (2, 1) へ
 example : TextII.rawRatRel (0, 0) (2, 1) := by
   change (0 : ℤ) * 1 = 0 * 2
   norm_num

@@ -12,7 +12,7 @@ Introduction "
 
 /-- 自然数の例：隣り合う二数を交換する。 -/
 Statement (n : ℕ) : TextII.sbMap Nat.succ Nat.succ (2 * n) = 2 * n + 1 ∧ TextII.sbMap Nat.succ Nat.succ (2 * n + 1) = 2 * n := by
-  Hint (strict := true) "2n は偶数なので中側に属します。途中で使う `2 * {n} ∈ TextII.sbStar Nat.succ Nat.succ` を先に示しましょう。"
+  Hint (strict := true) "2n は偶数なので中側に属します。"
   Hint (hidden := true) (strict := true) "入力例　`have he : 2 * {n} ∈ TextII.sbStar Nat.succ Nat.succ := (TextII.succStarEven (2 * {n})).mpr ⟨{n}, rfl⟩`"
   have he : 2 * n ∈ TextII.sbStar Nat.succ Nat.succ := (TextII.succStarEven (2 * n)).mpr ⟨n, rfl⟩
   Hint (strict := true) "前問で証明した奇数が外側に属することを利用します。"

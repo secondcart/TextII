@@ -15,7 +15,7 @@ Introduction "
 
 /-- 実数内の有理数全体は可算。 -/
 Statement : TextII.rationalReals.Countable := by
-  Hint (strict := true) "第19ワールドの有理数の可算性を型クラスとして導入します。"
+  Hint (strict := true) "第19回の有理数の可算性を型クラスとして導入します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Countable ℚ := TextII.rationalsCountable`"
   letI : Countable ℚ := TextII.rationalsCountable
   Hint "可算型からの写像の像は可算です。"

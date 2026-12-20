@@ -35,7 +35,7 @@ Statement (n : ℕ) (ih : TextII.sbStage Nat.succ Nat.succ n = ({2 * n} : Set �
   Hint "証人と所属、等号を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨x, hx, heq⟩`"
   rcases h with ⟨x, hx, heq⟩
-  Hint (strict := true) "一点集合への所属を等号に変換します。途中で使う `{x} = 2 * {n}` を先に示しましょう。"
+  Hint (strict := true) "一点集合への所属を等号に変換します。"
   Hint (hidden := true) (strict := true) "入力例　`have hx' : {x} = 2 * {n} := Set.mem_singleton_iff.mp {hx}`"
   have hx' : x = 2 * n := Set.mem_singleton_iff.mp hx
   Hint "二回後続を取った値を計算します。"

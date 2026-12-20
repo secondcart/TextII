@@ -29,7 +29,7 @@ Statement (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : ∀ x ∈ TextII.sqrtCut, x
   Hint "平方が2未満の場合、上界を超えると仮定します。"
   Hint (hidden := true) "入力例　`by_contra hn`"
   by_contra hn
-  Hint (strict := true) "上界を超えるので正です。途中で使う `{s} < {x}` を先に示しましょう。"
+  Hint (strict := true) "上界を超えるので正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hlt : {s} < {x} := lt_of_not_ge {hn}`"
   have hlt : s < x := lt_of_not_ge hn
   Hint "平方を比較すると矛盾です。"
