@@ -5,9 +5,7 @@ Level 10
 Title "最小元なら極小元"
 
 Introduction "
-最大元は集合の全要素以上の元、極大元は自分より真に上の元がない元です。比較できない二元があると違いが生じます。
-
-最大元と極大元の関係の双対です。
+第9問の順序の向きを逆にします。`TextII.MinimalIn` では、m より真に小さい元 b の条件を `R b m ∧ b ≠ m` と書きます。どちら向きの比較が最小性から得られますか。
 "
 
 /-- 最小元なら極小元。 -/
@@ -21,7 +19,7 @@ Statement {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : Text
   Hint "証人と三条件を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨b, hb, hbm, hne⟩`"
   rcases h with ⟨b, hb, hbm, hne⟩
-  Hint (strict := true) "最小元なので {m} は {b} 以下です。途中で使う `{R} {m} {b}` を先に示しましょう。"
+  Hint (strict := true) "{b} が集合に属するので、{m} の最小性から、今ある比較とは逆向きの関係が得られます。"
   Hint (hidden := true) (strict := true) "入力例　`have hmb : {R} {m} {b} := {hm}.2 {b} {hb}`"
   have hmb : R m b := hm.2 b hb
   Hint "反対称性から {b} = {m} となり矛盾します。"

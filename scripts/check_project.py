@@ -111,7 +111,7 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
         assert summary.replace('### ', '#### ') in final_solution, (world, 'summary')
@@ -173,7 +173,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'SetFamilies' and i in (11, 20, 26))
                 or (name == 'PowersetsProducts' and i in (9, 14, 25, 29))
                 or (name == 'Relations' and i in (15, 21, 28))
-                or (name == 'EquivalenceRelations' and i in (3, 16, 25, 30))):
+                or (name == 'EquivalenceRelations' and i in (3, 16, 25, 30))
+                or (name == 'OrderRelations' and i in (16, 28, 32, 41))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -248,6 +249,32 @@ for number, name in enumerate(worlds, 1):
                 assert all(t in intro for t in (f'⟦1⟧ = ⟦{b}⟧', f'1 ≈ {b}', f'TextII.modRel 3 1 {b}')), file
             if i in (32, 33):
                 assert 'ブロック族' in title, file
+        if name == 'OrderRelations':
+            tactics = [t.strip() for _, _, t in groups]
+            guidance = '\n'.join([intro, *prompts])
+            assert not prepared and '本文177ページ' not in guidance, file
+            assert '途中で使う' not in guidance and 'あらかじめ古典論理' not in guidance, file
+            assert not any(re.search(r'\bfun\b|▸', t) for t in tactics), (file, 'unexplained proof term')
+            if i in (11, 13, 17, 30, 32):
+                name_of_tactic = 'by_cases' if i < 30 else 'by_contra'
+                assert name_of_tactic in intro and '排中律' in intro and '排中律' in recap, file
+                assert any(t.startswith(name_of_tactic + ' ') for t in tactics), file
+            if i in (2, 4, 29):
+                j = next(j for j, t in enumerate(tactics) if t.startswith('refine ⟨'))
+                assert 'か。' in prompts[j], (file, 'ask for a witness')
+                clue = {2: r'商として\s*1|1\s*倍|⟨1,', 4: r'積|[k}]\s*[*×]\s*[{l]',
+                        29: r'中点|平均|/\s*2'}[i]
+                assert not re.search(clue, '\n'.join([intro, *prompts[:j+1]])), (file, 'witness revealed')
+            if i == 15:
+                assert goal.startswith(': ¬ (') and '⊆' in goal, (file, 'non-inclusion')
+            if i == 16:
+                assert '¬ TextII.GreatestIn' in goal and 'TextII.omitTwoNotSubset' in src, file
+                fig = 'world12-hasse.svg'
+                assert f']({fig})' in answer and (root/'docs'/fig).is_file(), file
+            if i in (25, 27, 36, 38):
+                assert 'Or.inl rfl' in intro and 'Or.inr rfl' in intro, file
+            if i in (25, 27):
+                assert '`Set ℕ` 全体' in intro, file
         if name == 'Propositions' and i == 4:
             clue = r'Nat\.prime_two|Nat\.Prime\s+2\b|反例は\s*2|2\s*[はが]\s*素数|2\s*を使いましょう'
             assert not re.search(clue, '\n'.join([intro, *prompts[:2]])), (file, 'counterexample')
@@ -541,14 +568,15 @@ for i, lemma in [(4, 'modRelRefl'), (5, 'modRelSymm'), (6, 'modRelTrans'), (7, '
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics11, lemma
 assert len(list((root/'Game/Levels/EquivalenceRelations').glob('L*.lean'))) == 33
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/EquivalenceRelations').glob('L*.lean'))
-entries11 = re.findall(r'/-- ((?:(?!-/)[\s\S])*?) -/\n(?:Theorem|Definition)Doc (\S+) as ', topics11)
-assert len(entries11) == 44
-for doc, item in entries11:
-    formulas = re.findall(r'`([^`]+)`', doc)
-    assert len(formulas) >= 2 and item in formulas[0], (item, 'world 11 formula and usage')
-    assert any(op in doc for op in (' = ', ' ↔ ', ' : ', '∀ ')), (item, 'world 11 formula')
 topics12 = (root/'Game/Topics/OrderRelations.lean').read_text(encoding='utf-8')
-for i, lemma in [(1, 'subsetPartial'), (2, 'dvdOrderRefl'), (3, 'dvdOrderAnti'), (4, 'dvdOrderTrans'), (5, 'dvdPartial'), (7, 'greatestUnique'), (8, 'leastUnique'), (9, 'greatestMaximal'), (10, 'leastMinimal'), (11, 'maximalGreatest'), (12, 'omitProper'), (13, 'omitMaximal'), (17, 'noUpperOmissions'), (18, 'noGreatestProper'), (19, 'supUnique'), (20, 'infUnique'), (21, 'greatestSup'), (22, 'supMemGreatest'), (23, 'leastInf'), (25, 'singletonUpperIff'), (26, 'singletonSup'), (27, 'singletonLowerIff'), (28, 'singletonInf'), (29, 'intervalWitness'), (30, 'openSup'), (31, 'reflectInterval'), (32, 'openInf'), (33, 'powersetGreatest'), (34, 'powersetLeast'), (35, 'singletonSubset'), (36, 'powersetTwoNotTotal'), (37, 'dvd12Iff'), (38, 'upper46Iff'), (39, 'sup46'), (40, 'p12NotMem')]:
+for topic, number, count in [(topics11, 11, 44), (topics12, 12, 64)]:
+    entries = re.findall(r'/-- ((?:(?!-/)[\s\S])*?) -/\n(?:Theorem|Definition)Doc (\S+) as ', topic)
+    assert len(entries) == count, (number, 'inventory size')
+    for doc, item in entries:
+        formulas = re.findall(r'`([^`]+)`', doc)
+        assert len(formulas) >= 2 and item in formulas[0], (item, 'formula and usage')
+        assert any(op in doc for op in (' = ', ' ↔ ', ' : ', '∀ ')), (item, 'formula')
+for i, lemma in [(1, 'subsetPartial'), (2, 'dvdOrderRefl'), (3, 'dvdOrderAnti'), (4, 'dvdOrderTrans'), (5, 'dvdPartial'), (7, 'greatestUnique'), (8, 'leastUnique'), (9, 'greatestMaximal'), (10, 'leastMinimal'), (11, 'maximalGreatest'), (12, 'omitProper'), (13, 'omitMaximal'), (15, 'omitTwoNotSubset'), (17, 'noUpperOmissions'), (18, 'noGreatestProper'), (19, 'supUnique'), (20, 'infUnique'), (21, 'greatestSup'), (22, 'supMemGreatest'), (23, 'leastInf'), (25, 'singletonUpperIff'), (26, 'singletonSup'), (27, 'singletonLowerIff'), (28, 'singletonInf'), (29, 'intervalWitness'), (30, 'openSup'), (31, 'reflectInterval'), (32, 'openInf'), (33, 'powersetGreatest'), (34, 'powersetLeast'), (35, 'singletonSubset'), (36, 'powersetTwoNotTotal'), (37, 'dvd12Iff'), (38, 'upper46Iff'), (39, 'sup46'), (40, 'p12NotMem')]:
     example = expected[257+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics12, lemma
 assert len(list((root/'Game/Levels/OrderRelations').glob('L*.lean'))) == 41

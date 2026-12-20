@@ -5,9 +5,9 @@ Level 30
 Title "開区間 (0,1) の上限は1"
 
 Introduction "
-端点を含まない区間でも上限や下限は存在します。候補と端点の中点を取ると、より鋭い評価を探せます。
+1 は開区間 `(0, 1)` の外にあります。上限であることを示すのに、1 自身が区間に属する必要はあるでしょうか。
 
-上限 1 は区間に属しません。上界の最小性を反例で確認します。
+任意の上界 u について `1 ≤ u` を示すとき、`by_contra` でその否定を仮定します。この背理法で排中律を使い、第29問の点と上界の条件を突き合わせます。
 "
 
 /-- 開区間 (0,1) の上限は1。 -/
@@ -27,13 +27,13 @@ Statement : TextII.SupIn (fun a b : ℝ => a ≤ b) (Set.Ioo 0 1) 1 := by
   Hint "1 ≤ {u} でないと仮定します。"
   Hint (hidden := true) "入力例　`by_contra h`"
   by_contra h
-  Hint (strict := true) "{u} は 1 より小さくなります。途中で使う `{u} < 1` を先に示しましょう。"
+  Hint (strict := true) "第29問を使うため、上界 {u} について仮定した不等式の否定を、向きが逆の狭義不等式に直しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hu1 : {u} < 1 := lt_of_not_ge {h}`"
   have hu1 : u < 1 := lt_of_not_ge h
   Hint (strict := true) "区間内に {u} より大きな点を構成します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.intervalWitness {u} {hu1} with ⟨x, hx, hux⟩`"
   rcases TextII.intervalWitness u hu1 with ⟨x, hx, hux⟩
-  Hint (strict := true) "{u} が上界なら {x} は {u} 以下です。途中で使う `{x} ≤ {u}` を先に示しましょう。"
+  Hint (strict := true) "得られた {x} に上界の条件を適用します。{u} を超えるという性質と両立しますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hle : {x} ≤ {u} := {hu} {x} {hx}`"
   have hle : x ≤ u := hu x hx
   Hint "二つの不等式は矛盾します。"
@@ -44,5 +44,5 @@ NewTheorem lt_of_not_ge TextII.intervalWitness
 
 Conclusion "
 ### 紙の証明
-1 は区間内の任意の数以上です。もし 1 より小さい上界 u があれば、区間内の点から u が正であることが分かり、u と 1 の中点は区間内で u より大きくなります。よって上限は 1 です。
+区間の各点は 1 未満なので、1 は上界です。上界 u が 1 未満なら、第29問より u を超える区間内の点が存在し、上界の条件に反します。したがって `1 ≤ u` です。この不等式を示す背理法で排中律を使いました。
 "

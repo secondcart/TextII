@@ -5,9 +5,7 @@ Level 20
 Title "下限の一意性"
 
 Introduction "
-上限は上界全体の最小元、下限は下界全体の最大元です。もとの集合への所属が必要なのはどの概念でしょうか。
-
-下限は下界全体の最大元です。上限の双対を証明します。
+下界とは B のすべての元以下の元で、下限は下界のうち最大のものです。第19問と比較の向きが逆になります。どちらの下限の最大性を使えば `R s t` が得られますか。
 "
 
 /-- 下限の一意性。 -/
@@ -15,7 +13,7 @@ Statement {α : Type*} {R : α → α → Prop} {B : Set α} {s t : α} (hR : Te
   Hint (strict := true) "{s} は下界なので最大下界 {t} 以下です。"
   Hint (hidden := true) (strict := true) "入力例　`have hst : {R} {s} {t} := {ht}.2 {s} {hs}.1`"
   have hst : R s t := ht.2 s hs.1
-  Hint (strict := true) "逆方向も下限の最大性を使います。途中で使う `{R} {t} {s}` を先に示しましょう。"
+  Hint (strict := true) "{t} も下界です。{s} が下界の中で最大であることから、逆向きの関係を取り出しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hts : {R} {t} {s} := {hs}.2 {t} {ht}.1`"
   have hts : R t s := hs.2 t ht.1
   Hint "目標は `{s} = {t}` です。反対称性から等号を得ます。"

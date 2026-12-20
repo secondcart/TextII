@@ -115,7 +115,6 @@ theorem leastMinimal {α : Type*} {R : α → α → Prop} {B : Set α} {m : α}
   exact hne (hR.2.1 b m hbm hmb)
 
 theorem maximalGreatest {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII.IsPartialRel R) (ht : TextII.IsTotalRel R) (hm : TextII.MaximalIn R B m) : TextII.GreatestIn R B m := by
-  classical
   refine ⟨hm.1, ?_⟩
   intro b hb
   rcases ht b m with hbm | hmb
@@ -135,7 +134,6 @@ theorem omitProper {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : X \ {a} �
   exact ha.2 (Set.mem_singleton_iff.mpr rfl)
 
 theorem omitMaximal {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.MaximalIn (fun S T : Set α => S ⊆ T) (TextII.properSets X) (X \ {a}) := by
-  classical
   refine ⟨TextII.omitProper X a ha, ?_⟩
   intro h
   rcases h with ⟨T, hT, hsub, hne⟩
@@ -153,21 +151,32 @@ theorem omitMaximal {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.M
   rw [hyEq]
   exact hx
   apply hsub
-  exact ⟨hy, fun h => hyEq (Set.mem_singleton_iff.mp h)⟩
+  refine ⟨hy, ?_⟩
+  intro h
+  exact hyEq (Set.mem_singleton_iff.mp h)
 
 theorem noUpperOmissions {α : Type*} (X : Set α) (a b : α) (hne : a ≠ b) : ¬ ∃ T ∈ TextII.properSets X, X \ {a} ⊆ T ∧ X \ {b} ⊆ T := by
-  classical
   intro h
   rcases h with ⟨T, hT, haT, hbT⟩
   apply hT.2
   apply Set.Subset.antisymm hT.1
   intro x hx
   by_cases hxa : x = a
-  rw [hxa]
   apply hbT
-  exact ⟨hxa ▸ hx, fun h => hne (Set.mem_singleton_iff.mp h)⟩
+  subst x
+  refine ⟨hx, ?_⟩
+  intro h
+  exact hne (Set.mem_singleton_iff.mp h)
   apply haT
-  exact ⟨hx, fun h => hxa (Set.mem_singleton_iff.mp h)⟩
+  refine ⟨hx, ?_⟩
+  intro h
+  exact hxa (Set.mem_singleton_iff.mp h)
+
+theorem omitTwoNotSubset : ¬ (TextII.X3 \ {2} ⊆ TextII.X3 \ {3}) := by
+  intro h
+  have hx : (3 : ℕ) ∈ TextII.X3 \ {2} := by norm_num [TextII.X3]
+  have hy := h hx
+  exact hy.2 (Set.mem_singleton_iff.mpr rfl)
 
 theorem noGreatestProper {α : Type*} (X : Set α) (a b : α) (ha : a ∈ X) (hb : b ∈ X) (hne : a ≠ b) : ¬ ∃ m, TextII.GreatestIn (fun S T : Set α => S ⊆ T) (TextII.properSets X) m := by
   intro h
@@ -371,129 +380,194 @@ theorem p12NotMem : TextII.p12 ∉ TextII.B46 := by
 
 end TextII
 
-/-- 反射性・反対称性・推移性を備える関係。 -/
+/-- `TextII.IsPartialRel R = (TextII.RelRefl R ∧ TextII.RelAntisymm R ∧ TextII.RelTrans R)`。半順序の三条件です。`h : TextII.IsPartialRel R` なら、`h.1` が反射性、`h.2.1` が反対称性、`h.2.2` が推移性です。 -/
 DefinitionDoc TextII.IsPartialRel as "TextII.IsPartialRel"
-/-- 正の自然数の整除関係。 -/
+
+/-- `TextII.dvdOrder a b = (a.val ∣ b.val)`。正の自然数を「割り切る」向きに並べます。`a.val` は画面では `↑a` です。`rcases h with ⟨k, hk⟩` で `hk : b.val = a.val * k` が得られます。 -/
 DefinitionDoc TextII.dvdOrder as "TextII.dvdOrder"
-/-- 任意の二元が比較可能であること。半順序性は別に必要。 -/
+
+/-- `TextII.IsTotalRel R = (∀ a b, R a b ∨ R b a)`。任意の二元を比較できます。`rcases ht a b with hab | hba` で比較の向きを分けます。全順序には半順序の条件も必要です。 -/
 DefinitionDoc TextII.IsTotalRel as "TextII.IsTotalRel"
-/-- 集合に属し、そのすべての元以上にある。 -/
+
+/-- `TextII.GreatestIn R B m = (m ∈ B ∧ ∀ b ∈ B, R b m)`。最大元は B のすべての元以上です。`hm.1` は所属、`hm.2 b hb` は `R b m` です。`TextII.MaximalIn` では比較できない元があっても構いません。 -/
 DefinitionDoc TextII.GreatestIn as "TextII.GreatestIn"
-/-- 集合に属し、そのすべての元以下にある。 -/
+
+/-- `TextII.LeastIn R B m = (m ∈ B ∧ ∀ b ∈ B, R m b)`。最小元は B に属し、B のすべての元以下です。`hm.2 b hb` で `R m b` が得られます。 -/
 DefinitionDoc TextII.LeastIn as "TextII.LeastIn"
-/-- 集合に属し、真に大きい元が存在しない。 -/
+
+/-- `TextII.MaximalIn R B m = (m ∈ B ∧ ¬ (∃ b ∈ B, R m b ∧ m ≠ b))`。極大元より真に上にある元は B にありません。`hm.2 ⟨b, hb, hmb, hne⟩` は矛盾です。最大元の条件 `∀ b ∈ B, R b m` よりも弱く、ほかの極大元があっても構いません。 -/
 DefinitionDoc TextII.MaximalIn as "TextII.MaximalIn"
-/-- 集合に属し、真に小さい元が存在しない。 -/
+
+/-- `TextII.MinimalIn R B m = (m ∈ B ∧ ¬ (∃ b ∈ B, R b m ∧ b ≠ m))`。極小元より真に下にある元は B にありません。`hm.2 ⟨b, hb, hbm, hne⟩` で矛盾を示せます。不等号の向きに合わせて `hne : b ≠ m` を渡します。 -/
 DefinitionDoc TextII.MinimalIn as "TextII.MinimalIn"
-/-- X の真部分集合全体。 -/
+
+/-- `TextII.properSets X = {S | S ⊆ X ∧ S ≠ X}`。真部分集合全体です。`h : S ∈ TextII.properSets X` のとき `h.1` は包含、`h.2` は X と異なることの証明です。 -/
 DefinitionDoc TextII.properSets as "TextII.properSets"
-/-- 1,2,3 からなる集合。 -/
+
+/-- `TextII.X3 = ({1, 2, 3} : Set ℕ)`。`TextII.X3 \ {3}` は 3 を除いた集合です。`norm_num [TextII.X3]` で具体的な数の所属を確かめられます。 -/
 DefinitionDoc TextII.X3 as "TextII.X3"
-/-- B のすべての元以上にある。B に属する必要はない。 -/
+
+/-- `TextII.Upper R B u = (∀ b ∈ B, R b u)`。上界は B のどの元以上でもある元です。`hu b hb` で `R b u` が得られます。`u ∈ B` は要求しません。 -/
 DefinitionDoc TextII.Upper as "TextII.Upper"
-/-- B のすべての元以下にある。B に属する必要はない。 -/
+
+/-- `TextII.Lower R B l = (∀ b ∈ B, R l b)`。下界は B のすべての元以下です。`hl b hb` で `R l b` が得られます。`l ∈ B` は要求しません。 -/
 DefinitionDoc TextII.Lower as "TextII.Lower"
-/-- 上界であり、すべての上界以下。 -/
+
+/-- `TextII.SupIn R B s = (TextII.Upper R B s ∧ ∀ u, TextII.Upper R B u → R s u)`。上限は上界のうち最小のものです。`hs.1 b hb` で `R b s`、`hs.2 u hu` で `R s u` を得ます。上限が B に属すれば最大元です。 -/
 DefinitionDoc TextII.SupIn as "TextII.SupIn"
-/-- 下界であり、すべての下界以上。 -/
+
+/-- `TextII.InfIn R B t = (TextII.Lower R B t ∧ ∀ l, TextII.Lower R B l → R l t)`。下限は下界のうち最大のものです。`ht.1 b hb` で `R t b`、`ht.2 l hl` で `R l t` を得ます。 -/
 DefinitionDoc TextII.InfIn as "TextII.InfIn"
-/-- 1 の一点集合と 2 の一点集合を元とする集合。 -/
+
+/-- `TextII.singletons12 = ({{1}, {2}} : Set (Set ℕ))`。元は二つの一点集合です。`Or.inl rfl` で `{1} ∈ TextII.singletons12`、`Or.inr rfl` で `{2} ∈ TextII.singletons12` を示せます。 -/
 DefinitionDoc TextII.singletons12 as "TextII.singletons12"
-/-- 1,2 からなる集合。 -/
+
+/-- `TextII.X2 = ({1, 2} : Set ℕ)`。`TextII.X2` の元は数です。`Set.powerset TextII.X2` の元はこの二つの数から作った部分集合です。 -/
 DefinitionDoc TextII.X2 as "TextII.X2"
-/-- 正の自然数 4。 -/
+
+/-- `TextII.p4 = (⟨4, by decide⟩ : TextII.PosNat)`。自然数 4 に正である証明を添えた元です。`TextII.p4.val = 4` は `rfl` で示せます。 -/
 DefinitionDoc TextII.p4 as "TextII.p4"
-/-- 正の自然数 6。 -/
+
+/-- `TextII.p6 = (⟨6, by decide⟩ : TextII.PosNat)`。`TextII.dvdOrder TextII.p6 u` は `6 ∣ u.val` と読めます。 -/
 DefinitionDoc TextII.p6 as "TextII.p6"
-/-- 正の自然数 12。 -/
+
+/-- `TextII.p12 = (⟨12, by decide⟩ : TextII.PosNat)`。`TextII.p12.val = 12` です。整除順序で `TextII.B46` の上限を表すときに使います。 -/
 DefinitionDoc TextII.p12 as "TextII.p12"
-/-- 正の自然数 4 と 6 からなる集合。 -/
+
+/-- `TextII.B46 = {TextII.p4, TextII.p6}`。`h : b ∈ TextII.B46` を `rcases h with h4 | h6` で分けると、b が 4 の場合と 6 の場合が得られます。 -/
 DefinitionDoc TextII.B46 as "TextII.B46"
-/-- 包含関係は半順序。 -/
+
+/-- `TextII.subsetPartial : TextII.IsPartialRel (fun S T : Set α => S ⊆ T)`。包含は半順序です。`TextII.subsetPartial.2.1 S T hST hTS` は相互包含から等号を導きます。 -/
 TheoremDoc TextII.subsetPartial as "TextII.subsetPartial"
-/-- 正の自然数の整除：反射性。 -/
+
+/-- `TextII.dvdOrderRefl : TextII.RelRefl TextII.dvdOrder`。`TextII.dvdOrderRefl a` は `a.val ∣ a.val` の証明です。 -/
 TheoremDoc TextII.dvdOrderRefl as "TextII.dvdOrderRefl"
-/-- 正の自然数の整除：反対称性。 -/
+
+/-- `TextII.dvdOrderAnti : TextII.RelAntisymm TextII.dvdOrder`。正の自然数が互いに割り切れるとき、`TextII.dvdOrderAnti a b hab hba` で `a = b` を得ます。 -/
 TheoremDoc TextII.dvdOrderAnti as "TextII.dvdOrderAnti"
-/-- 正の自然数の整除：推移性。 -/
+
+/-- `TextII.dvdOrderTrans : TextII.RelTrans TextII.dvdOrder`。`TextII.dvdOrderTrans a b c hab hbc` は `a.val ∣ b.val` と `b.val ∣ c.val` をつなぎます。 -/
 TheoremDoc TextII.dvdOrderTrans as "TextII.dvdOrderTrans"
-/-- 正の自然数の整除は半順序。 -/
+
+/-- `TextII.dvdPartial : TextII.IsPartialRel TextII.dvdOrder`。正の自然数の整除は半順序です。`TextII.supUnique TextII.dvdPartial hs ht` で二つの上限を比較できます。 -/
 TheoremDoc TextII.dvdPartial as "TextII.dvdPartial"
-/-- 最大元の一意性。 -/
+
+/-- `TextII.greatestUnique hR hm hn : m = n`。半順序 `hR : TextII.IsPartialRel R` のもとで、`hm : TextII.GreatestIn R B m` と `hn : TextII.GreatestIn R B n` を渡します。 -/
 TheoremDoc TextII.greatestUnique as "TextII.greatestUnique"
-/-- 最小元の一意性。 -/
+
+/-- `TextII.leastUnique hR hm hn : m = n`。同じ半順序と集合について `hm : TextII.LeastIn R B m` と `hn : TextII.LeastIn R B n` があれば最小元は一致します。 -/
 TheoremDoc TextII.leastUnique as "TextII.leastUnique"
-/-- 最大元なら極大元。 -/
+
+/-- `TextII.greatestMaximal hR hm : TextII.MaximalIn R B m`。半順序 `hR` と最大元の証明 `hm : TextII.GreatestIn R B m` を渡すと極大性が得られます。 -/
 TheoremDoc TextII.greatestMaximal as "TextII.greatestMaximal"
-/-- 最小元なら極小元。 -/
+
+/-- `TextII.leastMinimal hR hm : TextII.MinimalIn R B m`。`hR : TextII.IsPartialRel R` と `hm : TextII.LeastIn R B m` から極小性が従います。 -/
 TheoremDoc TextII.leastMinimal as "TextII.leastMinimal"
-/-- 全順序では極大元が最大元になる。 -/
+
+/-- `TextII.maximalGreatest hR ht hm : TextII.GreatestIn R B m`。半順序と極大性に加えて `ht : TextII.IsTotalRel R` が必要です。証明では等しいかどうかの判定に `by_cases` を使います。 -/
 TheoremDoc TextII.maximalGreatest as "TextII.maximalGreatest"
-/-- 一点を除いた集合は真部分集合。 -/
+
+/-- `TextII.omitProper X a ha : X \ {a} ∈ TextII.properSets X`。`ha : a ∈ X` を渡します。`(TextII.omitProper X a ha).2` は、一点を除くと X と一致しないことを表します。 -/
 TheoremDoc TextII.omitProper as "TextII.omitProper"
-/-- 一点を除いた真部分集合は極大。 -/
+
+/-- `TextII.omitMaximal X a ha : TextII.MaximalIn (fun S T => S ⊆ T) (TextII.properSets X) (X \ {a})`。`apply TextII.omitMaximal` で残る条件は `a ∈ X` です。証明では除いた点かどうかを `by_cases` で分けます。 -/
 TheoremDoc TextII.omitMaximal as "TextII.omitMaximal"
-/-- 台集合を制限すると上界が存在しない。 -/
+
+/-- `TextII.omitTwoNotSubset : ¬ (TextII.X3 \ {2} ⊆ TextII.X3 \ {3})`。`apply TextII.omitTwoNotSubset` で矛盾を示すための目標が包含に変わります。第16問では最大元の仮定からその包含を導きます。 -/
+TheoremDoc TextII.omitTwoNotSubset as "TextII.omitTwoNotSubset"
+
+/-- `TextII.noUpperOmissions X a b hne : ¬ ∃ T ∈ TextII.properSets X, X \ {a} ⊆ T ∧ X \ {b} ⊆ T`。`hne : a ≠ b` のとき、両方を含む真部分集合はありません。候補 T を含む存在証明を渡すと矛盾します。 -/
 TheoremDoc TextII.noUpperOmissions as "TextII.noUpperOmissions"
-/-- 真部分集合全体に最大元はない。 -/
+
+/-- `TextII.noGreatestProper X a b ha hb hne : ¬ ∃ m, TextII.GreatestIn (fun S T => S ⊆ T) (TextII.properSets X) m`。`ha : a ∈ X`、`hb : b ∈ X`、`hne : a ≠ b` を渡して、真部分集合全体に最大元があるという仮定を退けます。 -/
 TheoremDoc TextII.noGreatestProper as "TextII.noGreatestProper"
-/-- 上限の一意性。 -/
+
+/-- `TextII.supUnique hR hs ht : s = t`。`hR : TextII.IsPartialRel R`、`hs : TextII.SupIn R B s`、`ht : TextII.SupIn R B t` を渡します。上限が B に属する必要はありません。 -/
 TheoremDoc TextII.supUnique as "TextII.supUnique"
-/-- 下限の一意性。 -/
+
+/-- `TextII.infUnique hR hs ht : s = t`。`hs : TextII.InfIn R B s` と `ht : TextII.InfIn R B t` に半順序の反対称性を使います。`hR` は半順序の証明です。 -/
 TheoremDoc TextII.infUnique as "TextII.infUnique"
-/-- 最大元なら上限。 -/
+
+/-- `TextII.greatestSup hm : TextII.SupIn R B m`。`hm : TextII.GreatestIn R B m` を渡します。`hm.1` があるため、どの上界も m 以上です。 -/
 TheoremDoc TextII.greatestSup as "TextII.greatestSup"
-/-- 集合に属する上限なら最大元。 -/
+
+/-- `TextII.supMemGreatest hs hmem : TextII.GreatestIn R B s`。上限の証明 `hs : TextII.SupIn R B s` に `hmem : s ∈ B` を添えると最大元になります。 -/
 TheoremDoc TextII.supMemGreatest as "TextII.supMemGreatest"
-/-- 最小元なら下限。 -/
+
+/-- `TextII.leastInf hm : TextII.InfIn R B m`。`hm : TextII.LeastIn R B m` を渡します。最小元自身が集合に属するので、すべての下界がこの元以下です。 -/
 TheoremDoc TextII.leastInf as "TextII.leastInf"
-/-- 一点集合二つの上界の条件。 -/
+
+/-- `TextII.singletonUpperIff U : TextII.Upper (fun S T => S ⊆ T) TextII.singletons12 U ↔ (1 ∈ U ∧ 2 ∈ U)`。`(TextII.singletonUpperIff U).mp hU` は上界から二つの所属を取り出します。`.mpr` は逆向きです。U は任意の自然数の集合です。 -/
 TheoremDoc TextII.singletonUpperIff as "TextII.singletonUpperIff"
-/-- 一点集合二つの上限。 -/
+
+/-- `TextII.singletonSup : TextII.SupIn (fun S T => S ⊆ T) TextII.singletons12 {1, 2}`。`TextII.singletonSup.1` が上界の証明で、`TextII.singletonSup.2 U hU` は任意の上界 U が 1 と 2 を含むことを包含で表します。 -/
 TheoremDoc TextII.singletonSup as "TextII.singletonSup"
-/-- 確認問題：下界は空集合だけ。 -/
+
+/-- `TextII.singletonLowerIff L : TextII.Lower (fun S T => S ⊆ T) TextII.singletons12 L ↔ L = ∅`。`(TextII.singletonLowerIff L).mp hL` で下界 L は空集合だと分かります。逆向きは `.mpr` です。 -/
 TheoremDoc TextII.singletonLowerIff as "TextII.singletonLowerIff"
-/-- 確認問題：下限は空集合。 -/
+
+/-- `TextII.singletonInf : TextII.InfIn (fun S T => S ⊆ T) TextII.singletons12 ∅`。下限は空集合です。`TextII.singletonInf.2 L hL` から `L ⊆ ∅` が得られます。 -/
 TheoremDoc TextII.singletonInf as "TextII.singletonInf"
-/-- 開区間：上界候補より大きい点を作る。 -/
+
+/-- `TextII.intervalWitness u hu : ∃ x ∈ Set.Ioo (0 : ℝ) 1, u < x`。`hu : u < 1` を渡し、`rcases TextII.intervalWitness u hu with ⟨x, hx, hux⟩` で区間内の点と二つの条件を得ます。u は負でも構いません。 -/
 TheoremDoc TextII.intervalWitness as "TextII.intervalWitness"
-/-- 開区間 (0,1) の上限は1。 -/
+
+/-- `TextII.openSup : TextII.SupIn (fun a b : ℝ => a ≤ b) (Set.Ioo 0 1) 1`。`TextII.openSup.1 x hx` は `x ≤ 1`、`TextII.openSup.2 u hu` は `1 ≤ u` を示します。後者には上界の証明を渡します。 -/
 TheoremDoc TextII.openSup as "TextII.openSup"
-/-- 開区間 (0,1) の下限は0。 -/
+
+/-- `TextII.openInf : TextII.InfIn (fun a b : ℝ => a ≤ b) (Set.Ioo 0 1) 0`。`TextII.openInf.1 x hx` は `0 ≤ x`、`TextII.openInf.2 l hl` は `l ≤ 0` を示します。下界と区間の点を区別しましょう。 -/
 TheoremDoc TextII.openInf as "TextII.openInf"
-/-- 開区間の反転。 -/
+
+/-- `TextII.reflectInterval x hx : 1 - x ∈ Set.Ioo (0 : ℝ) 1`。`hx : x ∈ Set.Ioo (0 : ℝ) 1` を渡します。`x > 1 - l` ならこの点は l より小さくなります。 -/
 TheoremDoc TextII.reflectInterval as "TextII.reflectInterval"
-/-- 冪集合の最大元。 -/
+
+/-- `TextII.powersetGreatest X : TextII.GreatestIn (fun S T => S ⊆ T) (Set.powerset X) X`。`(TextII.powersetGreatest X).2 S hS` で冪集合の元 S が X に含まれることを取り出せます。 -/
 TheoremDoc TextII.powersetGreatest as "TextII.powersetGreatest"
-/-- 冪集合の最小元。 -/
+
+/-- `TextII.powersetLeast X : TextII.LeastIn (fun S T => S ⊆ T) (Set.powerset X) ∅`。`(TextII.powersetLeast X).1` は空集合が X の部分集合であることを示します。 -/
 TheoremDoc TextII.powersetLeast as "TextII.powersetLeast"
-/-- 冪集合は全順序でない。 -/
+
+/-- `TextII.powersetTwoNotTotal : ¬ (∀ S ∈ Set.powerset TextII.X2, ∀ T ∈ Set.powerset TextII.X2, S ⊆ T ∨ T ⊆ S)`。`TextII.powersetTwoNotTotal h` は、冪集合内の任意の二集合を比較できるという仮定 h から矛盾を導きます。 -/
 TheoremDoc TextII.powersetTwoNotTotal as "TextII.powersetTwoNotTotal"
-/-- 一点集合の包含の補助定理。 -/
+
+/-- `TextII.singletonSubset X a ha : ({a} : Set α) ∈ Set.powerset X`。`ha : a ∈ X` を渡します。`TextII.singletonSubset X a ha` は一点集合が X に含まれることの証明としても使えます。 -/
 TheoremDoc TextII.singletonSubset as "TextII.singletonSubset"
-/-- 最小公倍数12の整除条件。 -/
+
+/-- `TextII.dvd12Iff u : 12 ∣ u ↔ (4 ∣ u ∧ 6 ∣ u)`。`(TextII.dvd12Iff u).mp h` で二つの整除を得ます。`.mpr` で 12 の倍数であることを示せます。 -/
 TheoremDoc TextII.dvd12Iff as "TextII.dvd12Iff"
-/-- 上界は12の正の倍数。 -/
+
+/-- `TextII.upper46Iff u : TextII.Upper TextII.dvdOrder TextII.B46 u ↔ 12 ∣ u.val`。`(TextII.upper46Iff u).mp hu` は上界から 12 の倍数であることを導きます。画面の `12 ∣ ↑u` は右辺です。 -/
 TheoremDoc TextII.upper46Iff as "TextII.upper46Iff"
-/-- 整除順序での上限は12。 -/
+
+/-- `TextII.sup46 : TextII.SupIn TextII.dvdOrder TextII.B46 TextII.p12`。`TextII.sup46.1` は 12 が上界であること、`TextII.sup46.2 u hu` は上界 u を 12 が割り切ることを示します。 -/
 TheoremDoc TextII.sup46 as "TextII.sup46"
-/-- 12は集合に属さない。 -/
+
+/-- `TextII.p12NotMem : TextII.p12 ∉ TextII.B46`。`TextII.p12NotMem h` は `h : TextII.p12 ∈ TextII.B46` から矛盾を導きます。上限が最大元にならない理由です。 -/
 TheoremDoc TextII.p12NotMem as "TextII.p12NotMem"
-/-- 正の自然数 b を a が割り切るなら a ≤ b。 -/
+
+/-- `Nat.le_of_dvd : 0 < n → m ∣ n → m ≤ n`。`Nat.le_of_dvd hn hmn` では、割られる数 n の正値性を先に渡します。 -/
 TheoremDoc Nat.le_of_dvd as "Nat.le_of_dvd"
-/-- 全順序で二元は比較可能。 -/
+
+/-- `le_total a b : a ≤ b ∨ b ≤ a`。全順序で `rcases le_total a b with hab | hba` と使います。等しいときには両方が成り立ちます。 -/
 TheoremDoc le_total as "le_total"
-/-- 右側の元は最大値以下。 -/
+
+/-- `le_max_right a b : b ≤ max a b`。`le_max_right u 0` は `0 ≤ max u 0` を示します。 -/
 TheoremDoc le_max_right as "le_max_right"
-/-- 左側の元は最大値以下。 -/
+
+/-- `le_max_left a b : a ≤ max a b`。`le_max_left u 0` は `u ≤ max u 0` を示します。 -/
 TheoremDoc le_max_left as "le_max_left"
-/-- 最大値が上界より真に小さい条件。 -/
+
+/-- `max_lt_iff : max a b < c ↔ a < c ∧ b < c`。`max_lt_iff.mpr ⟨ha, hb⟩` で二つの上からの評価を一つにまとめます。 -/
 TheoremDoc max_lt_iff as "max_lt_iff"
-/-- 0 は 1 より小さい。 -/
+
+/-- `zero_lt_one : 0 < 1`。`have hz : (0 : ℝ) < 1 := zero_lt_one` のように型を指定すると、実数の不等式として使えます。 -/
 TheoremDoc zero_lt_one as "zero_lt_one"
-/-- 逆向きの非狭義不等式から狭義不等式を導く。 -/
+
+/-- `lt_of_not_ge : ¬ a ≥ b → a < b`。全順序で `h : ¬ 1 ≤ u` なら、`lt_of_not_ge h` は `u < 1` を与えます。 -/
 TheoremDoc lt_of_not_ge as "lt_of_not_ge"
-/-- 正の値を引けば真に小さくなる。 -/
+
+/-- `sub_lt_self a hb : a - b < a`。実数で `hb : 0 < b` のときに使います。`sub_lt_self 1 hb` は `1 - b < 1` です。 -/
 TheoremDoc sub_lt_self as "sub_lt_self"
-/-- 最小公倍数の整除条件。 -/
+
+/-- `Nat.lcm_dvd_iff : Nat.lcm a b ∣ u ↔ a ∣ u ∧ b ∣ u`。`Nat.lcm_dvd_iff.mpr ⟨ha, hb⟩` で二つの整除を最小公倍数の整除にまとめます。 -/
 TheoremDoc Nat.lcm_dvd_iff as "Nat.lcm_dvd_iff"

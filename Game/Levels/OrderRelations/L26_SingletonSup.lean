@@ -2,15 +2,13 @@ import Game.Topics.OrderRelations
 
 World "OrderRelations"
 Level 26
-Title "一点集合二つの上限"
+Title "二つの一点集合の上限"
 
 Introduction "
-上限は上界全体の最小元、下限は下界全体の最大元です。もとの集合への所属が必要なのはどの概念でしょうか。
-
-上界のうち最小の集合は 1 と 2 だけを含む集合です。
+第25問で分かった上界の条件を使います。上界のどれにも必ず含まれる数だけを集めたとき、その集合自身も上界になるでしょうか。
 "
 
-/-- 一点集合二つの上限。 -/
+/-- 二つの一点集合の上限。 -/
 Statement : TextII.SupIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 ({1, 2} : Set ℕ) := by
   Hint "上界性と最小性に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
@@ -30,7 +28,7 @@ Statement : TextII.SupIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 ({1,
   Hint "任意の上界 U と二元集合の元 x を取ります。"
   Hint (hidden := true) "入力例　`intro U hU x hx`"
   intro U hU x hx
-  Hint (strict := true) "{U} は 1 と 2 を含みます。途中で使う `1 ∈ {U} ∧ 2 ∈ {U}` を先に示しましょう。"
+  Hint (strict := true) "任意の上界 {U} と比べます。第25問の同値を順方向に使い、{U} に入る二つの数を確認しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h := (TextII.singletonUpperIff {U}).mp {hU}`"
   have h := (TextII.singletonUpperIff U).mp hU
   Hint "{x} が 1 か 2 かに分けます。"

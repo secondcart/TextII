@@ -2,15 +2,13 @@ import Game.Topics.OrderRelations
 
 World "OrderRelations"
 Level 27
-Title "確認問題：下界は空集合だけ"
+Title "二つの一点集合の下界"
 
 Introduction "
-上限は上界全体の最小元、下限は下界全体の最大元です。もとの集合への所属が必要なのはどの概念でしょうか。
-
-本文177ページの確認問題です。二つの一点集合の共通部分は空集合です。
+第25問と同じ `Set ℕ` 全体から、今度は下界 L を探します。`Or.inl rfl` と `Or.inr rfl` で二つの一点集合の所属を示し、どちらにも含まれる L に元があり得るかを考えましょう。
 "
 
-/-- 確認問題：下界は空集合だけ。 -/
+/-- 二つの一点集合の下界。 -/
 Statement (L : Set ℕ) : TextII.Lower (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 L ↔ L = ∅ := by
   Hint "同値を二方向に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
@@ -18,10 +16,10 @@ Statement (L : Set ℕ) : TextII.Lower (fun S T : Set ℕ => S ⊆ T) TextII.sin
   Hint "{L} が下界だと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "{L} は第一の一点集合に含まれます。途中で使う `{L} ⊆ \{1}` を先に示しましょう。"
+  Hint (strict := true) "下界は一つ目の一点集合に含まれます。上界のときと包含の向きがどう違いますか。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 : {L} ⊆ (\{1} : Set ℕ) := {h} \{1} (Or.inl rfl)`"
   have h1 : L ⊆ ({1} : Set ℕ) := h {1} (Or.inl rfl)
-  Hint (strict := true) "第二の一点集合にも含まれます。途中で使う `{L} ⊆ \{2}` を先に示しましょう。"
+  Hint (strict := true) "二つ目の一点集合にも同じ下界の条件を適用し、{L} が満たすもう一方の包含を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : {L} ⊆ (\{2} : Set ℕ) := {h} \{2} (Or.inr rfl)`"
   have h2 : L ⊆ ({2} : Set ℕ) := h {2} (Or.inr rfl)
   Hint "双方向の包含から等号を示します。"
@@ -51,7 +49,7 @@ Statement (L : Set ℕ) : TextII.Lower (fun S T : Set ℕ => S ⊆ T) TextII.sin
   Hint "{L} を空集合に置き換えます。"
   Hint (hidden := true) "入力例　`subst {L}`"
   subst L
-  Hint "任意のブロック S を取ります。"
+  Hint "この集合族の任意の元 S を取ります。"
   Hint (hidden := true) "入力例　`intro S hS`"
   intro S hS
   Hint "空集合は任意の集合に含まれます。"

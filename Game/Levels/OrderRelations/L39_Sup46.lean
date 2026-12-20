@@ -2,15 +2,13 @@ import Game.Topics.OrderRelations
 
 World "OrderRelations"
 Level 39
-Title "整除順序での上限は12"
+Title "整除順序での上限は 12"
 
 Introduction "
-順序を「割り切る」と定めると上界は公倍数です。最小上界を調べるには、すべての公倍数を割り切るかを確認します。
-
-通常の大小ではなく整除関係における上限です。
+第38問の同値を両方向に使います。12 自身が上界であることと、12 が任意の上界以下であることには、それぞれどちらの向きが必要でしょうか。
 "
 
-/-- 整除順序での上限は12。 -/
+/-- 整除順序での上限は 12。 -/
 Statement : TextII.SupIn TextII.dvdOrder TextII.B46 TextII.p12 := by
   Hint "上界性と最小性に分けます。"
   Hint (hidden := true) "入力例　`constructor`"

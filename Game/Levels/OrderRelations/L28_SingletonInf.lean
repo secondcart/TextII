@@ -2,15 +2,13 @@ import Game.Topics.OrderRelations
 
 World "OrderRelations"
 Level 28
-Title "確認問題：下限は空集合"
+Title "二つの一点集合の下限"
 
 Introduction "
-上限は上界全体の最小元、下限は下界全体の最大元です。もとの集合への所属が必要なのはどの概念でしょうか。
-
-下界は空集合しか存在しないので、その下限も空集合です。
+第27問では下界の候補が一つに絞れました。それが下界であることと、どの下界もそれに含まれることを分けて確かめましょう。
 "
 
-/-- 確認問題：下限は空集合。 -/
+/-- 二つの一点集合の下限。 -/
 Statement : TextII.InfIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 (∅ : Set ℕ) := by
   Hint "下界性と最大性に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
@@ -21,7 +19,7 @@ Statement : TextII.InfIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 (∅
   Hint "任意の下界 L を取ります。"
   Hint (hidden := true) "入力例　`intro L hL`"
   intro L hL
-  Hint (strict := true) "下界は空集合に等しいです。途中で使う `{L} = ∅` を先に示しましょう。"
+  Hint (strict := true) "第27問の同値を使うと、任意の下界 {L} はどの集合に置き換えられますか。"
   Hint (hidden := true) (strict := true) "入力例　`have he : {L} = ∅ := (TextII.singletonLowerIff {L}).mp {hL}`"
   have he : L = ∅ := (TextII.singletonLowerIff L).mp hL
   Hint "{L} を空集合に置き換えます。"
@@ -36,4 +34,8 @@ NewTheorem TextII.singletonLowerIff
 Conclusion "
 ### 証明を振り返る
 二つの一点集合に共通する元はありません。下界が空集合ただ一つなら、それが下界の中で最大、すなわち下限です。
+
+### 紙で考える課題
+
+`Set ℕ` 全体を包含で順序付け、`TextII.singletons12 = {{1}, {2}}` の上界・上限・下界・下限を表にまとめてください。上界と下界は、候補をすべて表す条件で書きましょう。
 "

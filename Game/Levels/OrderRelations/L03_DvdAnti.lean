@@ -5,9 +5,7 @@ Level 3
 Title "正の自然数の整除：反対称性"
 
 Introduction "
-半順序の三条件は反射性、反対称性、推移性です。整除では符号が違う反例を避けるために正の自然数を使います。
-
-整数上の整除は反対称的ではありませんでしたが、正の自然数では反対称性が成立します。
+第10回第21問では、符号が違う整数が互いに割り切れることがありました。正の自然数に限ると、割る数と割られる数の大小について何が言えますか。`b.property` は `0 < b.val` の証明です。
 "
 
 /-- 正の自然数の整除：反対称性。 -/
@@ -18,7 +16,7 @@ Statement : TextII.RelAntisymm TextII.dvdOrder := by
   Hint (strict := true) "正の {b} を {a} が割るので {a} の値は {b} 以下です。"
   Hint (hidden := true) (strict := true) "入力例　`have h1 : {a}.val ≤ {b}.val := Nat.le_of_dvd {b}.property {hab}`"
   have h1 : a.val ≤ b.val := Nat.le_of_dvd b.property hab
-  Hint (strict := true) "逆方向にも同じ定理を適用します。途中で使う `↑{b} ≤ ↑{a}` を先に示しましょう。"
+  Hint (strict := true) "今度は {a} が正であることと、{b} が {a} を割り切ることを使います。反対称性に必要なもう一方の不等式は何ですか。"
   Hint (hidden := true) (strict := true) "入力例　`have h2 : {b}.val ≤ {a}.val := Nat.le_of_dvd {a}.property {hba}`"
   have h2 : b.val ≤ a.val := Nat.le_of_dvd a.property hba
   Hint "部分型の等号を値の等号に帰着させます。"

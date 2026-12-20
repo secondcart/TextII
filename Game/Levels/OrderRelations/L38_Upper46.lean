@@ -2,15 +2,15 @@ import Game.Topics.OrderRelations
 
 World "OrderRelations"
 Level 38
-Title "上界は12の正の倍数"
+Title "整除順序の上界と 12 の倍数"
 
 Introduction "
-順序を「割り切る」と定めると上界は公倍数です。最小上界を調べるには、すべての公倍数を割り切るかを確認します。
+正の自然数の整除順序で `TextII.B46 = {TextII.p4, TextII.p6}` の上界を調べます。画面の `12 ∣ ↑u` は `12 ∣ u.val` と書けます。
 
-本問に合わせ台集合を正の自然数にします。0 は上界候補に含まれません。
+`Or.inl rfl` は 4、`Or.inr rfl` は 6 がこの集合に属することを示します。第25問の包含の代わりに、今回はどの整除が得られますか。
 "
 
-/-- 上界は12の正の倍数。 -/
+/-- 整除順序の上界と 12 の倍数。 -/
 Statement (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46 u ↔ 12 ∣ u.val := by
   Hint "上界と12の倍数の同値を二方向に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
@@ -18,10 +18,10 @@ Statement (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46 u ↔ 12
   Hint "{u} が上界だと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "4 が {u} を割り切ることを得ます。途中で使う `TextII.dvdOrder TextII.p4 {u}` を先に示しましょう。"
+  Hint (strict := true) "上界の条件を 4 に適用します。4 と {u} のどちらがどちらを割り切りますか。"
   Hint (hidden := true) (strict := true) "入力例　`have h4 : TextII.dvdOrder TextII.p4 {u} := {h} TextII.p4 (Or.inl rfl)`"
   have h4 : TextII.dvdOrder TextII.p4 u := h TextII.p4 (Or.inl rfl)
-  Hint (strict := true) "6 が {u} を割り切ることを得ます。途中で使う `TextII.dvdOrder TextII.p6 {u}` を先に示しましょう。"
+  Hint (strict := true) "次は集合の二番目の元に上界の条件を適用し、{u} が公倍数であることを確認しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h6 : TextII.dvdOrder TextII.p6 {u} := {h} TextII.p6 (Or.inr rfl)`"
   have h6 : TextII.dvdOrder TextII.p6 u := h TextII.p6 (Or.inr rfl)
   Hint "最小公倍数の定理を逆方向に適用します。"

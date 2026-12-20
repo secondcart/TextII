@@ -2,15 +2,13 @@ import Game.Topics.OrderRelations
 
 World "OrderRelations"
 Level 14
-Title "1,2 からなる極大元"
+Title "3 を除いた集合は極大元"
 
 Introduction "
-包含関係で集合を比べます。元をちょうど一つだけ除いた集合に、さらに元を加える余地があるかを考えてみましょう。
-
-`X3` から 3 を除くと 1,2 だけが残ります。
+`TextII.X3 = {1, 2, 3}` とします。第13問を使って、3 を除いた集合が真部分集合の中で極大であることを確かめましょう。
 "
 
-/-- 1,2 からなる極大元。 -/
+/-- 3 を除いた集合は極大元。 -/
 Statement : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {3}) := by
   Hint "一般定理を適用します。除く元の所属だけが残ります。"
   Hint (hidden := true) "入力例　`apply TextII.omitMaximal`"
@@ -24,5 +22,5 @@ NewTheorem TextII.omitMaximal
 
 Conclusion "
 ### 紙の証明
-3 だけを除いた集合を真に大きくしようとすれば、残る 3 を加えるほかありません。それでは全体と一致します。したがって {1,2} は真部分集合の中で極大です。
+`{1, 2}` を真に大きくするには 3 を加えるしかなく、そうすると `{1, 2, 3}` 全体になります。したがって `{1, 2}` は真部分集合の中で極大です。
 "

@@ -5,9 +5,7 @@ Level 7
 Title "最大元の一意性"
 
 Introduction "
-最大元は集合の全要素以上の元、極大元は自分より真に上の元がない元です。比較できない二元があると違いが生じます。
-
-最大元は集合に属する必要があります。二つ存在したとして反対称性を使います。
+`R a b` を「a は b 以下」と読みます。B の最大元 m には、`m ∈ B` と「B のすべての元が m 以下」という二つの条件があります。最大元の候補が二つあるとき、どこで所属の条件が効くでしょうか。
 "
 
 /-- 最大元の一意性。 -/
@@ -15,7 +13,7 @@ Statement {α : Type*} {R : α → α → Prop} {B : Set α} {m n : α} (hR : Te
   Hint (strict := true) "{m} は集合の元なので最大元 {n} 以下です。"
   Hint (hidden := true) (strict := true) "入力例　`have hmn : {R} {m} {n} := {hn}.2 {m} {hm}.1`"
   have hmn : R m n := hn.2 m hm.1
-  Hint (strict := true) "同様に {n} は {m} 以下です。途中で使う `{R} {n} {m}` を先に示しましょう。"
+  Hint (strict := true) "今度は {m} の最大性を使います。{n} が集合に属することは、どの仮定の第一成分ですか。"
   Hint (hidden := true) (strict := true) "入力例　`have hnm : {R} {n} {m} := {hm}.2 {n} {hn}.1`"
   have hnm : R n m := hm.2 n hn.1
   Hint "半順序の反対称性から等号を得ます。"

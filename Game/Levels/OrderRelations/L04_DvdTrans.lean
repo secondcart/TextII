@@ -5,9 +5,7 @@ Level 4
 Title "正の自然数の整除：推移性"
 
 Introduction "
-半順序の三条件は反射性、反対称性、推移性です。整除では符号が違う反例を避けるために正の自然数を使います。
-
-第10回の整除の推移性と同じ構造です。
+第10回第19問の整除の推移性を、正の自然数でも示しましょう。二つの仮定からそれぞれ商を取り出すと、どの文字を消去できるでしょうか。
 "
 
 /-- 正の自然数の整除：推移性。 -/
@@ -21,7 +19,7 @@ Statement : TextII.RelTrans TextII.dvdOrder := by
   Hint "{c} の値が {b} の値の l 倍と分かります。"
   Hint (hidden := true) "入力例　`rcases {hbc} with ⟨l, hl⟩`"
   rcases hbc with ⟨l, hl⟩
-  Hint "新たな証人を {k} と {l} の積にします。"
+  Hint "{b} が {a} の {k} 倍で、{c} が {b} の {l} 倍なら、{c} は {a} の何倍でしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨{k} * {l}, ?_⟩`"
   refine ⟨k * l, ?_⟩
   Hint "二つの等式を順に代入します。"

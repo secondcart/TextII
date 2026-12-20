@@ -2,15 +2,13 @@ import Game.Topics.OrderRelations
 
 World "OrderRelations"
 Level 40
-Title "12は集合に属さない"
+Title "上限 12 は集合の元か"
 
 Introduction "
-順序を「割り切る」と定めると上界は公倍数です。最小上界を調べるには、すべての公倍数を割り切るかを確認します。
-
-上限12は元の集合の元ではありません。
+上限を求めたので、次はその所属を確かめます。正の自然数どうしが等しいと仮定したとき、`congrArg Subtype.val` で何が分かりますか。
 "
 
-/-- 12は集合に属さない。 -/
+/-- 上限 12 は集合の元か。 -/
 Statement : TextII.p12 ∉ TextII.B46 := by
   Hint "12 が `B46` に属すると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
@@ -27,7 +25,7 @@ Statement : TextII.p12 ∉ TextII.B46 := by
   Hint "12 と 4 は異なります。"
   Hint (hidden := true) "入力例　`norm_num at {hn}`"
   norm_num at hn
-  Hint (strict := true) "同じ方法で自然数の値の等号を得ます。途中で使う `12 = 6` を先に示しましょう。"
+  Hint (strict := true) "二番目の候補との等号にも値を取り出す関数を適用し、12 と 6 を自然数として比べましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : (12 : ℕ) = 6 := congrArg Subtype.val {heq}`"
   have hn : (12 : ℕ) = 6 := congrArg Subtype.val heq
   Hint "12 と 6 は異なります。"

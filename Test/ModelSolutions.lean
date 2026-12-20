@@ -2287,7 +2287,6 @@ example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII
 
 -- 12.11 全順序では極大元が最大元になる
 example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hR : TextII.IsPartialRel R) (ht : TextII.IsTotalRel R) (hm : TextII.MaximalIn R B m) : TextII.GreatestIn R B m := by
-  classical
   refine ⟨hm.1, ?_⟩
   intro b hb
   rcases ht b m with hbm | hmb
@@ -2309,7 +2308,6 @@ example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : X \ {a} ∈ TextII.p
 
 -- 12.13 一点を除いた真部分集合は極大
 example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.MaximalIn (fun S T : Set α => S ⊆ T) (TextII.properSets X) (X \ {a}) := by
-  classical
   refine ⟨TextII.omitProper X a ha, ?_⟩
   intro h
   rcases h with ⟨T, hT, hsub, hne⟩
@@ -2327,37 +2325,47 @@ example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.MaximalIn (fu
   rw [hyEq]
   exact hx
   apply hsub
-  exact ⟨hy, fun h => hyEq (Set.mem_singleton_iff.mp h)⟩
+  refine ⟨hy, ?_⟩
+  intro h
+  exact hyEq (Set.mem_singleton_iff.mp h)
 
--- 12.14 1,2 からなる極大元
+-- 12.14 3 を除いた集合は極大元
 example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {3}) := by
   apply TextII.omitMaximal
   norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]
 
--- 12.15 1,3 からなる極大元
-example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {2}) := by
-  apply TextII.omitMaximal
+-- 12.15 二つの真部分集合を比べる
+example : ¬ (TextII.X3 \ {2} ⊆ TextII.X3 \ {3}) := by
+  intro h
+  have hx : (3 : ℕ) ∈ TextII.X3 \ {2} := by norm_num [TextII.X3]
+  have hy := h hx
+  exact hy.2 (Set.mem_singleton_iff.mpr rfl)
+
+-- 12.16 極大元が最大元でない例
+example : ¬ TextII.GreatestIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {3}) := by
+  intro hm
+  apply TextII.omitTwoNotSubset
+  apply hm.2
+  apply TextII.omitProper
   norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]
 
--- 12.16 2,3 からなる極大元
-example : TextII.MaximalIn (fun S T : Set ℕ => S ⊆ T) (TextII.properSets TextII.X3) (TextII.X3 \ {1}) := by
-  apply TextII.omitMaximal
-  norm_num [TextII.X3, Set.mem_insert_iff, Set.mem_singleton_iff]
-
--- 12.17 台集合を制限すると上界が存在しない
+-- 12.17 二つの集合をともに含む真部分集合はない
 example {α : Type*} (X : Set α) (a b : α) (hne : a ≠ b) : ¬ ∃ T ∈ TextII.properSets X, X \ {a} ⊆ T ∧ X \ {b} ⊆ T := by
-  classical
   intro h
   rcases h with ⟨T, hT, haT, hbT⟩
   apply hT.2
   apply Set.Subset.antisymm hT.1
   intro x hx
   by_cases hxa : x = a
-  rw [hxa]
   apply hbT
-  exact ⟨hxa ▸ hx, fun h => hne (Set.mem_singleton_iff.mp h)⟩
+  subst x
+  refine ⟨hx, ?_⟩
+  intro h
+  exact hne (Set.mem_singleton_iff.mp h)
   apply haT
-  exact ⟨hx, fun h => hxa (Set.mem_singleton_iff.mp h)⟩
+  refine ⟨hx, ?_⟩
+  intro h
+  exact hxa (Set.mem_singleton_iff.mp h)
 
 -- 12.18 真部分集合全体に最大元はない
 example {α : Type*} (X : Set α) (a b : α) (ha : a ∈ X) (hb : b ∈ X) (hne : a ≠ b) : ¬ ∃ m, TextII.GreatestIn (fun S T : Set α => S ⊆ T) (TextII.properSets X) m := by
@@ -2402,7 +2410,7 @@ example {α : Type*} {R : α → α → Prop} {B : Set α} {m : α} (hm : TextII
 example {α : Type*} {R : α → α → Prop} {B : Set α} {s : α} (hs : TextII.InfIn R B s) (hmem : s ∈ B) : TextII.LeastIn R B s := by
   exact ⟨hmem, hs.1⟩
 
--- 12.25 一点集合二つの上界の条件
+-- 12.25 二つの一点集合の上界
 example (U : Set ℕ) : TextII.Upper (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 U ↔ (1 ∈ U ∧ 2 ∈ U) := by
   constructor
   intro h
@@ -2422,7 +2430,7 @@ example (U : Set ℕ) : TextII.Upper (fun S T : Set ℕ => S ⊆ T) TextII.singl
   subst x
   exact h.2
 
--- 12.26 一点集合二つの上限
+-- 12.26 二つの一点集合の上限
 example : TextII.SupIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 ({1, 2} : Set ℕ) := by
   constructor
   apply (TextII.singletonUpperIff _).mpr
@@ -2437,7 +2445,7 @@ example : TextII.SupIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 ({1, 2
   subst x
   exact h.2
 
--- 12.27 確認問題：下界は空集合だけ
+-- 12.27 二つの一点集合の下界
 example (L : Set ℕ) : TextII.Lower (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 L ↔ L = ∅ := by
   constructor
   intro h
@@ -2455,7 +2463,7 @@ example (L : Set ℕ) : TextII.Lower (fun S T : Set ℕ => S ⊆ T) TextII.singl
   intro S hS
   exact Set.empty_subset S
 
--- 12.28 確認問題：下限は空集合
+-- 12.28 二つの一点集合の下限
 example : TextII.InfIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 (∅ : Set ℕ) := by
   constructor
   exact (TextII.singletonLowerIff ∅).mpr rfl
@@ -2464,7 +2472,7 @@ example : TextII.InfIn (fun S T : Set ℕ => S ⊆ T) TextII.singletons12 (∅ :
   subst L
   exact Set.empty_subset ∅
 
--- 12.29 開区間：上界候補より大きい点を作る
+-- 12.29 開区間で上界候補を超える点を探す
 example (u : ℝ) (hu : u < 1) : ∃ x ∈ Set.Ioo (0 : ℝ) 1, u < x := by
   have h0 : (0 : ℝ) ≤ max u 0 := le_max_right u 0
   have h1 : u ≤ max u 0 := le_max_left u 0
@@ -2525,14 +2533,14 @@ example {α : Type*} (X : Set α) : TextII.LeastIn (fun S T : Set α => S ⊆ T)
   intro S hS
   exact Set.empty_subset S
 
--- 12.35 一点集合の包含の補助定理
+-- 12.35 一点集合を冪集合の元にする
 example {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : ({a} : Set α) ∈ Set.powerset X := by
   intro x hx
   have heq : x = a := Set.mem_singleton_iff.mp hx
   subst x
   exact ha
 
--- 12.36 冪集合は全順序でない
+-- 12.36 二元集合の冪集合は全順序でない
 example : ¬ (∀ S ∈ Set.powerset TextII.X2, ∀ T ∈ Set.powerset TextII.X2, S ⊆ T ∨ T ⊆ S) := by
   intro h
   have h1 : (1 : ℕ) ∈ TextII.X2 := Or.inl rfl
@@ -2551,7 +2559,7 @@ example (u : ℕ) : 12 ∣ u ↔ (4 ∣ u ∧ 6 ∣ u) := by
   rw [← h]
   exact Nat.lcm_dvd_iff
 
--- 12.38 上界は12の正の倍数
+-- 12.38 整除順序の上界と 12 の倍数
 example (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46 u ↔ 12 ∣ u.val := by
   constructor
   intro h
@@ -2567,7 +2575,7 @@ example (u : TextII.PosNat) : TextII.Upper TextII.dvdOrder TextII.B46 u ↔ 12 �
   subst b
   exact hd.2
 
--- 12.39 整除順序での上限は12
+-- 12.39 整除順序での上限は 12
 example : TextII.SupIn TextII.dvdOrder TextII.B46 TextII.p12 := by
   constructor
   apply (TextII.upper46Iff TextII.p12).mpr
@@ -2575,7 +2583,7 @@ example : TextII.SupIn TextII.dvdOrder TextII.B46 TextII.p12 := by
   intro u hu
   exact (TextII.upper46Iff u).mp hu
 
--- 12.40 12は集合に属さない
+-- 12.40 上限 12 は集合の元か
 example : TextII.p12 ∉ TextII.B46 := by
   intro h
   unfold TextII.B46 at h
@@ -2585,7 +2593,7 @@ example : TextII.p12 ∉ TextII.B46 := by
   have hn : (12 : ℕ) = 6 := congrArg Subtype.val heq
   norm_num at hn
 
--- 12.41 最大元は存在しない
+-- 12.41 整除順序で最大元が存在しない例
 example : ¬ ∃ m, TextII.GreatestIn TextII.dvdOrder TextII.B46 m := by
   intro h
   rcases h with ⟨m, hm⟩

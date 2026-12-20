@@ -76,7 +76,9 @@
 
 [第10回の改訂](REVIEW_CHANGES.md#第10回の改訂) では、二項関係の性質を調べるための証人や反例を自分で選べるよう、表示ヒントを問いかけにしました。**Next hint** で入力例を一つ確認できます。[解説](docs/world10.md) には第15・21・28問の紙の課題と解答例、[補助教材](Test/World10Supplement.lean) にはその内容を Lean で確かめる例があります。入力例と違う証人や反例を選ぶと、その後のヒントが表示されないことがあります。
 
-[第11回の改訂](REVIEW_CHANGES.md#第11回の改訂) では、同値関係の三つの条件を `intro` で順に示し、商の元の等号 `⟦a⟧ = ⟦b⟧` と代表元の関係 `a ≈ b` を行き来する手順を説明しました。[解説](docs/world11.md) には第3・16・25・30問の紙の課題と解答例、[補助教材](Test/World11Supplement.lean) には分割の具体例や別解があります。全996問の模範解答は計4,282手です。
+[第11回の改訂](REVIEW_CHANGES.md#第11回の改訂) では、同値関係の三つの条件を `intro` で順に示し、商の元の等号 `⟦a⟧ = ⟦b⟧` と代表元の関係 `a ≈ b` を行き来する手順を説明しました。[解説](docs/world11.md) には第3・16・25・30問の紙の課題と解答例、[補助教材](Test/World11Supplement.lean) には分割の具体例や別解があります。
+
+[第12回の改訂](REVIEW_CHANGES.md#第12回の改訂) では、三つの真部分集合で同じ証明を繰り返していた第14〜16問を、極大元が最大元とは限らない理由を調べる三問に改めました。**第15・16問は命題を変更しました。** [解説](docs/world12.md) に第16・28・32・41問の紙の課題と解答例があり、[ハッセ図](docs/world12-hasse.svg) と [補助教材](Test/World12Supplement.lean) でも確かめられます。全996問の模範解答は計4,293手です。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
@@ -98,6 +100,7 @@ lake env lean Test/World08Supplement.lean
 lake env lean Test/World09Supplement.lean
 lake env lean Test/World10Supplement.lean
 lake env lean Test/World11Supplement.lean
+lake env lean Test/World12Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py

@@ -5,9 +5,7 @@ Level 2
 Title "正の自然数の整除：反射性"
 
 Introduction "
-半順序の三条件は反射性、反対称性、推移性です。整除では符号が違う反例を避けるために正の自然数を使います。
-
-自然数は正の自然数です。第4回で定義した `PosNat` を使用します。
+ここでの台集合は第4回で定義した正の自然数 `TextII.PosNat` です。`TextII.dvdOrder a b` は「a が b を割り切る」という関係です。まず、自分自身を割り切れることを確かめましょう。画面の `↑a` は `a.val` を表します。
 "
 
 /-- 正の自然数の整除：反射性。 -/
@@ -15,10 +13,10 @@ Statement : TextII.RelRefl TextII.dvdOrder := by
   Hint "任意の正の自然数 a を取ります。"
   Hint (hidden := true) "入力例　`intro a`"
   intro a
-  Hint "商として 1 を選びます。"
+  Hint "{a} に何を掛ければ、もとの値がそのまま得られますか。"
   Hint (hidden := true) "入力例　`refine ⟨1, ?_⟩`"
   refine ⟨1, ?_⟩
-  Hint "{a} の値がその値の 1 倍であることを示します。"
+  Hint "選んだ商を掛けた結果がもとの値と一致することを計算しましょう。"
   Hint (hidden := true) "入力例　`ring`"
   ring
 

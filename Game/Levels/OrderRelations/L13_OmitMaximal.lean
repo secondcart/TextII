@@ -1,16 +1,13 @@
 import Game.Topics.OrderRelations
-open scoped Classical
 
 World "OrderRelations"
 Level 13
 Title "一点を除いた真部分集合は極大"
 
 Introduction "
-包含関係で集合を比べます。元をちょうど一つだけ除いた集合に、さらに元を加える余地があるかを考えてみましょう。
+第12問の `X \\ {a}` を含む真部分集合 T を考えます。T が a まで含んでいたら、X のどの元が T から漏れるでしょうか。
 
-真部分集合をさらに大きくすると、除いた元を加えることになり X 自身になってしまいます。
-
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+`X ⊆ T` を示す際に、任意の元 y が a と等しいかどうかを `by_cases` で分けます。ここで排中律を使います。
 "
 
 /-- 一点を除いた真部分集合は極大。 -/
@@ -39,14 +36,14 @@ Statement {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.MaximalIn (
   Hint "{x} が {a} の一点集合に属すると仮定します。"
   Hint (hidden := true) "入力例　`intro hxa`"
   intro hxa
-  Hint (strict := true) "一点集合への所属を等号にします。途中で使う `{x} = {a}` を先に示しましょう。"
+  Hint (strict := true) "{x} を {a} に置き換えるために、一点集合への所属を等号に直しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {x} = {a} := Set.mem_singleton_iff.mp {hxa}`"
   have heq : x = a := Set.mem_singleton_iff.mp hxa
   Hint "{x} を {a} に置き換えます。"
   Hint (hidden := true) "入力例　`subst {x}`"
   subst x
-  Hint "{T} = {X} を示せば矛盾です。"
-  Hint (hidden := true) "入力例　`apply {hT}.2`"
+  Hint (strict := true) "{T} = {X} を示せば矛盾です。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hT}.2`"
   apply hT.2
   Hint "{X} が {T} に含まれることを示します。"
   Hint (hidden := true) "入力例　`apply Set.Subset.antisymm {hT}.1`"
@@ -66,13 +63,19 @@ Statement {α : Type*} (X : Set α) (a : α) (ha : a ∈ X) : TextII.MaximalIn (
   Hint "{a} でなければ差集合から {T} への包含を使います。"
   Hint (hidden := true) "入力例　`apply {hsub}`"
   apply hsub
-  Hint "{X} への所属と一点集合への非所属を組み合わせます。"
-  Hint (hidden := true) "入力例　`exact ⟨{hy}, fun h => {hyEq} (Set.mem_singleton_iff.mp h)⟩`"
-  exact ⟨hy, fun h => hyEq (Set.mem_singleton_iff.mp h)⟩
+  Hint "{y} が {X} に入ることは分かっています。あとは、除いた一点集合に入らないことを示しましょう。"
+  Hint (hidden := true) "入力例　`refine ⟨{hy}, ?_⟩`"
+  refine ⟨hy, ?_⟩
+  Hint "{y} がその一点集合に属すると仮定します。"
+  Hint (hidden := true) "入力例　`intro h`"
+  intro h
+  Hint "一点集合への所属を等号に直すと、今の場合の仮定に反します。"
+  Hint (hidden := true) "入力例　`exact {hyEq} (Set.mem_singleton_iff.mp {h})`"
+  exact hyEq (Set.mem_singleton_iff.mp h)
 
 NewTheorem TextII.omitProper
 
 Conclusion "
 ### 証明を振り返る
-a を取り除いた集合を X の中でさらに広げるには、a を戻すしかありません。すると X 全体になるので、真部分集合の中では極大です。
+`X \\ {a}` を含む真部分集合 T を取ります。もし a も T に入れば、X の任意の元 y は、a なら仮定から、a と異なれば包含から T に入ります。すると `T = X` となり矛盾します。したがって T は a を含まず、`X \\ {a}` と一致します。`y = a` かどうかを分けるところで排中律を使いました。
 "

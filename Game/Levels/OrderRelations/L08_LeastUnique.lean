@@ -5,17 +5,15 @@ Level 8
 Title "最小元の一意性"
 
 Introduction "
-最大元は集合の全要素以上の元、極大元は自分より真に上の元がない元です。比較できない二元があると違いが生じます。
-
-最大元の証明の向きを反対にします。
+最小元は B に属し、B のすべての元以下です。第7問の証明を振り返り、`R m n` を得るために m と n のどちらの最小性を使うか考えましょう。
 "
 
 /-- 最小元の一意性。 -/
 Statement {α : Type*} {R : α → α → Prop} {B : Set α} {m n : α} (hR : TextII.IsPartialRel R) (hm : TextII.LeastIn R B m) (hn : TextII.LeastIn R B n) : m = n := by
-  Hint (strict := true) "最小元 {m} は集合の元 {n} 以下です。途中で使う `{R} {m} {n}` を先に示しましょう。"
+  Hint (strict := true) "{m} の最小性を {n} に適用します。{n} が集合に属する証明を添えましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hmn : {R} {m} {n} := {hm}.2 {n} {hn}.1`"
   have hmn : R m n := hm.2 n hn.1
-  Hint (strict := true) "最小元 {n} は {m} 以下です。途中で使う `{R} {n} {m}` を先に示しましょう。"
+  Hint (strict := true) "{n} の最小性に {m} の所属を渡して、比較の向きを逆にしましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hnm : {R} {n} {m} := {hn}.2 {m} {hm}.1`"
   have hnm : R n m := hn.2 m hm.1
   Hint "双方向の関係から等号を得ます。"

@@ -5,9 +5,7 @@ Level 19
 Title "上限の一意性"
 
 Introduction "
-上限は上界全体の最小元、下限は下界全体の最大元です。もとの集合への所属が必要なのはどの概念でしょうか。
-
-上界は B の元である必要がありません。上限は上界全体の最小元です。
+B のすべての元以上にある元を B の上界といいます。上界自身は B に属さなくても構いません。上界のうち最小のものが上限です。第7問と同じく、二つの候補を両方向に比較しましょう。
 "
 
 /-- 上限の一意性。 -/
@@ -15,7 +13,7 @@ Statement {α : Type*} {R : α → α → Prop} {B : Set α} {s t : α} (hR : Te
   Hint (strict := true) "{t} も上界なので、最小上界 {s} は {t} 以下です。"
   Hint (hidden := true) (strict := true) "入力例　`have hst : {R} {s} {t} := {hs}.2 {t} {ht}.1`"
   have hst : R s t := hs.2 t ht.1
-  Hint (strict := true) "逆向きにも上限の最小性を使います。途中で使う `{R} {t} {s}` を先に示しましょう。"
+  Hint (strict := true) "今度は {s} を上界として、{t} が上界の中で最小であることを使います。"
   Hint (hidden := true) (strict := true) "入力例　`have hts : {R} {t} {s} := {ht}.2 {s} {hs}.1`"
   have hts : R t s := ht.2 s hs.1
   Hint "半順序の反対称性から等号を得ます。"

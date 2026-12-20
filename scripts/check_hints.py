@@ -166,17 +166,17 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    equivalence_items = []
-    topic = (ROOT / 'Game/Topics/EquivalenceRelations.lean').read_text(encoding='utf-8')
-    for description, kind, name in re.findall(
-        r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic
-    ):
-        path = DATA / f'doc__{kind.lower()}__{name}.json'
-        doc = json.loads(path.read_text(encoding='utf-8'))
-        assert doc['name'] == name and doc['introducedIn'], path
-        assert description.strip() in doc['content'], path
-        equivalence_items.append(name)
-    assert len(equivalence_items) == 44
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64)]:
+        topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
+        topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
+        assert len(topic_entries) == count, world
+        for description, kind, name in topic_entries:
+            path = DATA / f'doc__{kind.lower()}__{name}.json'
+            doc = json.loads(path.read_text(encoding='utf-8'))
+            assert doc['name'] == name and doc['introducedIn'], path
+            assert description.strip() in doc['content'], path
+            if name == 'TextII.omitTwoNotSubset':
+                assert doc['introducedIn'] == [{'world': world, 'level': 16}], path
     for number in range(1, 30):
         path = DATA / f'level__PowersetsProducts__{number}.json'
         items = json.loads(path.read_text(encoding='utf-8'))['tactics']
@@ -238,10 +238,13 @@ def main():
         ('PowersetsProducts', 20, ('`A ×ˢ B`',)),
         ('EquivalenceRelations', 24, ('⟦1⟧ = ⟦4⟧', '1 ≈ 4', 'TextII.modRel 3 1 4')),
         ('EquivalenceRelations', 25, ('⟦1⟧ = ⟦2⟧', '1 ≈ 2', 'Quotient.exact')),
+        ('OrderRelations', 25, ('`Set ℕ` 全体', 'Or.inl rfl', 'Or.inr rfl')),
+        ('OrderRelations', 38, ('12 ∣ ↑u', '12 ∣ u.val')),
     ]:
         path = DATA / f'level__{world}__{number}.json'
         assert all(token in json.loads(path.read_text(encoding='utf-8'))['introduction'] for token in tokens), path
     renamed = 0
+    order_renamed = 0
     chunks = [HEADER]
     # Keep a useful intermediate result in context for the entire proof.
     saved = {
@@ -289,6 +292,14 @@ def main():
                        for t in proof]
                 replay(alt, check_from=4 if index in (18, 21, 24) else 1)
                 renamed += 1
+            if world == 'OrderRelations' and index in (13, 15, 16, 17):
+                # The next input example must follow the learner's chosen name.
+                j = 0 if index == 16 else len(proof) - 2
+                name = proof[j].split()[1]
+                assert proof[j].startswith(('intro ', 'have ')), file
+                alt = proof[:j] + [re.sub(r'\b' + name + r'\b', 'myFact', t) for t in proof[j:]]
+                replay(alt, check_from=j + 1)
+                order_renamed += 1
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -301,7 +312,7 @@ def main():
             levels += 1
             steps += len(proof)
     assert levels == game['tile']['levels'] == len(list(DATA.glob('level__*.json')))
-    assert detours >= 4 and with_saved == len(saved) and renamed == 5
+    assert detours >= 4 and with_saved == len(saved) and renamed == 5 and order_renamed == 4
     with tempfile.TemporaryDirectory(dir=ROOT / '.lake') as folder:
         target = Path(folder) / 'CheckHints.lean'
         target.write_text('\n'.join(chunks) + '\n', encoding='utf-8')
@@ -311,10 +322,10 @@ def main():
     print(f'PASS: {flexible} extra-fact probes, {detours} renamed detours, {with_saved} saved results.')
     print(f'PASS: {len(set_items)} revised world 6 inventory entries and {renamed} proofs with renamed locals.')
     print(f'PASS: {len(operation_items)} revised world 7 and shared inventory descriptions.')
-    print(f'PASS: {len(family_items)} world 8 inventory descriptions, 5 world 7 unlocks, 9 exported introductions.')
+    print(f'PASS: {len(family_items)} world 8 inventory descriptions, 5 world 7 unlocks, 11 exported introductions.')
     print(f'PASS: {len(power_items)} world 9 inventory descriptions and 12 unlock positions.')
     print(f'PASS: {len(relation_items)} world 10 descriptions. World 9 disables decide only at levels 21 and 24.')
-    print(f'PASS: {len(equivalence_items)} world 11 inventory descriptions.')
+    print(f'PASS: 44 world 11 and 64 world 12 inventory descriptions, level 16 unlock and {order_renamed} renamed proofs.')
 
 
 if __name__ == '__main__':
