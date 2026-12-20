@@ -5,7 +5,7 @@ Level 19
 Title "整数の整除関係：推移性"
 
 Introduction "
-b = a*k, c = b*l なら c = a*(k*l) です。証人の積を選ぶことが重要です。
+a が b を割り切り、b が c を割り切るとします。二つの仮定からそれぞれ倍率を取り出し、c を a の何倍と書けるか考えましょう。
 "
 
 /-- 整数の整除関係：推移性。 -/
@@ -25,13 +25,13 @@ Statement : TextII.RelTrans TextII.dvdRel := by
   Hint "結論を存在命題に展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.dvdRel`"
   unfold TextII.dvdRel
-  Hint "新しい証人 {k}*{l} を選びます。"
+  Hint "{c} を表す等式の {b} を置き換えると、{a} に掛かる倍率を {k} と {l} でどう書けますか。"
   Hint (hidden := true) "入力例　`refine ⟨{k} * {l}, ?_⟩`"
   refine ⟨k * l, ?_⟩
-  Hint "{c} を {b}*{l} に、{b} を {a}*{k} に書き換えます。"
+  Hint "二つの等式を使って、左辺から順に {c}、次に {b} を置き換えましょう。"
   Hint (hidden := true) "入力例　`rw [{hl}, {hk}]`"
   rw [hl, hk]
-  Hint "積の結合に対応する等式を証明します。"
+  Hint "掛け算の括弧の位置をそろえましょう。"
   Hint (hidden := true) "入力例　`ring`"
   ring
 
@@ -39,5 +39,5 @@ NewTheorem TextII.dvdRelRefl
 
 Conclusion "
 ### 証明を振り返る
-b = am、c = bn と書くと c = a(mn) です。二つの商の積が、両端の整除関係を示す新しい商になります。
+`b = a * k` と `c = b * l` から、代入によって `c = (a * k) * l = a * (k * l)` が得られます。二つの倍率の積も整数です。割り算をしないので、a が零でも同じ議論が通ります。
 "

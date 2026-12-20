@@ -2,13 +2,13 @@ import Game.Topics.Relations
 
 World "Relations"
 Level 26
-Title "推移性"
+Title "差が偶数となる関係：推移性"
 
 Introduction "
-a-b = 2*k, b-c = 2*l なら a-c = 2*(k+l) です。整除関係の推移性と比較してください。
+第19問では二つの整除関係をつなぎました。今度は `a - b` と `b - c` が偶数だという二つの等式を使って、両端の差を調べます。
 "
 
-/-- 推移性。 -/
+/-- 差が偶数となる関係：推移性。 -/
 Statement : TextII.RelTrans TextII.evenDiff := by
   Hint "推移性の定義を展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.RelTrans`"
@@ -25,10 +25,10 @@ Statement : TextII.RelTrans TextII.evenDiff := by
   Hint "結論を存在命題に展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.evenDiff`"
   unfold TextII.evenDiff
-  Hint "二つの差を足すので新しい証人 {k}+{l} を選びます。"
+  Hint "二つの差から中間の {b} を消すにはどうしますか。両端の差を表す倍率を {k} と {l} で書きましょう。"
   Hint (hidden := true) "入力例　`refine ⟨{k} + {l}, ?_⟩`"
   refine ⟨k + l, ?_⟩
-  Hint "{hk},{hl} から {a}-{c} = 2*({k}+{l}) を線形算術で証明します。"
+  Hint "二つの等式 {hk} と {hl} から、選んだ倍率が正しいことを整数の計算で示しましょう。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 

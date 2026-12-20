@@ -155,6 +155,23 @@ def main():
         assert signature in doc['content'] and len(doc['content']) > len(signature), path
         power_items.append(name)
     assert len(power_items) == 27
+    relation_items = []
+    topic = (ROOT / 'Game/Topics/Relations.lean').read_text(encoding='utf-8')
+    for description, kind, name in re.findall(
+        r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic
+    ):
+        path = DATA / f'doc__{kind.lower()}__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        assert doc['name'] == name and doc['introducedIn'], path
+        assert description.strip() in doc['content'], path
+        relation_items.append(name)
+    assert len(relation_items) == 26
+    for number in range(1, 30):
+        path = DATA / f'level__PowersetsProducts__{number}.json'
+        items = json.loads(path.read_text(encoding='utf-8'))['tactics']
+        decide = [item for item in items if item['name'] == 'decide']
+        assert len(decide) == 1 and not decide[0]['locked'], path
+        assert decide[0]['disabled'] == (number in (21, 24)), path
     insert_doc = json.loads((DATA / 'doc__definition__Insert.insert.json').read_text(encoding='utf-8'))
     assert 'x ∈ insert a A ↔ x = a ∨ x ∈ A' in insert_doc['content']
 
@@ -283,6 +300,7 @@ def main():
     print(f'PASS: {len(operation_items)} revised world 7 and shared inventory descriptions.')
     print(f'PASS: {len(family_items)} world 8 inventory descriptions, 5 world 7 unlocks, 7 exported introductions.')
     print(f'PASS: {len(power_items)} world 9 inventory descriptions and 12 unlock positions.')
+    print(f'PASS: {len(relation_items)} world 10 descriptions. World 9 disables decide only at levels 21 and 24.')
 
 
 if __name__ == '__main__':

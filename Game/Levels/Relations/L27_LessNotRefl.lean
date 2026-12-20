@@ -5,9 +5,7 @@ Level 27
 Title "補充演習：厳密な大小関係は反射的でない"
 
 Introduction "
-反射性を否定するには、自分自身と関係にない元を一つ選べば十分です。
-
-途中で `TextII.lessRel 0 0` が分かると、どの条件に使えるでしょうか。
+第12問で扱った `≤` と、整数上の `<` を比べます。どの整数も自分自身より小さい、という主張を否定するには何を示せばよいでしょうか。
 "
 
 /-- 補充演習：厳密な大小関係は反射的でない。 -/
@@ -18,13 +16,13 @@ Statement : ¬ TextII.RelRefl TextII.lessRel := by
   Hint "全称命題の形に展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.RelRefl at {h}`"
   unfold TextII.RelRefl at h
-  Hint (strict := true) "具体的な整数 0 に適用します。途中で使う `TextII.lessRel 0 0` を先に示しましょう。"
+  Hint (strict := true) "反例にする整数を一つ選びましょう。反射性をその整数に使うと何が従いますか。"
   Hint (hidden := true) (strict := true) "入力例　`have h0 : TextII.lessRel 0 0 := {h} 0`"
   have h0 : TextII.lessRel 0 0 := h 0
-  Hint "関係の定義を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint "得られた関係を、自分自身と比べる不等式に読み替えましょう。"
   Hint (hidden := true) "入力例　`change (0 : ℤ) < 0 at {h0}`"
   change (0 : ℤ) < 0 at h0
-  Hint "0 < 0 は矛盾です。"
+  Hint "選んだ整数がそれ自身より小さいという仮定を、数値計算で否定しましょう。"
   Hint (hidden := true) "入力例　`norm_num at {h0}`"
   norm_num at h0
 
@@ -32,5 +30,5 @@ NewTheorem TextII.evenDiffTrans
 
 Conclusion "
 ### 紙の証明
-反射的なら、どの整数も自分自身より小さいことになる。特に 0 を代入して 0 < 0 を得るが、これは偽である。一つの反例だけで反射性を否定できる。
+反射性を仮定すると、すべての整数が自分自身より小さいことになります。例えば 0 を代入すると `0 < 0` となり、矛盾します。反射性はすべての元についての主張なので、この一例で否定できます。
 "

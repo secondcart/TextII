@@ -6,6 +6,8 @@ Title "三元集合の冪集合に二元集合が属する"
 
 Introduction "
 `TextII.Letter` は a,b,c の三つの異なる元を持つ型、`TextII.letters` はそれらを集めた有限集合です。第8・9問の方法で、a と c の二元集合がこの冪集合に属することを確かめましょう。所属条件の選言でどの枝に進むかを考えます。
+
+二つの候補を一つずつ調べる練習です。この問題では `decide` を使わずに進めましょう。
 "
 
 /-- 三元集合の冪集合に二元集合が属する。 -/
@@ -57,6 +59,8 @@ Statement : ({TextII.Letter.a, TextII.Letter.c} : Finset TextII.Letter) ∈ Text
   rfl
 
 NewDefinition TextII.Letter TextII.letters
+
+DisabledTactic decide
 
 Conclusion "
 ### 紙の証明

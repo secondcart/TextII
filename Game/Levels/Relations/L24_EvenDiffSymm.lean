@@ -2,20 +2,18 @@ import Game.Topics.Relations
 
 World "Relations"
 Level 24
-Title "対称性"
+Title "差が偶数となる関係：対称性"
 
 Introduction "
-a-b = 2*k なら b-a = 2*(-k) です。証人の符号を逆にします。
-
-式を整理して `∀ (a b : ℤ), TextII.evenDiff a b → TextII.evenDiff b a` という形で考えてみましょう。
+二つの整数を入れ替えると、引き算の順序が逆になります。元の差が偶数だという仮定を、逆向きの差にどう生かせるでしょうか。
 "
 
-/-- 対称性。 -/
+/-- 差が偶数となる関係：対称性。 -/
 Statement : TextII.RelSymm TextII.evenDiff := by
   Hint "対称性の定義を展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.RelSymm`"
   unfold TextII.RelSymm
-  Hint "a,b と aRb を仮定します。"
+  Hint "任意の整数の組を取り、元の順序での差が偶数だと仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
   Hint "{a}-{b} = 2*k を満たす整数 k を取り出します。"
@@ -24,7 +22,7 @@ Statement : TextII.RelSymm TextII.evenDiff := by
   Hint "逆向きの関係の定義を展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.evenDiff`"
   unfold TextII.evenDiff
-  Hint "{b}-{a} = 2*(-{k}) なので証人 -{k} を選びます。"
+  Hint "{a} − {b} が 2 の {k} 倍なら、{b} − {a} は 2 の何倍でしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨-{k}, ?_⟩`"
   refine ⟨-k, ?_⟩
   Hint "{hk} と残った等式は整数の線形算術で結び付きます。"

@@ -1823,7 +1823,7 @@ example : TextII.evenDiff 1 3 := by
   refine ⟨-1, ?_⟩
   norm_num
 
--- 10.23 反射性
+-- 10.23 差が偶数となる関係：反射性
 example : TextII.RelRefl TextII.evenDiff := by
   unfold TextII.RelRefl
   intro a
@@ -1831,7 +1831,7 @@ example : TextII.RelRefl TextII.evenDiff := by
   refine ⟨0, ?_⟩
   ring
 
--- 10.24 対称性
+-- 10.24 差が偶数となる関係：対称性
 example : TextII.RelSymm TextII.evenDiff := by
   unfold TextII.RelSymm
   intro a b hab
@@ -1840,7 +1840,7 @@ example : TextII.RelSymm TextII.evenDiff := by
   refine ⟨-k, ?_⟩
   omega
 
--- 10.25 反対称性の反例
+-- 10.25 差が偶数となる関係：反対称性の反例
 example : ¬ TextII.RelAntisymm TextII.evenDiff := by
   intro h
   unfold TextII.RelAntisymm at h
@@ -1849,7 +1849,7 @@ example : ¬ TextII.RelAntisymm TextII.evenDiff := by
   have hbad : (0 : ℤ) = 2 := h 0 2 h02 h20
   norm_num at hbad
 
--- 10.26 推移性
+-- 10.26 差が偶数となる関係：推移性
 example : TextII.RelTrans TextII.evenDiff := by
   unfold TextII.RelTrans
   intro a b c hab hbc

@@ -111,6 +111,10 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
+    if name == 'Relations':
+        summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
+        final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
+        assert summary.replace('### ', '#### ') in final_solution, (world, 'summary')
     counts[name] = len(files)
     active = {kind: set().union(*(unlocked[parent][kind] for parent in parents[name]))
               for kind in registered}
@@ -167,7 +171,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'Sets' and i in (12, 19, 24))
                 or (name == 'SetOperations' and i in (11, 13, 18))
                 or (name == 'SetFamilies' and i in (11, 20, 26))
-                or (name == 'PowersetsProducts' and i in (9, 14, 25, 29))):
+                or (name == 'PowersetsProducts' and i in (9, 14, 25, 29))
+                or (name == 'Relations' and i in (15, 21, 28))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -208,6 +213,19 @@ for number, name in enumerate(worlds, 1):
         else:
             assert recap_md in section, (file, chapter, 'recap')
         # Keep the counterexample and witness out of the initial, always-visible guidance.
+        if name == 'Relations':
+            # Check the full visible sequence, including the strict hints before have.
+            # Remove references to earlier exercises and normalize interpolated names.
+            guidance = re.sub(r'第\d+問', '', '\n'.join([intro, *prompts])).replace('{', '').replace('}', '')
+            clues = {
+                13: r'\d', 16: r'3', 18: r'1', 19: r'k\s*[*×·]\s*l',
+                20: r'\d', 21: r'\d', 22: r'[-−]\s*[12]', 23: r'0',
+                24: r'[-−]\s*k', 25: r'\d', 26: r'k\s*\+\s*l', 27: r'\d',
+            }
+            if i in clues:
+                assert not re.search(clues[i], guidance), (file, 'visible witness or counterexample')
+            if 23 <= i <= 26:
+                assert title.startswith('差が偶数となる関係：'), (file, 'relation missing from title')
         if name == 'Propositions' and i == 4:
             clue = r'Nat\.prime_two|Nat\.Prime\s+2\b|反例は\s*2|2\s*[はが]\s*素数|2\s*を使いましょう'
             assert not re.search(clue, '\n'.join([intro, *prompts[:2]])), (file, 'counterexample')
@@ -459,6 +477,9 @@ assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) fo
 assert len(list((root/'Game/Levels/PowersetsProducts').glob('L*.lean'))) == 29
 levels9 = sorted((root/'Game/Levels/PowersetsProducts').glob('L*.lean'))
 texts9 = [p.read_text(encoding='utf-8') for p in levels9]
+for i, src9 in enumerate(texts9, 1):
+    disabled = re.findall(r'^DisabledTactic (.+)$', src9, re.M)
+    assert disabled == (['decide'] if i in (21, 24) else []), (i, 'world 9 tactic restrictions')
 proofs9 = [example.split(' := by\n',1)[1] for example in expected[166:195]]
 for i in (7, 8, 9, 21, 22, 24, 25, 26, 27, 28):
     assert len(proofs9[i-1].splitlines()) >= 2 and 'decide' not in proofs9[i-1], (i, 'reason about the sets')
@@ -486,6 +507,12 @@ for i, lemma in [(18, 'dvdRelRefl'), (19, 'dvdRelTrans'), (20, 'dvdRelNotSymm'),
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics10, lemma
 assert len(list((root/'Game/Levels/Relations').glob('L*.lean'))) == 29
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/Relations').glob('L*.lean'))
+entries10 = re.findall(r'/-- ((?:(?!-/)[\s\S])*?) -/\n(?:Theorem|Definition)Doc (\S+) as ', topics10)
+assert len(entries10) == 26
+for doc, item in entries10:
+    formulas = re.findall(r'`([^`]+)`', doc)
+    assert len(formulas) >= 2 and item in formulas[0], (item, 'world 10 formula and usage')
+    assert any(op in formulas[0] for op in (' = ', ' ↔ ', ' : ')), (item, 'world 10 formula')
 topics11 = (root/'Game/Topics/EquivalenceRelations.lean').read_text(encoding='utf-8')
 for i, lemma in [(4, 'modRelRefl'), (5, 'modRelSymm'), (6, 'modRelTrans'), (7, 'modRelEquiv'), (10, 'classEqOfCommon'), (11, 'classEqIff'), (13, 'classNonempty'), (14, 'classOverlap'), (15, 'classCover'), (16, 'classesPartition'), (17, 'sameBlockRefl'), (18, 'sameBlockSymm'), (19, 'sameBlockTrans'), (20, 'partitionEquiv'), (21, 'relationRoundTrip'), (22, 'blockClassEq'), (23, 'partitionRoundTrip'), (26, 'class4Description'), (27, 'mod4Remainder'), (28, 'mod4RemainderCases'), (29, 'mod4Four'), (30, 'mod4Distinct'), (31, 'mod4Classes'), (32, 'blockRelIff'), (33, 'blockPairs')]:
     example = expected[224+i-1]

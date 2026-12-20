@@ -5,7 +5,7 @@ Level 9
 Title "等号の対称性"
 
 Introduction "
-`RelSymm R` は `R a b` なら `R b a` が成立することです。等号の向きを逆にする `hab.symm` は `Eq.symm hab` と同じ意味です。
+`TextII.RelSymm R` は、`R a b` から `R b a` が従うという性質です。通常の Lean では、等号 `hab : a = b` の向きを `hab.symm`（`Eq.symm hab`）で逆にできます。ゲームでは既習の `rw` で等号の左右をそろえてみましょう。
 "
 
 /-- 等号の対称性。 -/

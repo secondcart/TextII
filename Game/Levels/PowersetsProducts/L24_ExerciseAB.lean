@@ -6,6 +6,8 @@ Title "有限集合の直積への所属"
 
 Introduction "
 `TextII.exerciseA = {1, 2, 3}`、`TextII.exerciseB = {4, 5}` です。直積への所属はどちらの成分について、どの集合への所属を示せばよいでしょうか。第16問の考え方を、有限集合についての書き換えで試します。
+
+順序対を成分ごとに調べる練習です。この問題では `decide` を使わずに進めましょう。
 "
 
 /-- 有限集合の直積への所属。 -/
@@ -46,6 +48,8 @@ Statement : (2, 5) ∈ TextII.exerciseA ×ˢ TextII.exerciseB := by
 
 NewDefinition TextII.exerciseA TextII.exerciseB
 NewTheorem Finset.mem_product
+
+DisabledTactic decide
 
 Conclusion "
 ### 紙の証明

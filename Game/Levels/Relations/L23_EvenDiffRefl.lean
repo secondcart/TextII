@@ -2,15 +2,13 @@ import Game.Topics.Relations
 
 World "Relations"
 Level 23
-Title "反射性"
+Title "差が偶数となる関係：反射性"
 
 Introduction "
-a-a は常に偶数です。定義に従って証人を構成しましょう。
-
-式を整理して `∀ (a : ℤ), TextII.evenDiff a a` という形で考えてみましょう。
+同じ整数を関係の両方の引数に入れてみましょう。元の整数が偶数か奇数かによって、差を表す証人を変える必要はあるでしょうか。
 "
 
-/-- 反射性。 -/
+/-- 差が偶数となる関係：反射性。 -/
 Statement : TextII.RelRefl TextII.evenDiff := by
   Hint "反射性の定義を展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.RelRefl`"
@@ -21,10 +19,10 @@ Statement : TextII.RelRefl TextII.evenDiff := by
   Hint "差が偶数という条件を展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.evenDiff`"
   unfold TextII.evenDiff
-  Hint "{a}-{a} = 2*0 なので証人は 0 です。"
+  Hint "{a} から {a} 自身を引いた差は、どの整数を倍にすれば得られますか。"
   Hint (hidden := true) "入力例　`refine ⟨0, ?_⟩`"
   refine ⟨0, ?_⟩
-  Hint "残った等式を証明します。"
+  Hint "両辺を整理し、選んだ整数で等式が成り立つことを確かめましょう。"
   Hint (hidden := true) "入力例　`ring`"
   ring
 

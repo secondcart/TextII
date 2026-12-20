@@ -577,6 +577,8 @@ example {α β : Type*} (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.ca
 
 `TextII.Letter` は a,b,c の三つの異なる元を持つ型、`TextII.letters` はそれらを集めた有限集合です。第8・9問の方法で、a と c の二元集合がこの冪集合に属することを確かめましょう。所属条件の選言でどの枝に進むかを考えます。
 
+二つの候補を一つずつ調べる練習です。この問題では `decide` を使わずに進めましょう。
+
 ```lean
 example : ({TextII.Letter.a, TextII.Letter.c} : Finset TextII.Letter) ∈ TextII.letters.powerset := by
   -- ここから証明
@@ -665,6 +667,8 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 ## 第24問　有限集合の直積への所属
 
 `TextII.exerciseA = {1, 2, 3}`、`TextII.exerciseB = {4, 5}` です。直積への所属はどちらの成分について、どの集合への所属を示せばよいでしょうか。第16問の考え方を、有限集合についての書き換えで試します。
+
+順序対を成分ごとに調べる練習です。この問題では `decide` を使わずに進めましょう。
 
 ```lean
 example : (2, 5) ∈ TextII.exerciseA ×ˢ TextII.exerciseB := by

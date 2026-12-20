@@ -5,12 +5,12 @@ Level 6
 Title "順序対の集合から命題関数へ"
 
 Introduction "
-`relationOfSet S` は二つの成分を受け取り、組が S に属するという命題を返します。
+今度は順序対の集合 S から出発します。`TextII.relationOfSet S` に a と b をこの順に渡したとき、どの組の所属を調べることになるでしょうか。
 "
 
 /-- 順序対の集合から命題関数へ。 -/
 Statement {α β : Type*} (S : Set (α × β)) (a : α) (b : β) : TextII.relationOfSet S a b ↔ (a, b) ∈ S := by
-  Hint "`relationOfSet` の定義より両辺は同じ命題です。"
+  Hint "二つの引数から組を作ると、定義だけでどこまで簡単になりますか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 
@@ -18,5 +18,5 @@ NewDefinition TextII.relationOfSet
 
 Conclusion "
 ### 紙の証明
-順序対の集合 S に対応する関係は、二つの入力を順に組にして S に入るかを調べるものと定めた。入力が a と b なら調べるのは (a,b) の所属だから、両辺は同じ命題である。
+S に対応する関係は、二つの引数を順に組にして、その組が S に属するかを調べます。a と b を渡すと `(a, b) ∈ S` となるので、両辺は定義から一致します。
 "

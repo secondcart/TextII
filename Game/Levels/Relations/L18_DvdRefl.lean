@@ -5,9 +5,7 @@ Level 18
 Title "整数の整除関係：反射性"
 
 Introduction "
-任意の整数 a について a = a*1 です。0 も含めて成立します。
-
-式を整理して `∀ (a : ℤ), TextII.dvdRel a a` という形で考えてみましょう。
+どんな整数も自分自身を割り切るでしょうか。割り算で商を求めようとすると、割る数が零のときに困ります。定義にある掛け算の等式に戻って考えましょう。
 "
 
 /-- 整数の整除関係：反射性。 -/
@@ -21,10 +19,10 @@ Statement : TextII.RelRefl TextII.dvdRel := by
   Hint "整除の定義を展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.dvdRel`"
   unfold TextII.dvdRel
-  Hint "証人として 1 を選びます。"
+  Hint "どんな整数 {a} に掛けても {a} のままになる数は何でしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨1, ?_⟩`"
   refine ⟨1, ?_⟩
-  Hint "{a} = {a}*1 を整式の計算で証明します。"
+  Hint "選んだ倍率で元の整数に戻ることを、積を整理して確かめます。"
   Hint (hidden := true) "入力例　`ring`"
   ring
 
