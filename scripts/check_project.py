@@ -71,6 +71,10 @@ def check_prose(file, src):
             assert not match, (file, field, 'use inline code for', match[0])
 
 
+def normalize_prose(text):
+    return re.sub(r'[\s`]', '', text.replace('\\\\', '\\').replace(r'\"', '"'))
+
+
 def check_pair(file, hint, hidden, tactic):
     visible = re.fullmatch(r'  Hint (?:\(strict := true\) )?"(.+)"', hint)
     example = re.fullmatch(r'  Hint \(hidden := true\) (?:\(strict := true\) )?"入力例　`(.+)`"', hidden)
@@ -96,6 +100,9 @@ readme = (root / 'README.md').read_text(encoding='utf-8')
 curriculum = (root / 'docs/curriculum.md').read_text(encoding='utf-8')
 papers = 0
 changes = 0
+
+# Compare an entry to the exercise proving it, independently of its unlock level.
+introductions = {}
 counts = {}
 for number, name in enumerate(worlds, 1):
     chapter = f'world{number:02}.md'
@@ -111,7 +118,7 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
         assert summary.replace('### ', '#### ') in final_solution, (world, 'summary')
@@ -161,6 +168,9 @@ for number, name in enumerate(worlds, 1):
         section = sections[i - 1]
         assert section.startswith(f'{i}問　{title}\n'), (file, chapter, 'title')
         intro = re.search(r'^Introduction "((?:[^"\\]|\\.)*)"', src, re.M)[1].strip()
+        for passage in (intro, *intro.split('\n\n')):
+            if passage.strip():
+                introductions.setdefault(normalize_prose(passage), []).append((file, goal))
         assert intro.replace('\\\\', '\\').replace(r'\"', '"') in section, (file, chapter, 'introduction')
         recap_md = recap.replace('\\\\', '\\').replace(r'\"', '"')
         if ((name == 'Propositions' and i in (3, 14, 15, 16))
@@ -175,7 +185,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'Relations' and i in (15, 21, 28))
                 or (name == 'EquivalenceRelations' and i in (3, 16, 25, 30))
                 or (name == 'OrderRelations' and i in (16, 28, 32, 41))
-                or (name == 'Maps' and i in (7, 13, 24, 31))):
+                or (name == 'Maps' and i in (7, 13, 24, 31))
+                or (name == 'Bijections' and i in (10, 15, 25, 31))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -208,6 +219,14 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'Bijections' and i in (25, 31):
+                rows = [[v.strip() for v in row.strip('|').split('|')] for row in answer.splitlines()
+                        if row.startswith('|')][2:]
+                domains = ([('ℤ', 'ℤ'), ('ℝ', 'ℝ'), ('ℤ', '偶数全体')] if i == 25 else
+                           list(product(('ℝ', '[0, ∞)'), repeat=2)))
+                assert [tuple(r[:2]) for r in rows] == domains, (file, 'map domains')
+                marks = ['○×', '○○', '○○'] if i == 25 else ['××', '×○', '○×', '○○']
+                assert [''.join(r[2:4]) for r in rows] == marks, (file, 'injective/surjective')
             if (name, i) == ('Maps', 7):
                 rows = re.findall(r'^\| [^|]+ \| ([01]) \| ([01]) \| ([○×]) \| ([○×]) \|$', answer, re.M)
                 assert sorted((a, b) for a, b, _, _ in rows) == list(product('01', repeat=2)), file
@@ -286,6 +305,24 @@ for number, name in enumerate(worlds, 1):
                 assert 'Or.inl rfl' in intro and 'Or.inr rfl' in intro, file
             if i in (25, 27):
                 assert '`Set ℕ` 全体' in intro, file
+        if name == 'Bijections':
+            tactics = [t.strip() for _, _, t in groups]
+            assert not re.search(r'途中で使う|第\d+ワールド|補充：|\bcalc\b', title + intro + ''.join(prompts)), file
+            if i == 5:
+                assert tactics[2] == 'ext y', file
+            if i in (18, 19, 23):
+                assert 'congrFun ' in tactics[1] and 'congrArg' not in tactics[1], file
+            if i in (13, 14, 15, 20, 32):
+                assert '選択公理' in (intro if i == 13 else recap), file
+            # Only inspect the guidance available before choosing the witness.
+            clues = {
+                4: r'[/÷]\s*2|2\s*で割', 11: r'[/÷]\s*2|2\s*で割',
+                6: r'[−-]\s*1', 7: r'[−-]\s*1', 8: r'[−-]\s*1',
+                23: r'\btrue\b', 25: r'(?<!\d)1(?!\d)',
+                28: r'平方根|√|Real\.sqrt', 30: r'平方根|√|Real\.sqrt'}
+            if i in clues:
+                guidance = re.sub(r'第\d+[回問]', '', '\n'.join([intro, *prompts[:2]]))
+                assert not re.search(clues[i], guidance), (file, 'witness revealed')
         if name == 'Maps':
             tactics = [t.strip() for _, _, t in groups]
             assert '途中で使う' not in ''.join(prompts) and '第10ワールド' not in intro, file
@@ -421,6 +458,24 @@ for number, name in enumerate(worlds, 1):
         expected.append('example '+goal+'\n'+'\n'.join(steps))
         assert '```lean\n' + expected[-1] + '\n```' in section, (file, chapter, 'proof')
     print(f'PASS: {name}: {len(files)} levels, {hints-before} hints')
+
+# Older docs sometimes prefix the pasted introduction with the declaration name.
+# A theorem may repeat its own lesson's text when their full statements match.
+copies = []
+for folder in ('Topics', 'Doc'):
+    for topic in sorted((root / 'Game' / folder).rglob('*.lean')):
+        source = topic.read_text(encoding='utf-8')
+        docs = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\s*(?:Definition|Theorem|Tactic)Doc\s+(\S+)', source)
+        for description, key in docs:
+            prose = re.sub(r'^`[^`\n]+`[ \t]*\n', '', description.strip())
+            body = re.sub('^' + re.escape(key) + '[:：]', '', normalize_prose(prose))
+            body = re.sub(r'^[^。]*で用いる(?:定理|定義)。', '', body)
+            for level, statement in introductions.get(body, []):
+                declaration = '\ntheorem ' + key.removeprefix('TextII.') + ' ' + statement + '\n'
+                if topic.stem != level.parent.name or declaration not in source:
+                    copies.append((topic.name, key, level.name))
+assert not copies, ('inventory description copied from a different level introduction', copies)
+print('PASS: no inventory descriptions copied from unrelated level introductions.')
 assert {(20, 7), (20, 8), (21, 8), (29, 37)} <= detours
 assert flexible_pairs, 'All hints are strict'
 print(f'PASS: {flexible_pairs} flexible hint pairs and {len(detours)} levels with have/rcases detours.')
@@ -611,20 +666,20 @@ assert len(list((root/'Game/Levels/OrderRelations').glob('L*.lean'))) == 41
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/OrderRelations').glob('L*.lean'))
 assert not re.search(r'(?<![\w.])(?:Reflexive|Symmetric|Transitive)\s+\(', topics12), 'unqualified relation predicate'
 topics13 = (root/'Game/Topics/Maps.lean').read_text(encoding='utf-8')
-# The unlock level can be one exercise later. The formula must describe the entry itself.
-map_docs = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topics13)
-assert len(map_docs) == len({key for _, key in map_docs}) == 34
-for description, key in map_docs:
-    formula = re.match(r'`(\S+) [^`\n]+`', description.strip())
-    assert formula and formula[1] == key, (key, 'wrong inventory formula')
-    assert description.count('`') >= 4 and 'で用いる定理' not in description, key
+topics14 = (root/'Game/Topics/Bijections.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43)]:
+    entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
+    assert len(entries) == len({key for _, key in entries}) == count
+    for description, key in entries:
+        formula = re.match(r'`(\S+) [^`\n]+`\n\n(.+)', description.strip())
+        assert formula and formula[1] == key, (key, 'wrong inventory formula')
+        assert '`' in formula[2] and 'で用いる定理' not in description, key
 assert '`funext x`' in topics13 and '`x ∈ S ↔ x ∈ T`' in topics13
 for i, lemma in [(4, 'graphUnique'), (6, 'finiteMapCard'), (13, 'squareRange'), (20, 'rangeRestrict'), (25, 'mapCompAssoc'), (26, 'mapIdComp'), (27, 'mapCompId'), (28, 'shiftedRange'), (29, 'shiftedRestrictedRange'), (30, 'shiftedCollision'), (31, 'restrictedNoCollision'), (32, 'addAfterDouble'), (33, 'doubleAfterAdd'), (34, 'differentCompositions')]:
     example = expected[298+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics13, lemma
 assert len(list((root/'Game/Levels/Maps').glob('L*.lean'))) == 34
 assert not any(re.search(r'(?<![\w.])funext(?![\w.])', line) for name in worlds[:worlds.index('Maps')] for p in (root/'Game/Levels'/name).glob('L*.lean') for line in p.read_text(encoding='utf-8').splitlines() if line.startswith('  ') and not line.startswith('  Hint ')), 'funext used before World 13'
-topics14 = (root/'Game/Topics/Bijections.lean').read_text(encoding='utf-8')
 for i, lemma in [(2, 'affineInjective'), (4, 'affineSurjective'), (5, 'surjIffRangeUniv'), (6, 'squareEqualValues'), (7, 'squareNotInjective'), (8, 'squareNotSurjective'), (9, 'affineBijective'), (10, 'bijectiveIffUnique'), (11, 'affineLeft'), (12, 'affineRight'), (14, 'inverseRight'), (15, 'inverseLeft'), (16, 'injectiveOfLeft'), (17, 'surjectiveOfRight'), (18, 'leftFromComp'), (19, 'rightFromComp'), (20, 'bijectiveIffInverse'), (21, 'inverseUnique'), (22, 'oneToTwoLeft'), (23, 'oneToTwoNotRight'), (24, 'doubleIntInjective'), (25, 'doubleIntNotSurjective'), (26, 'nonnegCodomainEqual'), (27, 'squareToNonnegNotInjective'), (28, 'squareToNonnegSurjective'), (29, 'squareOnNonnegInjective'), (30, 'squareOnNonnegSurjective'), (31, 'squareOnNonnegBijective')]:
     example = expected[332+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics14, lemma

@@ -5,9 +5,7 @@ Level 28
 Title "終域を変えると全射"
 
 Introduction "
-平方写像について定義域と終域を別々に変えます。負の出力を除くことと、符号だけ違う二つの入力を除くことの効果を比べます。
-
-終域の元 y は値 `y.val` と非負性 `y.property` を備えています。
+第8問の反例は、新しい終域の元でしょうか。今度は `y : TextII.NonnegReal` が指定されます。`y.val` が表す値と `y.property` が保証する条件を区別して、対応する入力を探しましょう。
 "
 
 /-- 終域を変えると全射。 -/
@@ -15,7 +13,7 @@ Statement : Function.Surjective TextII.squareToNonneg := by
   Hint "非負実数という部分型の任意の元 y を取ります。"
   Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint "出力の値の平方根を入力の証人として選びます。"
+  Hint "二乗して `{y}.val` になる実数を一つ挙げられますか。"
   Hint (hidden := true) "入力例　`refine ⟨Real.sqrt {y}.val, ?_⟩`"
   refine ⟨Real.sqrt y.val, ?_⟩
   Hint "部分型の等号を値の等号に帰着します。"

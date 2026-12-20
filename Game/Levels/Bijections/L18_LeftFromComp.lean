@@ -5,9 +5,7 @@ Level 18
 Title "合成の等号から左逆写像の条件へ"
 
 Introduction "
-`g (f x) = x` は入力を取り戻す条件、`f (g y) = y` は目的の出力を実現する条件です。どちらから使えるか考えてみましょう。
-
-第13ワールドの `congrArg` を利用して、合成写像の等号を値の等号に変えます。
+第11問のような写像の等式 `g ∘ f = id` から、第16問の点ごとの条件を取り出せますか。第13回第16問の `congrFun` で両辺を同じ入力に適用します。
 "
 
 /-- 合成の等号から左逆写像の条件へ。 -/
@@ -15,9 +13,9 @@ Statement {α β : Type*} {f : α → β} {g : β → α} (hl : g ∘ f = id) : 
   Hint "任意の入力 x を取ります。"
   Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint "写像の等号の両辺を {x} に適用して点ごとの等号を得ます。"
-  Hint (hidden := true) "入力例　`exact congrArg (fun k : {α} → {α} => k {x}) {hl}`"
-  exact congrArg (fun k : α → α => k x) hl
+  Hint "`congrFun` に写像の等式 {hl} と入力 {x} を渡しましょう。"
+  Hint (hidden := true) "入力例　`exact congrFun {hl} {x}`"
+  exact congrFun hl x
 
 Conclusion "
 ### 証明を振り返る

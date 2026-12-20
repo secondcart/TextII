@@ -5,7 +5,7 @@ Level 22
 Title "片側逆写像の反例：左の合成"
 
 Introduction "
-`Unit` は一元型、`Bool` は二元型です。`oneToTwo` は `false` を返し、`twoToOne` は () を返します。
+第21問で左右両方の条件がそろうことには意味がありました。元が `()` 一つの `Unit` と二つの値を持つ `Bool` を使って、片方だけ成り立つ例を調べます。`TextII.oneToTwo` で `Bool` に行き、`TextII.twoToOne` で `Unit` に戻るとどうなりますか。
 "
 
 /-- 片側逆写像の反例：左の合成。 -/

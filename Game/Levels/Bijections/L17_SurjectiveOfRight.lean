@@ -5,9 +5,7 @@ Level 17
 Title "右逆写像があれば全射"
 
 Introduction "
-`g (f x) = x` は入力を取り戻す条件、`f (g y) = y` は目的の出力を実現する条件です。どちらから使えるか考えてみましょう。
-
-右逆写像の条件は任意の y について f (g y) = y です。
+第16問と合成の順を入れ替えた `∀ y, f (g y) = y` が `Function.RightInverse g f` です。g が f の右逆写像なら、指定された出力 y に届く入力をどう見つけられますか。
 "
 
 /-- 右逆写像があれば全射。 -/
@@ -15,7 +13,7 @@ Statement {α β : Type*} {f : α → β} {g : β → α} (hr : Function.RightIn
   Hint "終域の任意の元 y を取ります。"
   Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint "右逆写像による値 {g} {y} を入力の証人に選びます。"
+  Hint "右逆の条件を {y} で読んでみましょう。{f} に渡す入力はどの式ですか。"
   Hint (hidden := true) "入力例　`refine ⟨{g} {y}, ?_⟩`"
   refine ⟨g y, ?_⟩
   Hint "右逆写像の条件 {f} ({g} {y}) = {y} を使います。"

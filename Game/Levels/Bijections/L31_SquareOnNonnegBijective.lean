@@ -2,15 +2,13 @@ import Game.Topics.Bijections
 
 World "Bijections"
 Level 31
-Title "補充：非負実数上の平方は全単射"
+Title "非負実数上の平方は全単射"
 
 Introduction "
-平方写像について定義域と終域を別々に変えます。負の出力を除くことと、符号だけ違う二つの入力を除くことの効果を比べます。
-
-二つの性質を組み合わせて、非負実数上の平方写像が全単射であることを示します。
+第29・30問を合わせると、非負実数を一つ決めたとき、それを二乗の結果として与える非負実数は何個あるでしょうか。第9問と同じように二つの性質をまとめます。
 "
 
-/-- 補充：非負実数上の平方は全単射。 -/
+/-- 非負実数上の平方は全単射。 -/
 Statement : Function.Bijective TextII.squareOnNonneg := by
   Hint "単射性と全射性に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
@@ -27,4 +25,8 @@ NewTheorem TextII.squareOnNonnegInjective TextII.squareOnNonnegSurjective
 Conclusion "
 ### 証明を振り返る
 定義域と終域の両方を非負実数にそろえると、どの値にも非負の平方根がちょうど一つあります。これが平方写像の全単射性です。
+
+### 紙で考える課題
+
+平方写像の定義域と終域をそれぞれ ℝ または [0, ∞) にした四通りについて、単射か、全射かを表にしてください。入力を制限すると何が変わり、出力の行き先を制限すると何が変わるでしょうか。
 "

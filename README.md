@@ -80,7 +80,9 @@
 
 [第12回の改訂](REVIEW_CHANGES.md#第12回の改訂) では、三つの真部分集合で同じ証明を繰り返していた第14〜16問を、極大元が最大元とは限らない理由を調べる三問に改めました。**第15・16問は命題を変更しました。** [解説](docs/world12.md) に第16・28・32・41問の紙の課題と解答例があり、[ハッセ図](docs/world12-hasse.svg) と [補助教材](Test/World12Supplement.lean) でも確かめられます。
 
-[第13回の改訂](REVIEW_CHANGES.md#第13回の改訂) では、写像の定義・定理34項目に対応する式と使い方を載せ、`funext` と `congrFun` の向きを比べられるようにしました。[解説](docs/world13.md) の第7・13・24・31問には紙の課題と解答例があります。[補助教材](Test/World13Supplement.lean) で表の値や反例を確認できます。全996問の模範解答は計4,289手です。
+[第13回の改訂](REVIEW_CHANGES.md#第13回の改訂) では、写像の定義・定理34項目に対応する式と使い方を載せ、`funext` と `congrFun` の向きを比べられるようにしました。[解説](docs/world13.md) の第7・13・24・31問には紙の課題と解答例があります。[補助教材](Test/World13Supplement.lean) で表の値や反例を確認できます。
+
+[第14回の改訂](REVIEW_CHANGES.md#第14回の改訂) では、定義と定理43項目の冒頭に式を載せました。`Classical.choose` で元を選ぶことと、`Classical.choose_spec` でその性質を確かめることを区別します。[解説](docs/world14.md) の第10・15・25・31問には紙の課題と解答例があります。[補助教材](Test/World14Supplement.lean) では、3 元集合から 2 元集合に単射が存在しないことや、非負実数上の平方根が平方写像の両側の逆写像になることを確認できます。全996問の模範解答は計4,288手です。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
@@ -104,18 +106,25 @@ lake env lean Test/World10Supplement.lean
 lake env lean Test/World11Supplement.lean
 lake env lean Test/World12Supplement.lean
 lake env lean Test/World13Supplement.lean
+lake env lean Test/World14Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py
 ```
 
-- `scripts/check_project.py` は全回の import、分岐ごとの解禁、各回の解説ページと導入・模範解答・まとめの一致、Lean の名前のコード表示、二段ヒントの形式、`Branch` と通常の証明の合流点、連続する同文ヒントの有無を確認します。Git 管理中のパスにコロンが残っていれば停止します。
+- `scripts/check_project.py` は全回の import、分岐ごとの解禁、各回の解説ページと導入・模範解答・まとめの一致、Lean の名前のコード表示、二段ヒントの形式、`Branch` と通常の証明の合流点、連続する同文ヒントの有無を確認します。インベントリの説明文が別の問題の導入と一致していないかも調べます。Git 管理中のパスにコロンが残っていれば停止します。
 - `Test/ModelSolutions.lean` で全問の解答を通常の Lean に通します。各回の `Game/Topics` には、次の問題で使う補題の証明と定義が入っています。
 - `scripts/check_hints.py` はビルド後に実行します。ゲームデータの経路・件数・言語を照合し、GameServer のヒント検索で模範解答の各段階に方針と正しい一行が一つずつ返ることを検査します。`have` を追加した例や、別の仮定名で `rcases` を使う例も検査します。ブラウザでのレイアウトやキー操作は対象外です。
 - `scripts/patch_gamedata_compat.py` は配布用 JSON に旧形式の `lemmas` 欄を補います。
 - 教材の言語は `Game.lean` の `Languages` と `.i18n/config.json` の `sourceLang` で日本語を指定します。ゲーム本体の操作名は表示環境により英語のままの場合があります。
 
 メモリ使用量を抑えたい場合は、ビルド前に `export LEAN_NUM_THREADS=2` を実行して同時処理数を減らせます。依存関係を更新する場合を除き、同梱したマニフェストを使ってください。
+
+### GameServer を更新するときの確認
+
+[第13回第15問](Game/Levels/Maps/L15_AbsSqrt.lean) では、`Eq.symm` を解放したうえで `GameServer.modifyCurLevel` を使い、末尾の名前 `symm` を `theorems.new` と `theorems.hidden` の両方に追加しています。現在の GameServer は `(…).symm` の末尾も個別に検査するためです。これで従来の入力が使え、定理一覧には `Eq.symm` だけが表示されます。
+
+この処理は GameServer 内部のレベルデータに依存します。更新後は `python3 scripts/check_hints.py` を実行し、第15問で `funext x` に続けて `exact (Real.sqrt_sq_eq_abs x).symm` が通ることと、一覧に単独の `symm` が出ないことを確認してください。
 
 ## GitHub Actions と配布
 

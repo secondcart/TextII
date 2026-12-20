@@ -5,7 +5,7 @@ Level 2
 Title "一次写像は単射"
 
 Introduction "
-`affine` は実数を 2x+1 に対応させる写像です。出力の等号から入力の等号を導きます。
+実数を 2 倍して 1 を足す写像 `TextII.affine` で、違う入力が同じ出力になるでしょうか。二つの出力を等しいと置き、入力の間にどんな関係があるか調べます。
 "
 
 /-- 一次写像は単射。 -/
@@ -13,7 +13,7 @@ Statement : Function.Injective TextII.affine := by
   Hint "任意の実数 a, b と `affine a = affine b` を仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint "一次写像の定義を仮定に展開します。仮定の型を定義の中身で読み替えます。"
+  Hint "仮定 {hab} を、二つの一次式が等しいという形で書いてみましょう。"
   Hint (hidden := true) "入力例　`change 2 * {a} + 1 = 2 * {b} + 1 at {hab}`"
   change 2 * a + 1 = 2 * b + 1 at hab
   Hint "一次式の等号から {a} = {b} を導きます。"

@@ -5,9 +5,7 @@ Level 27
 Title "終域を変えても非単射"
 
 Introduction "
-平方写像について定義域と終域を別々に変えます。負の出力を除くことと、符号だけ違う二つの入力を除くことの効果を比べます。
-
-終域を非負実数に変更した平方写像について、単射性の否定を証明します。
+第26問の二つの入力は、終域を狭めた後も区別できるでしょうか。第7問で単射性を否定したときの論法を使ってみましょう。
 "
 
 /-- 終域を変えても非単射。 -/
@@ -16,9 +14,9 @@ Statement : ¬ Function.Injective TextII.squareToNonneg := by
   Hint (hidden := true) "入力例　`intro hf`"
   intro hf
   Hint (strict := true) "前問の出力の等号から入力の等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`have hbad : (1 : ℝ) = -1 := {hf} TextII.nonnegCodomainEqual`"
-  have hbad : (1 : ℝ) = -1 := hf TextII.nonnegCodomainEqual
-  Hint "1 = -1 は矛盾です。"
+  Hint (hidden := true) (strict := true) "入力例　`have hbad := {hf} TextII.nonnegCodomainEqual`"
+  have hbad := hf TextII.nonnegCodomainEqual
+  Hint "単射性から得た等式 {hbad} は成り立つでしょうか。"
   Hint (hidden := true) "入力例　`norm_num at {hbad}`"
   norm_num at hbad
 

@@ -2,20 +2,18 @@ import Game.Topics.Bijections
 
 World "Bijections"
 Level 30
-Title "補充：非負実数上の平方は全射"
+Title "非負実数上の平方は全射"
 
 Introduction "
-平方写像について定義域と終域を別々に変えます。負の出力を除くことと、符号だけ違う二つの入力を除くことの効果を比べます。
-
-今度は入力も部分型です。平方根が非負である証明も必要です。
+第28問で見つけた入力は、定義域を非負実数に狭めた後も使えますか。今度は入力の値と、それが新しい定義域に入る証明の両方が必要です。
 "
 
-/-- 補充：非負実数上の平方は全射。 -/
+/-- 非負実数上の平方は全射。 -/
 Statement : Function.Surjective TextII.squareOnNonneg := by
   Hint "任意の非負実数 y を取ります。"
   Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint "平方根の値と非負性をまとめ、部分型の元を証人に選びます。"
+  Hint "二乗して `{y}.val` になる候補は何ですか。その値の非負性も一緒に示しましょう。"
   Hint (hidden := true) "入力例　`refine ⟨⟨Real.sqrt {y}.val, Real.sqrt_nonneg _⟩, ?_⟩`"
   refine ⟨⟨Real.sqrt y.val, Real.sqrt_nonneg _⟩, ?_⟩
   Hint "部分型の等号を値の等号に帰着します。"

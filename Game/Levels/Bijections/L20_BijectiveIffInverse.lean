@@ -5,9 +5,7 @@ Level 20
 Title "全単射と逆写像の存在"
 
 Introduction "
-`g (f x) = x` は入力を取り戻す条件、`f (g y) = y` は目的の出力を実現する条件です。どちらから使えるか考えてみましょう。
-
-補助定理を組み合わせて、全単射と逆写像の対応の両方向を証明します。
+第14・15問で作った一つの写像が、二つの合成の条件を同時に満たすことを確かめましょう。逆に、そのような写像が与えられたら、第16〜19問のどの結果から単射性と全射性が戻りますか。
 "
 
 /-- 全単射と逆写像の存在。 -/
@@ -15,13 +13,13 @@ Statement {α β : Type*} (f : α → β) : Function.Bijective f ↔ ∃ g : β 
   Hint "同値の二方向を証明します。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint "まず {f} の全単射性を仮定し、逆写像を作る方向から始めます。"
   Hint (hidden := true) "入力例　`intro hf`"
   intro hf
   Hint "単射性と全射性を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hf} with ⟨hi, hs⟩`"
   rcases hf with ⟨hi, hs⟩
-  Hint "全射性から構成した逆向きの写像を選び、二つの合成の等号を残します。"
+  Hint "第14・15問で左右両方の条件を確かめたのはどの写像ですか。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.inverseOfSurj {f} {hs}, ?_, ?_⟩`"
   refine ⟨TextII.inverseOfSurj f hs, ?_, ?_⟩
   Hint "左側の合成の等号を各入力 x の値の等号に帰着します。"
@@ -62,5 +60,5 @@ NewTheorem TextII.injectiveOfLeft TextII.surjectiveOfRight TextII.leftFromComp T
 
 Conclusion "
 ### 紙の証明
-全単射なら各出力にただ一つの原像があり、その原像を返す写像が両側の逆写像になります。逆に両側の逆写像があれば、左逆で入力を復元でき、右逆でどの出力にも原像を与えられます。
+全単射なら、第14問で選択公理を使って作った右逆写像が、第15問により左逆写像にもなります。各点での等式から写像の外延性で合成の等式が得られます。逆に、両側の逆写像が与えられれば、左逆の条件から単射性、右逆の条件から全射性が従います。この向きでは新たに入力を選ぶ必要はありません。
 "

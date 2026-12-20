@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -223,6 +223,12 @@ def main():
         ('PowersetsProducts', 29, 'theorems', 'trans', False),
         ('EquivalenceRelations', 10, 'theorems', 'trans', False),
         ('Bijections', 10, 'theorems', 'trans', False),
+        ('Bijections', 13, 'definitions', 'Classical.choose', False),
+        ('Bijections', 13, 'theorems', 'Classical.choose_spec', False),
+        ('Bijections', 14, 'definitions', 'TextII.inverseOfSurj', False),
+        ('Bijections', 15, 'theorems', 'TextII.inverseRight', False),
+        ('Bijections', 18, 'theorems', 'congrFun', False),
+        ('Bijections', 32, 'theorems', 'TextII.bijectiveIffInverse', False),
         ('OrderRelations', 3, 'theorems', 'Subtype.ext', False),
         ('Maps', 15, 'theorems', 'Eq.symm', False),
         ('Maps', 15, 'theorems', 'symm', False),
@@ -320,6 +326,14 @@ def main():
                 # The example must use the learner's name for the assumed function equality.
                 alt = [re.sub(r'\bh\b', 'sameMaps', t) for t in proof]
                 replay(alt, check_from=1)
+            if world == 'Bijections' and index in (18, 19, 23):
+                # Replay the evaluation of a function equality with a learner's names.
+                names = {'x': 'u', 'y': 'v', 'h': 'sameMaps'}
+                alt = [re.sub(r'\b(?:x|y|h)\b', lambda m: names[m[0]], t) for t in proof]
+                replay(alt, check_from=1)
+                if index == 23:
+                    # A new have-name is chosen by the learner only after seeing its hint.
+                    replay([t.replace('hbad', 'impossible') for t in alt], check_from=2)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -346,6 +360,7 @@ def main():
     print(f'PASS: {len(power_items)} world 9 inventory descriptions and 12 unlock positions.')
     print(f'PASS: {len(relation_items)} world 10 descriptions. World 9 disables decide only at levels 21 and 24.')
     print(f'PASS: 44 world 11 and 64 world 12 inventory descriptions, level 16 unlock and {order_renamed} renamed proofs.')
+    print('PASS: 43 world 14 inventory descriptions, 6 unlocks and 4 renamed proofs.')
     print('PASS: 34 world 13 inventory descriptions, funext, symmetry display and 2 renamed proofs.')
 
 

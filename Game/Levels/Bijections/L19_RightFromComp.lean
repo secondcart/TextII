@@ -5,9 +5,7 @@ Level 19
 Title "合成の等号から右逆写像の条件へ"
 
 Introduction "
-`g (f x) = x` は入力を取り戻す条件、`f (g y) = y` は目的の出力を実現する条件です。どちらから使えるか考えてみましょう。
-
-今度は終域上の合成写像を考えます。
+第18問では定義域の元に注目しました。`f ∘ g = id` から第17問の条件を得るには、どちらの型の元に両辺を適用すればよいでしょうか。
 "
 
 /-- 合成の等号から右逆写像の条件へ。 -/
@@ -15,9 +13,9 @@ Statement {α β : Type*} {f : α → β} {g : β → α} (hr : f ∘ g = id) : 
   Hint "任意の出力 y を取ります。"
   Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint "写像の等号の両辺を {y} に適用します。"
-  Hint (hidden := true) "入力例　`exact congrArg (fun k : {β} → {β} => k {y}) {hr}`"
-  exact congrArg (fun k : β → β => k y) hr
+  Hint "写像の等式 {hr} の両辺を {y} に適用すると、右逆の条件が得られます。"
+  Hint (hidden := true) "入力例　`exact congrFun {hr} {y}`"
+  exact congrFun hr y
 
 Conclusion "
 ### 証明を振り返る

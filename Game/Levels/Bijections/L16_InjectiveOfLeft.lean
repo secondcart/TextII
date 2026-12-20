@@ -5,7 +5,7 @@ Level 16
 Title "左逆写像があれば単射"
 
 Introduction "
-左逆写像の条件は任意の x について g (f x) = x です。このゲームの `calc` を一手ずつの書き換えに直しています。
+今度は逆に、`∀ x, g (f x) = x` を仮定します。これが `Function.LeftInverse g f`、つまり g が f の左逆写像であるという条件です。二つの出力が等しいとき、両辺に g を作用させて何を取り戻せますか。
 "
 
 /-- 左逆写像があれば単射。 -/
@@ -13,7 +13,7 @@ Statement {α β : Type*} {f : α → β} {g : β → α} (hl : Function.LeftInv
   Hint "任意の入力 a, b と出力の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "等号の両辺に {g} を適用します。途中で使う `{g} ({f} {a}) = {g} ({f} {b})` を先に示しましょう。"
+  Hint (strict := true) "出力の等式 {hab} の両辺にどの写像を作用させれば、左逆の仮定 {hl} を使える形になりますか。"
   Hint (hidden := true) (strict := true) "入力例　`have heq : {g} ({f} {a}) = {g} ({f} {b}) := congrArg {g} {hab}`"
   have heq : g (f a) = g (f b) := congrArg g hab
   Hint "左逆写像の条件で両辺を元の入力に戻します。"

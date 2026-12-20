@@ -5,9 +5,7 @@ Level 5
 Title "全射と像が終域に一致すること"
 
 Introduction "
-単射は同じ出力を生む入力が高々一つであること、全射は各出力に少なくとも一つ入力があることです。
-
-第13ワールドの像 `Set.range` を用いて全射の定義を別の形で表現します。
+第13回の `Set.range f` は、実際に出力できる値の集合でした。第3問の条件を、像と終域全体 `Set.univ` の関係としてどう表せるでしょうか。
 "
 
 /-- 全射と像が終域に一致すること。 -/
@@ -15,15 +13,12 @@ Statement {α β : Type*} (f : α → β) : Function.Surjective f ↔ Set.range 
   Hint "同値を二方向に分けます。最初は `Function.Surjective {f} → range {f} = univ` です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint "まず {f} が全射だと仮定しましょう。"
   Hint (hidden := true) "入力例　`intro hf`"
   intro hf
-  Hint "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "終域の任意の元 y を取ります。"
-  Hint (hidden := true) "入力例　`intro y`"
-  intro y
+  Hint "集合の外延性で、任意の y がそれぞれの集合に入る条件を比べます。"
+  Hint (hidden := true) "入力例　`ext y`"
+  ext y
   Hint "同値を二方向に分けます。最初は `{y} ∈ range {f} → {y} ∈ univ` です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor

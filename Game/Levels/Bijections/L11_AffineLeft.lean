@@ -5,7 +5,7 @@ Level 11
 Title "一次写像の逆：左から合成"
 
 Introduction "
-一次写像の逆の候補は y ↦ (y-1)/2 です。まず `g ∘ f = id` を確認します。
+第4問で出力から入力を求めた手順を写像 `TextII.affineInv` として使います。まず `TextII.affine` を作用させ、次にその操作を逆順に取り消すと、どの入力も元に戻るでしょうか。
 "
 
 /-- 一次写像の逆：左から合成。 -/
@@ -13,7 +13,7 @@ Statement : TextII.affineInv ∘ TextII.affine = id := by
   Hint "写像の外延性により任意の入力 x での等号を示します。"
   Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint "`affine` の後に `affineInv` を作用させる式に展開します。"
+  Hint "一次写像を先に、元に戻す操作を後に計算すると、どんな式になりますか。"
   Hint (hidden := true) "入力例　`change (2 * {x} + 1 - 1) / 2 = {x}`"
   change (2 * x + 1 - 1) / 2 = x
   Hint "計算によって元の {x} に戻ることを示します。"

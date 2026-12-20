@@ -2836,8 +2836,7 @@ example : Function.Surjective TextII.affine := by
 example {α β : Type*} (f : α → β) : Function.Surjective f ↔ Set.range f = Set.univ := by
   constructor
   intro hf
-  apply Set.ext
-  intro y
+  ext y
   constructor
   intro hy
   exact True.intro
@@ -2857,7 +2856,7 @@ example : TextII.squareMap 1 = TextII.squareMap (-1) := by
 -- 14.7 平方写像は単射でない
 example : ¬ Function.Injective TextII.squareMap := by
   intro hf
-  have hbad : (1 : ℝ) = -1 := hf TextII.squareEqualValues
+  have hbad := hf TextII.squareEqualValues
   norm_num at hbad
 
 -- 14.8 平方写像は全射でない
@@ -2937,12 +2936,12 @@ example {α β : Type*} {f : α → β} {g : β → α} (hr : Function.RightInve
 -- 14.18 合成の等号から左逆写像の条件へ
 example {α β : Type*} {f : α → β} {g : β → α} (hl : g ∘ f = id) : Function.LeftInverse g f := by
   intro x
-  exact congrArg (fun k : α → α => k x) hl
+  exact congrFun hl x
 
 -- 14.19 合成の等号から右逆写像の条件へ
 example {α β : Type*} {f : α → β} {g : β → α} (hr : f ∘ g = id) : Function.RightInverse g f := by
   intro y
-  exact congrArg (fun k : β → β => k y) hr
+  exact congrFun hr y
 
 -- 14.20 全単射と逆写像の存在
 example {α β : Type*} (f : α → β) : Function.Bijective f ↔ ∃ g : β → α, g ∘ f = id ∧ f ∘ g = id := by
@@ -2980,7 +2979,7 @@ example : TextII.twoToOne ∘ TextII.oneToTwo = id := by
 -- 14.23 片側逆写像の反例：右の合成は異なる
 example : TextII.oneToTwo ∘ TextII.twoToOne ≠ id := by
   intro h
-  have hbad : false = true := congrArg (fun k : Bool → Bool => k true) h
+  have hbad : false = true := congrFun h true
   cases hbad
 
 -- 14.24 整数の二倍は単射
@@ -3004,7 +3003,7 @@ example : TextII.squareToNonneg 1 = TextII.squareToNonneg (-1) := by
 -- 14.27 終域を変えても非単射
 example : ¬ Function.Injective TextII.squareToNonneg := by
   intro hf
-  have hbad : (1 : ℝ) = -1 := hf TextII.nonnegCodomainEqual
+  have hbad := hf TextII.nonnegCodomainEqual
   norm_num at hbad
 
 -- 14.28 終域を変えると全射
@@ -3014,7 +3013,7 @@ example : Function.Surjective TextII.squareToNonneg := by
   apply Subtype.ext
   exact Real.sq_sqrt y.property
 
--- 14.29 補充：非負実数上の平方は単射
+-- 14.29 非負実数上の平方は単射
 example : Function.Injective TextII.squareOnNonneg := by
   intro a b hab
   have hs : a.val ^ 2 = b.val ^ 2 := congrArg Subtype.val hab
@@ -3023,14 +3022,14 @@ example : Function.Injective TextII.squareOnNonneg := by
   apply Subtype.ext
   exact hr
 
--- 14.30 補充：非負実数上の平方は全射
+-- 14.30 非負実数上の平方は全射
 example : Function.Surjective TextII.squareOnNonneg := by
   intro y
   refine ⟨⟨Real.sqrt y.val, Real.sqrt_nonneg _⟩, ?_⟩
   apply Subtype.ext
   exact Real.sq_sqrt y.property
 
--- 14.31 補充：非負実数上の平方は全単射
+-- 14.31 非負実数上の平方は全単射
 example : Function.Bijective TextII.squareOnNonneg := by
   constructor
   exact TextII.squareOnNonnegInjective
@@ -3040,8 +3039,6 @@ example : Function.Bijective TextII.squareOnNonneg := by
 example : ∃ g : TextII.NonnegReal → TextII.NonnegReal, g ∘ TextII.squareOnNonneg = id ∧ TextII.squareOnNonneg ∘ g = id := by
   apply (TextII.bijectiveIffInverse TextII.squareOnNonneg).mp
   exact TextII.squareOnNonnegBijective
-
-open Set
 
 -- 15.1 像の所属条件
 example {α β : Type*} (f : α → β) (S : Set α) (y : β) : y ∈ f '' S ↔ ∃ x ∈ S, f x = y := by
