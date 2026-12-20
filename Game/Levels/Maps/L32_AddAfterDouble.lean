@@ -5,9 +5,7 @@ Level 32
 Title "二倍してから足す"
 
 Introduction "
-倍にする操作と 1 を足す操作を比べます。結合する順序と、関数を適用する順序は区別しましょう。
-
-f(x)=2x、g(x)=x+1 とします。まず f、次に g を適用します。
+ここからは `TextII.doubleMap` で実数を二倍します。第22問のように一つの入力を追い、今度は合成を一つの式で書いた写像と比較しましょう。
 "
 
 /-- 二倍してから足す。 -/
@@ -15,7 +13,7 @@ Statement : TextII.addOne ∘ TextII.doubleMap = (fun x : ℝ => 2 * x + 1) := b
   Hint "任意の入力で比較します。"
   Hint (hidden := true) "入力例　`funext x`"
   funext x
-  Hint "定義を展開すると同じ式です。"
+  Hint "合成を開き、二倍されるのがどの部分かを右辺と比べましょう。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

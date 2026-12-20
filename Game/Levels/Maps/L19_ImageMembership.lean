@@ -5,14 +5,12 @@ Level 19
 Title "部分集合の像の所属条件"
 
 Introduction "
-部分型の元 x は、値 `x.val` と条件の証明 `x.property` を持ちます。写像に渡す値と所属を示す証拠を区別しましょう。
-
-`range` は定義域全体の像、`image` は部分集合の像です。
+第12問の `Set.range f` では定義域全体から入力を探しました。`Set.image f S` は S の元から得られる出力の集合で、`f '' S` とも書きます。入力にどの条件が加わりますか。
 "
 
 /-- 部分集合の像の所属条件。 -/
 Statement {α β : Type*} (f : α → β) (S : Set α) (y : β) : y ∈ Set.image f S ↔ ∃ x ∈ S, f x = y := by
-  Hint "`Set.image` の定義から両辺は同じです。"
+  Hint "出力 {y} を作る入力が {S} に属する条件は、右辺のどこにありますか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

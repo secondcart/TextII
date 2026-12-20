@@ -5,9 +5,7 @@ Level 24
 Title "合成は一般に可換でない"
 
 Introduction "
-`g ∘ f` は f を先に計算します。写像の等号を示すには、入力を一つ固定して出力が等しくなる理由を探します。
-
-写像が異なることを示すには、値が異なる入力を一つ選べば十分です。
+第22・23問で得た二つの式は、すべての入力で同じ値を返すでしょうか。写像が等しいと仮定し、第16問の方法で、違いが分かる入力を探しましょう。
 "
 
 /-- 合成は一般に可換でない。 -/
@@ -15,17 +13,21 @@ Statement : TextII.squareMap ∘ TextII.addOne ≠ TextII.addOne ∘ TextII.squa
   Hint "二つの写像が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "入力1における値の等号を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`have hval := congrArg (fun k : ℝ → ℝ => k 1) {h}`"
-  have hval := congrArg (fun k : ℝ → ℝ => k 1) h
-  Hint "合成の定義を展開して具体的な数値の等号にします。"
+  Hint (strict := true) "どの入力なら二つの合成の値が違いますか。その入力での等式を第16問の方法で取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`have hval := congrFun {h} 1`"
+  have hval := congrFun h 1
+  Hint "`{hval}` の両辺で、合成と二つの写像の定義を開きましょう。"
   Hint (hidden := true) "入力例　`simp only [Function.comp_apply, TextII.squareMap, TextII.addOne] at {hval}`"
   simp only [Function.comp_apply, TextII.squareMap, TextII.addOne] at hval
-  Hint "4と2の等号は矛盾です。"
+  Hint "`{hval}` の両辺を数値に直すと、本当に同じ値になりますか。"
   Hint (hidden := true) "入力例　`norm_num at {hval}`"
   norm_num at hval
 
 Conclusion "
 ### 証明を振り返る
-1 に対し、1 を足してから平方すると 4、平方してから 1 を足すと 2 です。一つの入力で値が違うので二つの合成は異なります。
+例えば入力を 1 にすると、先に 1 を足した場合は 4、先に二乗した場合は 2 です。写像が等しければこの入力でも値は一致するはずなので、二つの合成は異なります。
+
+### 紙で考える課題
+
+実数上で f(x) = x + 1、g(x) = x² とします。x = 0, 1, −1 のそれぞれで (g ∘ f)(x) と (f ∘ g)(x) を計算し、表にしましょう。二つの写像が異なることを判断するには、どの行だけで十分ですか。
 "

@@ -6,14 +6,14 @@ Level 11
 Title "空の定義域からの写像は一つ"
 
 Introduction "
-定義域が空なら出力の選択肢はありません。`Fin.elim0` は `Fin 0` の元が存在しないことから任意の型の値を導きます。終域が空の場合も成立します。
+`Fin 0` には入力が一つもありません。終域が空でも、そこへの写像は作れるでしょうか。`Fin.elim0` は、存在し得ない `Fin 0` の元を引数に取って任意の型の値を返せる関数です。一意性には第10問の外延性が使えます。
 "
 
 /-- 空の定義域からの写像は一つ。 -/
 Statement {β : Type*} : ∃! f : Fin 0 → β, True := by
-  Hint "空の型からの写像を証人にし、`True` の証明を与えます。"
-  Hint (hidden := true) "入力例　`refine ⟨fun i => Fin.elim0 i, True.intro, ?_⟩`"
-  refine ⟨fun i => Fin.elim0 i, True.intro, ?_⟩
+  Hint "空の型を定義域とする関数には何が使えますか。その関数と `True` の証明を与え、一意性を残します。"
+  Hint (hidden := true) "入力例　`refine ⟨Fin.elim0, True.intro, ?_⟩`"
+  refine ⟨Fin.elim0, True.intro, ?_⟩
   Hint "別の写像 g を取ります。"
   Hint (hidden := true) "入力例　`intro g hg`"
   intro g hg

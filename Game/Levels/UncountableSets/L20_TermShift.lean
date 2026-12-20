@@ -21,7 +21,7 @@ Statement (s : TextII.BitSeq) (n : ℕ) : TextII.bitTerm s (n + 1) = (1 / 3 : �
   Hint (hidden := true) "入力例　`ring`"
   ring
 
-NewTheorem pow_succ congrFun
+NewTheorem pow_succ
 
 Conclusion "
 ### 紙の証明

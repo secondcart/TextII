@@ -1,3 +1,4 @@
+import Game.Doc.Support
 import Game.Topics.Maps
 
 World "Maps"
@@ -5,16 +6,18 @@ Level 16
 Title "写像の等号から値の等号へ"
 
 Introduction "
-`congrArg` は等号の両辺に同じ関数を適用します。ここでは写像を受け取り入力 x における値を返す関数を使います。
+第10問では各点の等式から写像の等号を示しました。逆に、すでに `h : f = g` があるとき、ある入力 x での等式を取り出すには `congrFun h x` を使います。
 "
 
 /-- 写像の等号から値の等号へ。 -/
 Statement {α β : Type*} (f g : α → β) (h : f = g) (x : α) : f x = g x := by
-  Hint "入力 {x} で評価する写像を等号の両辺に適用します。"
-  Hint (hidden := true) "入力例　`exact congrArg (fun k : {α} → {β} => k {x}) {h}`"
-  exact congrArg (fun k : α → β => k x) h
+  Hint "写像の等式 {h} と入力 {x} を、値の等式を返す補題に渡しましょう。"
+  Hint (hidden := true) "入力例　`exact congrFun {h} {x}`"
+  exact congrFun h x
+
+NewTheorem congrFun
 
 Conclusion "
 ### 証明を振り返る
-等しい二写像を一つの入力 x で評価すれば、得られる値も等しくなります。関数の外延性と逆向きの使い方です。
+`congrFun h x` は二つの写像が等しいという仮定から、入力 x での値の等式を取り出します。第10問の `funext` で写像の等号を示すときは、すべての入力で値が一致することが必要でした。
 "

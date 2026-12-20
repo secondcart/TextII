@@ -5,12 +5,12 @@ Level 14
 Title "終域を非負実数に変更する"
 
 Introduction "
-`squareToNonneg` の終域 `NonnegReal` は非負性の証明を持つ部分型です。`squareMap` の終域は ℝ です。型が異なるので二つの写像をそのまま等号で比較できません。
+第13問を踏まえ、平方写像の終域を `TextII.NonnegReal` に替えます。出力には非負性の証明が付きます。元の写像と型が異なるので、`.val` で実数の部分を取り出して比べましょう。
 "
 
 /-- 終域を非負実数に変更する。 -/
 Statement (x : ℝ) : (TextII.squareToNonneg x).val = TextII.squareMap x := by
-  Hint "部分型の値を取り出すと同じ平方です。"
+  Hint "`.val` を取ると、値と証明の組のうちどちらが残りますか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

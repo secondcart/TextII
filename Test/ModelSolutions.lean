@@ -2652,7 +2652,7 @@ example {α β : Type*} (f g : α → β) (h : ∀ x, f x = g x) : f = g := by
 
 -- 13.11 空の定義域からの写像は一つ
 example {β : Type*} : ∃! f : Fin 0 → β, True := by
-  refine ⟨fun i => Fin.elim0 i, True.intro, ?_⟩
+  refine ⟨Fin.elim0, True.intro, ?_⟩
   intro g hg
   funext i
   exact Fin.elim0 i
@@ -2663,8 +2663,7 @@ example {α β : Type*} (f : α → β) (y : β) : y ∈ Set.range f ↔ ∃ x, 
 
 -- 13.13 平方写像の像は非負の実数全体
 example : Set.range TextII.squareMap = Set.Ici (0 : ℝ) := by
-  apply Set.ext
-  intro y
+  ext y
   change (∃ x : ℝ, x ^ 2 = y) ↔ 0 ≤ y
   constructor
   intro hy
@@ -2683,11 +2682,11 @@ example (x : ℝ) : (TextII.squareToNonneg x).val = TextII.squareMap x := by
 -- 13.15 式が異なっても等しい写像
 example : (fun x : ℝ => |x|) = (fun x : ℝ => Real.sqrt (x ^ 2)) := by
   funext x
-  exact (Real.sqrt_sq_eq_abs x).symm
+  exact Eq.symm (Real.sqrt_sq_eq_abs x)
 
 -- 13.16 写像の等号から値の等号へ
 example {α β : Type*} (f g : α → β) (h : f = g) (x : α) : f x = g x := by
-  exact congrArg (fun k : α → β => k x) h
+  exact congrFun h x
 
 -- 13.17 恒等写像
 example {α : Type*} (x : α) : id x = x := by
@@ -2703,8 +2702,7 @@ example {α β : Type*} (f : α → β) (S : Set α) (y : β) : y ∈ Set.image 
 
 -- 13.20 制限した写像の像と部分集合の像
 example {α β : Type*} (f : α → β) (S : Set α) : Set.range (TextII.restrictTo f S) = Set.image f S := by
-  apply Set.ext
-  intro y
+  ext y
   constructor
   intro h
   rcases h with ⟨x, hx⟩
@@ -2728,7 +2726,7 @@ example (x : ℝ) : (TextII.addOne ∘ TextII.squareMap) x = x ^ 2 + 1 := by
 -- 13.24 合成は一般に可換でない
 example : TextII.squareMap ∘ TextII.addOne ≠ TextII.addOne ∘ TextII.squareMap := by
   intro h
-  have hval := congrArg (fun k : ℝ → ℝ => k 1) h
+  have hval := congrFun h 1
   simp only [Function.comp_apply, TextII.squareMap, TextII.addOne] at hval
   norm_num at hval
 
@@ -2749,8 +2747,7 @@ example {α β : Type*} (f : α → β) : f ∘ id = f := by
 
 -- 13.28 元の写像の像
 example : Set.range TextII.shiftedSquare = Set.Ici (-1 : ℝ) := by
-  apply Set.ext
-  intro y
+  ext y
   change (∃ x : ℝ, x ^ 2 - 1 = y) ↔ -1 ≤ y
   constructor
   intro hy
@@ -2765,8 +2762,7 @@ example : Set.range TextII.shiftedSquare = Set.Ici (-1 : ℝ) := by
 
 -- 13.29 制限した写像の像
 example : Set.range TextII.shiftedRestricted = Set.Ici (-1 : ℝ) := by
-  apply Set.ext
-  intro y
+  ext y
   simp only [Set.mem_range, Set.mem_Ici, TextII.shiftedRestricted, TextII.shiftedSquare]
   constructor
   intro hy
@@ -2809,8 +2805,8 @@ example : TextII.doubleMap ∘ TextII.addOne = (fun x : ℝ => 2 * x + 2) := by
 -- 13.34 二つの合成写像は異なる
 example : TextII.addOne ∘ TextII.doubleMap ≠ TextII.doubleMap ∘ TextII.addOne := by
   intro h
-  have hv := congrArg (fun k : ℝ → ℝ => k 0) h
-  change 2 * (0 : ℝ) + 1 = 2 * (0 + 1) at hv
+  have hv := congrFun h 0
+  simp only [Function.comp_apply, TextII.addOne, TextII.doubleMap] at hv
   norm_num at hv
 
 -- 14.1 単射の定義を読む

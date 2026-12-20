@@ -5,9 +5,7 @@ Level 34
 Title "二つの合成写像は異なる"
 
 Introduction "
-倍にする操作と 1 を足す操作を比べます。結合する順序と、関数を適用する順序は区別しましょう。
-
-全ての入力で一致することと、一つの反例があることを使い分けます。
+第32・33問の結果を比べると、二つの合成の違いはどこに現れますか。第24問と同じ考えで、写像が等しいという仮定から矛盾を導きましょう。
 "
 
 /-- 二つの合成写像は異なる。 -/
@@ -15,13 +13,13 @@ Statement : TextII.addOne ∘ TextII.doubleMap ≠ TextII.doubleMap ∘ TextII.a
   Hint "二つの写像が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "入力0に対する出力の等号を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`have hv := congrArg (fun k : ℝ → ℝ => k 0) {h}`"
-  have hv := congrArg (fun k : ℝ → ℝ => k 0) h
-  Hint "定義を展開して具体的な等号にします。仮定の型を定義の中身で読み替えます。"
-  Hint (hidden := true) "入力例　`change 2 * (0 : ℝ) + 1 = 2 * (0 + 1) at {hv}`"
-  change 2 * (0 : ℝ) + 1 = 2 * (0 + 1) at hv
-  Hint "1と2の等号は成立しないので矛盾です。"
+  Hint (strict := true) "二つの合成の違いを簡単に計算できる入力は何ですか。その点での値の等式を取り出しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hv := congrFun {h} 0`"
+  have hv := congrFun h 0
+  Hint "`{hv}` の中で、合成と加算・二倍の定義を開きます。"
+  Hint (hidden := true) "入力例　`simp only [Function.comp_apply, TextII.addOne, TextII.doubleMap] at {hv}`"
+  simp only [Function.comp_apply, TextII.addOne, TextII.doubleMap] at hv
+  Hint "`{hv}` が成り立たないことを、左右の数を計算して確かめましょう。"
   Hint (hidden := true) "入力例　`norm_num at {hv}`"
   norm_num at hv
 
@@ -29,5 +27,5 @@ NewTheorem TextII.doubleAfterAdd TextII.differentCompositions
 
 Conclusion "
 ### 紙の証明
-二つの関数が等しければ、0 を入力した結果も等しくなるはずです。ところが一方は 1、他方は 2 です。一つの入力で違いが見つかれば、関数が異なることが従います。
+二つの合成が等しければ、例えば 0 を入力しても値は等しいはずです。二倍してから 1 を足すと 1、1 を足してから二倍すると 2 なので矛盾します。結合律が保証するのは括弧を付け替えられることで、写像を入れ替えると結果は変わり得ます。
 "

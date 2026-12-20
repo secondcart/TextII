@@ -5,18 +5,15 @@ Level 20
 Title "制限した写像の像と部分集合の像"
 
 Introduction "
-二つの集合の像の証人は数学的には同じ入力ですが、部分型では入力と所属証明を一つにまとめています。
+第18問の「定義域を制限してから像を取る」と、第19問の「元の写像で S の像を取る」を比べます。S への所属の証明は、等式の左右でそれぞれどこにありますか。
 "
 
 /-- 制限した写像の像と部分集合の像。 -/
 Statement {α β : Type*} (f : α → β) (S : Set α) : Set.range (TextII.restrictTo f S) = Set.image f S := by
-  Hint "集合の外延性を適用します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の出力 y を取ります。"
-  Hint (hidden := true) "入力例　`intro y`"
-  intro y
-  Hint "同値を二方向に分けます。最初は `{y} ∈ range (TextII.restrictTo {f} {S}) → {y} ∈ {f} '' {S}` です。"
+  Hint "一つの出力を固定し、二通りの像の所属条件を外延性で比べましょう。"
+  Hint (hidden := true) "入力例　`ext y`"
+  ext y
+  Hint "まず制限した写像の入力から、元の写像の入力と所属の証明を取り出す方向です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "制限した写像の像に属すると仮定します。"

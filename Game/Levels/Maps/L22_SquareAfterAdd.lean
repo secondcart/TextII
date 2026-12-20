@@ -6,12 +6,12 @@ Level 22
 Title "足してから二乗する"
 
 Introduction "
-右にある `addOne` が入力に 1 を足し、その値を `squareMap` が受け取ります。括弧を付ける位置に注意しましょう。
+`TextII.addOne` は実数に 1 を足します。これを平方写像と組み合わせます。右側の写像から順にたどると、どこまでが二乗の対象になるでしょうか。
 "
 
 /-- 足してから二乗する。 -/
 Statement (x : ℝ) : (TextII.squareMap ∘ TextII.addOne) x = (x + 1) ^ 2 := by
-  Hint "二乗するのは x に 1 を足した結果全体です。二つの関数を定義に戻すと左右はどうなりますか。"
+  Hint "合成の右側の写像が返す値を、左側の写像のどこに入れますか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

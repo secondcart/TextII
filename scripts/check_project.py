@@ -111,7 +111,7 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
         assert summary.replace('### ', '#### ') in final_solution, (world, 'summary')
@@ -174,7 +174,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'PowersetsProducts' and i in (9, 14, 25, 29))
                 or (name == 'Relations' and i in (15, 21, 28))
                 or (name == 'EquivalenceRelations' and i in (3, 16, 25, 30))
-                or (name == 'OrderRelations' and i in (16, 28, 32, 41))):
+                or (name == 'OrderRelations' and i in (16, 28, 32, 41))
+                or (name == 'Maps' and i in (7, 13, 24, 31))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -207,6 +208,16 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if (name, i) == ('Maps', 7):
+                rows = re.findall(r'^\| [^|]+ \| ([01]) \| ([01]) \| ([○×]) \| ([○×]) \|$', answer, re.M)
+                assert sorted((a, b) for a, b, _, _ in rows) == list(product('01', repeat=2)), file
+                for a, b, injective, surjective in rows:
+                    assert injective == ('○' if a != b else '×'), file
+                    assert surjective == ('○' if {a, b} == {'0', '1'} else '×'), file
+            if (name, i) == ('Maps', 24):
+                rows = re.findall(r'^\| (-?\d+) \| (\d+) \| (\d+) \|$', answer.replace('−', '-'), re.M)
+                assert [tuple(map(int, row)) for row in rows] == [
+                    (x, (x + 1) ** 2, x ** 2 + 1) for x in (0, 1, -1)], (file, 'composition table')
             if (name, i) == ('Sets', 24):
                 rows = re.findall(r'^\| `([^`]+)` \| ([真偽]) \| (.+) \|$', answer, re.M)
                 assert [(claim, value) for claim, value, _ in rows] == [
@@ -275,6 +286,23 @@ for number, name in enumerate(worlds, 1):
                 assert 'Or.inl rfl' in intro and 'Or.inr rfl' in intro, file
             if i in (25, 27):
                 assert '`Set ℕ` 全体' in intro, file
+        if name == 'Maps':
+            tactics = [t.strip() for _, _, t in groups]
+            assert '途中で使う' not in ''.join(prompts) and '第10ワールド' not in intro, file
+            if i in (13, 20, 28, 29):
+                assert tactics[0] == 'ext y', file
+            if i in (11, 16, 24, 34):
+                assert not any(re.search(r'\bfun\b', t) for t in tactics), file
+            if i in (16, 24, 34):
+                assert any('congrFun ' in t for t in tactics), file
+            if i in (13, 24, 28, 29, 30, 34):
+                # Check just the guidance available before the learner chooses an input.
+                j = next(j for j, t in enumerate(tactics)
+                         if t.startswith('refine ⟨') or 'congrFun ' in t)
+                clue = (r'平方根|√|Real\.sqrt' if i in (13, 28, 29) else
+                        r'入力(?:に|を|は|として)?\s*[01]|congrFun\s+\S+\s+[01]\b|[−-]1\s*(?:と|を|,)|1\s*と\s*[−-]1')
+                assert 'か。' in prompts[j], (file, 'ask for an input')
+                assert not re.search(clue, '\n'.join([intro, *prompts[:j+1]])), (file, 'input revealed')
         if name == 'Propositions' and i == 4:
             clue = r'Nat\.prime_two|Nat\.Prime\s+2\b|反例は\s*2|2\s*[はが]\s*素数|2\s*を使いましょう'
             assert not re.search(clue, '\n'.join([intro, *prompts[:2]])), (file, 'counterexample')
@@ -583,6 +611,14 @@ assert len(list((root/'Game/Levels/OrderRelations').glob('L*.lean'))) == 41
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/OrderRelations').glob('L*.lean'))
 assert not re.search(r'(?<![\w.])(?:Reflexive|Symmetric|Transitive)\s+\(', topics12), 'unqualified relation predicate'
 topics13 = (root/'Game/Topics/Maps.lean').read_text(encoding='utf-8')
+# The unlock level can be one exercise later. The formula must describe the entry itself.
+map_docs = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topics13)
+assert len(map_docs) == len({key for _, key in map_docs}) == 34
+for description, key in map_docs:
+    formula = re.match(r'`(\S+) [^`\n]+`', description.strip())
+    assert formula and formula[1] == key, (key, 'wrong inventory formula')
+    assert description.count('`') >= 4 and 'で用いる定理' not in description, key
+assert '`funext x`' in topics13 and '`x ∈ S ↔ x ∈ T`' in topics13
 for i, lemma in [(4, 'graphUnique'), (6, 'finiteMapCard'), (13, 'squareRange'), (20, 'rangeRestrict'), (25, 'mapCompAssoc'), (26, 'mapIdComp'), (27, 'mapCompId'), (28, 'shiftedRange'), (29, 'shiftedRestrictedRange'), (30, 'shiftedCollision'), (31, 'restrictedNoCollision'), (32, 'addAfterDouble'), (33, 'doubleAfterAdd'), (34, 'differentCompositions')]:
     example = expected[298+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics13, lemma

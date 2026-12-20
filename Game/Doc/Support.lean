@@ -45,11 +45,11 @@ TheoremDoc Set.mem_compl_iff as "Set.mem_compl_iff"
 TheoremDoc Set.mem_ofPred_eq as "Set.mem_ofPred_eq"
 
 /--
-`h : a = b,  h.symm : b = a`
+`Eq.symm (h : a = b) : b = a`
 
-等式の左右を入れ替える例です。`exact h.symm` で逆向きの等式を示せます。対称性のある関係についても、対応する対称性の補題が使えます。
+等式の左右を入れ替えます。`exact Eq.symm h` と `exact h.symm` は同じ証明です。定理の結論がゴールと逆向きのときに使います。
 -/
-TheoremDoc «symm» as "symm"
+TheoremDoc Eq.symm as "Eq.symm"
 
 /--
 `Function.comp_apply : (f ∘ g) x = f (g x)`

@@ -40,8 +40,7 @@ theorem finiteMapCard (m n : ℕ) : Fintype.card (Fin m → Fin n) = n ^ m := by
   simp only [Fintype.card_fun, Fintype.card_fin]
 
 theorem squareRange : Set.range TextII.squareMap = Set.Ici (0 : ℝ) := by
-  apply Set.ext
-  intro y
+  ext y
   change (∃ x : ℝ, x ^ 2 = y) ↔ 0 ≤ y
   constructor
   intro hy
@@ -54,8 +53,7 @@ theorem squareRange : Set.range TextII.squareMap = Set.Ici (0 : ℝ) := by
   exact Real.sq_sqrt hy
 
 theorem rangeRestrict {α β : Type*} (f : α → β) (S : Set α) : Set.range (TextII.restrictTo f S) = Set.image f S := by
-  apply Set.ext
-  intro y
+  ext y
   constructor
   intro h
   rcases h with ⟨x, hx⟩
@@ -77,8 +75,7 @@ theorem mapCompId {α β : Type*} (f : α → β) : f ∘ id = f := by
   rfl
 
 theorem shiftedRange : Set.range TextII.shiftedSquare = Set.Ici (-1 : ℝ) := by
-  apply Set.ext
-  intro y
+  ext y
   change (∃ x : ℝ, x ^ 2 - 1 = y) ↔ -1 ≤ y
   constructor
   intro hy
@@ -92,8 +89,7 @@ theorem shiftedRange : Set.range TextII.shiftedSquare = Set.Ici (-1 : ℝ) := by
   ring
 
 theorem shiftedRestrictedRange : Set.range TextII.shiftedRestricted = Set.Ici (-1 : ℝ) := by
-  apply Set.ext
-  intro y
+  ext y
   simp only [Set.mem_range, Set.mem_Ici, TextII.shiftedRestricted, TextII.shiftedSquare]
   constructor
   intro hy
@@ -131,79 +127,219 @@ theorem doubleAfterAdd : TextII.doubleMap ∘ TextII.addOne = (fun x : ℝ => 2 
 
 theorem differentCompositions : TextII.addOne ∘ TextII.doubleMap ≠ TextII.doubleMap ∘ TextII.addOne := by
   intro h
-  have hv := congrArg (fun k : ℝ → ℝ => k 0) h
-  change 2 * (0 : ℝ) + 1 = 2 * (0 + 1) at hv
+  have hv := congrFun h 0
+  simp only [Function.comp_apply, TextII.addOne, TextII.doubleMap] at hv
   norm_num at hv
 
 end TextII
 
-/-- 写像の等号を任意の入力に対する値の等号に帰着します。`funext x`。 -/
+/--
+`funext x` は写像の等号 `f = g` を、任意の入力 x での等号 `f x = g x` に変えます。例えば `id ∘ f = f` なら、次は `(id ∘ f) x = f x` を示します。
+
+集合の等号 `S = T` に `ext x` を使うと、目標は `x ∈ S ↔ x ∈ T` です。写像では出力の等しさ、集合では所属の同値を比べます。
+-/
 TacticDoc funext
-/-- 平方写像の値で用いる定義。写像の型には定義域と終域が含まれます。squareMap は実数から実数への写像で、入力 x に x² を対応させます。 -/
+/--
+`TextII.squareMap x = x ^ 2`
+
+実数を二乗する写像です。`unfold TextII.squareMap` で入力を二乗した式に戻し、正負の入力の値を比べられます。
+-/
 DefinitionDoc TextII.squareMap as "TextII.squareMap"
-/-- 写像のグラフの所属条件で用いる定義。graphOf f は第一成分 a と第二成分 f a が対応する順序対の集合です。第10ワールドの二項関係の具体例です。 -/
+/--
+`TextII.graphOf f = {p | f p.1 = p.2}`
+
+第10回で扱う二項関係と同様に、順序対の集合で対応を表します。`(a, b) ∈ TextII.graphOf f` は `f a = b` と読めます。入力と出力の型は異なってもかまいません。
+-/
 DefinitionDoc TextII.graphOf as "TextII.graphOf"
-/-- 有限型の要素数で用いる定義。Fin n は0から n−1 までの n 個の元を持つ型です。Finset は有限集合を表し、Fintype は型全体が有限であることを表す仕組みです。 -/
+/--
+`Fintype.card α : ℕ`
+
+有限型 `α` の元の個数です。`Fintype.card (α → β)` なら、定義域と終域を固定したときの写像の総数を数えます。
+-/
 DefinitionDoc Fintype.card as "Fintype.card"
-/-- 有限型の要素数で用いる定理。Fin n は0から n−1 までの n 個の元を持つ型です。Finset は有限集合を表し、Fintype は型全体が有限であることを表す仕組みです。 -/
+/--
+`Fintype.card_fin n : Fintype.card (Fin n) = n`
+
+`Fin n` の元は n 未満の自然数です。`rw [Fintype.card_fin]` で個数を n に書き換えます。
+-/
 TheoremDoc Fintype.card_fin as "Fintype.card_fin"
-/-- 有限型の要素数で用いる定理。Fin n は0から n−1 までの n 個の元を持つ型です。Finset は有限集合を表し、Fintype は型全体が有限であることを表す仕組みです。 -/
+/--
+`TextII.graphUnique f a : ∃! b, (a, b) ∈ TextII.graphOf f`
+
+入力 a を固定すると、グラフ上で対になる出力はただ一つです。`rcases TextII.graphUnique f a with ⟨b, hb, hu⟩` で出力、所属の証明、一意性を取り出せます。
+-/
 TheoremDoc TextII.graphUnique as "TextII.graphUnique"
-/-- 有限型間の写像の個数で用いる定理。入力 m 個それぞれに n 個の出力を独立に選べるので、写像は n^m 個です。今回は既存定理を使います。 -/
+/--
+`Fintype.card_fun : Fintype.card (α → β) = Fintype.card β ^ Fintype.card α`
+
+各入力に対し、終域のどの元も選べます。有限型の写像の個数を `rw [Fintype.card_fun]` で書き換えると、入力の個数が指数になります。
+-/
 TheoremDoc Fintype.card_fun as "Fintype.card_fun"
-/-- 二元集合間の写像は四つで用いる定理。二つの入力の出力はそれぞれ0または1です。組合せは (0,0)、(0,1)、(1,0)、(1,1) の四つです。 -/
+/--
+`TextII.finiteMapCard m n : Fintype.card (Fin m → Fin n) = n ^ m`
+
+入力 m 個に対し、それぞれ n 通りの選択があります。`rw [TextII.finiteMapCard]` で写像の個数を自然数のべき乗に直します。
+-/
 TheoremDoc TextII.finiteMapCard as "TextII.finiteMapCard"
-/-- 無限列を写像として表すで用いる定義。無限列は自然数から値の型への写像です。Leanの添字は0始まりです。alternating は偶数番目に0、奇数番目に1を返します。 -/
+/--
+`TextII.alternating n = if n % 2 = 0 then 0 else 1`
+
+偶数番目に 0、奇数番目に 1 を返す列 `ℕ → Fin 2` です。`TextII.alternating 0` が初項です。
+-/
 DefinitionDoc TextII.alternating as "TextII.alternating"
-/-- 有限列を写像として表すで用いる定義。triple : Fin 3 → ℕ は列 (10,11,12) です。添字1は第二項を指します。 -/
+/--
+`TextII.triple i = i.val + 10`
+
+添字が `Fin 3` の有限列です。`TextII.triple 1` は添字を自然数として取り出して 10 を足した値で、列の第2項です。
+-/
 DefinitionDoc TextII.triple as "TextII.triple"
-/-- 像への所属を存在量化で読むで用いる定義。終域は型 β 全体ですが、像は実際に値として現れる元の集合です。 -/
+/--
+`Set.range f = {y | ∃ x, f x = y}`
+
+定義域全体から得られる出力の集合です。`hy : y ∈ Set.range f` に対して `rcases hy with ⟨x, hx⟩` で入力 x と `hx : f x = y` が得られます。
+-/
 DefinitionDoc Set.range as "Set.range"
-/-- 平方写像の像は非負の実数全体で用いる定理。平方写像の終域は実数全体ですが、像は非負の実数全体です。二方向の包含に対応する証明をします。 -/
+/--
+`Real.sq_sqrt : 0 ≤ a → (Real.sqrt a) ^ 2 = a`
+
+非負の実数の平方根を二乗すると元に戻ります。`ha : 0 ≤ a` があれば `rw [Real.sq_sqrt ha]` で二乗を消せます。
+-/
 TheoremDoc Real.sq_sqrt as "Real.sq_sqrt"
-/-- 終域を非負実数に変更するで用いる定義。squareToNonneg の終域 NonnegReal は非負性の証明を持つ部分型です。squareMap の終域は ℝ です。型が異なるので二つの写像をそのまま等号で比較できません。 -/
+/--
+`TextII.NonnegReal = {x : ℝ // 0 ≤ x}`
+
+非負の実数からなる部分型です。`x : TextII.NonnegReal` の値は `x.val`、その非負性の証明は `x.property : 0 ≤ x.val` です。
+-/
 DefinitionDoc TextII.NonnegReal as "TextII.NonnegReal"
-/-- 終域を非負実数に変更するで用いる定義。squareToNonneg の終域 NonnegReal は非負性の証明を持つ部分型です。squareMap の終域は ℝ です。型が異なるので二つの写像をそのまま等号で比較できません。 -/
+/--
+`TextII.squareToNonneg x = ⟨x ^ 2, sq_nonneg x⟩`
+
+終域は `TextII.NonnegReal` です。`(TextII.squareToNonneg x).val` で二乗の値を、`(TextII.squareToNonneg x).property` で非負性を取り出せます。
+-/
 DefinitionDoc TextII.squareToNonneg as "TextII.squareToNonneg"
-/-- 終域を非負実数に変更するで用いる定理。squareToNonneg の終域 NonnegReal は非負性の証明を持つ部分型です。squareMap の終域は ℝ です。型が異なるので二つの写像をそのまま等号で比較できません。 -/
+/--
+`TextII.squareRange : Set.range TextII.squareMap = Set.Ici (0 : ℝ)`
+
+平方写像の像は非負の実数全体です。`rw [TextII.squareRange]` で像を区間に直すと、所属は `0 ≤ y` になります。
+-/
 TheoremDoc TextII.squareRange as "TextII.squareRange"
-/-- 式が異なっても等しい写像で用いる定理。実数の絶対値と平方の平方根は同じ値を返します。外延性により二つの写像の等号を示します。 -/
+/--
+`Real.sqrt_sq_eq_abs x : Real.sqrt (x ^ 2) = |x|`
+
+実数を二乗して平方根を取ると絶対値が得られます。入力の符号は問いません。逆向きには `(Real.sqrt_sq_eq_abs x).symm` を使います。
+-/
 TheoremDoc Real.sqrt_sq_eq_abs as "Real.sqrt_sq_eq_abs"
-/-- 部分型による写像の制限で用いる定義。制限は定義域を S の元からなる部分型に変更し、終域を維持します。x.val は元の型の値、x.property は所属証明です。 -/
+/--
+`TextII.restrictTo f S x = f x.val`
+
+定義域を `{x // x ∈ S}` に制限し、終域は保ちます。`x.property` を使うと、元の入力が S に属することを示せます。
+-/
 DefinitionDoc TextII.restrictTo as "TextII.restrictTo"
-/-- 部分集合の像の所属条件で用いる定義。range は定義域全体の像、image は部分集合の像です。 -/
+/--
+`Set.image f S = {y | ∃ x ∈ S, f x = y}`
+
+部分集合 S の像は `f '' S` とも書きます。`hx : x ∈ S` と `he : f x = y` から `exact ⟨x, hx, he⟩` で所属を示せます。
+-/
 DefinitionDoc Set.image as "Set.image"
-/-- 写像の合成の定義で用いる定理。g ∘ f は f を先に作用させ、その出力に g を作用させます。f の終域と g の定義域が一致しています。 -/
+/--
+`TextII.rangeRestrict f S : Set.range (TextII.restrictTo f S) = Set.image f S`
+
+定義域を S に制限した写像の値域が、元の写像による S の像です。`rw [TextII.rangeRestrict]` で部分型の入力を S への所属条件に移せます。
+-/
 TheoremDoc TextII.rangeRestrict as "TextII.rangeRestrict"
-/-- 足してから二乗するで用いる定義。addOne は実数に1を足す写像です。まず1を足し、次に平方を取ります。 -/
+/--
+`TextII.addOne x = x + 1`
+
+実数に 1 を足します。`(g ∘ TextII.addOne) x` では、足した結果を g の入力にします。
+-/
 DefinitionDoc TextII.addOne as "TextII.addOne"
-/-- 恒等写像との合成：左で用いる定理。終域の恒等写像を f の後に作用させます。 -/
+/--
+`TextII.mapCompAssoc f g h : h ∘ (g ∘ f) = (h ∘ g) ∘ f`
+
+`rw [TextII.mapCompAssoc]` で括弧を付け替えます。どちらも `h (g (f x))` を返し、作用する順番は同じです。
+-/
 TheoremDoc TextII.mapCompAssoc as "TextII.mapCompAssoc"
-/-- 恒等写像との合成：右で用いる定理。定義域の恒等写像を f の前に作用させます。 -/
+/--
+`TextII.mapIdComp f : id ∘ f = f`
+
+左の `id` は f の出力をそのまま返します。`rw [TextII.mapIdComp]` で終域の恒等写像を消せます。
+-/
 TheoremDoc TextII.mapIdComp as "TextII.mapIdComp"
-/-- 元の写像の像で用いる定義。f(x)=x²−1 の像を求めます。平方の非負性と、y+1 の平方根を証人に選ぶことが核心です。 -/
+/--
+`TextII.shiftedSquare x = x ^ 2 - 1`
+
+二乗した出力から 1 を引きます。`unfold TextII.shiftedSquare` で出力の等式を実数の式として扱えます。
+-/
 DefinitionDoc TextII.shiftedSquare as "TextII.shiftedSquare"
-/-- 元の写像の像で用いる定理。f(x)=x²−1 の像を求めます。平方の非負性と、y+1 の平方根を証人に選ぶことが核心です。 -/
+/--
+`TextII.mapCompId f : f ∘ id = f`
+
+右の `id` は入力をそのまま f に渡します。`rw [TextII.mapCompId]` で定義域の恒等写像を消せます。
+-/
 TheoremDoc TextII.mapCompId as "TextII.mapCompId"
-/-- 制限した写像の像で用いる定義。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
+/--
+`TextII.shiftedRestricted x = TextII.shiftedSquare x.val`
+
+入力を `TextII.NonnegReal` に制限します。`x.property` から非負性を取り出せるので、二乗前の符号が分かります。
+-/
 DefinitionDoc TextII.shiftedRestricted as "TextII.shiftedRestricted"
-/-- 制限した写像の像で用いる定理。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
+/--
+`Real.sqrt_nonneg a : 0 ≤ Real.sqrt a`
+
+実数の平方根の値は非負です。`⟨Real.sqrt a, Real.sqrt_nonneg a⟩` で `TextII.NonnegReal` の元を作れます。引数 a の非負性は仮定しません。
+-/
 TheoremDoc Real.sqrt_nonneg as "Real.sqrt_nonneg"
-/-- 制限した写像の像で用いる定理。定義域を非負実数に制限しても終域は実数です。内側の山括弧は部分型、外側は存在命題の証明を作ります。 -/
+/--
+`TextII.shiftedRange : Set.range TextII.shiftedSquare = Set.Ici (-1 : ℝ)`
+
+実数全体を定義域とする場合の像です。`rw [TextII.shiftedRange]` で出力が現れる条件を `-1 ≤ y` に直せます。
+-/
 TheoremDoc TextII.shiftedRange as "TextII.shiftedRange"
-/-- 異なる入力が同じ値を取るで用いる定理。異なる二つの実数が同じ値を取る例を構成します。 -/
+/--
+`TextII.shiftedRestrictedRange : Set.range TextII.shiftedRestricted = Set.Ici (-1 : ℝ)`
+
+非負の入力だけでも同じ区間全体に届きます。`rw [TextII.shiftedRange, TextII.shiftedRestrictedRange]` で制限前後の像を比較できます。
+-/
 TheoremDoc TextII.shiftedRestrictedRange as "TextII.shiftedRestrictedRange"
-/-- 制限後は値の一致から入力の一致で用いる定理。一般には平方の等号から元の等号は従いません。ここでは入力が非負であることを使います。 -/
+/--
+`Real.sqrt_sq : 0 ≤ a → Real.sqrt (a ^ 2) = a`
+
+二乗した後に平方根を取ります。`ha : 0 ≤ a` があれば `rw [Real.sqrt_sq ha]` で元の a に戻せます。符号が分からなければ `Real.sqrt_sq_eq_abs` を使います。
+-/
 TheoremDoc Real.sqrt_sq as "Real.sqrt_sq"
-/-- 制限後は値の一致から入力の一致で用いる定理。一般には平方の等号から元の等号は従いません。ここでは入力が非負であることを使います。 -/
+/--
+`TextII.shiftedCollision : ∃ a b : ℝ, a ≠ b ∧ TextII.shiftedSquare a = TextII.shiftedSquare b`
+
+異なる入力で値が一致する例が存在します。`rcases TextII.shiftedCollision with ⟨a, b, hne, heq⟩` で入力と二つの条件を取り出せます。
+-/
 TheoremDoc TextII.shiftedCollision as "TextII.shiftedCollision"
-/-- 二倍してから足すで用いる定義。f(x)=2x、g(x)=x+1 とします。まず f、次に g を適用します。 -/
+/--
+`TextII.doubleMap x = 2 * x`
+
+実数を二倍します。`(TextII.doubleMap ∘ f) x` では f の出力を二倍します。
+-/
 DefinitionDoc TextII.doubleMap as "TextII.doubleMap"
-/-- 二倍してから足すで用いる定理。f(x)=2x、g(x)=x+1 とします。まず f、次に g を適用します。 -/
+/--
+`TextII.restrictedNoCollision a b : TextII.shiftedRestricted a = TextII.shiftedRestricted b → a = b`
+
+非負の入力に限れば出力から入力が一意に決まります。出力の等式 h から `exact TextII.restrictedNoCollision a b h` で入力の等式を得ます。
+-/
 TheoremDoc TextII.restrictedNoCollision as "TextII.restrictedNoCollision"
-/-- 足してから二倍するで用いる定理。今度は g、次に f を作用させます。 -/
+/--
+`TextII.addAfterDouble : TextII.addOne ∘ TextII.doubleMap = (fun x : ℝ => 2 * x + 1)`
+
+二倍してから 1 を足します。`rw [TextII.addAfterDouble]` で合成を一つの式に書き換えられます。
+-/
 TheoremDoc TextII.addAfterDouble as "TextII.addAfterDouble"
-/-- 二つの合成写像は異なるで用いる定理。全ての入力で一致することと、一つの反例があることを使い分けます。 -/
+/--
+`TextII.doubleAfterAdd : TextII.doubleMap ∘ TextII.addOne = (fun x : ℝ => 2 * x + 2)`
+
+先に足した 1 も二倍されます。`rw [TextII.doubleAfterAdd]` で合成を展開後の式に書き換えられます。
+-/
 TheoremDoc TextII.doubleAfterAdd as "TextII.doubleAfterAdd"
-/-- 二つの合成写像は異なるで用いる定理。全ての入力で一致することと、一つの反例があることを使い分けます。 -/
+/--
+`TextII.differentCompositions : TextII.addOne ∘ TextII.doubleMap ≠ TextII.doubleMap ∘ TextII.addOne`
+
+二倍と加算の順を入れ替えると写像が変わります。両者が等しいという仮定 h から `exact TextII.differentCompositions h` で矛盾を導けます。
+-/
 TheoremDoc TextII.differentCompositions as "TextII.differentCompositions"

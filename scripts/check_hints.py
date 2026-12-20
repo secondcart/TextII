@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -177,6 +177,14 @@ def main():
             assert description.strip() in doc['content'], path
             if name == 'TextII.omitTwoNotSubset':
                 assert doc['introducedIn'] == [{'world': world, 'level': 16}], path
+    # Verify the published text and the actual unlock points of the new map tools.
+    tactic = json.loads((DATA / 'doc__tactic__funext.json').read_text(encoding='utf-8'))
+    assert all(x in tactic['content'] for x in ('`funext x`', '`f x = g x`', '`ext x`', '`x ∈ S ↔ x ∈ T`'))
+    for name, number in [('TextII.graphUnique', 5), ('Eq.symm', 15), ('congrFun', 16)]:
+        path = DATA / f'doc__theorem__{name}.json'
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        assert doc['introducedIn'] == [{'world': 'Maps', 'level': number}], path
+        assert f'`{name} ' in doc['content'], path
     for number in range(1, 30):
         path = DATA / f'level__PowersetsProducts__{number}.json'
         items = json.loads(path.read_text(encoding='utf-8'))['tactics']
@@ -216,12 +224,20 @@ def main():
         ('EquivalenceRelations', 10, 'theorems', 'trans', False),
         ('Bijections', 10, 'theorems', 'trans', False),
         ('OrderRelations', 3, 'theorems', 'Subtype.ext', False),
+        ('Maps', 15, 'theorems', 'Eq.symm', False),
+        ('Maps', 15, 'theorems', 'symm', False),
+        ('FiniteInfinite', 24, 'theorems', 'symm', False),
+        ('Maps', 16, 'theorems', 'congrFun', False),
+        ('Maps', 24, 'theorems', 'TextII.graphUnique', False),
         ('Maps', 31, 'theorems', 'Subtype.ext', False),
+        ('UncountableSets', 20, 'theorems', 'congrFun', False),
     ]:
         path = DATA / f'level__{world}__{number}.json'
         items = json.loads(path.read_text(encoding='utf-8'))[kind]
         matching = [item for item in items if item['name'] == name]
         assert len(matching) == 1 and matching[0]['locked'] == locked, (path, name, matching)
+        if name in ('symm', 'Eq.symm'):
+            assert matching[0]['hidden'] == (name == 'symm'), (path, name, 'symmetry display')
     for name, number in [('relativeDeMorganUnion', 13), ('relativeDeMorganInter', 14),
                          ('interDistribUnion', 16), ('unionDistribInter', 17), ('symDiffEmptyIff', 19)]:
         path = DATA / f'doc__theorem__TextII.{name}.json'
@@ -300,6 +316,10 @@ def main():
                 alt = proof[:j] + [re.sub(r'\b' + name + r'\b', 'myFact', t) for t in proof[j:]]
                 replay(alt, check_from=j + 1)
                 order_renamed += 1
+            if world == 'Maps' and index in (24, 34):
+                # The example must use the learner's name for the assumed function equality.
+                alt = [re.sub(r'\bh\b', 'sameMaps', t) for t in proof]
+                replay(alt, check_from=1)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -326,6 +346,7 @@ def main():
     print(f'PASS: {len(power_items)} world 9 inventory descriptions and 12 unlock positions.')
     print(f'PASS: {len(relation_items)} world 10 descriptions. World 9 disables decide only at levels 21 and 24.')
     print(f'PASS: 44 world 11 and 64 world 12 inventory descriptions, level 16 unlock and {order_renamed} renamed proofs.')
+    print('PASS: 34 world 13 inventory descriptions, funext, symmetry display and 2 renamed proofs.')
 
 
 if __name__ == '__main__':

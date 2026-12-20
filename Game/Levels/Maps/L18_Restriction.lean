@@ -5,12 +5,12 @@ Level 18
 Title "部分型による写像の制限"
 
 Introduction "
-制限は定義域を S の元からなる部分型に変更し、終域を維持します。`x.val` は元の型の値、`x.property` は所属証明です。
+第14問では終域を替えました。今度は定義域を S に制限します。新しい入力 x は、元の型の値 `x.val` と、S への所属の証明 `x.property` を持ちます。元の f へ渡すのはどちらでしょうか。
 "
 
 /-- 部分型による写像の制限。 -/
 Statement {α β : Type*} (f : α → β) (S : Set α) (x : {x : α // x ∈ S}) : TextII.restrictTo f S x = f x.val := by
-  Hint "制限は元の写像に部分型の値を渡します。"
+  Hint "`{x}.val` はどの型の値でしょうか。制限した写像が {f} に渡すものと比べましょう。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 
