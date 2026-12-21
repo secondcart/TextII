@@ -7,9 +7,7 @@ Level 13
 Title "A* は合成写像について閉じている"
 
 Introduction "
-B からの写像 g で届かない点を出発点にします。f で B へ、g で A へ戻る操作を繰り返して得た集合の和を星印の集合と呼びます。
-
-所属する段階 n を取り出し、次の段階 n+1 に移ることを証明します。
+第12問で a を含む段階が一つ分かりました。そこから一往復した点は、どの段階に現れますか。
 "
 
 /-- A* は合成写像について閉じている。 -/
@@ -20,10 +18,10 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∈ T
   Hint "和集合への所属を存在命題に変換します。"
   Hint (hidden := true) "入力例　`apply (TextII.sbStarMem {f} {g} ({g} ({f} {a}))).mpr`"
   apply (TextII.sbStarMem f g (g (f a))).mpr
-  Hint "次の段階を選びます。"
+  Hint "一往復すると、段階の番号はどう変わりますか。"
   Hint (hidden := true) "入力例　`refine ⟨{n} + 1, ?_⟩`"
   refine ⟨n + 1, ?_⟩
-  Hint "像の証人は元の入力 {a} です。"
+  Hint "一往復の出発点はどの元ですか。その段階への所属はすでに分かっています。"
   Hint (hidden := true) "入力例　`exact ⟨{a}, {hn}, rfl⟩`"
   exact ⟨a, hn, rfl⟩
 
@@ -31,5 +29,5 @@ NewTheorem TextII.sbStarMem
 
 Conclusion "
 ### 証明を振り返る
-A* に入る元は、ある段階 Aₙ に現れます。その元に g ∘ f を施した結果は次の段階に入るので、やはり A* に属します。
+`a ∈ Aₙ` なら、一往復した `g (f a)` は Aₙ₊₁ に入ります。したがって `A*` の元から出発する限り、何度往復しても外には出ません。この閉性を第19問で使います。
 "

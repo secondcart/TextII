@@ -7,26 +7,21 @@ Level 28
 Title "自然数の例：Aₙ₊₁ の形"
 
 Introduction "
-f と g にどちらも後者写像を使うと、一往復で番号は 2 増えます。最初に届かない点から何が生成されるか調べます。
-
-Aₙ が2nだけからなると仮定し、二回後続写像を適用した集合を求めます。
+第27問の出発点から一往復するとどうなりますか。ある段階が一点集合だと仮定し、次の段階に入る元を両方向の包含で確かめましょう。
 "
 
 /-- 自然数の例：Aₙ₊₁ の形。 -/
 Statement (n : ℕ) (ih : TextII.sbStage Nat.succ Nat.succ n = ({2 * n} : Set ℕ)) : TextII.sbStage Nat.succ Nat.succ (n + 1) = ({2 * (n + 1)} : Set ℕ) := by
-  Hint "集合の外延性を使います。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の a について所属を比較します。"
-  Hint (hidden := true) "入力例　`intro a`"
-  intro a
+  Hint "外延性で、任意の自然数が両辺に属する条件を比べましょう。"
+  Hint (hidden := true) "入力例　`ext a`"
+  ext a
   Hint "像の所属条件と一点集合の所属条件を展開します。"
   Hint (hidden := true) "入力例　`simp only [TextII.sbStage, Set.mem_image, Set.mem_singleton_iff, Function.comp_apply]`"
   simp only [TextII.sbStage, Set.mem_image, Set.mem_singleton_iff, Function.comp_apply]
   Hint "帰納法の仮定を使います。"
   Hint (hidden := true) "入力例　`rw [{ih}]`"
   rw [ih]
-  Hint "同値を二方向に分けます。最初は `(∃ x ∈ \{2 * {n}}, x.succ.succ = {a}) → {a} = 2 * ({n} + 1)` です。"
+  Hint "二つの向きを別々に示します。まず像に入る元の値を求めましょう。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "左辺の存在命題を仮定します。"
@@ -44,7 +39,7 @@ Statement (n : ℕ) (ih : TextII.sbStage Nat.succ Nat.succ n = ({2 * n} : Set �
   Hint "逆方向では {a} の値の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro ha`"
   intro ha
-  Hint "2n を証人に選びます。"
+  Hint "一往復して {a} に届くには、直前の段階のどの元から出発すればよいでしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨2 * {n}, ?_, ?_⟩`"
   refine ⟨2 * n, ?_, ?_⟩
   Hint "証人が一点集合に属することを示します。"
@@ -58,5 +53,5 @@ NewTheorem TextII.succStageZero
 
 Conclusion "
 ### 証明を振り返る
-後続写像を二度使うと数は 2 増えます。第 n 段階が 2n だけなら、次の段階は 2n + 2、つまり 2(n + 1) だけです。
+後続写像を二度使うと数は 2 増えます。Aₙ の唯一の元 `2 * n` は `2 * (n + 1)` に写ります。これが次の段階のすべての元を尽くし、実際にその点へ届くことも確認できました。
 "

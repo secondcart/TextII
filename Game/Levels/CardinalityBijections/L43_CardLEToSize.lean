@@ -7,16 +7,14 @@ Level 43
 Title "有限型：要素数の大小から濃度の大小"
 
 Introduction "
-濃度の大小を単射が存在する向きで読みます。両方向の単射を一つの全単射にまとめるときに先ほどの定理を使えます。
-
-α の番号付け、番号の包含写像、β の番号付けの逆を合成します。
+第42問の番号の包含を、番号の付いていない二つの有限型の間で使うにはどうしますか。α の番号付け、番号の包含、β の番号付けの逆という三つの写像を合成します。
 "
 
 /-- 有限型：要素数の大小から濃度の大小。 -/
 Statement {α β : Type*} [Fintype α] [Fintype β] (h : Fintype.card α ≤ Fintype.card β) : TextII.SizeLE α β := by
-  Hint "三つの写像を合成した写像を選びます。"
-  Hint (hidden := true) "入力例　`apply TextII.sizeLEOfInj (fun a : {α} => (Fintype.equivFin {β}).symm (TextII.finInclude {h} (Fintype.equivFin {α} a)))`"
-  apply TextII.sizeLEOfInj (fun a : α => (Fintype.equivFin β).symm (TextII.finInclude h (Fintype.equivFin α a)))
+  Hint "右から、元を番号に変える写像、番号の包含、番号を元に戻す写像の順に合成しましょう。"
+  Hint (hidden := true) "入力例　`apply TextII.sizeLEOfInj ((Fintype.equivFin {β}).symm ∘ TextII.finInclude {h} ∘ Fintype.equivFin {α})`"
+  apply TextII.sizeLEOfInj ((Fintype.equivFin β).symm ∘ TextII.finInclude h ∘ Fintype.equivFin α)
   Hint "二つの出力が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
@@ -37,5 +35,5 @@ NewTheorem TextII.finIncludeInj
 
 Conclusion "
 ### 証明を振り返る
-二つの有限型に番号を振り、小さいほうの番号を大きいほうの番号として読み直します。対応する元に戻すと目的の単射になります。
+α の元から番号へ移り、番号の範囲を広げ、β の元へ戻します。どの段階も単射なので合成は単射です。合成の記号 `∘` は右から順に読みます。二つの番号付けは `Fintype.equivFin` が古典的選択で与えます。
 "

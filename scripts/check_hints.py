@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -261,6 +261,19 @@ def main():
         ('FiniteInfinite', 36, 'definitions', 'Equiv.ofBijective', False),
         ('FiniteInfinite', 45, 'theorems', 'TextII.succNotSurjective', True),
         ('CardinalityBijections', 1, 'theorems', 'TextII.succNotSurjective', False),
+        ('CardinalityBijections', 14, 'definitions', 'TextII.sbMap', True),
+        ('CardinalityBijections', 15, 'definitions', 'TextII.sbMap', False),
+        ('CardinalityBijections', 26, 'theorems', 'TextII.schroederBernstein', True),
+        ('CardinalityBijections', 27, 'theorems', 'TextII.schroederBernstein', False),
+        ('CardinalityBijections', 41, 'definitions', 'Fin.val', True),
+        ('CardinalityBijections', 42, 'definitions', 'Fin.val', False),
+        ('StructureIsomorphisms', 34, 'theorems', 'TextII.posNatSameSizeInt', True),
+        ('StructureIsomorphisms', 35, 'theorems', 'TextII.posNatSameSizeInt', False),
+        ('CountableSets', 25, 'theorems', 'Nat.add_zero', True),
+        ('CountableSets', 26, 'theorems', 'Nat.add_zero', False),
+        ('NaturalConstruction', 41, 'theorems', 'Nat.add_zero', True),
+        ('NaturalConstruction', 42, 'theorems', 'Nat.add_zero', False),
+        ('CardinalityBijections', 27, 'theorems', 'Nat.add_zero', True),
         ('Maps', 16, 'theorems', 'congrFun', False),
         ('Maps', 24, 'theorems', 'TextII.graphUnique', False),
         ('Maps', 31, 'theorems', 'Subtype.ext', False),
@@ -382,6 +395,12 @@ def main():
                                    34: (2, 'x', 'odd'), 40: (1, 'hab', 'same'),
                                    45: (1, 'h', 'onto')}[index]
                 replay([re.sub(r'\b' + old + r'\b', new, t) for t in proof], check_from=start)
+            if world == 'CardinalityBijections' and index in (27, 28, 33, 42, 43, 52):
+                # The hidden input must refer to the actual point or equality from the previous step.
+                start, old, new = {27: (1, 'a', 'point'), 28: (1, 'a', 'point'),
+                                   33: (2, 'heq', 'values'), 42: (2, 'heq', 'numbers'),
+                                   43: (2, 'hab', 'outputs'), 52: (2, 'h', 'codes')}[index]
+                replay([re.sub(r'\b' + old + r'\b', new, t) for t in proof], check_from=start)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -413,6 +432,7 @@ def main():
     print('PASS: 35 world 15 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
     print('PASS: 36 world 16 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
     print('PASS: 50 world 17 inventory descriptions, 10 unlock checks and 7 renamed proofs.')
+    print('PASS: 70 world 18 inventory descriptions, 13 unlock checks and 6 renamed proofs.')
 
 
 if __name__ == '__main__':

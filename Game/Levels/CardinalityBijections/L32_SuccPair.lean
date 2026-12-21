@@ -4,18 +4,18 @@ open Set
 
 World "CardinalityBijections"
 Level 32
-Title "自然数の例：隣り合う二数を交換する"
+Title "後続写像の例：偶数と奇数での値"
 
 Introduction "
-ここでは1と2、3と4を交換します。0始まりの Lean では2nと2n+1が交換されます。
+第30・31問を使い、偶数とそのすぐ次の奇数で構成した写像の値を調べましょう。それぞれ第15・16問のどちらの計算規則を使えますか。
 "
 
-/-- 自然数の例：隣り合う二数を交換する。 -/
+/-- 後続写像の例：偶数と奇数での値。 -/
 Statement (n : ℕ) : TextII.sbMap Nat.succ Nat.succ (2 * n) = 2 * n + 1 ∧ TextII.sbMap Nat.succ Nat.succ (2 * n + 1) = 2 * n := by
-  Hint (strict := true) "2n は偶数なので中側に属します。"
+  Hint (strict := true) "第30問を使い、最初の入力にはどちらの計算規則を使うか確かめましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he : 2 * {n} ∈ TextII.sbStar Nat.succ Nat.succ := (TextII.succStarEven (2 * {n})).mpr ⟨{n}, rfl⟩`"
   have he : 2 * n ∈ TextII.sbStar Nat.succ Nat.succ := (TextII.succStarEven (2 * n)).mpr ⟨n, rfl⟩
-  Hint (strict := true) "前問で証明した奇数が外側に属することを利用します。"
+  Hint (strict := true) "第31問を使い、もう一方の入力についても所属を調べます。"
   Hint (hidden := true) (strict := true) "入力例　`have ho := TextII.succOddOutside {n}`"
   have ho := TextII.succOddOutside n
   Hint "二つの値を別々に示します。"
@@ -35,5 +35,5 @@ NewTheorem TextII.succOddOutside
 
 Conclusion "
 ### 証明を振り返る
-偶数 2n は後続の 2n + 1 に進み、奇数 2n + 1 は直前の 2n に戻ります。構成した全単射は隣り合う二数を交換しています。
+偶数 2n は内側なので後続の 2n + 1 に進みます。奇数 2n + 1 は外側なので、後続を取るとその奇数になる 2n に戻ります。できた全単射は 0 と 1、2 と 3、… を交換します。
 "

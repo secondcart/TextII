@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">半開区間から閉区間へ、境界点を一つずつ右に移す</title>
+  <desc id="desc">0 と各開区間の内部は固定します。1/16 は 1/8 へ、1/8 は 1/4 へ、1/4 は 1/2 へ、1/2 は 1 へ移ります。1 は出力にだけ現れます。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path fill="#af421c" d="M0 0 10 5 0 10Z"/></marker>
+    <circle id="boundary" r="6" fill="#fff" stroke="#af421c" stroke-width="3"/>
+  </defs>
+  <rect width="880" height="300" rx="14" fill="#f4f8fa"/>
+  <g font-family="system-ui, sans-serif" fill="#17314a">
+    <text x="36" y="42" font-size="21" font-weight="bold">右端の 1 に届く仕組み</text>
+    <text x="36" y="74" font-size="16">正の境界点だけを 2 倍します。</text>
+    <g fill="none" stroke="#af421c" stroke-width="2.7" marker-end="url(#tip)">
+      <path d="M111 165 Q134.5 110 158 165"/>
+      <path d="M158 165 Q205 64 252 165"/>
+      <path d="M252 165 Q346 10 440 165"/>
+      <path d="M440 165 C520 2 736 2 816 165"/>
+    </g>
+    <path d="M64 180H816" stroke="#bdced9" stroke-width="2"/>
+    <path d="M111 180H816" stroke="#006d66" stroke-width="6"/>
+    <circle fill="#006d66" cx="64" cy="180" r="6"/>
+    <g fill="#17314a" text-anchor="middle" font-size="17">
+      <text x="87" y="177">…</text>
+      <text x="64" y="210">0</text><text x="111" y="210">1/16</text>
+      <text x="158" y="210">1/8</text><text x="252" y="210">1/4</text>
+      <text x="440" y="210">1/2</text><text x="816" y="210">1</text>
+      <text x="816" y="232" fill="#913716" font-size="14">出力のみ</text>
+      <g fill="#006d66" font-size="18" font-weight="bold">
+        <text x="205" y="165">A₂</text><text x="346" y="165">A₁</text><text x="628" y="165">A₀</text>
+      </g>
+    </g>
+    <use href="#boundary" x="111" y="180"/><use href="#boundary" x="158" y="180"/>
+    <use href="#boundary" x="252" y="180"/><use href="#boundary" x="440" y="180"/>
+    <circle cx="816" cy="180" r="7" fill="#af421c"/>
+    <path d="M36 263H70" stroke="#006d66" stroke-width="5"/>
+    <text x="84" y="269" font-size="16">各開区間の内部と 0 はそのまま</text>
+    <path d="M449 263H486" stroke="#af421c" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="501" y="269" font-size="16">境界点は次の境界点へ移動</text>
+  </g>
+</svg>

@@ -31,7 +31,7 @@ Statement (a k : ℕ) (h : TextII.diagCode (a, 0) = k) : TextII.diagCode (0, a +
   Hint (hidden := true) "入力例　`omega`"
   omega
 
-NewTheorem TextII.diagInj Nat.zero_add
+NewTheorem TextII.diagInj Nat.zero_add Nat.add_zero
 
 Conclusion "
 ### 証明を振り返る

@@ -1,18 +1,13 @@
 import Game.Topics.CardinalityBijections
 
 open Set
-open scoped Classical
 
 World "CardinalityBijections"
 Level 25
 Title "構成した写像は全射"
 
 Introduction "
-出力 b を固定して g b の場所で場合分けします。星印の集合に入るなら、出発点にはなれないので一段階戻れます。
-
-g(b) が A* に属するかどうかで、二種類の証人を使い分けます。
-
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+第23・24問を使って、どんな b にも原像があることを示しましょう。場合分けに使うのは、終域の元 b でしょうか、それとも定義域に移した点でしょうか。
 "
 
 /-- 構成した写像は全射。 -/
@@ -23,7 +18,7 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injecti
   Hint (strict := true) "{g} {b} の所属で分けます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hb : {g} {b} ∈ TextII.sbStar {f} {g}`"
   by_cases hb : g b ∈ TextII.sbStar f g
-  Hint "中側の証人の存在を使います。"
+  Hint "内側の証人の存在を使います。"
   Hint (hidden := true) "入力例　`exact TextII.sbSurjInside {f} {g} {hg} {b} {hb}`"
   exact TextII.sbSurjInside f g hg b hb
   Hint "外側の証人の存在を使います。"
@@ -34,5 +29,5 @@ NewTheorem TextII.sbSurjOutside
 
 Conclusion "
 ### 紙の証明
-b を任意に取る。g(b) が星印の集合の外なら、その点自身から b に戻れる。内なら g(b) は第 0 段階には入らないので、ある内側の点 a から一往復して得られる。g の単射性から f(a) = b である。
+b を任意に取り、`by_cases` で `g b` が `A*` に入るかを排中律によって分けます。内側なら一段戻って f の原像を使い、外側なら `g b` 自身を入力に選びます。いずれの場合も b に届くので全射です。
 "

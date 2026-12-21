@@ -1,16 +1,13 @@
 import Game.Topics.CardinalityBijections
 
 open Set
-open scoped Classical
 
 World "CardinalityBijections"
 Level 16
 Title "条件分岐：A* の外での値"
 
 Introduction "
-偽の場合は g の原像を選びます。`Classical.choose_spec` により原像が条件を満たすことを得ます。
-
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+第15問の外側の枝では、第14問で存在を示した原像を `Classical.choose` で一つ選びます。その選んだ値が正しいことを、どんな等式で確かめられますか。
 "
 
 /-- 条件分岐：A* の外での値。 -/
@@ -21,7 +18,7 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (a : α) (ha : a ∉ T
   Hint "偽の分岐を選びます。"
   Hint (hidden := true) "入力例　`rw [dite_eq_right {ha}]`"
   rw [dite_eq_right ha]
-  Hint "選んだ原像の性質を取り出します。"
+  Hint "`Classical.choose` が選んだ元について、存在命題の条件を保証する定理はどれですか。"
   Hint (hidden := true) "入力例　`exact Classical.choose_spec (TextII.sbOutsideRange {f} {g} {a} {ha})`"
   exact Classical.choose_spec (TextII.sbOutsideRange f g a ha)
 
@@ -29,5 +26,5 @@ NewTheorem dite_eq_right TextII.sbInside
 
 Conclusion "
 ### 証明を振り返る
-A* の外では g の原像を選ぶため、出力に g を作用させると必ず入力が戻ります。外側の枝ではこの復元式が使えます。
+`dite_eq_right` で外側の枝を取り出します。原像を選ぶところでは選択公理を使い、`Classical.choose_spec` でその原像を g で送ると a に戻ることを確認します。この段階では原像が一つだけとは仮定していません。
 "

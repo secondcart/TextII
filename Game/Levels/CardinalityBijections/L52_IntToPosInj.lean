@@ -7,9 +7,7 @@ Level 52
 Title "整数から正の自然数への単射"
 
 Introduction "
-0 以上の整数を奇数番、負の整数を偶数番に送ります。番号の偶奇から元の整数の符号を判定できることがポイントです。
-
-符号化自体の単射性と、自然数への変換によって情報が失われないことを組み合わせます。
+第51問の等式を二つの入力に使いましょう。正の自然数としての出力が一致したとき、第48問の単射性をどのように使えますか。
 "
 
 /-- 整数から正の自然数への単射。 -/
@@ -17,9 +15,12 @@ Statement : Function.Injective TextII.intToPos := by
   Hint "出力が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint (strict := true) "正の自然数の値を整数に変換した等号を得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`have h := congrArg (fun x : TextII.PosNat => (x.val : ℤ)) {hab}`"
-  have h := congrArg (fun x : TextII.PosNat => (x.val : ℤ)) hab
+  Hint (strict := true) "第46問で使った写像を等式の両辺に作用させ、整数に戻しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have h := congrArg TextII.posToInt {hab}`"
+  have h := congrArg TextII.posToInt hab
+  Hint "その写像の定義を開くと、どの等式を使えますか。"
+  Hint (hidden := true) "入力例　`unfold TextII.posToInt at {h}`"
+  unfold TextII.posToInt at h
   Hint "元の整数の符号化の等号に書き換えます。"
   Hint (hidden := true) "入力例　`rw [TextII.intToPosCast {a}, TextII.intToPosCast {b}] at {h}`"
   rw [TextII.intToPosCast a, TextII.intToPosCast b] at h
@@ -31,5 +32,5 @@ NewTheorem TextII.intToPosCast
 
 Conclusion "
 ### 紙の証明
-正の自然数としての出力が一致したとする。その値を整数で読めば二つの符号が一致する。整数の符号化の単射性から元の二つの整数は等しい。
+二つの出力に第46問の写像を作用させると、整数としても同じ値です。第51問によって二つの整数の符号化が一致します。第48問から元の整数も等しいので、正の自然数への写像は単射です。
 "

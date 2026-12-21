@@ -119,11 +119,11 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
         assert summary.replace('### ', '#### ') in final_solution, (world, 'summary')
-    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite'):
+    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections'):
         starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
         assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
     counts[name] = len(files)
@@ -193,7 +193,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'Bijections' and i in (10, 15, 25, 31))
                 or (name == 'ImagesPreimages' and i in (17, 24, 31, 37))
                 or (name == 'CompositionQuotients' and i in (10, 26, 34))
-                or (name == 'FiniteInfinite' and i in (16, 36, 45))):
+                or (name == 'FiniteInfinite' and i in (16, 36, 45))
+                or (name == 'CardinalityBijections' and i in (26, 36, 53))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -226,6 +227,14 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'CardinalityBijections':
+                if i == 26:
+                    assert 'A₀ = A₁ = A* = ∅' in answer and 'h(n) = n' in answer, (file, 'identity g')
+                if i == 36:
+                    assert 'A₀ = (1/2, 1)' in answer and 'h(1/2) = 1、h(0) = 0' in answer, (file, 'endpoints')
+                    assert 'world18-interval.svg' in answer and (root/'docs/world18-interval.svg').is_file()
+                if i == 53:
+                    assert 'r(z) = TextII.intCode (-z)' in answer and 'r(h(2k + 1))' in answer, (file, 'inverse')
             if name == 'FiniteInfinite':
                 if i == 16:
                     assert 'Fin 4' in answer and 'm ≤ 3' in answer, (file, 'count occupied nests')
@@ -447,6 +456,37 @@ for number, name in enumerate(worlds, 1):
                 assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         if (name, i) == ('CompositionQuotients', 11):
             assert '`s.r a b`' in intro and '`s a b`' in intro, file
+        if name == 'CardinalityBijections':
+            tactics = [t.strip() for _, _, t in groups]
+            assert not prepared and 'Exercise' not in file.stem, file
+            assert not re.search(r'後者写像|この性質|あらかじめ古典|指定通り|必要な仮定をそろえて', src), file
+            assert not any('fun ' in t or t == 'apply Set.ext' for t in tactics), file
+            if i == 10:
+                assert 'A₀' in intro and '`A*`' in intro and '星印の集合' in intro, file
+            if i in (14, 15, 20, 25):
+                assert '排中律' in recap, file
+            if i in (2, 6, 36, 39, 43):
+                assert '古典的選択' in recap, file
+            if i == 16:
+                assert '選択公理' in recap and 'Classical.choose_spec' in src, file
+            if i in (27, 28):
+                assert tactics[0] == 'ext a', file
+            if i in (24, 27, 28):
+                # Membership of g b and the hypothesis of the induction step must
+                # remain visible. Do not supply the witness in the guiding text.
+                step, clue = {
+                    24: ('refine ⟨g b', r'a\s*=\s*g|g[} ]*\(?[{]?b\)?[}]?\s*を(?:入力|原像|証人)'),
+                    27: ('exact ⟨a - 1', r'a[}]?\s*[-−]\s*1|Nat\.pred'),
+                    28: ('refine ⟨2 * n', r'2\s*[*×]?\s*[{]?n')
+                }[i]
+                j = next(k for k,t in enumerate(tactics) if t.startswith(step))
+                assert not re.search(clue, '\n'.join([intro, *prompts[:j+1]])), (file, 'witness revealed')
+            if i == 32:
+                assert not re.search(r'交換|入れ替|2\s*\*?\s*n', title + intro), (file, 'swap revealed')
+            if i == 43:
+                assert tactics[0].count('∘') == 2, (file, 'composition')
+            if i == 53:
+                assert '正の自然数と整数' in title and 'TextII.PosNat' in goal, file
         if name == 'FiniteInfinite':
             tactics = [t.strip() for _, _, t in groups]
             assert 'Exercise' not in file.stem, file
@@ -602,7 +642,7 @@ for folder in ('Topics', 'Doc'):
                     own_note = key in passage and any(
                         key in line.split()[1:] for line in level.read_text(encoding='utf-8').splitlines()
                         if line.startswith('NewDefinition '))
-                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite')
+                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections')
                             or (declaration not in source and not own_note)):
                         copies.add((topic.name, key, level.name))
                     else:
@@ -625,7 +665,6 @@ legacy_limits = {
     'Topics/AdvancedExercises.lean': 52,
     'Topics/BasicExercises.lean': 46,
     'Topics/CantorTheorem.lean': 32,
-    'Topics/CardinalityBijections.lean': 69,
     'Topics/ChoiceAxiom.lean': 59,
     'Topics/Connectives.lean': 3,
     'Topics/CountableSets.lean': 78,
@@ -852,7 +891,8 @@ topics14 = (root/'Game/Topics/Bijections.lean').read_text(encoding='utf-8')
 topics15 = (root/'Game/Topics/ImagesPreimages.lean').read_text(encoding='utf-8')
 topics16 = (root/'Game/Topics/CompositionQuotients.lean').read_text(encoding='utf-8')
 topics17 = (root/'Game/Topics/FiniteInfinite.lean').read_text(encoding='utf-8')
-for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50)]:
+topics18 = (root/'Game/Topics/CardinalityBijections.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70)]:
     entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
     assert len(entries) == len({key for _, key in entries}) == count
     for description, key in entries:
@@ -912,18 +952,26 @@ for t in ('letI', 'infer_instance'):
     for name in worlds[:worlds.index('FiniteInfinite')]:
         for p in (root/'Game/Levels'/name).glob('L*.lean'):
             assert not re.search(r'^  '+t+r'\b', p.read_text(encoding='utf-8'), re.M), (p,t)
-topics18 = (root/'Game/Topics/CardinalityBijections.lean').read_text(encoding='utf-8')
-for i, lemma in [(2, 'sameSizeIffBijective'), (3, 'sameSizeRefl'), (4, 'sameSizeSymm'), (5, 'sameSizeTrans'), (6, 'cardEqToSize'), (7, 'sameSizeIffCardEq'), (8, 'sizeLEOfInj'), (12, 'sbStarMem'), (13, 'sbStarClosed'), (14, 'sbOutsideRange'), (15, 'sbInside'), (16, 'sbOutside'), (17, 'sbBothInside'), (18, 'sbBothOutside'), (19, 'sbMixed'), (20, 'sbInjective'), (21, 'sbStepBackSucc'), (22, 'sbStepBack'), (23, 'sbSurjInside'), (24, 'sbSurjOutside'), (25, 'sbSurjective'), (26, 'schroederBernstein'), (27, 'succStageZero'), (28, 'succStageStep'), (29, 'succStageExample'), (30, 'succStarEven'), (31, 'succOddOutside'), (32, 'succPairSwap'), (33, 'halfToClosedInj'), (34, 'closedHalfBounds'), (35, 'closedToHalfInj'), (36, 'intervalSameSize'), (37, 'sizeLERefl'), (38, 'sizeLETrans'), (39, 'sizeLEAntisymm'), (40, 'sameSizeToLE'), (41, 'sizeIffMutual'), (42, 'finIncludeInj'), (43, 'cardLEToSize'), (44, 'sizeLEIffCardLE'), (45, 'sizeLTIffCardLT'), (46, 'posToIntInj'), (47, 'intCodePos'), (48, 'intCodeInj'), (49, 'intCodeCast'), (50, 'intCodeNatPos'), (51, 'intToPosCast'), (52, 'intToPosInj'), (53, 'exercise18_5')]:
+for i, lemma in [(2, 'sameSizeIffBijective'), (3, 'sameSizeRefl'), (4, 'sameSizeSymm'), (5, 'sameSizeTrans'), (6, 'cardEqToSize'), (7, 'sameSizeIffCardEq'), (8, 'sizeLEOfInj'), (12, 'sbStarMem'), (13, 'sbStarClosed'), (14, 'sbOutsideRange'), (15, 'sbInside'), (16, 'sbOutside'), (17, 'sbBothInside'), (18, 'sbBothOutside'), (19, 'sbMixed'), (20, 'sbInjective'), (21, 'sbStepBackSucc'), (22, 'sbStepBack'), (23, 'sbSurjInside'), (24, 'sbSurjOutside'), (25, 'sbSurjective'), (26, 'schroederBernstein'), (27, 'succStageZero'), (28, 'succStageStep'), (29, 'succStageExample'), (30, 'succStarEven'), (31, 'succOddOutside'), (32, 'succPairSwap'), (33, 'halfToClosedInj'), (34, 'closedHalfBounds'), (35, 'closedToHalfInj'), (36, 'intervalSameSize'), (37, 'sizeLERefl'), (38, 'sizeLETrans'), (39, 'sizeLEAntisymm'), (40, 'sameSizeToLE'), (41, 'sizeIffMutual'), (42, 'finIncludeInj'), (43, 'cardLEToSize'), (44, 'sizeLEIffCardLE'), (45, 'sizeLTIffCardLT'), (46, 'posToIntInj'), (47, 'intCodePos'), (48, 'intCodeInj'), (49, 'intCodeCast'), (50, 'intCodeNatPos'), (51, 'intToPosCast'), (52, 'intToPosInj'), (53, 'posNatSameSizeInt')]:
     example = expected[481+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics18, lemma
 assert len(list((root/'Game/Levels/CardinalityBijections').glob('L*.lean'))) == 53
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/CardinalityBijections').glob('L*.lean'))
 assert 'import Mathlib' not in topics18
 assert 'Function.Embedding.schroeder_bernstein' not in topics18
-# World 18: make the domain of projections explicit across distinct subtypes.
-for level_file, old_projection in [('L33_HalfToClosed.lean', 'Subtype.val'), ('L42_FinInclude.lean', 'Fin.val')]:
+# World 18: let the output equality determine the projection domain before applying ext.
+for level_file, projection in [('L33_HalfToClosed.lean', 'Subtype.val'), ('L42_FinInclude.lean', 'Fin.val')]:
     code = (root/'Game/Levels/CardinalityBijections'/level_file).read_text(encoding='utf-8')
-    assert f'  exact congrArg {old_projection} hab\n' not in code, (level_file, 'specify the output type of the inclusion map in congrArg')
+    assert f'  have heq := congrArg {projection} hab\n' in code, (level_file, 'infer output type')
+assert 'TextII.schroederBernstein f g : Function.Injective f → Function.Injective g → ∃ h' in topics18
+assert 'TextII.SizeLT α β = (TextII.SizeLE α β ∧ ¬ TextII.SameSize α β)' in topics18
+assert 'TextII.sbMap f g a = if ha : a ∈ TextII.sbStar f g' in topics18
+assert 'exercise18_' not in topics18 and '後者写像' not in topics18
+supp18 = (root/'Test/World18Supplement.lean').read_text(encoding='utf-8')
+for lemma in ('Equiv.ofBijective', 'Fintype.equivFin', 'TextII.sbMap', 'TextII.schroederBernstein',
+              'TextII.posNatSameSizeInt', 'direct'):
+    assert f'#print axioms {lemma}' in supp18, lemma
+
 topics19 = (root/'Game/Topics/CountableSets.lean').read_text(encoding='utf-8')
 for i, lemma in [(3, 'countableOfInj'), (4, 'subsetCountable'), (6, 'countablyInfiniteOfCountable'), (7, 'countablyInfiniteCountable'), (8, 'countableIffFiniteOrCountablyInfinite'), (9, 'intRankNonneg'), (11, 'intRankCast'), (12, 'intRankZInj'), (13, 'intRankInj'), (14, 'intRankEven'), (15, 'intRankOdd'), (16, 'intRankSurj'), (17, 'integersCountablyInfinite'), (19, 'triTwiceStep'), (20, 'triTwice'), (21, 'triMono'), (23, 'diagSeparated'), (24, 'diagSame'), (25, 'diagInj'), (26, 'diagNextRow'), (27, 'diagNextWithin'), (28, 'diagSurjStep'), (29, 'diagSurj'), (30, 'pairsCountablyInfinite'), (31, 'firstIndexSpec'), (32, 'firstIndexMin'), (33, 'firstIndexInj'), (34, 'countableFromEnumeration'), (35, 'countableRange'), (36, 'countableIffEnumeration'), (38, 'posRatCast'), (39, 'posRatNumPos'), (40, 'posFractionSurj'), (41, 'positiveRationalsCountable'), (42, 'fractionSurj'), (43, 'rationalsCountable'), (44, 'natRatInj'), (45, 'rationalsCountablyInfinite'), (47, 'countableUnion'), (48, 'unionMapSurj'), (49, 'block3Inj'), (50, 'block3Surj'), (51, 'exercise19_8'), (52, 'denominatorRowCountable'), (53, 'denominatorUnion'), (54, 'exercise19_9'), (55, 'commonEnumerationSurj')]:
     example = expected[534+i-1]

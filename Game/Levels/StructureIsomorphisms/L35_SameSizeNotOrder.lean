@@ -16,13 +16,13 @@ Statement : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → 
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "第18回で正の自然数と整数の濃度が等しいと証明しました。"
-  Hint (hidden := true) "入力例　`exact TextII.exercise18_5`"
-  exact TextII.exercise18_5
+  Hint (hidden := true) "入力例　`exact TextII.posNatSameSizeInt`"
+  exact TextII.posNatSameSizeInt
   Hint "今回証明した不存在を利用します。"
   Hint (hidden := true) "入力例　`exact TextII.noOrderBijection`"
   exact TextII.noOrderBijection
 
-NewTheorem TextII.noOrderBijection TextII.exercise18_5
+NewTheorem TextII.noOrderBijection TextII.posNatSameSizeInt
 
 Conclusion "
 ### 紙の証明

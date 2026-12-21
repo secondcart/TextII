@@ -236,7 +236,7 @@ theorem noOrderBijection : ¬ ∃ f : TextII.PosNat → ℤ, Function.Bijective 
 
 theorem sameSizeNotOrder : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f) := by
   constructor
-  exact TextII.exercise18_5
+  exact TextII.posNatSameSizeInt
   exact TextII.noOrderBijection
 
 def AddIsoExists (α β : Type*) [Add α] [Add β] : Prop := Nonempty (α ≃+ β)

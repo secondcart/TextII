@@ -8,27 +8,28 @@ Level 42
 Title "有限型の大小：番号の包含写像"
 
 Introduction "
-濃度の大小を単射が存在する向きで読みます。両方向の単射を一つの全単射にまとめるときに先ほどの定理を使えます。
-
-m≤n なら `Fin m` の元は同じ番号で `Fin n` に送れます。
+第7問で比較した有限型に戻ります。`m ≤ n` のとき、`Fin m` で使える番号を同じ値のまま `Fin n` に移しても、元の番号を区別できるでしょうか。
 "
 
 /-- 有限型の大小：番号の包含写像。 -/
 Statement {m n : ℕ} (h : m ≤ n) : Function.Injective (TextII.finInclude h) := by
-  Hint "二つの番号の出力が等しいと仮定します。"
+  Hint "二つの入力を取り、出力が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint "`Fin` の等号を番号の等号に帰着します。"
+  Hint (strict := true) "移した先の番号を自然数として比べるには、等式の両辺から何を取り出せばよいでしょうか。"
+  Hint (hidden := true) (strict := true) "入力例　`have heq := congrArg Fin.val {hab}`"
+  have heq := congrArg Fin.val hab
+  Hint "`Fin` の二つの入力が等しいことを、番号の値の等号に帰着させます。"
   Hint (hidden := true) "入力例　`apply Fin.ext`"
   apply Fin.ext
-  Hint "必要な仮定をそろえて使えば、結論が目標と一致します。"
-  Hint (hidden := true) "入力例　`exact congrArg (fun x : Fin {n} => x.val) {hab}`"
-  exact congrArg (fun x : Fin n => x.val) hab
+  Hint "包含写像は値を変えません。先ほどの等式がそのまま使えます。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
+  exact heq
 
 NewTheorem TextII.sizeIffMutual Fin.ext
-NewDefinition TextII.finInclude
+NewDefinition Fin.val TextII.finInclude
 
 Conclusion "
 ### 証明を振り返る
-m ≤ n なら m 未満の番号は n 未満でもあります。番号の値をそのまま使う写像で、小さい番号の型を大きいほうに埋め込めます。
+移した先の二つの番号が等しければ、`Fin.val` で取り出した自然数も等しくなります。移すときに値を変えていないので、`Fin.ext` によって元の二つの番号が等しいと分かります。
 "

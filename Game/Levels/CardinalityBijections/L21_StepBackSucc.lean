@@ -7,9 +7,7 @@ Level 21
 Title "全射性：後続段階から一つ戻る"
 
 Introduction "
-出力 b を固定して g b の場所で場合分けします。星印の集合に入るなら、出発点にはなれないので一段階戻れます。
-
-g(b) が後続段階に属するとき、g の単射性から f(a)=b となる元を取り出せます。
+今度は全射性です。出力 b を固定し、`g b` が第 n + 1 段階にあるとします。第11問の像の定義を一段戻すと、g の単射性を使える等式が見つかりますか。
 "
 
 /-- 全射性：後続段階から一つ戻る。 -/
@@ -20,7 +18,7 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injecti
   Hint "同じ {a} を証人として選びます。"
   Hint (hidden := true) "入力例　`refine ⟨{a}, ?_, ?_⟩`"
   refine ⟨a, ?_, ?_⟩
-  Hint "段階 {n} に属するので A* に属します。"
+  Hint "段階 {n} に属するので `A*` に属します。"
   Hint (hidden := true) "入力例　`exact (TextII.sbStarMem {f} {g} {a}).mpr ⟨{n}, {ha}⟩`"
   exact (TextII.sbStarMem f g a).mpr ⟨n, ha⟩
   Hint "{f} {a} = {b} は {g} の単射性で示せます。"
@@ -34,5 +32,5 @@ NewTheorem TextII.sbInjective
 
 Conclusion "
 ### 証明を振り返る
-次の段階は直前の段階を g ∘ f で写した像です。そこに属する元には必ず一段前の出発点があり、その点も A* に属します。
+`g b` が Aₙ₊₁ に入るので、Aₙ に `g (f a) = g b` を満たす a があります。g が単射なら `f a = b` です。a は Aₙ に入るので、`A*` の元でもあります。
 "

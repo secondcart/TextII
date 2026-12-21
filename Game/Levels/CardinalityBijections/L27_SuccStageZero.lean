@@ -1,27 +1,21 @@
-import Game.Doc.Support
 import Game.Topics.CardinalityBijections
 
 open Set
 
 World "CardinalityBijections"
 Level 27
-Title "自然数の例：A₀ は0だけ"
+Title "後続写像の例：最初の段階"
 
 Introduction "
-f と g にどちらも後者写像を使うと、一往復で番号は 2 増えます。最初に届かない点から何が生成されるか調べます。
-
-Lean の自然数は0始まりです。正の自然数の例を1だけずらしています。
+第26問で作った写像を自然数で追ってみましょう。f と g を両方とも後続写像 `Nat.succ` にします。第17回第45問で見つけた、出力に現れない数が出発点です。ほかにも出発点はあるでしょうか。
 "
 
-/-- 自然数の例：A₀ は0だけ。 -/
+/-- 後続写像の例：最初の段階。 -/
 Statement : TextII.sbStage Nat.succ Nat.succ 0 = ({0} : Set ℕ) := by
-  Hint "集合の外延性を使います。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の自然数 a を取ります。"
-  Hint (hidden := true) "入力例　`intro a`"
-  intro a
-  Hint "出発点と一点集合の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint "外延性で、任意の自然数が両辺に属する条件を比べましょう。"
+  Hint (hidden := true) "入力例　`ext a`"
+  ext a
+  Hint "後続写像の像に入らない条件と、一点集合に属する条件をそれぞれ読み直します。"
   Hint (hidden := true) "入力例　`change (¬ ∃ b : ℕ, Nat.succ b = {a}) ↔ {a} = 0`"
   change (¬ ∃ b : ℕ, Nat.succ b = a) ↔ a = 0
   Hint "同値を二方向に分けます。最初は `(¬∃ b, b.succ = {a}) → {a} = 0` です。"
@@ -36,7 +30,7 @@ Statement : TextII.sbStage Nat.succ Nat.succ 0 = ({0} : Set ℕ) := by
   Hint "前の自然数が存在することを示せば矛盾します。"
   Hint (hidden := true) "入力例　`apply {h}`"
   apply h
-  Hint "{a}-1 を選び、後続が {a} になることを示します。"
+  Hint "{a} が 0 でなければ、どの自然数の後続が {a} になるでしょうか。"
   Hint (hidden := true) "入力例　`exact ⟨{a} - 1, by omega⟩`"
   exact ⟨a - 1, by omega⟩
   Hint "{a}=0 と原像の存在を仮定します。"
@@ -49,9 +43,9 @@ Statement : TextII.sbStage Nat.succ Nat.succ 0 = ({0} : Set ℕ) := by
   Hint (hidden := true) "入力例　`omega`"
   omega
 
-NewTheorem TextII.schroederBernstein Nat.add_zero
+NewTheorem TextII.schroederBernstein
 
 Conclusion "
 ### 証明を振り返る
-後続写像の像に入らない自然数は 0 だけです。したがって二つの単射に後続写像を選ぶと、最初の段階は {0} になります。
+自然数の 0 は後続写像の像に入りません。正の自然数 a には直前の数があるので、ほかに漏れる数はありません。よって `A₀ = {0}` です。ここでの背理法では、自然数の 0 との等号を判定できます。
 "

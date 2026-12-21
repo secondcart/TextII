@@ -1,3 +1,4 @@
+import Game.Doc.Support
 import Game.Topics.NaturalConstruction
 
 open Set
@@ -18,7 +19,7 @@ Statement (n : ℕ) : TextII.addRec n 0 = n + 0 := by
   Hint (hidden := true) "入力例　`rw [TextII.addRecZero, Nat.add_zero]`"
   rw [TextII.addRecZero, Nat.add_zero]
 
-NewTheorem TextII.twoPlusTwo
+NewTheorem TextII.twoPlusTwo Nat.add_zero
 
 Conclusion "
 ### 証明を振り返る

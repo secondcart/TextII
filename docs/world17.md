@@ -942,7 +942,7 @@ example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinit
 
 ## 第36問　正の自然数全体の無限性
 
-第32問の全単射性と第34問の真部分集合の証明から、第35問をどう使えますか。`Function.Bijective f` は性質の証明です。`Equiv.ofBijective f hf` を使うと、逆写像を備えた対応が得られます。
+第32問の全単射性と第34問の真部分集合の証明から、第35問をどう使えますか。`Function.Bijective f` は f が全単射であるという命題です。証明 `hf : Function.Bijective f` から逆写像をそのまま取り出すことはできません。`Equiv.ofBijective f hf` を使うと、逆写像を備えた対応が得られます。
 
 ```lean
 example : Infinite TextII.PosNat := by

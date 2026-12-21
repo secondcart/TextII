@@ -1,16 +1,15 @@
 import Game.Topics.CardinalityBijections
 
 open Set
-open scoped Classical
 
 World "CardinalityBijections"
 Level 15
 Title "条件分岐：A* の中での値"
 
 Introduction "
-`if ha : P then ... else ...` は分岐内で条件の証明を利用できます。真の場合には `dite_eq_left` を使います。
+第14問で外側でも行き先を用意できると分かりました。そこで写像 `TextII.sbMap f g` を定めます。内側では f で進み、外側では g を逆にたどります。
 
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+`if ha : P then … else …` では、真の枝で `ha : P`、偽の枝で `ha : ¬ P` を使えます。内側にいると分かっているとき、どちらの枝が残りますか。
 "
 
 /-- 条件分岐：A* の中での値。 -/
@@ -27,5 +26,5 @@ NewDefinition TextII.sbMap
 
 Conclusion "
 ### 証明を振り返る
-A* の中では順方向の f を使うと決めました。この範囲の二元が同じ値に写るかは、元の f の単射性で判定できます。
+写像の定義は、任意の点について `A*` に属するかどうかを排中律で分けます。ここでは所属の証明があるので、`dite_eq_left` に渡すと値が `f a` に定まります。
 "

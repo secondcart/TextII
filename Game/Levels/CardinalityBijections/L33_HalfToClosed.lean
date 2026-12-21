@@ -7,27 +7,28 @@ Level 33
 Title "半開区間から閉区間への単射"
 
 Introduction "
-二つの区間を一度に全単射で結ぶ必要はありません。片方向ずつ、それぞれの終域をはみ出さない単射を用意しましょう。
-
-半開区間の元は閉区間にも属します。包含写像の等号は値の等号を与えます。
+右端の 1 を加えると `[0, 1)` の濃度は大きくなるでしょうか。まず各点を同じ実数のまま `[0, 1]` に移し、異なる点が区別できるか調べます。
 "
 
 /-- 半開区間から閉区間への単射。 -/
 Statement : Function.Injective TextII.halfToClosed := by
-  Hint "二つの入力と出力の等号を取ります。"
+  Hint "二つの入力を取り、出力が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint "部分型の等号を値の等号に帰着します。"
+  Hint (strict := true) "閉区間での等式から、実数としての値の等式を取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`have heq := congrArg Subtype.val {hab}`"
+  have heq := congrArg Subtype.val hab
+  Hint "入力の部分型の等号を、実数としての等号に帰着させましょう。"
   Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint "必要な仮定をそろえて使えば、結論が目標と一致します。"
-  Hint (hidden := true) "入力例　`exact congrArg (fun x : TextII.ClosedInterval => x.val) {hab}`"
-  exact congrArg (fun x : TextII.ClosedInterval => x.val) hab
+  Hint "包含写像は値を変えません。先ほどの等式がそのまま使えます。"
+  Hint (hidden := true) "入力例　`exact {heq}`"
+  exact heq
 
 NewTheorem TextII.succPairSwap
 NewDefinition TextII.HalfInterval TextII.ClosedInterval TextII.halfToClosed
 
 Conclusion "
 ### 証明を振り返る
-半開区間の元は値を変えず閉区間に移せます。異なる数は移した後も異なるので、この包含は単射です。
+包含写像は値を変えません。閉区間で出力が等しければ、実数としての値が等しく、半開区間での入力も一致します。`have` で出力側の値の等式を先に取り出すと、Lean は `Subtype.val` の入力を閉区間の型に決められます。
 "

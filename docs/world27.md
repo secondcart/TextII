@@ -990,7 +990,7 @@ example : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → �
 ```lean
 example : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f) := by
   constructor
-  exact TextII.exercise18_5
+  exact TextII.posNatSameSizeInt
   exact TextII.noOrderBijection
 ```
 

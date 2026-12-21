@@ -4,15 +4,15 @@ open Set
 
 World "CardinalityBijections"
 Level 26
-Title "Schröder–Bernsteinの定理"
+Title "Schröder–Bernstein の定理"
 
 Introduction "
-構成した写像の単射性と全射性を組み合わせます。既存の Schröder–Bernstein の定理を使わず、集合族から証明しました。
+第20問の単射性と第25問の全射性は、同じ写像について得られています。二方向の単射から、どの写像を選べば一つの全単射が得られますか。
 "
 
-/-- Schröder–Bernsteinの定理。 -/
+/-- Schröder–Bernstein の定理。 -/
 Statement {α β : Type*} (f : α → β) (g : β → α) (hf : Function.Injective f) (hg : Function.Injective g) : ∃ h : α → β, Function.Bijective h := by
-  Hint "構成した写像を証人にして単射性と全射性を分けます。"
+  Hint "第20問と第25問に共通する写像を選び、全単射の条件を二つに分けましょう。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.sbMap {f} {g}, ?_, ?_⟩`"
   refine ⟨TextII.sbMap f g, ?_, ?_⟩
   Hint "証明済みの単射性を使います。"
@@ -26,5 +26,13 @@ NewTheorem TextII.sbSurjective
 
 Conclusion "
 ### 紙の証明
-g の像から外れた点を出発点とし、g ∘ f を繰り返して到達できる点では f を使う。残りでは g の原像を選ぶ。前者と後者で出力が衝突せず、どの出力にも原像があることを既に示した。よってこの写像は全単射である。
+`A*` の内側で f を使い、外側では g の原像を一つ選ぶ写像を取ります。第20問により f の単射性からこの写像の単射性が、第25問により g の単射性から全射性が従います。したがって求める全単射が存在します。
+
+この Lean の構成では排中律と古典的選択を使いました。g が単射なら外側の原像は一意です。数学ではその対応を順序対の集合として定義できるため、定理自体は選択公理を仮定せずに証明できます。
+
+### 紙で考える課題
+次の二つの場合で、A₀、A₁、`A*` を求めてください。構成した写像は各入力をどこへ送りますか。
+
+1. A と B がともに {0, 1, 2} で、f と g はともに恒等写像です。
+2. A と B がともに ℕ で、f(n) = n + 2、g(n) = n です。
 "
