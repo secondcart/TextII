@@ -86,7 +86,9 @@
 
 [第15回の改訂](REVIEW_CHANGES.md#第15回の改訂) では、**第6・11・12問の命題を変更しました。** 集合の包含を像と逆像で読み替え、その結果を平方写像に使います。[解説](docs/world15.md) には第17・24・31・37問の紙の課題、[逆像の数直線](docs/world15-preimages.svg) と解答例があります。[補助教材](Test/World15Supplement.lean) では、すべての集合で往復すると元に戻ることが、出発点に応じて単射性または全射性と同値になる理由を確認できます。
 
-[第16回の改訂](REVIEW_CHANGES.md#第16回の改訂) では、**第14問の命題を変更しました。** 第13問で学んだ商型の計算規則を使い、代表元を替えても出力が一致する理由を確かめます。[解説](docs/world16.md) には第10・26・34問の紙の課題と解答例があり、[合成の図](docs/world16-composition.svg) と [補助教材](Test/World16Supplement.lean) でも確認できます。全996問の模範解答は計4,289手です。
+[第16回の改訂](REVIEW_CHANGES.md#第16回の改訂) では、**第14問の命題を変更しました。** 第13問で学んだ商型の計算規則を使い、代表元を替えても出力が一致する理由を確かめます。[解説](docs/world16.md) には第10・26・34問の紙の課題と解答例があり、[合成の図](docs/world16-composition.svg) と [補助教材](Test/World16Supplement.lean) でも確認できます。
+
+[第17回の改訂](REVIEW_CHANGES.md#第17回の改訂) では、**第33問を、正の偶数から漏れる元を自分で選ぶ問題に変更しました。** 第34問では選んだ元の性質だけを使います。[解説](docs/world17.md) の第16・36・45問で鳩の巣原理、ヒルベルトのホテル、有限集合の自己全射を紙でも考えられます。[補助教材](Test/World17Supplement.lean) には3題の証明、第33問の別解、公理への依存の確認を収録しました。全996問の模範解答は計4,293手です。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
@@ -113,6 +115,7 @@ lake env lean Test/World13Supplement.lean
 lake env lean Test/World14Supplement.lean
 lake env lean Test/World15Supplement.lean
 lake env lean Test/World16Supplement.lean
+lake env lean Test/World17Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py

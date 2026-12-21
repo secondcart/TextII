@@ -3,13 +3,13 @@ import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
 Level 35
-Title "Dedekind無限なら無限"
+Title "Dedekind 無限なら無限"
 
 Introduction "
-Dedekind無限とは自分自身の真部分集合と全単射が存在することです。逆方向は選択に関する問題を含むので今回は証明しません。既存の `Infinite.of_injective_to_set` を使用し、公理依存性の検証は別途必要です。
+自分自身の真部分集合との全単射を持つ集合を **Dedekind 無限** といいます。第27問の結果から、こうした集合が有限だとすると何が起きますか。ここでは真部分集合への単射だけで十分だという定理を使います。
 "
 
-/-- Dedekind無限なら無限。 -/
+/-- Dedekind 無限なら無限。 -/
 Statement {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinite α := by
   Hint "全単射から単射性を取り出して無限性の定理を適用します。"
   Hint (hidden := true) "入力例　`exact Infinite.of_injective_to_set {hS} {e}.injective`"
@@ -20,5 +20,7 @@ NewTheorem TextII.evensProper Infinite.of_injective_to_set
 
 Conclusion "
 ### 証明を振り返る
-有限なら真部分集合の要素数は元より小さくなり、全単射の存在と矛盾します。真部分集合と全単射を持つ集合は無限です。
+全体が有限なら、真部分集合との全単射は第27問に反します。したがって Dedekind 無限なら無限です。逆向きはここでは扱いません。
+
+Lean の `Infinite.of_injective_to_set` は単射性だけでこの結論を導きます。`#print axioms TextII.dedekindInfinite` で調べると、この補題を通じて `propext`、`Classical.choice`、`Quot.sound` に依存しています。
 "

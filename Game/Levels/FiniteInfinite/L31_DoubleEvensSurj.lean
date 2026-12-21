@@ -5,7 +5,7 @@ Level 31
 Title "正の偶数への写像は全射"
 
 Introduction "
-正の偶数の定義から証人を選び、二重の部分型の等号を二回 `Subtype.ext` で展開します。
+第30問では同じ出力の原像が高々一つだと分かりました。正の偶数 y の所属条件 `y.property` を開くと、少なくとも一つあることも分かりますか。
 "
 
 /-- 正の偶数への写像は全射。 -/
@@ -16,7 +16,7 @@ Statement : Function.Surjective TextII.doubleToEvens := by
   Hint (strict := true) "所属証明から二倍する前の正の自然数を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {y}.property with ⟨n, hn⟩`"
   rcases y.property with ⟨n, hn⟩
-  Hint "{n} を証人に選びます。"
+  Hint "いま得た等式に登場するどの数を 2 倍すればよいでしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨{n}, ?_⟩`"
   refine ⟨n, ?_⟩
   Hint "正の偶数としての等号を正の自然数の等号に帰着します。"

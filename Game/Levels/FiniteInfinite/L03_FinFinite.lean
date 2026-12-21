@@ -6,7 +6,7 @@ Level 3
 Title "Fin n は有限型"
 
 Introduction "
-`Finite α` は有限性を表す命題で、`Fintype α` は全要素の列挙データを持つ型クラスです。`infer_instance` は既存の型クラスの証明を探索します。
+空の場合も含めて、`Fin n` の有限性を Lean はどう認識するでしょうか。`Finite α` は有限だという命題で、`Fintype α` は全要素の列挙データを持つ型クラスです。`infer_instance` は、目標を満たす登録済みの情報を探します。
 "
 
 /-- Fin n は有限型。 -/

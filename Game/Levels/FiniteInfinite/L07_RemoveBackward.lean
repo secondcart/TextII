@@ -5,7 +5,7 @@ Level 7
 Title "対応する元を除く：逆方向の値"
 
 Introduction "
-逆写像 `e.symm` も、除いた元に到達しないことを示します。`e.apply_symm_apply y` は `e (e.symm y) = y` です。
+第6問の対応を逆にたどってみましょう。出力が `e p` と異なるのに、`e.symm` で p に戻ることはありますか。`e.apply_symm_apply y` は `e (e.symm y) = y` を表します。
 "
 
 /-- 対応する元を除く：逆方向の値。 -/
@@ -13,9 +13,9 @@ Statement {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) :
   Hint "逆写像の値が {p} だと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "等号に {e} を作用させます。"
-  Hint (hidden := true) (strict := true) "入力例　`have heq : {e} ({e}.symm {y}.val) = {e} {p} := congrArg (fun x : {α} => {e} x) {h}`"
-  have heq : e (e.symm y.val) = e p := congrArg (fun x : α => e x) h
+  Hint (strict := true) "仮定の等式の両辺に {e} を作用させると、どの出力どうしを比べられますか。"
+  Hint (hidden := true) (strict := true) "入力例　`have heq : {e} ({e}.symm {y}.val) = {e} {p} := congrArg {e} {h}`"
+  have heq : e (e.symm y.val) = e p := congrArg e h
   Hint "逆写像の条件により左辺を `{y}.val` に直します。"
   Hint (hidden := true) "入力例　`rw [{e}.apply_symm_apply] at {heq}`"
   rw [e.apply_symm_apply] at heq

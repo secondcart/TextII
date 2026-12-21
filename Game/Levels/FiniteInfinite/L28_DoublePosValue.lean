@@ -5,7 +5,7 @@ Level 28
 Title "正の自然数を二倍する"
 
 Introduction "
-`TextII.PosNat` は第4回で導入した正の自然数の型です。`doublePos` の正値性は `n.property` と `omega` で証明されています。
+第27問では有限性がどこで必要でしたか。第4回の正の自然数 `TextII.PosNat` を例に調べます。まず `TextII.doublePos` で 2 倍した値を、通常の自然数として読みましょう。
 "
 
 /-- 正の自然数を二倍する。 -/

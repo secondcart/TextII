@@ -5,9 +5,7 @@ Level 22
 Title "真部分集合の包含写像は全射でない"
 
 Introduction "
-S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
-
-`S ≠ Set.univ` は S が型全体の真部分集合であることを表します。
+包含写像が全射なら、全体の任意の元について何が言えますか。`hS : S ≠ Set.univ` と矛盾することを、有限性を仮定せずに示します。
 "
 
 /-- 真部分集合の包含写像は全射でない。 -/
@@ -18,19 +16,16 @@ Statement {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjecti
   Hint "{S} が全体集合だと示せば矛盾します。"
   Hint (hidden := true) "入力例　`apply {hS}`"
   apply hS
-  Hint "集合の外延性を使います。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の x を取ります。"
-  Hint (hidden := true) "入力例　`intro x`"
-  intro x
-  Hint "同値を二方向に分けます。最初は `{x} ∈ {S} → {x} ∈ univ` です。"
+  Hint "外延性で、任意の元が両辺に属する条件を比べましょう。"
+  Hint (hidden := true) "入力例　`ext x`"
+  ext x
+  Hint "同値を二方向に分けます。最初は `{x} ∈ {S} → {x} ∈ Set.univ` です。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "左辺への所属を仮定します。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "目標は `{x} ∈ univ` です。真の命題を証明します。"
+  Hint "目標は `{x} ∈ Set.univ` です。真の命題を証明します。"
   Hint (hidden := true) "入力例　`exact True.intro`"
   exact True.intro
   Hint "逆方向の仮定を取ります。"
@@ -50,5 +45,5 @@ NewTheorem TextII.subsetCardLe
 
 Conclusion "
 ### 証明を振り返る
-真部分集合の外には少なくとも一つ元が残ります。その元には包含写像による原像がないため、この写像は全射になりません。
+もし包含写像が全射なら、任意の x が S のある元の値です。したがって x 自身も S に属します。外延性から `S = Set.univ` となり、真部分集合だという仮定に矛盾します。
 "

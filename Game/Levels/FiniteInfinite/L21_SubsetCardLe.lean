@@ -2,15 +2,13 @@ import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
 Level 21
-Title "部分集合の要素数は元の集合以下"
+Title "部分集合と全体の要素数を比べる"
 
 Introduction "
-S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
-
-`Fintype α` と `Fintype S` は両方の列挙データです。
+第20問では有限性だけを確かめました。`[Fintype α]` と `[Fintype S]` があって両方を数えられるとき、包含写像からどの向きの不等式が得られますか。
 "
 
-/-- 部分集合の要素数は元の集合以下。 -/
+/-- 部分集合と全体の要素数を比べる。 -/
 Statement {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ Fintype.card α := by
   Hint "包含写像の単射性から要素数を比較します。"
   Hint (hidden := true) "入力例　`exact Fintype.card_le_of_injective (TextII.inclusion {S}) (TextII.inclusionInjective {S})`"

@@ -17,6 +17,7 @@ Statement {α β : Type*} : TextII.SameSize α β ↔ Nonempty (α ≃ β) := by
   rfl
 
 NewDefinition TextII.SameSize
+NewTheorem TextII.succNotSurjective
 
 Conclusion "
 ### 証明を振り返る

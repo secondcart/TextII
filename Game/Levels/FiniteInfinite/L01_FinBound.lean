@@ -2,13 +2,13 @@ import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
 Level 1
-Title "Fin n の元に含まれる範囲の証明"
+Title "Fin n の番号が満たす範囲"
 
 Introduction "
-番号は1から n、Leanの `Fin n` は0から n-1です。`i.val` は自然数、`i.isLt` は `i.val < n` の証明です。
+n 個のものに 0 から順に番号を振ると、最後の番号はどこまで許されますか。Lean の `i : Fin n` は自然数の値 `i.val` と、範囲に収まることの証明 `i.isLt` を持ちます。
 "
 
-/-- Fin n の元に含まれる範囲の証明。 -/
+/-- Fin n の番号が満たす範囲。 -/
 Statement (n : ℕ) (i : Fin n) : i.val < n := by
   Hint "`Fin` の範囲の証明を取り出します。"
   Hint (hidden := true) "入力例　`exact {i}.isLt`"

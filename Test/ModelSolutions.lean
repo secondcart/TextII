@@ -3634,7 +3634,7 @@ example {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToR
   exact TextII.quotientToRangeInjective f
   exact TextII.quotientToRangeSurjective f
 
--- 17.1 Fin n の元に含まれる範囲の証明
+-- 17.1 Fin n の番号が満たす範囲
 example (n : ℕ) (i : Fin n) : i.val < n := by
   exact i.isLt
 
@@ -3667,11 +3667,11 @@ example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : e x
 -- 17.7 対応する元を除く：逆方向の値
 example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : e.symm y.val ≠ p := by
   intro h
-  have heq : e (e.symm y.val) = e p := congrArg (fun x : α => e x) h
+  have heq : e (e.symm y.val) = e p := congrArg e h
   rw [e.apply_symm_apply] at heq
   exact y.property heq
 
--- 17.8 対応する元を除く：全単射の構成
+-- 17.8 一組を除いた全単射の値
 example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : (TextII.removePair e p x).val = e x.val := by
   rfl
 
@@ -3700,7 +3700,7 @@ example : ∀ n : ℕ, (Fin 0 ≃ Fin n) → 0 = n := by
   rfl
   exact Fin.elim0 (e.symm 0)
 
--- 17.14 両方が後続の場合
+-- 17.14 両方の個数が正の場合
 example (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (m + 1) ≃ Fin (n + 1)) : m + 1 = n + 1 := by
   have h : m = n := ih n (TextII.smallerFinEquiv m n e)
   exact congrArg Nat.succ h
@@ -3737,7 +3737,7 @@ example {α : Type*} (S : Set α) : Function.Injective (TextII.inclusion S) := b
 example {α : Type*} [Finite α] (S : Set α) : Finite S := by
   exact Finite.of_injective (TextII.inclusion S) (TextII.inclusionInjective S)
 
--- 17.21 部分集合の要素数は元の集合以下
+-- 17.21 部分集合と全体の要素数を比べる
 example {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ Fintype.card α := by
   exact Fintype.card_le_of_injective (TextII.inclusion S) (TextII.inclusionInjective S)
 
@@ -3745,8 +3745,7 @@ example {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ 
 example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjective (TextII.inclusion S) := by
   intro hs
   apply hS
-  apply Set.ext
-  intro x
+  ext x
   constructor
   intro hx
   exact True.intro
@@ -3761,7 +3760,7 @@ example {α : Type*} [Fintype α] (S : Set α) [Fintype S] (hS : S ≠ Set.univ)
   exact TextII.inclusionInjective S
   exact TextII.inclusionNotSurj S hS
 
--- 17.24 番号の部分集合の番号付け
+-- 17.24 選んだ番号を振り直す
 example (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ m ≤ n ∧ (T ≠ Set.univ → m < n) := by
   letI : Finite T := TextII.subsetFinite T
   letI : Fintype T := Fintype.ofFinite T
@@ -3808,7 +3807,8 @@ example (n : TextII.PosNat) : (TextII.doubleToEvens n).val.val = 2 * n.val := by
 -- 17.30 正の偶数への写像は単射
 example : Function.Injective TextII.doubleToEvens := by
   intro a b hab
-  have heq : 2 * a.val = 2 * b.val := congrArg (fun y : TextII.positiveEvens => y.val.val) hab
+  have hpos := congrArg Subtype.val hab
+  have heq : 2 * a.val = 2 * b.val := congrArg Subtype.val hpos
   apply Subtype.ext
   omega
 
@@ -3827,8 +3827,9 @@ example : Function.Bijective TextII.doubleToEvens := by
   exact TextII.doubleEvensInjective
   exact TextII.doubleEvensSurjective
 
--- 17.33 1 は正の偶数に属さない
-example : TextII.posOne ∉ TextII.positiveEvens := by
+-- 17.33 正の偶数から漏れる元を探す
+example : ∃ x : TextII.PosNat, x ∉ TextII.positiveEvens := by
+  refine ⟨⟨1, by decide⟩, ?_⟩
   intro h
   rcases h with ⟨n, hn⟩
   change 1 = 2 * n.val at hn
@@ -3837,26 +3838,29 @@ example : TextII.posOne ∉ TextII.positiveEvens := by
 -- 17.34 正の偶数全体は真部分集合
 example : TextII.positiveEvens ≠ Set.univ := by
   intro h
-  apply TextII.oneNotPositiveEven
+  rcases TextII.existsNonEven with ⟨x, hx⟩
+  apply hx
   rw [h]
-  exact Set.mem_univ TextII.posOne
+  exact Set.mem_univ x
 
--- 17.35 Dedekind無限なら無限
+-- 17.35 Dedekind 無限なら無限
 example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinite α := by
   exact Infinite.of_injective_to_set hS e.injective
 
--- 17.36 正の自然数全体は無限である
+-- 17.36 正の自然数全体の無限性
 example : Infinite TextII.PosNat := by
-  exact Infinite.of_injective_to_set TextII.evensProper TextII.doubleToEvensBijective.1
+  apply TextII.dedekindInfinite TextII.positiveEvens
+  exact TextII.evensProper
+  exact Equiv.ofBijective TextII.doubleToEvens TextII.doubleToEvensBijective
 
--- 17.37 三元集合と二元集合
+-- 17.37 Fin 3 と Fin 2 の間に全単射はない
 example : ¬ Nonempty (Fin 3 ≃ Fin 2) := by
   intro h
   rcases h with ⟨e⟩
   have heq : (3 : ℕ) = 2 := TextII.finEquivSize 3 2 e
   norm_num at heq
 
--- 17.38 任意の相異なる三元の要素数
+-- 17.38 三元集合と二元集合の要素数
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).card = 3 ∧ ({a, b} : Finset α).card = 2 := by
   constructor
   exact Finset.card_triple_eq_three_iff.mpr ⟨hab, hac, hbc⟩
@@ -3876,7 +3880,7 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Function.Injective (TextII.toRange f) := by
   intro a b hab
   apply hf
-  exact congrArg (fun y : Set.range f => y.val) hab
+  exact congrArg Subtype.val hab
 
 -- 17.41 像への全単射を作る
 example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty (α ≃ Set.range f) := by
@@ -3889,7 +3893,7 @@ example {α : Type*} [Finite α] (f : α → α) (hf : Function.Injective f) : F
   by_contra hn
   exact TextII.noEquivProper (Set.range f) hn (TextII.toRangeEquiv f hf)
 
--- 17.43 Fin n への適用
+-- 17.43 Fin n の自己単射は全射
 example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.Surjective f := by
   exact TextII.finiteSelfSurjective f hf
 
@@ -3898,7 +3902,7 @@ example : Function.Injective Nat.succ := by
   intro a b hab
   omega
 
--- 17.45 総仕上げ：自然数の後続写像は全射でない
+-- 17.45 自然数の後続写像は全射でない
 example : ¬ Function.Surjective Nat.succ := by
   intro h
   rcases h 0 with ⟨a, ha⟩

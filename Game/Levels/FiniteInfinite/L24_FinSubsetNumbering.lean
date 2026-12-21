@@ -2,13 +2,13 @@ import Game.Topics.FiniteInfinite
 
 World "FiniteInfinite"
 Level 24
-Title "番号の部分集合の番号付け"
+Title "選んだ番号を振り直す"
 
 Introduction "
-部分集合の有限性、全単射による番号付け、要素数比較をまとめます。ここは講座と同様に既存の有限型の定理を利用する形式化です。
+`Fin n` の番号をいくつか選んで T とします。選んだ番号が飛び飛びでも、欠番なく振り直せますか。第5問の番号付けと第21・23問の比較を一つにまとめます。
 "
 
-/-- 番号の部分集合の番号付け。 -/
+/-- 選んだ番号を振り直す。 -/
 Statement (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ m ≤ n ∧ (T ≠ Set.univ → m < n) := by
   Hint (strict := true) "部分集合の有限性を局所インスタンスにします。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Finite {T} := TextII.subsetFinite {T}`"
@@ -16,7 +16,7 @@ Statement (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ 
   Hint (strict := true) "列挙データを構成します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Fintype {T} := Fintype.ofFinite {T}`"
   letI : Fintype T := Fintype.ofFinite T
-  Hint "m として {T} の要素数を選び、番号付けの逆写像を与えます。"
+  Hint "要素数と番号付けの向きに注目しましょう。番号から元へ戻るにはどちらの写像を使いますか。"
   Hint (hidden := true) "入力例　`refine ⟨Fintype.card {T}, ⟨(Fintype.equivFin {T}).symm⟩, ?_, ?_⟩`"
   refine ⟨Fintype.card T, ⟨(Fintype.equivFin T).symm⟩, ?_, ?_⟩
   Hint (strict := true) "部分集合の要素数比較を取り出します。"
@@ -45,5 +45,5 @@ NewTheorem TextII.subsetCardLt
 
 Conclusion "
 ### 証明を振り返る
-番号の一部だけを選んでも、それらには新しく連続した番号を振れます。一つでも元の番号を除けば、必要な番号の数は n 未満です。
+選んだ番号には欠番があっても、新しく振り直した番号の個数は n 以下です。もとの番号を一つでも除けば n 未満です。列挙と番号付けには、第5問と同じく古典的選択を使う `Fintype.ofFinite` と `Fintype.equivFin` を用いました。
 "

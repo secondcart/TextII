@@ -5,7 +5,7 @@ Level 11
 Title "自然な射影"
 
 Introduction "
-第11回の商型に戻ります。`s : Setoid α` による同値関係を `s.r a b` と書きます。元 a をその類に送る射影 `TextII.projection s` を、商型の構成子でどう書けますか。画面の `⟦a⟧` は `Quotient.mk s a` を表します。
+第11回の商型に戻ります。`s : Setoid α` による同値関係を `s.r a b` と書きます。仮定やゴールでは、同じ関係が `s a b` と表示されます。元 a をその類に送る射影 `TextII.projection s` を、商型の構成子でどう書けますか。画面の `⟦a⟧` は `Quotient.mk s a` を表します。
 "
 
 /-- 自然な射影。 -/

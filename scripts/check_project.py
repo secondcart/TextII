@@ -119,11 +119,11 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
         assert summary.replace('### ', '#### ') in final_solution, (world, 'summary')
-    if name in ('ImagesPreimages', 'CompositionQuotients'):
+    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite'):
         starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
         assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
     counts[name] = len(files)
@@ -192,7 +192,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'Maps' and i in (7, 13, 24, 31))
                 or (name == 'Bijections' and i in (10, 15, 25, 31))
                 or (name == 'ImagesPreimages' and i in (17, 24, 31, 37))
-                or (name == 'CompositionQuotients' and i in (10, 26, 34))):
+                or (name == 'CompositionQuotients' and i in (10, 26, 34))
+                or (name == 'FiniteInfinite' and i in (16, 36, 45))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -225,6 +226,13 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'FiniteInfinite':
+                if i == 16:
+                    assert 'Fin 4' in answer and 'm ≤ 3' in answer, (file, 'count occupied nests')
+                if i == 36:
+                    assert 'n + 1' in answer and 'm − 1' in answer, (file, 'hotel inverse')
+                if i == 45:
+                    assert 'p(y + 1) = y' in answer and 'p(0) = p(1)' in answer, (file, 'predecessor')
             if name == 'CompositionQuotients':
                 if i == 10:
                     fig = 'world16-composition.svg'
@@ -437,6 +445,43 @@ for number, name in enumerate(worlds, 1):
         for kind, names in new_names.items():
             for n in names.intersection(occurrences(goal)):
                 assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
+        if (name, i) == ('CompositionQuotients', 11):
+            assert '`s.r a b`' in intro and '`s a b`' in intro, file
+        if name == 'FiniteInfinite':
+            tactics = [t.strip() for _, _, t in groups]
+            assert 'Exercise' not in file.stem, file
+            assert not re.search(r'講座と同様|この性質|後者写像|検証は別途|方針に従い', src), file
+            assert not any('fun ' in t or t == 'apply Set.ext' for t in tactics), file
+            if i in (5, 24, 27, 36, 41, 42):
+                assert '古典的選択' in recap, file
+            if i in (16, 35):
+                assert 'Classical.choice' in recap, file
+            if i == 42:
+                assert '排中律' in recap, file
+            if i == 22:
+                assert 'ext x' in tactics, file
+            if i == 29:
+                assert '↑↑y' in intro and 'y.val.val' in intro, file
+            if i in (22, 34):
+                assert 'Set.univ' in guidance and '∈ univ' not in guidance, file
+            if i in (13, 15):
+                # The empty type and the zero case must remain visible. A chosen
+                # element of the nonempty side belongs in the hidden example.
+                j = next(k for k, t in enumerate(tactics) if 'Fin.elim0' in t)
+                prompt = re.sub(r'Fin\s+0|第\d+問', '', prompts[j])
+                assert not re.search(r'0|０|ゼロ', prompt), (file, 'element revealed')
+            if i in (33, 45):
+                visible = re.sub(r'第\d+[回問]', '', guidance)
+                clue = r'\d|posOne|最小の|一番小さ' if i == 33 else r'0|０|ゼロ'
+                assert not re.search(clue, visible), (file, 'visible counterexample')
+            if i == 33:
+                assert '∃' in goal and 'posOne' not in goal and '∉ TextII.positiveEvens' in goal, file
+            if i == 34:
+                assert any('TextII.existsNonEven' in t for t in tactics), file
+            if i == 36:
+                for token in ('TextII.dedekindInfinite', 'TextII.evensProper',
+                              'Equiv.ofBijective', 'TextII.doubleToEvensBijective'):
+                    assert any(token in t for t in tactics), (file, token)
         if name == 'CompositionQuotients':
             tactics = [t.strip() for _, _, t in groups]
             # Check through the prompt that asks for a choice, before revealing the example.
@@ -557,7 +602,7 @@ for folder in ('Topics', 'Doc'):
                     own_note = key in passage and any(
                         key in line.split()[1:] for line in level.read_text(encoding='utf-8').splitlines()
                         if line.startswith('NewDefinition '))
-                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients')
+                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite')
                             or (declaration not in source and not own_note)):
                         copies.add((topic.name, key, level.name))
                     else:
@@ -585,7 +630,6 @@ legacy_limits = {
     'Topics/Connectives.lean': 3,
     'Topics/CountableSets.lean': 78,
     'Topics/EquivalenceRelations.lean': 4,
-    'Topics/FiniteInfinite.lean': 50,
     'Topics/Inference.lean': 2,
     'Topics/NaiveSetTheory.lean': 27,
     'Topics/NaturalConstruction.lean': 55,
@@ -807,12 +851,16 @@ topics13 = (root/'Game/Topics/Maps.lean').read_text(encoding='utf-8')
 topics14 = (root/'Game/Topics/Bijections.lean').read_text(encoding='utf-8')
 topics15 = (root/'Game/Topics/ImagesPreimages.lean').read_text(encoding='utf-8')
 topics16 = (root/'Game/Topics/CompositionQuotients.lean').read_text(encoding='utf-8')
-for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36)]:
+topics17 = (root/'Game/Topics/FiniteInfinite.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50)]:
     entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
     assert len(entries) == len({key for _, key in entries}) == count
     for description, key in entries:
         formula = re.match(r'`(\S+) [^`\n]+`\n\n(.+)', description.strip())
-        assert formula and formula[1] == key, (key, 'wrong inventory formula')
+        # Value projections in world 17 start with (TextII.doublePos n).val, etc.
+        head = {'TextII.doublePos': '(TextII.doublePos', 'TextII.doubleToEvens': '(TextII.doubleToEvens',
+                'TextII.posOne': 'TextII.posOne.val'}.get(key, key)
+        assert formula and formula[1] == head, (key, 'wrong inventory formula')
         assert '`' in formula[2] and 'で用いる定理' not in description, key
 assert '`funext x`' in topics13 and '`x ∈ S ↔ x ∈ T`' in topics13
 for i, lemma in [(4, 'graphUnique'), (6, 'finiteMapCard'), (13, 'squareRange'), (20, 'rangeRestrict'), (25, 'mapCompAssoc'), (26, 'mapIdComp'), (27, 'mapCompId'), (28, 'shiftedRange'), (29, 'shiftedRestrictedRange'), (30, 'shiftedCollision'), (31, 'restrictedNoCollision'), (32, 'addAfterDouble'), (33, 'doubleAfterAdd'), (34, 'differentCompositions')]:
@@ -850,11 +898,15 @@ assert 'TextII.descend s f h (TextII.projection s a) = f a := by\n  rfl' in topi
 assert 'TextII.compInjective f g : Function.Injective f → Function.Injective g →' in topics16
 assert 'TextII.mod4To2Rel a b : TextII.modRel 4 a b → TextII.modRel 2 a b' in topics16
 assert not re.search(r'\bexercise16_\d+', topics16)
-topics17 = (root/'Game/Topics/FiniteInfinite.lean').read_text(encoding='utf-8')
-for i, lemma in [(6, 'removeForward'), (7, 'removeBackward'), (13, 'finSizeZero'), (14, 'finSizeSuccSucc'), (15, 'finSizeStep'), (16, 'finEquivSize'), (17, 'numberingUnique'), (19, 'inclusionInjective'), (20, 'subsetFinite'), (21, 'subsetCardLe'), (22, 'inclusionNotSurj'), (23, 'subsetCardLt'), (24, 'finSubsetNumbering'), (25, 'toRangeSurjective'), (26, 'rangeFinite'), (27, 'noEquivProper'), (30, 'doubleEvensInjective'), (31, 'doubleEvensSurjective'), (32, 'doubleToEvensBijective'), (33, 'oneNotPositiveEven'), (34, 'evensProper'), (35, 'dedekindInfinite'), (36, 'posNatInfinite'), (38, 'triplePairCards'), (39, 'triplePairNoEquiv'), (40, 'toRangeInjective'), (41, 'toRangeEquiv'), (42, 'finiteSelfSurjective'), (44, 'succInjective'), (45, 'succNotSurjective')]:
+for i, lemma in [(6, 'removeForward'), (7, 'removeBackward'), (13, 'finSizeZero'), (14, 'finSizeSuccSucc'), (15, 'finSizeStep'), (16, 'finEquivSize'), (17, 'numberingUnique'), (19, 'inclusionInjective'), (20, 'subsetFinite'), (21, 'subsetCardLe'), (22, 'inclusionNotSurj'), (23, 'subsetCardLt'), (24, 'finSubsetNumbering'), (25, 'toRangeSurjective'), (26, 'rangeFinite'), (27, 'noEquivProper'), (30, 'doubleEvensInjective'), (31, 'doubleEvensSurjective'), (32, 'doubleToEvensBijective'), (33, 'existsNonEven'), (34, 'evensProper'), (35, 'dedekindInfinite'), (36, 'posNatInfinite'), (38, 'triplePairCards'), (39, 'triplePairNoEquiv'), (40, 'toRangeInjective'), (41, 'toRangeEquiv'), (42, 'finiteSelfSurjective'), (44, 'succInjective'), (45, 'succNotSurjective')]:
     example = expected[436+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics17, lemma
 assert len(list((root/'Game/Levels/FiniteInfinite').glob('L*.lean'))) == 45
+assert '`TextII.noEquivProper S : S ≠ Set.univ → ¬ Nonempty (α ≃ S)`' in topics17
+assert '`TextII.dedekindInfinite S : S ≠ Set.univ → (α ≃ S) → Infinite α`' in topics17
+supp17 = (root/'Test/World17Supplement.lean').read_text(encoding='utf-8')
+for lemma in ('finEquivSize', 'dedekindInfinite', 'posNatInfinite', 'finiteSelfSurjective'):
+    assert f'#print axioms TextII.{lemma}' in supp17, lemma
 assert not re.search(r'^import Mathlib$', topics17, re.M)
 for t in ('letI', 'infer_instance'):
     for name in worlds[:worlds.index('FiniteInfinite')]:

@@ -2,13 +2,13 @@
 
 [学習ルート](curriculum.md)　｜　[教材トップ](../README.md)
 
-全45問。元の数の一意性を帰納法で証明し、無限集合と比較することが目標です。各問の解答は必要なときだけ開いてください。
+全45問。自分自身の真部分集合と一対一に対応できる集合は有限でしょうか。番号を一組ずつ減らす帰納法、部分集合と像の有限性、正の偶数との対応、自己写像の順に調べます。
 
-[通常の Lean で試す補充教材](../Test/World17Supplement.lean)
+第16・36・45問には紙の課題があります。Lean の解説と紙の課題の解答例は別々に開けます。[補助教材](../Test/World17Supplement.lean) では、これらの証明や第33問の別解を試し、`#print axioms` で公理への依存を確認できます。
 
-## 第1問　Fin n の元に含まれる範囲の証明
+## 第1問　Fin n の番号が満たす範囲
 
-番号は1から n、Leanの `Fin n` は0から n-1です。`i.val` は自然数、`i.isLt` は `i.val < n` の証明です。
+n 個のものに 0 から順に番号を振ると、最後の番号はどこまで許されますか。Lean の `i : Fin n` は自然数の値 `i.val` と、範囲に収まることの証明 `i.isLt` を持ちます。
 
 ```lean
 example (n : ℕ) (i : Fin n) : i.val < n := by
@@ -32,7 +32,7 @@ example (n : ℕ) (i : Fin n) : i.val < n := by
 
 ## 第2問　Fin 0 に元は存在しない
 
-`Nonempty` は対象が少なくとも一つ存在するという命題です。`Fin 0` の元が存在すると矛盾します。
+第1問の範囲の条件で、n を 0 にすると何が起きますか。`Nonempty (Fin 0)` は、その条件を満たす番号が少なくとも一つ存在するという命題です。
 
 ```lean
 example : ¬ Nonempty (Fin 0) := by
@@ -59,7 +59,7 @@ example : ¬ Nonempty (Fin 0) := by
 
 ## 第3問　Fin n は有限型
 
-`Finite α` は有限性を表す命題で、`Fintype α` は全要素の列挙データを持つ型クラスです。`infer_instance` は既存の型クラスの証明を探索します。
+空の場合も含めて、`Fin n` の有限性を Lean はどう認識するでしょうか。`Finite α` は有限だという命題で、`Fintype α` は全要素の列挙データを持つ型クラスです。`infer_instance` は、目標を満たす登録済みの情報を探します。
 
 ```lean
 example (n : ℕ) : Finite (Fin n) := by
@@ -83,7 +83,7 @@ example (n : ℕ) : Finite (Fin n) := by
 
 ## 第4問　Fin n の要素数
 
-`Fintype.card` は列挙データをもとに要素数を表します。第13回で学んだ `Fintype.card_fin` を使います。
+第3問で有限だと分かった番号の型には、何個の元がありますか。`Fintype.card` は列挙データから要素数を読み取ります。第13回で使った `Fintype.card_fin` を思い出しましょう。
 
 ```lean
 example (n : ℕ) : Fintype.card (Fin n) = n := by
@@ -107,7 +107,7 @@ example (n : ℕ) : Fintype.card (Fin n) = n := by
 
 ## 第5問　有限性から番号付けを得る
 
-有限であることと列挙データは違います。`letI` で局所的な型クラスの情報を追加できます。`Nonempty (α ≃ β)` は全単射が存在するという命題で、α ≃ β は全単射と逆写像を持つ構造の型です。
+型 α が有限だと分かっているとき、どの `Fin n` で番号を振れるでしょうか。`letI` でこの証明の間だけ列挙データを登録できます。`α ≃ β` は順逆両方の写像を備えた対応の型で、`Nonempty (α ≃ β)` はそのような対応が存在するという命題です。
 
 ```lean
 example {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
@@ -118,7 +118,7 @@ example {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-有限型には重複や欠番のない番号付けが存在します。どの番号付けを採用するかを決める前でも、ある `Fin n` と全単射があることは言えます。
+有限であることから、重複も欠番もない番号付けの存在が分かります。この解答では `Fintype.ofFinite` で列挙データを取り出し、`Fintype.equivFin` で番号付けを一つ選びました。どちらも古典的選択を使う非計算的な構成です。
 
 ### Lean での証明
 
@@ -133,7 +133,7 @@ example {α : Type*} [Finite α] : ∃ n : ℕ, Nonempty (α ≃ Fin n) := by
 
 ## 第6問　対応する元を除く：順方向の値
 
-全単射 e の定義域から p を除き、終域から e p を除きます。`e.injective` は単射性です。
+全単射 e から、入力 p と出力 `e p` の組を取り除きます。残った入力が `e p` に写ってしまうことはありますか。`x.property` は x が残った側の元である証明です。
 
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : e x.val ≠ e p := by
@@ -158,7 +158,7 @@ example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : e x
 
 ## 第7問　対応する元を除く：逆方向の値
 
-逆写像 `e.symm` も、除いた元に到達しないことを示します。`e.apply_symm_apply y` は `e (e.symm y) = y` です。
+第6問の対応を逆にたどってみましょう。出力が `e p` と異なるのに、`e.symm` で p に戻ることはありますか。`e.apply_symm_apply y` は `e (e.symm y) = y` を表します。
 
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : e.symm y.val ≠ p := by
@@ -176,16 +176,16 @@ example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : e
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : e.symm y.val ≠ p := by
   intro h
-  have heq : e (e.symm y.val) = e p := congrArg (fun x : α => e x) h
+  have heq : e (e.symm y.val) = e p := congrArg e h
   rw [e.apply_symm_apply] at heq
   exact y.property heq
 ```
 
 </details>
 
-## 第8問　対応する元を除く：全単射の構成
+## 第8問　一組を除いた全単射の値
 
-`removePair` は順方向と逆方向の写像を部分型に制限し、両側の逆写像条件を `Subtype.ext` と元の全単射から証明した構造です。定義は補助教材にも収録します。
+第6・7問で、除いた元にぶつからないことを両方向で確かめました。残りの元を対応させる `TextII.removePair e p` では、各入力に対する出力の値は変わるでしょうか。
 
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : (TextII.removePair e p x).val = e x.val := by
@@ -209,9 +209,7 @@ example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : (Te
 
 ## 第9問　対応する元を除く：左逆写像
 
-全単射で対応する一組を両側から取り除きます。残った部分への写像とその逆写像を作れば、ひと回り小さな全単射が得られます。
-
-部分型の等号は元の値の等号に帰着できます。
+第8問の写像で残った入力 x を送り、その結果を逆写像で戻します。部分型の等号を `Subtype.ext` で値の等号に直すと、元の全単射のどの性質が使えますか。
 
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : (TextII.removePair e p).symm (TextII.removePair e p x) = x := by
@@ -236,9 +234,7 @@ example {α β : Type*} (e : α ≃ β) (p : α) (x : {x : α // x ≠ p}) : (Te
 
 ## 第10問　対応する元を除く：右逆写像
 
-全単射で対応する一組を両側から取り除きます。残った部分への写像とその逆写像を作れば、ひと回り小さな全単射が得られます。
-
-逆方向についても同じ考え方を確認します。
+今度は残った出力 y から逆向きに出発します。第9問とは写像の順序が逆です。y に戻ることを保証するのはどちらの逆写像条件でしょうか。
 
 ```lean
 example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : TextII.removePair e p ((TextII.removePair e p).symm y) = y := by
@@ -263,7 +259,7 @@ example {α β : Type*} (e : α ≃ β) (p : α) (y : {y : β // y ≠ e p}) : T
 
 ## 第11問　番号を一つ除いて詰め直す
 
-`finSuccAboveEquiv p` は `Fin n` から `Fin (n+1)` の p を除いた部分型への全単射です。番号を詰める写像はその逆向きです。
+番号を途中で一つ抜いた後、隙間のない番号をどう振り直せますか。`finSuccAboveEquiv p` は p を飛ばす向きの対応です。詰め直すときはその逆写像を使います。
 
 ```lean
 example (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x ≠ p}) := by
@@ -274,7 +270,7 @@ example (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-n + 1 個の番号からどの一つを除いても、残りには 0 から n 未満の番号を振り直せます。除く番号が端にある必要はありません。
+どの番号を一つ抜いても、残りには 0 から n 未満の番号を振り直せます。例えば 0、1、2、3 から 1 を除くと、残った 0、2、3 に順に 0、1、2 を対応させます。
 
 ### Lean での証明
 
@@ -287,7 +283,7 @@ example (n : ℕ) (p : Fin (n + 1)) : Nonempty (Fin n ≃ {x : Fin (n + 1) // x 
 
 ## 第12問　帰納法：一つ小さい全単射
 
-三つの全単射を合成します。`e.trans d` は e を適用してから d を適用する合成です。`Fin.last m` と `e (Fin.last m)` を取り除きます。
+第8問の「一組を除く」操作と、第11問の「番号を振り直す」操作を結び付けましょう。`Fin.last m` を除くと、相手からはどの番号を除きますか。`e.trans d` は e の後に d を使う合成です。
 
 ```lean
 example (m n : ℕ) (e : Fin (m + 1) ≃ Fin (n + 1)) : Nonempty (Fin m ≃ Fin n) := by
@@ -311,7 +307,7 @@ example (m n : ℕ) (e : Fin (m + 1) ≃ Fin (n + 1)) : Nonempty (Fin m ≃ Fin 
 
 ## 第13問　帰納法の基底段階
 
-`Fin 0` と `Fin n` の全単射があれば n = 0 です。n=0 と後続の場合に分けます。
+個数の一意性を、左側が空の場合から調べます。第2問の結果から、右側に元があると全単射のどちらの向きで困るでしょうか。
 
 ```lean
 example : ∀ n : ℕ, (Fin 0 ≃ Fin n) → 0 = n := by
@@ -322,7 +318,7 @@ example : ∀ n : ℕ, (Fin 0 ≃ Fin n) → 0 = n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-全単射があり n が正なら、右側の番号 0 を逆写像で戻すと、空の型 `Fin 0` に元ができてしまう。したがって n は 0 である。
+n が正なら、例えば右側の番号 0 を逆写像で戻すと `Fin 0` の元が得られます。第2問よりそのような元は存在しないので、n は 0 です。
 
 ### Lean での証明
 
@@ -336,9 +332,9 @@ example : ∀ n : ℕ, (Fin 0 ≃ Fin n) → 0 = n := by
 
 </details>
 
-## 第14問　両方が後続の場合
+## 第14問　両方の個数が正の場合
 
-帰納法の仮定 `ih` は任意の n に対する命題です。小さい全単射を作り、`ih` を適用します。
+両側に番号があるとき、第12問の小さな全単射に帰納法の仮定 `ih` を使えるでしょうか。`ih` の相手の個数 k は自由に指定できます。
 
 ```lean
 example (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (m + 1) ≃ Fin (n + 1)) : m + 1 = n + 1 := by
@@ -349,7 +345,7 @@ example (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (m 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-対応する一組を取り去ると `Fin m` と `Fin n` の間の全単射が残る。帰納法の仮定より m = n である。両辺に 1 を足して求める等式を得る。
+対応する一組を除いて番号を詰めると、`Fin m` と `Fin n` の間の全単射が残ります。帰納法の仮定から `m = n` です。両辺に 1 を足すと、求める等式が得られます。
 
 ### Lean での証明
 
@@ -363,7 +359,7 @@ example (m n : ℕ) (ih : ∀ k : ℕ, (Fin m ≃ Fin k) → m = k) (e : Fin (m 
 
 ## 第15問　帰納段階
 
-`Fin (m+1)` は空ではありません。n が0なら矛盾し、後続なら前問の定理を適用します。
+第14問で扱わなかった場合が一つあります。左側が空でないとき、右側の個数 n についてどんな場合分けをすればすべてを扱えますか。
 
 ```lean
 example (m : ℕ) (ih : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n) : ∀ n : ℕ, (Fin (m + 1) ≃ Fin n) → m + 1 = n := by
@@ -374,7 +370,7 @@ example (m : ℕ) (ih : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n) : ∀ n : ℕ,
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-右側が空なら、左側の番号 0 の行き先がない。そこで右側の個数を k+1 と書ける。両側から対応する一組を除くと帰納法の仮定が使え、m = k から結論が従う。
+右側が空なら、左側の番号 0 に行き先がありません。したがって右側の個数は `k + 1` と書けます。第14問のように一組を取り除くと `m = k` が得られるので、もとの二つの個数も等しくなります。
 
 ### Lean での証明
 
@@ -390,7 +386,7 @@ example (m : ℕ) (ih : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n) : ∀ n : ℕ,
 
 ## 第16問　要素数の一意性
 
-`revert m` で m をゴールの全称量化に戻してから、`apply TextII.natInduction` で二つの目標を作ります。基底と帰納段階には直前の補題を使えます。
+第13問の基底と第15問の帰納段階をどうつなぎますか。`revert m` で m をゴールに戻し、「どんな n に対しても成り立つ」こと全体を m についての命題と見ます。`apply TextII.natInduction` で二つの段階に分けられます。
 
 ```lean
 example (m : ℕ) : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n := by
@@ -401,7 +397,9 @@ example (m : ℕ) : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-m について帰納する。m = 0 なら空集合に対応する集合は空である。m+1 個のときは相手も空でなく、対応する一組を除けば m 個の場合に戻る。残りの個数が等しいので元の個数も等しい。
+相手の個数 n を任意のままにして、m について帰納法を使います。m が 0 なら、全単射の相手も空です。左側が m + 1 個なら右側にも元があるので、対応する一組を取り除けます。帰納法の仮定から残りの個数は等しく、一組を戻しても等しいままです。
+
+この証明では要素数の一致を述べる既存の定理を使わずに済みました。Lean で公理への依存をたどると、番号を詰める `finSuccAboveEquiv` を通じて `Classical.choice` が現れます。
 
 ### Lean での証明
 
@@ -415,9 +413,26 @@ example (m : ℕ) : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n := by
 
 </details>
 
+### 紙で考える課題
+
+4 羽の鳩がそれぞれ 3 つの巣のどれかに入ります。同じ巣に少なくとも 2 羽が入ることを説明してください。もし別々の巣に入れたら、使われた巣と鳩をどう番号付けできますか。第16問を使う際は、使われなかった巣がある場合も考えましょう。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+**使われた巣だけを数えます。** 4 羽を 0、1、2、3 と番号付けします。巣にも左から順に番号を振りますが、空の巣は飛ばします。こうして番号を振った巣の数を m とすると、巣は全部で 3 つなので `m ≤ 3` です。
+
+すべての鳩が別々の巣に入ったと仮定します。鳩の番号から、その鳩が入った巣の番号への写像は単射です。番号を振った巣には必ず鳩がいるので、この写像は全射でもあります。
+
+したがって `Fin 4` と `Fin m` の間に全単射があります。第16問から `4 = m` となり、`m ≤ 3` に矛盾します。よって、ある巣に少なくとも 2 羽が入ります。
+
+最初から `Fin 3` への全単射だとすると、空の巣がないことまで仮定してしまいます。使われた巣に行き先を絞ることで、空の巣がある場合も扱えます。これが鳩の巣原理の一例です。
+
+</details>
+
 ## 第17問　二つの番号付けの個数は等しい
 
-`u : Fin m ≃ α` と `v : Fin n ≃ α` を合成し、`Fin m ≃ Fin n` を作ります。
+同じ型 α に二人が別々に番号を振りました。第16問を使うには、`u : Fin m ≃ α` と `v : Fin n ≃ α` のどちらを逆向きにたどりますか。
 
 ```lean
 example {α : Type*} (m n : ℕ) (u : Fin m ≃ α) (v : Fin n ≃ α) : m = n := by
@@ -441,7 +456,7 @@ example {α : Type*} (m n : ℕ) (u : Fin m ≃ α) (v : Fin n ≃ α) : m = n :
 
 ## 第18問　既存定理による要素数の一致
 
-要素数の一意性の数学的な証明を済ませたので、Mathlibの既存定理を利用する別解も学びます。
+第16問で帰納法を使って示したことは、Mathlib の定理ではどう書けるでしょうか。今度は番号の型に限らず、列挙データを持つ任意の二つの型を比べます。
 
 ```lean
 example {α β : Type*} [Fintype α] [Fintype β] (e : α ≃ β) : Fintype.card α = Fintype.card β := by
@@ -452,7 +467,7 @@ example {α β : Type*} [Fintype α] [Fintype β] (e : α ≃ β) : Fintype.card
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-有限な二つの型の間の全単射は、一方の元を一つずつ数える順序を他方へ移す。重複も漏れもないから両者の元の個数は一致する。これを表すのが `Fintype.card_congr` である。
+一方の元に順に付けた番号を、全単射を通して他方の元に移します。単射なので同じ元に二つの番号が付かず、全射なので番号のない元もありません。第17問の一意性から個数は一致します。これを一度に使えるのが `Fintype.card_congr` です。
 
 ### Lean での証明
 
@@ -465,9 +480,7 @@ example {α β : Type*} [Fintype α] [Fintype β] (e : α ≃ β) : Fintype.card
 
 ## 第19問　部分集合の包含写像は単射
 
-S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
-
-集合 S を型として使用すると、元と所属証明を持つ部分型になります。
+部分集合 S から全体へ戻すとき、違う二つの元が同じ値になるでしょうか。`TextII.inclusion S` は部分型の元から所属証明を外し、値だけを返します。
 
 ```lean
 example {α : Type*} (S : Set α) : Function.Injective (TextII.inclusion S) := by
@@ -493,7 +506,7 @@ example {α : Type*} (S : Set α) : Function.Injective (TextII.inclusion S) := b
 
 ## 第20問　有限集合の部分集合は有限
 
-有限型 α への単射を使って S の有限性を示します。講座と同様、この性質の帰納法ではなく既存の有限型の理論を利用します。
+第19問の包含写像の行き先が有限なら、出発点の S も有限と言えるでしょうか。単射を通して、どちらの側に有限性を移せるか考えましょう。
 
 ```lean
 example {α : Type*} [Finite α] (S : Set α) : Finite S := by
@@ -504,7 +517,7 @@ example {α : Type*} [Finite α] (S : Set α) : Finite S := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-部分集合 S の元から所属の証明を取り去り、元の値を全体の中で読む写像を考える。値が同じなら S の元としても同じなので単射である。有限な全体の中で別々の場所を占める元は有限個しかない。
+部分集合 S の元を全体の中の同じ値に送ります。値が同じなら S の元としても等しいので、この写像は単射です。有限な全体の中で異なる場所を占められる元は有限個です。したがって S も有限です。
 
 ### Lean での証明
 
@@ -515,11 +528,9 @@ example {α : Type*} [Finite α] (S : Set α) : Finite S := by
 
 </details>
 
-## 第21問　部分集合の要素数は元の集合以下
+## 第21問　部分集合と全体の要素数を比べる
 
-S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
-
-`Fintype α` と `Fintype S` は両方の列挙データです。
+第20問では有限性だけを確かめました。`[Fintype α]` と `[Fintype S]` があって両方を数えられるとき、包含写像からどの向きの不等式が得られますか。
 
 ```lean
 example {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ Fintype.card α := by
@@ -543,9 +554,7 @@ example {α : Type*} [Fintype α] (S : Set α) [Fintype S] : Fintype.card S ≤ 
 
 ## 第22問　真部分集合の包含写像は全射でない
 
-S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
-
-`S ≠ Set.univ` は S が型全体の真部分集合であることを表します。
+包含写像が全射なら、全体の任意の元について何が言えますか。`hS : S ≠ Set.univ` と矛盾することを、有限性を仮定せずに示します。
 
 ```lean
 example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjective (TextII.inclusion S) := by
@@ -556,7 +565,7 @@ example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjective
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-真部分集合の外には少なくとも一つ元が残ります。その元には包含写像による原像がないため、この写像は全射になりません。
+もし包含写像が全射なら、任意の x が S のある元の値です。したがって x 自身も S に属します。外延性から `S = Set.univ` となり、真部分集合だという仮定に矛盾します。
 
 ### Lean での証明
 
@@ -564,8 +573,7 @@ example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjective
 example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjective (TextII.inclusion S) := by
   intro hs
   apply hS
-  apply Set.ext
-  intro x
+  ext x
   constructor
   intro hx
   exact True.intro
@@ -579,9 +587,7 @@ example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) : ¬ Function.Surjective
 
 ## 第23問　真部分集合の要素数は真に小さい
 
-S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
-
-包含写像は単射かつ非全射です。
+第21問の不等号から等号の場合を除くには、第22問で分かったことをどう使えばよいでしょうか。包含写像の二つの性質を組み合わせます。
 
 ```lean
 example {α : Type*} [Fintype α] (S : Set α) [Fintype S] (hS : S ≠ Set.univ) : Fintype.card S < Fintype.card α := by
@@ -605,9 +611,9 @@ example {α : Type*} [Fintype α] (S : Set α) [Fintype S] (hS : S ≠ Set.univ)
 
 </details>
 
-## 第24問　番号の部分集合の番号付け
+## 第24問　選んだ番号を振り直す
 
-部分集合の有限性、全単射による番号付け、要素数比較をまとめます。ここは講座と同様に既存の有限型の定理を利用する形式化です。
+`Fin n` の番号をいくつか選んで T とします。選んだ番号が飛び飛びでも、欠番なく振り直せますか。第5問の番号付けと第21・23問の比較を一つにまとめます。
 
 ```lean
 example (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ m ≤ n ∧ (T ≠ Set.univ → m < n) := by
@@ -618,7 +624,7 @@ example (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ m 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-番号の一部だけを選んでも、それらには新しく連続した番号を振れます。一つでも元の番号を除けば、必要な番号の数は n 未満です。
+選んだ番号には欠番があっても、新しく振り直した番号の個数は n 以下です。もとの番号を一つでも除けば n 未満です。列挙と番号付けには、第5問と同じく古典的選択を使う `Fintype.ofFinite` と `Fintype.equivFin` を用いました。
 
 ### Lean での証明
 
@@ -640,7 +646,7 @@ example (n : ℕ) (T : Set (Fin n)) : ∃ m : ℕ, Nonempty (Fin m ≃ T) ∧ m 
 
 ## 第25問　終域を像に変更した写像は全射
 
-第16回の `TextII.toRange` を再利用します。元の写像 f 自体が全射である必要はありません。
+第16回の `TextII.toRange f` は f の行き先を像に絞った写像です。像の元 y が持つ `y.property` を読むと、原像について何が分かりますか。
 
 ```lean
 example {α β : Type*} (f : α → β) : Function.Surjective (TextII.toRange f) := by
@@ -668,9 +674,7 @@ example {α β : Type*} (f : α → β) : Function.Surjective (TextII.toRange f)
 
 ## 第26問　有限集合の像は有限
 
-S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
-
-終域 β は無限でも構いません。
+有限個の入力を無限の集合へ送っても、像は有限でしょうか。第25問の全射の定義域と終域に注目して、第20問で使った単射の場合と比べます。
 
 ```lean
 example {α β : Type*} [Finite α] (f : α → β) : Finite (Set.range f) := by
@@ -681,7 +685,7 @@ example {α β : Type*} [Finite α] (f : α → β) : Finite (Set.range f) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-定義域の有限個の元をすべて並べ、各元に f を作用させる。像の元には必ず原像があるから、この有限のリストで像を尽くせる。異なる入力が同じ値を取っても結論は変わらない。
+定義域の有限個の元をすべて並べ、それぞれに f を作用させます。像のどの元にも原像があるので、この有限のリストで像を尽くせます。異なる入力が同じ値を取る場合は、重複を除けば済みます。
 
 ### Lean での証明
 
@@ -694,9 +698,7 @@ example {α β : Type*} [Finite α] (f : α → β) : Finite (Set.range f) := by
 
 ## 第27問　有限集合は真部分集合と全単射にならない
 
-S から全体への包含写像は常に単射です。有限集合では、届かない元が一つあるだけで要素数に厳密な差が生じます。
-
-全単射があると仮定すると要素数が等しくなり、真部分集合の狭義不等式と矛盾します。
+第23問の厳密な不等式と第18問の等式は同時に成り立つでしょうか。有限な型から真部分集合への全単射を仮定して、二通りに要素数を比べます。
 
 ```lean
 example {α : Type*} [Finite α] (S : Set α) (hS : S ≠ Set.univ) : ¬ Nonempty (α ≃ S) := by
@@ -707,7 +709,7 @@ example {α : Type*} [Finite α] (S : Set α) (hS : S ≠ Set.univ) : ¬ Nonempt
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-真部分集合 S には全体の少なくとも一つの元が欠ける。全体は有限なので S の要素数は全体より小さい。一方、全単射があれば両者の要素数は等しくなるから矛盾する。
+全体が有限なら、第23問から真部分集合 S の要素数は全体より小さくなります。一方、全単射があれば第18問から両者の要素数は一致するので矛盾します。Lean では、二つの型を数えるために `Fintype.ofFinite` で古典的選択を使って列挙データを取り出しました。
 
 ### Lean での証明
 
@@ -727,7 +729,7 @@ example {α : Type*} [Finite α] (S : Set α) (hS : S ≠ Set.univ) : ¬ Nonempt
 
 ## 第28問　正の自然数を二倍する
 
-`TextII.PosNat` は第4回で導入した正の自然数の型です。`doublePos` の正値性は `n.property` と `omega` で証明されています。
+第27問では有限性がどこで必要でしたか。第4回の正の自然数 `TextII.PosNat` を例に調べます。まず `TextII.doublePos` で 2 倍した値を、通常の自然数として読みましょう。
 
 ```lean
 example (n : TextII.PosNat) : (TextII.doublePos n).val = 2 * n.val := by
@@ -751,7 +753,7 @@ example (n : TextII.PosNat) : (TextII.doublePos n).val = 2 * n.val := by
 
 ## 第29問　終域を正の偶数全体に変更する
 
-`positiveEvens` は正の自然数の部分集合です。`doubleToEvens n` の値は二重の部分型になっています。
+第28問と同じ計算で、終域を正の偶数全体 `TextII.positiveEvens` に絞ると、値の取り出し方はどう変わりますか。`y : TextII.positiveEvens` なら、内側の `↑y` は正の自然数 `y.val`、外側まで含む `↑↑y` は自然数 `y.val.val` です。
 
 ```lean
 example (n : TextII.PosNat) : (TextII.doubleToEvens n).val.val = 2 * n.val := by
@@ -762,7 +764,7 @@ example (n : TextII.PosNat) : (TextII.doubleToEvens n).val.val = 2 * n.val := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-2n は正で、しかも n の 2 倍なので偶数です。この二条件がそろえば、初めから正の偶数を終域に選べます。
+二重の部分型から所属の証明を一つずつ外すと、2 倍した自然数が残ります。第8回の `↑↑n` は最後に実数に変換していましたが、ここで最後に得る値の型は `ℕ` です。
 
 ### Lean での証明
 
@@ -775,9 +777,7 @@ example (n : TextII.PosNat) : (TextII.doubleToEvens n).val.val = 2 * n.val := by
 
 ## 第30問　正の偶数への写像は単射
 
-正の自然数を 2 倍すると正の偶数が並びます。どの集合を終域に取るとこの対応が全単射になるでしょうか。
-
-二重の部分型の値を取り出し、自然数の二倍の等号から入力の等号を示します。
+第29問で二重の部分型から値を取り出しました。出力が等しいとき、自然数の等式から二つの入力が等しいことをどう示せますか。
 
 ```lean
 example : Function.Injective TextII.doubleToEvens := by
@@ -795,7 +795,8 @@ example : Function.Injective TextII.doubleToEvens := by
 ```lean
 example : Function.Injective TextII.doubleToEvens := by
   intro a b hab
-  have heq : 2 * a.val = 2 * b.val := congrArg (fun y : TextII.positiveEvens => y.val.val) hab
+  have hpos := congrArg Subtype.val hab
+  have heq : 2 * a.val = 2 * b.val := congrArg Subtype.val hpos
   apply Subtype.ext
   omega
 ```
@@ -804,7 +805,7 @@ example : Function.Injective TextII.doubleToEvens := by
 
 ## 第31問　正の偶数への写像は全射
 
-正の偶数の定義から証人を選び、二重の部分型の等号を二回 `Subtype.ext` で展開します。
+第30問では同じ出力の原像が高々一つだと分かりました。正の偶数 y の所属条件 `y.property` を開くと、少なくとも一つあることも分かりますか。
 
 ```lean
 example : Function.Surjective TextII.doubleToEvens := by
@@ -833,9 +834,7 @@ example : Function.Surjective TextII.doubleToEvens := by
 
 ## 第32問　正の自然数と正の偶数の全単射
 
-正の自然数を 2 倍すると正の偶数が並びます。どの集合を終域に取るとこの対応が全単射になるでしょうか。
-
-前二問の単射性と全射性を組み合わせます。
+第30・31問の結果から、各正の偶数に対応する入力は何個あると言えますか。二つの結果を `Function.Bijective` の証明にまとめます。
 
 ```lean
 example : Function.Bijective TextII.doubleToEvens := by
@@ -859,14 +858,12 @@ example : Function.Bijective TextII.doubleToEvens := by
 
 </details>
 
-## 第33問　1 は正の偶数に属さない
+## 第33問　正の偶数から漏れる元を探す
 
-正の自然数を 2 倍すると正の偶数が並びます。どの集合を終域に取るとこの対応が全単射になるでしょうか。
-
-正の自然数1を反例にします。
+第32問では、終域を正の偶数に絞りました。正の自然数全体に戻すと、そこから漏れる元を一つ挙げられますか。`TextII.PosNat` の元は、自然数と正である証明の組です。
 
 ```lean
-example : TextII.posOne ∉ TextII.positiveEvens := by
+example : ∃ x : TextII.PosNat, x ∉ TextII.positiveEvens := by
   -- ここから証明
 ```
 
@@ -874,12 +871,13 @@ example : TextII.posOne ∉ TextII.positiveEvens := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-1 は正の自然数ですが、どの自然数を 2 倍しても 1 にはなりません。正の偶数の集合から漏れる具体的な元です。
+例えば 1 は正の自然数です。これが正の偶数なら `1 = 2 * n.val` となりますが、自然数を 2 倍して 1 にはできません。ほかの正の奇数を選んでも同じ結論が得られます。
 
 ### Lean での証明
 
 ```lean
-example : TextII.posOne ∉ TextII.positiveEvens := by
+example : ∃ x : TextII.PosNat, x ∉ TextII.positiveEvens := by
+  refine ⟨⟨1, by decide⟩, ?_⟩
   intro h
   rcases h with ⟨n, hn⟩
   change 1 = 2 * n.val at hn
@@ -890,9 +888,7 @@ example : TextII.posOne ∉ TextII.positiveEvens := by
 
 ## 第34問　正の偶数全体は真部分集合
 
-正の自然数を 2 倍すると正の偶数が並びます。どの集合を終域に取るとこの対応が全単射になるでしょうか。
-
-1が正の自然数でありながら正の偶数でないことを使います。
+第33問で見つけた元を使って、正の偶数全体と `Set.univ` を区別しましょう。二つの集合が等しければ、その元はどちらに属するでしょうか。
 
 ```lean
 example : TextII.positiveEvens ≠ Set.univ := by
@@ -903,23 +899,24 @@ example : TextII.positiveEvens ≠ Set.univ := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-正の偶数はすべて正の自然数であり、1 は含みません。したがってこの包含は真の包含です。
+第33問の元は全体集合に属し、正の偶数全体には属しません。この違いだけで二つの集合を区別できるので、どの反例を選んだかは使いません。例に挙げた 1 は、正の自然数の型では `TextII.posOne` とも書けます。
 
 ### Lean での証明
 
 ```lean
 example : TextII.positiveEvens ≠ Set.univ := by
   intro h
-  apply TextII.oneNotPositiveEven
+  rcases TextII.existsNonEven with ⟨x, hx⟩
+  apply hx
   rw [h]
-  exact Set.mem_univ TextII.posOne
+  exact Set.mem_univ x
 ```
 
 </details>
 
-## 第35問　Dedekind無限なら無限
+## 第35問　Dedekind 無限なら無限
 
-Dedekind無限とは自分自身の真部分集合と全単射が存在することです。逆方向は選択に関する問題を含むので今回は証明しません。既存の `Infinite.of_injective_to_set` を使用し、公理依存性の検証は別途必要です。
+自分自身の真部分集合との全単射を持つ集合を **Dedekind 無限** といいます。第27問の結果から、こうした集合が有限だとすると何が起きますか。ここでは真部分集合への単射だけで十分だという定理を使います。
 
 ```lean
 example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinite α := by
@@ -930,7 +927,9 @@ example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinit
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-有限なら真部分集合の要素数は元より小さくなり、全単射の存在と矛盾します。真部分集合と全単射を持つ集合は無限です。
+全体が有限なら、真部分集合との全単射は第27問に反します。したがって Dedekind 無限なら無限です。逆向きはここでは扱いません。
+
+Lean の `Infinite.of_injective_to_set` は単射性だけでこの結論を導きます。`#print axioms TextII.dedekindInfinite` で調べると、この補題を通じて `propext`、`Classical.choice`、`Quot.sound` に依存しています。
 
 ### Lean での証明
 
@@ -941,11 +940,9 @@ example {α : Type*} (S : Set α) (hS : S ≠ Set.univ) (e : α ≃ S) : Infinit
 
 </details>
 
-## 第36問　正の自然数全体は無限である
+## 第36問　正の自然数全体の無限性
 
-正の自然数を 2 倍すると正の偶数が並びます。どの集合を終域に取るとこの対応が全単射になるでしょうか。
-
-正の偶数の真部分集合性と、二倍する写像の単射性を利用します。
+第32問の全単射性と第34問の真部分集合の証明から、第35問をどう使えますか。`Function.Bijective f` は性質の証明です。`Equiv.ofBijective f hf` を使うと、逆写像を備えた対応が得られます。
 
 ```lean
 example : Infinite TextII.PosNat := by
@@ -956,22 +953,43 @@ example : Infinite TextII.PosNat := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-正の自然数全体は、2 倍写像によって真部分集合である正の偶数全体と全単射を持ちます。これが無限であることの証拠です。
+2 倍写像は正の自然数全体から、その真部分集合である正の偶数全体への全単射です。したがって正の自然数全体は Dedekind 無限であり、第35問から無限です。
+
+紙では正の偶数を半分にする逆写像を直接書けます。今回の Lean の解答は、全単射性の証明から `Equiv.ofBijective` が古典的選択で逆写像を作る方法を使いました。
 
 ### Lean での証明
 
 ```lean
 example : Infinite TextII.PosNat := by
-  exact Infinite.of_injective_to_set TextII.evensProper TextII.doubleToEvensBijective.1
+  apply TextII.dedekindInfinite TextII.positiveEvens
+  exact TextII.evensProper
+  exact Equiv.ofBijective TextII.doubleToEvens TextII.doubleToEvensBijective
 ```
 
 </details>
 
-## 第37問　三元集合と二元集合
+### 紙で考える課題
 
-有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
+ヒルベルトのホテルには 0、1、2、… と番号の付いた部屋があり、満室です。全員に一つ先の部屋へ移ってもらうと、新しい客をどこに案内できますか。この移動の行き先を集合で表し、逆写像を書いて、自然数全体が Dedekind 無限であることを説明してください。
 
-三つの相異なる元を `Fin 3`、二つを `Fin 2` として表します。
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+部屋 n の客を部屋 n + 1 へ移します。新しい客には空いた **0 号室** を案内できます。
+
+| 移動前の部屋 n | 0 | 1 | 2 | 3 | … |
+| --- | --- | --- | --- | --- | --- |
+| 移動後の部屋 n + 1 | 1 | 2 | 3 | 4 | … |
+
+移動後に元の客が使う部屋の集合は `S = {1, 2, 3, …}` です。`f : ℕ → S` を `f(n) = n + 1`、`g : S → ℕ` を `g(m) = m − 1` とします。どの自然数 n でも `g(f(n)) = n` で、S の元 m は正なので `f(g(m)) = m` です。
+
+これで ℕ と S が全単射で結ばれました。S は 0 を含まない真部分集合ですから、ℕ は Dedekind 無限です。終域を ℕ に戻すと、この移動は全射ではなくなります。
+
+</details>
+
+## 第37問　Fin 3 と Fin 2 の間に全単射はない
+
+第36問で見た現象は、三つの番号とそのうち二つの番号でも起こりますか。第16問で証明した個数の一意性に戻りましょう。
 
 ```lean
 example : ¬ Nonempty (Fin 3 ≃ Fin 2) := by
@@ -982,7 +1000,7 @@ example : ¬ Nonempty (Fin 3 ≃ Fin 2) := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-全単射があると仮定すると、有限集合の要素数の一意性より 3 = 2 となる。これは不可能なので、三つの番号と二つの番号を一対一に過不足なく対応させることはできない。
+`Fin 3` と `Fin 2` の間に全単射があると仮定します。第16問から 3 = 2 が従います。これは矛盾なので、三つの番号と二つの番号を過不足なく一対一に対応させることはできません。
 
 ### Lean での証明
 
@@ -996,9 +1014,9 @@ example : ¬ Nonempty (Fin 3 ≃ Fin 2) := by
 
 </details>
 
-## 第38問　任意の相異なる三元の要素数
+## 第38問　三元集合と二元集合の要素数
 
-第9回で利用した三元 `Finset` の要素数定理を再利用します。二元集合も同様に証明します。
+第37問の番号を a、b、c という名前に替えます。`Finset` は重複を数えないので、三つ、二つと数えるためにどの相異なる条件が必要でしょうか。
 
 ```lean
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).card = 3 ∧ ({a, b} : Finset α).card = 2 := by
@@ -1009,7 +1027,7 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-まず c だけの集合は 1 元である。b は c と異なるので、それを加えると 2 元になる。さらに a はそのどちらとも異なるので 3 元になる。同様に a と b だけなら 2 元である。
+まず c だけの集合に b を加えます。b は c と異なるので、元は二つになります。さらに a はどちらとも異なるので、加えると三つになります。同様に、a と b だけなら二つです。
 
 ### Lean での証明
 
@@ -1024,7 +1042,7 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 
 ## 第39問　三元集合と二元集合の間に全単射はない
 
-↥ は `Finset` をその元からなる型として使用する記法です。要素数の等号を `Finset.card` に書き換えます。
+第38問で得た二つの個数を、全単射が存在しない証明にどう使えますか。`↥S` は有限集合 S をその元からなる型として読む記法です。`Fintype.card_coe` で型の要素数を集合の要素数に直せます。
 
 ```lean
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ¬ Nonempty (↥({a, b, c} : Finset α) ≃ ↥({a, b} : Finset α)) := by
@@ -1035,7 +1053,7 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-全単射が存在すれば、その定義域と終域の要素数は等しい。しかし a, b, c は互いに異なるので、左は 3 元、右は 2 元である。これらの個数が異なることから矛盾する。
+全単射があれば第18問から二つの有限集合の要素数は一致します。第38問で求めた個数を代入すると 3 = 2 となり矛盾します。したがって全単射は存在しません。
 
 ### Lean での証明
 
@@ -1054,9 +1072,7 @@ example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ 
 
 ## 第40問　像へ制限しても単射
 
-有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
-
-元の写像が単射なら、終域を像にしても単射性は維持されます。
+第25問で、終域を像に限ると全射になることを示しました。元の f が単射なら、その性質も保たれるでしょうか。像の元の等式から値の等式を取り出してみましょう。
 
 ```lean
 example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Function.Injective (TextII.toRange f) := by
@@ -1067,7 +1083,7 @@ example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Function.I
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-像に値を取る写像で二つの値が等しいとする。所属の証明を忘れても値は等しいままであり、元の写像 f の出力が等しくなる。f の単射性から入力が一致する。
+終域を像に限った写像で、二つの出力が等しいとします。所属の証明を外しても値は等しいので、もとの f でも二つの出力は等しくなります。f が単射であることから入力は一致します。
 
 ### Lean での証明
 
@@ -1075,14 +1091,14 @@ example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Function.I
 example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Function.Injective (TextII.toRange f) := by
   intro a b hab
   apply hf
-  exact congrArg (fun y : Set.range f => y.val) hab
+  exact congrArg Subtype.val hab
 ```
 
 </details>
 
 ## 第41問　像への全単射を作る
 
-元の写像の単射性と像への全射性を組み合わせ、`Equiv.ofBijective` に渡します。
+第40問の単射性と第25問の全射性を合わせると、定義域と像の間にどんな対応ができますか。第36問で使った `Equiv.ofBijective` の出番です。
 
 ```lean
 example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty (α ≃ Set.range f) := by
@@ -1093,7 +1109,7 @@ example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty (
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-終域を像に絞ると、像の定義からどの元にも原像がある。元の写像は単射で、この性質は終域を絞っても保たれる。よってこの写像は定義域から像への全単射となる。
+像の元には必ず原像があり、f は単射なのでその原像は一つに決まります。したがって定義域と像の間には全単射があります。Lean では第36問と同様に `Equiv.ofBijective` を使います。原像が一意でも、この定義が逆写像を取り出すときには古典的選択を使います。
 
 ### Lean での証明
 
@@ -1107,9 +1123,7 @@ example {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty (
 
 ## 第42問　有限集合上の単射は全射
 
-有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
-
-方針に従い、像が真部分集合だと仮定してこの性質に矛盾させます。有限型一般で証明します。
+有限な型の自己写像 f が単射だとします。もし像が真部分集合なら、第41問で得た対応は第27問のどの結論と矛盾するでしょうか。
 
 ```lean
 example {α : Type*} [Finite α] (f : α → α) (hf : Function.Injective f) : Function.Surjective f := by
@@ -1120,7 +1134,9 @@ example {α : Type*} [Finite α] (f : α → α) (hf : Function.Injective f) : F
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-単射 f は、終域を像に限れば全単射となる。もし全射でなければ、その像は全体の真部分集合になる。有限な全体からその真部分集合への全単射は存在しないから、像は全体に等しい。
+単射 f の終域を像に限ると、第41問から定義域と像の間に全単射ができます。もし像が全体と異なれば、有限な型とその真部分集合との全単射になり、第27問に矛盾します。したがって像は全体に等しく、f は全射です。
+
+ここでは `by_contra` で排中律を使って像の等号を示しました。さらに、第27・41問を通じて古典的選択を使っています。
 
 ### Lean での証明
 
@@ -1133,11 +1149,9 @@ example {α : Type*} [Finite α] (f : α → α) (hf : Function.Injective f) : F
 
 </details>
 
-## 第43問　Fin n への適用
+## 第43問　Fin n の自己単射は全射
 
-有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
-
-有限型一般について証明した定理を `Fin n` に適用します。
+第42問の型を `Fin n` にすると、有限性の証明を自分で渡す必要はありますか。第3問で Lean が見つけた型クラスの情報を思い出してください。
 
 ```lean
 example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.Surjective f := by
@@ -1148,7 +1162,7 @@ example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.S
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-`Fin n` は n 個の元を持つ有限な型である。同じ型への単射なので、有限集合上の単射が全射になるという結果を適用できる。n = 0 の場合も、取り残される元はない。
+`Fin n` は n 個の元を持つ有限な型です。出発点と行き先が同じ型なので、第42問を適用できます。n が 0 の場合も、行き先に取り残される元はありません。Lean の証明は第42問で使った排中律と古典的選択を引き継ぎます。
 
 ### Lean での証明
 
@@ -1161,9 +1175,7 @@ example (n : ℕ) (f : Fin n → Fin n) (hf : Function.Injective f) : Function.S
 
 ## 第44問　自然数の後続写像は単射
 
-有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
-
-無限集合で有限集合の性質が失敗する例を扱います。`Nat.succ n` は n+1 です。
+第43問の `Fin n` から自然数全体に移ります。後続写像 `Nat.succ n = n + 1` で、二つの入力が同じ出力になることはありますか。
 
 ```lean
 example : Function.Injective Nat.succ := by
@@ -1186,11 +1198,9 @@ example : Function.Injective Nat.succ := by
 
 </details>
 
-## 第45問　総仕上げ：自然数の後続写像は全射でない
+## 第45問　自然数の後続写像は全射でない
 
-有限集合から自分自身への写像では、一対一に割り当てて漏れを作ることはできません。自然数の後者写像と比べましょう。
-
-自然数全体では単射だからといって全射であるとは限りません。0に到達できないことを示します。
+第44問で後続写像は単射だと分かりました。第42問の結論も成り立つでしょうか。後続写像では届かない自然数を探しましょう。
 
 ```lean
 example : ¬ Function.Surjective Nat.succ := by
@@ -1201,7 +1211,7 @@ example : ¬ Function.Surjective Nat.succ := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-自然数の後続は必ず 1 以上なので、0 には原像がありません。無限集合では自己単射が全射にならない例が生まれます。
+どの自然数の後続も 1 以上なので、0 には原像がありません。第44問と合わせると、自然数の後続写像は単射でありながら全射ではありません。第42問で全体が有限だという仮定が効いていたことが分かります。
 
 ### Lean での証明
 
@@ -1211,5 +1221,41 @@ example : ¬ Function.Surjective Nat.succ := by
   rcases h 0 with ⟨a, ha⟩
   omega
 ```
+
+### 第17回のまとめ
+
+#### 数え方を変えても個数は同じ
+`Fin m` と `Fin n` の間に全単射があれば、対応する一組を取り除いて番号を詰め直せます。空の場合を出発点に帰納法を使い、`m = n` を示しました。同じ集合に二通りの番号を振っても個数は変わりません。
+
+#### 部分集合と像の有限性
+部分集合から全体への包含写像は単射です。全体が有限なら部分集合も有限で、真部分集合の要素数は全体より小さくなります。一方、定義域から像への写像は全射です。定義域が有限なら、終域が無限でも像は有限です。
+
+#### 真部分集合と対応できるとき
+正の自然数を 2 倍すると、正の偶数全体と一対一に対応します。正の偶数は真部分集合なので、正の自然数全体は Dedekind 無限です。有限なら要素数が等しいことと小さいことが同時に起きてしまいます。これが冒頭の問いに対する答えです。
+
+#### 自己写像と取り残される元
+有限集合の自己単射は、全体と像の間に全単射を作ります。像が真部分集合になることはできないので、全射でもあります。自然数の後続写像は単射ですが、0 に届きません。終域を正の自然数に絞ると、同じ規則で全単射になります。
+
+#### 排中律と古典的選択
+第42問では `by_contra` で排中律を使いました。第5・24・27問の `Fintype.ofFinite` は列挙データを、第36・41問の `Equiv.ofBijective` は逆写像を得るために古典的選択を使います。第16・35問も、Lean で利用した補題を通して `Classical.choice` に依存します。これはこの実装が使う公理の記録で、同じ結論のすべての証明に選択公理が必要だという意味ではありません。
+
+次に学べるのは第18回「濃度と全単射」です。
+
+</details>
+
+### 紙で考える課題
+
+有限集合の自己写像が全射なら単射でもあることを、第42問を使って説明してください。さらに自然数全体では、全射でありながら単射ではない自己写像を一つ作り、両方の性質を確かめてください。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+**有限の場合**　有限集合 A の全射 `f : A → A` を考えます。各 y について原像を一つずつ選び、それを `g(y)` と書きます。有限個の選択で済み、`f(g(y)) = y` です。A が空なら g は空写像です。
+
+`g(y) = g(z)` に f を作用させると `y = z` なので、g は単射です。第42問を **g に** 適用すると g は全射でもあります。したがって任意の x を `x = g(y)` と書けて、`g(f(x)) = g(f(g(y))) = g(y) = x` です。`f(x) = f(x′)` に g を作用させれば `x = x′` となるので、f は単射です。
+
+[補助教材](../Test/World17Supplement.lean) の Lean の証明では、第14回の `TextII.inverseOfSurj` で g を作っています。この実装は古典的選択を使います。
+
+**自然数の場合**　`p(0) = 0`、`p(n + 1) = n` と定めます。任意の自然数 y に対して `p(y + 1) = y` なので全射です。一方、`p(0) = p(1) = 0` なので単射ではありません。Lean の自然数の引き算なら `p(n) = n - 1` と一つの式で書けます。
 
 </details>

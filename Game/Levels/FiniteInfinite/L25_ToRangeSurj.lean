@@ -5,7 +5,7 @@ Level 25
 Title "終域を像に変更した写像は全射"
 
 Introduction "
-第16回の `TextII.toRange` を再利用します。元の写像 f 自体が全射である必要はありません。
+第16回の `TextII.toRange f` は f の行き先を像に絞った写像です。像の元 y が持つ `y.property` を読むと、原像について何が分かりますか。
 "
 
 /-- 終域を像に変更した写像は全射。 -/
@@ -16,7 +16,7 @@ Statement {α β : Type*} (f : α → β) : Function.Surjective (TextII.toRange 
   Hint (strict := true) "像への所属条件から入力 a を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {y}.property with ⟨a, ha⟩`"
   rcases y.property with ⟨a, ha⟩
-  Hint "証人として {a} を選びます。"
+  Hint "取り出した等式から、どの入力が {y} に写ると分かりますか。"
   Hint (hidden := true) "入力例　`refine ⟨{a}, ?_⟩`"
   refine ⟨a, ?_⟩
   Hint "部分型の等号を値の等号に帰着します。"

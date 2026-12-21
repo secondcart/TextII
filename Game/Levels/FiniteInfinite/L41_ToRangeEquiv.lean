@@ -5,7 +5,7 @@ Level 41
 Title "像への全単射を作る"
 
 Introduction "
-元の写像の単射性と像への全射性を組み合わせ、`Equiv.ofBijective` に渡します。
+第40問の単射性と第25問の全射性を合わせると、定義域と像の間にどんな対応ができますか。第36問で使った `Equiv.ofBijective` の出番です。
 "
 
 /-- 像への全単射を作る。 -/
@@ -17,10 +17,9 @@ Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) : Nonempty
   Hint (hidden := true) "入力例　`exact ⟨Equiv.ofBijective (TextII.toRange {f}) {hb}⟩`"
   exact ⟨Equiv.ofBijective (TextII.toRange f) hb⟩
 
-NewDefinition Equiv.ofBijective
 NewTheorem TextII.toRangeInjective
 
 Conclusion "
 ### 紙の証明
-終域を像に絞ると、像の定義からどの元にも原像がある。元の写像は単射で、この性質は終域を絞っても保たれる。よってこの写像は定義域から像への全単射となる。
+像の元には必ず原像があり、f は単射なのでその原像は一つに決まります。したがって定義域と像の間には全単射があります。Lean では第36問と同様に `Equiv.ofBijective` を使います。原像が一意でも、この定義が逆写像を取り出すときには古典的選択を使います。
 "

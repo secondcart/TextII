@@ -5,7 +5,7 @@ Level 39
 Title "三元集合と二元集合の間に全単射はない"
 
 Introduction "
-↥ は `Finset` をその元からなる型として使用する記法です。要素数の等号を `Finset.card` に書き換えます。
+第38問で得た二つの個数を、全単射が存在しない証明にどう使えますか。`↥S` は有限集合 S をその元からなる型として読む記法です。`Fintype.card_coe` で型の要素数を集合の要素数に直せます。
 "
 
 /-- 三元集合と二元集合の間に全単射はない。 -/
@@ -28,7 +28,7 @@ Statement {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a �
   Hint "二つの要素数の等号に分けます。"
   Hint (hidden := true) "入力例　`rcases {hc} with ⟨h3, h2⟩`"
   rcases hc with ⟨h3, h2⟩
-  Hint "3と2が等しいことに矛盾します。"
+  Hint "要素数が等しいことは、二つの具体的な個数と両立しますか。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 
@@ -36,5 +36,5 @@ NewTheorem TextII.triplePairCards Fintype.card_coe
 
 Conclusion "
 ### 紙の証明
-全単射が存在すれば、その定義域と終域の要素数は等しい。しかし a, b, c は互いに異なるので、左は 3 元、右は 2 元である。これらの個数が異なることから矛盾する。
+全単射があれば第18問から二つの有限集合の要素数は一致します。第38問で求めた個数を代入すると 3 = 2 となり矛盾します。したがって全単射は存在しません。
 "

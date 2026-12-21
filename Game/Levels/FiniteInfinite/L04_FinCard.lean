@@ -5,7 +5,7 @@ Level 4
 Title "Fin n の要素数"
 
 Introduction "
-`Fintype.card` は列挙データをもとに要素数を表します。第13回で学んだ `Fintype.card_fin` を使います。
+第3問で有限だと分かった番号の型には、何個の元がありますか。`Fintype.card` は列挙データから要素数を読み取ります。第13回で使った `Fintype.card_fin` を思い出しましょう。
 "
 
 /-- Fin n の要素数。 -/

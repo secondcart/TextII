@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -251,6 +251,16 @@ def main():
         ('Maps', 15, 'theorems', 'Eq.symm', False),
         ('Maps', 15, 'theorems', 'symm', False),
         ('FiniteInfinite', 24, 'theorems', 'symm', False),
+        ('FiniteInfinite', 33, 'definitions', 'TextII.posOne', True),
+        ('FiniteInfinite', 34, 'definitions', 'TextII.posOne', False),
+        ('FiniteInfinite', 33, 'theorems', 'TextII.existsNonEven', True),
+        ('FiniteInfinite', 34, 'theorems', 'TextII.existsNonEven', False),
+        ('FiniteInfinite', 35, 'theorems', 'TextII.dedekindInfinite', True),
+        ('FiniteInfinite', 36, 'theorems', 'TextII.dedekindInfinite', False),
+        ('FiniteInfinite', 35, 'definitions', 'Equiv.ofBijective', True),
+        ('FiniteInfinite', 36, 'definitions', 'Equiv.ofBijective', False),
+        ('FiniteInfinite', 45, 'theorems', 'TextII.succNotSurjective', True),
+        ('CardinalityBijections', 1, 'theorems', 'TextII.succNotSurjective', False),
         ('Maps', 16, 'theorems', 'congrFun', False),
         ('Maps', 24, 'theorems', 'TextII.graphUnique', False),
         ('Maps', 31, 'theorems', 'Subtype.ext', False),
@@ -365,6 +375,13 @@ def main():
                 alt = [re.sub(r'\b(?:'+'|'.join(names)+r')\b', lambda m: names[m[0]], t)
                        for t in proof]
                 replay(alt, check_from=2 if index == 16 else 1)
+            if world == 'FiniteInfinite' and index in (7, 22, 30, 33, 34, 40, 45):
+                # After a learner introduces a name, later examples must use it.
+                start, old, new = {7: (1, 'h', 'back'), 22: (3, 'x', 'point'),
+                                   30: (2, 'hpos', 'positiveEq'), 33: (3, 'n', 'half'),
+                                   34: (2, 'x', 'odd'), 40: (1, 'hab', 'same'),
+                                   45: (1, 'h', 'onto')}[index]
+                replay([re.sub(r'\b' + old + r'\b', new, t) for t in proof], check_from=start)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -395,6 +412,7 @@ def main():
     print('PASS: 43 world 14 inventory descriptions, 6 unlocks and 4 renamed proofs.')
     print('PASS: 35 world 15 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
     print('PASS: 36 world 16 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
+    print('PASS: 50 world 17 inventory descriptions, 10 unlock checks and 7 renamed proofs.')
 
 
 if __name__ == '__main__':
