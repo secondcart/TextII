@@ -5,7 +5,7 @@ Level 15
 Title "商集合を通る写像の存在"
 
 Introduction "
-可換図式 `f = F ∘ projection s` を、具体的な候補 `F = descend s f h` について確認します。
+第14問までの点ごとの計算を、写像の等号で表しましょう。元を類に送り、次にその類の値を求めると、元の f を再現できるでしょうか。
 "
 
 /-- 商集合を通る写像の存在。 -/
@@ -16,8 +16,6 @@ Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r
   Hint "両辺は商型の計算規則により等しくなります。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
-
-NewTheorem TextII.descendOnRep
 
 Conclusion "
 ### 紙の証明

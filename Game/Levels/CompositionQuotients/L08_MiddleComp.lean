@@ -5,7 +5,7 @@ Level 8
 Title "中間集合の反例：合成は全単射"
 
 Introduction "
-第14回の `oneToTwo` と `twoToOne` を再利用します。`Unit` は一元型です。
+第7問からさらに、二つの写像がそれぞれ全単射だと言えるでしょうか。第14回の `TextII.oneToTwo` と `TextII.twoToOne` を使って、まず `Unit → Bool` と `Bool → Unit` を続けた合成を調べます。
 "
 
 /-- 中間集合の反例：合成は全単射。 -/
@@ -31,11 +31,11 @@ Statement : Function.Bijective (TextII.twoToOne ∘ TextII.oneToTwo) := by
   Hint "`Unit` の唯一の元の場合に帰着します。"
   Hint (hidden := true) "入力例　`cases {c}`"
   cases c
-  Hint "証人 () とその等号を与えます。"
+  Hint "出発点の型にはいくつの元がありますか。その元を送った値も確認します。"
   Hint (hidden := true) "入力例　`exact ⟨(), rfl⟩`"
   exact ⟨(), rfl⟩
 
-NewTheorem TextII.exercise16_2
+NewTheorem TextII.compBijectiveParts
 
 Conclusion "
 ### 証明を振り返る

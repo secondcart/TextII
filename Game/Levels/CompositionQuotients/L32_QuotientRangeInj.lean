@@ -5,7 +5,7 @@ Level 32
 Title "商型から像への写像は単射"
 
 Introduction "
-商写像の全射性で二つの商型の元を代表元で表し、同じ値を取れば同値であるという定義に戻ります。
+第31問の写像が二つの類を同じ値に送ったとします。各類を代表元で書き直すと、第28問の同値関係について何が言えるでしょうか。
 "
 
 /-- 商型から像への写像は単射。 -/
@@ -25,14 +25,14 @@ Statement {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientT
   Hint "目標も代表元の形に書き換えます。"
   Hint (hidden := true) "入力例　`rw [← {ha}, ← {hb}]`"
   rw [← ha, ← hb]
-  Hint (strict := true) "部分型の値の等号を取り出します。"
-  Hint (hidden := true) (strict := true) "入力例　`have heq : {f} {a} = {f} {b} := congrArg (fun y : Set.range {f} => y.val) {hqr}`"
-  have heq : f a = f b := congrArg (fun y : Set.range f => y.val) hqr
+  Hint (strict := true) "像の元としての等号 {hqr} の両辺から、`Subtype.val` で値だけを取り出します。"
+  Hint (hidden := true) (strict := true) "入力例　`have heq : {f} {a} = {f} {b} := congrArg Subtype.val {hqr}`"
+  have heq : f a = f b := congrArg Subtype.val hqr
   Hint "同値性から商型の等号を導きます。"
   Hint (hidden := true) "入力例　`exact Quotient.sound {heq}`"
   exact Quotient.sound heq
 
 Conclusion "
 ### 証明を振り返る
-出力が等しい二つの類から代表元を取ると、代表元は定義により同値です。したがって二つの類そのものが一致します。
+出力が等しい二つの類から代表元を取ると、代表元は定義により同値です。`congrArg Subtype.val hqr` で取り出した出力の等号を `Quotient.sound` に渡すと、類そのものが一致します。
 "

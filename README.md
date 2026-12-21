@@ -84,7 +84,9 @@
 
 [第14回の改訂](REVIEW_CHANGES.md#第14回の改訂) では、定義と定理43項目の冒頭に式を載せました。`Classical.choose` で元を選ぶことと、`Classical.choose_spec` でその性質を確かめることを区別します。[解説](docs/world14.md) の第10・15・25・31問には紙の課題と解答例があります。[補助教材](Test/World14Supplement.lean) では、3 元集合から 2 元集合に単射が存在しないことや、非負実数上の平方根が平方写像の両側の逆写像になることを確認できます。
 
-[第15回の改訂](REVIEW_CHANGES.md#第15回の改訂) では、**第6・11・12問の命題を変更しました。** 集合の包含を像と逆像で読み替え、その結果を平方写像に使います。[解説](docs/world15.md) には第17・24・31・37問の紙の課題、[逆像の数直線](docs/world15-preimages.svg) と解答例があります。[補助教材](Test/World15Supplement.lean) では、すべての集合で往復すると元に戻ることが、出発点に応じて単射性または全射性と同値になる理由を確認できます。全996問の模範解答は計4,288手です。
+[第15回の改訂](REVIEW_CHANGES.md#第15回の改訂) では、**第6・11・12問の命題を変更しました。** 集合の包含を像と逆像で読み替え、その結果を平方写像に使います。[解説](docs/world15.md) には第17・24・31・37問の紙の課題、[逆像の数直線](docs/world15-preimages.svg) と解答例があります。[補助教材](Test/World15Supplement.lean) では、すべての集合で往復すると元に戻ることが、出発点に応じて単射性または全射性と同値になる理由を確認できます。
+
+[第16回の改訂](REVIEW_CHANGES.md#第16回の改訂) では、**第14問の命題を変更しました。** 第13問で学んだ商型の計算規則を使い、代表元を替えても出力が一致する理由を確かめます。[解説](docs/world16.md) には第10・26・34問の紙の課題と解答例があり、[合成の図](docs/world16-composition.svg) と [補助教材](Test/World16Supplement.lean) でも確認できます。全996問の模範解答は計4,289手です。
 
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
@@ -110,6 +112,7 @@ lake env lean Test/World12Supplement.lean
 lake env lean Test/World13Supplement.lean
 lake env lean Test/World14Supplement.lean
 lake env lean Test/World15Supplement.lean
+lake env lean Test/World16Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py
@@ -117,6 +120,7 @@ python3 scripts/patch_gamedata_compat.py
 
 - `scripts/check_project.py` は全回の import、分岐ごとの解禁、各回の解説ページと導入・模範解答・まとめの一致、Lean の名前のコード表示、二段ヒントの形式、`Branch` と通常の証明の合流点、連続する同文ヒントの有無を確認します。Git 管理中のパスにコロンが残っていれば停止します。
 - 全29回の題名・導入・表示ヒントに定型句が残っていないかを調べ、インベントリの説明文を各問の導入の全文・段落・各行と照合します。別の項目の導入が使われている場合は検査が失敗します。同じ定理の導入などとの重複は `REVIEW` に表示します。`python3 scripts/check_project.py --list-reuse` で項目名も確認できます。
+- 定義・定理の説明は、最初の行にコロンまたは等号を含む式をバッククォートで囲んで載せます。全回を対象に、通常の検査ではこの形式から外れる項目が各ファイルの既存件数を超えると失敗します。`python3 scripts/check_project.py --list-missing-formulas` は項目名を列挙し、`--strict-formulas` を付けると未対応が1件でもあれば失敗します。書式を確認する検査なので、式の正しさは別途 Lean で確かめます。
 - `Test/ModelSolutions.lean` で全問の解答を通常の Lean に通します。各回の `Game/Topics` には、次の問題で使う補題の証明と定義が入っています。
 - `scripts/check_hints.py` はビルド後に実行します。ゲームデータの経路・件数・言語を照合し、GameServer のヒント検索で模範解答の各段階に方針と正しい一行が一つずつ返ることを検査します。`have` を追加した例や、別の仮定名で `rcases` を使う例も検査します。ブラウザでのレイアウトやキー操作は対象外です。
 - `scripts/patch_gamedata_compat.py` は配布用 JSON に旧形式の `lemmas` 欄を補います。

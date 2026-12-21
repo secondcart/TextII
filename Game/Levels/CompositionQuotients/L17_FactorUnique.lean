@@ -5,17 +5,15 @@ Level 17
 Title "写像の一意存在"
 
 Introduction "
-商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
-
-候補、その条件、一意性の三つを与えます。
+第15問で候補が条件を満たし、第16問で他の候補もそれに一致すると分かりました。`∃!` の証明には、この二つの証明と何を渡せばよいでしょうか。
 "
 
 /-- 写像の一意存在。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : ∃! F : Quotient s → β, f = F ∘ TextII.projection s := by
-  Hint "候補を `descend` {s} {f} {h} として選びます。"
+  Hint "第15問で合成の条件を満たした写像はどれですか。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.descend {s} {f} {h}, ?_, ?_⟩`"
   refine ⟨TextII.descend s f h, ?_, ?_⟩
-  Hint "先ほど証明した可換図式を使います。"
+  Hint "第15問の等号で存在の条件を確かめます。"
   Hint (hidden := true) "入力例　`exact TextII.factorExist {s} {f} {h}`"
   exact TextII.factorExist s f h
   Hint "別の候補 H とその条件を導入します。"

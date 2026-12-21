@@ -35,7 +35,7 @@ theorem surjectiveOfComp {α β γ : Type*} (f : α → β) (g : β → γ) (h :
   refine ⟨f a, ?_⟩
   exact ha
 
-theorem exercise16_2 {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Bijective (g ∘ f)) : Function.Injective f ∧ Function.Surjective g := by
+theorem compBijectiveParts {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Bijective (g ∘ f)) : Function.Injective f ∧ Function.Surjective g := by
   constructor
   exact TextII.injectiveOfComp f g h.1
   exact TextII.surjectiveOfComp f g h.2
@@ -82,7 +82,7 @@ theorem factorUniqueness {α β : Type*} (s : Setoid α) (f : α → β) (h : �
   funext q
   rcases TextII.projectionSurjective s q with ⟨a, ha⟩
   rw [← ha]
-  have hv : f a = H (TextII.projection s a) := congrArg (fun k : α → β => k a) hH
+  have hv : f a = H (TextII.projection s a) := congrFun hH a
   exact hv.symm
 
 theorem factorUnique {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : ∃! F : Quotient s → β, f = F ∘ TextII.projection s := by
@@ -135,7 +135,7 @@ theorem noMod4To3 : ¬ ∃ F : TextII.Mod 4 → TextII.Mod 3, ∀ n : ℤ, F (Te
   rw [hF 0, hF 4] at heq
   exact heq
 
-theorem exercise16_6 {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s) ↔ ∀ a b : α, s.r a b → a = b := by
+theorem projectionInjectiveIff {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s) ↔ ∀ a b : α, s.r a b → a = b := by
   constructor
   intro hi a b hab
   apply hi
@@ -169,7 +169,7 @@ theorem quotientToRangeInjective {α β : Type*} (f : α → β) : Function.Inje
   rcases TextII.projectionSurjective (TextII.fiberSetoid f) r with ⟨b, hb⟩
   rw [← ha, ← hb] at hqr
   rw [← ha, ← hb]
-  have heq : f a = f b := congrArg (fun y : Set.range f => y.val) hqr
+  have heq : f a = f b := congrArg Subtype.val hqr
   exact Quotient.sound heq
 
 theorem quotientToRangeSurjective {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientToRange f) := by
@@ -186,76 +186,220 @@ theorem quotientToRangeBijective {α β : Type*} (f : α → β) : Function.Bije
 
 end TextII
 
-/-- 代表元をその商型の元へ送る自然な射影です。 -/
+/--
+`TextII.projection s a = Quotient.mk s a`
+
+`TextII.projection s` は元をその同値類に送る写像です。`s.r a b` の証明から `Quotient.sound` で射影の等号を得られます。逆向きには `Quotient.exact` を使います。
+-/
 DefinitionDoc TextII.projection as "TextII.projection"
-/-- 代表元によらない証明を受け取り、商型からの写像を構成する定義です。 -/
+/--
+`Quotient.lift (s := s) f h : Quotient s → β`
+
+`h : ∀ a b, s.r a b → f a = f b` は、同じ類のどの代表元を使っても出力が一致するという条件です。`Quotient.lift (s := s) f h (Quotient.mk s a) = f a` は `rfl` で確認できます。
+-/
 DefinitionDoc Quotient.lift as "Quotient.lift"
-/-- Quotient.lift により元の写像を商型上へ降ろします。h は代表元によらない証明です。 -/
+/--
+`TextII.descend s f h = Quotient.lift (s := s) f h`
+
+`h : ∀ a b, s.r a b → f a = f b` を渡すと、`f : α → β` から `Quotient s → β` 型の写像が得られます。類の代表元で計算するには `TextII.descendOnRep s f h a` を使います。
+-/
 DefinitionDoc TextII.descend as "TextII.descend"
-/-- 法 d の合同関係による整数の商型。第11回の modSetoid を利用します。 -/
+/--
+`TextII.Mod d = Quotient (TextII.modSetoid d)`
+
+`d : ℤ` に対し、差が d の倍数になる整数を同一視した商型です。整数 n の属する類は `TextII.qmod d n` と書きます。
+-/
 DefinitionDoc TextII.Mod as "TextII.Mod"
-/-- 整数 n を法 d の同値類へ送る商写像。 -/
+/--
+`TextII.qmod d n = TextII.projection (TextII.modSetoid d) n`
+
+`TextII.qmod d a = TextII.qmod d b` の証明は `apply Quotient.sound` で `TextII.modRel d a b` に帰着します。差の順序は `a - b` です。
+-/
 DefinitionDoc TextII.qmod as "TextII.qmod"
-/-- 法4の合同類を法2の合同類へ送る、代表元によらない写像。 -/
+/--
+`TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n`
+
+法 4 の類を、その代表元の法 2 の類に送ります。代表元を替えても値が一致することは `TextII.mod4To2Respect` が保証し、この計算式自体は `rfl` で閉じます。
+-/
 DefinitionDoc TextII.mod4To2 as "TextII.mod4To2"
-/-- 同じ値を取る入力を同値とする Setoid。等号の反射性・対称性・推移性を利用します。 -/
+/--
+`TextII.fiberSetoid f : Setoid α`
+
+`(TextII.fiberSetoid f).r a b ↔ f a = f b` です。入力の等号を求めず、同じ出力を与える入力を一つの類にまとめます。`Quotient.sound` には出力の等号を渡せます。
+-/
 DefinitionDoc TextII.fiberSetoid as "TextII.fiberSetoid"
-/-- 終域を像 Set.range f に変更した写像。値とその値が像に属する証明の組です。 -/
+/--
+`TextII.toRange f a : Set.range f`
+
+`(TextII.toRange f a).val = f a` です。入力 a 自身が像への所属の証人なので、`⟨f a, ⟨a, rfl⟩⟩` と構成できます。二つの値を比べるときは `Subtype.ext` を使います。
+-/
 DefinitionDoc TextII.toRange as "TextII.toRange"
-/-- 同じ値を取る入力で割った商型から、実際の像へ送る写像。 -/
+/--
+`TextII.quotientToRange f : Quotient (TextII.fiberSetoid f) → Set.range f`
+
+`TextII.quotientToRange f (TextII.projection (TextII.fiberSetoid f) a) = TextII.toRange f a` です。類を代表元で表せば、その代表元の出力を像の元として計算できます。
+-/
 DefinitionDoc TextII.quotientToRange as "TextII.quotientToRange"
 
-/-- 出力の等号から g の単射性、次に f の単射性を利用します。 単射性を利用する順序は写像の適用順序と逆です。 -/
+/--
+`TextII.compInjective f g : Function.Injective f → Function.Injective g → Function.Injective (g ∘ f)`
+
+`TextII.compInjective f g hf hg` に二つの単射性を渡します。合成の出力の等号には、まず `hg`、次に `hf` を適用すると入力の等号が得られます。
+-/
 TheoremDoc TextII.compInjective as "TextII.compInjective"
-/-- 終域から逆向きに証人を探します。 二つの全射性から必要な入力を構成できました。 -/
+/--
+`TextII.compSurjective f g : Function.Surjective f → Function.Surjective g → Function.Surjective (g ∘ f)`
+
+`TextII.compSurjective f g hf hg c` は c に届く合成の入力の存在を示します。`hg c` で中間の元 b を取り、`hf b` で最初の入力を探す順序です。
+-/
 TheoremDoc TextII.compSurjective as "TextII.compSurjective"
-/-- 既に証明した二つの命題を組み合わせます。 証明済みの定理の再利用です。 -/
+/--
+`TextII.compBijective f g : Function.Bijective f → Function.Bijective g → Function.Bijective (g ∘ f)`
+
+二つの全単射を合成できます。`h := TextII.compBijective f g hf hg` と置けば、`h.1` が合成の単射性、`h.2` が合成の全射性です。
+-/
 TheoremDoc TextII.compBijective as "TextII.compBijective"
-/-- 最初の写像で区別を失うと、合成で区別を取り戻せません。 g の単射性は仮定していません。 -/
+/--
+`TextII.injectiveOfComp f g : Function.Injective (g ∘ f) → Function.Injective f`
+
+`TextII.injectiveOfComp f g h` で入力側の単射性を得ます。`f a = f b` なら `congrArg g` によって合成の値も等しくなるからです。
+-/
 TheoremDoc TextII.injectiveOfComp as "TextII.injectiveOfComp"
-/-- 合成が到達する値は最後の写像も到達する値です。 証人の型が β であることに注意しましょう。 -/
+/--
+`TextII.surjectiveOfComp f g : Function.Surjective (g ∘ f) → Function.Surjective g`
+
+`TextII.surjectiveOfComp f g h` で出力側の全射性を得ます。`g (f a) = c` が分かれば、`f a` が g で c に届く入力です。
+-/
 TheoremDoc TextII.surjectiveOfComp as "TextII.surjectiveOfComp"
-/-- 合成の単射性から f の単射性、全射性から g の全射性を得ます。 f の全射性と g の単射性までは保証されません。 -/
-TheoremDoc TextII.exercise16_2 as "TextII.exercise16_2"
-/-- 第14回の oneToTwo と twoToOne を再利用します。Unit は一元型です。 中間集合 Bool の true は合成では使われません。 -/
+/--
+`TextII.compBijectiveParts f g : Function.Bijective (g ∘ f) → Function.Injective f ∧ Function.Surjective g`
+
+`(TextII.compBijectiveParts f g h).1` は f の単射性、`.2` は g の全射性を与えます。中間集合に f が通らない点があっても、合成が全単射になることがあります。
+-/
+TheoremDoc TextII.compBijectiveParts as "TextII.compBijectiveParts"
+/--
+`TextII.middleCompBijective : Function.Bijective (TextII.twoToOne ∘ TextII.oneToTwo)`
+
+合成は `Unit → Unit` の恒等写像です。`TextII.middleCompBijective.1` で単射性を、`TextII.middleCompBijective.2` で全射性を取り出せます。
+-/
 TheoremDoc TextII.middleCompBijective as "TextII.middleCompBijective"
-/-- oneToTwo は常に false を返すため true に到達しません。 合成が全単射でも最初は全射とは限りません。 -/
+/--
+`TextII.oneToTwoNotSurjective : ¬ Function.Surjective TextII.oneToTwo`
+
+`TextII.oneToTwo` の像は `{false}` なので、`true` に届きません。全射性の仮定 h に `TextII.oneToTwoNotSurjective h` を適用すると矛盾します。
+-/
 TheoremDoc TextII.oneToTwoNotSurjective as "TextII.oneToTwoNotSurjective"
-/-- twoToOne は false と true をともに () に送ります。 合成が全単射でも最後は単射とは限りません。 -/
+/--
+`TextII.twoToOneNotInjective : ¬ Function.Injective TextII.twoToOne`
+
+`TextII.twoToOne` は異なる二つの真理値を同じ `()` に送ります。単射性を仮定したときは `TextII.twoToOneNotInjective h` で矛盾を得られます。
+-/
 TheoremDoc TextII.twoToOneNotInjective as "TextII.twoToOneNotInjective"
-/-- Quotient.inductionOn は商型の元についての命題を、すべての代表元についての命題に帰着します。自然数の帰納法ではありません。 任意の商型の元には代表元が存在します。 -/
+/--
+`TextII.projectionSurjective s : Function.Surjective (TextII.projection s)`
+
+`rcases TextII.projectionSurjective s q with ⟨a, ha⟩` とすると、`ha : TextII.projection s a = q` が得られます。`rw [← ha]` で q を代表元から作った形に戻せます。
+-/
 TheoremDoc TextII.projectionSurjective as "TextII.projectionSurjective"
-/-- 任意の商型の元についての命題を、Quotient.mk s a の形の元について証明します。代表元を一意に選ぶ操作ではありません。 -/
+/--
+`Quotient.inductionOn (motive := P) q : (∀ a, P (Quotient.mk s a)) → P q`
+
+`P : Quotient s → Prop` とします。`refine Quotient.inductionOn q ?_` に続けて `intro a` とすると、任意の代表元 a の類について証明できます。すべての類に対する代表元の選択関数は要りません。
+-/
 TheoremDoc Quotient.inductionOn as "Quotient.inductionOn"
-/-- descend は Quotient.lift を用いた学習用の定義です。 商型上の写像の値は元の写像の値と一致します。 -/
+/--
+`TextII.descendOnRep s f h a : TextII.descend s f h (TextII.projection s a) = f a`
+
+`h : ∀ a b, s.r a b → f a = f b` を使って降ろした写像の計算規則です。`rw [TextII.descendOnRep]` で、商の上の値を元の写像の値に書き換えます。
+-/
 TheoremDoc TextII.descendOnRep as "TextII.descendOnRep"
-/-- 可換図式 f = F ∘ projection s を、具体的な候補 F = descend s f h について確認します。 元の写像を商写像との合成で表せました。 -/
+/--
+`TextII.factorExist s f h : f = TextII.descend s f h ∘ TextII.projection s`
+
+`h : ∀ a b, s.r a b → f a = f b` があれば、射影を経由して f を表せます。`rw [TextII.factorExist s f h]` で f を二つの写像の合成に直せます。
+-/
 TheoremDoc TextII.factorExist as "TextII.factorExist"
-/-- 別の候補 H が同じ合成を満たすと仮定します。商写像の全射性がすべての値を決めます。 商写像の全射性によって候補の値はすべて決まります。 -/
+/--
+`TextII.factorUniqueness s f h H : f = H ∘ TextII.projection s → H = TextII.descend s f h`
+
+`h : ∀ a b, s.r a b → f a = f b` とします。別の候補 H が条件 hH を満たせば、`TextII.factorUniqueness s f h H hH` で二つの候補が等しいと分かります。
+-/
 TheoremDoc TextII.factorUniqueness as "TextII.factorUniqueness"
-/-- 候補、その条件、一意性の三つを与えます。 この性質の存在と一意性を完成させました。 -/
+/--
+`TextII.factorUnique s f : (∀ a b, s.r a b → f a = f b) → ∃! F : Quotient s → β, f = F ∘ TextII.projection s`
+
+`TextII.factorUnique s f h` に代表元によらないことの証明を渡します。`rcases` で写像 F、合成の等号、他の候補が F と等しいことの三つを取り出せます。
+-/
 TheoremDoc TextII.factorUnique as "TextII.factorUnique"
-/-- 元の写像が全射なら、合成の最後にある descend も全射です。 合成の定理と商写像が結び付きました。 -/
+/--
+`TextII.descendSurjective s f h : Function.Surjective f → Function.Surjective (TextII.descend s f h)`
+
+`h : ∀ a b, s.r a b → f a = f b` とします。`TextII.descendSurjective s f h hf` は元の写像の全射性 hf を商の上の写像に移します。
+-/
 TheoremDoc TextII.descendSurjective as "TextII.descendSurjective"
-/-- 差が 4k なら 2(2k) と書けます。 代表元によらないことの根拠です。 -/
+/--
+`TextII.mod4To2Rel a b : TextII.modRel 4 a b → TextII.modRel 2 a b`
+
+`TextII.mod4To2Rel a b h` で法 4 の合同を法 2 の合同に移します。差が 4 の倍数なら 2 の倍数でもあることを使います。
+-/
 TheoremDoc TextII.mod4To2Rel as "TextII.mod4To2Rel"
-/-- 法4で同値な代表元の出力は法2で等しくなります。 指定された対応が代表元によらないことを証明しました。 -/
+/--
+`TextII.mod4To2Respect a b : (TextII.modSetoid 4).r a b → TextII.qmod 2 a = TextII.qmod 2 b`
+
+`TextII.mod4To2Respect` は `TextII.qmod 2` を法 4 の商の上に降ろすための証明です。法 4 で同値な入力には法 2 で同じ類を返します。
+-/
 TheoremDoc TextII.mod4To2Respect as "TextII.mod4To2Respect"
-/-- 整数から法2の商型への商写像は全射です。この事実を descendSurjective に渡します。 一般定理を合同類の具体例に適用しました。 -/
+/--
+`TextII.mod4To2Surjective : Function.Surjective TextII.mod4To2`
+
+`TextII.mod4To2Surjective q` は法 2 の類 q に写る法 4 の類の存在を与えます。q の代表元を法 4 で見た類がその一例です。
+-/
 TheoremDoc TextII.mod4To2Surjective as "TextII.mod4To2Surjective"
-/-- 法4では 0 - 4 = 4 × (-1) です。 0 と 4 は法4の同じ商型の元です。 -/
+/--
+`TextII.q4ZeroEqFour : TextII.qmod 4 0 = TextII.qmod 4 4`
+
+法 4 では 0 と 4 が同じ類を表します。`congrArg F TextII.q4ZeroEqFour` で、この類に写像 F を適用した結果も等しいと分かります。
+-/
 TheoremDoc TextII.q4ZeroEqFour as "TextII.q4ZeroEqFour"
-/-- 法3では 0 - 4 が3の倍数ではありません。 法4と法3では代表元の同一視が異なります。 -/
+/--
+`TextII.q3ZeroNeFour : TextII.qmod 3 0 ≠ TextII.qmod 3 4`
+
+法 3 では 0 と 4 は別の類です。`apply TextII.q3ZeroNeFour` で、矛盾を示す目標をこの二つの類の等号に変えられます。
+-/
 TheoremDoc TextII.q3ZeroNeFour as "TextII.q3ZeroNeFour"
-/-- 法4から法3への写像すべてが存在しないのではなく、同じ整数の代表元を対応させる指定の式が不可能です。 式が well-defined でないことを存在の否定として証明しました。 -/
+/--
+`TextII.noMod4To3 : ¬ ∃ F : TextII.Mod 4 → TextII.Mod 3, ∀ n : ℤ, F (TextII.qmod 4 n) = TextII.qmod 3 n`
+
+法 4 で同じ類を表す 0 と 4 に、指定は異なる行き先を要求します。`TextII.noMod4To3 ⟨F, hF⟩` はその指定を満たすという仮定から矛盾を導きます。定値写像などは作れます。
+-/
 TheoremDoc TextII.noMod4To3 as "TextII.noMod4To3"
-/-- 同値な元を区別できることと、同値な元が必ず等しいことは同値です。 商写像は常に全射なので、この条件は全単射性も特徴付けます。 -/
-TheoremDoc TextII.exercise16_6 as "TextII.exercise16_6"
-/-- 同じ出力を取る二元から、部分型の元としての等号を証明します。 商型から像への写像を定義する条件が得られました。 -/
+/--
+`TextII.projectionInjectiveIff s : Function.Injective (TextII.projection s) ↔ ∀ a b, s.r a b → a = b`
+
+`(TextII.projectionInjectiveIff s).mp hi` は射影が単射なら同値な元が等しいことを示します。`.mpr` でこの条件から単射性を得ます。
+-/
+TheoremDoc TextII.projectionInjectiveIff as "TextII.projectionInjectiveIff"
+/--
+`TextII.toRangeRespect f a b : (TextII.fiberSetoid f).r a b → TextII.toRange f a = TextII.toRange f b`
+
+`TextII.toRangeRespect f` を使うと、`TextII.toRange f` を同じ出力でまとめた商の上に降ろせます。像の元の等号は `Subtype.ext` で値の等号に帰着します。
+-/
 TheoremDoc TextII.toRangeRespect as "TextII.toRangeRespect"
-/-- 商写像の全射性で二つの商型の元を代表元で表し、同じ値を取れば同値であるという定義に戻ります。 同じ値を取る入力は既に商型で同一視されています。 -/
+/--
+`TextII.quotientToRangeInjective f : Function.Injective (TextII.quotientToRange f)`
+
+`TextII.quotientToRangeInjective f hqr` は出力の等号から二つの類の等号を与えます。代表元で出力が等しいことが、そのまま同値関係の条件になります。
+-/
 TheoremDoc TextII.quotientToRangeInjective as "TextII.quotientToRangeInjective"
-/-- 像の任意の元には、その値を与える入力が存在します。 像のすべての元に到達します。 -/
+/--
+`TextII.quotientToRangeSurjective f : Function.Surjective (TextII.quotientToRange f)`
+
+`TextII.quotientToRangeSurjective f y` を使うと、像の元 y に写る類が取れます。`y.property` から得た入力の類が証人です。
+-/
 TheoremDoc TextII.quotientToRangeSurjective as "TextII.quotientToRangeSurjective"
-/-- 同値関係・商型・写像・像・単射と全射を組み合わせる補充演習です。 商集合と像の自然な全単射を得ました。今後の同型定理につながります。 -/
+/--
+`TextII.quotientToRangeBijective f : Function.Bijective (TextII.quotientToRange f)`
+
+出力の等しい入力をまとめた商と像が一対一に対応します。`(TextII.quotientToRangeBijective f).1` は単射性、`.2` は全射性の証明です。
+-/
 TheoremDoc TextII.quotientToRangeBijective as "TextII.quotientToRangeBijective"

@@ -5,14 +5,12 @@ Level 19
 Title "合同類への商写像"
 
 Introduction "
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-第11回の `modSetoid` を再利用して、法 d の商型 `Mod d` を定義します。
+ここからは整数の合同類で試します。`TextII.Mod d` は法 d の商型、`TextII.qmod d` はその射影です。整数 n の行き先を第11問の構成子で表せますか。
 "
 
 /-- 合同類への商写像。 -/
 Statement (d n : ℤ) : TextII.qmod d n = Quotient.mk (TextII.modSetoid d) n := by
-  Hint "商写像の定義から従います。"
+  Hint "整数 {n} を法 {d} の類にする射影を、商型の構成子で読みましょう。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

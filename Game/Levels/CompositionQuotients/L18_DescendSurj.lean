@@ -5,14 +5,12 @@ Level 18
 Title "商集合を通る写像の全射性"
 
 Introduction "
-商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
-
-元の写像が全射なら、合成の最後にある `descend` も全射です。
+元の f が全射なら、商の上に降ろした写像の出力に欠けは生じるでしょうか。第15問の合成で、全射性を調べたい写像がどちら側にあるかに注目してください。
 "
 
 /-- 商集合を通る写像の全射性。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : Function.Surjective f) : Function.Surjective (TextII.descend s f h) := by
-  Hint "この性質 を適用して合成の全射性に帰着します。"
+  Hint "第6問の定理を適用して、射影を先に行う合成の全射性に帰着します。"
   Hint (hidden := true) "入力例　`apply TextII.surjectiveOfComp (TextII.projection {s}) (TextII.descend {s} {f} {h})`"
   apply TextII.surjectiveOfComp (TextII.projection s) (TextII.descend s f h)
   Hint "合成は定義上 {f} と同じなので {hf} を使います。"

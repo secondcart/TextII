@@ -5,20 +5,18 @@ Level 9
 Title "中間集合の反例：最初は非全射"
 
 Introduction "
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-`oneToTwo` は常に `false` を返すため `true` に到達しません。
+第8問の合成の途中で、`Bool` の元はすべて使われたでしょうか。`TextII.oneToTwo` の入力を動かしても届かない値を探しましょう。
 "
 
 /-- 中間集合の反例：最初は非全射。 -/
 Statement : ¬ Function.Surjective TextII.oneToTwo := by
-  Hint "全射であると仮定します。"
+  Hint "もし全射なら、中間の型のどの元にも届くはずです。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "`true` に到達する入力を取り出します。"
+  Hint (strict := true) "`TextII.oneToTwo` の定義を見てください。どの値に対して {h} を使えば矛盾するでしょうか。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {h} true with ⟨a, ha⟩`"
   rcases h true with ⟨a, ha⟩
-  Hint "`false` と `true` の等号は成立し得ません。"
+  Hint "出力の等号 {ha} は、異なる二つの構成子を等しいとしています。"
   Hint (hidden := true) "入力例　`cases {ha}`"
   cases ha
 

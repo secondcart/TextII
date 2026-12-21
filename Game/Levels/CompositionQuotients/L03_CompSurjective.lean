@@ -5,9 +5,7 @@ Level 3
 Title "全射同士の合成"
 
 Introduction "
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-終域から逆向きに証人を探します。
+第2問では等号を入力へさかのぼりました。今度は終点 c を決めて、そこに届く出発点を探します。中間の元はどちらの全射性から得られますか。
 "
 
 /-- 全射同士の合成。 -/
@@ -15,16 +13,16 @@ Statement {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Surj
   Hint "任意の出力 c を取ります。"
   Hint (hidden := true) "入力例　`intro c`"
   intro c
-  Hint (strict := true) "中間の元を得ます。"
+  Hint (strict := true) "最後の写像 {g} で {c} に届く中間の元を探します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hg} {c} with ⟨b, hb⟩`"
   rcases hg c with ⟨b, hb⟩
-  Hint (strict := true) "元の入力を得ます。"
+  Hint (strict := true) "その中間の元 {b} まで {f} でたどり着けるのはなぜですか。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hf} {b} with ⟨a, ha⟩`"
   rcases hf b with ⟨a, ha⟩
-  Hint "証人 {a} を選びます。"
+  Hint "得られた二つの元のうち、合成の定義域に属するのはどちらですか。"
   Hint (hidden := true) "入力例　`refine ⟨{a}, ?_⟩`"
   refine ⟨a, ?_⟩
-  Hint "合成の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint "内側の写像、外側の写像の順に値を計算する形に直します。"
   Hint (hidden := true) "入力例　`change {g} ({f} {a}) = {c}`"
   change g (f a) = c
   Hint "{ha} を使って {f} {a} を {b} に書き換えます。"

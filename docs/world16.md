@@ -2,13 +2,13 @@
 
 [学習ルート](curriculum.md)　｜　[教材トップ](../README.md)
 
-全34問。合成の性質を確かめ、代表元によらない写像を商上に作ることが目標です。各問の解答は必要なときだけ開いてください。
+全34問。`g ∘ f` が全単射なら f と g もそれぞれ全単射でしょうか。中間の集合で何が起こるかを調べたあと、同値な入力をまとめて商集合の上に写像を定めます。
 
-[通常の Lean で試す補充教材](../Test/World16Supplement.lean)
+第10・26・34問には紙の課題があります。解答例と Lean の模範解答は別々に開けます。[補助教材](../Test/World16Supplement.lean) では、中間集合についての同値、合同類の対応を作れる条件、整数の平方写像の同値類を確認できます。
 
 ## 第1問　合成写像の値の復習
 
-f は α から β へ、g は β から γ へ写します。合成の式では、a に近い方の関数が先に働きます。
+第13回の合成を思い出しましょう。`f : α → β` と `g : β → γ` に対し、`(g ∘ f) a` を計算するとき、先に使う写像と途中の値の型は何でしょうか。
 
 ```lean
 example {α β γ : Type*} (f : α → β) (g : β → γ) (a : α) : (g ∘ f) a = g (f a) := by
@@ -32,9 +32,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (a : α) : (g ∘ f) 
 
 ## 第2問　単射同士の合成
 
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-出力の等号から g の単射性、次に f の単射性を利用します。
+二つの単射を続けて使います。合成の出力が等しいとき、どちらの単射性を先に使えば、中間の値が等しいと分かるでしょうか。
 
 ```lean
 example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f) := by
@@ -61,9 +59,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Inject
 
 ## 第3問　全射同士の合成
 
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-終域から逆向きに証人を探します。
+第2問では等号を入力へさかのぼりました。今度は終点 c を決めて、そこに届く出発点を探します。中間の元はどちらの全射性から得られますか。
 
 ```lean
 example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Surjective f) (hg : Function.Surjective g) : Function.Surjective (g ∘ f) := by
@@ -93,9 +89,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Surjec
 
 ## 第4問　全単射同士の合成
 
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-既に証明した二つの命題を組み合わせます。
+第14回で全単射の証明を二つの部分に分けました。第2・3問のどちらに、仮定のどの部分を渡せばよいでしょうか。
 
 ```lean
 example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Bijective f) (hg : Function.Bijective g) : Function.Bijective (g ∘ f) := by
@@ -121,9 +115,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (hf : Function.Biject
 
 ## 第5問　合成が単射なら最初が単射
 
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-最初の写像で区別を失うと、合成で区別を取り戻せません。
+ここからは合成の性質が分かっている場合です。もし f が二つの入力を同じ値に送ったら、続く g はその入力を区別できるでしょうか。
 
 ```lean
 example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Injective (g ∘ f)) : Function.Injective f := by
@@ -150,9 +142,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Injecti
 
 ## 第6問　合成が全射なら最後が全射
 
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-合成が到達する値は最後の写像も到達する値です。
+第5問の単射性を全射性に替えます。合成が c に届くとき、どの中間の値を g に渡せば c に届くでしょうか。
 
 ```lean
 example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Surjective (g ∘ f)) : Function.Surjective g := by
@@ -179,9 +169,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Surject
 
 ## 第7問　合成が全単射の場合
 
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-合成の単射性から f の単射性、全射性から g の全射性を得ます。
+第5・6問を一緒に使います。合成が全単射だと分かれば、最初と最後の写像についてそれぞれ何を結論できますか。
 
 ```lean
 example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Bijective (g ∘ f)) : Function.Injective f ∧ Function.Surjective g := by
@@ -207,7 +195,7 @@ example {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Bijecti
 
 ## 第8問　中間集合の反例：合成は全単射
 
-第14回の `oneToTwo` と `twoToOne` を再利用します。`Unit` は一元型です。
+第7問からさらに、二つの写像がそれぞれ全単射だと言えるでしょうか。第14回の `TextII.oneToTwo` と `TextII.twoToOne` を使って、まず `Unit → Bool` と `Bool → Unit` を続けた合成を調べます。
 
 ```lean
 example : Function.Bijective (TextII.twoToOne ∘ TextII.oneToTwo) := by
@@ -238,9 +226,7 @@ example : Function.Bijective (TextII.twoToOne ∘ TextII.oneToTwo) := by
 
 ## 第9問　中間集合の反例：最初は非全射
 
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-`oneToTwo` は常に `false` を返すため `true` に到達しません。
+第8問の合成の途中で、`Bool` の元はすべて使われたでしょうか。`TextII.oneToTwo` の入力を動かしても届かない値を探しましょう。
 
 ```lean
 example : ¬ Function.Surjective TextII.oneToTwo := by
@@ -266,9 +252,7 @@ example : ¬ Function.Surjective TextII.oneToTwo := by
 
 ## 第10問　中間集合の反例：最後は非単射
 
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-`twoToOne` は `false` と `true` をともに () に送ります。
+第9問で使われなかった中間の元にも、後の写像は定義されています。`TextII.twoToOne` が区別できない二つの入力を見つけられますか。
 
 ```lean
 example : ¬ Function.Injective TextII.twoToOne := by
@@ -293,9 +277,32 @@ example : ¬ Function.Injective TextII.twoToOne := by
 
 </details>
 
+### 紙で考える課題
+
+
+一元集合 {1} から {a, b} への写像 f と、そこから {1} への写像 g を矢印で描きましょう。合成は全単射なのに、f と g はそれぞれどの性質を満たさないでしょうか。一般に合成が全単射のとき、「f が全射」と「g が単射」が同値になることも示してください。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+例えば `f(1) = a`、`g(a) = g(b) = 1` とします。
+
+![左の 1 から中間の a へ、中間の a と b から右の 1 へ矢印が伸びる。b には左から矢印が来ない。](world16-composition.svg)
+
+合成は {1} の恒等写像なので全単射です。f の像には b がなく、f は全射ではありません。g では a と b の値が一致し、g は単射ではありません。b を通る入力がないため、この重なりは合成には現れません。
+
+**一般の場合**　`f : A → B`、`g : B → C` とし、合成が全単射だとします。第5・6問から f は単射、g は全射です。さらに次の二つの向きが示せます。
+
+- f が全射だとします。`g(b) = g(b′)` のとき、`f(a) = b`、`f(a′) = b′` となる入力を取れます。合成の単射性から `a = a′`、したがって `b = b′` となり、g は単射です。
+- g が単射だとします。任意の `b ∈ B` に対し、合成の全射性から `g(f(a)) = g(b)` となる a があります。g の単射性から `f(a) = b` なので f は全射です。
+
+したがって、この仮定のもとでは残りの二つの性質は同値です。どちらか一方が加われば、f も g も全単射になります。
+
+</details>
+
 ## 第11問　自然な射影
 
-第11回の `Setoid` と `Quotient` を復習します。商写像は各元をその同値類へ送ります。
+第11回の商型に戻ります。`s : Setoid α` による同値関係を `s.r a b` と書きます。元 a をその類に送る射影 `TextII.projection s` を、商型の構成子でどう書けますか。画面の `⟦a⟧` は `Quotient.mk s a` を表します。
 
 ```lean
 example {α : Type*} (s : Setoid α) (a : α) : TextII.projection s a = Quotient.mk s a := by
@@ -319,7 +326,7 @@ example {α : Type*} (s : Setoid α) (a : α) : TextII.projection s a = Quotient
 
 ## 第12問　商写像は常に全射
 
-`Quotient.inductionOn` は商型の元についての命題を、すべての代表元についての命題に帰着します。自然数の帰納法ではありません。
+第11問の射影で届かない類はあるでしょうか。`Quotient.inductionOn` を使うと、任意の類 q についての命題を、任意の a から作った類 `⟦a⟧` についての命題に帰着できます。
 
 ```lean
 example {α : Type*} (s : Setoid α) : Function.Surjective (TextII.projection s) := by
@@ -346,7 +353,7 @@ example {α : Type*} (s : Setoid α) : Function.Surjective (TextII.projection s)
 
 ## 第13問　Quotient.lift の計算規則
 
-元の写像 f と同値な代表元で値が一致する証明 h を渡すことで、商型からの写像が定義できます。
+代表元 a の値 `f a` を、その類の値にしたいとします。別の代表元 b で計算してもよいのはなぜでしょうか。`Quotient.lift` は `f` と、その条件の証明 `h` から商型上の写像を作ります。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : Quotient.lift (s := s) f h (Quotient.mk s a) = f a := by
@@ -368,14 +375,12 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 </details>
 
-## 第14問　商型からの写像：代表元での値
+## 第14問　代表元を替えて値を計算する
 
-商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
-
-`descend` は `Quotient.lift` を用いた学習用の定義です。
+第13問の `Quotient.lift (s := s) f h` に `TextII.descend s f h` と名前を付けます。入力には a の類を渡し、出力は同じ類の別の代表元 b で計算します。計算規則のあと、どの仮定が必要でしょうか。
 
 ```lean
-example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a b : α) (hab : s.r a b) : TextII.descend s f h (TextII.projection s a) = f b := by
   -- ここから証明
 ```
 
@@ -383,20 +388,21 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-商集合上で値を求める際は、代表元に戻して元の写像で計算できます。代表元の選び方に依存しないことがこの計算を正当化します。
+射影した a の類での値は、計算規則により `f a` です。ここから `f b` に移るには、代表元が同値であることと、同値な入力で値が一致するという仮定の両方が必要です。
 
 ### Lean での証明
 
 ```lean
-example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
-  rfl
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a b : α) (hab : s.r a b) : TextII.descend s f h (TextII.projection s a) = f b := by
+  rw [TextII.descendOnRep]
+  exact h a b hab
 ```
 
 </details>
 
 ## 第15問　商集合を通る写像の存在
 
-可換図式 `f = F ∘ projection s` を、具体的な候補 `F = descend s f h` について確認します。
+第14問までの点ごとの計算を、写像の等号で表しましょう。元を類に送り、次にその類の値を求めると、元の f を再現できるでしょうか。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : f = TextII.descend s f h ∘ TextII.projection s := by
@@ -421,9 +427,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 ## 第16問　商集合を通る写像の一意性
 
-商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
-
-別の候補 H が同じ合成を満たすと仮定します。商写像の全射性がすべての値を決めます。
+別の写像 H も `f = H ∘ TextII.projection s` を満たすとします。二つの写像を任意の類 q で比べるには、第12問をどう使えますか。写像の等号を入力 a で読むときは第13回の `congrFun` が使えます。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (H : Quotient s → β) (hH : f = H ∘ TextII.projection s) : H = TextII.descend s f h := by
@@ -434,7 +438,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-任意の商型の元はある a の同値類です。条件を満たす写像は、この元で必ず f(a) という値を取ります。したがって二つの候補はどの元でも同じ値を取り、一致します。
+任意の商型の元はある a の同値類です。条件を満たす写像は、この元で必ず f(a) という値を取ります。`congrFun hH a` は写像の等号を a での等号に変えます。したがって二つの候補はどの元でも同じ値を取り、一致します。
 
 ### Lean での証明
 
@@ -443,7 +447,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
   funext q
   rcases TextII.projectionSurjective s q with ⟨a, ha⟩
   rw [← ha]
-  have hv : f a = H (TextII.projection s a) := congrArg (fun k : α → β => k a) hH
+  have hv : f a = H (TextII.projection s a) := congrFun hH a
   exact hv.symm
 ```
 
@@ -451,9 +455,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 ## 第17問　写像の一意存在
 
-商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
-
-候補、その条件、一意性の三つを与えます。
+第15問で候補が条件を満たし、第16問で他の候補もそれに一致すると分かりました。`∃!` の証明には、この二つの証明と何を渡せばよいでしょうか。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : ∃! F : Quotient s → β, f = F ∘ TextII.projection s := by
@@ -480,9 +482,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 ## 第18問　商集合を通る写像の全射性
 
-商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
-
-元の写像が全射なら、合成の最後にある `descend` も全射です。
+元の f が全射なら、商の上に降ろした写像の出力に欠けは生じるでしょうか。第15問の合成で、全射性を調べたい写像がどちら側にあるかに注目してください。
 
 ```lean
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : Function.Surjective f) : Function.Surjective (TextII.descend s f h) := by
@@ -507,9 +507,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
 
 ## 第19問　合同類への商写像
 
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-第11回の `modSetoid` を再利用して、法 d の商型 `Mod d` を定義します。
+ここからは整数の合同類で試します。`TextII.Mod d` は法 d の商型、`TextII.qmod d` はその射影です。整数 n の行き先を第11問の構成子で表せますか。
 
 ```lean
 example (d n : ℤ) : TextII.qmod d n = Quotient.mk (TextII.modSetoid d) n := by
@@ -533,9 +531,7 @@ example (d n : ℤ) : TextII.qmod d n = Quotient.mk (TextII.modSetoid d) n := by
 
 ## 第20問　法4の合同なら法2の合同
 
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-差が 4k なら 2(2k) と書けます。
+法 4 の同じ類から二つの代表元を取ります。この二つは法 2 でも同じ類に入るでしょうか。第11回の `TextII.modRel` は、差が法の整数倍であることを表します。
 
 ```lean
 example (a b : ℤ) (h : TextII.modRel 4 a b) : TextII.modRel 2 a b := by
@@ -563,9 +559,7 @@ example (a b : ℤ) (h : TextII.modRel 4 a b) : TextII.modRel 2 a b := by
 
 ## 第21問　法2の商型の等号
 
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-法4で同値な代表元の出力は法2で等しくなります。
+第20問で得たのは整数どうしの合同です。法 2 の類を返す写像を降ろすために、この合同をどんな等号に直せばよいでしょうか。
 
 ```lean
 example (a b : ℤ) (h : (TextII.modSetoid 4).r a b) : TextII.qmod 2 a = TextII.qmod 2 b := by
@@ -590,9 +584,7 @@ example (a b : ℤ) (h : (TextII.modSetoid 4).r a b) : TextII.qmod 2 a = TextII.
 
 ## 第22問　法4から法2への写像
 
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-代表元によらない証明を使って定義した `mod4To2` の値を確認します。
+第21問の証明で `TextII.qmod 2` を法 4 の商の上に降ろした写像が `TextII.mod4To2` です。n の類を渡すと、どの類が返りますか。
 
 ```lean
 example (n : ℤ) : TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n := by
@@ -616,7 +608,7 @@ example (n : ℤ) : TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n := by
 
 ## 第23問　法4から法2への写像は全射
 
-整数から法2の商型への商写像は全射です。この事実を `descendSurjective` に渡します。
+法 2 のどの類にも、第22問の写像で届くでしょうか。第18問を使うには、整数からどの商型への射影が全射だと分かればよいですか。
 
 ```lean
 example : Function.Surjective TextII.mod4To2 := by
@@ -641,9 +633,7 @@ example : Function.Surjective TextII.mod4To2 := by
 
 ## 第24問　法4で0と4は同値
 
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-法4では 0 - 4 = 4 × (-1) です。
+行き先を法 3 に替える前に、入力の側で 0 と 4 を比べます。法 4 で同じ類を表すことを、差の定義から示してください。
 
 ```lean
 example : TextII.qmod 4 0 = TextII.qmod 4 4 := by
@@ -669,9 +659,7 @@ example : TextII.qmod 4 0 = TextII.qmod 4 4 := by
 
 ## 第25問　法3で0と4は異なる
 
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-法3では 0 - 4 が3の倍数ではありません。
+第24問で比べた二つの整数を法 3 で見ます。類が等しいと仮定すると、どんな整数の等式を満たす必要があるでしょうか。
 
 ```lean
 example : TextII.qmod 3 0 ≠ TextII.qmod 3 4 := by
@@ -698,7 +686,7 @@ example : TextII.qmod 3 0 ≠ TextII.qmod 3 4 := by
 
 ## 第26問　指定された法4から法3への写像は存在しない
 
-法4から法3への写像すべてが存在しないのではなく、同じ整数の代表元を対応させる指定の式が不可能です。
+法 4 の類から法 3 の類への写像はたくさんあります。例えば決まった一つの類をいつも返せます。では、すべての整数 n について「n の類を n の類に送る」という指定を守れるでしょうか。
 
 ```lean
 example : ¬ ∃ F : TextII.Mod 4 → TextII.Mod 3, ∀ n : ℤ, F (TextII.qmod 4 n) = TextII.qmod 3 n := by
@@ -725,11 +713,27 @@ example : ¬ ∃ F : TextII.Mod 4 → TextII.Mod 3, ∀ n : ℤ, F (TextII.qmod 
 
 </details>
 
+### 紙で考える課題
+
+
+正の整数 m, n に対し、すべての整数 a について、法 m の a の類を法 n の a の類に送る写像が存在するための必要十分条件を求めましょう。必要性と十分性を分けて説明してください。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+必要十分条件は **n が m を割り切ること**、すなわち `n ∣ m` です。整数 a の法 m の類を [a]ₘ と書きます。
+
+**必要性**　[m]ₘ と [0]ₘ は同じ入力です。指定どおりの写像があれば、出力 [m]ₙ と [0]ₙ も一致します。したがって差 m − 0 は n の倍数です。
+
+**十分性**　m = nd と書きます。[a]ₘ = [b]ₘ なら、ある整数 k があって a − b = mk = n(dk) です。よって [a]ₙ = [b]ₙ となり、[a]ₘ に [a]ₙ を対応させても、代表元の選び方で値が変わりません。
+
+2 は 4 を割り切るので法 4 から法 2 へはこの規則が使えます。3 は 4 を割り切らないので法 4 から法 3 へは使えません。どの入力にも [0]₃ を返す定値写像は作れます。
+
+</details>
+
 ## 第27問　商写像の単射性の特徴付け
 
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-同値な元を区別できることと、同値な元が必ず等しいことは同値です。
+一般の同値関係に戻ります。第12問で射影は常に全射だと分かりました。さらに単射であるためには、同じ類に入る二つの元の間にどんな条件が必要でしょうか。
 
 ```lean
 example {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s) ↔ ∀ a b : α, s.r a b → a = b := by
@@ -759,7 +763,7 @@ example {α : Type*} (s : Setoid α) : Function.Injective (TextII.projection s) 
 
 ## 第28問　同じ値を取る入力の同値関係
 
-写像 f に対して同じ値を取ることを同値関係にします。`fiberSetoid` の `iseqv` は等号の三つの性質で証明されています。
+今度は写像 f から同値関係を作ります。`TextII.fiberSetoid f` では、入力 a と b が同じ類に入るかどうかを、どの二つの値で判定しますか。
 
 ```lean
 example {α β : Type*} (f : α → β) (a b : α) : (TextII.fiberSetoid f).r a b ↔ f a = f b := by
@@ -783,9 +787,7 @@ example {α β : Type*} (f : α → β) (a b : α) : (TextII.fiberSetoid f).r a 
 
 ## 第29問　終域を像に変更する
 
-同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
-
-`Set.range f` を型として使うと、値と像への所属証明を持つ部分型になります。
+第28問で入力をまとめました。出力の側も、実際に届いた値の集合 `Set.range f` に絞ります。`TextII.toRange f a` の値と、像に属することの証明を区別しましょう。
 
 ```lean
 example {α β : Type*} (f : α → β) (a : α) : (TextII.toRange f a).val = f a := by
@@ -796,7 +798,7 @@ example {α β : Type*} (f : α → β) (a : α) : (TextII.toRange f a).val = f 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-任意の x について f x が像に属する証人は x 自身です。したがって値を変えずに終域を像へ狭められます。
+任意の a について `f a` が像に属する証人は a 自身です。したがって値を変えずに終域を像へ狭められます。
 
 ### Lean での証明
 
@@ -809,9 +811,7 @@ example {α β : Type*} (f : α → β) (a : α) : (TextII.toRange f a).val = f 
 
 ## 第30問　像への写像は代表元によらない
 
-同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
-
-同じ出力を取る二元から、部分型の元としての等号を証明します。
+同じ類の二元を第29問の写像で送ります。像への所属を示した証明が違っても、部分型の元として等しいと示すにはどこを比べればよいでしょうか。
 
 ```lean
 example {α β : Type*} (f : α → β) (a b : α) (h : (TextII.fiberSetoid f).r a b) : TextII.toRange f a = TextII.toRange f b := by
@@ -836,9 +836,7 @@ example {α β : Type*} (f : α → β) (a b : α) (h : (TextII.fiberSetoid f).r
 
 ## 第31問　商型から像への写像の値
 
-同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
-
-先ほどの代表元によらない証明を使って `quotientToRange` を定義しました。
+第30問で `TextII.toRange f` を商の上に降ろせると分かりました。その写像 `TextII.quotientToRange f` に a の類を渡して、第13問の計算規則を確かめましょう。
 
 ```lean
 example {α β : Type*} (f : α → β) (a : α) : TextII.quotientToRange f (TextII.projection (TextII.fiberSetoid f) a) = TextII.toRange f a := by
@@ -849,7 +847,7 @@ example {α β : Type*} (f : α → β) (a : α) : TextII.quotientToRange f (Tex
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-x の同値類を像へ送ると、その値は f x です。この計算式を使うと、商上の単射性と全射性を元の写像の言葉で調べられます。
+a の同値類を像へ送ると、その値は `f a` です。この計算式を使うと、商上の単射性と全射性を元の写像の言葉で調べられます。
 
 ### Lean での証明
 
@@ -862,7 +860,7 @@ example {α β : Type*} (f : α → β) (a : α) : TextII.quotientToRange f (Tex
 
 ## 第32問　商型から像への写像は単射
 
-商写像の全射性で二つの商型の元を代表元で表し、同じ値を取れば同値であるという定義に戻ります。
+第31問の写像が二つの類を同じ値に送ったとします。各類を代表元で書き直すと、第28問の同値関係について何が言えるでしょうか。
 
 ```lean
 example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
@@ -873,7 +871,7 @@ example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToR
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-出力が等しい二つの類から代表元を取ると、代表元は定義により同値です。したがって二つの類そのものが一致します。
+出力が等しい二つの類から代表元を取ると、代表元は定義により同値です。`congrArg Subtype.val hqr` で取り出した出力の等号を `Quotient.sound` に渡すと、類そのものが一致します。
 
 ### Lean での証明
 
@@ -884,7 +882,7 @@ example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToR
   rcases TextII.projectionSurjective (TextII.fiberSetoid f) r with ⟨b, hb⟩
   rw [← ha, ← hb] at hqr
   rw [← ha, ← hb]
-  have heq : f a = f b := congrArg (fun y : Set.range f => y.val) hqr
+  have heq : f a = f b := congrArg Subtype.val hqr
   exact Quotient.sound heq
 ```
 
@@ -892,9 +890,7 @@ example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToR
 
 ## 第33問　商型から像への写像は全射
 
-同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
-
-像の任意の元には、その値を与える入力が存在します。
+第32問で異なる類は区別できました。今度は像のどの元にも届くかを確かめます。`y : Set.range f` のもつ `y.property` から、どんな入力を取り出せますか。
 
 ```lean
 example {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientToRange f) := by
@@ -922,9 +918,7 @@ example {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientTo
 
 ## 第34問　総仕上げ：商集合と像の間の全単射
 
-同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
-
-同値関係・商型・写像・像・単射と全射を組み合わせる補充演習です。
+元の f に単射性も全射性も仮定していません。入力を同じ出力ごとにまとめ、終域を像に絞ると、なぜ両方の性質がそろうのでしょうか。
 
 ```lean
 example {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToRange f) := by
@@ -945,5 +939,49 @@ example {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToR
   exact TextII.quotientToRangeInjective f
   exact TextII.quotientToRangeSurjective f
 ```
+
+### 第16回のまとめ
+
+#### 合成から分かること
+`g ∘ f` が単射なら f は単射、全射なら g は全射です。一方、合成が全単射でも f が使わない中間の元があると、f の全射性や g の単射性は保証されません。第8〜10問では `Unit` から `Bool` を経て `Unit` に戻る例で確かめました。
+
+#### 商を通る写像
+同値な a と b に対して `f a = f b` なら、a の類を `f a` に送る写像 F が定まります。これが `f = F ∘ TextII.projection s` の意味です。すべての類が射影で得られるので、F の値はどこでも決まり、候補は一つです。
+
+#### 代表元を替えてもよいか
+法 4 で合同な二つの整数は法 2 でも合同です。したがって代表元をそのまま使って法 2 の類に送れます。法 3 では 0 と 4 が別々の類に入るため、同じ指定では一つの入力に二つの出力が必要になってしまいます。
+
+#### 商集合と像の全単射
+`f a = f b` で入力をまとめると、同じ値を与える入力はすでに同じ類です。像のどの元にも、その値を与える入力があります。この二つの事実から、a の類を `f a` に送る写像が商集合と像の間の全単射になります。
+
+#### 代表元と選択公理
+第14回では全射から右逆写像を作るため、すべての出力に対して入力を一つずつ選びました。今回は `Quotient.inductionOn` で任意の代表元について証明し、`Quotient.lift` で値が代表元によらないことを使いました。各類の代表元を一斉に選ぶ必要はありません。商を通る写像の一意存在と、商集合と像の全単射の証明には、排中律も選択公理も使いません。
+
+一方、整数の合同類の例では、第11回の `TextII.modSetoid` を使います。その証明まで Lean でたどると `Classical.choice` への依存があります。これは、今回の写像を作るために代表元の選択が必要だという意味ではありません。
+
+次に学べるのは第17回「有限集合と無限集合」です。
+
+</details>
+
+### 紙で考える課題
+
+
+整数の平方写像 `f : ℤ → ℤ`、`f n = n ^ 2` を考えます。`TextII.fiberSetoid f` による 0, 1, 2, 3 の同値類と、その行き先を表にしましょう。一般の類の形と、像の各元にちょうど一つの類が対応する理由も説明してください。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+整数 a の同値類を [a] と書きます。`b ∈ [a]` の条件は `b² = a²` です。
+
+| 代表元 a | 同値類 [a] | 対応する像の元 |
+| --- | --- | --- |
+| 0 | {0} | 0 |
+| 1 | {−1, 1} | 1 |
+| 2 | {−2, 2} | 4 |
+| 3 | {−3, 3} | 9 |
+
+`b² = a²` は `(b − a)(b + a) = 0` と同値です。整数の積が 0 になるのはどちらかの因数が 0 のときなので、`[a] = {a, −a}` です。a = 0 のときだけ二つの候補が重なります。
+
+像は平方数全体 {0, 1, 4, 9, …} です。例えば 2 には届きません。像にある値はどれもある整数 a の平方なので、[a] から届きます。同じ平方を与える二つの代表元は初めから同じ類に入ります。したがって、各平方数に対応する類はちょうど一つです。
 
 </details>

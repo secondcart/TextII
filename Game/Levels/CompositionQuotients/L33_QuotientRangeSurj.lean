@@ -5,9 +5,7 @@ Level 33
 Title "商型から像への写像は全射"
 
 Introduction "
-同じ値をとる入力を一つにまとめ、出力を実際の像に制限します。この二つの操作がそれぞれ単射性と全射性にどう働くかを考えます。
-
-像の任意の元には、その値を与える入力が存在します。
+第32問で異なる類は区別できました。今度は像のどの元にも届くかを確かめます。`y : Set.range f` のもつ `y.property` から、どんな入力を取り出せますか。
 "
 
 /-- 商型から像への写像は全射。 -/
@@ -18,7 +16,7 @@ Statement {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotient
   Hint (strict := true) "像への所属証明から元の入力を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {y}.property with ⟨a, ha⟩`"
   rcases y.property with ⟨a, ha⟩
-  Hint "商型の証人として {a} の同値類を選びます。"
+  Hint "得られた入力から、商型の元をどのように作れますか。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.projection (TextII.fiberSetoid {f}) {a}, ?_⟩`"
   refine ⟨TextII.projection (TextII.fiberSetoid f) a, ?_⟩
   Hint "部分型の等号を値の等号に帰着します。"

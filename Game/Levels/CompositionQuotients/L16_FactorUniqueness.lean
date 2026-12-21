@@ -5,9 +5,7 @@ Level 16
 Title "商集合を通る写像の一意性"
 
 Introduction "
-商型への射影は元を同値類に送ります。商型から写像を作るには、同じ類のどの代表元で計算しても値が等しい必要があります。
-
-別の候補 H が同じ合成を満たすと仮定します。商写像の全射性がすべての値を決めます。
+別の写像 H も `f = H ∘ TextII.projection s` を満たすとします。二つの写像を任意の類 q で比べるには、第12問をどう使えますか。写像の等号を入力 a で読むときは第13回の `congrFun` が使えます。
 "
 
 /-- 商集合を通る写像の一意性。 -/
@@ -21,9 +19,9 @@ Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r
   Hint "{q} を射影された {a} に置き換えます。"
   Hint (hidden := true) "入力例　`rw [← {ha}]`"
   rw [← ha]
-  Hint (strict := true) "写像の等号に入力 {a} を適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`have hv : {f} {a} = {H} (TextII.projection {s} {a}) := congrArg (fun k : {α} → {β} => k {a}) {hH}`"
-  have hv : f a = H (TextII.projection s a) := congrArg (fun k : α → β => k a) hH
+  Hint (strict := true) "合成の等号 {hH} を、今選んだ代表元 {a} で評価しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hv : {f} {a} = {H} (TextII.projection {s} {a}) := congrFun {hH} {a}`"
+  have hv : f a = H (TextII.projection s a) := congrFun hH a
   Hint "等号の向きを逆にします。"
   Hint (hidden := true) "入力例　`exact {hv}.symm`"
   exact hv.symm
@@ -32,5 +30,5 @@ NewTheorem TextII.factorExist
 
 Conclusion "
 ### 紙の証明
-任意の商型の元はある a の同値類です。条件を満たす写像は、この元で必ず f(a) という値を取ります。したがって二つの候補はどの元でも同じ値を取り、一致します。
+任意の商型の元はある a の同値類です。条件を満たす写像は、この元で必ず f(a) という値を取ります。`congrFun hH a` は写像の等号を a での等号に変えます。したがって二つの候補はどの元でも同じ値を取り、一致します。
 "

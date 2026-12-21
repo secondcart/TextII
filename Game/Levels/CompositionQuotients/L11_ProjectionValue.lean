@@ -5,12 +5,12 @@ Level 11
 Title "自然な射影"
 
 Introduction "
-第11回の `Setoid` と `Quotient` を復習します。商写像は各元をその同値類へ送ります。
+第11回の商型に戻ります。`s : Setoid α` による同値関係を `s.r a b` と書きます。元 a をその類に送る射影 `TextII.projection s` を、商型の構成子でどう書けますか。画面の `⟦a⟧` は `Quotient.mk s a` を表します。
 "
 
 /-- 自然な射影。 -/
 Statement {α : Type*} (s : Setoid α) (a : α) : TextII.projection s a = Quotient.mk s a := by
-  Hint "`projection` は `Quotient.mk {s}` そのものです。"
+  Hint "射影に代表元を渡したときに使う商型の構成子は何ですか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 

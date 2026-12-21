@@ -5,9 +5,7 @@ Level 6
 Title "合成が全射なら最後が全射"
 
 Introduction "
-合成 g ∘ f の単射性から読み取れるのは入力側の情報、全射性から読み取れるのは出力側の情報です。
-
-合成が到達する値は最後の写像も到達する値です。
+第5問の単射性を全射性に替えます。合成が c に届くとき、どの中間の値を g に渡せば c に届くでしょうか。
 "
 
 /-- 合成が全射なら最後が全射。 -/
@@ -18,7 +16,7 @@ Statement {α β γ : Type*} (f : α → β) (g : β → γ) (h : Function.Surje
   Hint (strict := true) "合成の全射性から入力 a を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {h} {c} with ⟨a, ha⟩`"
   rcases h c with ⟨a, ha⟩
-  Hint "{g} の定義域に属する {f} {a} を証人にします。"
+  Hint "合成が {a} から {c} まで進む途中で、{g} が受け取るのは何ですか。"
   Hint (hidden := true) "入力例　`refine ⟨{f} {a}, ?_⟩`"
   refine ⟨f a, ?_⟩
   Hint "合成の値の等号 {ha} を利用します。"

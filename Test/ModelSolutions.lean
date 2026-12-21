@@ -3505,9 +3505,10 @@ example {α : Type*} (s : Setoid α) : Function.Surjective (TextII.projection s)
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : Quotient.lift (s := s) f h (Quotient.mk s a) = f a := by
   rfl
 
--- 16.14 商型からの写像：代表元での値
-example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a : α) : TextII.descend s f h (TextII.projection s a) = f a := by
-  rfl
+-- 16.14 代表元を替えて値を計算する
+example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (a b : α) (hab : s.r a b) : TextII.descend s f h (TextII.projection s a) = f b := by
+  rw [TextII.descendOnRep]
+  exact h a b hab
 
 -- 16.15 商集合を通る写像の存在
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : f = TextII.descend s f h ∘ TextII.projection s := by
@@ -3519,7 +3520,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
   funext q
   rcases TextII.projectionSurjective s q with ⟨a, ha⟩
   rw [← ha]
-  have hv : f a = H (TextII.projection s a) := congrArg (fun k : α → β => k a) hH
+  have hv : f a = H (TextII.projection s a) := congrFun hH a
   exact hv.symm
 
 -- 16.17 写像の一意存在
@@ -3616,7 +3617,7 @@ example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToR
   rcases TextII.projectionSurjective (TextII.fiberSetoid f) r with ⟨b, hb⟩
   rw [← ha, ← hb] at hqr
   rw [← ha, ← hb]
-  have heq : f a = f b := congrArg (fun y : Set.range f => y.val) hqr
+  have heq : f a = f b := congrArg Subtype.val hqr
   exact Quotient.sound heq
 
 -- 16.33 商型から像への写像は全射

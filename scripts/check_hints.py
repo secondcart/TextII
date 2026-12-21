@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -238,6 +238,15 @@ def main():
         ('ImagesPreimages', 15, 'theorems', 'TextII.oneLeSq', True),
         ('ImagesPreimages', 16, 'theorems', 'TextII.sqLeTwo', False),
         ('ImagesPreimages', 16, 'theorems', 'TextII.oneLeSq', False),
+        ('CompositionQuotients', 7, 'theorems', 'TextII.compBijectiveParts', True),
+        ('CompositionQuotients', 8, 'theorems', 'TextII.compBijectiveParts', False),
+        ('CompositionQuotients', 13, 'definitions', 'Quotient.lift', False),
+        ('CompositionQuotients', 13, 'theorems', 'TextII.descendOnRep', True),
+        ('CompositionQuotients', 14, 'theorems', 'TextII.descendOnRep', False),
+        ('CompositionQuotients', 16, 'theorems', 'congrFun', False),
+        ('CompositionQuotients', 27, 'theorems', 'TextII.projectionInjectiveIff', True),
+        ('CompositionQuotients', 28, 'theorems', 'TextII.projectionInjectiveIff', False),
+        ('CompositionQuotients', 32, 'definitions', 'Subtype.val', False),
         ('OrderRelations', 3, 'theorems', 'Subtype.ext', False),
         ('Maps', 15, 'theorems', 'Eq.symm', False),
         ('Maps', 15, 'theorems', 'symm', False),
@@ -349,6 +358,13 @@ def main():
                 assert first[0] == 'ext', file
                 alt = [re.sub(r'\b' + first[1] + r'\b', 'point', t) for t in proof]
                 replay(alt, check_from=1)
+            if world == 'CompositionQuotients' and index in (9, 16, 20, 25, 32, 33):
+                names = {9: {'h': 'onto'}, 16: {'a': 'rep', 'ha': 'proj'},
+                         20: {'k': 'multiple', 'hk': 'diff'}, 25: {'heq': 'same'},
+                         32: {'q': 'u', 'r': 'v', 'hqr': 'eqValues'}, 33: {'y': 'output'}}[index]
+                alt = [re.sub(r'\b(?:'+'|'.join(names)+r')\b', lambda m: names[m[0]], t)
+                       for t in proof]
+                replay(alt, check_from=2 if index == 16 else 1)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -378,6 +394,7 @@ def main():
     print('PASS: 34 world 13 inventory descriptions, funext, symmetry display and 2 renamed proofs.')
     print('PASS: 43 world 14 inventory descriptions, 6 unlocks and 4 renamed proofs.')
     print('PASS: 35 world 15 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
+    print('PASS: 36 world 16 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
 
 
 if __name__ == '__main__':

@@ -344,28 +344,28 @@ TheoremDoc TextII.preimageEqInverseImage as "TextII.preimageEqInverseImage"
 TheoremDoc TextII.imageSubsetIff as "TextII.imageSubsetIff"
 
 /--
-`TextII.sqLeLower x r hr h : -r ≤ x`
+`TextII.sqLeLower x r : 0 ≤ r → x ^ 2 ≤ r ^ 2 → -r ≤ x`
 
 `hr : 0 ≤ r` と `h : x ^ 2 ≤ r ^ 2` があるとき、`TextII.sqLeLower x r hr h` は区間の左端の条件を与えます。背理法で左端より外の点を除きます。
 -/
 TheoremDoc TextII.sqLeLower as "TextII.sqLeLower"
 
 /--
-`TextII.sqLeUpper x r hr h : x ≤ r`
+`TextII.sqLeUpper x r : 0 ≤ r → x ^ 2 ≤ r ^ 2 → x ≤ r`
 
 `hr : 0 ≤ r` と `h : x ^ 2 ≤ r ^ 2` から、`TextII.sqLeUpper x r hr h` で右端の条件を得ます。符号を反転しても平方は変わらないことを使います。
 -/
 TheoremDoc TextII.sqLeUpper as "TextII.sqLeUpper"
 
 /--
-`TextII.sqLeBound x r hr : x ^ 2 ≤ r ^ 2 ↔ -r ≤ x ∧ x ≤ r`
+`TextII.sqLeBound x r : 0 ≤ r → (x ^ 2 ≤ r ^ 2 ↔ -r ≤ x ∧ x ≤ r)`
 
 `hr : 0 ≤ r` のとき、`(TextII.sqLeBound x r hr).mp h` は平方の上界 h から両端の条件を取り出します。`.mpr` は区間に入ることから平方の上界を示します。
 -/
 TheoremDoc TextII.sqLeBound as "TextII.sqLeBound"
 
 /--
-`TextII.boundLeSq x r hr : r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x`
+`TextII.boundLeSq x r : 0 ≤ r → (r ^ 2 ≤ x ^ 2 ↔ x ≤ -r ∨ r ≤ x)`
 
 `hr : 0 ≤ r` とします。`(TextII.boundLeSq x r hr).mp h` は平方の下界 h を二つの範囲の選言に変えます。`.mpr` にはどちらか一方の証明を渡します。
 -/

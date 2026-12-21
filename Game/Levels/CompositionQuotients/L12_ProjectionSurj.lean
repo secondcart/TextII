@@ -5,7 +5,7 @@ Level 12
 Title "商写像は常に全射"
 
 Introduction "
-`Quotient.inductionOn` は商型の元についての命題を、すべての代表元についての命題に帰着します。自然数の帰納法ではありません。
+第11問の射影で届かない類はあるでしょうか。`Quotient.inductionOn` を使うと、任意の類 q についての命題を、任意の a から作った類 `⟦a⟧` についての命題に帰着できます。
 "
 
 /-- 商写像は常に全射。 -/
@@ -19,7 +19,7 @@ Statement {α : Type*} (s : Setoid α) : Function.Surjective (TextII.projection 
   Hint "任意の代表元 a を取ります。"
   Hint (hidden := true) "入力例　`intro a`"
   intro a
-  Hint "目標は `∃ a_1, TextII.projection {s} a_1 = ⟦{a}⟧` です。{a} 自身を証人とします。"
+  Hint "いま考えている類は、どの元を射影すれば得られますか。"
   Hint (hidden := true) "入力例　`exact ⟨{a}, rfl⟩`"
   exact ⟨a, rfl⟩
 

@@ -5,17 +5,17 @@ Level 28
 Title "同じ値を取る入力の同値関係"
 
 Introduction "
-写像 f に対して同じ値を取ることを同値関係にします。`fiberSetoid` の `iseqv` は等号の三つの性質で証明されています。
+今度は写像 f から同値関係を作ります。`TextII.fiberSetoid f` では、入力 a と b が同じ類に入るかどうかを、どの二つの値で判定しますか。
 "
 
 /-- 同じ値を取る入力の同値関係。 -/
 Statement {α β : Type*} (f : α → β) (a b : α) : (TextII.fiberSetoid f).r a b ↔ f a = f b := by
-  Hint "同値関係の定義を確認します。"
+  Hint "{f} で作った同値関係では、何を比べるのでしたか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 
 NewDefinition TextII.fiberSetoid
-NewTheorem TextII.exercise16_6
+NewTheorem TextII.projectionInjectiveIff
 
 Conclusion "
 ### 証明を振り返る

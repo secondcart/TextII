@@ -5,9 +5,7 @@ Level 25
 Title "法3で0と4は異なる"
 
 Introduction "
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-法3では 0 - 4 が3の倍数ではありません。
+第24問で比べた二つの整数を法 3 で見ます。類が等しいと仮定すると、どんな整数の等式を満たす必要があるでしょうか。
 "
 
 /-- 法3で0と4は異なる。 -/
@@ -15,10 +13,10 @@ Statement : TextII.qmod 3 0 ≠ TextII.qmod 3 4 := by
   Hint "商型の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro heq`"
   intro heq
-  Hint (strict := true) "`Quotient.exact` で合同関係を取り出します。"
+  Hint (strict := true) "二つの類が一致するという仮定 {heq} から、代表元のどんな関係が得られますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : TextII.modRel 3 0 4 := Quotient.exact {heq}`"
   have hr : TextII.modRel 3 0 4 := Quotient.exact heq
-  Hint "整数の証人を取り出します。"
+  Hint "差を表す整数が存在するはずです。整数と満たすべき等式を取り出しましょう。"
   Hint (hidden := true) "入力例　`rcases {hr} with ⟨k, hk⟩`"
   rcases hr with ⟨k, hk⟩
   Hint "整数の一次等式が不可能であることを `omega` で示します。"

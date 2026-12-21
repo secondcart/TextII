@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="264" viewBox="0 0 720 264" role="img" aria-labelledby="title desc">
+  <title id="title">合成が全単射でも、中間の集合をすべて通るとは限りません</title>
+  <desc id="desc">f は 1 を a に送ります。g は a と b をともに 1 に送ります。b に到達する入力はありません。下の矢印は合成を表します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#00695f"/>
+    </marker>
+    <marker id="other" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a34916"/>
+    </marker>
+  </defs>
+  <rect width="720" height="264" rx="14" fill="#f5f8fc"/>
+  <g fill="#fff" stroke="#8da4bb" stroke-width="1.6">
+    <ellipse cx="88" cy="123" rx="54" ry="53"/>
+    <rect x="301" y="38" width="118" height="170" rx="59"/>
+    <ellipse cx="632" cy="123" rx="54" ry="53"/>
+  </g>
+  <g fill="none" stroke="#00695f" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M115 119L330 86"/>
+    <path d="M387 86L602 118"/>
+    <path d="M88 182C148 269 571 269 632 182"/>
+  </g>
+  <path d="M387 160L602 128" stroke="#a34916" stroke-width="3" fill="none" marker-end="url(#other)"/>
+  <g fill="#d8f1ea" stroke="#00695f" stroke-width="2">
+    <circle cx="88" cy="123" r="22"/><circle cx="360" cy="82" r="22"/><circle cx="632" cy="123" r="22"/>
+    <circle cx="360" cy="164" r="22" fill="#ffefd9" stroke="#a34916"/>
+  </g>
+  <g text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#16334d">
+    <text x="88" y="130">1</text><text x="360" y="89">a</text><text x="360" y="171">b</text><text x="632" y="130">1</text>
+    <g font-size="18"><text x="88" y="51">{1}</text><text x="360" y="25">{a, b}</text><text x="632" y="51">{1}</text></g>
+    <g font-style="italic" fill="#00695f"><text x="221" y="78">f</text><text x="499" y="78">g</text><text x="360" y="236">g ∘ f</text></g>
+  </g>
+</svg>

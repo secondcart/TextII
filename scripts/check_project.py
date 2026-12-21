@@ -119,13 +119,13 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
         assert summary.replace('### ', '#### ') in final_solution, (world, 'summary')
-    if name == 'ImagesPreimages':
+    if name in ('ImagesPreimages', 'CompositionQuotients'):
         starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
-        assert len(set(starts)) == len(starts), 'Repeated opening in ImagesPreimages'
+        assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
     counts[name] = len(files)
     active = {kind: set().union(*(unlocked[parent][kind] for parent in parents[name]))
               for kind in registered}
@@ -191,7 +191,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'OrderRelations' and i in (16, 28, 32, 41))
                 or (name == 'Maps' and i in (7, 13, 24, 31))
                 or (name == 'Bijections' and i in (10, 15, 25, 31))
-                or (name == 'ImagesPreimages' and i in (17, 24, 31, 37))):
+                or (name == 'ImagesPreimages' and i in (17, 24, 31, 37))
+                or (name == 'CompositionQuotients' and i in (10, 26, 34))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -224,6 +225,17 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'CompositionQuotients':
+                if i == 10:
+                    fig = 'world16-composition.svg'
+                    assert f']({fig})' in answer and (root / 'docs' / fig).is_file(), file
+                if i == 26:
+                    assert '`n ∣ m`' in answer and '`m ∣ n`' not in answer, (file, 'divisibility direction')
+                if i == 34:
+                    rows = [[cell.strip() for cell in line.strip('|').split('|')]
+                            for line in answer.splitlines() if line.startswith('|')][2:]
+                    assert rows == [[str(a), f'{{−{a}, {a}}}' if a else '{0}', str(a*a)]
+                                    for a in range(4)], (file, 'square classes')
             if name == 'ImagesPreimages' and i == 17:
                 figure = 'world15-preimages.svg'
                 assert f']({figure})' in answer and (root / 'docs' / figure).is_file(), file
@@ -425,6 +437,24 @@ for number, name in enumerate(worlds, 1):
         for kind, names in new_names.items():
             for n in names.intersection(occurrences(goal)):
                 assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
+        if name == 'CompositionQuotients':
+            tactics = [t.strip() for _, _, t in groups]
+            # Check through the prompt that asks for a choice, before revealing the example.
+            choices = {9: ('rcases h ', r'\btrue\b|\bfalse\b'),
+                       10: ('have heq', r'\btrue\b|\bfalse\b'),
+                       20: ('refine ⟨', r'2\s*(?:[*×]\s*)?[{]?k|[k}]\s*[*×]\s*2'),
+                       24: ('refine ⟨', r'[-−]\s*1'),
+                       25: ('rcases hr', r'3\s*の倍数では|3\s*で割り切れ')}
+            if i in choices:
+                step, clue = choices[i]
+                j = next(j for j, t in enumerate(tactics) if t.startswith(step))
+                assert not re.search(clue, '\n'.join([title, intro, *prompts[:j+1]])), (file, 'witness revealed')
+            if i == 14:
+                assert '(hab : s.r a b)' in goal and goal.endswith('= f b := by'), file
+                assert tactics == ['rw [TextII.descendOnRep]', 'exact h a b hab'], file
+            if i in (16, 32):
+                use = 'congrFun hH a' if i == 16 else 'congrArg Subtype.val hqr'
+                assert use in tactics[-2] and 'fun ' not in tactics[-2], file
         if name == 'ImagesPreimages':
             tactics = [t.strip() for _, _, t in groups]
             if i in (5, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 33, 37):
@@ -497,11 +527,23 @@ for passage in introductions:
         openings.setdefault(passage[:12], []).append(passage)
 copies = set()
 same_statement = {}
+# A name or a prose sentence in backticks is not a signature. Audit every world,
+# including the legacy entries that do not yet follow the formula-first format.
+signature = re.compile(r'^`[^`\n]*[:=][^`\n]+`')
+missing_formulas = {}
+doc_count = 0
 for folder in ('Topics', 'Doc'):
     for topic in sorted((root / 'Game' / folder).rglob('*.lean')):
         source = topic.read_text(encoding='utf-8')
-        docs = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\s*(?:Definition|Theorem|Tactic)Doc\s+(\S+)', source)
-        for description, key in docs:
+        docs = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\s*(Definition|Theorem|Tactic)Doc\s+(\S+)', source)
+        documented = [(kind, key) for _, kind, key in docs if kind != 'Tactic']
+        declared = re.findall(r'^(Definition|Theorem)Doc\s+(\S+)', source, re.M)
+        assert documented == declared, (topic, 'missing inventory description')
+        for description, kind, key in docs:
+            if kind != 'Tactic':
+                doc_count += 1
+                if not signature.match(description.strip()):
+                    missing_formulas.setdefault(str(topic.relative_to(root / 'Game')), []).append(key)
             prose = re.sub(r'^`[^`\n]+`[ \t]*\n', '', description.strip())
             body = re.sub('^' + re.escape(key) + '[:：]', '', normalize_prose(prose))
             body = re.sub(r'^[^。]*で用いる(?:定理|定義)。', '', body)
@@ -515,7 +557,7 @@ for folder in ('Topics', 'Doc'):
                     own_note = key in passage and any(
                         key in line.split()[1:] for line in level.read_text(encoding='utf-8').splitlines()
                         if line.startswith('NewDefinition '))
-                    if (topic.stem != level.parent.name or topic.stem == 'ImagesPreimages'
+                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients')
                             or (declaration not in source and not own_note)):
                         copies.add((topic.name, key, level.name))
                     else:
@@ -526,6 +568,52 @@ for topic, keys in sorted(same_statement.items()):
     if '--list-reuse' in sys.argv[1:]:
         print('  ' + ', '.join(sorted(keys)))
 print('PASS: no inventory descriptions copied from unrelated level introductions.')
+# Track the remaining older documents per file. New modules have no allowance.
+legacy_limits = {
+    'Doc/Connectives.lean': 4,
+    'Doc/CoreObjects.lean': 22,
+    'Doc/FinsetInsert.lean': 1,
+    'Doc/Implications.lean': 5,
+    'Doc/Inference.lean': 1,
+    'Doc/Propositions.lean': 9,
+    'Doc/Quantifiers.lean': 6,
+    'Topics/AdvancedExercises.lean': 52,
+    'Topics/BasicExercises.lean': 46,
+    'Topics/CantorTheorem.lean': 32,
+    'Topics/CardinalityBijections.lean': 69,
+    'Topics/ChoiceAxiom.lean': 59,
+    'Topics/Connectives.lean': 3,
+    'Topics/CountableSets.lean': 78,
+    'Topics/EquivalenceRelations.lean': 4,
+    'Topics/FiniteInfinite.lean': 50,
+    'Topics/Inference.lean': 2,
+    'Topics/NaiveSetTheory.lean': 27,
+    'Topics/NaturalConstruction.lean': 55,
+    'Topics/NumberConstruction.lean': 115,
+    'Topics/PowersetsProducts.lean': 3,
+    'Topics/Propositions.lean': 3,
+    'Topics/Quantifiers.lean': 1,
+    'Topics/Relations.lean': 10,
+    'Topics/Sets.lean': 1,
+    'Topics/StructureIsomorphisms.lean': 53,
+    'Topics/UncountableSets.lean': 80,
+    'Topics/ZFCAxioms.lean': 43,
+}
+if '--strict-formulas' in sys.argv[1:]:
+    legacy_limits = {}
+over_limit = {}
+for path, keys in sorted(missing_formulas.items()):
+    if '--list-missing-formulas' in sys.argv[1:]:
+        print(f'REVIEW: {path} ({len(keys)}): ' + ', '.join(keys))
+    if len(keys) > legacy_limits.get(path, 0):
+        over_limit[path] = len(keys)
+assert not over_limit, ('missing first-line inventory formula (use --list-missing-formulas)', over_limit)
+if missing_formulas:
+    missing = sum(map(len, missing_formulas.values()))
+    print(f'REVIEW: {missing}/{doc_count} older definition/theorem docs lack a first-line formula. '
+          'Use --list-missing-formulas for names.')
+else:
+    print(f'PASS: all {doc_count} definition/theorem docs start with a formula.')
 assert {(20, 7), (20, 8), (21, 8), (29, 37)} <= detours
 assert flexible_pairs, 'All hints are strict'
 print(f'PASS: {flexible_pairs} flexible hint pairs and {len(detours)} levels with have/rcases detours.')
@@ -718,7 +806,8 @@ assert not re.search(r'(?<![\w.])(?:Reflexive|Symmetric|Transitive)\s+\(', topic
 topics13 = (root/'Game/Topics/Maps.lean').read_text(encoding='utf-8')
 topics14 = (root/'Game/Topics/Bijections.lean').read_text(encoding='utf-8')
 topics15 = (root/'Game/Topics/ImagesPreimages.lean').read_text(encoding='utf-8')
-for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35)]:
+topics16 = (root/'Game/Topics/CompositionQuotients.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36)]:
     entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
     assert len(entries) == len({key for _, key in entries}) == count
     for description, key in entries:
@@ -736,6 +825,9 @@ for i, lemma in [(2, 'affineInjective'), (4, 'affineSurjective'), (5, 'surjIffRa
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics14, lemma
 assert len(list((root/'Game/Levels/Bijections').glob('L*.lean'))) == 32
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/Bijections').glob('L*.lean'))
+for lemma in ('sqLeLower', 'sqLeUpper', 'sqLeBound', 'boundLeSq'):
+    prefix = '0 ≤ r → ' + ('x ^ 2 ≤ r ^ 2 → ' if lemma in ('sqLeLower', 'sqLeUpper') else '(')
+    assert f'`TextII.{lemma} x r : {prefix}' in topics15, (lemma, 'missing hypotheses')
 for i, lemma in [(2, 'imageIntro'), (5, 'preimageEqInverseImage'), (6, 'imageSubsetIff'), (7, 'sqLeLower'), (8, 'sqLeUpper'), (9, 'sqLeBound'), (10, 'boundLeSq'), (11, 'squareImageSubset'), (12, 'squarePreimageRay'), (13, 'squareImageInterval'), (14, 'squareImageExample'), (15, 'squarePreimageExample'), (18, 'preimageUnion'), (19, 'preimageInter'), (20, 'preimageCompl'), (21, 'preimageDiff'), (22, 'imageUnion'), (23, 'imageInterSubset'), (24, 'imageInterOfInjective'), (25, 'squareImageMinusOne'), (26, 'squareImageOne'), (27, 'imageInterCounterexample'), (28, 'subsetPreimageImage'), (29, 'preimageImageCounterexample'), (30, 'preimageImageOfInjective'), (31, 'injectiveOfPreimageImage'), (32, 'imagePreimageSubset'), (33, 'squarePreimageUnit'), (34, 'squareImageUnit'), (35, 'imagePreimageCounterexample'), (36, 'imagePreimageOfSurjective'), (37, 'imagePreimageEqInterRange')]:
     example = expected[364+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics15, lemma
@@ -748,13 +840,16 @@ for level_file, var, lemma in [('L15_SquarePreimageExample.lean', 'lower', 'boun
     assert f'have {var} := TextII.{lemma} x 1 ' in code, (level_file, lemma)
     assert f'rw [hone] at {var}' in code, (level_file, 'keep x squared')
     assert f'  norm_num at {var}\n' not in code, (level_file, 'avoid broad norm_num on symbolic square equivalence')
-topics16 = (root/'Game/Topics/CompositionQuotients.lean').read_text(encoding='utf-8')
-for i, lemma in [(2, 'compInjective'), (3, 'compSurjective'), (4, 'compBijective'), (5, 'injectiveOfComp'), (6, 'surjectiveOfComp'), (7, 'exercise16_2'), (8, 'middleCompBijective'), (9, 'oneToTwoNotSurjective'), (10, 'twoToOneNotInjective'), (12, 'projectionSurjective'), (14, 'descendOnRep'), (15, 'factorExist'), (16, 'factorUniqueness'), (17, 'factorUnique'), (18, 'descendSurjective'), (20, 'mod4To2Rel'), (21, 'mod4To2Respect'), (23, 'mod4To2Surjective'), (24, 'q4ZeroEqFour'), (25, 'q3ZeroNeFour'), (26, 'noMod4To3'), (27, 'exercise16_6'), (30, 'toRangeRespect'), (32, 'quotientToRangeInjective'), (33, 'quotientToRangeSurjective'), (34, 'quotientToRangeBijective')]:
+for i, lemma in [(2, 'compInjective'), (3, 'compSurjective'), (4, 'compBijective'), (5, 'injectiveOfComp'), (6, 'surjectiveOfComp'), (7, 'compBijectiveParts'), (8, 'middleCompBijective'), (9, 'oneToTwoNotSurjective'), (10, 'twoToOneNotInjective'), (12, 'projectionSurjective'), (15, 'factorExist'), (16, 'factorUniqueness'), (17, 'factorUnique'), (18, 'descendSurjective'), (20, 'mod4To2Rel'), (21, 'mod4To2Respect'), (23, 'mod4To2Surjective'), (24, 'q4ZeroEqFour'), (25, 'q3ZeroNeFour'), (26, 'noMod4To3'), (27, 'projectionInjectiveIff'), (30, 'toRangeRespect'), (32, 'quotientToRangeInjective'), (33, 'quotientToRangeSurjective'), (34, 'quotientToRangeBijective')]:
     example = expected[402+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics16, lemma
 assert len(list((root/'Game/Levels/CompositionQuotients').glob('L*.lean'))) == 34
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/CompositionQuotients').glob('L*.lean'))
 assert 'import Mathlib' not in topics16
+assert 'TextII.descend s f h (TextII.projection s a) = f a := by\n  rfl' in topics16
+assert 'TextII.compInjective f g : Function.Injective f → Function.Injective g →' in topics16
+assert 'TextII.mod4To2Rel a b : TextII.modRel 4 a b → TextII.modRel 2 a b' in topics16
+assert not re.search(r'\bexercise16_\d+', topics16)
 topics17 = (root/'Game/Topics/FiniteInfinite.lean').read_text(encoding='utf-8')
 for i, lemma in [(6, 'removeForward'), (7, 'removeBackward'), (13, 'finSizeZero'), (14, 'finSizeSuccSucc'), (15, 'finSizeStep'), (16, 'finEquivSize'), (17, 'numberingUnique'), (19, 'inclusionInjective'), (20, 'subsetFinite'), (21, 'subsetCardLe'), (22, 'inclusionNotSurj'), (23, 'subsetCardLt'), (24, 'finSubsetNumbering'), (25, 'toRangeSurjective'), (26, 'rangeFinite'), (27, 'noEquivProper'), (30, 'doubleEvensInjective'), (31, 'doubleEvensSurjective'), (32, 'doubleToEvensBijective'), (33, 'oneNotPositiveEven'), (34, 'evensProper'), (35, 'dedekindInfinite'), (36, 'posNatInfinite'), (38, 'triplePairCards'), (39, 'triplePairNoEquiv'), (40, 'toRangeInjective'), (41, 'toRangeEquiv'), (42, 'finiteSelfSurjective'), (44, 'succInjective'), (45, 'succNotSurjective')]:
     example = expected[436+i-1]

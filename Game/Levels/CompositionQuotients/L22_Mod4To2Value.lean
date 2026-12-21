@@ -5,14 +5,12 @@ Level 22
 Title "法4から法2への写像"
 
 Introduction "
-法 4 で合同な整数の差は 4 の倍数です。その差が別の法でも必ず倍数になるかを考えると、商型上に写像が作れるかが分かります。
-
-代表元によらない証明を使って定義した `mod4To2` の値を確認します。
+第21問の証明で `TextII.qmod 2` を法 4 の商の上に降ろした写像が `TextII.mod4To2` です。n の類を渡すと、どの類が返りますか。
 "
 
 /-- 法4から法2への写像。 -/
 Statement (n : ℤ) : TextII.mod4To2 (TextII.qmod 4 n) = TextII.qmod 2 n := by
-  Hint "`descend` の計算規則から等号が成立します。"
+  Hint "商型の上の写像を、代表元 {n} で計算するとどうなりますか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 
