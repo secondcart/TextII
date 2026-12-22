@@ -25,6 +25,52 @@ theorem mapWithId {α : Type*} (f : α → α) (a : α) : sbMap f id a = a := by
 example (a : Fin 3) : sbMap id id a = a := mapWithId id a
 example (n : ℕ) : sbMap (fun k => k + 2) id n = n := mapWithId _ n
 
+-- 第26問の三つ目の例。二つの写像の合成で各段階の数は 3 ずつ増えます。
+def step1 (n : ℕ) := n + 1
+def step2 (n : ℕ) := n + 2
+
+theorem cycleStage (n a : ℕ) :
+    a ∈ sbStage step1 step2 n ↔ a = 3 * n ∨ a = 3 * n + 1 := by
+  induction n generalizing a with
+  | zero =>
+    change (¬ ∃ b : ℕ, b + 2 = a) ↔ _
+    constructor
+    · intro ha
+      by_cases h : a < 2
+      · omega
+      · exfalso
+        apply ha
+        exact ⟨a - 2, by omega⟩
+    · rintro ha ⟨b, hb⟩
+      omega
+  | succ n ih =>
+    constructor
+    · rintro ⟨x, hx, he⟩
+      have h := (ih x).mp hx
+      change x + 1 + 2 = a at he
+      omega
+    · intro ha
+      refine ⟨a - 3, (ih _).mpr (by omega), ?_⟩
+      change a - 3 + 1 + 2 = a
+      omega
+
+-- 余りが 0, 1 のときは内側、2 のときだけ外側の規則を使います。
+theorem cycleValues (k : ℕ) :
+    sbMap step1 step2 (3*k) = 3*k + 1 ∧
+    sbMap step1 step2 (3*k + 1) = 3*k + 2 ∧
+    sbMap step1 step2 (3*k + 2) = 3*k := by
+  refine ⟨sbInside step1 step2 _ ?_, sbInside step1 step2 _ ?_, ?_⟩
+  · exact (sbStarMem _ _ _).mpr ⟨k, (cycleStage _ _).mpr (Or.inl rfl)⟩
+  · exact (sbStarMem _ _ _).mpr ⟨k, (cycleStage _ _).mpr (Or.inr rfl)⟩
+  · have hout : 3*k + 2 ∉ sbStar step1 step2 := by
+      intro h
+      rcases (sbStarMem _ _ _).mp h with ⟨n, hn⟩
+      have := (cycleStage n _).mp hn
+      omega
+    have he := sbOutside step1 step2 _ hout
+    change sbMap step1 step2 (3*k + 2) + 2 = 3*k + 2 at he
+    omega
+
 -- 第29問。通常の Lean では帰納法を直接書くこともできます。
 example (n : ℕ) : sbStage Nat.succ Nat.succ n = ({2 * n} : Set ℕ) := by
   induction n with

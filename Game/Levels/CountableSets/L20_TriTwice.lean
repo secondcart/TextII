@@ -7,7 +7,7 @@ Level 20
 Title "三角数の公式：帰納法"
 
 Introduction "
-三角数の公式を自然数の割り算を使わずに表すため、両辺を 2 倍した形で証明します。
+第19問の計算だけで、すべての自然数について公式を主張できるでしょうか。`revert n` で n をゴールに戻し、出発点も確かめます。
 "
 
 /-- 三角数の公式：帰納法。 -/
@@ -15,7 +15,7 @@ Statement (n : ℕ) : 2 * TextII.tri n = n * (n + 1) := by
   Hint "帰納する変数 {n} をゴールに戻し、「すべての自然数について」という形にします。"
   Hint (hidden := true) "入力例　`revert {n}`"
   revert n
-  Hint "基底と帰納段階に分けます。帰納する変数以外の量化はそのまま残します。"
+  Hint "和が空の場合と、最後に一項を足す段階に分けます。"
   Hint (hidden := true) "入力例　`apply TextII.natInduction`"
   apply TextII.natInduction
   Hint "最初は添字が 0 の場合です。"
@@ -29,5 +29,5 @@ NewTheorem TextII.triTwiceStep
 
 Conclusion "
 ### 紙の証明
-n = 0 のとき両辺はともに 0 である。2T(n) = n(n+1) と仮定すれば、2T(n+1) = n(n+1)+2(n+1) = (n+1)(n+2) となるので、数学的帰納法で公式が従う。
+n が 0 のとき両辺は 0 です。n で公式が成り立つと仮定すれば、第19問により n + 1 でも成り立ちます。数学的帰納法により、すべての n で `2T(n) = n(n + 1)` が成立します。
 "

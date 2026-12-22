@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -274,6 +274,19 @@ def main():
         ('NaturalConstruction', 41, 'theorems', 'Nat.add_zero', True),
         ('NaturalConstruction', 42, 'theorems', 'Nat.add_zero', False),
         ('CardinalityBijections', 27, 'theorems', 'Nat.add_zero', True),
+        ('CountableSets', 12, 'definitions', 'Nat.cast', True),
+        ('CountableSets', 13, 'definitions', 'Nat.cast', False),
+        ('CountableSets', 51, 'theorems', 'TextII.block3CountablyInfinite', True),
+        ('CountableSets', 52, 'theorems', 'TextII.block3CountablyInfinite', False),
+        ('CountableSets', 54, 'theorems', 'TextII.rationalsByDenominator', True),
+        ('CountableSets', 55, 'theorems', 'TextII.rationalsByDenominator', False),
+        ('CountableSets', 55, 'theorems', 'TextII.commonEnumerationSurj', True),
+        ('CountableSets', 56, 'theorems', 'TextII.commonEnumerationSurj', False),
+        ('CountableSets', 39, 'theorems', 'one_mul', True),
+        ('NumberConstruction', 64, 'theorems', 'one_mul', True),
+        ('NumberConstruction', 65, 'theorems', 'one_mul', False),
+        ('StructureIsomorphisms', 27, 'theorems', 'one_mul', True),
+        ('StructureIsomorphisms', 28, 'theorems', 'one_mul', False),
         ('Maps', 16, 'theorems', 'congrFun', False),
         ('Maps', 24, 'theorems', 'TextII.graphUnique', False),
         ('Maps', 31, 'theorems', 'Subtype.ext', False),
@@ -336,8 +349,8 @@ def main():
             proof = [row[2].strip() for row in groups]
             extras = ['(strict := true)' not in groups[sources.get(i, i)][0] for i in range(len(groups))]
 
-            def replay(tactics, check_from=0, model=False):
-                chunks.append(f'\n-- {world} {index}\nexample {sig} := by')
+            def replay(tactics, check_from=0, model=False, statement=sig):
+                chunks.append(f'\n-- {world} {index}\nexample {statement} := by')
                 if 'open scoped Classical\n' in src:
                     chunks.append('  classical')
                 for i, tactic in enumerate(tactics):
@@ -401,6 +414,15 @@ def main():
                                    33: (2, 'heq', 'values'), 42: (2, 'heq', 'numbers'),
                                    43: (2, 'hab', 'outputs'), 52: (2, 'h', 'codes')}[index]
                 replay([re.sub(r'\b' + old + r'\b', new, t) for t in proof], check_from=start)
+            if world == 'CountableSets' and index in (2, 13, 26, 27, 45, 53):
+                start, old, new = {
+                    2: (3, 'hab', 'same'), 13: (1, 'hab', 'same'), 26: (0, 'h', 'last'),
+                    27: (2, 'hs', 'diagonal'), 45: (2, 'f', 'rank'), 53: (1, 'r', 'value')
+                }[index]
+                # In level 26 the initial equality is already bound in the statement.
+                pattern = re.compile(r'\b' + old + r'\b')
+                statement = pattern.sub(new, sig) if index == 26 else sig
+                replay([pattern.sub(new, t) for t in proof], check_from=start, statement=statement)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -432,6 +454,7 @@ def main():
     print('PASS: 35 world 15 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
     print('PASS: 36 world 16 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
     print('PASS: 50 world 17 inventory descriptions, 10 unlock checks and 7 renamed proofs.')
+    print('PASS: 79 world 19 inventory descriptions, 13 unlock checks and 6 renamed proofs.')
     print('PASS: 70 world 18 inventory descriptions, 13 unlock checks and 6 renamed proofs.')
 
 

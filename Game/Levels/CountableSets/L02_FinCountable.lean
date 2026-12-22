@@ -7,9 +7,7 @@ Level 2
 Title "有限型も可算である"
 
 Introduction "
-「可算」は自然数へ単射があることです。有限の型もここに含みます。自然数と全単射がある場合だけを「可算無限」と呼びます。
-
-自然数への単射を構成する目標に変えます。
+第1問の条件を `Fin 3` で試しましょう。0、1、2 という値をそのまま番号にしたとき、違う元に同じ番号が付くことはありますか。
 "
 
 /-- 有限型も可算である。 -/
@@ -17,9 +15,9 @@ Statement : Countable (Fin 3) := by
   Hint "自然数への単射を構成する目標に変えます。"
   Hint (hidden := true) "入力例　`apply (countable_iff_exists_injective (Fin 3)).mpr`"
   apply (countable_iff_exists_injective (Fin 3)).mpr
-  Hint "番号の値を自然数として取り出す写像を選びます。"
-  Hint (hidden := true) "入力例　`refine ⟨fun i : Fin 3 => i.val, ?_⟩`"
-  refine ⟨fun i : Fin 3 => i.val, ?_⟩
+  Hint "第18回第42問で使った `Fin` の値を取り出す写像を、番号付けに使いましょう。"
+  Hint (hidden := true) "入力例　`refine ⟨Fin.val, ?_⟩`"
+  refine ⟨Fin.val, ?_⟩
   Hint "二つの値が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
@@ -32,5 +30,5 @@ Statement : Countable (Fin 3) := by
 
 Conclusion "
 ### 証明を振り返る
-`Fin 3` の各元に、その値である 0、1、2 を割り当てれば重複しません。有限個しか番号を使わなくても可算性が成り立ちます。
+`Fin.val` は範囲の証明を除き、自然数の値を取り出します。二つの元の値が等しければ `Fin.ext` によって元が等しいので、番号の重複はありません。3 以上の番号は使いません。
 "

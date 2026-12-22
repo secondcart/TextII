@@ -7,20 +7,15 @@ Level 53
 Title "すべての分母の和集合"
 
 Introduction "
-正の分母を一つ固定すると、分子は整数を順に並べれば尽くせます。分母の番号と分子の番号を合わせれば有理数全体を扱えます。
-
-集合の等号を所属条件の同値に帰着します。
+第52問の行を全部合わせます。どの有理数にも少なくとも一つ所属する行があるでしょうか。同じ数が複数の行に載ってもよいことに注意します。
 "
 
 /-- すべての分母の和集合。 -/
 Statement : (⋃ q : TextII.PosNat, TextII.denominatorRow q) = Set.univ := by
-  Hint "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の有理数を取ります。"
-  Hint (hidden := true) "入力例　`intro r`"
-  intro r
-  Hint "同値を二方向に分けます。最初は `{r} ∈ ⋃ q, TextII.denominatorRow q → {r} ∈ univ` です。"
+  Hint "任意の有理数について、ある行に載ることと全体集合に属することを比べます。"
+  Hint (hidden := true) "入力例　`ext r`"
+  ext r
+  Hint "まず、ある行に現れる有理数が `Set.univ` に属する向きから示します。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
   Hint "和集合に属すると仮定します。"
@@ -32,10 +27,10 @@ Statement : (⋃ q : TextII.PosNat, TextII.denominatorRow q) = Set.univ := by
   Hint "全体集合の元を取ります。"
   Hint (hidden := true) "入力例　`intro hr`"
   intro hr
-  Hint "所属する分母を一つ選びます。"
+  Hint "どこかの行に属することを、その行の分母の存在に読み替えます。"
   Hint (hidden := true) "入力例　`apply Set.mem_iUnion.mpr`"
   apply Set.mem_iUnion.mpr
-  Hint "正の分母と分子を証人に選びます。"
+  Hint "有理数 {r} の既約分数から、どの行とどの分子を指定できますか。"
   Hint (hidden := true) "入力例　`exact ⟨⟨{r}.den, {r}.den_pos⟩, ⟨{r}.num, Rat.num_div_den {r}⟩⟩`"
   exact ⟨⟨r.den, r.den_pos⟩, ⟨r.num, Rat.num_div_den r⟩⟩
 
@@ -43,5 +38,5 @@ NewTheorem TextII.denominatorRowCountable
 
 Conclusion "
 ### 紙の証明
-任意の有理数には正の分母と整数の分子がある。したがって自分の分母を添字とする行に属する。逆にどの行の元も有理数なので、すべての行の和集合は有理数全体に一致する。
+どの行の値も有理数です。逆に有理数 r を取ると、その正の分母 `r.den` の行で分子を `r.num` とすれば r が現れます。両方向の所属が成り立つので、和集合は `Set.univ` に等しくなります。
 "

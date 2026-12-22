@@ -7,9 +7,7 @@ Level 40
 Title "正の有理数への分数写像は全射"
 
 Introduction "
-有理数は整数の分子と正の分母の組で表せます。重複を許して並べるために必要なのは全射です。逆向きの単射には自然数をそのまま使えます。
-
-途中で `0 < (↑r).num` が分かると、どの条件に使えるでしょうか。
+第39問の分子を正の自然数に直し、分母と組にします。二つの正の自然数から分数を作る `TextII.posFraction` で、もとの有理数を復元できるでしょうか。
 "
 
 /-- 正の有理数への分数写像は全射。 -/
@@ -23,13 +21,13 @@ Statement : Function.Surjective TextII.posFraction := by
   Hint (strict := true) "分子を自然数に変換しても正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < {r}.val.num.toNat := by omega`"
   have hp : 0 < r.val.num.toNat := by omega
-  Hint "分子と分母の組を証人に選びます。"
+  Hint "正性の証明を添えて、分数を作るための二つの正の自然数を渡します。"
   Hint (hidden := true) "入力例　`refine ⟨(⟨{r}.val.num.toNat, {hp}⟩, ⟨{r}.val.den, {r}.val.den_pos⟩), ?_⟩`"
   refine ⟨(⟨r.val.num.toNat, hp⟩, ⟨r.val.den, r.val.den_pos⟩), ?_⟩
   Hint "正の有理数の等号を値の等号に帰着します。"
   Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint "分数写像の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint "分子と分母の値だけが見える分数の等式に直します。"
   Hint (hidden := true) "入力例　`change ({r}.val.num.toNat : ℚ) / ({r}.val.den : ℚ) = {r}.val`"
   change (r.val.num.toNat : ℚ) / (r.val.den : ℚ) = r.val
   Hint (strict := true) "自然数から整数に戻しても元の分子です。"
@@ -50,5 +48,5 @@ NewTheorem TextII.posRatNumPos
 
 Conclusion "
 ### 証明を振り返る
-正の有理数は正の分子と正の分母を持ちます。これらを組にして分数写像に入れれば、指定された値を復元できます。
+分子が正なので `Int.toNat` による変換で値は変わりません。分母はもとから正です。二つの値を有理数に移して割ると、`Rat.num_div_den` によって元の値が得られます。したがって全射です。
 "

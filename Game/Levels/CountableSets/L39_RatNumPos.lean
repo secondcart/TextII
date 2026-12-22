@@ -8,9 +8,7 @@ Level 39
 Title "正の有理数の分子は正"
 
 Introduction "
-有理数は整数の分子と正の分母の組で表せます。重複を許して並べるために必要なのは全射です。逆向きの単射には自然数をそのまま使えます。
-
-途中で `0 < ↑(↑r).den` が分かると、どの条件に使えるでしょうか。
+正の有理数 r を既約分数で書いたとき、分子の符号を分母からどう判断できますか。`r.val.num` は整数、`r.val.den` は正の自然数です。
 "
 
 /-- 正の有理数の分子は正。 -/
@@ -35,9 +33,9 @@ Statement (r : TextII.PosRat) : 0 < r.val.num := by
   exact (not_le_of_gt r.property) hbad
 
 NewDefinition TextII.PosRat
-NewTheorem Rat.num_div_den TextII.posRatCast div_nonpos_of_nonpos_of_nonneg not_le_of_gt one_mul
+NewTheorem Rat.num_div_den TextII.posRatCast div_nonpos_of_nonpos_of_nonneg not_le_of_gt
 
 Conclusion "
 ### 証明を振り返る
-有理数の標準的な分母は正です。分数全体が正なら、分母を掛けて得られる分子も正になります。
+分子が正でないと仮定すると、正の分母で割った値は 0 以下です。`Rat.num_div_den` によりその値は r 自身なので、r の正性と矛盾します。`by_contra` で背理法を使いました。分子の符号は整数の比較で判定できます。
 "

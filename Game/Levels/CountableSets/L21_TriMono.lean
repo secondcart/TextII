@@ -7,20 +7,18 @@ Level 21
 Title "三角数の単調性"
 
 Introduction "
-三角数 T(n) は 0 から n までの和です。T(n+1) = T(n) + (n+1) という再帰式を使い、次の対角線の開始位置を調べます。
-
-隣り合う自然数の比較に帰着します。
+三角数を対角線の開始番号に使うには、後ろの対角線が前に戻らないことが大切です。隣り合う段階を比較するだけで、任意の二段階を比較できるでしょうか。
 "
 
 /-- 三角数の単調性。 -/
 Statement : Monotone TextII.tri := by
-  Hint "隣り合う自然数の比較に帰着します。"
+  Hint "自然数上の単調性を、隣り合う二つの値の比較に帰着しましょう。"
   Hint (hidden := true) "入力例　`apply monotone_nat_of_le_succ`"
   apply monotone_nat_of_le_succ
   Hint "任意の段階を取ります。"
   Hint (hidden := true) "入力例　`intro n`"
   intro n
-  Hint "再帰定義を一段展開します。目標を定義の中身で読み替えます。"
+  Hint "後の三角数だけを一段展開して、前の値との関係を見ましょう。"
   Hint (hidden := true) "入力例　`change TextII.tri {n} ≤ TextII.tri {n} + ({n} + 1)`"
   change TextII.tri n ≤ TextII.tri n + (n + 1)
   Hint "自然数の加法によって値は減りません。"
@@ -32,5 +30,5 @@ NewTheorem monotone_nat_of_le_succ TextII.triTwice
 
 Conclusion "
 ### 証明を振り返る
-三角数は次の段階で正の数を足して得られます。したがって添字が増えても値が減ることはなく、異なる対角線の開始位置を比較できます。
+隣に進むと n + 1 を加えるので値は減りません。この比較を繰り返せば、`m ≤ n` のとき `T(m) ≤ T(n)` が従います。これが `Monotone` の意味です。
 "

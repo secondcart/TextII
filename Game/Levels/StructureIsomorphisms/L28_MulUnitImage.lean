@@ -1,3 +1,4 @@
+import Game.Doc.Support
 import Game.Topics.StructureIsomorphisms
 
 open Set
@@ -27,7 +28,7 @@ Statement (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m 
   Hint (hidden := true) "入力例　`exact {he}.symm`"
   exact he.symm
 
-NewTheorem TextII.oneNotEven
+NewTheorem TextII.oneNotEven one_mul
 
 Conclusion "
 ### 証明を振り返る

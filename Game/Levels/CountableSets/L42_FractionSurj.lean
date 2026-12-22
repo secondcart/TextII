@@ -7,9 +7,7 @@ Level 42
 Title "符号付き分数写像は全射"
 
 Introduction "
-有理数は整数の分子と正の分母の組で表せます。重複を許して並べるために必要なのは全射です。逆向きの単射には自然数をそのまま使えます。
-
-終域の元を先に固定します。それに写る入力を具体的にどう選ぶかがポイントです。
+0 や負の数にも届くように分数の写像を広げます。第40問で必要だった分子の型変換を、どのように省けますか。
 "
 
 /-- 符号付き分数写像は全射。 -/
@@ -17,7 +15,7 @@ Statement : Function.Surjective TextII.fraction := by
   Hint "任意の有理数を取ります。"
   Hint (hidden := true) "入力例　`intro r`"
   intro r
-  Hint "分子と正の分母を証人として選びます。"
+  Hint "既約分数から、整数と正の自然数の組をどう取り出せますか。"
   Hint (hidden := true) "入力例　`refine ⟨({r}.num, ⟨{r}.den, {r}.den_pos⟩), ?_⟩`"
   refine ⟨(r.num, ⟨r.den, r.den_pos⟩), ?_⟩
   Hint "分数表示を復元します。"
@@ -29,5 +27,5 @@ NewTheorem TextII.positiveRationalsCountable
 
 Conclusion "
 ### 証明を振り返る
-分子に負の整数と 0 も許せば、分母を正に保ったまま任意の有理数を表せます。各有理数の分子と分母が原像です。
+分子を整数にしておけば、任意の有理数 r に対し `r.num` がそのまま使えます。`r.den_pos` で分母に正性を添えると、`Rat.num_div_den r` が原像の条件を示します。
 "

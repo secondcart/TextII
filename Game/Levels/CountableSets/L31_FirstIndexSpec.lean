@@ -8,16 +8,12 @@ Level 31
 Title "最初の番号に対応する値"
 
 Introduction "
-同じ値が何度も現れる列挙から単射を作るには、各値が最初に現れる番号を選びます。値の存在と最小性を区別しましょう。
-
-ここで示すのは `e (TextII.firstIndex e he a) = a` です。
-
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+同じ値が何度も現れる列挙 `e : ℕ → α` から、各値に一つだけ番号を付けたいとします。`TextII.firstIndex e he a` は a が初めて現れる位置です。その位置を e に入れると何が返りますか。
 "
 
 /-- 最初の番号に対応する値。 -/
 Statement {α : Type*} (e : ℕ → α) (he : Function.Surjective e) (a : α) : e (TextII.firstIndex e he a) = a := by
-  Hint "最初の番号を`Nat.find`に展開します。"
+  Hint "最初の位置を決めている `Nat.find` が見えるところまで定義を開きます。"
   Hint (hidden := true) "入力例　`unfold TextII.firstIndex`"
   unfold TextII.firstIndex
   Hint "最小の番号も指定された値を取ります。"
@@ -29,5 +25,5 @@ NewTheorem Nat.find_spec TextII.pairsCountablyInfinite
 
 Conclusion "
 ### 証明を振り返る
-値 y が列挙に登場するなら、その最初の番号も y を与える番号の一つです。番号をもう一度列挙写像に入れれば y が復元されます。
+全射性 `he` から、`e n = a` となる n が存在します。`Nat.find_spec` は最小の番号も条件を満たすことを保証します。任意の型 α では等号の判定法が与えられていないので、ここでは `Nat.find` に必要な判定を古典論理で補っています。
 "

@@ -7,9 +7,7 @@ Level 55
 Title "共通列挙規則の全射性"
 
 Introduction "
-正の分母を一つ固定すると、分子は整数を順に並べれば尽くせます。分母の番号と分子の番号を合わせれば有理数全体を扱えます。
-
-式を整理して `↑(TextII.intEquiv.symm (TextII.intEquiv r.num)) / ↑r.den = r` という形で考えてみましょう。
+第54問の各行で分母だけを替え、分子には同じ整数の列を使ってみます。任意の有理数 r が現れる行と、その行での位置を一緒に指定できますか。
 "
 
 /-- 共通列挙規則の全射性。 -/
@@ -17,7 +15,7 @@ Statement : Function.Surjective (fun p : TextII.PosNat × ℕ => TextII.commonEn
   Hint "任意の有理数を取ります。"
   Hint (hidden := true) "入力例　`intro r`"
   intro r
-  Hint "分母と分子の番号を選びます。"
+  Hint "{r} を既約分数で書くと、行を決める値と分子の番号はそれぞれ何でしょうか。"
   Hint (hidden := true) "入力例　`refine ⟨(⟨{r}.den, {r}.den_pos⟩, TextII.intEquiv {r}.num), ?_⟩`"
   refine ⟨(⟨r.den, r.den_pos⟩, TextII.intEquiv r.num), ?_⟩
   Hint "共通列挙規則を展開します。"
@@ -31,9 +29,9 @@ Statement : Function.Surjective (fun p : TextII.PosNat × ℕ => TextII.commonEn
   exact Rat.num_div_den r
 
 NewDefinition TextII.commonEnumeration
-NewTheorem TextII.exercise19_9
+NewTheorem TextII.rationalsByDenominator
 
 Conclusion "
 ### 紙の証明
-有理数 r の分母を第一の入力に、分子を整数の番号付けで変換した番号を第二の入力に選ぶ。番号を整数へ戻すと元の分子を得るため、出力は r に一致する。
+行には r の正の分母を、位置には `TextII.intEquiv r.num` を使います。`TextII.intEquiv.symm` で分子を取り戻し、分母で割ると r になります。どの分母でも同じ計算が使えるので、共通規則による写像は全射です。
 "

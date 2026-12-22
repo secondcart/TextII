@@ -48,18 +48,37 @@ import Game.Levels.CountableSets.L47_CountableUnion
 import Game.Levels.CountableSets.L48_UnionMap
 import Game.Levels.CountableSets.L49_Block3Inj
 import Game.Levels.CountableSets.L50_Block3Surj
-import Game.Levels.CountableSets.L51_Exercise198
+import Game.Levels.CountableSets.L51_Block3CountablyInfinite
 import Game.Levels.CountableSets.L52_DenRow
 import Game.Levels.CountableSets.L53_DenUnion
-import Game.Levels.CountableSets.L54_Exercise199
+import Game.Levels.CountableSets.L54_RationalsByDenominator
 import Game.Levels.CountableSets.L55_CommonEnum
 import Game.Levels.CountableSets.L56_CommonCountable
 
 World "CountableSets"
 Title "第19回　可算集合"
 Introduction "
-有限または可算無限、整数の番号付け、対角線、有理数、可算和を学びます。
+整数も、有理数も、自然数で一つずつ番号を付けられるでしょうか。有理数はどんな二つの間にも別の有理数があるのに、どうやって漏れなく並べられるのでしょう。
+
+第18回の濃度の比較を使い、番号を付ける単射と、番号から元を読み出す全射を行き来します。対角線に沿って二つの番号を一つにまとめ、最後に分母ごとに並べた有理数を二通りの方法で数えます。
+
+第17・30・56問には紙で考える課題があります。入力例と違う証人を選んだときは、その後のヒントが表示されない場合があります。
 "
 Conclusion "
-重複を許す列挙と、重複のない番号付けを使い分けました。第20回では、どんな列挙にも漏れがある例を作ります。
+### 番号を付ける向きと読み出す向き
+異なる元に異なる自然数を割り当てる単射があれば、有限の場合も含めて可算です。非空なら、逆向きに重複を許す列挙を作ることもできます。列挙からは最初に現れる位置を取ると、重複のない番号に戻せます。空の型には自然数を入力する写像がありません。
+
+### 対角線で二つの番号を一つにする
+成分の和が s の対角線は三角数 `T(s)` から始まります。第一成分の分だけ先へ進むと、組ごとに異なる番号が得られます。対角線の途中でも末尾でも次の番号に進めるので、すべての自然数を使い切ります。
+
+### 有理数の稠密性と可算性
+分子と正の分母の組から、すべての有理数に届きます。逆に自然数を有理数の中へ埋め込めるので、有理数は可算無限です。大小の順では二点の間に必ず別の点がありますが、番号の順に並べるときは大小の順を保つ必要がありません。
+
+### 分母ごとに選ぶもの
+第47・54問の可算和の議論では、各行に番号付けが存在することから、一斉に番号付けを選ぶところで可算選択を使います。第55・56問では、一つの整数の列をどの行にも使うことでこの選択を省きました。
+
+### 排中律と古典的選択
+第24問では `by_contra` と `by_cases` で排中律を使います。ここで比べるのは自然数なので、等号と大小の判定からも排中律を得られます。一方、第31・32問の `Nat.find` には任意の型の等号を判定するために古典論理を使いました。第6・45・51問や第17・30問の対応では `Equiv.ofBijective` が古典的選択を使います。第56問も今回の整数の逆写像を通じて `Classical.choice` に依存します。これは行ごとの可算選択を省けるという数学上の工夫と区別してください。
+
+第20回では、どんな列挙を作っても漏れが生じる例を調べます。
 "

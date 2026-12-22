@@ -92,6 +92,8 @@
 
 [第18回の改訂](REVIEW_CHANGES.md#第18回の改訂) では、**半開区間に右端を加えても濃度が変わらないのはなぜか**を、Schröder–Bernstein の定理から考えます。[第26・36・53問の紙の課題と解答例](docs/world18.md) では、[区間の図](docs/world18-interval.svg) を使った計算や、正の自然数と整数を直接結ぶ全単射も扱います。[補助教材](Test/World18Supplement.lean) で計算と公理への依存を確かめられます。全996問の模範解答は計4,294手です。
 
+[第19回の改訂](REVIEW_CHANGES.md#第19回の改訂) では、**数直線のどの二点の間にもある有理数を、どうやって一列に並べるか**を考えます。[第17・30・56問の紙の課題](docs/world19.md) で整数の番号、[対角線をたどる順番](docs/world19-diagonals.svg)、分母ごとに列挙を選ぶ場合と共通の規則を使う場合を比べます。[補助教材](Test/World19Supplement.lean) で番号を整数に戻す式を実行できます。
+
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
 Lean 4.36.0、GameServer v4.36.0 と `lake-manifest.json` の依存関係を使います。WSL2 では Linux 側のホームディレクトリで作業できます。初回は mathlib のキャッシュを取得します。

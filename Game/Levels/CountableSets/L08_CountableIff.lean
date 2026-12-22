@@ -7,7 +7,7 @@ Level 8
 Title "可算なら有限または可算無限"
 
 Introduction "
-可算な型を有限な場合と無限な場合に分けます。無限な場合に自然数との全単射を作るには、可算性に加えてどちら向きの単射が必要でしょうか。
+第2問の有限な例と第6問の無限な場合で、可算な型をすべて説明できるでしょうか。`letI` で、取り出した仮定を Lean の型クラスの推論に使えるようにします。
 "
 
 /-- 可算なら有限または可算無限。 -/
@@ -15,7 +15,7 @@ Statement (α : Type*) : Countable α ↔ Finite α ∨ TextII.CountablyInfinite
   Hint "同値の二方向を証明します。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "含意の前提を仮定に移し、結論を目標に残します。"
+  Hint "可算性の仮定を受け取ります。"
   Hint (hidden := true) "入力例　`intro hc`"
   intro hc
   Hint (strict := true) "可算性を局所型クラスとして利用します。"
@@ -36,7 +36,7 @@ Statement (α : Type*) : Countable α ↔ Finite α ∨ TextII.CountablyInfinite
   Hint (strict := true) "無限性を局所型クラスに登録します。"
   Hint (hidden := true) (strict := true) "入力例　`letI : Infinite {α} := {hi}`"
   letI : Infinite α := hi
-  Hint "可算かつ無限の結果を利用します。"
+  Hint "第6問を使うための二つの型クラスがそろいました。"
   Hint (hidden := true) "入力例　`exact TextII.countablyInfiniteOfCountable {α}`"
   exact TextII.countablyInfiniteOfCountable α
   Hint "逆方向では選言を仮定します。"
@@ -59,5 +59,5 @@ NewTheorem finite_or_infinite TextII.countablyInfiniteCountable
 
 Conclusion "
 ### 紙の証明
-可算な型は有限であるか、無限である。無限なら自然数からその型への単射があり、可算性による逆向きの単射と合わせて全単射を得る。逆に有限な型も自然数と全単射を持つ型も可算である。
+可算な型を有限か無限かで分けます。有限なら左の条件を満たし、無限なら第6問により可算無限です。逆に、有限型には有限個の番号を付けられます。可算無限なら第7問で可算性が従います。ここでは `finite_or_infinite` で有限性について場合分けしました。
 "

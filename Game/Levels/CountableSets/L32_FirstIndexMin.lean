@@ -8,16 +8,12 @@ Level 32
 Title "最初の番号の最小性"
 
 Introduction "
-同じ値が何度も現れる列挙から単射を作るには、各値が最初に現れる番号を選びます。値の存在と最小性を区別しましょう。
-
-ここで示すのは `TextII.firstIndex e he a ≤ n` です。
-
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+第31問の値の復元だけでは、選んだ番号が最初だとは言えません。別の出現位置 n が与えられたら、どんな不等式を示す必要がありますか。
 "
 
 /-- 最初の番号の最小性。 -/
 Statement {α : Type*} (e : ℕ → α) (he : Function.Surjective e) (a : α) (n : ℕ) (hn : e n = a) : TextII.firstIndex e he a ≤ n := by
-  Hint "使われている関数の定義を開き、条件を読み取ります。"
+  Hint "`TextII.firstIndex` を開き、最小の番号と他の候補を比べる形にします。"
   Hint (hidden := true) "入力例　`unfold TextII.firstIndex`"
   unfold TextII.firstIndex
   Hint "条件を満たす任意の番号は最初の番号以上です。"
@@ -28,5 +24,5 @@ NewTheorem Nat.find_min' TextII.firstIndexSpec
 
 Conclusion "
 ### 証明を振り返る
-y が現れる番号のうち最小のものを選んだので、y が現れるほかのどの番号と比べてもそれ以下です。ここで自然数の整列性を使います。
+`hn : e n = a` は n も候補の一つであることを示します。`Nat.find_min'` にこれを渡すと、最初の番号は n 以下です。第31問と同じく判定に古典論理を使います。最小の自然数という規則で番号が一意に決まります。
 "

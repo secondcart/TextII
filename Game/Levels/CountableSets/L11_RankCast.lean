@@ -7,9 +7,7 @@ Level 11
 Title "番号を整数に戻す"
 
 Introduction "
-正の整数 z に奇数 2z−1、0 以下の整数 z に偶数 −2z を割り当てます。番号 0, 1, 2, 3 に対応する整数を紙に並べてみましょう。
-
-式を整理して `↑(TextII.intRankZ z).toNat = TextII.intRankZ z` という形で考えてみましょう。
+`Int.toNat` は負の値を 0 にします。それでも `TextII.intRank` の結果を整数に戻すと、第9問の式が復元できるのはなぜでしょうか。
 "
 
 /-- 番号を整数に戻す。 -/
@@ -23,5 +21,5 @@ Statement (z : ℤ) : (TextII.intRank z : ℤ) = TextII.intRankZ z := by
 
 Conclusion "
 ### 証明を振り返る
-もとの整数の番号は非負です。したがって自然数に変換してから整数に戻しても、元の番号の値がそのまま残ります。
+整数の番号が非負であることを第9問で示しました。そこで `Int.toNat_of_nonneg` を使えます。画面の `↑(TextII.intRank z)` は自然数の番号を整数に戻した値です。
 "

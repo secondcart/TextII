@@ -7,9 +7,7 @@ Level 7
 Title "可算無限なら可算"
 
 Introduction "
-「可算」は自然数へ単射があることです。有限の型もここに含みます。自然数と全単射がある場合だけを「可算無限」と呼びます。
-
-ここで示すのは `Countable α` です。
+第6問の結論から可算性だけを取り出します。与えられた対応は `ℕ ≃ α` です。番号を付けたいときは、どちら向きの写像を使いますか。
 "
 
 /-- 可算無限なら可算。 -/
@@ -25,5 +23,5 @@ NewTheorem Function.Injective.countable TextII.countablyInfiniteOfCountable
 
 Conclusion "
 ### 証明を振り返る
-自然数との全単射を逆向きに読むと、各元に自然数を割り当てる単射が得られます。これで可算性の条件が満たされます。
+`e : ℕ ≃ α` の逆向き `e.symm` は α の各元に自然数を割り当てます。異なる元には異なる番号が付くので、`Function.Injective.countable` を適用できます。
 "

@@ -4291,7 +4291,7 @@ example (α : Type*) : Countable α ↔ ∃ f : α → ℕ, Function.Injective f
 -- 19.2 有限型も可算である
 example : Countable (Fin 3) := by
   apply (countable_iff_exists_injective (Fin 3)).mpr
-  refine ⟨fun i : Fin 3 => i.val, ?_⟩
+  refine ⟨Fin.val, ?_⟩
   intro a b hab
   apply Fin.ext
   exact hab
@@ -4376,7 +4376,7 @@ example : Function.Injective TextII.intRankZ := by
 -- 19.13 自然数への番号付けは単射
 example : Function.Injective TextII.intRank := by
   intro a b hab
-  have h := congrArg (fun n : ℕ => (n : ℤ)) hab
+  have h := congrArg (Nat.cast : ℕ → ℤ) hab
   rw [TextII.intRankCast a, TextII.intRankCast b] at h
   exact TextII.intRankZInj h
 
@@ -4465,16 +4465,13 @@ example : Function.Injective TextII.diagCode := by
 
 -- 19.26 全射性：次の対角線へ
 example (a k : ℕ) (h : TextII.diagCode (a, 0) = k) : TextII.diagCode (0, a + 1) = k + 1 := by
-  change TextII.tri (a + 0) + a = k at h
-  change TextII.tri (0 + (a + 1)) + 0 = k + 1
-  simp only [Nat.add_zero, Nat.zero_add] at h ⊢
-  change TextII.tri a + (a + 1) = k + 1
+  simp only [TextII.diagCode, Nat.add_zero, Nat.zero_add] at h ⊢
+  rw [TextII.tri]
   omega
 
 -- 19.27 全射性：同じ対角線を進む
 example (a b k : ℕ) (h : TextII.diagCode (a, b + 1) = k) : TextII.diagCode (a + 1, b) = k + 1 := by
-  change TextII.tri (a + (b + 1)) + a = k at h
-  change TextII.tri (a + 1 + b) + (a + 1) = k + 1
+  simp only [TextII.diagCode] at h ⊢
   have hs : a + 1 + b = a + (b + 1) := by omega
   rw [hs]
   omega
@@ -4590,7 +4587,7 @@ example : Function.Injective (fun n : ℕ => (n : ℚ)) := by
 example : TextII.CountablyInfinite ℚ := by
   letI : Countable ℚ := TextII.rationalsCountable
   rcases Countable.exists_injective_nat ℚ with ⟨f, hf⟩
-  rcases TextII.schroederBernstein (fun n : ℕ => (n : ℚ)) f TextII.natRatInj hf with ⟨g, hg⟩
+  rcases TextII.schroederBernstein (Nat.cast : ℕ → ℚ) f TextII.natRatInj hf with ⟨g, hg⟩
   exact ⟨Equiv.ofBijective g hg⟩
 
 -- 19.46 有理数の稠密性
@@ -4634,19 +4631,18 @@ example : Function.Surjective TextII.block3 := by
   change 3 * (m / 3) + m % 3 = m
   omega
 
--- 19.51 可算無限性
+-- 19.51 ℕ × Fin 3 は可算無限
 example : TextII.CountablyInfinite (ℕ × Fin 3) := by
   exact ⟨(Equiv.ofBijective TextII.block3 ⟨TextII.block3Inj, TextII.block3Surj⟩).symm⟩
 
 -- 19.52 分母固定の集合は可算
 example (q : TextII.PosNat) : (TextII.denominatorRow q).Countable := by
   unfold TextII.denominatorRow
-  exact TextII.countableRange (fun p : ℤ => (p : ℚ) / (q.val : ℚ))
+  apply TextII.countableRange
 
 -- 19.53 すべての分母の和集合
 example : (⋃ q : TextII.PosNat, TextII.denominatorRow q) = Set.univ := by
-  apply Set.ext
-  intro r
+  ext r
   constructor
   intro hr
   exact Set.mem_univ r
@@ -4671,8 +4667,6 @@ example : Function.Surjective (fun p : TextII.PosNat × ℕ => TextII.commonEnum
 -- 19.56 総仕上げ：共通列挙規則から可算性
 example : Countable ℚ := by
   exact Function.Surjective.countable TextII.commonEnumerationSurj
-
-open scoped Topology BigOperators
 
 -- 20.1 0–1無限列の成分
 example (n : ℕ) : TextII.zeroSeq n = false := by

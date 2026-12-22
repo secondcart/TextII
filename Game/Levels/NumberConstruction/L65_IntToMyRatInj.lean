@@ -1,3 +1,4 @@
+import Game.Doc.Support
 import Game.Topics.NumberConstruction
 
 open Set
@@ -34,7 +35,7 @@ Statement : Function.Injective TextII.intToMyRat := by
   exact hr
 
 NewDefinition TextII.intToMyRat
-NewTheorem TextII.natToMyIntInj
+NewTheorem TextII.natToMyIntInj one_mul
 
 Conclusion "
 ### 証明を振り返る
