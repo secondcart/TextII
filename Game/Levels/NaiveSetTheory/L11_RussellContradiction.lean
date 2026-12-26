@@ -4,26 +4,25 @@ open Set
 
 World "NaiveSetTheory"
 Level 11
-Title "Russellの逆理：仮定から矛盾"
+Title "自己所属の同値から矛盾を導く"
 
 Introduction "
-ここで E x y は、同じ型の二つの対象の間の「x は y の元」を表す関係です。すべての条件から自由に集合を作れるなら、「自分自身に属さない」という条件にも使えるはずです。
-
-途中で `E R R ↔ ¬E R R` が分かると、どの条件に使えるでしょうか。
+第10問の同値は、第21回第5問で否定した `P ↔ ¬ P` と同じ形です。ここでの `P` は何ですか。
 "
 
-/-- Russellの逆理：仮定から矛盾。 -/
+/-- 自己所属の同値から矛盾を導く。 -/
 Statement {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : False := by
-  Hint (strict := true) "前問で得た自己所属とその否定の同値を取り出します。"
+  Hint (strict := true) "第10問の定理を `{hR}` に使い、自己所属とその否定を結ぶ同値に名前を付けましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {R} {R} ↔ ¬ {E} {R} {R} := TextII.russellSelf {E} {R} {hR}`"
   have h : E R R ↔ ¬ E R R := TextII.russellSelf E R hR
-  Hint "第21回の論理的補題を適用します。"
+  Hint "第21回第5問で示した `¬ (P ↔ ¬ P)` に、いま得た `{h}` を渡します。"
   Hint (hidden := true) "入力例　`exact TextII.cantorNotIffNot ({E} {R} {R}) {h}`"
   exact TextII.cantorNotIffNot (E R R) h
 
-NewTheorem TextII.russellSelf
+NewTheorem TextII.russellContradiction
+DisabledTheorem TextII.russellContradiction
 
 Conclusion "
 ### 証明を振り返る
-自己所属を仮定すれば条件の順方向から矛盾し、自己所属を否定すれば逆方向から自己所属が戻ります。どちらでも仮定は維持できません。
+同値の順方向から、自己所属を仮定するとその否定も得られます。これで自己所属を否定できます。逆方向はその否定から自己所属を返すので矛盾します。順に二つの向きを使えば、排中律は要りません。
 "

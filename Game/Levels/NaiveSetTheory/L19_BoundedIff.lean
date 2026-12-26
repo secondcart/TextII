@@ -4,37 +4,42 @@ open Set
 
 World "NaiveSetTheory"
 Level 19
-Title "追加仮定の下で自己所属と否定が同値になる"
+Title "R が A に属すると仮定したら"
 
 Introduction "
-R が A に属するという追加仮定 `hRA` を用いて、自己所属とその否定の同値を証明します。逆方向で `hRA` が必要になることを確認しましょう。
+第18問で `R ∉ R` が分かりました。ここから逆に `R ∈ R` を導くには、どんな条件が足りませんか。
+
+`hRA : E R A` を追加します。同値のどちらの向きで、この仮定を使うかに注目してください。
 "
 
-/-- 追加仮定の下で自己所属と否定が同値になる。 -/
+/-- R が A に属すると仮定したら。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) (hRA : E R A) : E R R ↔ ¬ E R R := by
-  Hint "同値を二方向に分けます。最初は `{E} {R} {R} → ¬{E} {R} {R}` です。"
+  Hint "第18問で使った向きと、追加の条件が効く向きを分けましょう。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "まず {R} が自身に属すると仮定します。"
+  Hint "順方向ではまず `{R}` の自己所属を仮定します。"
   Hint (hidden := true) "入力例　`intro hRR`"
   intro hRR
-  Hint (strict := true) "所属条件から連言を取り出します。"
+  Hint (strict := true) "限定された条件を `{R}` 自身に当てはめ、`{hRR}` から二つの事実を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {R} {A} ∧ ¬ {E} {R} {R} := ({hR} {R}).mp {hRR}`"
   have h : E R A ∧ ¬ E R R := (hR R).mp hRR
-  Hint "第二成分が自己所属の否定です。"
+  Hint "連言 `{h}` のうち、自己所属について述べている方を選びましょう。"
   Hint (hidden := true) "入力例　`exact {h}.2`"
   exact h.2
-  Hint "逆方向では自己所属しないと仮定します。"
+  Hint "逆方向では、`{R}` が自分自身に属さないと仮定します。"
   Hint (hidden := true) "入力例　`intro hnRR`"
   intro hnRR
-  Hint (strict := true) "ここで追加仮定 {hRA} が必要になります。"
+  Hint (strict := true) "`{hnRR}` はすでにあります。所属条件の前半に使える追加の仮定はどれでしょうか。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {R} {A} ∧ ¬ {E} {R} {R} := ⟨{hRA}, {hnRR}⟩`"
   have h : E R A ∧ ¬ E R R := ⟨hRA, hnRR⟩
-  Hint "限定された所属条件の逆方向で {R} の自己所属を得ます。"
+  Hint "組み立てた `{h}` を `{hR} {R}` の逆方向に渡すと、自己所属が戻ります。"
   Hint (hidden := true) "入力例　`exact ({hR} {R}).mpr {h}`"
   exact (hR R).mpr h
 
+NewTheorem TextII.boundedRussellIff
+DisabledTheorem TextII.boundedRussellIff
+
 Conclusion "
 ### 証明を振り返る
-さらに R ∈ A を仮定すると、条件の前半が満たされて自己所属とその否定が同値になります。矛盾を生むのはこの追加仮定です。
+`R ∈ R` から `R ∉ R` へは第18問と同じ推論で進めます。逆向きでは `R ∈ A` と `R ∉ R` を組にして、限定条件から `R ∈ R` を得ます。二方向を別々に証明したので、排中律は不要です。
 "

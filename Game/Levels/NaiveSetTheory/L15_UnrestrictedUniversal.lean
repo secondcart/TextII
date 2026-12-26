@@ -4,30 +4,33 @@ open Set
 
 World "NaiveSetTheory"
 Level 15
-Title "無制限な内包を仮定すると普遍集合が得られる"
+Title "すべての対象を含む普遍集合"
 
 Introduction "
-ここで E x y は、同じ型の二つの対象の間の「x は y の元」を表す関係です。すべての条件から自由に集合を作れるなら、「自分自身に属さない」という条件にも使えるはずです。
+第14問で退けた仮定から、別の帰結をたどってみます。どんな条件を指定すれば、一つも取りこぼさずにすべての対象を集められますか。
 
-すべての対象が満たす条件 x = x を選びます。
+ここでは仮定から条件を一つ選ぶ手順を追います。普遍集合の存在だけを検討するのは第26問です。
 "
 
-/-- 無制限な内包を仮定すると普遍集合が得られる。 -/
+/-- すべての対象を含む普遍集合。 -/
 Statement {U : Type*} (E : U → U → Prop) (h : TextII.Unrestricted E) : ∃ V : U, ∀ x : U, E x V := by
-  Hint (strict := true) "すべての対象が満たす条件 x = x を選びます。"
+  Hint (strict := true) "誰にでも成り立つ等式を一つ考えましょう。`{h}` にその条件を指定し、得られた対象と所属条件を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {h} (fun x => x = x) with ⟨V, hV⟩`"
   rcases h (fun x => x = x) with ⟨V, hV⟩
-  Hint "{V} を存在命題の証人に選びます。"
+  Hint "存在を示す候補として、取り出した `{V}` を使います。"
   Hint (hidden := true) "入力例　`refine ⟨{V}, ?_⟩`"
   refine ⟨V, ?_⟩
-  Hint "任意の対象を取ります。"
+  Hint "`{V}` がすべての対象を含むことを示すため、任意の対象を取ります。"
   Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint "反射律と同値の逆方向で所属を証明します。"
+  Hint "`{hV} {x}` の右辺は反射律で示せます。どちらの向きで所属が得られますか。"
   Hint (hidden := true) "入力例　`exact ({hV} {x}).mpr rfl`"
   exact (hV x).mpr rfl
 
+NewTheorem TextII.unrestrictedGivesUniversal
+DisabledTheorem TextII.unrestrictedGivesUniversal
+
 Conclusion "
 ### 証明を振り返る
-すべての対象で真となる条件を選ぶと、無制限な内包から全対象を元に持つ普遍集合が得られます。
+`x = x` はどの対象についても成り立ちます。仮定 `h` がこの条件を表す対象 `V` を与えるなら、`V` はすべての対象を含みます。これは無制限な内包を仮定したときの帰結です。
 "

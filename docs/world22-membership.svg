@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480" role="img" aria-labelledby="title desc">
+<title id="title">出発点に入る元を比べる</title>
+<desc id="desc">矢印は元から、それを含む集合へ向きます。上の A には空集合と空集合の一点集合が入ります。下の模型では false から true への矢印だけがあります。自分に戻る矢印はありません。</desc>
+<defs>
+<marker id="tip" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#285d9b"/></marker>
+</defs>
+<rect width="920" height="480" fill="#f0f4fa" rx="16"/>
+<g font-family="'Noto Sans CJK JP', 'Yu Gothic', 'Hiragino Sans', sans-serif" fill="#132f4a">
+<text x="32" y="42" font-size="22" font-weight="700" fill="#163450" text-anchor="start">矢印は、元からそれを含む集合に向かいます。</text>
+<text x="788" y="43" font-size="21" font-weight="600" fill="#285d9b" text-anchor="middle" font-family="DejaVu Sans, sans-serif">x → y   ⇔   x ∈ y</text>
+<rect x="20" y="66" width="880" height="214" fill="#fff" stroke="none" stroke-width="2" rx="12"/>
+<rect x="20" y="294" width="880" height="166" fill="#fff" stroke="none" stroke-width="2" rx="12"/>
+<text x="43" y="102" font-size="21" font-weight="700" fill="#163450" text-anchor="start">紙の課題</text>
+<text x="870" y="102" font-size="19" font-weight="700" fill="#066458" text-anchor="end">A の元は 2 個</text>
+<rect x="56.0" y="162" width="150" height="64" fill="#eaf1fb" stroke="#a3badd" stroke-width="2" rx="12"/>
+<text x="131" y="204" font-size="27" font-weight="600" fill="#234b84" text-anchor="middle" font-family="DejaVu Sans, sans-serif">∅</text>
+<text x="131" y="256" font-size="19" font-weight="600" fill="#496784" text-anchor="middle">空集合</text>
+<rect x="337.0" y="162" width="168" height="64" fill="#eaf1fb" stroke="#a3badd" stroke-width="2" rx="12"/>
+<text x="421" y="204" font-size="27" font-weight="600" fill="#234b84" text-anchor="middle" font-family="DejaVu Sans, sans-serif">{∅}</text>
+<text x="421" y="256" font-size="19" font-weight="600" fill="#496784" text-anchor="middle">一点集合</text>
+<rect x="627.0" y="162" width="242" height="64" fill="#d9f2eb" stroke="#7dbaad" stroke-width="2" rx="12"/>
+<text x="748" y="204" font-size="27" font-weight="600" fill="#075f50" text-anchor="middle" font-family="DejaVu Sans, sans-serif">{∅, {∅}}</text>
+<text x="748" y="256" font-size="19" font-weight="600" fill="#066458" text-anchor="middle">出発点 A</text>
+<path d="M215 194 L326 194" fill="none" stroke="#285d9b" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M514 194 L616 194" fill="none" stroke="#285d9b" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M131 153 C154 92 713 92 748 152" fill="none" stroke="#285d9b" stroke-width="3" marker-end="url(#tip)"/>
+<text x="43" y="330" font-size="21" font-weight="700" fill="#163450" text-anchor="start">二対象の模型</text>
+<text x="870" y="330" font-size="19" font-weight="700" fill="#066458" text-anchor="end">true の元は 1 個</text>
+<rect x="56.0" y="350" width="150" height="64" fill="#eaf1fb" stroke="#a3badd" stroke-width="2" rx="12"/>
+<text x="131" y="392" font-size="27" font-weight="600" fill="#234b84" text-anchor="middle" font-family="DejaVu Sans, sans-serif">∅</text>
+<text x="131" y="444" font-size="19" font-weight="600" fill="#496784" text-anchor="middle">false</text>
+<rect x="337.0" y="350" width="168" height="64" fill="#d9f2eb" stroke="#7dbaad" stroke-width="2" rx="12"/>
+<text x="421" y="392" font-size="27" font-weight="600" fill="#075f50" text-anchor="middle" font-family="DejaVu Sans, sans-serif">{∅}</text>
+<text x="421" y="444" font-size="19" font-weight="600" fill="#066458" text-anchor="middle">出発点 true</text>
+<path d="M215 382 L326 382" fill="none" stroke="#285d9b" stroke-width="3" marker-end="url(#tip)"/>
+<text x="744" y="377" font-size="18" font-weight="500" fill="#496784" text-anchor="middle">二つをともに含む対象は</text>
+<text x="744" y="406" font-size="18" font-weight="500" fill="#496784" text-anchor="middle">この模型にはありません。</text>
+</g></svg>

@@ -4,27 +4,28 @@ open Set
 
 World "NaiveSetTheory"
 Level 18
-Title "限定されたRussellの対象も自己所属しない"
+Title "R(A) は自分自身に属するか"
 
 Introduction "
-A の元のうち自分自身に属さないものを集めて R とします。R 自身を代入した式には、R が A の元であるという条件が残ります。
-
-途中で `E R A ∧ ¬E R R` が分かると、どの条件に使えるでしょうか。
+第17問で使わなかった連言の後半に注目しましょう。`R` 自身が `R` に入るとしたら、後半は何を意味しますか。
 "
 
-/-- 限定されたRussellの対象も自己所属しない。 -/
+/-- R(A) は自分自身に属するか。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R R := by
-  Hint "{R} が自分自身に属すると仮定します。"
+  Hint "自己所属の否定を示すために、`{R}` が自分自身に属すると仮定しましょう。"
   Hint (hidden := true) "入力例　`intro hRR`"
   intro hRR
-  Hint (strict := true) "{R} 自身への所属条件を順方向に適用します。"
+  Hint (strict := true) "`{hR}` の対象を `{R}` とし、順方向に `{hRR}` を渡して連言を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {R} {A} ∧ ¬ {E} {R} {R} := ({hR} {R}).mp {hRR}`"
   have h : E R A ∧ ¬ E R R := (hR R).mp hRR
-  Hint "連言の第二成分が仮定と矛盾します。"
+  Hint "`{h}` の第二成分は、出発点の `{hRR}` を否定しています。"
   Hint (hidden := true) "入力例　`exact {h}.2 {hRR}`"
   exact h.2 hRR
 
+NewTheorem TextII.boundedRussellNoSelf
+DisabledTheorem TextII.boundedRussellNoSelf
+
 Conclusion "
 ### 証明を振り返る
-R が自分自身に属すると仮定すると、所属条件の後半から R は自分自身に属さないと分かります。したがって自己所属は成立しません。
+`R ∈ R` から `R ∈ A ∧ R ∉ R` が従います。後半が仮定に反するので `R ∉ R` です。同値の順方向だけで示せました。排中律は使いません。
 "

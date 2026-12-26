@@ -14,7 +14,7 @@ Introduction "
 
 /-- 冪集合との全単射は存在しない。 -/
 Statement (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
-  Hint "全単射の型 に元があると仮定します。"
+  Hint "全単射が存在すると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
   Hint "{h} から全単射を一つ取り出して、写像として使えるようにします。"

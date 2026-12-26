@@ -4,32 +4,35 @@ open Set
 
 World "NaiveSetTheory"
 Level 27
-Title "補充演習C：Russellの逆理を直接証明する"
+Title "Russell の逆理を同値の二方向から示す"
 
 Introduction "
-全対象を含む集合が存在すれば、その内部に範囲を限っても、あらゆる対象を調べられます。自分自身を含まないものだけを残すと何が起きるでしょうか。
+第11問の結論を、今度は第10〜12問の定理を使わずに導けますか。ここでは範囲を限らない `hR` に戻ります。
 
-途中で `E R R ↔ ¬E R R` が分かると、どの条件に使えるでしょうか。
+第21回第4問の `TextII.cantorNegOfIff` は、同値の順方向から否定を取り出す補題です。そこから先を自分で組み立てましょう。通常ルールでは、第10〜12問の定理、第21回第5問の `TextII.cantorNotIffNot` と、この問の結論を直接使うことはできません。
 "
 
-/-- 補充演習C：Russellの逆理を直接証明する。 -/
+/-- Russell の逆理を同値の二方向から示す。 -/
 Statement {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : False := by
-  Hint (strict := true) "{R} 自身を全称命題に代入します。"
+  Hint (strict := true) "`{hR}` はどの対象にも使えます。自己所属とその否定が左右に並ぶように代入しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hi : {E} {R} {R} ↔ ¬ {E} {R} {R} := {hR} {R}`"
   have hi : E R R ↔ ¬ E R R := hR R
-  Hint (strict := true) "自己所属 hp を仮定すると同値の順方向から否定が得られ、hp と矛盾します。関数として否定の証明を作ります。"
-  Hint (hidden := true) (strict := true) "入力例　`have hn : ¬ {E} {R} {R} := fun hp => ({hi}.mp hp) hp`"
-  have hn : ¬ E R R := fun hp => (hi.mp hp) hp
-  Hint (strict := true) "同値の逆方向で自己所属が得られます。"
+  Hint (strict := true) "`{hi}` の順方向に自己所属の証明を渡すと、その証明を否定できます。第21回第4問で、この議論をどんな否定にまとめましたか。"
+  Hint (hidden := true) (strict := true) "入力例　`have hn : ¬ {E} {R} {R} := TextII.cantorNegOfIff ({E} {R} {R}) {hi}`"
+  have hn : ¬ E R R := TextII.cantorNegOfIff (E R R) hi
+  Hint (strict := true) "まだ使っていない `{hi}` の逆方向に `{hn}` を渡すと、何が戻りますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : {E} {R} {R} := {hi}.mpr {hn}`"
   have hp : E R R := hi.mpr hn
-  Hint "自己所属とその否定の矛盾で証明を終えます。"
+  Hint "先に得た否定 `{hn}` に、いま取り戻した自己所属の証明 `{hp}` を渡しましょう。"
   Hint (hidden := true) "入力例　`exact {hn} {hp}`"
   exact hn hp
 
-NewTheorem TextII.noUniversalGivenBounded TextII.unrestrictedImpossible TextII.unrestrictedGivesUniversal TextII.boundedRussellNoSelf TextII.boundedRussellMem TextII.restrictSetSubset TextII.russellDirect
+NewTheorem TextII.russellDirect
+DisabledTheorem TextII.russellContradiction TextII.russellSelf TextII.noRussellObject TextII.cantorNotIffNot TextII.russellDirect
 
 Conclusion "
 ### 紙の証明
-仮定に R 自身を代入すると、自己所属とその否定が同値になる。自己所属を仮定して順方向を使うと矛盾し、非所属が分かる。そこで逆方向を使うと自己所属が従い、再び矛盾する。
+`R` 自身を代入すると `R ∈ R ↔ R ∉ R` です。もし `R ∈ R` なら、順方向から `R ∉ R` も得られて矛盾します。これで `R ∉ R` が証明できました。逆方向にこの否定を渡すと `R ∈ R` が得られ、再び矛盾します。
+
+最初の矛盾で否定を証明し、その否定を二度目の矛盾に使いました。排中律で二つの場合に分ける必要はありません。
 "

@@ -106,63 +106,197 @@ theorem noUniversalGivenBounded {U : Type*} (E : U → U → Prop) (hSep : ∀ A
 
 theorem russellDirect {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : False := by
   have hi : E R R ↔ ¬ E R R := hR R
-  have hn : ¬ E R R := fun hp => (hi.mp hp) hp
+  have hn : ¬ E R R := TextII.cantorNegOfIff (E R R) hi
   have hp : E R R := hi.mpr hn
   exact hn hp
 
 end TextII
 
-/-- 既存の集合 A に属し、条件 P を満たす元だけを集める部分集合です。 -/
+/--
+`TextII.restrictSet A P = {x | x ∈ A ∧ P x}`
+
+`A : Set α` を調べる範囲、`P : α → Prop` を絞り込みの条件とします。`hx : x ∈ TextII.restrictSet A P` なら、`hx.1` で `x ∈ A`、`hx.2` で `P x` を取り出せます。
+-/
 DefinitionDoc TextII.restrictSet as "TextII.restrictSet"
-/-- −3 以上 3 以下の整数全体です。 -/
+
+/--
+`TextII.smallInts = {x : ℤ | -3 ≤ x ∧ x ≤ 3}`
+
+両端を含む七つの整数の集合です。`x ∈ TextII.smallInts` は `change -3 ≤ x ∧ x ≤ 3` で下端と上端の条件に分けられます。
+-/
 DefinitionDoc TextII.smallInts as "TextII.smallInts"
-/-- smallInts のうち非負の整数を取り出した集合です。 -/
+
+/--
+`TextII.nonnegativeSmallInts = TextII.restrictSet TextII.smallInts (fun x => 0 ≤ x)`
+
+整数 `x` が入る条件は `(-3 ≤ x ∧ x ≤ 3) ∧ 0 ≤ x` です。所属を否定するには、範囲の条件か非負の条件のどちらかが破れることを示せば十分です。
+-/
 DefinitionDoc TextII.nonnegativeSmallInts as "TextII.nonnegativeSmallInts"
-/-- 非負整数全体です。対象は整数型に限定されています。 -/
+
+/--
+`TextII.allNonnegativeInts = {x : ℤ | 0 ≤ x}`
+
+`x ∈ TextII.allNonnegativeInts` は `0 ≤ x` と読めます。例えば `4` も入ります。上端を指定しなくても、`x` の型は `ℤ` に決まっています。
+-/
 DefinitionDoc TextII.allNonnegativeInts as "TextII.allNonnegativeInts"
-/-- 抽象的な所属関係 E に関する Russell の条件です。対象 R の存在を主張する定義ではありません。 -/
+
+/--
+`TextII.RussellSpec E R = (∀ x, E x R ↔ ¬ E x x)`
+
+`E x y` は「`x` は `y` の元」を表します。この条件だけでは `R` の存在は仮定しません。`hR : TextII.RussellSpec E R` のもとで `hR R` とすると、`R` の自己所属を調べられます。
+-/
 DefinitionDoc TextII.RussellSpec as "TextII.RussellSpec"
-/-- 任意の条件を満たす対象を集めた対象が存在する、という高階論理による教材用の内包原理です。 -/
+
+/--
+`TextII.Unrestricted E = (∀ P : U → Prop, ∃ R : U, ∀ x, E x R ↔ P x)`
+
+任意の述語 `P` に、その条件を表す対象を一つ要求します。`h : TextII.Unrestricted E` なら `h P` から対象と所属条件を取り出せます。述語全体を量化する高階の表現で、一階の公理図式とは区別します。
+-/
 DefinitionDoc TextII.Unrestricted as "TextII.Unrestricted"
-/-- 出発点 A に限定した Russell の部分集合が満たす条件です。存在は別途仮定します。 -/
+
+/--
+`TextII.BoundedRussellSpec E A R = (∀ x, E x R ↔ E x A ∧ ¬ E x x)`
+
+`A` の元だけを調べます。`hR : TextII.BoundedRussellSpec E A R` があれば、`(hR x).mp` で所属を二条件に分け、`(hR x).mpr` で戻せます。条件を満たす `R` の存在は別に示すか仮定します。
+-/
 DefinitionDoc TextII.BoundedRussellSpec as "TextII.BoundedRussellSpec"
-/-- E によって表した部分集合の関係です。通常の Set α の包含とは区別します。 -/
+
+/--
+`TextII.ObjectSubset E B A = (∀ x, E x B → E x A)`
+
+関係 `E` で「`B ⊆ A`」を表します。`h : TextII.ObjectSubset E B A` と `hx : E x B` から `h x hx : E x A` が得られます。`B` 自身の所属を表す式は `E B A` です。
+-/
 DefinitionDoc TextII.ObjectSubset as "TextII.ObjectSubset"
-/-- false を空集合、true を空集合だけを含む集合に見立てた小さな所属関係です。ZFC のモデルではありません。 -/
+
+/--
+`TextII.toyMem x y = (x = false ∧ y = true)`
+
+二つの値 `false`、`true` を順に `∅`、`{∅}` に見立てます。`TextII.toyMem false true` は `⟨rfl, rfl⟩` で示せます。所属を読むための例で、ZFC のすべての公理を満たす模型ではありません。
+-/
 DefinitionDoc TextII.toyMem as "TextII.toyMem"
-/-- 限定された集合形成：所属条件。 -/
+
+/--
+`TextII.memRestrictSet A P x : x ∈ TextII.restrictSet A P ↔ x ∈ A ∧ P x`
+
+所属の証明 `hx` を `(TextII.memRestrictSet A P x).mp hx` に渡すと二条件を得ます。所属がゴールなら `apply (TextII.memRestrictSet A P x).mpr` と進めます。
+-/
 TheoremDoc TextII.memRestrictSet as "TextII.memRestrictSet"
-/-- 限定して作った集合は元の集合の部分集合。 -/
+
+/--
+`TextII.restrictSetSubset A P : TextII.restrictSet A P ⊆ A`
+
+条件を加えても元は増えません。`hx : x ∈ TextII.restrictSet A P` から `TextII.restrictSetSubset A P hx` で範囲への所属を得ます。元 `x` は `hx` から推論されます。
+-/
 TheoremDoc TextII.restrictSetSubset as "TextII.restrictSetSubset"
-/-- Russellの条件に自分自身を代入する。 -/
+
+/--
+`TextII.russellSelf E R : TextII.RussellSpec E R → (E R R ↔ ¬ E R R)`
+
+`TextII.russellSelf E R hR` は、全称条件 `hR` に `R` 自身を入れた同値です。順方向に自己所属の証明を渡すと、その否定が返ります。
+-/
 TheoremDoc TextII.russellSelf as "TextII.russellSelf"
-/-- Russellの逆理：仮定から矛盾。 -/
+
+/--
+`TextII.russellContradiction E R : TextII.RussellSpec E R → False`
+
+`hR` から `TextII.russellContradiction E R hR` で矛盾を得ます。自己所属を `P` とした `P ↔ ¬ P` に `TextII.cantorNotIffNot` を適用しています。
+-/
 TheoremDoc TextII.russellContradiction as "TextII.russellContradiction"
-/-- Russellの条件を満たす対象は存在しない。 -/
+
+/--
+`TextII.noRussellObject E : ¬ ∃ R, TextII.RussellSpec E R`
+
+`E : U → U → Prop` をどう決めても、全対象について Russell の条件を満たす `R` はありません。存在を示す仮定 `hex` があれば `TextII.noRussellObject E hex` で矛盾します。
+-/
 TheoremDoc TextII.noRussellObject as "TextII.noRussellObject"
-/-- 無制限な内包からRussellの条件を得る。 -/
+
+/--
+`TextII.unrestrictedGivesRussell E : TextII.Unrestricted E → ∃ R, TextII.RussellSpec E R`
+
+`h : TextII.Unrestricted E` に述語 `fun x => ¬ E x x` を指定した帰結です。`TextII.unrestrictedGivesRussell E h` は `TextII.noRussellObject E` が否定する存在命題を与えます。
+-/
 TheoremDoc TextII.unrestrictedGivesRussell as "TextII.unrestrictedGivesRussell"
-/-- 無制限な内包原理は成立しない。 -/
+
+/--
+`TextII.unrestrictedImpossible E : ¬ TextII.Unrestricted E`
+
+すべての条件を対象として表せるという仮定 `h` は、自己所属しないという一条件だけで破綻します。`exact TextII.unrestrictedImpossible E h` で `False` を示せます。
+-/
 TheoremDoc TextII.unrestrictedImpossible as "TextII.unrestrictedImpossible"
-/-- 無制限な内包を仮定すると普遍集合が得られる。 -/
+
+/--
+`TextII.unrestrictedGivesUniversal E : TextII.Unrestricted E → ∃ V, ∀ x, E x V`
+
+`h` から `TextII.unrestrictedGivesUniversal E h` で全対象を含む `V` の存在が従います。どの `x` にも成り立つ `x = x` を使った条件付きの結論です。
+-/
 TheoremDoc TextII.unrestrictedGivesUniversal as "TextII.unrestrictedGivesUniversal"
-/-- 限定されたRussellの条件。 -/
+
+/--
+`TextII.boundedRussellMem E A R x : TextII.BoundedRussellSpec E A R → (E x R ↔ E x A ∧ ¬ E x x)`
+
+`TextII.boundedRussellMem E A R x hR` で `x` の所属条件を得ます。`x` に `R` を指定したときも右辺に `E R A` が残ります。
+-/
 TheoremDoc TextII.boundedRussellMem as "TextII.boundedRussellMem"
-/-- 補充演習A：R(A)はAの部分集合。 -/
+
+/--
+`TextII.boundedRussellSubset E A R : TextII.BoundedRussellSpec E A R → TextII.ObjectSubset E R A`
+
+`TextII.boundedRussellSubset E A R hR x hx` は、`hx : E x R` から `E x A` を取り出します。これは `R` の元ごとの主張です。
+-/
 TheoremDoc TextII.boundedRussellSubset as "TextII.boundedRussellSubset"
-/-- 限定されたRussellの対象も自己所属しない。 -/
+
+/--
+`TextII.boundedRussellNoSelf E A R : TextII.BoundedRussellSpec E A R → ¬ E R R`
+
+`TextII.boundedRussellNoSelf E A R hR` は `R` の自己所属を否定します。`hRR : E R R` から `((hR R).mp hRR).2` で `¬ E R R` が得られるためです。
+-/
 TheoremDoc TextII.boundedRussellNoSelf as "TextII.boundedRussellNoSelf"
-/-- 追加仮定の下で自己所属と否定が同値になる。 -/
+
+/--
+`TextII.boundedRussellIff E A R : TextII.BoundedRussellSpec E A R → E R A → (E R R ↔ ¬ E R R)`
+
+`TextII.boundedRussellIff E A R hR hRA` には追加の証明 `hRA : E R A` が必要です。逆方向で `¬ E R R` と組にすると、`(hR R).mpr` が使えます。
+-/
 TheoremDoc TextII.boundedRussellIff as "TextII.boundedRussellIff"
-/-- R(A)はAの元ではない。 -/
+
+/--
+`TextII.boundedRussellNotMem E A R : TextII.BoundedRussellSpec E A R → ¬ E R A`
+
+`TextII.boundedRussellNotMem E A R hR` は、絞り込んだ結果 `R` 自身が範囲 `A` に入ることを否定します。`hRA : E R A` を渡すと矛盾が得られます。
+-/
 TheoremDoc TextII.boundedRussellNotMem as "TextII.boundedRussellNotMem"
-/-- 部分集合であることと元でないことは両立する。 -/
+
+/--
+`TextII.boundedRussellBoth E A R : TextII.BoundedRussellSpec E A R → TextII.ObjectSubset E R A ∧ ¬ E R A`
+
+`h := TextII.boundedRussellBoth E A R hR` と置くと、`h.1` は `R` の各元の所属を移し、`h.2` は `R` 自身の所属を否定します。
+-/
 TheoremDoc TextII.boundedRussellBoth as "TextII.boundedRussellBoth"
-/-- 具体例：二つの対象に自己所属はない。 -/
+
+/--
+`TextII.toyNoSelf x : ¬ TextII.toyMem x x`
+
+`x : Bool` のどちらの値でも、自分自身には属しません。`hx : TextII.toyMem x true` に対し、`⟨hx, TextII.toyNoSelf x⟩` で限定条件の右辺を作れます。
+-/
 TheoremDoc TextII.toyNoSelf as "TextII.toyNoSelf"
-/-- 具体例：R(A)=Aとなる場合。 -/
+
+/--
+`TextII.toyBounded : TextII.BoundedRussellSpec TextII.toyMem true true`
+
+出発点にも結果にも `true` を指定できます。`TextII.toyBounded x` の順方向は、`x` の所属に自己所属の否定を添えます。逆方向は連言の第一成分を返します。
+-/
 TheoremDoc TextII.toyBounded as "TextII.toyBounded"
-/-- 補充演習B：限定された集合形成から普遍集合を否定する。 -/
+
+/--
+`TextII.noUniversalGivenBounded E : (∀ A, ∃ R, TextII.BoundedRussellSpec E A R) → ¬ ∃ V, ∀ x, E x V`
+
+仮定 `hSep` がすべての `A` に対して限定条件を満たす `R` を保証するとき、`TextII.noUniversalGivenBounded E hSep` は普遍集合の存在を否定します。候補 `V` を範囲に選ぶのが要点です。
+-/
 TheoremDoc TextII.noUniversalGivenBounded as "TextII.noUniversalGivenBounded"
-/-- 補充演習C：Russellの逆理を直接証明する。 -/
+
+/--
+`TextII.russellDirect E R : TextII.RussellSpec E R → False`
+
+`TextII.russellDirect E R hR` は、`hR R` の順方向から自己所属を否定し、逆方向で自己所属を得ます。順方向を扱う `TextII.cantorNegOfIff` だけを補題として使い、排中律を使わずに矛盾を導きます。
+-/
 TheoremDoc TextII.russellDirect as "TextII.russellDirect"

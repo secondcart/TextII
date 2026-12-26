@@ -4,22 +4,22 @@ open Set
 
 World "NaiveSetTheory"
 Level 9
-Title "グラフは直積の冪集合の元"
+Title "グラフそのものはどの冪集合の元か"
 
 Introduction "
-写像をグラフとして扱えば、直積の冪集合から条件を満たす候補を選ぶという集合論的な構成につながります。ここでは Lean の型と既存の関数を使います。
+第8問ではグラフ上の一点を見ました。グラフ全体を一つの元として見ると、直積型の全体集合の冪集合に入るのはなぜでしょうか。
 "
 
-/-- グラフは直積の冪集合の元。 -/
+/-- グラフそのものはどの冪集合の元か。 -/
 Statement {α β : Type*} (f : α → β) : TextII.graphOf f ∈ Set.powerset (Set.univ : Set (α × β)) := by
-  Hint "グラフに属する順序対を取ります。"
+  Hint "冪集合への所属を包含と読み、グラフに属する組を一つ取りましょう。"
   Hint (hidden := true) "入力例　`intro p hp`"
   intro p hp
-  Hint "型 {α} × {β} の全体集合に属することは定義上 `True` です。"
-  Hint (hidden := true) "入力例　`exact True.intro`"
-  exact True.intro
+  Hint "`{p}` の型が `{α} × {β}` だと分かっています。どの元も `Set.univ` に属するという定理を使いましょう。"
+  Hint (hidden := true) "入力例　`exact Set.mem_univ {p}`"
+  exact Set.mem_univ p
 
 Conclusion "
 ### 証明を振り返る
-グラフの各点は入力の型と出力の型の直積に属します。この包含を冪集合の言葉に直すと、グラフ自身が冪集合の一つの元になります。
+`Set.mem_univ p` は、直積型のどの組にも使えます。グラフの方程式を証明する仮定 `hp` は不要です。ここではグラフが直積の部分集合であることだけを使いました。
 "

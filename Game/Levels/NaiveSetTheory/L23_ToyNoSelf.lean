@@ -4,21 +4,22 @@ open Set
 
 World "NaiveSetTheory"
 Level 23
-Title "具体例：二つの対象に自己所属はない"
+Title "二対象の模型　自己所属を調べる"
 
 Introduction "
-空集合と、空集合だけを含む集合を二つの記号で表します。両方について E の真偽を書き出し、自己所属するものがあるかを調べてください。
-
-否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
+第22問では左右に異なる値を置きました。同じ値を置いても、所属の二条件をともに満たせますか。
 "
 
-/-- 具体例：二つの対象に自己所属はない。 -/
+/-- 二対象の模型　自己所属を調べる。 -/
 Statement (x : Bool) : ¬ TextII.toyMem x x := by
-  Hint "`false` と `true` の場合に分け、定義と `Bool` の等号を簡約します。"
+  Hint "`{x}` の値は二通りです。それぞれについて `TextII.toyMem` を開き、等式を簡約しましょう。"
   Hint (hidden := true) "入力例　`cases {x} <;> simp [TextII.toyMem]`"
   cases x <;> simp [TextII.toyMem]
 
+NewTheorem TextII.toyNoSelf
+DisabledTheorem TextII.toyNoSelf
+
 Conclusion "
 ### 証明を振り返る
-所属には左が `false` で右が `true` という条件が要ります。同じ値が両方を満たすことはないので、どちらの対象にも自己所属はありません。
+`x = false` なら右側の条件、`x = true` なら左側の条件が破れます。`cases x` は `Bool` の二つの値を調べる操作です。任意の命題に排中律を適用する必要はありません。
 "

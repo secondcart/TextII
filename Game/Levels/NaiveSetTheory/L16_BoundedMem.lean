@@ -4,21 +4,26 @@ open Set
 
 World "NaiveSetTheory"
 Level 16
-Title "限定されたRussellの条件"
+Title "範囲を A に限った Russell の条件"
 
 Introduction "
-出発点 A に限定すると、R への所属は A への所属と自己所属の否定の連言になります。R の存在は `hR` を通じて仮定します。
+第10問で調べた範囲を、すでにある `A` の元だけに限ると、どんな条件が一つ増えますか。
+
+`TextII.BoundedRussellSpec E A R` は `∀ x, E x R ↔ E x A ∧ ¬ E x x` を表します。この条件を満たす対象をここでは `R(A)` と書きます。`R` の存在や一意性は定義からは従いません。
 "
 
-/-- 限定されたRussellの条件。 -/
+/-- 範囲を A に限った Russell の条件。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R x : U) (hR : TextII.BoundedRussellSpec E A R) : E x R ↔ E x A ∧ ¬ E x x := by
-  Hint "条件を任意の {x} に適用します。右辺には {A} への所属が加わっています。"
+  Hint "`{hR}` が与える同値を `{x}` に当てはめて、範囲を指定する条件を確かめましょう。"
   Hint (hidden := true) "入力例　`exact {hR} {x}`"
   exact hR x
 
 NewDefinition TextII.BoundedRussellSpec
 
+NewTheorem TextII.boundedRussellMem
+DisabledTheorem TextII.boundedRussellMem
+
 Conclusion "
 ### 証明を振り返る
-出発点を A に限定すると、R に入るには自己所属しないことに加え、A の元であることも必要です。この追加条件が自己代入の結果を変えます。
+`x` を残すには、`x` が `A` に属し、自分自身には属さないことが必要です。`x = R` としたときにも、右辺には `E R A` が残ります。
 "

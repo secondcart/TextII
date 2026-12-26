@@ -119,11 +119,11 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
-        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md') in final_solution, (world, 'summary')
-    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem'):
+        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md').replace('../zfcaxioms', 'world23.md') in final_solution, (world, 'summary')
+    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory'):
         starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
         assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
     counts[name] = len(files)
@@ -197,7 +197,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'CardinalityBijections' and i in (26, 36, 53))
                 or (name == 'CountableSets' and i in (17, 30, 56))
                 or (name == 'UncountableSets' and i in (8, 30, 44))
-                or (name == 'CantorTheorem' and i in (8, 28, 33))):
+                or (name == 'CantorTheorem' and i in (8, 28, 33))
+                or (name == 'NaiveSetTheory' and i in (12, 21, 26))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -230,6 +231,15 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'NaiveSetTheory':
+                if i == 12:
+                    assert all(w in answer for w in ('E x b → ¬ E x x', '¬ E x x → E x b', '排中律')), file
+                if i == 21:
+                    figure = 'world22-membership.svg'
+                    assert f']({figure})' in answer and (root/'docs'/figure).is_file(), file
+                    assert all(w in answer for w in ('R(A)=A', r'A\notin A', 'false', 'true')), file
+                if i == 26:
+                    assert all(w in answer for w in ('f d = D', 'R ∈ V', 'noSurjViaSeparation')), file
             if name == 'CantorTheorem':
                 if i == 8:
                     for n in range(3):
@@ -395,7 +405,7 @@ for number, name in enumerate(worlds, 1):
             if i in (25, 27):
                 assert '`Set ℕ` 全体' in intro, file
         guidance = '\n'.join([title, intro, *prompts])
-        forbidden = re.search(r'途中で使う|第\d+ワールド|(?:補充|準備|補足)：|\bcalc\b', guidance)
+        forbidden = re.search(r'途中で使う|第\d+ワールド|(?:補充|補充演習[A-ZＡ-Ｚ]|準備|補足)：|\bcalc\b', guidance)
         assert not forbidden, (file, 'review visible wording', forbidden[0])
         if name == 'Bijections':
             tactics = [t.strip() for _, _, t in groups]
@@ -503,15 +513,38 @@ for number, name in enumerate(worlds, 1):
                 assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         if (name, i) == ('CompositionQuotients', 11):
             assert '`s.r a b`' in intro and '`s a b`' in intro, file
-        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem'):
+        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory'):
             tactics = [t.strip() for _, _, t in groups]
             assert 'Exercise' not in file.stem and not re.search(r'exercise(?:19|20|21)_|cantorExercise', src), file
             assert not re.search(
                 r'ここで示すのは|式を整理して|途中で.*どの条件に|終域の元を先に固定|二つの入力に対して出力が等しいと仮定'
                 r'|等号の両辺を定義どおりに|左側から右側を導くとき|否定の中身を|最初に選ぶ対象と|まず手で候補を'
-                r'|任意の元を一つ選び|任意演習|あらかじめ古典|各段階で仮定とゴールの対応', intro), (file, 'generic introduction')
+                r'|任意の元を一つ選び|任意演習|あらかじめ古典|各段階で仮定とゴールの対応'
+                r'|左側から任意の元を一つ取り|本来説明問題', intro), (file, 'generic introduction')
             assert prompts[0].rstrip('"').strip() not in intro, (file, 'introduction repeats first hint')
-            assert not any('fun ' in t or t == 'apply Set.ext' for t in tactics), file
+            # Levels 13 and 15 pass a predicate to Unrestricted.
+            if name == 'NaiveSetTheory' and i in (13, 15):
+                assert any('h (fun x =>' in t for t in tactics), file
+            else:
+                assert not any('fun ' in t or t == 'apply Set.ext' for t in tactics), file
+        if name == 'NaiveSetTheory':
+            assert not re.search(r'補充演習|この問題から|本来説明問題', guidance), file
+            if i == 9:
+                assert 'Set.mem_univ' in tactics[-1], file
+            if i in (10, 13, 16):
+                assert ('存在' in intro if i != 13 else '公理図式' in intro), file
+            if i in (11, 12, 18, 19, 20, 27):
+                assert '排中律' in recap, file
+            if i in (14, 17, 20, 21, 26, 27):
+                assert recap.startswith('### 紙の証明\n'), file
+                proof_text = recap.split('### 紙で考える課題')[0]
+                assert not re.search(r'(?:である|となる|存在する|仮定する|得られる|従う|矛盾する|作れる)。', proof_text), file
+            if i == 26:
+                assert any('第20問' in msg for msg in prompts) and 'hSep' in intro, file
+            if i == 27:
+                assert '第11問' in intro and '第21回第4問' in intro, file
+                assert any('TextII.cantorNegOfIff' in t for t in tactics) and any('.mpr' in t for t in tactics), file
+                assert all(k in summary for k in ('型', '無制限な内包', 'Russell', 'R(A) ∉ A', '普遍集合', '排中律')), world
         if name == 'CantorTheorem':
             assert not prepared and 'この性質の前半' not in src, file
             if i in (15, 17, 27):
@@ -522,7 +555,7 @@ for number, name in enumerate(worlds, 1):
                 visible = '\n'.join((intro, *prompts))
                 assert not re.search(r'(?:2|two|true)`?\s*(?:だけ|のみ)|\{(?:2|two|true)\}', visible), file
             if i == 12:
-                assert '第8問' in prompts[-1], file
+                assert '第8問' in prompts[-1] and '型 に' not in prompts[0], file
             if i in (5, 8, 29, 33):
                 assert '排中律' in intro + recap, file
             if i == 30:
@@ -758,7 +791,7 @@ for folder in ('Topics', 'Doc'):
                     own_note = key in passage and any(
                         key in line.split()[1:] for line in level.read_text(encoding='utf-8').splitlines()
                         if line.startswith('NewDefinition '))
-                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem')
+                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory')
                             or (declaration not in source and not own_note)):
                         copies.add((topic.name, key, level.name))
                     else:
@@ -784,7 +817,6 @@ legacy_limits = {
     'Topics/Connectives.lean': 3,
     'Topics/EquivalenceRelations.lean': 4,
     'Topics/Inference.lean': 2,
-    'Topics/NaiveSetTheory.lean': 27,
     'Topics/NaturalConstruction.lean': 55,
     'Topics/NumberConstruction.lean': 115,
     'Topics/PowersetsProducts.lean': 3,
@@ -1008,7 +1040,8 @@ topics18 = (root/'Game/Topics/CardinalityBijections.lean').read_text(encoding='u
 topics19 = (root/'Game/Topics/CountableSets.lean').read_text(encoding='utf-8')
 topics20 = (root/'Game/Topics/UncountableSets.lean').read_text(encoding='utf-8')
 topics21 = (root/'Game/Topics/CantorTheorem.lean').read_text(encoding='utf-8')
-for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32)]:
+topics22 = (root/'Game/Topics/NaiveSetTheory.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32), (topics22, 27)]:
     entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
     assert len(entries) == len({key for _, key in entries}) == count
     for description, key in entries:
@@ -1126,10 +1159,24 @@ supplement21 = (root/'Test/World21Supplement.lean').read_text(encoding='utf-8')
 for lemma in ('TextII.cantorNoSurj', 'TextII.cantorDecode', 'TextII.cantorNoReverseInj',
               'World21.directNoInj', 'World21.directNoEmbedding'):
     assert f'#print axioms {lemma}\n' in supplement21, lemma
-topics22 = (root/'Game/Topics/NaiveSetTheory.lean').read_text(encoding='utf-8')
+levels22 = sorted((root/'Game/Levels/NaiveSetTheory').glob('L*.lean'))
 for i, lemma in [(1, 'memRestrictSet'), (2, 'restrictSetSubset'), (10, 'russellSelf'), (11, 'russellContradiction'), (12, 'noRussellObject'), (13, 'unrestrictedGivesRussell'), (14, 'unrestrictedImpossible'), (15, 'unrestrictedGivesUniversal'), (16, 'boundedRussellMem'), (17, 'boundedRussellSubset'), (18, 'boundedRussellNoSelf'), (19, 'boundedRussellIff'), (20, 'boundedRussellNotMem'), (21, 'boundedRussellBoth'), (23, 'toyNoSelf'), (24, 'toyBounded'), (26, 'noUniversalGivenBounded'), (27, 'russellDirect')]:
     example = expected[667+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics22, lemma
+    # The student can read the entry while proving it, but cannot cite it yet.
+    lesson = levels22[i-1].read_text(encoding='utf-8')
+    assert re.findall(r'^NewTheorem (.+)$', lesson, re.M) == ['TextII.' + lemma], (i, 'unlock')
+    disabled = {'TextII.' + lemma}
+    if i == 27:
+        disabled.update('TextII.' + k for k in ('russellSelf', 'russellContradiction',
+                                                 'noRussellObject', 'cantorNotIffNot'))
+    rows = re.findall(r'^DisabledTheorem (.+)$', lesson, re.M)
+    assert len(rows) == 1 and set(rows[0].split()) == disabled, (i, 'direct proof restrictions')
+    assert not disabled.intersection(occurrences(example)), (i, 'proof uses disabled theorem')
+supplement22 = (root/'Test/World22Supplement.lean').read_text(encoding='utf-8')
+for lemma in ('TextII.russellContradiction', 'TextII.boundedRussellNotMem', 'TextII.noUniversalGivenBounded',
+              'noVillageBarber', 'pairBounded', 'noSurjViaSeparation', 'noInjViaSeparation', 'russellDirectNested'):
+    assert f'#print axioms {lemma}\n' in supplement22, lemma
 assert len(list((root/'Game/Levels/NaiveSetTheory').glob('L*.lean'))) == 27
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/NaiveSetTheory').glob('L*.lean'))
 assert re.findall(r'^import (.+)$', topics22, re.M) == ['Game.Topics.CantorTheorem']

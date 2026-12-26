@@ -98,6 +98,8 @@
 
 [第21回の改訂](REVIEW_CHANGES.md#第21回の改訂) では、どんな表からも漏れる部分集合を [対角成分の図](docs/world21-diagonal.svg) で調べます。[第8・28・33問の紙の課題](docs/world21.md) には解答例があります。[補助教材](Test/World21Supplement.lean) では、冪集合から元の型への単射を、復号写像を使わず直接否定する方法も試せます。
 
+[第22回の改訂](REVIEW_CHANGES.md#第22回の改訂) では、「自分自身に属さない」という条件を、すべての対象に使う場合と、すでにある集合の中で使う場合とで比べます。[第12・21・26問の紙の課題](docs/world22.md)、[二つの範囲の比較図](docs/world22-membership.svg)、[Lean の補助教材](Test/World22Supplement.lean) を用意しました。
+
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
 Lean 4.36.0、GameServer v4.36.0 と `lake-manifest.json` の依存関係を使います。WSL2 では Linux 側のホームディレクトリで作業できます。初回は mathlib のキャッシュを取得します。
@@ -128,6 +130,7 @@ lake env lean Test/World18Supplement.lean
 lake env lean Test/World19Supplement.lean
 lake env lean Test/World20Supplement.lean
 lake env lean Test/World21Supplement.lean
+lake env lean Test/World22Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py

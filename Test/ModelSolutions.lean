@@ -5088,97 +5088,97 @@ example (α : Type*) : ¬ TextII.SizeLE (Set α) α := by
   rcases h with ⟨e⟩
   exact TextII.cantorNoReverseInj e e.injective
 
--- 22.1 限定された集合形成：所属条件
+-- 22.1 集合を条件で絞るときの所属
 example {α : Type*} (A : Set α) (P : α → Prop) (x : α) : x ∈ TextII.restrictSet A P ↔ x ∈ A ∧ P x := by
   rfl
 
--- 22.2 限定して作った集合は元の集合の部分集合
+-- 22.2 絞った後の集合は元の集合に含まれる
 example {α : Type*} (A : Set α) (P : α → Prop) : TextII.restrictSet A P ⊆ A := by
   intro x hx
   exact hx.1
 
--- 22.3 限定した集合に属することを証明する
+-- 22.3 二つの条件から所属を示す
 example {α : Type*} (A : Set α) (P : α → Prop) (x : α) (hx : x ∈ A) (hp : P x) : x ∈ TextII.restrictSet A P := by
   apply (TextII.memRestrictSet A P x).mpr
   exact ⟨hx, hp⟩
 
--- 22.4 具体例：2は限定した集合に属する
+-- 22.4 整数の例　2 は絞った後も残るか
 example : (2 : ℤ) ∈ TextII.nonnegativeSmallInts := by
   change (-3 ≤ (2 : ℤ) ∧ 2 ≤ 3) ∧ 0 ≤ 2
   norm_num
 
--- 22.5 具体例：−2は条件を満たさない
+-- 22.5 整数の例　−2 が残らない理由
 example : (-2 : ℤ) ∉ TextII.nonnegativeSmallInts := by
   change ¬ ((-3 ≤ (-2 : ℤ) ∧ -2 ≤ 3) ∧ 0 ≤ -2)
   norm_num
 
--- 22.6 具体例：4は出発点の集合に属さない
+-- 22.6 整数の例　4 が残らない理由
 example : (4 : ℤ) ∉ TextII.nonnegativeSmallInts := by
   change ¬ ((-3 ≤ (4 : ℤ) ∧ 4 ≤ 3) ∧ 0 ≤ 4)
   norm_num
 
--- 22.7 型で限定された内包的記法
+-- 22.7 型が決める範囲　非負整数全体
 example (x : ℤ) : x ∈ TextII.allNonnegativeInts ↔ 0 ≤ x := by
   rfl
 
--- 22.8 写像のグラフへの所属
+-- 22.8 写像のグラフに入る組
 example {α β : Type*} (f : α → β) (x : α) : (x, f x) ∈ TextII.graphOf f := by
   rfl
 
--- 22.9 グラフは直積の冪集合の元
+-- 22.9 グラフそのものはどの冪集合の元か
 example {α β : Type*} (f : α → β) : TextII.graphOf f ∈ Set.powerset (Set.univ : Set (α × β)) := by
   intro p hp
-  exact True.intro
+  exact Set.mem_univ p
 
--- 22.10 Russellの条件に自分自身を代入する
+-- 22.10 Russell の条件に R 自身を代入する
 example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : E R R ↔ ¬ E R R := by
   exact hR R
 
--- 22.11 Russellの逆理：仮定から矛盾
+-- 22.11 自己所属の同値から矛盾を導く
 example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : False := by
   have h : E R R ↔ ¬ E R R := TextII.russellSelf E R hR
   exact TextII.cantorNotIffNot (E R R) h
 
--- 22.12 Russellの条件を満たす対象は存在しない
+-- 22.12 Russell の条件を満たす対象は存在しない
 example {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, TextII.RussellSpec E R := by
   intro h
   rcases h with ⟨R, hR⟩
   exact TextII.russellContradiction E R hR
 
--- 22.13 無制限な内包からRussellの条件を得る
+-- 22.13 無制限な内包に Russell の条件を使う
 example {U : Type*} (E : U → U → Prop) (h : TextII.Unrestricted E) : ∃ R : U, TextII.RussellSpec E R := by
   exact h (fun x => ¬ E x x)
 
--- 22.14 無制限な内包原理は成立しない
+-- 22.14 無制限な内包が破綻する理由
 example {U : Type*} (E : U → U → Prop) : ¬ TextII.Unrestricted E := by
   intro h
   have hex : ∃ R : U, TextII.RussellSpec E R := TextII.unrestrictedGivesRussell E h
   exact TextII.noRussellObject E hex
 
--- 22.15 無制限な内包を仮定すると普遍集合が得られる
+-- 22.15 すべての対象を含む普遍集合
 example {U : Type*} (E : U → U → Prop) (h : TextII.Unrestricted E) : ∃ V : U, ∀ x : U, E x V := by
   rcases h (fun x => x = x) with ⟨V, hV⟩
   refine ⟨V, ?_⟩
   intro x
   exact (hV x).mpr rfl
 
--- 22.16 限定されたRussellの条件
+-- 22.16 範囲を A に限った Russell の条件
 example {U : Type*} (E : U → U → Prop) (A R x : U) (hR : TextII.BoundedRussellSpec E A R) : E x R ↔ E x A ∧ ¬ E x x := by
   exact hR x
 
--- 22.17 補充演習A：R(A)はAの部分集合
+-- 22.17 R(A) は A の部分集合
 example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : TextII.ObjectSubset E R A := by
   intro x hx
   have h : E x A ∧ ¬ E x x := (hR x).mp hx
   exact h.1
 
--- 22.18 限定されたRussellの対象も自己所属しない
+-- 22.18 R(A) は自分自身に属するか
 example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R R := by
   intro hRR
   have h : E R A ∧ ¬ E R R := (hR R).mp hRR
   exact h.2 hRR
 
--- 22.19 追加仮定の下で自己所属と否定が同値になる
+-- 22.19 R が A に属すると仮定したら
 example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) (hRA : E R A) : E R R ↔ ¬ E R R := by
   constructor
   intro hRR
@@ -5188,27 +5188,27 @@ example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussell
   have h : E R A ∧ ¬ E R R := ⟨hRA, hnRR⟩
   exact (hR R).mpr h
 
--- 22.20 R(A)はAの元ではない
+-- 22.20 R(A) は A の元にはならない
 example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : ¬ E R A := by
   intro hRA
   have hi : E R R ↔ ¬ E R R := TextII.boundedRussellIff E A R hR hRA
   exact TextII.cantorNotIffNot (E R R) hi
 
--- 22.21 部分集合であることと元でないことは両立する
+-- 22.21 R(A) ⊆ A と R(A) ∉ A は両立する
 example {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : TextII.ObjectSubset E R A ∧ ¬ E R A := by
   constructor
   exact TextII.boundedRussellSubset E A R hR
   exact TextII.boundedRussellNotMem E A R hR
 
--- 22.22 具体例：空集合は空集合だけを含む集合に属する
+-- 22.22 二対象の模型　唯一の所属
 example : TextII.toyMem false true := by
   exact ⟨rfl, rfl⟩
 
--- 22.23 具体例：二つの対象に自己所属はない
+-- 22.23 二対象の模型　自己所属を調べる
 example (x : Bool) : ¬ TextII.toyMem x x := by
   cases x <;> simp [TextII.toyMem]
 
--- 22.24 具体例：R(A)=Aとなる場合
+-- 22.24 二対象の模型　絞り込んでも変わらない例
 example : TextII.BoundedRussellSpec TextII.toyMem true true := by
   intro x
   constructor
@@ -5217,11 +5217,11 @@ example : TextII.BoundedRussellSpec TextII.toyMem true true := by
   intro hx
   exact hx.1
 
--- 22.25 具体例：包含と非所属を同時に証明する
+-- 22.25 二対象の模型　自分の部分集合でも自分の元ではない
 example : TextII.ObjectSubset TextII.toyMem true true ∧ ¬ TextII.toyMem true true := by
   exact TextII.boundedRussellBoth TextII.toyMem true true TextII.toyBounded
 
--- 22.26 補充演習B：限定された集合形成から普遍集合を否定する
+-- 22.26 限定された集合形成から普遍集合を否定する
 example {U : Type*} (E : U → U → Prop) (hSep : ∀ A : U, ∃ R : U, TextII.BoundedRussellSpec E A R) : ¬ ∃ V : U, ∀ x : U, E x V := by
   intro h
   rcases h with ⟨V, hV⟩
@@ -5229,10 +5229,10 @@ example {U : Type*} (E : U → U → Prop) (hSep : ∀ A : U, ∃ R : U, TextII.
   have hn : ¬ E R V := TextII.boundedRussellNotMem E V R hR
   exact hn (hV R)
 
--- 22.27 補充演習C：Russellの逆理を直接証明する
+-- 22.27 Russell の逆理を同値の二方向から示す
 example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R) : False := by
   have hi : E R R ↔ ¬ E R R := hR R
-  have hn : ¬ E R R := fun hp => (hi.mp hp) hp
+  have hn : ¬ E R R := TextII.cantorNegOfIff (E R R) hi
   have hp : E R R := hi.mpr hn
   exact hn hp
 

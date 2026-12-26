@@ -4,29 +4,32 @@ open Set
 
 World "NaiveSetTheory"
 Level 17
-Title "補充演習A：R(A)はAの部分集合"
+Title "R(A) は A の部分集合"
 
 Introduction "
-A の元のうち自分自身に属さないものを集めて R とします。R 自身を代入した式には、R が A の元であるという条件が残ります。
+第2問では、絞り込むと元が増えないことを示しました。所属を `E` で表した場合にも、同じ議論ができますか。
 
-途中で `E x A ∧ ¬E x x` が分かると、どの条件に使えるでしょうか。
+`TextII.ObjectSubset E R A` は `∀ x, E x R → E x A` の略です。
 "
 
-/-- 補充演習A：R(A)はAの部分集合。 -/
+/-- R(A) は A の部分集合。 -/
 Statement {U : Type*} (E : U → U → Prop) (A R : U) (hR : TextII.BoundedRussellSpec E A R) : TextII.ObjectSubset E R A := by
-  Hint "{R} に属する任意の対象 x を取ります。"
+  Hint "`{R}` 自身を調べる前に、`{R}` に属する任意の対象とその所属の証明を受け取りましょう。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "限定された所属条件の順方向を適用します。"
+  Hint (strict := true) "`{hx}` を `{hR} {x}` の順方向に渡すと、`{x}` について二つのことが分かります。"
   Hint (hidden := true) (strict := true) "入力例　`have h : {E} {x} {A} ∧ ¬ {E} {x} {x} := ({hR} {x}).mp {hx}`"
   have h : E x A ∧ ¬ E x x := (hR x).mp hx
-  Hint "連言の第一成分が {A} への所属です。"
+  Hint "`{h}` のうち、`{x}` が範囲に入っていると示す成分を取り出します。"
   Hint (hidden := true) "入力例　`exact {h}.1`"
   exact h.1
 
 NewDefinition TextII.ObjectSubset
 
+NewTheorem TextII.boundedRussellSubset
+DisabledTheorem TextII.boundedRussellSubset
+
 Conclusion "
 ### 紙の証明
-R の元 x は、限定された所属条件から A の元であり、さらに自己所属しない。このうち前半を使えば、R のすべての元が A に入る。これが R が A の部分集合だという主張である。
+`R` の元 `x` を任意に取ります。限定された条件から、`x` は `A` に属し、かつ自分自身には属しません。前半を使うと、`R` のどの元も `A` に属すると分かります。これが `R ⊆ A` です。
 "

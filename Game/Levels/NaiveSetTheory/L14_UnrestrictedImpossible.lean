@@ -4,27 +4,28 @@ open Set
 
 World "NaiveSetTheory"
 Level 14
-Title "無制限な内包原理は成立しない"
+Title "無制限な内包が破綻する理由"
 
 Introduction "
-この問題は本来説明問題です。ここではその答えを命題として証明します。否定すべきなのは論理そのものではなく、任意の条件から集合が存在するという仮定です。
+第12問と第13問では、同じ存在命題がどんな役割を果たしましたか。この二つの結果をつないで、どの仮定を退けるべきかを確かめましょう。
 "
 
-/-- 無制限な内包原理は成立しない。 -/
+/-- 無制限な内包が破綻する理由。 -/
 Statement {U : Type*} (E : U → U → Prop) : ¬ TextII.Unrestricted E := by
-  Hint "無制限な内包原理を仮定します。"
+  Hint "どの述語にも、それを表す対象があると仮定しましょう。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "自己所属しないという条件を選ぶと Russell の対象が存在するはずです。"
+  Hint (strict := true) "第13問を使うと、どんな対象が存在するはずですか。得られる存在命題に名前を付けましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hex : ∃ R : {U}, TextII.RussellSpec {E} R := TextII.unrestrictedGivesRussell {E} {h}`"
   have hex : ∃ R : U, TextII.RussellSpec E R := TextII.unrestrictedGivesRussell E h
-  Hint "その存在は先ほど否定しました。"
+  Hint "第12問で否定した存在命題が `{hex}` です。その否定に `{hex}` を渡します。"
   Hint (hidden := true) "入力例　`exact TextII.noRussellObject {E} {hex}`"
   exact TextII.noRussellObject E hex
 
-NewTheorem TextII.noRussellObject TextII.unrestrictedGivesRussell
+NewTheorem TextII.unrestrictedImpossible
+DisabledTheorem TextII.unrestrictedImpossible
 
 Conclusion "
 ### 紙の証明
-無制限に集合を作れるなら、自分自身に属さないものだけを集めた R が存在する。R 自身を代入すると、R は自分自身に属するとき、かつそのときに限り自分自身に属さないことになり、矛盾する。
+どんな条件でも、それを満たす対象をすべて集められると仮定します。すると「自分自身に属さない」という条件を満たすものを集めた対象が存在します。これは第12問に反します。したがって無制限な内包は成り立ちません。
 "
