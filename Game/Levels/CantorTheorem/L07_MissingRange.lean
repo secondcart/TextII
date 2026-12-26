@@ -6,29 +6,29 @@ universe cantorU
 
 World "CantorTheorem"
 Level 7
-Title "対角集合は写像の像に含まれない"
+Title "対角集合は写像の値域に入らない"
 
 Introduction "
-もし D がある f(a) と一致したら、a が D に入ることと入らないことが同値になります。まずこの論理的な矛盾を切り出しましょう。
+第6問では一行ずつ違いを示しました。これを「表のどこにもこの集合がない」と、値域 `Set.range f` を使ってどう言い表せますか。
 
-ここで示すのは `TextII.cantorDiagonal f ∉ range f` です。
+値域の元は部分集合です。`D ∈ Set.range f` は、ある入力 `a` で `f a = D` になるという意味です。
 "
 
-/-- 対角集合は写像の像に含まれない。 -/
+/-- 対角集合は写像の値域に入らない。 -/
 Statement {α : Type*} (f : α → Set α) : TextII.cantorDiagonal f ∉ Set.range f := by
-  Hint "像への所属を仮定します。"
+  Hint "対角集合が値域に入ったと仮定し、どこかの行に現れると考えましょう。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "像の定義により原像 a とその等式 ha を取り出します。"
+  Hint "{h} から行番号と、その行が対角集合に等しいという証明を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨a, ha⟩`"
   rcases h with ⟨a, ha⟩
-  Hint "直前の不一致の定理に、等式の向きを反転して適用します。"
+  Hint "第6問の不等式と {ha} では左右が逆です。等式の向きをそろえましょう。"
   Hint (hidden := true) "入力例　`exact TextII.cantorDiagonalNe {f} {a} {ha}.symm`"
   exact TextII.cantorDiagonalNe f a ha.symm
 
-NewTheorem TextII.cantorDiagonalNe TextII.cantorMissingRange
+NewTheorem TextII.cantorDiagonalNe
 
 Conclusion "
 ### 証明を振り返る
-対角集合が像に入るなら、それに写る入力が一つは存在します。どの入力についても値が異なると分かったので、そのような証人はありません。
+`D` が値域に入れば、それを出力する `a` が存在します。しかし第6問より `D ≠ f a` です。等式 `f a = D` の向きを入れ替えると、この不一致に直接反します。
 "

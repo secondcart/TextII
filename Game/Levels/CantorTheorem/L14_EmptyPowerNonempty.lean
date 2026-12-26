@@ -7,17 +7,17 @@ universe cantorU
 
 World "CantorTheorem"
 Level 14
-Title "空集合の冪集合は空ではない"
+Title "空の型の冪集合には元がある"
 
 Introduction "
-空の型から出る写像も考えられます。空の型の部分集合は空集合ただ一つです。その部分集合の集まりが空かどうか考えましょう。
+`Empty` は元を一つも持たない型です。そこから部分集合を一つ作るには、まず `Empty` の元を選ぶ必要があるでしょうか。
 
-ここで示すのは `Nonempty (Set Empty)` です。
+`Empty` と、その部分集合全体を表す型 `Set Empty` を区別しましょう。
 "
 
-/-- 空集合の冪集合は空ではない。 -/
+/-- 空の型の冪集合には元がある。 -/
 Statement : Nonempty (Set Empty) := by
-  Hint "空集合自身が冪集合の一つの元です。"
+  Hint "元が一つもない型でも、いつでも作れる部分集合を一つ挙げられますか。"
   Hint (hidden := true) "入力例　`exact ⟨(∅ : Set Empty)⟩`"
   exact ⟨(∅ : Set Empty)⟩
 
@@ -25,5 +25,5 @@ NewDefinition Empty
 
 Conclusion "
 ### 証明を振り返る
-空集合の部分集合として空集合自身を選べます。出発点に元が一つもなくても、冪集合には少なくとも一つ元があります。
+何も含めないという決め方で `∅ : Set Empty` が得られます。これは `Set Empty` の元を一つ与えるので、`Nonempty (Set Empty)` が成り立ちます。
 "

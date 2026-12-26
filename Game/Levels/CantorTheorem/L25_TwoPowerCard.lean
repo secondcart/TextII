@@ -6,15 +6,17 @@ universe cantorU
 
 World "CantorTheorem"
 Level 25
-Title "二元集合の冪集合の要素数は4"
+Title "Bool の部分集合を数える"
 
 Introduction "
-有限型の部分集合全体の個数は 2 の元の個数乗です。`Fintype.card_set` はこの公式を表します。
+`false` を含めるかどうかを決めたあと、`true` については何通りの選び方が残りますか。
+
+有限型の部分集合の個数を表す公式 `Fintype.card_set` を、第24問の結果と組み合わせます。
 "
 
-/-- 二元集合の冪集合の要素数は4。 -/
+/-- Bool の部分集合を数える。 -/
 Statement : Fintype.card (Set Bool) = 4 := by
-  Hint "冪集合の要素数の公式と直前の要素数の定理で 2 の2乗を計算します。"
+  Hint "部分集合の個数を 2 のべき乗で表して、指数を第24問の要素数に書き換えてから計算しましょう。"
   Hint (hidden := true) "入力例　`norm_num [Fintype.card_set, TextII.cantorTwoCard]`"
   norm_num [Fintype.card_set, TextII.cantorTwoCard]
 
@@ -22,5 +24,5 @@ NewTheorem Fintype.card_set TextII.cantorTwoCard
 
 Conclusion "
 ### 証明を振り返る
-二つの元のそれぞれに含めるかどうかの二通りがあります。全部で 2² = 4 通りとなり、この小さな例でも濃度は増えます。
+どちらも選ばない `∅`、一方だけの `{false}` と `{true}`、両方の `{false, true}` で、ちょうど `2 ^ 2 = 4` 通りです。二つの入力だけではこの四つに届きません。
 "

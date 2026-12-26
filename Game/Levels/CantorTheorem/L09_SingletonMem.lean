@@ -6,17 +6,17 @@ universe cantorU
 
 World "CantorTheorem"
 Level 9
-Title "自分自身は一元集合に属する"
+Title "一点集合に元が入ることを確かめる"
 
 Introduction "
-a を一点集合 {a} に送れば元を失わずに冪集合へ移せます。全射を否定する対角線論法と組み合わせて濃度を比べましょう。
+第8問で全射がないと分かりました。では、異なる入力を区別したまま、各元を部分集合に送れるでしょうか。
 
-ここで示すのは `a ∈ TextII.cantorSingleton a` です。
+候補は `a` を一点集合 `{a}` に送る `TextII.cantorSingleton` です。まず、元を後で取り出す手がかりになる所属を示します。
 "
 
-/-- 自分自身は一元集合に属する。 -/
+/-- 一点集合に元が入ることを確かめる。 -/
 Statement {α : Type*} (a : α) : a ∈ TextII.cantorSingleton a := by
-  Hint "一元集合への所属は元の等号と同値です。"
+  Hint "`Set.mem_singleton_iff` のどちらの向きなら、元どうしの等号から所属を得られますか。"
   Hint (hidden := true) "入力例　`exact Set.mem_singleton_iff.mpr rfl`"
   exact Set.mem_singleton_iff.mpr rfl
 
@@ -24,5 +24,5 @@ NewDefinition TextII.cantorSingleton
 
 Conclusion "
 ### 証明を振り返る
-x を唯一の元とする集合には x が属します。この所属をもう一方の一点集合へ移すと、もとの二元を比較できます。
+`a ∈ {a}` は `a = a` と同値です。二つの一点集合が同じだと仮定すると、この所属をもう一方へ移せます。
 "

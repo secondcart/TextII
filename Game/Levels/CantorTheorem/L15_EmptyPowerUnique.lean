@@ -6,27 +6,24 @@ universe cantorU
 
 World "CantorTheorem"
 Level 15
-Title "空集合の部分集合は空集合だけ"
+Title "空の型の部分集合は空集合だけ"
 
 Introduction "
-空集合と、空集合をただ一つの元として含む集合は異なります。`Set Empty` の元がすべて空集合と一致することを示します。
+第14問で `Set Empty` の元を一つ見つけました。もう一つ、所属の仕方が違う部分集合を作れるでしょうか。
+
+集合の外延性で導入する `x` の型に注目してください。
 "
 
-/-- 空集合の部分集合は空集合だけ。 -/
+/-- 空の型の部分集合は空集合だけ。 -/
 Statement (S : Set Empty) : S = ∅ := by
-  Hint "集合の等号を元ごとの所属条件に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の元 x を取ると、その型は `Empty` です。"
-  Hint (hidden := true) "入力例　`intro x`"
-  intro x
-  Hint "`Empty` にはコンストラクタがないため、場合分けですべての目標が消えます。"
+  Hint "外延性で集合の等号を、一つの元について所属条件を比べる問題に変えます。"
+  Hint (hidden := true) "入力例　`ext x`"
+  ext x
+  Hint "{x} の型は `Empty` です。場合分けをすると、いくつの場合が残るでしょうか。"
   Hint (hidden := true) "入力例　`cases {x}`"
   cases x
 
-NewTheorem TextII.cantorEmptyPowerUnique
-
 Conclusion "
 ### 証明を振り返る
-空集合の部分集合に元があると、その元は空集合にも属してしまいます。よって空集合の部分集合は空集合自身に限られます。
+二つの部分集合に違いがあれば、どちらか一方にだけ属する `x : Empty` が必要です。`Empty` にはそのような元が一つもないので、すべての部分集合が `∅` に一致します。
 "

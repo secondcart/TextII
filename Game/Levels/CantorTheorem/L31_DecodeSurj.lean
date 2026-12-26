@@ -6,20 +6,20 @@ universe cantorU
 
 World "CantorTheorem"
 Level 31
-Title "復号写像は全射"
+Title "復元の等式から復号写像の全射性を得る"
 
 Introduction "
-冪集合から元の集合へ単射があると仮定します。符号を元の部分集合に戻す操作が作れれば、禁止されている全射が得られます。
+第30問では、ある集合を符号化してから復号すると元に戻りました。任意の部分集合を復号結果として得るには、何を入力すればよいでしょうか。
 
-終域の元を先に固定します。それに写る入力を具体的にどう選ぶかがポイントです。
+第14回で調べた、片側の逆写像と全射性の関係を思い出しましょう。
 "
 
-/-- 復号写像は全射。 -/
+/-- 復元の等式から復号写像の全射性を得る。 -/
 Statement {α : Type*} (i : Set α → α) (hi : Function.Injective i) : Function.Surjective (TextII.cantorDecode i) := by
-  Hint "任意の出力 S を取ります。"
+  Hint "復号結果として得たい部分集合を一つ受け取ります。"
   Hint (hidden := true) "入力例　`intro S`"
   intro S
-  Hint "原像として符号 {i} {S} を選び、復元の定理を使います。"
+  Hint "第30問で {S} に戻ったとき、復号写像に何を渡しましたか。その入力と復元の等式を組にしましょう。"
   Hint (hidden := true) "入力例　`exact ⟨{i} {S}, TextII.cantorDecodeEncode {i} {hi} {S}⟩`"
   exact ⟨i S, TextII.cantorDecodeEncode i hi S⟩
 
@@ -27,5 +27,5 @@ NewTheorem TextII.cantorDecodeEncode
 
 Conclusion "
 ### 証明を振り返る
-どの集合にも、その集合自身を符号化した入力があります。復号すると元に戻るため、この復号写像は全射です。
+どんな `S` に対しても、符号 `i S` を復号すれば `S` が得られます。復号写像にとって `i` は右逆写像なので、復号写像は全射です。ここでは第30問で得た等式をそのまま使えます。
 "

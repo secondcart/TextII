@@ -6,21 +6,23 @@ universe cantorU
 
 World "CantorTheorem"
 Level 18
-Title "三元集合の例：対角集合はどの像とも異なる"
+Title "三元集合の対角集合はどの行とも異なる"
 
 Introduction "
-各行の見出しが、その行に書かれた集合に入っているかを調べます。入っていなかった行の見出しだけを対角集合に入れます。
+第17問の表を書き換えても、対角集合が表に現れないという結論は変わるでしょうか。
 
-すべての場合を再計算せず、一般定理を使います。
+今度は行番号 `x` を固定したまま、表の大きさに依存しない理由を探してください。
 "
 
-/-- 三元集合の例：対角集合はどの像とも異なる。 -/
+/-- 三元集合の対角集合はどの行とも異なる。 -/
 Statement (x : TextII.CantorThree) : TextII.cantorDiagonal TextII.cantorThreeMap ≠ TextII.cantorThreeMap x := by
-  Hint "すべての場合を再計算せず、一般定理を使います。"
+  Hint "第6問で使った写像と行番号に、この表と {x} を代入しましょう。"
   Hint (hidden := true) "入力例　`exact TextII.cantorDiagonalNe TextII.cantorThreeMap {x}`"
   exact TextII.cantorDiagonalNe TextII.cantorThreeMap x
 
+NewTheorem TextII.cantorThreeDiagonal
+
 Conclusion "
 ### 証明を振り返る
-入力ごとに自分自身の所属が対角集合と行き先とで異なります。三つの値を一つずつ比較し直さなくても、同じ理由で全ての一致を排除できます。
+`x` の行が `x` を含む条件と、対角集合が `x` を含む条件は互いに否定の関係です。どの表にも当てはまる第6問を使えば、三行を個別に計算する必要はありません。
 "

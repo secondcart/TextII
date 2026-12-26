@@ -6,21 +6,23 @@ universe cantorU
 
 World "CantorTheorem"
 Level 32
-Title "発展：冪集合から元の集合への単射は存在しない"
+Title "冪集合から元の型への単射は存在しない"
 
 Introduction "
-すべての部分集合を元として重複なく符号化できると、すべての部分集合を復号できる全射が存在してしまいます。これは普遍集合の不存在に対応する型理論上の補足です。
+第31問で作れる全射の向きを、第8問が禁止している全射の向きと比べてください。どの仮定に無理があったのでしょうか。
+
+ある符号が、それ自身の表す集合に属するかを問う点に、第22回で扱う Russell の逆理と共通の仕組みがあります。
 "
 
-/-- 発展：冪集合から元の集合への単射は存在しない。 -/
+/-- 冪集合から元の型への単射は存在しない。 -/
 Statement {α : Type*} (i : Set α → α) : ¬ Function.Injective i := by
-  Hint "符号化 {i} が単射だと仮定します。"
+  Hint "符号を見れば元の集合を区別できると仮定します。"
   Hint (hidden := true) "入力例　`intro hi`"
   intro hi
-  Hint (strict := true) "単射から復号写像の全射性を導きます。"
+  Hint (strict := true) "第31問を {hi} に使い、逆方向の写像が全射になることを記録します。"
   Hint (hidden := true) (strict := true) "入力例　`have hs := TextII.cantorDecodeSurj {i} {hi}`"
   have hs := TextII.cantorDecodeSurj i hi
-  Hint "しかし、元の型から冪集合への全射は存在しません。"
+  Hint "第8問に復号写像を渡すと、いま得た全射性 {hs} と矛盾します。"
   Hint (hidden := true) "入力例　`exact TextII.cantorNoSurj (TextII.cantorDecode {i}) {hs}`"
   exact TextII.cantorNoSurj (TextII.cantorDecode i) hs
 
@@ -28,5 +30,5 @@ NewTheorem TextII.cantorDecodeSurj
 
 Conclusion "
 ### 証明を振り返る
-冪集合から元の集合へ単射があると、符号を復号して逆向きの全射を作れます。これは対角集合を必ず取りこぼすという結論に反します。
+`i : Set α → α` が単射なら、復号写像は `α → Set α` の全射になります。ところがその復号写像にも対角集合があり、必ず値域の外に出ます。この矛盾から `i` は単射ではありえません。
 "

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img" aria-labelledby="title desc">
+<title id="title">第8問　行番号の位置を反転して対角集合を作る</title>
+<desc id="desc">行 n と列 m の交点は m が n より大きいとき 1、それ以外は 0 です。行も列も 0 から 4 までを表示します。対角成分はすべて 0 なので、反転してできる対角集合 D にはすべての行番号が入ります。</desc>
+<rect width="880" height="480" rx="22" fill="#f5f8fc"/>
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#1c3450">
+<text x="272" y="48" font-size="25" fill="#234e98" font-weight="650">m ∈ f(n)  ⇔  m > n</text>
+<text x="686" y="48" font-size="24" fill="#066c60" font-weight="650">n ∈ D  ⇔  n ∉ f(n)</text>
+<path d="M 484 24 V 450" stroke="#d1ddea" stroke-width="2"/>
+<text x="54" y="99" font-size="22" fill="#49647d" font-weight="680">n</text>
+<text x="127" y="99" font-size="22" fill="#49647d" font-weight="600">0</text>
+<text x="199" y="99" font-size="22" fill="#49647d" font-weight="600">1</text>
+<text x="271" y="99" font-size="22" fill="#49647d" font-weight="600">2</text>
+<text x="343" y="99" font-size="22" fill="#49647d" font-weight="600">3</text>
+<text x="415" y="99" font-size="22" fill="#49647d" font-weight="600">4</text>
+<text x="465" y="97" font-size="24" fill="#49647d" font-weight="520">…</text>
+<text x="557" y="99" font-size="20" fill="#234e98" font-weight="660">n ∈ f(n)</text>
+<text x="769" y="99" font-size="20" fill="#066c60" font-weight="660">n ∈ D</text>
+<text x="54" y="149" font-size="22" fill="#49647d" font-weight="600">0</text>
+<rect x="95" y="116" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="127" y="150" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="167" y="116" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="199" y="150" font-size="25" fill="#214881" font-weight="450">1</text>
+<rect x="239" y="116" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="271" y="150" font-size="25" fill="#214881" font-weight="450">1</text>
+<rect x="311" y="116" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="343" y="150" font-size="25" fill="#214881" font-weight="450">1</text>
+<rect x="383" y="116" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="415" y="150" font-size="25" fill="#214881" font-weight="450">1</text>
+<text x="465" y="145" font-size="20" fill="#49647d" font-weight="520">…</text>
+<rect x="525" y="116" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="557" y="150" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="737" y="116" width="64" height="50" rx="9" fill="#066c60"/>
+<text x="769" y="150" font-size="25" fill="white" font-weight="700">1</text>
+<path d="M 608 141 H 714 m -10 -9 l 10 9 -10 9" fill="none" stroke="#47627a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="211" font-size="22" fill="#49647d" font-weight="600">1</text>
+<rect x="95" y="178" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="127" y="212" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="167" y="178" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="199" y="212" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="239" y="178" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="271" y="212" font-size="25" fill="#214881" font-weight="450">1</text>
+<rect x="311" y="178" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="343" y="212" font-size="25" fill="#214881" font-weight="450">1</text>
+<rect x="383" y="178" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="415" y="212" font-size="25" fill="#214881" font-weight="450">1</text>
+<text x="465" y="207" font-size="20" fill="#49647d" font-weight="520">…</text>
+<rect x="525" y="178" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="557" y="212" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="737" y="178" width="64" height="50" rx="9" fill="#066c60"/>
+<text x="769" y="212" font-size="25" fill="white" font-weight="700">1</text>
+<path d="M 608 203 H 714 m -10 -9 l 10 9 -10 9" fill="none" stroke="#47627a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="273" font-size="22" fill="#49647d" font-weight="600">2</text>
+<rect x="95" y="240" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="127" y="274" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="167" y="240" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="199" y="274" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="239" y="240" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="271" y="274" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="311" y="240" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="343" y="274" font-size="25" fill="#214881" font-weight="450">1</text>
+<rect x="383" y="240" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="415" y="274" font-size="25" fill="#214881" font-weight="450">1</text>
+<text x="465" y="269" font-size="20" fill="#49647d" font-weight="520">…</text>
+<rect x="525" y="240" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="557" y="274" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="737" y="240" width="64" height="50" rx="9" fill="#066c60"/>
+<text x="769" y="274" font-size="25" fill="white" font-weight="700">1</text>
+<path d="M 608 265 H 714 m -10 -9 l 10 9 -10 9" fill="none" stroke="#47627a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="335" font-size="22" fill="#49647d" font-weight="600">3</text>
+<rect x="95" y="302" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="127" y="336" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="167" y="302" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="199" y="336" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="239" y="302" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="271" y="336" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="311" y="302" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="343" y="336" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="383" y="302" width="64" height="50" rx="9" fill="#dee9fa"/>
+<text x="415" y="336" font-size="25" fill="#214881" font-weight="450">1</text>
+<text x="465" y="331" font-size="20" fill="#49647d" font-weight="520">…</text>
+<rect x="525" y="302" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="557" y="336" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="737" y="302" width="64" height="50" rx="9" fill="#066c60"/>
+<text x="769" y="336" font-size="25" fill="white" font-weight="700">1</text>
+<path d="M 608 327 H 714 m -10 -9 l 10 9 -10 9" fill="none" stroke="#47627a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="397" font-size="22" fill="#49647d" font-weight="600">4</text>
+<rect x="95" y="364" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="127" y="398" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="167" y="364" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="199" y="398" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="239" y="364" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="271" y="398" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="311" y="364" width="64" height="50" rx="9" fill="#e6edf4"/>
+<text x="343" y="398" font-size="25" fill="#49647d" font-weight="450">0</text>
+<rect x="383" y="364" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="415" y="398" font-size="25" fill="white" font-weight="700">0</text>
+<text x="465" y="393" font-size="20" fill="#49647d" font-weight="520">…</text>
+<rect x="525" y="364" width="64" height="50" rx="9" fill="#234e98"/>
+<text x="557" y="398" font-size="25" fill="white" font-weight="700">0</text>
+<rect x="737" y="364" width="64" height="50" rx="9" fill="#066c60"/>
+<text x="769" y="398" font-size="25" fill="white" font-weight="700">1</text>
+<path d="M 608 389 H 714 m -10 -9 l 10 9 -10 9" fill="none" stroke="#47627a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="449" font-size="28" fill="#49647d" font-weight="520">⋮</text>
+<text x="127" y="449" font-size="28" fill="#49647d" font-weight="520">⋮</text>
+<text x="199" y="449" font-size="28" fill="#49647d" font-weight="520">⋮</text>
+<text x="271" y="449" font-size="28" fill="#49647d" font-weight="520">⋮</text>
+<text x="343" y="449" font-size="28" fill="#49647d" font-weight="520">⋮</text>
+<text x="415" y="449" font-size="28" fill="#49647d" font-weight="520">⋮</text>
+<text x="557" y="449" font-size="28" fill="#49647d" font-weight="520">⋮</text>
+<text x="769" y="449" font-size="28" fill="#49647d" font-weight="520">⋮</text>
+<text x="465" y="449" font-size="26" fill="#49647d" font-weight="520">⋱</text>
+</g>
+</svg>

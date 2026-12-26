@@ -6,28 +6,32 @@ universe cantorU
 
 World "CantorTheorem"
 Level 17
-Title "三元集合の例：対角集合を計算"
+Title "三元集合の表から対角集合を求める"
 
 Introduction "
-f(1) は 1 と 2 の集合、f(2) は空集合、f(3) は 1 と 3 の集合です。対角成分を反転すると 2 だけが残ります。
+三つの行番号のうち、自分の行に入らないものはどれでしょうか。まず各行で、行番号と同じ名前を探してください。
+
+| 行番号 | 行に書かれた集合 |
+| --- | --- |
+| `one` | `{one, two}` |
+| `two` | `∅` |
+| `three` | `{one, three}` |
+
+Lean では行番号の型を `TextII.CantorThree`、表を `TextII.cantorThreeMap` と書きます。
 "
 
-/-- 三元集合の例：対角集合を計算。 -/
+/-- 三元集合の表から対角集合を求める。 -/
 Statement : TextII.cantorDiagonal TextII.cantorThreeMap = ({TextII.CantorThree.two} : Set TextII.CantorThree) := by
-  Hint "集合の等号を所属の同値に変換します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の元 x を取ります。"
-  Hint (hidden := true) "入力例　`intro x`"
-  intro x
-  Hint "三つの場合を調べ、それぞれ対角集合と写像の定義を展開します。"
+  Hint "集合の外延性を使って、行番号を一つ固定します。"
+  Hint (hidden := true) "入力例　`ext x`"
+  ext x
+  Hint "{x} の三つの場合に分けてから、対角集合と表の定義で所属を調べます。"
   Hint (hidden := true) "入力例　`cases {x} <;> simp [TextII.cantorDiagonal, TextII.cantorThreeMap]`"
   cases x <;> simp [TextII.cantorDiagonal, TextII.cantorThreeMap]
 
 NewDefinition TextII.CantorThree TextII.cantorThreeMap
-NewTheorem TextII.cantorThreeDiagonal
 
 Conclusion "
 ### 証明を振り返る
-三つの入力について、自分が自分の行き先に含まれるかを調べます。含まれなかったのは `two` だけなので、対角集合はその一点集合です。
+`one` は最初の行に、`three` は最後の行に入っています。中央の行は空なので `two` はそこに入りません。したがって対角集合は `{two}` です。入力の `one` などは三つの値に付けた名前です。
 "

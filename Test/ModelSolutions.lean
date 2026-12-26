@@ -4929,7 +4929,7 @@ example {α : Type*} (A : Set α) : A ∈ Set.powerset A := by
 example {α : Type*} (f : α → Set α) (a : α) : a ∈ TextII.cantorDiagonal f ↔ a ∉ f a := by
   rfl
 
--- 21.4 論理：P と否定の同値から否定を得る
+-- 21.4 同値の順方向から否定を得る
 example (P : Prop) (h : P ↔ ¬ P) : ¬ P := by
   intro hp
   have hn : ¬ P := h.mp hp
@@ -4942,14 +4942,14 @@ example (P : Prop) : ¬ (P ↔ ¬ P) := by
   have hp : P := h.mpr hn
   exact hn hp
 
--- 21.6 対角集合はどの像とも異なる
+-- 21.6 対角集合はどの行とも異なる
 example {α : Type*} (f : α → Set α) (a : α) : TextII.cantorDiagonal f ≠ f a := by
   intro h
   have hi : a ∈ TextII.cantorDiagonal f ↔ a ∉ f a := TextII.cantorMemDiagonal f a
   rw [← h] at hi
   exact TextII.cantorNotIffNot (a ∈ TextII.cantorDiagonal f) hi
 
--- 21.7 対角集合は写像の像に含まれない
+-- 21.7 対角集合は写像の値域に入らない
 example {α : Type*} (f : α → Set α) : TextII.cantorDiagonal f ∉ Set.range f := by
   intro h
   rcases h with ⟨a, ha⟩
@@ -4961,18 +4961,18 @@ example {α : Type*} (f : α → Set α) : ¬ Function.Surjective f := by
   rcases hf (TextII.cantorDiagonal f) with ⟨d, hd⟩
   exact TextII.cantorDiagonalNe f d hd.symm
 
--- 21.9 自分自身は一元集合に属する
+-- 21.9 一点集合に元が入ることを確かめる
 example {α : Type*} (a : α) : a ∈ TextII.cantorSingleton a := by
   exact Set.mem_singleton_iff.mpr rfl
 
--- 21.10 一元集合への写像は単射
+-- 21.10 一点集合に送る写像は単射
 example {α : Type*} : Function.Injective (TextII.cantorSingleton (α := α)) := by
   intro a b h
   have ha : a ∈ TextII.cantorSingleton a := TextII.cantorSingletonMem a
   rw [h] at ha
   exact Set.mem_singleton_iff.mp ha
 
--- 21.11 冪集合の濃度は元の集合以上
+-- 21.11 一点集合への埋め込みで濃度を比べる
 example (α : Type*) : TextII.SizeLE α (Set α) := by
   exact ⟨TextII.cantorSingletonEmbedding α⟩
 
@@ -4982,33 +4982,31 @@ example (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
   rcases h with ⟨e⟩
   exact TextII.cantorNoSurj e e.surjective
 
--- 21.13 Cantorの定理
+-- 21.13 Cantor の定理
 example (α : Type*) : TextII.SizeLT α (Set α) := by
   constructor
   exact TextII.cantorSizeLE α
   exact TextII.cantorNoEquiv α
 
--- 21.14 空集合の冪集合は空ではない
+-- 21.14 空の型の冪集合には元がある
 example : Nonempty (Set Empty) := by
   exact ⟨(∅ : Set Empty)⟩
 
--- 21.15 空集合の部分集合は空集合だけ
+-- 21.15 空の型の部分集合は空集合だけ
 example (S : Set Empty) : S = ∅ := by
-  apply Set.ext
-  intro x
+  ext x
   cases x
 
--- 21.16 空集合にもCantorの定理が成立
+-- 21.16 空の型にも Cantor の定理が成り立つ
 example : TextII.SizeLT Empty (Set Empty) := by
   exact TextII.cantorStrict Empty
 
--- 21.17 三元集合の例：対角集合を計算
+-- 21.17 三元集合の表から対角集合を求める
 example : TextII.cantorDiagonal TextII.cantorThreeMap = ({TextII.CantorThree.two} : Set TextII.CantorThree) := by
-  apply Set.ext
-  intro x
+  ext x
   cases x <;> simp [TextII.cantorDiagonal, TextII.cantorThreeMap]
 
--- 21.18 三元集合の例：対角集合はどの像とも異なる
+-- 21.18 三元集合の対角集合はどの行とも異なる
 example (x : TextII.CantorThree) : TextII.cantorDiagonal TextII.cantorThreeMap ≠ TextII.cantorThreeMap x := by
   exact TextII.cantorDiagonalNe TextII.cantorThreeMap x
 
@@ -5020,27 +5018,27 @@ example (α : Type*) : TextII.SizeLT (Set α) (Set (Set α)) := by
 example (α : Type*) : TextII.SizeLT (Set (Set α)) (Set (Set (Set α))) := by
   exact TextII.cantorStrict (Set (Set α))
 
--- 21.21 濃度には最大のものがない
+-- 21.21 同じ宇宙レベルでも濃度に最大はない
 example (α : Type cantorU) : ∃ β : Type cantorU, TextII.SizeLT α β := by
   exact ⟨Set α, TextII.cantorStrict α⟩
 
--- 21.22 二元集合から冪集合への単射
+-- 21.22 Bool から冪集合への単射
 example : Function.Injective (TextII.cantorSingleton (α := Bool)) := by
   exact TextII.cantorSingletonInj
 
--- 21.23 Cantorの定理による証明
+-- 21.23 Cantor の定理で Bool と冪集合の全単射を否定する
 example : ¬ Nonempty (Bool ≃ Set Bool) := by
   exact TextII.cantorNoEquiv Bool
 
--- 21.24 二元集合の要素数は2
+-- 21.24 Bool の要素数を調べる
 example : Fintype.card Bool = 2 := by
   decide
 
--- 21.25 二元集合の冪集合の要素数は4
+-- 21.25 Bool の部分集合を数える
 example : Fintype.card (Set Bool) = 4 := by
   norm_num [Fintype.card_set, TextII.cantorTwoCard]
 
--- 21.26 要素数による全単射の不存在
+-- 21.26 要素数で Bool と冪集合の全単射を否定する
 example : ¬ Nonempty (Bool ≃ Set Bool) := by
   intro h
   rcases h with ⟨e⟩
@@ -5049,45 +5047,42 @@ example : ¬ Nonempty (Bool ≃ Set Bool) := by
   have h4 := TextII.cantorTwoPowerCard
   omega
 
--- 21.27 対角集合を求める
+-- 21.27 Bool の表から対角集合を求める
 example : TextII.cantorDiagonal TextII.cantorTwoMap = ({true} : Set Bool) := by
-  apply Set.ext
-  intro x
+  ext x
   cases x <;> simp [TextII.cantorDiagonal, TextII.cantorTwoMap]
 
--- 21.28 二つの像と異なる
+-- 21.28 Bool の対角集合と二つの行を比べる
 example : TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap false ∧ TextII.cantorDiagonal TextII.cantorTwoMap ≠ TextII.cantorTwoMap true := by
   constructor
   exact TextII.cantorDiagonalNe TextII.cantorTwoMap false
   exact TextII.cantorDiagonalNe TextII.cantorTwoMap true
 
--- 21.29 復号写像：原像がない場合
+-- 21.29 復号写像は使われていない符号をどう扱うか
 example {α : Type*} (i : Set α → α) (x : α) (hx : ¬ ∃ S : Set α, i S = x) : TextII.cantorDecode i x = ∅ := by
-  classical
   unfold TextII.cantorDecode
   rw [dite_eq_right hx]
 
--- 21.30 単射で符号化した集合を復元できる
+-- 21.30 単射で符号化した集合を復元する
 example {α : Type*} (i : Set α → α) (hi : Function.Injective i) (S : Set α) : TextII.cantorDecode i (i S) = S := by
-  classical
   have hex : ∃ T : Set α, i T = i S := ⟨S, rfl⟩
   unfold TextII.cantorDecode
   rw [dite_eq_left hex]
   apply hi
   exact Classical.choose_spec hex
 
--- 21.31 復号写像は全射
+-- 21.31 復元の等式から復号写像の全射性を得る
 example {α : Type*} (i : Set α → α) (hi : Function.Injective i) : Function.Surjective (TextII.cantorDecode i) := by
   intro S
   exact ⟨i S, TextII.cantorDecodeEncode i hi S⟩
 
--- 21.32 発展：冪集合から元の集合への単射は存在しない
+-- 21.32 冪集合から元の型への単射は存在しない
 example {α : Type*} (i : Set α → α) : ¬ Function.Injective i := by
   intro hi
   have hs := TextII.cantorDecodeSurj i hi
   exact TextII.cantorNoSurj (TextII.cantorDecode i) hs
 
--- 21.33 総仕上げ：逆方向のEmbeddingも存在しない
+-- 21.33 逆向きの埋め込みと濃度の比較
 example (α : Type*) : ¬ TextII.SizeLE (Set α) α := by
   intro h
   rcases h with ⟨e⟩

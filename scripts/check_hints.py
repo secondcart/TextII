@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80), ('CantorTheorem', 32)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -299,6 +299,11 @@ def main():
                          (35, 'natRealStrict'), (38, 'irrationalRealsNotCountable'),
                          (40, 'bitsRoundTrip'), (41, 'setRoundTrip'), (43, 'diagonalSet')]
           for step in (0, 1)),
+        *(('CantorTheorem', n + step, 'theorems', 'TextII.' + key, step == 0)
+          for n, key in [(7, 'cantorMissingRange'), (15, 'cantorEmptyPowerUnique'), (17, 'cantorThreeDiagonal'),
+                         (21, 'cantorNoGreatestSize'), (26, 'cantorBoolNoEquivByCard'), (27, 'cantorBoolDiagonal'),
+                         (28, 'cantorBoolDiagonalNeBoth'), (29, 'cantorDecodeOutside')]
+          for step in (0, 1)),
     ]:
         path = DATA / f'level__{world}__{number}.json'
         items = json.loads(path.read_text(encoding='utf-8'))[kind]
@@ -344,6 +349,14 @@ def main():
             src = file.read_text(encoding='utf-8')
             data = json.loads((DATA / f'level__{world}__{index}.json').read_text(encoding='utf-8'))
             assert data['module'] == f'Game.Levels.{world}.{file.stem}', file
+            if world == 'CantorTheorem':
+                for field in ('introduction', 'conclusion'):
+                    passage = src.split('\n' + field.capitalize() + ' "\n', 1)[1].split('\n"', 1)[0]
+                    assert data[field].strip() == passage, (file, field, 'exported text')
+                if index == 33:
+                    # This last result has no following level on which to unlock it.
+                    last = [t for t in data['theorems'] if t['name'] == 'TextII.cantorNoReverseEmbedding']
+                    assert len(last) == 1 and last[0]['disabled'], (file, 'using the goal itself')
             if world == 'Inference':
                 assert not any(t['name'] == 'classical' for t in data['tactics']), file
                 assert any(t['name'] == 'by_cases' and not t['locked'] for t in data['tactics']), file
@@ -438,6 +451,13 @@ def main():
                 }[index]
                 pattern = re.compile(r'\b' + old + r'\b')
                 replay([pattern.sub(new, t) for t in proof], check_from=1)
+            if world == 'CantorTheorem' and index in (6, 10, 15, 17, 27, 30, 32):
+                old, new = {
+                    6: ('h', 'same'), 10: ('a', 'firstPoint'), 15: ('x', 'point'),
+                    17: ('x', 'row'), 27: ('x', 'bit'), 30: ('hex', 'witness'), 32: ('hi', 'inj')
+                }[index]
+                pattern = re.compile(r'\b' + old + r'\b')
+                replay([pattern.sub(new, t) for t in proof], check_from=1)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -469,9 +489,10 @@ def main():
     print('PASS: 35 world 15 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
     print('PASS: 36 world 16 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
     print('PASS: 50 world 17 inventory descriptions, 10 unlock checks and 7 renamed proofs.')
+    print('PASS: 70 world 18 inventory descriptions, 13 unlock checks and 6 renamed proofs.')
     print('PASS: 79 world 19 inventory descriptions, 13 unlock checks and 6 renamed proofs.')
     print('PASS: 80 world 20 inventory descriptions, 17 unlock checks and 6 renamed proofs.')
-    print('PASS: 70 world 18 inventory descriptions, 13 unlock checks and 6 renamed proofs.')
+    print('PASS: 32 world 21 inventory descriptions, 33 exported levels, 17 unlock checks and 7 renamed proofs.')
 
 
 if __name__ == '__main__':

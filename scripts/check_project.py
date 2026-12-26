@@ -119,11 +119,11 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
-        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md') in final_solution, (world, 'summary')
-    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets'):
+        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md') in final_solution, (world, 'summary')
+    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem'):
         starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
         assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
     counts[name] = len(files)
@@ -196,7 +196,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'FiniteInfinite' and i in (16, 36, 45))
                 or (name == 'CardinalityBijections' and i in (26, 36, 53))
                 or (name == 'CountableSets' and i in (17, 30, 56))
-                or (name == 'UncountableSets' and i in (8, 30, 44))):
+                or (name == 'UncountableSets' and i in (8, 30, 44))
+                or (name == 'CantorTheorem' and i in (8, 28, 33))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -229,6 +230,20 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'CantorTheorem':
+                if i == 8:
+                    for n in range(3):
+                        row = ', '.join(str(m) for m in range(n+1, n+4))
+                        assert f'| {n} | `{{{row}, …}}` | 入りません |' in answer, (file, n)
+                    figure = 'world21-diagonal.svg'
+                    assert f']({figure})' in answer and (root/'docs'/figure).is_file(), file
+                    assert r'=\mathbb N' in answer and r'n\notin f(n)' in answer, file
+                if i == 28:
+                    for bit, neg, member, in_diag in [('false', 'true', '偽', '真'), ('true', 'false', '真', '偽')]:
+                        assert f'| `{bit}` | {member} | `{neg}` | {in_diag} |' in answer, (file, bit)
+                    assert all(w in answer for w in ('TextII.bitsToSet', 'TextII.diagonal', 'TextII.cantorDiagonal')), file
+                if i == 33:
+                    assert all(w in answer for w in ('単射性', '排中律', '選択公理', 'World21.directNoInj')), file
             if name == 'UncountableSets':
                 if i == 8:
                     words = ('0000', '1111', '0101', '1010')
@@ -488,15 +503,35 @@ for number, name in enumerate(worlds, 1):
                 assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         if (name, i) == ('CompositionQuotients', 11):
             assert '`s.r a b`' in intro and '`s a b`' in intro, file
-        if name in ('CountableSets', 'UncountableSets'):
+        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem'):
             tactics = [t.strip() for _, _, t in groups]
-            assert 'Exercise' not in file.stem and not re.search(r'exercise(?:19|20)_', src), file
+            assert 'Exercise' not in file.stem and not re.search(r'exercise(?:19|20|21)_|cantorExercise', src), file
             assert not re.search(
                 r'ここで示すのは|式を整理して|途中で.*どの条件に|終域の元を先に固定|二つの入力に対して出力が等しいと仮定'
                 r'|等号の両辺を定義どおりに|左側から右側を導くとき|否定の中身を|最初に選ぶ対象と|まず手で候補を'
                 r'|任意の元を一つ選び|任意演習|あらかじめ古典|各段階で仮定とゴールの対応', intro), (file, 'generic introduction')
             assert prompts[0].rstrip('"').strip() not in intro, (file, 'introduction repeats first hint')
             assert not any('fun ' in t or t == 'apply Set.ext' for t in tactics), file
+        if name == 'CantorTheorem':
+            assert not prepared and 'この性質の前半' not in src, file
+            if i in (15, 17, 27):
+                assert tactics[0] == 'ext x' and len(tactics) == 2, file
+            if i in (14, 15, 16):
+                assert '空の型' in title and 'Empty' in intro + recap, file
+            if i in (17, 27):
+                visible = '\n'.join((intro, *prompts))
+                assert not re.search(r'(?:2|two|true)`?\s*(?:だけ|のみ)|\{(?:2|two|true)\}', visible), file
+            if i == 12:
+                assert '第8問' in prompts[-1], file
+            if i in (5, 8, 29, 33):
+                assert '排中律' in intro + recap, file
+            if i == 30:
+                assert 'Classical.choose' in recap and '単射' in recap, file
+            if i == 32:
+                assert '第22回' in intro and 'Russell' in intro, file
+            if i == 33:
+                assert all(w in summary for w in ('対角集合', '一点集合', 'Empty', '宇宙レベル',
+                                                   '排中律', 'Classical.choose', '復号写像')), world
         if name == 'UncountableSets':
             assert '三進符号' not in src and '不一致の成分の不一致' not in src, file
             if i in (37, 41, 43):
@@ -723,7 +758,7 @@ for folder in ('Topics', 'Doc'):
                     own_note = key in passage and any(
                         key in line.split()[1:] for line in level.read_text(encoding='utf-8').splitlines()
                         if line.startswith('NewDefinition '))
-                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets')
+                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem')
                             or (declaration not in source and not own_note)):
                         copies.add((topic.name, key, level.name))
                     else:
@@ -745,7 +780,6 @@ legacy_limits = {
     'Doc/Quantifiers.lean': 6,
     'Topics/AdvancedExercises.lean': 52,
     'Topics/BasicExercises.lean': 46,
-    'Topics/CantorTheorem.lean': 32,
     'Topics/ChoiceAxiom.lean': 59,
     'Topics/Connectives.lean': 3,
     'Topics/EquivalenceRelations.lean': 4,
@@ -973,7 +1007,8 @@ topics17 = (root/'Game/Topics/FiniteInfinite.lean').read_text(encoding='utf-8')
 topics18 = (root/'Game/Topics/CardinalityBijections.lean').read_text(encoding='utf-8')
 topics19 = (root/'Game/Topics/CountableSets.lean').read_text(encoding='utf-8')
 topics20 = (root/'Game/Topics/UncountableSets.lean').read_text(encoding='utf-8')
-for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80)]:
+topics21 = (root/'Game/Topics/CantorTheorem.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32)]:
     entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
     assert len(entries) == len({key for _, key in entries}) == count
     for description, key in entries:
@@ -1078,14 +1113,19 @@ supplement20 = (root/'Test/World20Supplement.lean').read_text(encoding='utf-8')
 for lemma in ('noSurjBitSeq', 'countableIffEnumeration', 'bitSeqNotCountable',
               'rationalIrrationalUnion', 'setToBits', 'bitsSetEquiv', 'diagonalSet'):
     assert f'#print axioms TextII.{lemma}\n' in supplement20, lemma
-topics21 = (root/'Game/Topics/CantorTheorem.lean').read_text(encoding='utf-8')
-for i, lemma in [(3, 'cantorMemDiagonal'), (4, 'cantorNegOfIff'), (5, 'cantorNotIffNot'), (6, 'cantorDiagonalNe'), (7, 'cantorMissingRange'), (8, 'cantorNoSurj'), (9, 'cantorSingletonMem'), (10, 'cantorSingletonInj'), (11, 'cantorSizeLE'), (12, 'cantorNoEquiv'), (13, 'cantorStrict'), (15, 'cantorEmptyPowerUnique'), (17, 'cantorThreeDiagonal'), (21, 'cantorNoGreatestSize'), (24, 'cantorTwoCard'), (25, 'cantorTwoPowerCard'), (26, 'cantorExerciseCard'), (27, 'cantorExerciseDiagonal'), (28, 'cantorExerciseNe'), (29, 'cantorDecodeOutside'), (30, 'cantorDecodeEncode'), (31, 'cantorDecodeSurj'), (32, 'cantorNoReverseInj'), (33, 'cantorNoReverseEmbedding')]:
+for i, lemma in [(3, 'cantorMemDiagonal'), (4, 'cantorNegOfIff'), (5, 'cantorNotIffNot'), (6, 'cantorDiagonalNe'), (7, 'cantorMissingRange'), (8, 'cantorNoSurj'), (9, 'cantorSingletonMem'), (10, 'cantorSingletonInj'), (11, 'cantorSizeLE'), (12, 'cantorNoEquiv'), (13, 'cantorStrict'), (15, 'cantorEmptyPowerUnique'), (17, 'cantorThreeDiagonal'), (21, 'cantorNoGreatestSize'), (24, 'cantorTwoCard'), (25, 'cantorTwoPowerCard'), (26, 'cantorBoolNoEquivByCard'), (27, 'cantorBoolDiagonal'), (28, 'cantorBoolDiagonalNeBoth'), (29, 'cantorDecodeOutside'), (30, 'cantorDecodeEncode'), (31, 'cantorDecodeSurj'), (32, 'cantorNoReverseInj'), (33, 'cantorNoReverseEmbedding')]:
     example = expected[634+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics21, lemma
 assert len(list((root/'Game/Levels/CantorTheorem').glob('L*.lean'))) == 33
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/CantorTheorem').glob('L*.lean'))
 assert not re.search(r'^import Mathlib$', topics21, re.M)
 assert 'Function.cantor_surjective' not in topics21 and 'Function.cantor_injective' not in topics21
+assert 'cantorExercise' not in topics21 and '`TextII.cantorDiagonal f = {a | a ∉ f a}`' in topics21
+assert '`TextII.cantorDecode i x = if h : ∃ S, i S = x then Classical.choose h else ∅`' in topics21
+supplement21 = (root/'Test/World21Supplement.lean').read_text(encoding='utf-8')
+for lemma in ('TextII.cantorNoSurj', 'TextII.cantorDecode', 'TextII.cantorNoReverseInj',
+              'World21.directNoInj', 'World21.directNoEmbedding'):
+    assert f'#print axioms {lemma}\n' in supplement21, lemma
 topics22 = (root/'Game/Topics/NaiveSetTheory.lean').read_text(encoding='utf-8')
 for i, lemma in [(1, 'memRestrictSet'), (2, 'restrictSetSubset'), (10, 'russellSelf'), (11, 'russellContradiction'), (12, 'noRussellObject'), (13, 'unrestrictedGivesRussell'), (14, 'unrestrictedImpossible'), (15, 'unrestrictedGivesUniversal'), (16, 'boundedRussellMem'), (17, 'boundedRussellSubset'), (18, 'boundedRussellNoSelf'), (19, 'boundedRussellIff'), (20, 'boundedRussellNotMem'), (21, 'boundedRussellBoth'), (23, 'toyNoSelf'), (24, 'toyBounded'), (26, 'noUniversalGivenBounded'), (27, 'russellDirect')]:
     example = expected[667+i-1]
