@@ -9,7 +9,9 @@ Level 14
 Title "三進級数の各項は非負"
 
 Introduction "
-`bitTerm s n` は、重みと第 n 成分の値の積です。成分を実数に直した値は 0 か 1 です。
+第 n 成分が全体の値を減らすことはあるでしょうか。
+
+`TextII.bitTerm s n` は、その位置の重みと `TextII.digit (s n)` の積です。二つの因子の下界を別々に探してください。
 "
 
 /-- 三進級数の各項は非負。 -/
@@ -29,5 +31,5 @@ NewTheorem TextII.digitBounds TextII.weightNonneg
 
 Conclusion "
 ### 紙の証明
-重みは非負で、桁の値も 0 または 1 なので非負です。二つの非負の数を掛けた各項は非負です。
+第13問より重みは非負です。第10問より桁を表す実数も非負です。したがって積である第 n 項は非負です。
 "

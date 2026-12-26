@@ -5,22 +5,19 @@ open scoped Topology BigOperators
 
 World "UncountableSets"
 Level 37
-Title "有理数と無理数の和は全実数"
+Title "有理数と無理数の和集合は実数全体"
 
 Introduction "
-実数全体を有理数と無理数に分けます。一方の可算性と全体の非可算性を使うと、もう一方の大きさはどう制約されるでしょうか。
+有理数で表せる点と残りの点を合わせると、実数直線上に漏れはあるでしょうか。
 
-集合の等号を任意の元の所属の同値に帰着します。
+`TextII.irrationalReals` は実数全体から有理数を除いた集合です。ある一点の所属を考えると、どの命題で場合分けすればよいでしょうか。
 "
 
-/-- 有理数と無理数の和は全実数。 -/
+/-- 有理数と無理数の和集合は実数全体。 -/
 Statement : TextII.rationalReals ∪ TextII.irrationalReals = Set.univ := by
-  Hint "集合の等号を任意の元の所属の同値に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "任意の実数を取ります。"
-  Hint (hidden := true) "入力例　`intro x`"
-  intro x
+  Hint "集合の外延性で実数を一つ取り、左辺の二つの集合のどちらかに入る条件を調べます。"
+  Hint (hidden := true) "入力例　`ext x`"
+  ext x
   Hint "和集合と差集合の所属条件を展開します。"
   Hint (hidden := true) "入力例　`simp only [TextII.irrationalReals, Set.mem_union, Set.mem_sdiff, Set.mem_univ]`"
   simp only [TextII.irrationalReals, Set.mem_union, Set.mem_sdiff, Set.mem_univ]
@@ -38,5 +35,5 @@ NewDefinition TextII.irrationalReals
 
 Conclusion "
 ### 紙の証明
-実数 x が有理数として表せるかどうかで場合を分ける。表せれば有理数の集合に、表せなければ無理数の集合に入るので、和集合はすべての実数を含む。逆の包含は明らかである。
+実数 x を一つ取ります。x が有理数なら左の集合に属し、有理数でなければ右の集合に属します。逆にどちらに属しても実数です。したがって和集合は実数全体です。`by_cases` で有理数かどうかに排中律を使いました。
 "

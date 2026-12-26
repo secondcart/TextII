@@ -8,20 +8,20 @@ Level 28
 Title "成分一致の帰納段階"
 
 Introduction "
-帰納する対象は列の成分番号です。尾部にも仮定を使えるように、「どの二列を取っても」と量化したまま帰納します。
+値の等しい任意の二列で第 n 成分が一致すると分かっているとします。この事実をどの二列に使えば、一つ先の成分を比べられますか。
 
-列を任意のものとして取り、値の等号を仮定します。
+第19問の添字の対応と第27問の等式を組み合わせます。
 "
 
 /-- 成分一致の帰納段階。 -/
 Statement (n : ℕ) (ih : ∀ a b : TextII.BitSeq, TextII.ternary a = TextII.ternary b → a n = b n) : ∀ a b : TextII.BitSeq, TextII.ternary a = TextII.ternary b → a (n + 1) = b (n + 1) := by
-  Hint "列を任意のものとして取り、値の等号を仮定します。"
+  Hint "一つ先の位置を比較したい二列を取り、三進級数の値が一致すると仮定します。"
   Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
   Hint (strict := true) "尾部の値の一致を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have ht := TextII.tailEq {a} {b} {h}`"
   have ht := TextII.tailEq a b h
-  Hint "尾部に帰納法の仮定を適用します。尾部の第n成分は元の第n+1成分です。"
+  Hint "尾部に帰納法の仮定を適用します。尾部の第 n 成分は元の第 (n + 1) 成分です。"
   Hint (hidden := true) "入力例　`exact {ih} (TextII.tailSeq {a}) (TextII.tailSeq {b}) {ht}`"
   exact ih (TextII.tailSeq a) (TextII.tailSeq b) ht
 
@@ -29,5 +29,5 @@ NewTheorem TextII.tailEq
 
 Conclusion "
 ### 証明を振り返る
-尾部同士にも値の一致が引き継がれます。尾部の第 n 成分に帰納仮定を使えば、元の二列の第 n + 1 成分が一致します。
+尾部どうしも値が等しいので、帰納法の仮定を二つの尾部に適用できます。そこで一致した第 n 成分は、元の二列の第 (n + 1) 成分です。
 "

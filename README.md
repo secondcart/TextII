@@ -16,7 +16,7 @@
 
 第9回のあとに関係と写像の二つの道に分かれます。第11回と第14回まで終えたら第16回へ進めます。第18回からは第19回の可算集合と第21回の Cantor の定理を独立に選べます。前提回が複数あるときはそのすべてが必要です。第20回を終えたら第29回の発展演習に進めます。第28回の基本演習は、第26・27回を終えてから取り組む総合復習です。
 
-第21回を開くために必要なのは計455問です。第20回に進む人は、[三進符号の説明と級数の補題](docs/series.md) も利用できます。
+第21回を開くために必要なのは計455問です。第20回に進む人は、[三進級数とその評価](docs/series.md) も利用できます。
 
 地図で回名が重なるときは、[学習ルートの回番号](docs/curriculum.md#各回と前提) を選ぶと、公開ゲームの各回の導入を開けます。下の表のリンク先には問題と、折りたたんだ解説・模範解答があります。解答は公開しているため、授業では先にゲームで解いてから開く使い方を勧めます。
 
@@ -41,7 +41,7 @@
 | 17 | [有限集合と無限集合](docs/world17.md) | 45 | 16 | 元の数の一意性を帰納法で証明し、無限集合と比較する |
 | 18 | [濃度と全単射](docs/world18.md) | 53 | 17 | 両向きの単射から全単射を作る Schröder–Bernstein の定理を証明する |
 | 19 | [可算集合](docs/world19.md) | 56 | 18 | 整数・自然数の組・有理数に番号を付ける |
-| 20 | [非可算集合](docs/world20.md) | 44 | 19 | 対角線論法と三進符号による単射から実数の非可算性を導く |
+| 20 | [非可算集合](docs/world20.md) | 44 | 19 | 対角線論法と三進級数による単射から実数の非可算性を導く |
 | 21 | [Cantorの定理](docs/world21.md) | 33 | 18 | 対角集合を作り、冪集合の濃度が真に大きいことを示す |
 | 22 | [素朴な集合論の限界](docs/world22.md) | 27 | 21 | Russell の逆理と、集合形成の範囲を限る意味を説明する |
 | 23 | [ZFCの公理を眺める](docs/world23.md) | 35 | 22 | 集合論の公理を仮定として明示し、どの結論に必要かを調べる |
@@ -94,6 +94,8 @@
 
 [第19回の改訂](REVIEW_CHANGES.md#第19回の改訂) では、**数直線のどの二点の間にもある有理数を、どうやって一列に並べるか**を考えます。[第17・30・56問の紙の課題](docs/world19.md) で整数の番号、[対角線をたどる順番](docs/world19-diagonals.svg)、分母ごとに列挙を選ぶ場合と共通の規則を使う場合を比べます。[補助教材](Test/World19Supplement.lean) で番号を整数に戻す式を実行できます。
 
+[第20回の改訂](REVIEW_CHANGES.md#第20回の改訂) では、**どんな表からも漏れる列をどう作るか**を考えます。[第8・30・44問の紙の課題](docs/world20.md) と、[対角成分の反転](docs/world20-diagonal.svg)・[二進と三進で異なる区間の境界](docs/world20-intervals.svg) の図を用意しました。[補助教材](Test/World20Supplement.lean) では、対角列、三進級数の値、冪集合の濃度を Lean で確かめられます。
+
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
 Lean 4.36.0、GameServer v4.36.0 と `lake-manifest.json` の依存関係を使います。WSL2 では Linux 側のホームディレクトリで作業できます。初回は mathlib のキャッシュを取得します。
@@ -120,6 +122,9 @@ lake env lean Test/World14Supplement.lean
 lake env lean Test/World15Supplement.lean
 lake env lean Test/World16Supplement.lean
 lake env lean Test/World17Supplement.lean
+lake env lean Test/World18Supplement.lean
+lake env lean Test/World19Supplement.lean
+lake env lean Test/World20Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py

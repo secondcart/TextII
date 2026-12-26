@@ -8,12 +8,14 @@ Level 5
 Title "対角成分の反転"
 
 Introduction "
-f n は第n番目の列全体、f n n はその第n成分です。列の番号と成分の番号を区別しましょう。
+二値列を並べた表 `f : ℕ → TextII.BitSeq` を考えます。第 n 行の第 n 成分はどう書けるでしょうか。
+
+`f n` は一本の列、`f n n` はその中の一成分です。対角線上の値を順に反転して作る新しい列を `TextII.diagonal f` と呼びます。
 "
 
 /-- 対角成分の反転。 -/
 Statement (f : ℕ → TextII.BitSeq) (n : ℕ) : TextII.diagonal f n ≠ f n n := by
-  Hint "第n番目の列の第n成分を反転したという定義を展開します。"
+  Hint "第 {n} 行の第 {n} 成分を反転した値が左辺に現れるように、定義を展開します。"
   Hint (hidden := true) "入力例　`change (!({f} {n} {n})) ≠ {f} {n} {n}`"
   change (!(f n n)) ≠ f n n
   Hint "反転前後の値は必ず異なります。"
@@ -25,5 +27,5 @@ NewTheorem TextII.flipNe
 
 Conclusion "
 ### 紙の証明
-第 n 行の n 番目の値は `false` または `true` である。対角列の n 番目ではこの値を反転してある。どちらの場合も反転後の値は元の値と異なる。
+新しい列の第 n 成分は `!(f n n)` です。第4問より、この値は第 n 行の同じ位置の値と必ず異なります。ここではまだ一成分だけを比較しています。
 "

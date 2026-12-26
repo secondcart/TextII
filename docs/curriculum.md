@@ -47,7 +47,7 @@
 | [17](https://adam.math.hhu.de/g/secondcart/textii/finiteinfinite) | [有限集合と無限集合](world17.md) | 45 | 16 | 元の数の一意性を帰納法で証明し、無限集合と比較する |
 | [18](https://adam.math.hhu.de/g/secondcart/textii/cardinalitybijections) | [濃度と全単射](world18.md) | 53 | 17 | 両向きの単射から全単射を作る Schröder–Bernstein の定理を証明する |
 | [19](https://adam.math.hhu.de/g/secondcart/textii/countablesets) | [可算集合](world19.md) | 56 | 18 | 整数・自然数の組・有理数に番号を付ける |
-| [20](https://adam.math.hhu.de/g/secondcart/textii/uncountablesets) | [非可算集合](world20.md) | 44 | 19 | 対角線論法と三進符号による単射から実数の非可算性を導く |
+| [20](https://adam.math.hhu.de/g/secondcart/textii/uncountablesets) | [非可算集合](world20.md) | 44 | 19 | 対角線論法と三進級数による単射から実数の非可算性を導く |
 | [21](https://adam.math.hhu.de/g/secondcart/textii/cantortheorem) | [Cantorの定理](world21.md) | 33 | 18 | 対角集合を作り、冪集合の濃度が真に大きいことを示す |
 | [22](https://adam.math.hhu.de/g/secondcart/textii/naivesettheory) | [素朴な集合論の限界](world22.md) | 27 | 21 | Russell の逆理と、集合形成の範囲を限る意味を説明する |
 | [23](https://adam.math.hhu.de/g/secondcart/textii/zfcaxioms) | [ZFCの公理を眺める](world23.md) | 35 | 22 | 集合論の公理を仮定として明示し、どの結論に必要かを調べる |
@@ -62,6 +62,6 @@
 
 - 第11回では、同値類への所属を `TextII.mem_eqClass` で関係に戻します。最後の列挙では、同じブロックに属する二点の選び方を先に手で数えましょう。
 - 第17回の要素数の一意性では、`revert m` で変数を戻し `apply TextII.natInduction` で基底と帰納段階に分けます。通常の帰納法の例は [第20回の補充教材](../Test/World20Supplement.lean) でも比較できます。
-- 第20回では桁が 0 と 2 の三進符号を使います。[級数の評価の補足](series.md) は発展資料です。非可算性の証明では、どの区間に入るかと、どの入力から来たかを考えます。
+- 第20回では三進展開の桁を 0 と 2 に限った三進級数を使います。[級数の評価の補足](series.md) は発展資料です。非可算性の証明では、どの区間に入るかと、どの入力から来たかを考えます。
 - 第23回の ZFC は、所属関係と必要な公理をその都度仮定して帰結を調べる教材です。Lean の基礎体系と集合論の対象言語を区別します。
 - 第26回では、形式的な差や分数の同値条件を展開用の補題で書き換えます。Cauchy 列と切断の章では、実数の構成に必要な性質を具体例で検証します。

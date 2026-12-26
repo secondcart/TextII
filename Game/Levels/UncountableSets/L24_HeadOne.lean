@@ -5,23 +5,23 @@ open scoped Topology BigOperators
 
 World "UncountableSets"
 Level 24
-Title "先頭が1なら値は2/3以上"
+Title "先頭が true なら三進級数の値は 2/3 以上"
 
 Introduction "
-三進符号で先頭の桁が 0 なら値は左の三分の一、2 なら右の三分の一に入ります。二つの区間のすき間を使って先頭を読み取ります。
+第23問とは逆に、先頭が `true` なら、残りがどんな列でもどこまでの値が保証されますか。
 
-区間の端の評価を適用します。尾部の下側の評価が残ります。
+三進展開での最初の桁は 2 です。`TextII.codingOnePrefix` でその寄与を取り出せます。
 "
 
-/-- 先頭が1なら値は2/3以上。 -/
+/-- 先頭が true なら三進級数の値は 2/3 以上。 -/
 Statement (s : TextII.BitSeq) (h : s 0 = true) : 2 / 3 ≤ TextII.ternary s := by
-  Hint "先頭の値に対応する分解式で書き換えましょう。"
+  Hint "先頭が `true` のときの公式で、2/3 が加わる形にしましょう。"
   Hint (hidden := true) "入力例　`rw [TextII.codingOnePrefix {s} {h}]`"
   rw [TextII.codingOnePrefix s h]
-  Hint "区間の端の評価を適用します。尾部の下側の評価が残ります。"
+  Hint "残りの寄与が非負なら十分です。下から評価する補題を使います。"
   Hint (hidden := true) "入力例　`apply TextII.codingUpperThird`"
   apply TextII.codingUpperThird
-  Hint "尾部も 0–1 列です。与えられた評価から必要な側を取り出します。"
+  Hint "尾部に対する第18問の連言から、下界の方を取り出します。"
   Hint (hidden := true) "入力例　`exact (TextII.ternaryBounds (TextII.tailSeq {s})).1`"
   exact (TextII.ternaryBounds (TextII.tailSeq s)).1
 
@@ -29,5 +29,5 @@ NewTheorem TextII.codingUpperThird TextII.codingOnePrefix
 
 Conclusion "
 ### 証明を振り返る
-先頭が 1 のとき、三進符号の最初の項だけで 2/3 になります。残りはすべて非負なので、全体が 2/3 を下回ることはありません。
+先頭だけで 2/3 を得ます。第18問より尾部の値は非負なので、その 1/3 倍を足しても 2/3 を下回りません。残りがすべて `false` なら下端に届きます。
 "

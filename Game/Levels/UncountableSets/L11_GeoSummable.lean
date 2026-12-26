@@ -5,13 +5,15 @@ open scoped Topology BigOperators
 
 World "UncountableSets"
 Level 11
-Title "幾何級数の収束"
+Title "公比 1/3 の等比級数の収束"
 
 Introduction "
-公比が 1/3 の等比級数を考えます。`Summable` は級数が総和可能であることを表します。公比が 0 以上 1 未満なら収束するという定理を使えます。
+三進小数で右へ一桁進むと、同じ桁の寄与は何倍になりますか。
+
+まず、初項 1、公比 1/3 の等比級数を考えます。`Summable` は無限に足したときに和が存在するという条件です。
 "
 
-/-- 幾何級数の収束。 -/
+/-- 公比 1/3 の等比級数の収束。 -/
 Statement : Summable (fun n : ℕ => (1 / 3 : ℝ)^n) := by
   Hint "各項は同じ数 1/3 の自然数乗です。等比級数の収束条件に帰着させます。"
   Hint (hidden := true) "入力例　`apply TextII.geometricConverges`"
@@ -28,5 +30,5 @@ NewTheorem TextII.geometricConverges
 
 Conclusion "
 ### 紙の証明
-公比 1/3 は 0 以上 1 未満です。したがって等比級数の収束定理から、初項 1、公比 1/3 の級数は収束します。
+公比 1/3 は 0 以上で 1 より小さいので、等比級数は収束します。`apply` で一般則を使うと、確認すべき二つの不等式が現れます。
 "

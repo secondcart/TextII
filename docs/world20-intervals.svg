@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="345" viewBox="0 0 800 345" role="img" aria-labelledby="title desc"><title id="title">先頭の桁で区間を比べる</title><desc id="desc">二進展開では 1/2 が両側の端点です。三進展開の桁を 0 と 2 に限ると二つの区間の間に幅 1/3 の隙間があります。</desc><rect width="800" height="345" fill="#f7f9fd" rx="18"/>
+<text x="60" y="97" fill="#47627a" font-size="29" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">2</text>
+<path d="M118 88 L730 88" stroke="#b9c9da" stroke-width="2" stroke-linecap="round"/>
+<path d="M118 88 L424 88" stroke="#25549a" stroke-width="10" stroke-linecap="round"/>
+<path d="M424 88 L730 88" stroke="#00695e" stroke-width="10" stroke-linecap="round"/>
+<circle cx="118" cy="88" r="8" fill="#25549a"/>
+<text x="118" y="131" fill="#47627a" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">0</text>
+<circle cx="730" cy="88" r="8" fill="#00695e"/>
+<text x="730" y="131" fill="#47627a" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<text x="271" y="65" fill="#25549a" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">0.0…₂</text>
+<text x="577" y="65" fill="#00695e" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">0.1…₂</text>
+<circle cx="424" cy="88" r="15" fill="white"/>
+<circle cx="424" cy="88" r="10" fill="#a83715"/>
+<text x="424" y="131" fill="#a83715" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">1/2</text>
+<text x="60" y="259" fill="#47627a" font-size="29" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">3</text>
+<path d="M118 250 L730 250" stroke="#b9c9da" stroke-width="2" stroke-linecap="round"/>
+<path d="M118 250 L322 250" stroke="#25549a" stroke-width="10" stroke-linecap="round"/>
+<path d="M526 250 L730 250" stroke="#00695e" stroke-width="10" stroke-linecap="round"/>
+<circle cx="118" cy="250" r="8" fill="#25549a"/>
+<text x="118" y="293" fill="#47627a" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">0</text>
+<circle cx="730" cy="250" r="8" fill="#00695e"/>
+<text x="730" y="293" fill="#47627a" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<text x="220" y="227" fill="#25549a" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">0.0…₃</text>
+<text x="628" y="227" fill="#00695e" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">0.2…₃</text>
+<circle cx="322" cy="250" r="8" fill="#25549a"/>
+<text x="322" y="293" fill="#25549a" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">1/3</text>
+<circle cx="526" cy="250" r="8" fill="#00695e"/>
+<text x="526" y="293" fill="#00695e" font-size="24" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">2/3</text>
+<path d="M48 169 L752 169" stroke="#c3cfde" stroke-width="2" stroke-linecap="round"/>
+</svg>

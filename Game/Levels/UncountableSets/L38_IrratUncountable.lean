@@ -8,7 +8,9 @@ Level 38
 Title "無理数は非可算"
 
 Introduction "
-任意演習です。一般の可算和では選択原理が関係しますが、今回は二つの可算集合の和だけを使います。
+第36問で実数の一部分は可算だと分かりました。残りの無理数まで可算だったら、どんな矛盾が起きるでしょうか。
+
+第37問の集合の等式を、二つの可算集合の和集合に関する定理と組み合わせます。
 "
 
 /-- 無理数は非可算。 -/
@@ -16,7 +18,7 @@ Statement : ¬ TextII.irrationalReals.Countable := by
   Hint "無理数全体が可算であると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "有理数全体も可算なので、二つの可算集合の和も可算です。"
+  Hint (strict := true) "第36問の結果と仮定を使い、二つの可算集合の和集合も可算だと示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hu := Set.Countable.union TextII.rationalRealsCountable {h}`"
   have hu := Set.Countable.union TextII.rationalRealsCountable h
   Hint "この和集合は実数の全体集合です。"
@@ -26,9 +28,9 @@ Statement : ¬ TextII.irrationalReals.Countable := by
   Hint (hidden := true) "入力例　`exact TextII.realsNotCountable (Set.countable_univ_iff.mp {hu})`"
   exact TextII.realsNotCountable (Set.countable_univ_iff.mp hu)
 
-NewTheorem Set.Countable.union TextII.rationalRealsCountable TextII.rationalIrrationalUnion TextII.exercise20_4
+NewTheorem Set.Countable.union TextII.rationalRealsCountable TextII.rationalIrrationalUnion
 
 Conclusion "
 ### 紙の証明
-有理数は可算である。無理数も可算だと仮定すれば、この二集合の和も可算になる。和集合は実数全体に一致するので、実数の非可算性と矛盾する。
+無理数が可算だとすると、有理数との和集合も可算です。ところがこの和集合は実数全体であり、第31問の非可算性と矛盾します。したがって無理数は非可算です。
 "

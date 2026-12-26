@@ -4668,17 +4668,17 @@ example : Function.Surjective (fun p : TextII.PosNat × ℕ => TextII.commonEnum
 example : Countable ℚ := by
   exact Function.Surjective.countable TextII.commonEnumerationSurj
 
--- 20.1 0–1無限列の成分
+-- 20.1 すべて 0 の二値列
 example (n : ℕ) : TextII.zeroSeq n = false := by
   rfl
 
--- 20.2 交互に現れる0と1
+-- 20.2 交互に現れる 0 と 1
 example : TextII.alternatingSeq 0 = false ∧ TextII.alternatingSeq 1 = true := by
   constructor
   decide
   decide
 
--- 20.3 0–1無限列全体は空でない
+-- 20.3 二値列全体は空でない
 example : Nonempty TextII.BitSeq := by
   exact ⟨TextII.zeroSeq⟩
 
@@ -4691,11 +4691,11 @@ example (f : ℕ → TextII.BitSeq) (n : ℕ) : TextII.diagonal f n ≠ f n n :=
   change (!(f n n)) ≠ f n n
   exact TextII.flipNe (f n n)
 
--- 20.6 対角線で作った列は各列と異なる
+-- 20.6 対角線を反転した列はどの行とも異なる
 example (f : ℕ → TextII.BitSeq) (n : ℕ) : TextII.diagonal f ≠ f n := by
   intro h
-  have hn : TextII.diagonal f n = f n n := congrArg (fun s : TextII.BitSeq => s n) h
-  exact TextII.exercise20_3 f n hn
+  have hn : TextII.diagonal f n = f n n := congrFun h n
+  exact TextII.diagonalEntryNe f n hn
 
 -- 20.7 どの列挙も全射ではない
 example (f : ℕ → TextII.BitSeq) : ¬ Function.Surjective f := by
@@ -4703,7 +4703,7 @@ example (f : ℕ → TextII.BitSeq) : ¬ Function.Surjective f := by
   rcases hf (TextII.diagonal f) with ⟨n, hn⟩
   exact TextII.diagonalNe f n hn.symm
 
--- 20.8 0–1無限列全体は非可算
+-- 20.8 二値列全体は非可算
 example : ¬ Countable TextII.BitSeq := by
   intro hc
   letI : Nonempty TextII.BitSeq := TextII.bitsNonempty
@@ -4716,11 +4716,11 @@ example {α β : Type*} (f : α → β) (hf : Function.Injective f) (ha : ¬ Cou
   letI : Countable β := hb
   exact ha (TextII.countableOfInj f hf)
 
--- 20.10 実数に変換した桁の範囲
+-- 20.10 二値列の成分を実数に変える
 example (b : Bool) : 0 ≤ TextII.digit b ∧ TextII.digit b ≤ 1 := by
   cases b <;> norm_num [TextII.digit]
 
--- 20.11 幾何級数の収束
+-- 20.11 公比 1/3 の等比級数の収束
 example : Summable (fun n : ℕ => (1 / 3 : ℝ)^n) := by
   apply TextII.geometricConverges
   norm_num
@@ -4755,19 +4755,19 @@ example (s : TextII.BitSeq) : Summable (TextII.bitTerm s) := by
   exact TextII.termNonneg s
   exact TextII.termLe s
 
--- 20.17 重みの無限和は1
+-- 20.17 重みの無限和は 1
 example : (∑' n : ℕ, TextII.weight n) = 1 := by
   unfold TextII.weight
   rw [TextII.geometricTotal (2 / 3) (r := 1 / 3) (by norm_num) (by norm_num)]
   norm_num
 
--- 20.18 三進級数の値は0以上1以下
+-- 20.18 三進級数の値は 0 以上 1 以下
 example (s : TextII.BitSeq) : 0 ≤ TextII.ternary s ∧ TextII.ternary s ≤ 1 := by
   apply TextII.boundSeries (TextII.termSummable s) TextII.weightSummable TextII.weightSum
   exact TextII.termNonneg s
   exact TextII.termLe s
 
--- 20.19 尾部の第n成分
+-- 20.19 尾部の第 n 成分
 example (s : TextII.BitSeq) (n : ℕ) : TextII.tailSeq s n = s (n + 1) := by
   rfl
 
@@ -4788,13 +4788,13 @@ example (s : TextII.BitSeq) : TextII.ternary s = (2 / 3 : ℝ) * TextII.digit (s
   rw [TextII.tailSum s]
   simp [TextII.bitTerm, TextII.weight, TextII.ternary]
 
--- 20.23 先頭が0なら値は1/3以下
+-- 20.23 先頭が false なら三進級数の値は 1/3 以下
 example (s : TextII.BitSeq) (h : s 0 = false) : TextII.ternary s ≤ 1 / 3 := by
   rw [TextII.codingZeroPrefix s h]
   apply TextII.codingLowerThird
   exact (TextII.ternaryBounds (TextII.tailSeq s)).2
 
--- 20.24 先頭が1なら値は2/3以上
+-- 20.24 先頭が true なら三進級数の値は 2/3 以上
 example (s : TextII.BitSeq) (h : s 0 = true) : 2 / 3 ≤ TextII.ternary s := by
   rw [TextII.codingOnePrefix s h]
   apply TextII.codingUpperThird
@@ -4847,7 +4847,7 @@ example : ¬ Countable ℝ := by
 -- 20.32 閉区間への写像も単射
 example : Function.Injective TextII.ternaryInterval := by
   intro a b h
-  have heq : TextII.ternary a = TextII.ternary b := congrArg (fun x : ↥(Set.Icc (0 : ℝ) 1) => x.val) h
+  have heq : TextII.ternary a = TextII.ternary b := congrArg Subtype.val h
   exact TextII.ternaryInj heq
 
 -- 20.33 閉区間 [0,1] は非可算
@@ -4863,7 +4863,7 @@ example : Function.Injective (fun n : ℕ => (n : ℝ)) := by
 -- 20.35 自然数の濃度は実数の濃度より真に小さい
 example : TextII.SizeLT ℕ ℝ := by
   constructor
-  exact TextII.sizeLEOfInj (fun n : ℕ => (n : ℝ)) TextII.natRealInj
+  exact TextII.sizeLEOfInj (Nat.cast : ℕ → ℝ) TextII.natRealInj
   intro h
   rcases h with ⟨e⟩
   exact TextII.realsNotCountable (TextII.countableOfInj e.symm e.symm.injective)
@@ -4871,12 +4871,11 @@ example : TextII.SizeLT ℕ ℝ := by
 -- 20.36 実数内の有理数全体は可算
 example : TextII.rationalReals.Countable := by
   letI : Countable ℚ := TextII.rationalsCountable
-  exact TextII.countableRange (fun q : ℚ => (q : ℝ))
+  apply TextII.countableRange
 
--- 20.37 有理数と無理数の和は全実数
+-- 20.37 有理数と無理数の和集合は実数全体
 example : TextII.rationalReals ∪ TextII.irrationalReals = Set.univ := by
-  apply Set.ext
-  intro x
+  ext x
   simp only [TextII.irrationalReals, Set.mem_union, Set.mem_sdiff, Set.mem_univ]
   by_cases h : x ∈ TextII.rationalReals
   simp [h]
@@ -4889,7 +4888,7 @@ example : ¬ TextII.irrationalReals.Countable := by
   rw [TextII.rationalIrrationalUnion] at hu
   exact TextII.realsNotCountable (Set.countable_univ_iff.mp hu)
 
--- 20.39 1の位置を部分集合にする
+-- 20.39 1 の位置を部分集合にする
 example (s : TextII.BitSeq) (n : ℕ) : n ∈ TextII.bitsToSet s ↔ s n = true := by
   rfl
 
@@ -4900,26 +4899,22 @@ example (s : TextII.BitSeq) : TextII.setToBits (TextII.bitsToSet s) = s := by
 
 -- 20.41 集合を列に変換して復元する
 example (S : Set ℕ) : TextII.bitsToSet (TextII.setToBits S) = S := by
-  apply Set.ext
-  intro n
+  ext n
   simp [TextII.bitsToSet, TextII.setToBits]
 
--- 20.42 0–1無限列と冪集合の濃度は等しい
+-- 20.42 二値列全体と自然数の冪集合の濃度は等しい
 example : TextII.SameSize TextII.BitSeq (Set ℕ) := by
   exact ⟨TextII.bitsSetEquiv⟩
 
 -- 20.43 対角線論法を集合の言葉で表す
 example (f : ℕ → TextII.BitSeq) : TextII.bitsToSet (TextII.diagonal f) = {n | n ∉ TextII.bitsToSet (f n)} := by
-  apply Set.ext
-  intro n
+  ext n
   change (!(f n n)) = true ↔ ¬ f n n = true
   cases f n n <;> decide
 
 -- 20.44 総仕上げ：自然数の冪集合は非可算
 example : ¬ Countable (Set ℕ) := by
   exact TextII.notCountableOfInj TextII.bitsSetEquiv TextII.bitsSetEquiv.injective TextII.bitSeqNotCountable
-
-universe cantorU
 
 -- 21.1 冪集合への所属条件
 example {α : Type*} (A B : Set α) : B ∈ Set.powerset A ↔ B ⊆ A := by

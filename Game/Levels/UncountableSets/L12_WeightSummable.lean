@@ -8,7 +8,9 @@ Level 12
 Title "重みの級数も収束する"
 
 Introduction "
-第 n 桁に 1 を置いたときの寄与を `weight n` と書き、(2/3)(1/3)ⁿ と定めます。添字は 0 からです。
+第11問の等比級数を、最初の桁が 2 のときの寄与に合わせて調整しましょう。
+
+第 n 成分の重みは `(2 / 3) * (1 / 3) ^ n` です。すべての項に同じ数を掛けると収束はどうなりますか。
 "
 
 /-- 重みの級数も収束する。 -/
@@ -18,9 +20,9 @@ Statement : Summable TextII.weight := by
   exact TextII.scaleSeries (2 / 3) TextII.geoSummable
 
 NewDefinition TextII.weight
-NewTheorem TextII.scaleSeries TextII.geoSummable
+NewTheorem TextII.scaleSeries TextII.geoSummable summable_geometric_of_lt_one
 
 Conclusion "
 ### 紙の証明
-重みの部分和は対応する等比級数の部分和の 2/3 倍です。もとの部分和に極限があるので、定数倍した部分和にも極限があります。
+初項を 2/3 に変えても、公比は 1/3 のままです。`TextII.scaleSeries` を使うと、収束の証明を定数倍した級数にも利用できます。
 "

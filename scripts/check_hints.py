@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -290,7 +290,15 @@ def main():
         ('Maps', 16, 'theorems', 'congrFun', False),
         ('Maps', 24, 'theorems', 'TextII.graphUnique', False),
         ('Maps', 31, 'theorems', 'Subtype.ext', False),
+        ('UncountableSets', 6, 'theorems', 'congrFun', False),
         ('UncountableSets', 20, 'theorems', 'congrFun', False),
+        ('UncountableSets', 35, 'definitions', 'Nat.cast', False),
+        # A theorem for the exact target becomes available on the following level.
+        *(('UncountableSets', n + step, 'theorems', 'TextII.' + key, step == 0)
+          for n, key in [(5, 'diagonalEntryNe'), (33, 'intervalNotCountable'),
+                         (35, 'natRealStrict'), (38, 'irrationalRealsNotCountable'),
+                         (40, 'bitsRoundTrip'), (41, 'setRoundTrip'), (43, 'diagonalSet')]
+          for step in (0, 1)),
     ]:
         path = DATA / f'level__{world}__{number}.json'
         items = json.loads(path.read_text(encoding='utf-8'))[kind]
@@ -423,6 +431,13 @@ def main():
                 pattern = re.compile(r'\b' + old + r'\b')
                 statement = pattern.sub(new, sig) if index == 26 else sig
                 replay([pattern.sub(new, t) for t in proof], check_from=start, statement=statement)
+            if world == 'UncountableSets' and index in (6, 32, 37, 38, 41, 43):
+                old, new = {
+                    6: ('h', 'same'), 32: ('h', 'heqInterval'), 37: ('x', 'point'),
+                    38: ('h', 'hc'), 41: ('n', 'k'), 43: ('n', 'k')
+                }[index]
+                pattern = re.compile(r'\b' + old + r'\b')
+                replay([pattern.sub(new, t) for t in proof], check_from=1)
             flexible += sum(extras)
             for branch in branches:
                 # Use a different learner name to test interpolation in the input example.
@@ -455,6 +470,7 @@ def main():
     print('PASS: 36 world 16 inventory descriptions, 9 unlock checks and 6 renamed proofs.')
     print('PASS: 50 world 17 inventory descriptions, 10 unlock checks and 7 renamed proofs.')
     print('PASS: 79 world 19 inventory descriptions, 13 unlock checks and 6 renamed proofs.')
+    print('PASS: 80 world 20 inventory descriptions, 17 unlock checks and 6 renamed proofs.')
     print('PASS: 70 world 18 inventory descriptions, 13 unlock checks and 6 renamed proofs.')
 
 

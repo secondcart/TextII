@@ -5,15 +5,15 @@ open scoped Topology BigOperators
 
 World "UncountableSets"
 Level 42
-Title "0–1無限列と冪集合の濃度は等しい"
+Title "二値列全体と自然数の冪集合の濃度は等しい"
 
 Introduction "
-二値列で `true` になる位置を集めれば自然数の部分集合です。逆に各番号が集合に入るかどうかを並べれば列が復元できます。
+第40・41問で両方向の往復が元に戻ると分かりました。これは濃度について何を意味しますか。
 
-ここで示すのは `TextII.SameSize TextII.BitSeq (Set ℕ)` です。
+`Set ℕ` の元は自然数の部分集合です。二つの写像と往復の証明が `TextII.bitsSetEquiv` にまとまっています。
 "
 
-/-- 0–1無限列と冪集合の濃度は等しい。 -/
+/-- 二値列全体と自然数の冪集合の濃度は等しい。 -/
 Statement : TextII.SameSize TextII.BitSeq (Set ℕ) := by
   Hint "二つの逆写像条件から作った `Equiv` を証人にします。"
   Hint (hidden := true) "入力例　`exact ⟨TextII.bitsSetEquiv⟩`"
@@ -21,7 +21,9 @@ Statement : TextII.SameSize TextII.BitSeq (Set ℕ) := by
 
 NewDefinition TextII.bitsSetEquiv
 
+NewTheorem TextII.setRoundTrip
+
 Conclusion "
 ### 証明を振り返る
-列と集合の変換は、どちらから始めても元に戻ります。したがって二値無限列の全体と自然数の冪集合は等濃です。
+二値列と自然数の部分集合を互いに復元できるので、両者の間には全単射があります。したがって二値列全体と自然数の冪集合の濃度は等しくなります。
 "

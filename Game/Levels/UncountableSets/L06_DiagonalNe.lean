@@ -5,29 +5,29 @@ open scoped Topology BigOperators
 
 World "UncountableSets"
 Level 6
-Title "対角線で作った列は各列と異なる"
+Title "対角線を反転した列はどの行とも異なる"
 
 Introduction "
-列挙 f を表と見ます。第 n 行の第 n 成分が `f n n` です。この位置だけは必ず違うように、新しい列の第 n 成分を決めます。
+第5問で見つけた一か所の食い違いから、二本の列全体が違うと言えるでしょうか。
 
-途中で `TextII.diagonal f n = f n n` が分かると、どの条件に使えるでしょうか。
+同じ関数なら、どの入力でも出力が一致します。第13回の `congrFun` で比べる位置を指定できます。
 "
 
-/-- 対角線で作った列は各列と異なる。 -/
+/-- 対角線を反転した列はどの行とも異なる。 -/
 Statement (f : ℕ → TextII.BitSeq) (n : ℕ) : TextII.diagonal f ≠ f n := by
   Hint "二つの列が等しいと仮定し、矛盾を導きます。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "列を第n成分に送る写像を等号の両辺に適用します。"
-  Hint (hidden := true) (strict := true) "入力例　`have hn : TextII.diagonal {f} {n} = {f} {n} {n} := congrArg (fun s : TextII.BitSeq => s {n}) {h}`"
-  have hn : TextII.diagonal f n = f n n := congrArg (fun s : TextII.BitSeq => s n) h
-  Hint "対角成分の不一致の成分の不一致と矛盾します。"
-  Hint (hidden := true) "入力例　`exact TextII.exercise20_3 {f} {n} {hn}`"
-  exact TextII.exercise20_3 f n hn
+  Hint (strict := true) "列の等号 {h} から、同じ番号 {n} を両辺に渡したときの等号を取り出しましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hn : TextII.diagonal {f} {n} = {f} {n} {n} := congrFun {h} {n}`"
+  have hn : TextII.diagonal f n = f n n := congrFun h n
+  Hint "{hn} は第5問で示した対角成分の不一致と矛盾します。"
+  Hint (hidden := true) "入力例　`exact TextII.diagonalEntryNe {f} {n} {hn}`"
+  exact TextII.diagonalEntryNe f n hn
 
-NewTheorem TextII.exercise20_3
+NewTheorem TextII.diagonalEntryNe
 
 Conclusion "
 ### 証明を振り返る
-作った列と第 n 列を比べると、第 n 成分だけは必ず異なります。列全体が違うことを示すには、この一か所の不一致で十分です。
+対角線を反転した列と第 n 行が同じなら、第 n 成分も同じです。これは第5問と矛盾します。行ごとに違いを見つける位置を変えてよいことが鍵です。
 "
