@@ -5236,16 +5236,15 @@ example {U : Type*} (E : U → U → Prop) (R : U) (hR : TextII.RussellSpec E R)
   have hp : E R R := hi.mpr hn
   exact hn hp
 
--- 23.1 外延性公理を適用する
+-- 23.1 同じ元を持つ対象と外延性
 example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (h : ∀ x : U, E x A ↔ E x B) : A = B := by
   exact hExt A B h
 
--- 23.2 通常のLeanの集合の外延性
+-- 23.2 型付き集合の外延性
 example {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = B := by
-  apply Set.ext
-  exact h
+  exact Set.ext h
 
--- 23.3 外延性から空集合の一意性
+-- 23.3 空の対象は二つあっても一致する
 example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (hA : TextII.EmptySpec E A) (hB : TextII.EmptySpec E B) : A = B := by
   apply hExt A B
   intro x
@@ -5255,7 +5254,7 @@ example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : 
   intro hx
   exact False.elim (hB x hx)
 
--- 23.4 対の公理：二つの元を集める
+-- 23.4 対の公理で二つの対象を集める
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a b : U) : ∃ C : U, E a C ∧ E b C := by
   rcases hPair a b with ⟨C, hC⟩
   refine ⟨C, ?_⟩
@@ -5263,18 +5262,20 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a b : U
   exact (hC a).mpr (Or.inl rfl)
   exact (hC b).mpr (Or.inr rfl)
 
--- 23.5 対の公理から一元集合の存在
+-- 23.5 対の公理から一点集合を作る
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a : U) : ∃ C : U, ∀ x : U, E x C ↔ x = a := by
   rcases hPair a a with ⟨C, hC⟩
   refine ⟨C, ?_⟩
   intro x
   constructor
   intro hx
-  exact ((hC x).mp hx).elim id id
+  rcases (hC x).mp hx with h1 | h2
+  exact h1
+  exact h2
   intro hx
   exact (hC x).mpr (Or.inl hx)
 
--- 23.6 二つの集合の和：所属の順方向
+-- 23.6 対の和集合から所属先を読み取る
 example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x S) : E x A ∨ E x B := by
   rcases (hS x).mp hx with ⟨D, hDC, hxD⟩
   rcases (hC D).mp hDC with hDA | hDB
@@ -5285,7 +5286,7 @@ example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z 
   rw [hDB] at hxD
   exact hxD
 
--- 23.7 二つの集合の和：所属の逆方向
+-- 23.7 二つの所属先から和集合へ戻る
 example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z C ↔ z = A ∨ z = B) (hS : ∀ z : U, E z S ↔ ∃ D : U, E D C ∧ E z D) (hx : E x A ∨ E x B) : E x S := by
   apply (hS x).mpr
   rcases hx with hxA | hxB
@@ -5294,7 +5295,7 @@ example {U : Type*} (E : U → U → Prop) (A B C S x : U) (hC : ∀ z : U, E z 
   refine ⟨B, ?_, hxB⟩
   exact (hC B).mpr (Or.inr rfl)
 
--- 23.8 対と和集合の公理から二集合の和の存在
+-- 23.8 対と和集合の公理から二集合の和を作る
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hUnion : TextII.UnionAxiom E) (A B : U) : ∃ S : U, ∀ x : U, E x S ↔ E x A ∨ E x B := by
   rcases hPair A B with ⟨C, hC⟩
   rcases hUnion C with ⟨S, hS⟩
@@ -5306,46 +5307,46 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hUnion 
   intro hx
   exact TextII.binaryUnionBackward E A B C S x hC hS hx
 
--- 23.9 抽象的な部分集合の反射性
+-- 23.9 どの集合も自分の部分集合になる
 example {U : Type*} (E : U → U → Prop) (A : U) : TextII.ObjectSubset E A A := by
   intro x hx
   exact hx
 
--- 23.10 冪集合公理：集合自身は冪集合の元
+-- 23.10 冪集合は元の集合自身を含む
 example {U : Type*} (E : U → U → Prop) (hPower : TextII.PowerAxiom E) (A : U) : ∃ P : U, (∀ B : U, E B P ↔ TextII.ObjectSubset E B A) ∧ E A P := by
   rcases hPower A with ⟨P, hP⟩
   refine ⟨P, hP, ?_⟩
   apply (hP A).mpr
   exact TextII.objectSubsetRefl E A
 
--- 23.11 型付き集合における分出
+-- 23.11 型付き集合を条件で絞る
 example {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α, x ∈ B ↔ x ∈ A ∧ P x := by
   refine ⟨TextII.restrictSet A P, ?_⟩
   intro x
   rfl
 
--- 23.12 分出で作られた対象は出発点の部分集合
+-- 23.12 分出で得た対象と元の集合の包含
 example {U : Type*} (E : U → U → Prop) (P : U → Prop) (A : U) (hSep : TextII.SeparationFor E P) : ∃ B : U, TextII.ObjectSubset E B A ∧ (∀ x : U, E x B ↔ E x A ∧ P x) := by
   rcases hSep A with ⟨B, hB⟩
   refine ⟨B, ?_, hB⟩
   intro x hx
   exact ((hB x).mp hx).1
 
--- 23.13 分出と無制限な内包の違い
+-- 23.13 分出で Russell の条件を使う
 example {U : Type*} (E : U → U → Prop) (hSep : TextII.SeparationFor E (fun x => ¬ E x x)) (A : U) : ∃ R : U, TextII.ObjectSubset E R A ∧ ¬ E R A := by
   rcases hSep A with ⟨R, hR⟩
   refine ⟨R, ?_⟩
   exact TextII.boundedRussellBoth E A R hR
 
--- 23.14 共通部分の存在
+-- 23.14 分出で共通部分を作る
 example {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ E x B := by
   exact hSep A
 
--- 23.15 差集合の存在
+-- 23.15 分出で差集合を作る
 example {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => ¬ E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ ¬ E x B := by
   exact hSep A
 
--- 23.16 分出から空集合の存在
+-- 23.16 一つの集合から空集合を作る
 example {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
   rcases hSep A with ⟨e, he⟩
   refine ⟨e, ?_⟩
@@ -5353,18 +5354,18 @@ example {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFor 
   have hn : x ≠ x := ((he x).mp hx).2
   exact hn rfl
 
--- 23.17 置換：恒等対応の一意存在
+-- 23.17 恒等対応の値は一つに決まる
 example {U : Type*} (x : U) : ∃! y : U, y = x := by
   refine ⟨x, rfl, ?_⟩
   intro y hy
   exact hy
 
--- 23.18 置換：各入力で一意に定まる
+-- 23.18 集合の各元に恒等対応を適用する
 example {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y : U, y = x := by
   intro x hx
   exact TextII.identityUnique x
 
--- 23.19 置換公理図式：恒等対応の値全体
+-- 23.19 置換で恒等対応の値全体を作る
 example {U : Type*} (E : U → U → Prop) (hRep : TextII.ReplacementFor E (fun x y => y = x)) (A : U) : ∃ B : U, ∀ y : U, E y B ↔ E y A := by
   have h : ∀ x : U, E x A → ∃! y : U, y = x := TextII.identityUniqueOn E A
   rcases hRep A h with ⟨B, hB⟩
@@ -5378,46 +5379,46 @@ example {U : Type*} (E : U → U → Prop) (hRep : TextII.ReplacementFor E (fun 
   intro hy
   exact (hB y).mpr ⟨y, hy, rfl⟩
 
--- 23.20 通常のLeanでの像の存在
+-- 23.20 型付き集合で写像の像を作る
 example {α β : Type*} (A : Set α) (f : α → β) : ∃ B : Set β, ∀ y : β, y ∈ B ↔ ∃ x ∈ A, f x = y := by
   refine ⟨f '' A, ?_⟩
   intro y
   rfl
 
--- 23.21 集合論的後者：元の集合自身が属する
+-- 23.21 後者は元の集合自身を含む
 example {U : Type*} (E : U → U → Prop) (x s : U) (hs : TextII.SuccessorSpec E x s) : E x s := by
   apply (hs x).mpr
   right
   rfl
 
--- 23.22 無限公理から空集合の存在
+-- 23.22 無限公理から空集合を取り出す
 example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ e : U, TextII.EmptySpec E e := by
   rcases hInf with ⟨I, e, he, heI, hStep⟩
   exact ⟨e, he⟩
 
--- 23.23 無限公理：後者について閉じていること
+-- 23.23 無限公理で最初の後者を得る
 example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) : ∃ I e s : U, TextII.EmptySpec E e ∧ E e I ∧ E s I ∧ TextII.SuccessorSpec E e s := by
   rcases hInf with ⟨I, e, he, heI, hStep⟩
   rcases hStep e heI with ⟨s, hsI, hs⟩
   exact ⟨I, e, s, he, heI, hsI, hs⟩
 
--- 23.24 無限と分出から空集合を得る
+-- 23.24 無限公理で範囲を取り、分出で空集合を作る
 example {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
-  rcases hInf with ⟨I, e, he, heI, hStep⟩
+  rcases hInf with ⟨I, -⟩
   exact TextII.emptyExistsFromSeparation E I hSep
 
--- 23.25 補充演習：空集合の一意存在
+-- 23.25 空集合の存在と一意性を合わせる
 example {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃! e : U, TextII.EmptySpec E e := by
   rcases TextII.emptyViaInfinitySeparation E hInf hSep with ⟨e, he⟩
   refine ⟨e, he, ?_⟩
   intro b hb
   exact TextII.emptyUnique E hExt b e hb he
 
--- 23.26 正則性公理：共通の元を持たない元
+-- 23.26 正則性公理が保証する元
 example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) : ∃ x : U, E x A ∧ ∀ y : U, E y x → ¬ E y A := by
   exact hFound A hA
 
--- 23.27 対と正則性から自己所属の不存在
+-- 23.27 一点集合に正則性を使って自己所属を否定する
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x : U) : ¬ E x x := by
   intro hxx
   rcases TextII.singletonExists E hPair x with ⟨C, hC⟩
@@ -5427,7 +5428,7 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound 
   rw [hzx] at hz
   exact hz x hxx hxC
 
--- 23.28 二つの集合の所属循環は存在しない
+-- 23.28 正則性で二つの対象の所属循環を否定する
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) (x y : U) : ¬ (E x y ∧ E y x) := by
   intro h
   rcases h with ⟨hxy, hyx⟩
@@ -5441,19 +5442,19 @@ example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound 
   rw [hzy] at hz
   exact hz x hxy hxC
 
--- 23.29 二元循環を持つ対象の不存在
+-- 23.29 所属の二元循環を作る組は存在しない
 example {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : ¬ ∃ x y : U, E x y ∧ E y x := by
   intro h
   rcases h with ⟨x, y, hxy⟩
   exact TextII.noTwoCycle E hPair hFound x y hxy
 
--- 23.30 正則性：すべての元に内部の先行元があることは不可能
+-- 23.30 非空の集合の中で所属を下り続けられるか
 example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) (hPred : ∀ x : U, E x A → ∃ y : U, E y A ∧ E y x) : False := by
   rcases hFound A hA with ⟨x, hxA, hx⟩
   rcases hPred x hxA with ⟨y, hyA, hyx⟩
   exact hx y hyx hyA
 
--- 23.31 無限降下：列の値全体の内部に先行元が存在する
+-- 23.31 降下列の値から次の項へ進む
 example {U : Type*} (E : U → U → Prop) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (X : U) (hX : ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : ∀ x : U, E x X → ∃ y : U, E y X ∧ E y x := by
   intro x hx
   rcases (hX x).mp hx with ⟨n, hn⟩
@@ -5462,28 +5463,28 @@ example {U : Type*} (E : U → U → Prop) (s : ℕ → U) (hStep : ∀ n : ℕ,
   rw [hn]
   exact hStep n
 
--- 23.32 発展：値全体の存在を仮定した無限降下の排除
+-- 23.32 値全体が集合になる降下列を排除する
 example {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (hRange : ∃ X : U, ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : False := by
   rcases hRange with ⟨X, hX⟩
   have hs0 : E (s 0) X := (hX (s 0)).mpr ⟨0, rfl⟩
   have hp : ∀ x : U, E x X → ∃ y : U, E y X ∧ E y x := TextII.descendingRangePred E s hStep X hX
   exact TextII.foundationNoInternalPred E hFound X ⟨s 0, hs0⟩ hp
 
--- 23.33 選択の原理：非空型から定数関数を作る
+-- 23.33 非空の型から一つ選んで定数関数を作る
 example {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
   refine ⟨?_⟩
   intro a
   exact TextII.chooseOne h
 
--- 23.34 選択の原理：非空型の族から同時に選ぶ
+-- 23.34 添字ごとに異なる型から同時に選ぶ
 example {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : Nonempty ((i : ι) → B i) := by
   refine ⟨?_⟩
   intro i
   exact TextII.chooseOne (h i)
 
--- 23.35 明示的な規則による選択
+-- 23.35 共通の規則で候補を選ぶ
 example : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
-  refine ⟨fun n => n, ?_⟩
+  refine ⟨id, ?_⟩
   intro n
   exact Or.inl rfl
 

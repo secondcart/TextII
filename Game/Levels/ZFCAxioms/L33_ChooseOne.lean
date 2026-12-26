@@ -4,28 +4,29 @@ open Set
 
 World "ZFCAxioms"
 Level 33
-Title "選択の原理：非空型から定数関数を作る"
+Title "非空の型から一つ選んで定数関数を作る"
 
 Introduction "
-`chooseOne h` は `Classical.choice h` を包んだ学習用の定義です。今回は β から選んだ元をすべての入力に返す定数関数を構成します。この単純な非空性の命題は存在の分解によっても証明できます。次問では添字ごとに異なる型から同時に選びます。
+終域 `β` に元があるとだけ分かっています。どの入力にも同じ元を返す関数は作れるでしょうか。
+
+`TextII.chooseOne h` は `Classical.choice h` で一つの元を取り出します。まず、出力の型が入力によらない場合を調べます。
 "
 
-/-- 選択の原理：非空型から定数関数を作る。 -/
+/-- 非空の型から一つ選んで定数関数を作る。 -/
 Statement {α β : Type*} (h : Nonempty β) : Nonempty (α → β) := by
-  Hint "関数を非空性の証人として構成します。"
+  Hint "関数の型の非空性を示すには、その型の元を一つ作ります。"
   Hint (hidden := true) "入力例　`refine ⟨?_⟩`"
   refine ⟨?_⟩
-  Hint "任意の入力 a に対する出力を作る目標にします。"
+  Hint "関数に渡される入力を受け取り、出力を作る目標にしましょう。"
   Hint (hidden := true) "入力例　`intro a`"
   intro a
-  Hint "非空型 {β} から選んだ一つの元を返します。"
+  Hint "`{h}` に `TextII.chooseOne` を使うと、入力によらず返せる値が得られます。"
   Hint (hidden := true) "入力例　`exact TextII.chooseOne {h}`"
   exact TextII.chooseOne h
 
 NewDefinition TextII.chooseOne
-NewTheorem TextII.noDescendingWithRange
 
 Conclusion "
 ### 証明を振り返る
-終域に元が一つあれば、どの入力にもその同じ元を返す定数関数が作れます。入力ごとに別の選択をする必要はありません。
+模範解答では `Classical.choice` を使い、`β` の元を一つ選んで定数関数を作りました。ここでの結論は非空性という命題なので、先に `rcases h with ⟨b⟩` と分解してから、どの入力にも `b` を返す方法でも示せます。この別解には選択公理は要りません。
 "

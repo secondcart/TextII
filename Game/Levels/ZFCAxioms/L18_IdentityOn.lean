@@ -4,26 +4,25 @@ open Set
 
 World "ZFCAxioms"
 Level 18
-Title "置換：各入力で一意に定まる"
+Title "集合の各元に恒等対応を適用する"
 
 Introduction "
-入力ごとに値がただ一つ決まる関係を考えます。置換は、ある集合の元に対応する値全体が再び集合になるという原理です。
-
-ここで示すのは `∀ (x : U), E x A → ∃! y, y = x` です。
+第17問の結果を `A` の各元に適用するとき、入力が `A` に属する証明はどこで必要になるでしょうか。
 "
 
-/-- 置換：各入力で一意に定まる。 -/
+/-- 集合の各元に恒等対応を適用する。 -/
 Statement {U : Type*} (E : U → U → Prop) (A : U) : ∀ x : U, E x A → ∃! y : U, y = x := by
-  Hint "{A} の任意の元を取ります。"
+  Hint "任意の対象と、それが範囲 `{A}` に入る証明を受け取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "各入力について恒等対応の一意存在が成立します。"
+  Hint "第17問の一意存在に、いま取った入力だけを渡しましょう。"
   Hint (hidden := true) "入力例　`exact TextII.identityUnique {x}`"
   exact TextII.identityUnique x
 
-NewTheorem TextII.identityUnique
+NewTheorem TextII.identityUniqueOn
+DisabledTheorem TextII.identityUniqueOn
 
 Conclusion "
 ### 証明を振り返る
-任意の入力に対して恒等対応の出力は一つに決まります。したがって A の各元に制限しても、置換に必要な条件を満たします。
+第17問の一意存在はすべての入力で成り立つので、`hx : E x A` を使わずに証明できます。`A` の元に限って述べ直すと、置換に渡す前提の形になります。
 "

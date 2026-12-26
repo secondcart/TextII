@@ -4,22 +4,24 @@ open Set
 
 World "ZFCAxioms"
 Level 26
-Title "正則性公理：共通の元を持たない元"
+Title "正則性公理が保証する元"
 
 Introduction "
-正則性は非空の A のすべての元についてではなく、A と共通の元を持たない元が少なくとも一つ存在するという条件です。
+空でない集合 `A` の元を一つ選びます。その元の中に、`A` の元が一つも入っていないように選べるでしょうか。正則性公理はそのような元の存在を保証します。
 "
 
-/-- 正則性公理：共通の元を持たない元。 -/
+/-- 正則性公理が保証する元。 -/
 Statement {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (A : U) (hA : ∃ x : U, E x A) : ∃ x : U, E x A ∧ ∀ y : U, E y x → ¬ E y A := by
-  Hint "非空性の証明を正則性の仮定に渡します。"
+  Hint "`{hFound}` が集合の次に要求する、非空であることの証明を探しましょう。"
   Hint (hidden := true) "入力例　`exact {hFound} {A} {hA}`"
   exact hFound A hA
 
 NewDefinition TextII.FoundationAxiom
-NewTheorem TextII.emptyExistsUnique
+
+NewTheorem TextII.foundationWitness
+DisabledTheorem TextII.foundationWitness
 
 Conclusion "
 ### 証明を振り返る
-正則性公理により、空でない A の中に A と元を共有しない x が取れます。x に属する対象を一つ取っても、それは A の外にあります。
+`hA` は `A` に元があるという証明です。正則性によって得た `x ∈ A` に対し、`y ∈ x` なら `y ∉ A` です。ここで空なのは `x` と `A` の共通部分です。
 "

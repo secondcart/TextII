@@ -55,7 +55,9 @@ theorem singletonExists {U : Type*} (E : U → U → Prop) (hPair : TextII.PairA
   intro x
   constructor
   intro hx
-  exact ((hC x).mp hx).elim id id
+  rcases (hC x).mp hx with h1 | h2
+  exact h1
+  exact h2
   intro hx
   exact (hC x).mpr (Or.inl hx)
 
@@ -164,7 +166,7 @@ theorem infinityFirstSuccessor {U : Type*} (E : U → U → Prop) (hInf : TextII
   exact ⟨I, e, s, he, heI, hsI, hs⟩
 
 theorem emptyViaInfinitySeparation {U : Type*} (E : U → U → Prop) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
-  rcases hInf with ⟨I, e, he, heI, hStep⟩
+  rcases hInf with ⟨I, -⟩
   exact TextII.emptyExistsFromSeparation E I hSep
 
 theorem emptyExistsUnique {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (hInf : TextII.InfinityAxiom E) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃! e : U, TextII.EmptySpec E e := by
@@ -228,95 +230,309 @@ theorem chooseAll {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : 
   exact TextII.chooseOne (h i)
 
 theorem explicitChoice : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
-  refine ⟨fun n => n, ?_⟩
+  refine ⟨id, ?_⟩
   intro n
   exact Or.inl rfl
 
 end TextII
 
-/-- 外延性に相当する条件。同じ元を持つ対象は等しいと仮定します。 -/
+/--
+`TextII.Extensional E = (∀ A B, (∀ x, E x A ↔ E x B) → A = B)`
+
+外延性は所属条件から対象の等号を導きます。`hExt : TextII.Extensional E` のとき、`apply hExt A B` で、任意の `x` についての同値が残ります。
+-/
 DefinitionDoc TextII.Extensional as "TextII.Extensional"
-/-- 対の公理に相当する条件。二つの対象をちょうど元に持つ対象の存在を保証します。 -/
+
+/--
+`TextII.PairAxiom E = (∀ a b, ∃ C, ∀ x, E x C ↔ x = a ∨ x = b)`
+
+`hPair a b` から対 `C` とその所属条件 `hC` を取り出します。`(hC x).mp` は所属を二つの等式の選言に変え、`(hC x).mpr` はその逆に使えます。
+-/
 DefinitionDoc TextII.PairAxiom as "TextII.PairAxiom"
-/-- 和集合公理に相当する条件。集合族の元のいずれかに属する対象を集めます。 -/
+
+/--
+`TextII.UnionAxiom E = (∀ A, ∃ B, ∀ x, E x B ↔ ∃ C, E C A ∧ E x C)`
+
+`hUnion A` が与える `B` は `⋃ A` に当たります。`x` の所属を示すには、`A` の中から `x` を含む集合 `C` を一つ挙げます。
+-/
 DefinitionDoc TextII.UnionAxiom as "TextII.UnionAxiom"
-/-- 冪集合公理に相当する条件。A の部分集合に相当する対象を元として集めます。 -/
+
+/--
+`TextII.PowerAxiom E = (∀ A, ∃ P, ∀ B, E B P ↔ TextII.ObjectSubset E B A)`
+
+`hPower A` から冪集合 `P` と同値 `hP` を得ます。`(hP B).mpr` で `B` の `P` への所属を、`B` から `A` への包含に帰着できます。
+-/
 DefinitionDoc TextII.PowerAxiom as "TextII.PowerAxiom"
-/-- 正則性公理に相当する条件。非空の A に、A と共通の元を持たない元が存在します。 -/
+
+/--
+`TextII.FoundationAxiom E = (∀ A, (∃ x, E x A) → ∃ x, E x A ∧ ∀ y, E y x → ¬ E y A)`
+
+正則性を使うには `hA : ∃ x, E x A` が要ります。`hFound A hA` が与える元 `x` は `A` と共通の元を持ちません。`x` 自身が空である必要はありません。
+-/
 DefinitionDoc TextII.FoundationAxiom as "TextII.FoundationAxiom"
-/-- 元を持たないという条件です。存在を主張する定義ではありません。 -/
+
+/--
+`TextII.EmptySpec E A = (∀ x, ¬ E x A)`
+
+`A` が空であるという条件です。`hA : TextII.EmptySpec E A` と `hx : E x A` がそろえば、`hA x hx` で矛盾します。空の対象の存在は別に示します。
+-/
 DefinitionDoc TextII.EmptySpec as "TextII.EmptySpec"
-/-- 一つの述語 P に対する分出の条件。ZFC の一階の公理図式そのものではありません。 -/
+
+/--
+`TextII.SeparationFor E P = (∀ A, ∃ B, ∀ x, E x B ↔ E x A ∧ P x)`
+
+`hSep A` で `A` の元から `P` を満たすものを集めます。一階の分出公理図式に対応する考え方を、ここでは一つの述語 `P : U → Prop` に対する仮定として表します。
+-/
 DefinitionDoc TextII.SeparationFor as "TextII.SeparationFor"
-/-- 一つの対応条件 F に対する置換の条件。入力ごとに出力が一意に存在するとき、その値全体の存在を保証します。 -/
+
+/--
+`TextII.ReplacementFor E F = (∀ A, (∀ x, E x A → ∃! y, F x y) → ∃ B, ∀ y, E y B ↔ ∃ x, E x A ∧ F x y)`
+
+`A` の各元に値が一意に存在することを `h` で示すと、`hRep A h` から値全体 `B` が得られます。ここでは置換公理図式の考え方を一つの関係 `F` で表します。
+-/
 DefinitionDoc TextII.ReplacementFor as "TextII.ReplacementFor"
-/-- 集合論的後者 x ∪ 一元集合 x の所属条件です。 -/
+
+/--
+`TextII.SuccessorSpec E x s = (∀ y, E y s ↔ E y x ∨ y = x)`
+
+`s` が `x ∪ {x}` に当たる条件です。`(hs y).mpr` を使うと、元からあった `y` と、加えた `x` のどちらに当たるかを選べます。
+-/
 DefinitionDoc TextII.SuccessorSpec as "TextII.SuccessorSpec"
-/-- 空集合を元として含み、後者について閉じた対象が存在するという条件です。 -/
+
+/--
+`TextII.InfinityAxiom E = (∃ I e, TextII.EmptySpec E e ∧ E e I ∧ ∀ x, E x I → ∃ s, E s I ∧ TextII.SuccessorSpec E x s)`
+
+`rcases hInf with ⟨I, e, he, heI, hStep⟩` と分けます。`I` は空集合 `e` を含み、`hStep x hx` は `x` の後者も `I` に取れることを表します。`I` の最小性は仮定しません。
+-/
 DefinitionDoc TextII.InfinityAxiom as "TextII.InfinityAxiom"
-/-- Lean の Classical.choice を用いて、非空型から元を一つ選ぶ学習用の関数です。 -/
+
+/--
+`TextII.chooseOne h = Classical.choice h`
+
+`h : Nonempty α` を渡すと、`TextII.chooseOne h : α` が得られます。これはどの元を返すかを計算で指定せずに、非空の証明から元を選ぶ操作です。
+-/
 DefinitionDoc TextII.chooseOne as "TextII.chooseOne"
-/-- 外延性公理を適用する。 -/
+
+/--
+`TextII.equalOfSameMembers E : TextII.Extensional E → ∀ A B, (∀ x, E x A ↔ E x B) → A = B`
+
+`TextII.equalOfSameMembers E hExt A B h` は、`h` が述べる所属条件の一致を、外延性 `hExt` で対象そのものの等号に変えます。
+-/
 TheoremDoc TextII.equalOfSameMembers as "TextII.equalOfSameMembers"
-/-- 外延性から空集合の一意性。 -/
+
+/--
+`TextII.emptyUnique E : TextII.Extensional E → ∀ A B, TextII.EmptySpec E A → TextII.EmptySpec E B → A = B`
+
+空の候補 `A` と `B` があれば、`TextII.emptyUnique E hExt A B hA hB` で一致を示せます。`∃!` の一意性の部分では、比較する候補の順に注意します。
+-/
 TheoremDoc TextII.emptyUnique as "TextII.emptyUnique"
-/-- 対の公理：二つの元を集める。 -/
+
+/--
+`TextII.pairMembers E : TextII.PairAxiom E → ∀ a b, ∃ C, E a C ∧ E b C`
+
+`TextII.pairMembers E hPair a b` は、二つの対象がともに入る集合を与えます。ほかの元が入らないことまで使う場合は `hPair a b` の同値を使います。
+-/
 TheoremDoc TextII.pairMembers as "TextII.pairMembers"
-/-- 対の公理から一元集合の存在。 -/
+
+/--
+`TextII.singletonExists E : TextII.PairAxiom E → ∀ a, ∃ C, ∀ x, E x C ↔ x = a`
+
+`TextII.singletonExists E hPair a` から一点集合 `C` と同値 `hC` を取り出すと、`(hC x).mp hx` によって任意の元 `x` を `a` と同一視できます。
+-/
 TheoremDoc TextII.singletonExists as "TextII.singletonExists"
-/-- 二つの集合の和：所属の順方向。 -/
+
+/--
+`TextII.binaryUnionForward E A B C S x : (∀ z, E z C ↔ z = A ∨ z = B) → (∀ z, E z S ↔ ∃ D, E D C ∧ E z D) → E x S → E x A ∨ E x B`
+
+`C` は対、`S` はその和集合です。`TextII.binaryUnionForward E A B C S x hC hS hx` で `x` の所属先を二つの候補に絞れます。
+-/
 TheoremDoc TextII.binaryUnionForward as "TextII.binaryUnionForward"
-/-- 二つの集合の和：所属の逆方向。 -/
+
+/--
+`TextII.binaryUnionBackward E A B C S x : (∀ z, E z C ↔ z = A ∨ z = B) → (∀ z, E z S ↔ ∃ D, E D C ∧ E z D) → (E x A ∨ E x B) → E x S`
+
+`apply TextII.binaryUnionBackward E A B C S x hC hS` で、`S` への所属を `A` または `B` への所属に帰着させます。
+-/
 TheoremDoc TextII.binaryUnionBackward as "TextII.binaryUnionBackward"
-/-- 対と和集合の公理から二集合の和の存在。 -/
+
+/--
+`TextII.binaryUnionExists E : TextII.PairAxiom E → TextII.UnionAxiom E → ∀ A B, ∃ S, ∀ x, E x S ↔ E x A ∨ E x B`
+
+`TextII.binaryUnionExists E hPair hUnion A B` から二集合の和とその所属条件を取り出します。対とその和集合を自分で指定する必要はありません。
+-/
 TheoremDoc TextII.binaryUnionExists as "TextII.binaryUnionExists"
-/-- 抽象的な部分集合の反射性。 -/
+
+/--
+`TextII.objectSubsetRefl E A : TextII.ObjectSubset E A A`
+
+`TextII.objectSubsetRefl E A` は、任意の `x` について `E x A → E x A` を与えます。`A` が自分の元になるという主張は含みません。
+-/
 TheoremDoc TextII.objectSubsetRefl as "TextII.objectSubsetRefl"
-/-- 冪集合公理：集合自身は冪集合の元。 -/
+
+/--
+`TextII.selfInPower E : TextII.PowerAxiom E → ∀ A, ∃ P, (∀ B, E B P ↔ TextII.ObjectSubset E B A) ∧ E A P`
+
+`TextII.selfInPower E hPower A` を `⟨P, hP, hA⟩` と分ければ、`hP` は冪集合の所属条件、`hA` はその特別な場合 `E A P` です。
+-/
 TheoremDoc TextII.selfInPower as "TextII.selfInPower"
-/-- 型付き集合における分出。 -/
+
+/--
+`TextII.typedSeparation A P : ∃ B : Set α, ∀ x : α, x ∈ B ↔ x ∈ A ∧ P x`
+
+`A : Set α` と `P : α → Prop` があれば `TextII.typedSeparation A P` を使えます。`TextII.restrictSet A P` 自身が条件を満たすので、抽象的な分出の仮定は要りません。
+-/
 TheoremDoc TextII.typedSeparation as "TextII.typedSeparation"
-/-- 分出で作られた対象は出発点の部分集合。 -/
+
+/--
+`TextII.separationSubset E P A : TextII.SeparationFor E P → ∃ B, TextII.ObjectSubset E B A ∧ (∀ x, E x B ↔ E x A ∧ P x)`
+
+`TextII.separationSubset E P A hSep` が与える `B` について、包含の証明で `A` への所属を取り出し、同値の順方向で条件 `P` も取り出せます。
+-/
 TheoremDoc TextII.separationSubset as "TextII.separationSubset"
-/-- 分出と無制限な内包の違い。 -/
+
+/--
+`TextII.separationRussell E : TextII.SeparationFor E (fun x => ¬ E x x) → ∀ A, ∃ R, TextII.ObjectSubset E R A ∧ ¬ E R A`
+
+`TextII.separationRussell E hSep A` で `A` に含まれ、しかも `A` の元ではない対象を得ます。分出が対象の存在を、Russell の議論が非所属を保証します。
+-/
 TheoremDoc TextII.separationRussell as "TextII.separationRussell"
-/-- 共通部分の存在。 -/
+
+/--
+`TextII.interExists E A B : TextII.SeparationFor E (fun x => E x B) → ∃ C, ∀ x, E x C ↔ E x A ∧ E x B`
+
+`TextII.interExists E A B hSep` は、範囲に `A`、条件に `B` への所属を使って、共通部分とその所属条件を返します。
+-/
 TheoremDoc TextII.interExists as "TextII.interExists"
-/-- 差集合の存在。 -/
+
+/--
+`TextII.diffExists E A B : TextII.SeparationFor E (fun x => ¬ E x B) → ∃ C, ∀ x, E x C ↔ E x A ∧ ¬ E x B`
+
+`TextII.diffExists E A B hSep` で差集合を得ます。所属から取り出す二つ目の条件は、`B` への所属の否定です。
+-/
 TheoremDoc TextII.diffExists as "TextII.diffExists"
-/-- 分出から空集合の存在。 -/
+
+/--
+`TextII.emptyExistsFromSeparation E A : TextII.SeparationFor E (fun x => x ≠ x) → ∃ e, TextII.EmptySpec E e`
+
+`TextII.emptyExistsFromSeparation E A hSep` の `A` は分出の範囲です。`A` に元があるという仮定は要りません。どの `x` も `x ≠ x` を満たせないためです。
+-/
 TheoremDoc TextII.emptyExistsFromSeparation as "TextII.emptyExistsFromSeparation"
-/-- 置換の準備：恒等対応の一意存在。 -/
+
+/--
+`TextII.identityUnique x : ∃! y, y = x`
+
+`TextII.identityUnique x` で恒等対応の値の存在と一意性を同時に示せます。別の候補 `y` に課した条件がそのまま一意性の証明です。
+-/
 TheoremDoc TextII.identityUnique as "TextII.identityUnique"
-/-- 置換の準備：各入力で一意に定まる。 -/
+
+/--
+`TextII.identityUniqueOn E A : ∀ x, E x A → ∃! y, y = x`
+
+`TextII.identityUniqueOn E A` を恒等対応の置換に渡せます。`A` の元ごとの一意存在を要求する位置に使います。
+-/
 TheoremDoc TextII.identityUniqueOn as "TextII.identityUniqueOn"
-/-- 置換公理図式：恒等対応の値全体。 -/
+
+/--
+`TextII.identityReplacement E : TextII.ReplacementFor E (fun x y => y = x) → ∀ A, ∃ B, ∀ y, E y B ↔ E y A`
+
+`TextII.identityReplacement E hRep A` は恒等対応の値全体を与えます。さらに外延性があれば、得られた同値から `B = A` と結論できます。
+-/
 TheoremDoc TextII.identityReplacement as "TextII.identityReplacement"
-/-- 集合論的後者：元の集合自身が属する。 -/
+
+/--
+`TextII.successorSelfMem E x s : TextII.SuccessorSpec E x s → E x s`
+
+`TextII.successorSelfMem E x s hs` は、後者を作るときに新たに候補に加えた `x` 自身が `s` の元であることを示します。
+-/
 TheoremDoc TextII.successorSelfMem as "TextII.successorSelfMem"
-/-- 無限公理から空集合の存在。 -/
+
+/--
+`TextII.infinityGivesEmpty E : TextII.InfinityAxiom E → ∃ e, TextII.EmptySpec E e`
+
+`TextII.infinityGivesEmpty E hInf` は無限公理の仮定に含まれる空集合と、元を持たないことの証明を取り出します。
+-/
 TheoremDoc TextII.infinityGivesEmpty as "TextII.infinityGivesEmpty"
-/-- 無限公理：後者について閉じていること。 -/
+
+/--
+`TextII.infinityFirstSuccessor E : TextII.InfinityAxiom E → ∃ I e s, TextII.EmptySpec E e ∧ E e I ∧ E s I ∧ TextII.SuccessorSpec E e s`
+
+`TextII.infinityFirstSuccessor E hInf` から、同じ `I` に属する空集合 `e` とその後者 `s` を得ます。`s` の所属条件には `e` の空性を使えます。
+-/
 TheoremDoc TextII.infinityFirstSuccessor as "TextII.infinityFirstSuccessor"
-/-- 無限と分出から空集合を得る。 -/
+
+/--
+`TextII.emptyViaInfinitySeparation E : TextII.InfinityAxiom E → TextII.SeparationFor E (fun x => x ≠ x) → ∃ e, TextII.EmptySpec E e`
+
+`TextII.emptyViaInfinitySeparation E hInf hSep` は無限公理から範囲を一つ取り、その中で分出します。出発点を与える役割と、空の対象を作る役割を分けています。
+-/
 TheoremDoc TextII.emptyViaInfinitySeparation as "TextII.emptyViaInfinitySeparation"
-/-- 補充演習：空集合の一意存在。 -/
+
+/--
+`TextII.emptyExistsUnique E : TextII.Extensional E → TextII.InfinityAxiom E → TextII.SeparationFor E (fun x => x ≠ x) → ∃! e, TextII.EmptySpec E e`
+
+`TextII.emptyExistsUnique E hExt hInf hSep` を使うと存在と一意性をまとめて得られます。二つの空の対象の一致に使う仮定は外延性です。
+-/
 TheoremDoc TextII.emptyExistsUnique as "TextII.emptyExistsUnique"
-/-- 正則性公理：共通の元を持たない元。 -/
+
+/--
+`TextII.foundationWitness E : TextII.FoundationAxiom E → ∀ A, (∃ x, E x A) → ∃ x, E x A ∧ ∀ y, E y x → ¬ E y A`
+
+`TextII.foundationWitness E hFound A hA` で、非空の `A` から `A` と共通の元を持たない元を取り出します。正則性を使う前に `hA` を用意します。
+-/
 TheoremDoc TextII.foundationWitness as "TextII.foundationWitness"
-/-- 対と正則性から自己所属の不存在。 -/
+
+/--
+`TextII.noSelfMembership E : TextII.PairAxiom E → TextII.FoundationAxiom E → ∀ x, ¬ E x x`
+
+`TextII.noSelfMembership E hPair hFound x` を自己所属の証明に適用すると矛盾します。正則性を使う集合は `x` の一点集合です。
+-/
 TheoremDoc TextII.noSelfMembership as "TextII.noSelfMembership"
-/-- 二つの集合の所属循環は存在しない。 -/
+
+/--
+`TextII.noTwoCycle E : TextII.PairAxiom E → TextII.FoundationAxiom E → ∀ x y, ¬ (E x y ∧ E y x)`
+
+`TextII.noTwoCycle E hPair hFound x y` に二方向の所属を組で渡します。`x ≠ y` を別に証明する必要はありません。
+-/
 TheoremDoc TextII.noTwoCycle as "TextII.noTwoCycle"
-/-- 二元循環を持つ対象の不存在。 -/
+
+/--
+`TextII.noTwoCycleExists E : TextII.PairAxiom E → TextII.FoundationAxiom E → ¬ ∃ x y, E x y ∧ E y x`
+
+`TextII.noTwoCycleExists E hPair hFound` は、互いに相手に属する組の存在を否定します。存在の証明を受け取ったら、その組に `TextII.noTwoCycle` を適用できます。
+-/
 TheoremDoc TextII.noTwoCycleExists as "TextII.noTwoCycleExists"
-/-- 正則性：すべての元に内部の先行元があることは不可能。 -/
+
+/--
+`TextII.foundationNoInternalPred E : TextII.FoundationAxiom E → ∀ A, (∃ x, E x A) → (∀ x, E x A → ∃ y, E y A ∧ E y x) → False`
+
+`TextII.foundationNoInternalPred E hFound A hA hPred` には、非空の証明と、どの元からも `A` の中で所属を一段下れるという証明を渡します。
+-/
 TheoremDoc TextII.foundationNoInternalPred as "TextII.foundationNoInternalPred"
-/-- 無限降下：列の値全体の内部に先行元が存在する。 -/
+
+/--
+`TextII.descendingRangePred E s : (∀ n, E (s (n + 1)) (s n)) → ∀ X, (∀ z, E z X ↔ ∃ n, z = s n) → ∀ x, E x X → ∃ y, E y X ∧ E y x`
+
+`TextII.descendingRangePred E s hStep X hX` は、列の値全体 `X` の各元に、同じ `X` に属する先行元を与えます。ある番号での表示が一つ分かれば十分です。
+-/
 TheoremDoc TextII.descendingRangePred as "TextII.descendingRangePred"
-/-- 発展：値全体の存在を仮定した無限降下の排除。 -/
+
+/--
+`TextII.noDescendingWithRange E : TextII.FoundationAxiom E → ∀ s : ℕ → U, (∀ n, E (s (n + 1)) (s n)) → (∃ X, ∀ z, E z X ↔ ∃ n, z = s n) → False`
+
+`TextII.noDescendingWithRange E hFound s hStep hRange` で降下列を排除できます。列の値全体が対象になることを `hRange` として仮定しています。
+-/
 TheoremDoc TextII.noDescendingWithRange as "TextII.noDescendingWithRange"
-/-- 選択の原理：非空型の族から同時に選ぶ。 -/
+
+/--
+`TextII.chooseAll B : (∀ i, Nonempty (B i)) → Nonempty ((i : ι) → B i)`
+
+`TextII.chooseAll B h` は各型 `B i` の非空性から、すべての添字で同時に値を選ぶ関数の非空性を示します。値の取り出しに `Classical.choice` を使っています。
+-/
 TheoremDoc TextII.chooseAll as "TextII.chooseAll"
-/-- 明示的な規則による選択。 -/
+
+/--
+`TextII.explicitChoice : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1`
+
+`TextII.explicitChoice` の存在を分解すると、選ぶ関数とその条件が得られます。全添字に共通の式で選べるので、`Classical.choice` は不要です。
+-/
 TheoremDoc TextII.explicitChoice as "TextII.explicitChoice"

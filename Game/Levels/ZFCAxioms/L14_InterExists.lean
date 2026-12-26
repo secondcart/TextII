@@ -4,21 +4,22 @@ open Set
 
 World "ZFCAxioms"
 Level 14
-Title "共通部分の存在"
+Title "分出で共通部分を作る"
 
 Introduction "
-共通部分は A の中から B にも属する元を取り出した集合です。B は述語を指定するパラメータです。
+`A` の元だけを調べるとき、もう一つどんな条件を確認すれば `A ∩ B` を作れるでしょうか。
 "
 
-/-- 共通部分の存在。 -/
+/-- 分出で共通部分を作る。 -/
 Statement {U : Type*} (E : U → U → Prop) (A B : U) (hSep : TextII.SeparationFor E (fun x => E x B)) : ∃ C : U, ∀ x : U, E x C ↔ E x A ∧ E x B := by
-  Hint "{A} を出発点、{B} への所属を条件とする分出の仮定を適用します。"
+  Hint "`{hSep}` に含まれているのは `{B}` への所属条件です。残る引数には何を渡しますか。"
   Hint (hidden := true) "入力例　`exact {hSep} {A}`"
   exact hSep A
 
-NewTheorem TextII.separationRussell
+NewTheorem TextII.interExists
+DisabledTheorem TextII.interExists
 
 Conclusion "
 ### 紙の証明
-A を分出の出発点とし、B に属するという条件で元を選ぶ。こうして得た C に x が属することは、x が A にも B にも属することと同値である。これが求める共通部分の条件である。
+`A` を範囲とし、`B` に属するという条件で分出します。得た集合 `C` に `x` が入るのは、`x ∈ A` と `x ∈ B` がともに成り立つときです。これは共通部分の所属条件です。
 "

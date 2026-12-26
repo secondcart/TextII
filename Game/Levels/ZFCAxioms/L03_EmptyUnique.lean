@@ -4,27 +4,27 @@ open Set
 
 World "ZFCAxioms"
 Level 3
-Title "外延性から空集合の一意性"
+Title "空の対象は二つあっても一致する"
 
 Introduction "
-`EmptySpec E A` は A が元を持たないという定義です。今回は空集合の存在ではなく、二つ存在するなら等しいことを証明します。
+第1問の外延性だけで、空集合についてどこまで分かるでしょうか。`TextII.EmptySpec E A` は「どの対象も `A` に属さない」という条件です。
 "
 
-/-- 外延性から空集合の一意性。 -/
+/-- 空の対象は二つあっても一致する。 -/
 Statement {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B : U) (hA : TextII.EmptySpec E A) (hB : TextII.EmptySpec E B) : A = B := by
-  Hint "外延性を適用して、任意の元の所属条件を比較します。"
+  Hint "二つの対象に外延性を適用して、所属条件を比べましょう。"
   Hint (hidden := true) "入力例　`apply {hExt} {A} {B}`"
   apply hExt A B
-  Hint "任意の対象 x を取ります。"
+  Hint "どちらの側の元かをまだ決めずに、調べる対象を固定します。"
   Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint "同値を二方向に分けます。最初は `{E} {x} {A} → {E} {x} {B}` です。"
+  Hint "所属を一方から他方へ移す二つの向きに分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "包含を示す向きの出発点に、{x} が属すると仮定します。"
+  Hint "含意の左側にある所属を仮定します。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "{A} に元がないという条件と矛盾します。"
+  Hint "`{hx}` は空性 `{hA}` に反します。矛盾から目的の所属を導きましょう。"
   Hint (hidden := true) "入力例　`exact False.elim ({hA} {x} {hx})`"
   exact False.elim (hA x hx)
   -- 第4手と共通のヒント（変数名はゴールに合わせて表示）
@@ -34,7 +34,10 @@ Statement {U : Type*} (E : U → U → Prop) (hExt : TextII.Extensional E) (A B 
 
 NewDefinition TextII.EmptySpec
 
+NewTheorem TextII.emptyUnique
+DisabledTheorem TextII.emptyUnique
+
 Conclusion "
 ### 証明を振り返る
-二つの空集合のどちらにも元はありません。任意の元について所属条件はともに偽なので同値となり、外延性から空集合は一意です。
+どんな `x` でも、`x ∈ A` を仮定すれば `A` が空であることに反し、`x ∈ B` でも同様です。したがって二つの所属は同値で、外延性から `A = B` です。ここで分かったのは一意性です。空の対象の存在は第16問で扱います。
 "

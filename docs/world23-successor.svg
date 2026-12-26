@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="504" viewBox="0 0 880 504" role="img" aria-labelledby="title note">
+<title id="title">後者を取ると一つ前の集合が元に加わります</title>
+<desc id="note">0 は空集合です。1 の元は 0、2 の元は 0 と 1、3 の元は 0 と 1 と 2 です。丸は残した元、角を丸めた四角は新たに加えた元を表します。</desc>
+<rect width="880" height="504" fill="#f1f5fa" rx="18"/>
+<g font-family="'Noto Sans CJK JP', 'Yu Gothic', 'Hiragino Sans', sans-serif">
+<text x="33" y="49" fill="#142f4a" font-size="26" text-anchor="start" font-weight="700">後者を取ると、どの元が増える？</text>
+<text x="846" y="50" fill="#1f587b" font-size="24" text-anchor="end" font-weight="600" font-family="DejaVu Sans, sans-serif">x  ↦  x ∪ {x}</text>
+<text x="44" y="100" fill="#465d74" font-size="19" text-anchor="start" font-weight="600">数</text>
+<text x="148" y="100" fill="#465d74" font-size="19" text-anchor="start" font-weight="600">集合の形</text>
+<text x="422" y="100" fill="#465d74" font-size="19" text-anchor="start" font-weight="600">残す元</text>
+<text x="686" y="100" fill="#465d74" font-size="19" text-anchor="start" font-weight="600">加える元</text>
+<rect x="21" y="119" width="838" height="72" rx="11" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="56" y="163" fill="#142f4a" font-size="25" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, sans-serif">0</text>
+<text x="147" y="163" fill="#103d63" font-size="24" text-anchor="start" font-weight="500" font-family="DejaVu Sans, sans-serif">∅</text>
+<text x="425" y="162" fill="#5c6f83" font-size="18" text-anchor="start" font-weight="500">なし</text>
+<text x="727" y="162" fill="#5c6f83" font-size="18" text-anchor="middle" font-weight="500">出発点</text>
+<rect x="21" y="199" width="838" height="72" rx="11" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="56" y="243" fill="#142f4a" font-size="25" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, sans-serif">1</text>
+<text x="147" y="243" fill="#103d63" font-size="24" text-anchor="start" font-weight="500" font-family="DejaVu Sans, sans-serif">{0}</text>
+<text x="425" y="242" fill="#5c6f83" font-size="18" text-anchor="start" font-weight="500">なし</text>
+<rect x="699" y="211" width="54" height="48" rx="8" fill="#d6f3e8" stroke="#2b866f" stroke-width="2"/>
+<text x="726" y="243" fill="#075342" font-size="23" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, sans-serif">0</text>
+<rect x="21" y="279" width="838" height="72" rx="11" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="56" y="323" fill="#142f4a" font-size="25" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, sans-serif">2</text>
+<text x="147" y="323" fill="#103d63" font-size="24" text-anchor="start" font-weight="500" font-family="DejaVu Sans, sans-serif">{0, 1}</text>
+<rect x="423" y="292" width="46" height="46" rx="23" fill="#e4effc" stroke="#6498c4" stroke-width="2"/>
+<text x="446" y="323" fill="#1a4b79" font-size="23" text-anchor="middle" font-weight="600" font-family="DejaVu Sans, sans-serif">0</text>
+<rect x="699" y="291" width="54" height="48" rx="8" fill="#d6f3e8" stroke="#2b866f" stroke-width="2"/>
+<text x="726" y="323" fill="#075342" font-size="23" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, sans-serif">1</text>
+<rect x="21" y="359" width="838" height="72" rx="11" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="56" y="403" fill="#142f4a" font-size="25" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, sans-serif">3</text>
+<text x="147" y="403" fill="#103d63" font-size="24" text-anchor="start" font-weight="500" font-family="DejaVu Sans, sans-serif">{0, 1, 2}</text>
+<rect x="423" y="372" width="46" height="46" rx="23" fill="#e4effc" stroke="#6498c4" stroke-width="2"/>
+<text x="446" y="403" fill="#1a4b79" font-size="23" text-anchor="middle" font-weight="600" font-family="DejaVu Sans, sans-serif">0</text>
+<rect x="499" y="372" width="46" height="46" rx="23" fill="#e4effc" stroke="#6498c4" stroke-width="2"/>
+<text x="522" y="403" fill="#1a4b79" font-size="23" text-anchor="middle" font-weight="600" font-family="DejaVu Sans, sans-serif">1</text>
+<rect x="699" y="371" width="54" height="48" rx="8" fill="#d6f3e8" stroke="#2b866f" stroke-width="2"/>
+<text x="726" y="403" fill="#075342" font-size="23" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, sans-serif">2</text>
+<text x="39" y="477" fill="#17465f" font-size="20" text-anchor="start" font-weight="600">たとえば 3 は、2 の元である 0 と 1 を残し、2 自身を加えた集合です。</text>
+</g></svg>

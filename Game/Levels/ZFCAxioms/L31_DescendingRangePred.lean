@@ -4,36 +4,37 @@ open Set
 
 World "ZFCAxioms"
 Level 31
-Title "無限降下：列の値全体の内部に先行元が存在する"
+Title "降下列の値から次の項へ進む"
 
 Introduction "
-正則性公理によれば、空でない集合 C には、C と元を一つも共有しない元があります。所属をたどって元の場所に戻れるとしたら、この性質と両立するでしょうか。
-
-x が列の第 n 項に等しいことを得ます。
+`s (n + 1) ∈ s n` が続く列を考えます。列の値全体を表す対象 `X` があるとき、第30問で問題にした「一段下りる」操作をどう実現できますか。
 "
 
-/-- 無限降下：列の値全体の内部に先行元が存在する。 -/
+/-- 降下列の値から次の項へ進む。 -/
 Statement {U : Type*} (E : U → U → Prop) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (X : U) (hX : ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : ∀ x : U, E x X → ∃ y : U, E y X ∧ E y x := by
-  Hint "値全体 {X} の任意の元 x を取ります。"
+  Hint "`{X}` の任意の元を取り、その所属を仮定します。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "{x} が列の第 n 項に等しいことを得ます。"
+  Hint (strict := true) "`{hX}` の順方向から、その元が何番目に現れるかを取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases ({hX} {x}).mp {hx} with ⟨n, hn⟩`"
   rcases (hX x).mp hx with ⟨n, hn⟩
-  Hint "次の項を先行元として選びます。"
+  Hint "どの項なら、いまの項への所属が `{hStep}` から分かりますか。"
   Hint (hidden := true) "入力例　`refine ⟨{s} ({n} + 1), ?_, ?_⟩`"
   refine ⟨s (n + 1), ?_, ?_⟩
-  Hint "目標は `{E} ({s} ({n} + 1)) {X}` です。次の項も {X} に属します。"
+  Hint "選んだ項が列の値であることを、番号と反射律で示しましょう。"
   Hint (hidden := true) "入力例　`exact ({hX} ({s} ({n} + 1))).mpr ⟨{n} + 1, rfl⟩`"
   exact (hX (s (n + 1))).mpr ⟨n + 1, rfl⟩
-  Hint "{x} を第 {n} 項に書き換えます。"
+  Hint "残った所属の右側を、列の項に書き換えます。"
   Hint (hidden := true) "入力例　`rw [{hn}]`"
   rw [hn]
-  Hint "列が所属関係で下り続けるという仮定を使います。"
+  Hint "降下の仮定に、いま使っている番号を渡してください。"
   Hint (hidden := true) "入力例　`exact {hStep} {n}`"
   exact hStep n
 
+NewTheorem TextII.descendingRangePred
+DisabledTheorem TextII.descendingRangePred
+
 Conclusion "
 ### 証明を振り返る
-列の値 x を第 n 項と書けば、次の項は x に属し、同時に列の値全体の中にもあります。したがってどの項にも内部の先行元があります。
+`x ∈ X` ならある `n` で `x = s n` です。次の項 `s (n + 1)` も `X` に入り、降下の条件から `x` にも属します。`x` に対応する番号が一意に決まる必要はありません。
 "

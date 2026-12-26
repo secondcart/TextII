@@ -4,27 +4,28 @@ open Set
 
 World "ZFCAxioms"
 Level 11
-Title "型付き集合における分出"
+Title "型付き集合を条件で絞る"
 
 Introduction "
-通常の `Set α` は述語であるため、部分集合を直接作れます。抽象的な所属関係では分出に相当する存在仮定が必要です。
+第22回第1問で出席者を提出条件で絞りました。`A : Set α` と条件 `P` だけから、どんな集合が作れましたか。
 "
 
-/-- 型付き集合における分出。 -/
+/-- 型付き集合を条件で絞る。 -/
 Statement {α : Type*} (A : Set α) (P : α → Prop) : ∃ B : Set α, ∀ x : α, x ∈ B ↔ x ∈ A ∧ P x := by
-  Hint "前回定義した限定集合を証人にします。"
+  Hint "第22回第1問の `TextII.restrictSet` に範囲と条件を指定しましょう。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.restrictSet {A} {P}, ?_⟩`"
   refine ⟨TextII.restrictSet A P, ?_⟩
-  Hint "任意の元について所属条件を確認します。"
+  Hint "所属の同値を確かめる元を固定します。"
   Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint "所属条件は定義上同じです。"
+  Hint "いま作った集合の定義を読むと、同値の左右はどうなっていますか。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 
-NewTheorem TextII.selfInPower
+NewTheorem TextII.typedSeparation
+DisabledTheorem TextII.typedSeparation
 
 Conclusion "
 ### 証明を振り返る
-Lean の型付き集合では、もとの集合への所属と述語を連言にした条件で、分出に対応する部分集合を指定できます。
+`TextII.restrictSet A P` は `x ∈ A ∧ P x` を所属条件とする集合です。`Set α` では、述語を書けばこの集合を直接定義できます。
 "

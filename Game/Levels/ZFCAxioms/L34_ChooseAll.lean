@@ -4,25 +4,30 @@ open Set
 
 World "ZFCAxioms"
 Level 34
-Title "選択の原理：非空型の族から同時に選ぶ"
+Title "添字ごとに異なる型から同時に選ぶ"
 
 Introduction "
-添字ごとに型 B i が変わることを許した関数を作ります。`chooseOne` は Lean 自身の `Classical.choice` を使用します。ZFC の選択公理を直接証明したわけではありません。
+第33問で出力先を一つの型に固定した条件を外します。添字 `i` によって型 `B i` が変わると、同じ値を返す方法をそのまま使えるでしょうか。
+
+`(i : ι) → B i` は、各 `i` でその型に合う値を返す関数の型です。
 "
 
-/-- 選択の原理：非空型の族から同時に選ぶ。 -/
+/-- 添字ごとに異なる型から同時に選ぶ。 -/
 Statement {ι : Type*} (B : ι → Type*) (h : ∀ i, Nonempty (B i)) : Nonempty ((i : ι) → B i) := by
-  Hint "依存する関数そのものを証人として構成します。"
+  Hint "各型の非空性はすでにあります。残るのは、すべての添字で働く関数を一つ作ることです。"
   Hint (hidden := true) "入力例　`refine ⟨?_⟩`"
   refine ⟨?_⟩
-  Hint "任意の添字 i に対応する型の元を作ります。"
+  Hint "添字を一つ受け取ると、必要な出力の型は何になりますか。"
   Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint "各型の非空性を選択の原理に渡します。"
+  Hint "`{h}` をいまの添字に適用し、その非空性を第33問の選択操作に渡します。"
   Hint (hidden := true) "入力例　`exact TextII.chooseOne ({h} {i})`"
   exact TextII.chooseOne (h i)
 
+NewTheorem TextII.chooseAll
+DisabledTheorem TextII.chooseAll
+
 Conclusion "
 ### 証明を振り返る
-添字によって選ぶ値の型が異なっても、各型が非空なら一つずつ選んで依存関数にまとめられます。これが同時選択の形です。
+どの `i` でも `h i` は `B i` に元があることを保証します。`TextII.chooseOne (h i)` でその元を選び、全添字にわたる一つの関数を作りました。型ごとの非空性から一斉の選び方を得るところで `Classical.choice` を使っています。
 "

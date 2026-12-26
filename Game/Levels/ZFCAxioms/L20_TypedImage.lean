@@ -4,27 +4,25 @@ open Set
 
 World "ZFCAxioms"
 Level 20
-Title "通常のLeanでの像の存在"
+Title "型付き集合で写像の像を作る"
 
 Introduction "
-終域の型 β が既にあるため、通常の Lean の像は直接作れます。これは ZFC の置換公理図式そのものを証明したものではありません。
+第19問で値を集めた操作に、型付きの写像 `f : α → β` ではどの集合演算が対応するでしょうか。
 "
 
-/-- 通常のLeanでの像の存在。 -/
+/-- 型付き集合で写像の像を作る。 -/
 Statement {α β : Type*} (A : Set α) (f : α → β) : ∃ B : Set β, ∀ y : β, y ∈ B ↔ ∃ x ∈ A, f x = y := by
-  Hint "像を証人にします。"
+  Hint "第15回で学んだ `{A}` の像を、終域の部分集合として指定します。"
   Hint (hidden := true) "入力例　`refine ⟨{f} '' {A}, ?_⟩`"
   refine ⟨f '' A, ?_⟩
-  Hint "任意の終域の元について所属を比較します。"
+  Hint "候補に入るかを調べる値を固定します。"
   Hint (hidden := true) "入力例　`intro y`"
   intro y
-  Hint "像の所属条件は定義上同じです。"
+  Hint "像の所属条件と、入力が存在するという右辺を定義に沿って読み比べます。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 
-NewTheorem TextII.identityReplacement
-
 Conclusion "
 ### 証明を振り返る
-型付き集合で像を作るには、もとの集合にその値の原像があることを所属条件にします。これが写像の出力全体を集める操作です。
+`f '' A` は、`A` の元から届くという条件を終域 `β` の上で書いた集合です。この型付きの像の構成だけで、抽象的な `E` に対する置換の仮定が導かれるわけではありません。
 "

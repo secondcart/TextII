@@ -4,29 +4,28 @@ open Set
 
 World "ZFCAxioms"
 Level 29
-Title "二元循環を持つ対象の不存在"
+Title "所属の二元循環を作る組は存在しない"
 
 Introduction "
-正則性公理によれば、空でない集合 C には、C と元を一つも共有しない元があります。所属をたどって元の場所に戻れるとしたら、この性質と両立するでしょうか。
-
-否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
+第28問は二つの対象を先に固定しました。循環する組がどこかにあるとだけ言われたら、どう使えばよいでしょうか。
 "
 
-/-- 二元循環を持つ対象の不存在。 -/
+/-- 所属の二元循環を作る組は存在しない。 -/
 Statement {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : ¬ ∃ x y : U, E x y ∧ E y x := by
-  Hint "循環する二つの対象が存在すると仮定します。"
+  Hint "循環する組がどこかにあると仮定しましょう。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "二つの証人と連言の証明を取り出します。"
+  Hint "二つの対象を取り出し、所属の連言はそのまま残します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨x, y, hxy⟩`"
   rcases h with ⟨x, y, hxy⟩
-  Hint "この問題の結果に矛盾します。"
+  Hint "第28問の結論に、いま得た二つの対象と所属の連言を渡すと矛盾します。"
   Hint (hidden := true) "入力例　`exact TextII.noTwoCycle {E} {hPair} {hFound} {x} {y} {hxy}`"
   exact TextII.noTwoCycle E hPair hFound x y hxy
 
-NewTheorem TextII.noTwoCycle
+NewTheorem TextII.noTwoCycleExists
+DisabledTheorem TextII.noTwoCycleExists
 
 Conclusion "
 ### 証明を振り返る
-x と y が互いに属し合うと、対 {x, y} のどちらを選んでもその中に対の元が見つかります。正則性が求める元を選べないので矛盾です。
+存在の証明を分けると、対象の組と互いの所属が得られます。第28問はどの組に対してもその連言を否定するので、循環する組は存在しません。
 "

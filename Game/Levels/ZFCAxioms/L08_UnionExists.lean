@@ -4,46 +4,48 @@ open Set
 
 World "ZFCAxioms"
 Level 8
-Title "対と和集合の公理から二集合の和の存在"
+Title "対と和集合の公理から二集合の和を作る"
 
 Introduction "
-和集合公理は集合族に適用します。二集合の和を作るには、対の公理でまず集合族を作る必要があります。
+第6・7問の `C` と `S` を、どの公理から、どの順に手に入れればよいでしょうか。
 "
 
-/-- 対と和集合の公理から二集合の和の存在。 -/
+/-- 対と和集合の公理から二集合の和を作る。 -/
 Statement {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (hUnion : TextII.UnionAxiom E) (A B : U) : ∃ S : U, ∀ x : U, E x S ↔ E x A ∨ E x B := by
-  Hint (strict := true) "まず {A} と {B} からなる集合族 C を作ります。"
+  Hint (strict := true) "二つの対象を一つにまとめる公理で、和集合を取る前の集合族を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hPair} {A} {B} with ⟨C, hC⟩`"
   rcases hPair A B with ⟨C, hC⟩
-  Hint (strict := true) "次に和集合公理を {C} に適用します。"
+  Hint (strict := true) "`{hUnion}` の引数には、得た集合族 `{C}` を与えます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hUnion} {C} with ⟨S, hS⟩`"
   rcases hUnion C with ⟨S, hS⟩
-  Hint "{S} を和集合の証人とします。"
+  Hint "どの対象が二集合の和の候補ですか。"
   Hint (hidden := true) "入力例　`refine ⟨{S}, ?_⟩`"
   refine ⟨S, ?_⟩
-  Hint "任意の対象 x の所属条件を証明します。"
+  Hint "所属を調べる対象を固定します。"
   Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint "同値を二方向に分けます。最初は `{E} {x} {S} → {E} {x} {A} ∨ {E} {x} {B}` です。"
+  Hint "第6問と第7問に対応する二方向に分けましょう。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "{S} への所属を仮定します。"
+  Hint "和集合の側への所属を受け取ります。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "目標は `{E} {x} {A} ∨ {E} {x} {B}` です。第6問の順方向を使います。"
+  Hint "`{hC}` と `{hS}` をそろえて第6問の順方向を使います。"
   Hint (hidden := true) "入力例　`exact TextII.binaryUnionForward {E} {A} {B} {C} {S} {x} {hC} {hS} {hx}`"
   exact TextII.binaryUnionForward E A B C S x hC hS hx
-  Hint "{A} または {B} への所属を仮定します。"
+  Hint "今度は二つの候補への所属の選言を受け取ります。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "目標は `{E} {x} {S}` です。第7問の逆方向を使います。"
+  Hint "同じ対と和集合を指定して、第7問の逆方向を使いましょう。"
   Hint (hidden := true) "入力例　`exact TextII.binaryUnionBackward {E} {A} {B} {C} {S} {x} {hC} {hS} {hx}`"
   exact TextII.binaryUnionBackward E A B C S x hC hS hx
 
 NewDefinition TextII.UnionAxiom
-NewTheorem TextII.binaryUnionForward TextII.binaryUnionBackward
+
+NewTheorem TextII.binaryUnionExists
+DisabledTheorem TextII.binaryUnionExists
 
 Conclusion "
 ### 証明を振り返る
-対の公理で二集合を一つにまとめ、和集合の公理でその元を集めます。所属条件を両向きに確認すると、求める二集合の和になります。
+まず対の公理で `{A, B}` を作り、次に和集合公理でその中身を集めます。得られた集合に属することと、`A` または `B` に属することの同値は、第6・7問で両方向とも証明済みです。
 "

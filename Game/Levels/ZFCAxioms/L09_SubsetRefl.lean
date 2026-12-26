@@ -4,26 +4,25 @@ open Set
 
 World "ZFCAxioms"
 Level 9
-Title "抽象的な部分集合の反射性"
+Title "どの集合も自分の部分集合になる"
 
 Introduction "
-A と B をまず一つの対にまとめてから、その元の中身を集めます。和集合と冪集合では、元を一段下りるのか、部分集合を一つの元と見るのかが違います。
-
-ここで示すのは `TextII.ObjectSubset E A A` です。
+冪集合の準備として、第22回で使った `TextII.ObjectSubset` に戻ります。`A ⊆ A` を言うために `A ∈ A` を調べる必要はあるでしょうか。
 "
 
-/-- 抽象的な部分集合の反射性。 -/
+/-- どの集合も自分の部分集合になる。 -/
 Statement {U : Type*} (E : U → U → Prop) (A : U) : TextII.ObjectSubset E A A := by
-  Hint "{A} の任意の元を取ります。"
+  Hint "部分集合の条件を読み、任意の対象とその所属を受け取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "同じ {A} への所属が結論です。"
+  Hint "出発点と行き先が同じ集合なら、今の所属をどう使えますか。"
   Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
 
-NewTheorem TextII.binaryUnionExists
+NewTheorem TextII.objectSubsetRefl
+DisabledTheorem TextII.objectSubsetRefl
 
 Conclusion "
 ### 証明を振り返る
-部分集合の定義で両側に同じ集合を置くと、任意の元について同じ所属命題からそれ自身を導くことになります。
+必要なのは各 `x` についての `E x A → E x A` だけです。自己所属の有無にかかわらず、包含の反射性は成り立ちます。
 "

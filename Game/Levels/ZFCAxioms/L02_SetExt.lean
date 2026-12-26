@@ -4,24 +4,19 @@ open Set
 
 World "ZFCAxioms"
 Level 2
-Title "通常のLeanの集合の外延性"
+Title "型付き集合の外延性"
 
 Introduction "
-通常の `Set α` の外延性は Lean 内で証明済みの定理です。抽象的な関係 E の外延性を仮定することとは区別します。
+第1問の対象を `Set α` の集合に替えると、仮定 `hExt` に当たる役割をどの定理が果たすでしょうか。
 "
 
-/-- 通常のLeanの集合の外延性。 -/
+/-- 型付き集合の外延性。 -/
 Statement {α : Type*} (A B : Set α) (h : ∀ x : α, x ∈ A ↔ x ∈ B) : A = B := by
-  Hint "集合の等号を所属条件の同値に帰着します。"
-  Hint (hidden := true) "入力例　`apply Set.ext`"
-  apply Set.ext
-  Hint "必要な同値は仮定にあります。"
-  Hint (hidden := true) "入力例　`exact {h}`"
-  exact h
-
-NewTheorem TextII.equalOfSameMembers
+  Hint "所属条件の同値 `{h}` を直接 `Set.ext` に渡せます。"
+  Hint (hidden := true) "入力例　`exact Set.ext {h}`"
+  exact Set.ext h
 
 Conclusion "
 ### 証明を振り返る
-Lean の集合でも、各 x で二つの所属条件が同値なら外延性によって集合が一致します。抽象的な所属関係で仮定した原理の具体例です。
+`Set.ext h` は、各元についての同値 `h` を集合の等号に変えます。型付きの集合ではこの定理がすでにあるので、関係についての新しい仮定は要りません。
 "

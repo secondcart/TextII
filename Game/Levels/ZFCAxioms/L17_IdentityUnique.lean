@@ -4,27 +4,28 @@ open Set
 
 World "ZFCAxioms"
 Level 17
-Title "置換：恒等対応の一意存在"
+Title "恒等対応の値は一つに決まる"
 
 Introduction "
-入力ごとに値がただ一つ決まる関係を考えます。置換は、ある集合の元に対応する値全体が再び集合になるという原理です。
-
-最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
+分出では元を選別しました。置換では各元に値を対応させ、その値を集めます。一番簡単な対応 `y = x` で、入力を一つ決めると値は何通りありますか。
 "
 
-/-- 置換：恒等対応の一意存在。 -/
+/-- 恒等対応の値は一つに決まる。 -/
 Statement {U : Type*} (x : U) : ∃! y : U, y = x := by
-  Hint "証人 {x} と条件の証明を与え、一意性を残します。"
+  Hint "反射律で条件が成立する候補を選び、一意性を残します。"
   Hint (hidden := true) "入力例　`refine ⟨{x}, rfl, ?_⟩`"
   refine ⟨x, rfl, ?_⟩
-  Hint "条件を満たす別の対象を取ります。"
+  Hint "同じ条件を満たす別の値と、その条件の証明を受け取ります。"
   Hint (hidden := true) "入力例　`intro y hy`"
   intro y hy
-  Hint "{y} = {x} が仮定にあります。"
+  Hint "候補が一致するというゴールは、どの仮定に現れていますか。"
   Hint (hidden := true) "入力例　`exact {hy}`"
   exact hy
 
+NewTheorem TextII.identityUnique
+DisabledTheorem TextII.identityUnique
+
 Conclusion "
 ### 証明を振り返る
-x に対し y = x という条件を課すと、x 自身が答えであり、ほかの候補も x に等しくなります。これで存在と一意性がそろいます。
+`x` 自身が条件を満たし、条件を満たす `y` は必ず `x` に等しくなります。`∃!` の存在と一意性を同じ等式から証明できました。
 "

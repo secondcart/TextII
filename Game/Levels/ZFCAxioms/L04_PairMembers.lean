@@ -4,35 +4,36 @@ open Set
 
 World "ZFCAxioms"
 Level 4
-Title "対の公理：二つの元を集める"
+Title "対の公理で二つの対象を集める"
 
 Introduction "
-E x A を「x は A に属する」と読みます。外延性は同じ元を持つ二つの対象を同一視し、対の公理は指定した二つの対象から集合を作ることを認めます。
-
-対の公理が作るのは順序対ではなく、a と b を元として持つ集合です。
+二つの対象 `a` と `b` をともに元に持つ集合は、何があれば作れるでしょうか。対の公理は、元がちょうどこの二つの候補に限られる集合の存在を保証します。
 "
 
-/-- 対の公理：二つの元を集める。 -/
+/-- 対の公理で二つの対象を集める。 -/
 Statement {U : Type*} (E : U → U → Prop) (hPair : TextII.PairAxiom E) (a b : U) : ∃ C : U, E a C ∧ E b C := by
-  Hint (strict := true) "対の公理から対象 C と所属条件を取り出します。"
+  Hint (strict := true) "`{hPair}` に二つの候補を指定し、対とその所属条件を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hPair} {a} {b} with ⟨C, hC⟩`"
   rcases hPair a b with ⟨C, hC⟩
-  Hint "{C} を証人として選びます。"
+  Hint "得た対 `{C}` を、二つの所属を確かめる集合にしましょう。"
   Hint (hidden := true) "入力例　`refine ⟨{C}, ?_⟩`"
   refine ⟨C, ?_⟩
-  Hint "二つの所属を証明します。"
+  Hint "一つ目の所属と二つ目の所属を別々に示します。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "{a} は左側の等号を満たします。"
+  Hint "`{hC}` の逆向きを使います。`{a}` 自身の等号は選言のどちらに現れますか。"
   Hint (hidden := true) "入力例　`exact ({hC} {a}).mpr (Or.inl rfl)`"
   exact (hC a).mpr (Or.inl rfl)
-  Hint "{b} は右側の等号を満たします。"
+  Hint "今度は `{b}` 自身の等号を使える側を選びます。"
   Hint (hidden := true) "入力例　`exact ({hC} {b}).mpr (Or.inr rfl)`"
   exact (hC b).mpr (Or.inr rfl)
 
 NewDefinition TextII.PairAxiom
 
+NewTheorem TextII.pairMembers
+DisabledTheorem TextII.pairMembers
+
 Conclusion "
 ### 証明を振り返る
-対の公理は、指定した二対象のどちらかに等しいものだけを元とする集合の存在を保証します。二対象が同じ場合も使えます。
+対の公理から得た `C` には、`a = a` によって `a` が、`b = b` によって `b` が入ります。`a ≠ b` は仮定していません。
 "

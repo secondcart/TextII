@@ -4,30 +4,33 @@ open Set
 
 World "ZFCAxioms"
 Level 32
-Title "発展：値全体の存在を仮定した無限降下の排除"
+Title "値全体が集合になる降下列を排除する"
 
 Introduction "
-抽象的な E では、関数 s を与えただけで値全体が対象 X になるとは限りません。ここでは `hRange` を別途仮定し、置換から導出したとは主張しません。
+第31問の `X` が存在すれば、第30問を使うためにあと何が必要でしょうか。
+
+列の値全体を表す対象の存在は `hRange` として仮定します。ここでは、その存在を置換から導いたとは主張しません。
 "
 
-/-- 発展：値全体の存在を仮定した無限降下の排除。 -/
+/-- 値全体が集合になる降下列を排除する。 -/
 Statement {U : Type*} (E : U → U → Prop) (hFound : TextII.FoundationAxiom E) (s : ℕ → U) (hStep : ∀ n : ℕ, E (s (n + 1)) (s n)) (hRange : ∃ X : U, ∀ z : U, E z X ↔ ∃ n : ℕ, z = s n) : False := by
-  Hint "列の値全体を表す対象 X を取り出します。"
+  Hint "`{hRange}` から値全体とその所属条件を得ます。"
   Hint (hidden := true) "入力例　`rcases {hRange} with ⟨X, hX⟩`"
   rcases hRange with ⟨X, hX⟩
-  Hint (strict := true) "第0項が {X} に属することを証明します。"
+  Hint (strict := true) "列には必ず最初の項があります。それが `{X}` に入るという証明を用意します。"
   Hint (hidden := true) (strict := true) "入力例　`have hs0 : {E} ({s} 0) {X} := ({hX} ({s} 0)).mpr ⟨0, rfl⟩`"
   have hs0 : E (s 0) X := (hX (s 0)).mpr ⟨0, rfl⟩
-  Hint (strict := true) "前問から、すべての元に {X} 内の先行元があると分かります。"
+  Hint (strict := true) "第31問を使い、`{X}` の中で一段下りられることを全称命題にまとめましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : ∀ x : {U}, {E} x {X} → ∃ y : {U}, {E} y {X} ∧ {E} y x := TextII.descendingRangePred {E} {s} {hStep} {X} {hX}`"
   have hp : ∀ x : U, E x X → ∃ y : U, E y X ∧ E y x := TextII.descendingRangePred E s hStep X hX
-  Hint "非空性と先行元の条件は正則性に矛盾します。"
+  Hint "第30問に非空性と内部で一段下りられる条件を渡します。"
   Hint (hidden := true) "入力例　`exact TextII.foundationNoInternalPred {E} {hFound} {X} ⟨{s} 0, {hs0}⟩ {hp}`"
   exact TextII.foundationNoInternalPred E hFound X ⟨s 0, hs0⟩ hp
 
-NewTheorem TextII.descendingRangePred TextII.foundationNoInternalPred
+NewTheorem TextII.noDescendingWithRange
+DisabledTheorem TextII.noDescendingWithRange
 
 Conclusion "
 ### 証明を振り返る
-列の値全体を集合にできれば、それは初項を含む非空集合です。どの項にも内部の先行元があるという性質は正則性と両立しません。
+最初の項 `s 0` が入るので `X` は空ではありません。第31問により `X` のどの元からでも内部で一段下りられます。第30問と矛盾するため、正則性のもとでは値全体が一つの対象になる降下列はありません。
 "

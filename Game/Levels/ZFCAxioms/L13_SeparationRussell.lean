@@ -4,27 +4,28 @@ open Set
 
 World "ZFCAxioms"
 Level 13
-Title "分出と無制限な内包の違い"
+Title "分出で Russell の条件を使う"
 
 Introduction "
-この問題は説明問題です。分出は既存の集合 A の中から条件を満たす元を取り出します。無制限な内包は A を指定しません。
+第12問の条件を「自分自身に属さない」に替えると、第22回の Russell の議論から、包含のほかにどんな結論が得られるでしょうか。
 "
 
-/-- 分出と無制限な内包の違い。 -/
+/-- 分出で Russell の条件を使う。 -/
 Statement {U : Type*} (E : U → U → Prop) (hSep : TextII.SeparationFor E (fun x => ¬ E x x)) (A : U) : ∃ R : U, TextII.ObjectSubset E R A ∧ ¬ E R A := by
-  Hint (strict := true) "自己所属しないという条件で {A} から分出します。"
+  Hint (strict := true) "`{hSep}` の条件はすでに決まっています。範囲を指定して対象と同値を受け取りましょう。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hSep} {A} with ⟨R, hR⟩`"
   rcases hSep A with ⟨R, hR⟩
-  Hint "得られた {R} を証人として選びます。"
+  Hint "絞り込んで得た `{R}` を候補とします。"
   Hint (hidden := true) "入力例　`refine ⟨{R}, ?_⟩`"
   refine ⟨R, ?_⟩
-  Hint "前回証明した限定された Russell の対象の性質を適用します。"
+  Hint "第22回第21問の `TextII.boundedRussellBoth` に、`{hR}` の同値を渡せます。"
   Hint (hidden := true) "入力例　`exact TextII.boundedRussellBoth {E} {A} {R} {hR}`"
   exact TextII.boundedRussellBoth E A R hR
 
-NewTheorem TextII.separationSubset
+NewTheorem TextII.separationRussell
+DisabledTheorem TextII.separationRussell
 
 Conclusion "
 ### 紙の証明
-分出によって A の元のうち自分自身に属さないものを集めて R とする。出発点を A に限ったので R は A の部分集合である。もし R 自身も A の元なら自己所属がその否定と同値になり、矛盾する。
+`A` の中で自分自身に属さない元を分出し、その結果を `R` とします。分出の条件から `R ⊆ A` です。もし `R ∈ A` なら、`R` 自身を代入して `R ∈ R ↔ R ∉ R` を得るので矛盾します。したがって `R ∉ A` です。ここで分出が保証したのは、範囲を `A` に限った `R` の存在です。
 "

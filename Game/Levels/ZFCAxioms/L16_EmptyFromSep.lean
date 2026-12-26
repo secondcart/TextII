@@ -4,35 +4,34 @@ open Set
 
 World "ZFCAxioms"
 Level 16
-Title "分出から空集合の存在"
+Title "一つの集合から空集合を作る"
 
 Introduction "
-分出では、出発点 A の元のうち条件を満たすものだけを残せます。どの集合を出発点にし、残したい元をどう選ぶか考えましょう。
-
-x が自分と異なるという条件で分出します。
+出発点 `A` の中身が分からなくても、そこから一つも元を残さずに分出できるでしょうか。今回は `x ≠ x` を条件にします。
 "
 
-/-- 分出から空集合の存在。 -/
+/-- 一つの集合から空集合を作る。 -/
 Statement {U : Type*} (E : U → U → Prop) (A : U) (hSep : TextII.SeparationFor E (fun x => x ≠ x)) : ∃ e : U, TextII.EmptySpec E e := by
-  Hint (strict := true) "x が自分と異なるという条件で分出します。"
+  Hint (strict := true) "`{A}` で分出して、できた対象と所属の同値を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hSep} {A} with ⟨e, he⟩`"
   rcases hSep A with ⟨e, he⟩
-  Hint "{e} を空集合の候補にします。"
+  Hint "`{e}` が空性の条件を満たすことを示しましょう。"
   Hint (hidden := true) "入力例　`refine ⟨{e}, ?_⟩`"
   refine ⟨e, ?_⟩
-  Hint "任意の x が {e} に属すると仮定します。"
+  Hint "空性の定義に沿って、ある対象が `{e}` に属すると仮定します。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "所属条件の第二成分を取り出します。"
+  Hint (strict := true) "`{he}` の順方向から得られる二条件のうち、反射律と両立しない方に名前を付けます。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : {x} ≠ {x} := (({he} {x}).mp {hx}).2`"
   have hn : x ≠ x := ((he x).mp hx).2
-  Hint "反射律と矛盾するので {e} に元はありません。"
+  Hint "`{hn}` は等式の否定です。どの等式を渡すと矛盾しますか。"
   Hint (hidden := true) "入力例　`exact {hn} rfl`"
   exact hn rfl
 
-NewTheorem TextII.diffExists
+NewTheorem TextII.emptyExistsFromSeparation
+DisabledTheorem TextII.emptyExistsFromSeparation
 
 Conclusion "
 ### 証明を振り返る
-出発点の集合から x ≠ x を満たす元だけを分出します。どの元も自分自身に等しいので、できた集合には元がありません。
+`x ≠ x` は、どの `x` についても反射律に反します。`A` が空でも空でなくても元は一つも残りません。第3問で扱った空性を満たす対象の存在が、ここで示せました。
 "

@@ -4,31 +4,35 @@ open Set
 
 World "ZFCAxioms"
 Level 12
-Title "分出で作られた対象は出発点の部分集合"
+Title "分出で得た対象と元の集合の包含"
 
 Introduction "
-分出では出発点 A が不可欠です。`SeparationFor` は一つの述語に関する高階論理の教材用表現であり、一階の公理図式そのものではありません。
+第11問の条件を抽象的な所属関係 `E` で書くと、条件を満たす対象 `B` の存在はどこから得られるでしょうか。
+
+ここでは述語 `P` 一つについて分出を `hSep` として仮定します。ZFC の分出公理図式を学ぶための表現です。
 "
 
-/-- 分出で作られた対象は出発点の部分集合。 -/
+/-- 分出で得た対象と元の集合の包含。 -/
 Statement {U : Type*} (E : U → U → Prop) (P : U → Prop) (A : U) (hSep : TextII.SeparationFor E P) : ∃ B : U, TextII.ObjectSubset E B A ∧ (∀ x : U, E x B ↔ E x A ∧ P x) := by
-  Hint (strict := true) "分出の仮定から B と所属条件を取り出します。"
+  Hint (strict := true) "`{hSep}` に調べる範囲を渡し、結果とその所属条件を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hSep} {A} with ⟨B, hB⟩`"
   rcases hSep A with ⟨B, hB⟩
-  Hint "{B} の所属条件を保持し、部分集合であることを示します。"
+  Hint "`{B}` とその所属条件を使い、包含だけを残しましょう。"
   Hint (hidden := true) "入力例　`refine ⟨{B}, ?_, {hB}⟩`"
   refine ⟨B, ?_, hB⟩
-  Hint "{B} の任意の元を取ります。"
+  Hint "包含を証明するために、分出後の集合の元とその所属を受け取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "連言の第一成分が {A} への所属です。"
+  Hint "`{hB}` の順方向で得る連言のうち、どちらが範囲への所属ですか。"
   Hint (hidden := true) "入力例　`exact (({hB} {x}).mp {hx}).1`"
   exact ((hB x).mp hx).1
 
 NewDefinition TextII.SeparationFor
-NewTheorem TextII.typedSeparation
+
+NewTheorem TextII.separationSubset
+DisabledTheorem TextII.separationSubset
 
 Conclusion "
 ### 証明を振り返る
-分出の条件には出発点の集合への所属が含まれます。したがってどの述語で分出しても、得られる対象は元の集合の部分集合です。
+分出の仮定で `B` を得ました。`x ∈ B` には `x ∈ A` と `P x` の両方が必要なので、条件をどのように選んでも `B ⊆ A` です。
 "
