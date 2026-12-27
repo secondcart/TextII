@@ -4,21 +4,22 @@ open Set
 
 World "ChoiceAxiom"
 Level 15
-Title "一般の選択を可算族に特殊化する"
+Title "可算選択を一般の選択から得る"
 
 Introduction "
-可算選択は一般の選択の特殊な場合です。第19回で可算個の可算集合の和を扱ったときには、列挙写像を同時に選ぶ必要がありました。
+第12問の有限個から、`ℕ` を添字とする族に移ります。どの定理なら、すべての番号について同時に一つの関数を与えられますか。
 "
 
-/-- 一般の選択を可算族に特殊化する。 -/
+/-- 可算選択を一般の選択から得る。 -/
 Statement {α : Type*} (A : ℕ → Set α) (hA : ∀ n, (A n).Nonempty) : ∃ c : ℕ → α, TextII.IsChoiceFunction A c := by
-  Hint "一般の選択関数の存在を自然数添字に適用します。"
+  Hint "第6問の存在定理に、自然数で添字付けた族と各集合の非空性を渡しましょう。"
   Hint (hidden := true) "入力例　`exact TextII.choiceExists {A} {hA}`"
   exact TextII.choiceExists A hA
 
-NewTheorem TextII.midpointMem
+NewTheorem TextII.countableChoice
+DisabledTheorem TextII.countableChoice
 
 Conclusion "
 ### 証明を振り返る
-一般の選択原理で添字の型を自然数に指定すれば、可算個の非空集合から各一元を選ぶ関数が得られます。
+第6問の定理を、添字の型が `ℕ` の場合に適用しました。ここでは一般の選択を通じて `Classical.choose` を使いました。有限部分ごとに選べるという第12問の結論だけでは、それらが一つの関数の制限になるとは限りません。
 "

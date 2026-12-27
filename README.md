@@ -102,6 +102,8 @@
 
 [第23回の改訂](REVIEW_CHANGES.md#第23回の改訂) では、空集合を例に、どの仮定で存在が分かり、どの仮定で一意性が分かるかを調べます。[第10・23・35問の紙の課題](docs/world23.md)、[後者を取る操作の図](docs/world23-successor.svg)、[選択を使う証明と使わない証明](Test/World23Supplement.lean) を用意しました。
 
+[第24回の改訂](REVIEW_CHANGES.md#第24回の改訂) では、帰納法で選べる場合、規則で選べる場合、Zorn の補題を使う場合を比べます。[第12・22・32・42問の紙の課題](docs/world24.md)、[三元集合の真部分集合の図](docs/world24-maximal.svg)、[最小元の一意性と公理の確認](Test/World24Supplement.lean) を用意しました。
+
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
 Lean 4.36.0、GameServer v4.36.0 と `lake-manifest.json` の依存関係を使います。WSL2 では Linux 側のホームディレクトリで作業できます。初回は mathlib のキャッシュを取得します。
@@ -134,6 +136,7 @@ lake env lean Test/World20Supplement.lean
 lake env lean Test/World21Supplement.lean
 lake env lean Test/World22Supplement.lean
 lake env lean Test/World23Supplement.lean
+lake env lean Test/World24Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py

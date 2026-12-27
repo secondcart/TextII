@@ -119,11 +119,11 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
-        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md').replace('../zfcaxioms', 'world23.md').replace('../choiceaxiom', 'world24.md').replace('../naturalconstruction', 'world25.md') in final_solution, (world, 'summary')
-    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms'):
+        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md').replace('../zfcaxioms', 'world23.md').replace('../choiceaxiom', 'world24.md').replace('../naturalconstruction', 'world25.md').replace('../countablesets', 'world19.md') in final_solution, (world, 'summary')
+    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom'):
         starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
         assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
     counts[name] = len(files)
@@ -206,7 +206,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'UncountableSets' and i in (8, 30, 44))
                 or (name == 'CantorTheorem' and i in (8, 28, 33))
                 or (name == 'NaiveSetTheory' and i in (12, 21, 26))
-                or (name == 'ZFCAxioms' and i in (10, 23, 35))):
+                or (name == 'ZFCAxioms' and i in (10, 23, 35))
+                or (name == 'ChoiceAxiom' and i in (12, 22, 32, 42))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -239,6 +240,17 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'ChoiceAxiom':
+                key_points = {
+                    12: ('有限選択', '可算選択', '引き継ぐ'),
+                    22: ('TextII.intRank (-z)', '単射性', '最小元'),
+                    32: ('反対称性', '分出', 'Classical.choose', 'uniqueLeastGraph'),
+                    42: ('properThreeDirect', '最大元', '有限可換環', 'Zorn', 'Krull'),
+                }
+                assert all(k in answer for k in key_points[i]), (file, 'paper answer')
+                if i == 42:
+                    figure = 'world24-maximal.svg'
+                    assert f']({figure})' in answer and (root/'docs'/figure).is_file(), file
             if name == 'ZFCAxioms':
                 if i == 10:
                     assert all(w in answer for w in ('{{∅}}', 'A ∈ 𝒫(A)', '⋃ A = {∅}')), file
@@ -530,7 +542,7 @@ for number, name in enumerate(worlds, 1):
                 assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         if (name, i) == ('CompositionQuotients', 11):
             assert '`s.r a b`' in intro and '`s a b`' in intro, file
-        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms'):
+        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom'):
             tactics = [t.strip() for _, _, t in groups]
             assert 'Exercise' not in file.stem and not re.search(r'exercise(?:19|20|21)_|cantorExercise', src), file
             assert not re.search(
@@ -542,8 +554,37 @@ for number, name in enumerate(worlds, 1):
             # Levels 13 and 15 pass a predicate to Unrestricted.
             if name == 'NaiveSetTheory' and i in (13, 15):
                 assert any('h (fun x =>' in t for t in tactics), file
+            elif name == 'ChoiceAxiom' and i in (10, 11):
+                # Fin.cases needs its motive. The induction step reindexes the tail.
+                assert not any('apply Set.ext' in t for t in tactics), file
             else:
                 assert not any('fun ' in t or t == 'apply Set.ext' for t in tactics), file
+        if name == 'ChoiceAxiom':
+            assert not re.search(r'補充演習|発展：|このゲームの簡略例|前問|あらかじめ古典', guidance), file
+            assert prepared == (i == 13), (file, 'scoped Classical for Nat.find only')
+            if i in (12, 16, 17, 18, 20, 22, 27, 30, 31, 32, 42):
+                assert recap.startswith('### 紙の証明\n'), file
+                assert not re.search(r'(?:である|となる|従う|得られる|分かる|成り立つ|できる|存在する)。', recap), file
+            if i in (2, 40):
+                visible = re.sub(r'第\d+[回問]', '', guidance)
+                clue = r'[1１一]\s*(?:と|、|,)\s*[3３三]|[13１３]\s*を選' if i == 2 else r'[23２３二三]\s*(?:[+＋]|は|を選|を取|の倍数なので)'
+                assert not re.search(clue, visible), (file, 'example revealed before input')
+            if i in (6, 11, 28, 35, 41):
+                previous = {6: 5, 11: 10, 28: 27, 35: 24, 41: 24}[i]
+                assert f'第{previous}問' in guidance, file
+            if i == 4:
+                assert tactics[0] == 'refine ⟨Empty.elim, ?_⟩', file
+            if i in (5, 6, 15, 29):
+                assert 'Classical.choose' in recap, file
+            if i == 13:
+                assert 'Nat.find' in recap and '古典論理' in recap, file
+            if i in (27, 41):
+                assert '排中律' in recap and 'by_cases' in recap, file
+            if i == 41:
+                assert 'exact TextII.chainUnionProper C hSub hC hne' in tactics, file
+            if i == 42:
+                assert all(k in summary for k in ('空集合', '有限選択', '可算選択', '整列順序', '極大元', '最大元',
+                           '鎖', 'イデアル', 'Classical.choose', 'Nat.find', 'by_cases', 'Zorn', '選択公理')), world
         if name == 'ZFCAxioms':
             assert not re.search(r'補充演習|この問題の結果|前回(?:定義|証明)', guidance), file
             if i in (13, 14, 15, 25, 28):
@@ -832,7 +873,7 @@ for folder in ('Topics', 'Doc'):
                     own_note = key in passage and any(
                         key in line.split()[1:] for line in level.read_text(encoding='utf-8').splitlines()
                         if line.startswith('NewDefinition '))
-                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms')
+                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom')
                             or (declaration not in source and not own_note)):
                         copies.add((topic.name, key, level.name))
                     else:
@@ -854,7 +895,6 @@ legacy_limits = {
     'Doc/Quantifiers.lean': 6,
     'Topics/AdvancedExercises.lean': 52,
     'Topics/BasicExercises.lean': 46,
-    'Topics/ChoiceAxiom.lean': 59,
     'Topics/Connectives.lean': 3,
     'Topics/EquivalenceRelations.lean': 4,
     'Topics/Inference.lean': 2,
@@ -1082,7 +1122,8 @@ topics20 = (root/'Game/Topics/UncountableSets.lean').read_text(encoding='utf-8')
 topics21 = (root/'Game/Topics/CantorTheorem.lean').read_text(encoding='utf-8')
 topics22 = (root/'Game/Topics/NaiveSetTheory.lean').read_text(encoding='utf-8')
 topics23 = (root/'Game/Topics/ZFCAxioms.lean').read_text(encoding='utf-8')
-for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32), (topics22, 27), (topics23, 43)]:
+topics24 = (root/'Game/Topics/ChoiceAxiom.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32), (topics22, 27), (topics23, 43), (topics24, 59)]:
     entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
     assert len(entries) == len({key for _, key in entries}) == count
     for description, key in entries:
@@ -1241,9 +1282,15 @@ assert len(list((root/'Game/Levels/ZFCAxioms').glob('L*.lean'))) == 35
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/ZFCAxioms').glob('L*.lean'))
 assert re.findall(r'^import (.+)$', topics23, re.M) == ['Game.Topics.NaiveSetTheory']
 assert not re.search(r'^\s*axiom\s+', topics23, re.M), 'Do not add axioms to Lean'
-topics24 = (root/'Game/Topics/ChoiceAxiom.lean').read_text(encoding='utf-8')
+levels24 = sorted((root/'Game/Levels/ChoiceAxiom').glob('L*.lean'))
 for i, lemma in [(1, 'choiceMem'), (2, 'sampleChoiceValid'), (3, 'noChoiceWithEmpty'), (4, 'emptyFamilyChoice'), (5, 'chooseFromValid'), (6, 'choiceExists'), (7, 'choiceInUnion'), (9, 'finiteChoiceZero'), (10, 'choiceConsValid'), (11, 'finiteChoiceStep'), (12, 'finiteChoice'), (13, 'natHasLeast'), (14, 'midpointMem'), (15, 'countableChoice'), (16, 'adjacentChoice'), (17, 'adjacentInj'), (18, 'intNotWellOrdered'), (19, 'positiveHalfMem'), (20, 'positiveIntervalNoLeast'), (21, 'unitIntervalHalfMem'), (22, 'unitIntervalNotWellOrdered'), (23, 'properThreeEmpty'), (24, 'choiceChainComparable'), (25, 'chainMaximalUpper'), (26, 'finiteChainMaximal'), (27, 'properChainBound'), (28, 'properThreeMaximal'), (29, 'leastChoiceSpec'), (30, 'leastChoiceValid'), (31, 'choiceLeastUnique'), (32, 'choiceFromLeast'), (33, 'zeroProperIdeal'), (34, 'idealUnionZero'), (35, 'idealUnionAdd'), (36, 'idealUnionMul'), (37, 'idealUnionNotOne'), (38, 'chainUnionProper'), (39, 'idealUnionBound'), (40, 'nonChainUnionNotIdeal'), (41, 'idealChainBound'), (42, 'maximalProperIdeal')]:
+    src = levels24[i-1].read_text(encoding='utf-8')
+    own = 'TextII.' + lemma
+    introduced = {k for line in re.findall(r'^NewTheorem (.+)$', src, re.M) for k in line.split()}
+    disabled = {k for line in re.findall(r'^DisabledTheorem (.+)$', src, re.M) for k in line.split()}
+    assert own in introduced and disabled == {own}, (i, 'self-reference guard')
     example = expected[729+i-1]
+    assert not disabled.intersection(occurrences(example)), (i, 'proof uses disabled theorem')
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics24, lemma
 assert len(list((root/'Game/Levels/ChoiceAxiom').glob('L*.lean'))) == 42
 assert not any(re.search(r'^NewTactic ', p.read_text(encoding='utf-8'), re.M) for p in (root/'Game/Levels/ChoiceAxiom').glob('L*.lean'))

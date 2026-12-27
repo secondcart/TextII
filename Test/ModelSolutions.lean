@@ -5492,7 +5492,7 @@ example : ∃ c : ℕ → ℕ, ∀ n, c n = n ∨ c n = n + 1 := by
 example {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : c i ∈ A i := by
   exact hc i
 
--- 24.2 有限集合族から具体的に選ぶ
+-- 24.2 二つの集合で選び方を確かめる
 example : TextII.IsChoiceFunction TextII.sampleChoiceFamily TextII.sampleChoiceValue := by
   intro i
   cases i
@@ -5507,39 +5507,39 @@ example {ι α : Type*} (A : ι → Set α) (i : ι) (h : A i = ∅) : ¬ ∃ c 
   rw [h] at hi
   exact hi
 
--- 24.4 空の添字集合なら選択関数は存在する
+-- 24.4 添字が一つもない族の選択関数
 example {α : Type*} (A : Empty → Set α) : ∃ c : Empty → α, TextII.IsChoiceFunction A c := by
-  refine ⟨fun i => Empty.elim i, ?_⟩
+  refine ⟨Empty.elim, ?_⟩
   intro i
   exact Empty.elim i
 
--- 24.5 一般の選択：選んだ元が条件を満たす
+-- 24.5 一般の選択で得た値の所属
 example {ι α : Type*} (A : ι → Set α) (h : ∀ i, (A i).Nonempty) : TextII.IsChoiceFunction A (TextII.chooseFrom A h) := by
   intro i
   exact Classical.choose_spec (h i)
 
--- 24.6 一般の選択関数の存在
+-- 24.6 すべての添字で同時に選ぶ
 example {ι α : Type*} (A : ι → Set α) (h : ∀ i, (A i).Nonempty) : ∃ c : ι → α, TextII.IsChoiceFunction A c := by
   refine ⟨TextII.chooseFrom A h, ?_⟩
   exact TextII.chooseFromValid A h
 
--- 24.7 選んだ元は集合族の和集合に属する
+-- 24.7 選んだ元を含む和集合
 example {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : c i ∈ ⋃ j, A j := by
   apply Set.mem_iUnion.mpr
   exact ⟨i, hc i⟩
 
--- 24.8 終域を和集合に変更する
+-- 24.8 選択関数の終域を和集合に絞る
 example {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : (TextII.intoChoiceUnion A c hc i).val ∈ A i := by
   exact hc i
 
--- 24.9 有限選択：帰納法の基底段階
+-- 24.9 有限選択の出発点となる空の族
 example {α : Type*} : ∀ A : Fin 0 → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin 0 → α, TextII.IsChoiceFunction A c := by
   intro A hA
   refine ⟨Fin.elim0, ?_⟩
   intro i
   exact Fin.elim0 i
 
--- 24.10 有限選択：先頭と残りを組み合わせる
+-- 24.10 有限選択で先頭と残りをつなぐ
 example {α : Type*} (n : ℕ) (A : Fin (n + 1) → Set α) (x : α) (c : Fin n → α) (hx : x ∈ A 0) (hc : TextII.IsChoiceFunction (fun i => A i.succ) c) : TextII.IsChoiceFunction A (Fin.cases x c) := by
   intro i
   refine Fin.cases (motive := fun k => Fin.cases x c k ∈ A k) ?_ ?_ i
@@ -5549,7 +5549,7 @@ example {α : Type*} (n : ℕ) (A : Fin (n + 1) → Set α) (x : α) (c : Fin n 
   rw [Fin.cases_succ]
   exact hc j
 
--- 24.11 有限選択：帰納段階
+-- 24.11 非空の集合が一つ増えたとき
 example {α : Type*} (n : ℕ) (ih : ∀ A : Fin n → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin n → α, TextII.IsChoiceFunction A c) : ∀ A : Fin (n + 1) → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin (n + 1) → α, TextII.IsChoiceFunction A c := by
   intro A hA
   rcases hA 0 with ⟨x, hx⟩
@@ -5557,7 +5557,7 @@ example {α : Type*} (n : ℕ) (ih : ∀ A : Fin n → Set α, (∀ i, (A i).Non
   refine ⟨Fin.cases x c, ?_⟩
   exact TextII.choiceConsValid n A x c hx hc
 
--- 24.12 有限個の選択関数の存在：数学的帰納法
+-- 24.12 有限選択を帰納法で証明する
 example {α : Type*} (n : ℕ) : ∀ A : Fin n → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin n → α, TextII.IsChoiceFunction A c := by
   revert n
   apply TextII.natInduction
@@ -5572,22 +5572,22 @@ example : TextII.HasLeastMembers (fun a b : ℕ => a ≤ b) := by
   intro x hx
   exact Nat.find_min' hS hx
 
--- 24.14 明示的な選択：閉区間の中点
+-- 24.14 閉区間の中点を選ぶ
 example (a b : ℝ) (h : a ≤ b) : (a + b) / 2 ∈ Set.Icc a b := by
   constructor
   linarith
   linarith
 
--- 24.15 一般の選択を可算族に特殊化する
+-- 24.15 可算選択を一般の選択から得る
 example {α : Type*} (A : ℕ → Set α) (hA : ∀ n, (A n).Nonempty) : ∃ c : ℕ → α, TextII.IsChoiceFunction A c := by
   exact TextII.choiceExists A hA
 
--- 24.16 隣接する自然数から小さい方を選ぶ
+-- 24.16 隣り合う二数から一つ選ぶ
 example : TextII.IsChoiceFunction TextII.adjacentFamily (fun n => n) := by
   intro n
   exact Set.mem_insert_iff.mpr (Or.inl rfl)
 
--- 24.17 集合から添字が一意に決まる
+-- 24.17 候補集合から添字を復元する
 example : Function.Injective TextII.adjacentFamily := by
   intro n m h
   have hn : n ∈ TextII.adjacentFamily n := TextII.adjacentChoice n
@@ -5607,7 +5607,7 @@ example : ¬ TextII.HasLeastMembers (fun a b : ℤ => a ≤ b) := by
   have hle : m ≤ m - 1 := hmin (m - 1) (Set.mem_univ (m - 1))
   omega
 
--- 24.19 最小元の候補を半分にする
+-- 24.19 半開区間の正の元を半分にする
 example (m : ℝ) (hm : m ∈ Set.Ioc (0 : ℝ) 1) : m / 2 ∈ Set.Ioc (0 : ℝ) 1 := by
   constructor
   linarith [hm.1]
@@ -5621,7 +5621,7 @@ example : ¬ ∃ m ∈ Set.Ioc (0 : ℝ) 1, ∀ x ∈ Set.Ioc (0 : ℝ) 1, m ≤
   have hle : m ≤ m / 2 := hmin (m / 2) hhalf
   linarith [hm.1]
 
--- 24.21 閉区間の中で正の元を半分にする
+-- 24.21 閉区間の中で比較相手を作る
 example (m : TextII.ClosedInterval) (hm : 0 < m.val) : m.val / 2 ∈ Set.Icc (0 : ℝ) 1 := by
   have hbound : (0 : ℝ) ≤ m.val ∧ m.val ≤ 1 := m.property
   constructor
@@ -5640,14 +5640,14 @@ example : ¬ TextII.HasLeastMembers (fun a b : TextII.ClosedInterval => a.val �
   have hle : m.val ≤ m.val / 2 := hmin ⟨m.val / 2, hhalf⟩ hpos
   linarith
 
--- 24.23 三元集合の真部分集合に空集合が含まれる
+-- 24.23 三元集合の真部分集合を一つ見つける
 example : (∅ : Set (Fin 3)) ∈ TextII.properThree := by
   intro h
   have hx : (0 : Fin 3) ∈ (Set.univ : Set (Fin 3)) := Set.mem_univ 0
   rw [← h] at hx
   exact hx
 
--- 24.24 鎖の二つの元は比較可能
+-- 24.24 鎖の二つの元を比較する
 example (C : Set (Set (Fin 3))) (hC : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) (X Y : Set (Fin 3)) (hX : X ∈ C) (hY : Y ∈ C) : X ⊆ Y ∨ Y ⊆ X := by
   exact hC.total hX hY
 
@@ -5658,14 +5658,13 @@ example (C : Set (Set (Fin 3))) (hC : IsChain (fun X Y : Set (Fin 3) => X ≤ Y)
   exact hXM
   exact hM.2 hX hMX
 
--- 24.26 有限非空の鎖は極大元を持つ
+-- 24.26 有限で空でない族に極大元を見つける
 example (C : Set (Set (Fin 3))) (hne : C.Nonempty) : ∃ M : Set (Fin 3), Maximal (fun X => X ∈ C) M := by
   have hfin : C.Finite := Set.toFinite C
   exact Set.Finite.exists_maximal hfin hne
 
--- 24.27 全ての鎖が上界を持つ
+-- 24.27 空の鎖も含めて真部分集合の上界を探す
 example (C : Set (Set (Fin 3))) (hSub : C ⊆ TextII.properThree) (hChain : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) : ∃ M ∈ TextII.properThree, ∀ X ∈ C, X ⊆ M := by
-  classical
   by_cases hne : C.Nonempty
   rcases TextII.finiteChainMaximal C hne with ⟨M, hM⟩
   refine ⟨M, hSub hM.1, ?_⟩
@@ -5674,32 +5673,32 @@ example (C : Set (Set (Fin 3))) (hSub : C ⊆ TextII.properThree) (hChain : IsCh
   intro X hX
   exact False.elim (hne ⟨X, hX⟩)
 
--- 24.28 Zornの補題：三元集合の真部分集合の極大元
+-- 24.28 Zorn の補題で真部分集合の極大元を得る
 example : ∃ M : Set (Fin 3), Maximal (fun X => X ∈ TextII.properThree) M := by
   apply zorn_le₀ TextII.properThree
   exact TextII.properChainBound
 
--- 24.29 整列順序の最小元による選択：証人の性質
+-- 24.29 最小元を選んだときに得られる二つの性質
 example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) (i : ι) : TextII.leastChoice r hw A hA i ∈ A i ∧ ∀ x ∈ A i, r (TextII.leastChoice r hw A hA i) x := by
   exact Classical.choose_spec (hw (A i) (hA i))
 
--- 24.30 最小元を選ぶと選択関数になる
+-- 24.30 最小元の所属から選択条件を得る
 example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) : TextII.IsChoiceFunction A (TextII.leastChoice r hw A hA) := by
   intro i
   exact (TextII.leastChoiceSpec r hw A hA i).1
 
--- 24.31 反対称性から最小元は一意
+-- 24.31 反対称性から最小元の一意性を示す
 example {α : Type*} (r : α → α → Prop) (hanti : TextII.RelAntisymm r) (S : Set α) (a b : α) (ha : a ∈ S) (hb : b ∈ S) (hminA : ∀ x ∈ S, r a x) (hminB : ∀ x ∈ S, r b x) : a = b := by
   have hab : r a b := hminA b hb
   have hba : r b a := hminB a ha
   exact hanti a b hab hba
 
--- 24.32 最小元の存在条件から選択関数の存在
+-- 24.32 最小元の存在から選択関数を作る
 example {ι α : Type*} (r : α → α → Prop) (hw : TextII.HasLeastMembers r) (A : ι → Set α) (hA : ∀ i, (A i).Nonempty) : ∃ c : ι → α, TextII.IsChoiceFunction A c := by
   refine ⟨TextII.leastChoice r hw A hA, ?_⟩
   exact TextII.leastChoiceValid r hw A hA
 
--- 24.33 発展：零イデアルは真のイデアル
+-- 24.33 零イデアルは真のイデアル
 example {R : Type*} [CommRing R] [Nontrivial R] : TextII.ProperIdeal ({0} : Set R) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   exact Set.mem_singleton_iff.mpr rfl
@@ -5715,12 +5714,12 @@ example {R : Type*} [CommRing R] [Nontrivial R] : TextII.ProperIdeal ({0} : Set 
   intro h1
   exact one_ne_zero (Set.mem_singleton_iff.mp h1)
 
--- 24.34 鎖の合併：0を含む
+-- 24.34 非空の族の合併に零が入る
 example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (hne : C.Nonempty) : (0 : R) ∈ ⋃₀ C := by
   rcases hne with ⟨J, hJ⟩
   exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).1⟩
 
--- 24.35 鎖の合併：加法の閉性
+-- 24.35 鎖の合併が加法で閉じる理由
 example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (hC : IsChain (fun I J : Set R => I ≤ J) C) (a b : R) (ha : a ∈ ⋃₀ C) (hb : b ∈ ⋃₀ C) : a + b ∈ ⋃₀ C := by
   rcases Set.mem_sUnion.mp ha with ⟨I, hI, haI⟩
   rcases Set.mem_sUnion.mp hb with ⟨J, hJ, hbJ⟩
@@ -5728,12 +5727,12 @@ example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.Pro
   exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).2.1 a b (hIJ haI) hbJ⟩
   exact Set.mem_sUnion.mpr ⟨I, hI, (hP I hI).2.1 a b haI (hJI hbJ)⟩
 
--- 24.36 鎖の合併：環の元による乗法の閉性
+-- 24.36 合併が環の元による乗法で閉じる理由
 example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) (r a : R) (ha : a ∈ ⋃₀ C) : r * a ∈ ⋃₀ C := by
   rcases Set.mem_sUnion.mp ha with ⟨J, hJ, haJ⟩
   exact Set.mem_sUnion.mpr ⟨J, hJ, (hP J hJ).2.2.1 r a haJ⟩
 
--- 24.37 鎖の合併：1を含まない
+-- 24.37 合併に単位元が入らない理由
 example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.ProperIdeal I) : (1 : R) ∉ ⋃₀ C := by
   intro h1
   rcases Set.mem_sUnion.mp h1 with ⟨J, hJ, h1J⟩
@@ -5749,12 +5748,12 @@ example {R : Type*} [CommRing R] (C : Set (Set R)) (hP : ∀ I ∈ C, TextII.Pro
   exact TextII.idealUnionMul C hP r a ha
   exact TextII.idealUnionNotOne C hP
 
--- 24.39 合併は族の各元を含む
+-- 24.39 合併はもとの各集合の上界になる
 example {R : Type*} [CommRing R] (C : Set (Set R)) (J : Set R) (hJ : J ∈ C) : J ⊆ ⋃₀ C := by
   intro a ha
   exact Set.mem_sUnion.mpr ⟨J, hJ, ha⟩
 
--- 24.40 反例：2の倍数と3の倍数の和集合はイデアルでない
+-- 24.40 鎖の条件を外すと和集合はどうなるか
 example : ¬ TextII.ProperIdeal (TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3) := by
   intro h
   have h2 : (2 : ℤ) ∈ TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3 := Or.inl ⟨1, by norm_num⟩
@@ -5763,19 +5762,18 @@ example : ¬ TextII.ProperIdeal (TextII.choiceMultiples 2 ∪ TextII.choiceMulti
   change (2 : ℤ) ∣ (2 + 3) ∨ (3 : ℤ) ∣ (2 + 3) at h5
   norm_num at h5
 
--- 24.41 任意の真のイデアルの鎖は上界を持つ
+-- 24.41 真のイデアルの鎖に上界を与える
 example {R : Type*} [CommRing R] [Nontrivial R] (C : Set (Set R)) (hSub : C ⊆ TextII.properIdeals) (hC : IsChain (fun I J : Set R => I ≤ J) C) : ∃ M ∈ TextII.properIdeals, ∀ J ∈ C, J ⊆ M := by
-  classical
   by_cases hne : C.Nonempty
   refine ⟨⋃₀ C, ?_, ?_⟩
-  exact TextII.chainUnionProper C (fun J hJ => hSub hJ) hC hne
+  exact TextII.chainUnionProper C hSub hC hne
   intro J hJ
   exact TextII.idealUnionBound C J hJ
   refine ⟨({0} : Set R), TextII.zeroProperIdeal, ?_⟩
   intro J hJ
   exact False.elim (hne ⟨J, hJ⟩)
 
--- 24.42 Zornの補題による極大イデアルの存在
+-- 24.42 Zorn の補題で極大イデアルを得る
 example {R : Type*} [CommRing R] [Nontrivial R] : ∃ M : Set R, Maximal TextII.ProperIdeal M := by
   apply zorn_le₀ (TextII.properIdeals : Set (Set R))
   exact TextII.idealChainBound

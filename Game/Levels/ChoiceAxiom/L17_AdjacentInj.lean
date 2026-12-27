@@ -4,50 +4,51 @@ open Set
 
 World "ChoiceAxiom"
 Level 17
-Title "集合から添字が一意に決まる"
+Title "候補集合から添字を復元する"
 
 Introduction "
-候補の中から一つを指定する規則が書ければ、その規則が本当に候補を返すことを確かめるだけで選択関数を作れます。
+第16問の二つの候補集合には共通の元があるかもしれません。集合全体が等しければ、添字まで一致するでしょうか。
 
-途中で `n ∈ TextII.adjacentFamily n` が分かると、どの条件に使えるでしょうか。
+いま単射性を調べるのは、添字を候補集合に送る `TextII.adjacentFamily` です。
 "
 
-/-- 集合から添字が一意に決まる。 -/
+/-- 候補集合から添字を復元する。 -/
 Statement : Function.Injective TextII.adjacentFamily := by
-  Hint "二つの添字の集合が等しいと仮定します。"
+  Hint "二つの添字を取り、対応する集合が等しいと仮定しましょう。"
   Hint (hidden := true) "入力例　`intro n m h`"
   intro n m h
-  Hint (strict := true) "{n} は自分の集合に属します。"
+  Hint (strict := true) "第16問から、最初の添字が自分の候補集合の元だと分かります。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : {n} ∈ TextII.adjacentFamily {n} := TextII.adjacentChoice {n}`"
   have hn : n ∈ TextII.adjacentFamily n := TextII.adjacentChoice n
-  Hint (strict := true) "{m} も自分の集合に属します。"
+  Hint (strict := true) "もう一方の添字についても同じ所属を記録します。"
   Hint (hidden := true) (strict := true) "入力例　`have hm : {m} ∈ TextII.adjacentFamily {m} := TextII.adjacentChoice {m}`"
   have hm : m ∈ TextII.adjacentFamily m := TextII.adjacentChoice m
-  Hint "集合の等号で {n} の所属を書き換えます。"
+  Hint "`{hn}` の所属先を等式の右辺に替えましょう。"
   Hint (hidden := true) "入力例　`rw [{h}] at {hn}`"
   rw [h] at hn
-  Hint "逆向きに {m} の所属を書き換えます。"
+  Hint "`{hm}` の所属先は逆向きに書き換えます。"
   Hint (hidden := true) "入力例　`rw [← {h}] at {hm}`"
   rw [← h] at hm
-  Hint "所属を具体的な二元集合の形にします。仮定の型を定義の中身で読み替えます。"
+  Hint "`{hn}` の候補集合を、`{m}` から始まる二元集合として書きます。"
   Hint (hidden := true) "入力例　`change {n} ∈ (\{{m}, {m} + 1} : Set ℕ) at {hn}`"
   change n ∈ ({m, m + 1} : Set ℕ) at hn
-  Hint "もう一方の所属も同様です。仮定の型を定義の中身で読み替えます。"
+  Hint "`{hm}` の方はどの添字から始まる集合ですか。"
   Hint (hidden := true) "入力例　`change {m} ∈ (\{{n}, {n} + 1} : Set ℕ) at {hm}`"
   change m ∈ ({n, n + 1} : Set ℕ) at hm
-  Hint "自然数の等号の選言に直します。"
+  Hint "挿入と一点集合への所属の二つの補題で `{hn}` を等式の選言にします。"
   Hint (hidden := true) "入力例　`rw [Set.mem_insert_iff, Set.mem_singleton_iff] at {hn}`"
   rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hn
-  Hint "逆方向の所属も等号の選言に直します。"
+  Hint "`{hm}` も同じ二つの補題で書き換えます。"
   Hint (hidden := true) "入力例　`rw [Set.mem_insert_iff, Set.mem_singleton_iff] at {hm}`"
   rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm
-  Hint "両方の選言から {n}={m} が従います。"
+  Hint "二つの選言を同時に満たす添字の大小関係を `omega` で確かめます。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 
-NewTheorem TextII.adjacentChoice
+NewTheorem TextII.adjacentInj
+DisabledTheorem TextII.adjacentInj
 
 Conclusion "
 ### 紙の証明
-n と m に対応する集合が等しいとする。n は m または m+1 に等しいから m ≤ n である。同様に m は n または n+1 に等しいから n ≤ m である。よって n = m となる。
+`{n, n + 1} = {m, m + 1}` とします。`n` は右辺に属すので `m ≤ n`、`m` は左辺に属すので `n ≤ m` です。両方を合わせて `n = m` を得ます。共通の元があるという条件だけでは、この結論は出ません。
 "

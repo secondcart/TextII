@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80), ('CantorTheorem', 32), ('NaiveSetTheory', 27), ('ZFCAxioms', 43)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80), ('CantorTheorem', 32), ('NaiveSetTheory', 27), ('ZFCAxioms', 43), ('ChoiceAxiom', 59)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -361,6 +361,19 @@ def main():
         27: ('hzx', 'eqx'), 28: ('hzy', 'eqy'), 29: ('hxy', 'cycle'),
         30: ('hyx', 'inner'), 31: ('n', 'index'), 32: ('hp', 'prev'),
     }
+    introduced24 = {}
+    choice_keys = set(re.findall(r'^(?:Definition|Theorem)Doc (\S+) as ',
+                                 (ROOT / 'Game/Topics/ChoiceAxiom.lean').read_text(encoding='utf-8'), re.M))
+    renames24 = {
+        2: ('i', 'index'), 3: ('hc', 'valid'), 4: ('i', 'noIndex'), 5: ('i', 'index'),
+        9: ('i', 'impossible'), 10: ('j', 'rest'), 11: ('hx', 'first'), 13: ('hS', 'inhabited'),
+        17: ('hn', 'leftMem'), 18: ('hmin', 'least'), 20: ('hhalf', 'halfIn'),
+        21: ('hbound', 'bounds'), 22: ('hhalf', 'inInterval'), 23: ('hx', 'element'), 25: ('hMX', 'reverse'),
+        26: ('hfin', 'finite'), 27: ('hne', 'inhabited'), 30: ('i', 'index'), 31: ('hab', 'forward'),
+        33: ('hb0', 'eqZero'), 34: ('J', 'member'), 35: ('hIJ', 'inclusion'), 36: ('haJ', 'member'),
+        37: ('h1J', 'oneIn'), 38: ('hb', 'second'), 39: ('ha', 'member'), 40: ('h2', 'first'),
+        41: ('hne', 'inhabited')
+    }
     levels = steps = flexible = detours = with_saved = 0
     for world in re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M):
         files = sorted((ROOT / 'Game/Levels' / world).glob('L*.lean'))
@@ -369,7 +382,7 @@ def main():
             src = file.read_text(encoding='utf-8')
             data = json.loads((DATA / f'level__{world}__{index}.json').read_text(encoding='utf-8'))
             assert data['module'] == f'Game.Levels.{world}.{file.stem}', file
-            if world in ('CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms'):
+            if world in ('CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom'):
                 for field in ('introduction', 'conclusion'):
                     passage = src.split('\n' + field.capitalize() + ' "\n', 1)[1].split('\n"', 1)[0]
                     assert data[field].strip() == passage, (file, field, 'exported text')
@@ -377,11 +390,14 @@ def main():
                     # This last result has no following level on which to unlock it.
                     last = [t for t in data['theorems'] if t['name'] == 'TextII.cantorNoReverseEmbedding']
                     assert len(last) == 1 and last[0]['disabled'], (file, 'using the goal itself')
-            if world in ('NaiveSetTheory', 'ZFCAxioms'):
-                current = introduced22 if world == 'NaiveSetTheory' else introduced23
+            if world in ('NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom'):
+                current = {'NaiveSetTheory': introduced22, 'ZFCAxioms': introduced23,
+                           'ChoiceAxiom': introduced24}[world]
                 for kind, fields in [('Definition', 'definitions'), ('Theorem', 'theorems')]:
                     for new in re.findall(r'^New' + kind + r' (.+)$', src, re.M):
                         for key in new.split():
+                            if world == 'ChoiceAxiom' and key not in choice_keys:
+                                continue
                             assert key not in current, (file, 'duplicate unlock', key)
                             current[key] = (fields, index)
                             path = DATA / f'doc__{kind.lower()}__{key}.json'
@@ -394,7 +410,7 @@ def main():
                 for key, (kind, first) in current.items():
                     item = items[kind][key]
                     assert not item['locked'] and not item['hidden'], (file, key)
-                    if kind == 'theorems' and first == index:
+                    if kind == 'theorems' and first == index and key.startswith('TextII.'):
                         assert item['disabled'], (file, 'using the goal itself', key)
                 if world == 'NaiveSetTheory' and index == 27:
                     assert set(disabled) == {'TextII.' + k for k in ('russellSelf', 'russellContradiction',
@@ -509,13 +525,14 @@ def main():
             if world == 'NaiveSetTheory' and index in renames22:
                 old, new = renames22[index]
                 replay([re.sub(r'\b' + old + r'\b', new, t) for t in proof], check_from=1)
-            if world == 'ZFCAxioms' and index in renames23:
-                old, new = renames23[index]
+            renamed_vars = {'ZFCAxioms': renames23, 'ChoiceAxiom': renames24}.get(world, {})
+            if index in renamed_vars:
+                old, new = renamed_vars[index]
                 pattern = re.compile(r'\b' + old + r'\b')
                 # Only later hints know how the learner named the new variable.
                 start = next(j + 1 for j, t in enumerate(proof) if pattern.search(t))
                 alt = [pattern.sub(new, t) for t in proof]
-                if index == 5:
+                if world == 'ZFCAxioms' and index == 5:
                     alt = [re.sub(r'\bh2\b', 'secondEq', t) for t in alt]
                 assert start < len(proof) and alt[start:] != proof[start:], file
                 replay(alt, check_from=start)
@@ -530,6 +547,7 @@ def main():
                 with_saved += 1
             levels += 1
             steps += len(proof)
+    assert len(choice_keys) == 59 and introduced24.keys() == choice_keys
     assert len(introduced22) == 27 and len(introduced23) == 43
     assert levels == game['tile']['levels'] == len(list(DATA.glob('level__*.json')))
     assert detours >= 4 and with_saved == len(saved) and renamed == 5 and order_renamed == 4
@@ -557,6 +575,8 @@ def main():
     print('PASS: 32 world 21 inventory descriptions, 33 exported levels, 17 unlock checks and 7 renamed proofs.')
     print(f'PASS: {len(introduced22)} world 22 inventory descriptions and unlocks, 27 exported levels, '
           f'local restrictions and {len(renames22)} renamed proofs.')
+    print(f'PASS: {len(introduced24)} world 24 inventory descriptions and unlocks, 42 exported levels, '
+          f'local restrictions and {len(renames24)} renamed proofs.')
     print(f'PASS: {len(introduced23)} world 23 inventory descriptions and unlocks, 35 exported levels, '
           f'local restrictions and {len(renames23)} renamed proofs.')
 

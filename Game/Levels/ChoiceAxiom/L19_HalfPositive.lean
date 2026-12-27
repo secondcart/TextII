@@ -5,30 +5,31 @@ open Set
 
 World "ChoiceAxiom"
 Level 19
-Title "最小元の候補を半分にする"
+Title "半開区間の正の元を半分にする"
 
 Introduction "
-整列順序では空でないどの部分集合にも最小元があります。この条件を否定するには、どの候補よりもさらに小さい元を取れる部分集合を一つ探しましょう。
+`(0, 1]` の中で点を左に動かしたいとき、どの点から出発しても半分にすれば区間に残るでしょうか。
 
-ここで示すのは `m / 2 ∈ Ioc 0 1` です。
+`Set.Ioc 0 1` は左端を除き、右端を含む区間です。
 "
 
-/-- 最小元の候補を半分にする。 -/
+/-- 半開区間の正の元を半分にする。 -/
 Statement (m : ℝ) (hm : m ∈ Set.Ioc (0 : ℝ) 1) : m / 2 ∈ Set.Ioc (0 : ℝ) 1 := by
-  Hint "二つの不等式に分けます。"
+  Hint "開いた左端と閉じた右端で、不等号がどう違うかに注意して分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "半分にしても正です。"
+  Hint "`{hm}.1` から、半分にしても左端より大きいと示します。"
   Hint (hidden := true) "入力例　`linarith [{hm}.1]`"
   linarith [hm.1]
-  Hint "半分にしても1以下です。"
+  Hint "`{hm}.2` を使い、右端を越えないと示します。"
   Hint (hidden := true) "入力例　`linarith [{hm}.2]`"
   linarith [hm.2]
 
 NewDefinition Set.Ioc
-NewTheorem TextII.intNotWellOrdered
+NewTheorem TextII.positiveHalfMem
+DisabledTheorem TextII.positiveHalfMem
 
 Conclusion "
 ### 証明を振り返る
-0 より大きく 1 以下の m を半分にすると、やはり正で 1 以下です。しかも m より小さいため、この区間では最小元の候補が必ず退けられます。
+`0 < m ≤ 1` から `0 < m / 2 ≤ 1` が分かります。左端が開いているので、下側では正であるところまで示す必要があります。
 "

@@ -4,33 +4,34 @@ open Set
 
 World "ChoiceAxiom"
 Level 23
-Title "三元集合の真部分集合に空集合が含まれる"
+Title "三元集合の真部分集合を一つ見つける"
 
 Introduction "
-包含で並べた集合族のうち、どの二つを取っても一方が他方を含むものを鎖と呼びます。鎖の中の極大元が鎖全体の上界になる理由を考えます。
+`Fin 3` の真部分集合を包含で並べます。空集合はこの族 `TextII.properThree` の元でしょうか。
 
-途中で `0 ∈ univ` が分かると、どの条件に使えるでしょうか。
+ここでいう真部分集合は、`Fin 3` 全体とは異なる部分集合です。
 "
 
-/-- 三元集合の真部分集合に空集合が含まれる。 -/
+/-- 三元集合の真部分集合を一つ見つける。 -/
 Statement : (∅ : Set (Fin 3)) ∈ TextII.properThree := by
-  Hint "空集合が全体集合と等しいと仮定します。"
+  Hint "空集合が全体に等しいと仮定しましょう。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "全体集合は0を含みます。"
+  Hint (strict := true) "全体集合に入る具体的な元を一つ挙げます。"
   Hint (hidden := true) (strict := true) "入力例　`have hx : (0 : Fin 3) ∈ (Set.univ : Set (Fin 3)) := Set.mem_univ 0`"
   have hx : (0 : Fin 3) ∈ (Set.univ : Set (Fin 3)) := Set.mem_univ 0
-  Hint "等号で空集合への所属に書き換えます。"
+  Hint "等号を逆向きに使って、その元の所属先を空集合に替えます。"
   Hint (hidden := true) "入力例　`rw [← {h}] at {hx}`"
   rw [← h] at hx
-  Hint "空集合への所属は矛盾です。"
+  Hint "何も含まないはずの集合に元が入ってしまいました。"
   Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
 
 NewDefinition TextII.properThree
-NewTheorem TextII.unitIntervalNotWellOrdered
+NewTheorem TextII.properThreeEmpty
+DisabledTheorem TextII.properThreeEmpty
 
 Conclusion "
 ### 証明を振り返る
-空集合は三元集合の部分集合で、三元集合そのものとは違います。したがって真部分集合の全体には少なくとも一つ元があります。
+空集合には元がなく、`Fin 3` 全体には元があります。この違いから、真部分集合の族には少なくとも一つ元があると分かります。
 "

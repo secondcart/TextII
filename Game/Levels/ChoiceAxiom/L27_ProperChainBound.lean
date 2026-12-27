@@ -1,47 +1,43 @@
 import Game.Topics.ChoiceAxiom
 
 open Set
-open scoped Classical
 
 World "ChoiceAxiom"
 Level 27
-Title "全ての鎖が上界を持つ"
+Title "空の鎖も含めて真部分集合の上界を探す"
 
 Introduction "
-包含で並べた集合族のうち、どの二つを取っても一方が他方を含むものを鎖と呼びます。鎖の中の極大元が鎖全体の上界になる理由を考えます。
-
-最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
-
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+鎖の上界を `Fin 3` 全体にしてしまうと、真部分集合という条件が破れます。鎖が空の場合にも、条件を満たす上界が見つかりますか。
 "
 
-/-- 全ての鎖が上界を持つ。 -/
+/-- 空の鎖も含めて真部分集合の上界を探す。 -/
 Statement (C : Set (Set (Fin 3))) (hSub : C ⊆ TextII.properThree) (hChain : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) : ∃ M ∈ TextII.properThree, ∀ X ∈ C, X ⊆ M := by
-  Hint (strict := true) "非空の場合と空の場合を分けます。"
+  Hint (strict := true) "鎖の非空性について場合を分けます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hne : {C}.Nonempty`"
   by_cases hne : C.Nonempty
-  Hint (strict := true) "非空の場合は極大元を取ります。"
+  Hint (strict := true) "非空の枝では、第26問で鎖の極大元を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.finiteChainMaximal {C} {hne} with ⟨M, hM⟩`"
   rcases TextII.finiteChainMaximal C hne with ⟨M, hM⟩
-  Hint "{M} は鎖の元なので真部分集合全体にも属します。"
+  Hint "その極大元が真部分集合だと示すには、鎖への所属と `{hSub}` を使います。"
   Hint (hidden := true) "入力例　`refine ⟨{M}, {hSub} {hM}.1, ?_⟩`"
   refine ⟨M, hSub hM.1, ?_⟩
-  Hint "鎖の極大元は鎖の上界になります。"
+  Hint "第25問で、鎖の極大元を上界にできます。"
   Hint (hidden := true) "入力例　`exact TextII.chainMaximalUpper {C} {hChain} {M} {hM}`"
   exact TextII.chainMaximalUpper C hChain M hM
-  Hint "空の場合は空集合を上界に選びます。"
+  Hint "空の枝では、第23問で確かめた真部分集合を候補にしましょう。"
   Hint (hidden := true) "入力例　`refine ⟨∅, TextII.properThreeEmpty, ?_⟩`"
   refine ⟨∅, TextII.properThreeEmpty, ?_⟩
-  Hint "任意の鎖の元を取ったと仮定します。"
+  Hint "上界の条件を示すため、鎖の元を一つ仮定します。"
   Hint (hidden := true) "入力例　`intro X hX`"
   intro X hX
-  Hint "鎖が非空でないという仮定に矛盾します。"
+  Hint "その元と所属を組にすると、どの仮定に矛盾しますか。"
   Hint (hidden := true) "入力例　`exact False.elim ({hne} ⟨{X}, {hX}⟩)`"
   exact False.elim (hne ⟨X, hX⟩)
 
-NewTheorem TextII.finiteChainMaximal
+NewTheorem TextII.properChainBound
+DisabledTheorem TextII.properChainBound
 
 Conclusion "
 ### 紙の証明
-鎖が空なら空集合が上界となる。空でなければ有限なので極大元 M がある。鎖の各元は M と比較でき、M より真に大きいことはないので M に含まれる。M 自身が求める真部分集合である。
+`by_cases` で排中律を使い、鎖に元があるかどうかで分けます。非空なら第26問で極大元を取り、第25問でそれが上界だと分かります。これは鎖に属するので真部分集合です。鎖が空なら、包含を確かめる相手がありません。第23問で真部分集合と示した空集合を上界にできます。
 "

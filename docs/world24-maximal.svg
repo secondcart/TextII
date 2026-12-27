@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="508" viewBox="0 0 900 508" role="img" aria-labelledby="ttl info" lang="ja">
+  <title id="ttl">三元集合の真部分集合を包含で並べる</title>
+  <desc id="info">下から空集合、一点集合、二元集合の順です。線を上にたどると元を一つ追加できます。二元集合三つは互いに比較できない極大元です。極大元は複数あり、最大元はありません。</desc>
+  <style>
+    text{font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;fill:#18354a}
+    .set{font-family:"DejaVu Sans",sans-serif;font-size:25px;font-weight:600;text-anchor:middle}
+    .note{font-size:17px}
+    .top{fill:#08645d;font-weight:bold}
+    .edge{stroke:#627d90;stroke-width:3.2;stroke-linecap:round;fill:none}
+  </style>
+  <rect width="900" height="508" rx="18" fill="#f6f9fc"/>
+  <text x="39" y="53" font-size="27" font-weight="700">三元集合の真部分集合</text>
+  <text x="858" y="52" class="note" text-anchor="end">線を上にたどると、元が一つ増えます。</text>
+  <path d="M38 77H862" stroke="#c4d3dd"/>
+  <rect x="25" y="96" width="850" height="91" fill="#e1f3ef" rx="14"/>
+  <g class="note">
+    <text x="52" y="138" class="top">極大元</text>
+    <text x="52" y="163" class="top">二元集合</text>
+    <text x="52" y="292">一点集合</text>
+    <text x="52" y="431">空集合</text>
+  </g>
+  <path class="edge" d="M522 424L248 285M522 424V285M522 424L796 285 M248 285V141 M796 285V141 M522 285L248 141 M522 285L796 141"/>
+  <path d="M248 285L522 141L796 285" fill="none" stroke="#f6f9fc" stroke-width="13"/>
+  <path d="M248 285L522 141L796 285" class="edge"/>
+  <rect x="179" y="112" width="138" height="58" rx="12" stroke="#128071" stroke-width="2.5" fill="#fff"/>
+  <text class="set top" x="248" y="150">{0, 1}</text>
+  <rect x="453" y="112" width="138" height="58" rx="12" stroke="#128071" stroke-width="2.5" fill="#fff"/>
+  <text class="set top" x="522" y="150">{0, 2}</text>
+  <rect x="727" y="112" width="138" height="58" rx="12" stroke="#128071" stroke-width="2.5" fill="#fff"/>
+  <text class="set top" x="796" y="150">{1, 2}</text>
+  <rect x="179" y="256" width="138" height="58" rx="12" stroke="#90a7b7" stroke-width="1.8" fill="#fff"/>
+  <text class="set" x="248" y="294">{0}</text>
+  <rect x="453" y="256" width="138" height="58" rx="12" stroke="#90a7b7" stroke-width="1.8" fill="#fff"/>
+  <text class="set" x="522" y="294">{1}</text>
+  <rect x="727" y="256" width="138" height="58" rx="12" stroke="#90a7b7" stroke-width="1.8" fill="#fff"/>
+  <text class="set" x="796" y="294">{2}</text>
+  <rect x="453" y="395" width="138" height="58" rx="12" stroke="#90a7b7" stroke-width="1.8" fill="#fff"/>
+  <text class="set" x="522" y="433">∅</text>
+  <text x="859" y="484" class="note" text-anchor="end">全体 {0, 1, 2} はこの族に入りません。</text>
+</svg>

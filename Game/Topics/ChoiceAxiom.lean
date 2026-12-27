@@ -48,7 +48,7 @@ theorem noChoiceWithEmpty {ι α : Type*} (A : ι → Set α) (i : ι) (h : A i 
   exact hi
 
 theorem emptyFamilyChoice {α : Type*} (A : Empty → Set α) : ∃ c : Empty → α, TextII.IsChoiceFunction A c := by
-  refine ⟨fun i => Empty.elim i, ?_⟩
+  refine ⟨Empty.elim, ?_⟩
   intro i
   exact Empty.elim i
 
@@ -178,7 +178,6 @@ theorem finiteChainMaximal (C : Set (Set (Fin 3))) (hne : C.Nonempty) : ∃ M : 
   exact Set.Finite.exists_maximal hfin hne
 
 theorem properChainBound (C : Set (Set (Fin 3))) (hSub : C ⊆ TextII.properThree) (hChain : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C) : ∃ M ∈ TextII.properThree, ∀ X ∈ C, X ⊆ M := by
-  classical
   by_cases hne : C.Nonempty
   rcases TextII.finiteChainMaximal C hne with ⟨M, hM⟩
   refine ⟨M, hSub hM.1, ?_⟩
@@ -264,10 +263,9 @@ theorem nonChainUnionNotIdeal : ¬ TextII.ProperIdeal (TextII.choiceMultiples 2 
   norm_num at h5
 
 theorem idealChainBound {R : Type*} [CommRing R] [Nontrivial R] (C : Set (Set R)) (hSub : C ⊆ TextII.properIdeals) (hC : IsChain (fun I J : Set R => I ≤ J) C) : ∃ M ∈ TextII.properIdeals, ∀ J ∈ C, J ⊆ M := by
-  classical
   by_cases hne : C.Nonempty
   refine ⟨⋃₀ C, ?_, ?_⟩
-  exact TextII.chainUnionProper C (fun J hJ => hSub hJ) hC hne
+  exact TextII.chainUnionProper C hSub hC hne
   intro J hJ
   exact TextII.idealUnionBound C J hJ
   refine ⟨({0} : Set R), TextII.zeroProperIdeal, ?_⟩
@@ -280,121 +278,415 @@ theorem maximalProperIdeal {R : Type*} [CommRing R] [Nontrivial R] : ∃ M : Set
 
 end TextII
 
-/-- 各添字 i について c i が A i に属するという条件です。 -/
+/--
+`TextII.IsChoiceFunction A c = (∀ i, c i ∈ A i)`
+
+`A : ι → Set α` は集合族、`c : ι → α` は選び方です。`hc` がこの条件の証明なら、`hc i` で指定した添字の所属だけを取り出せます。
+-/
 DefinitionDoc TextII.IsChoiceFunction as "TextII.IsChoiceFunction"
-/-- 二つの集合を添字 false と true に割り当てます。 -/
+
+/--
+`TextII.sampleChoiceFamily i = (if i then {2, 3, 5} else {1, 4})`
+
+`false` と `true` が二つの箱の名前です。`cases i` で枝を分けると、それぞれの箱の中身を計算できます。
+-/
 DefinitionDoc TextII.sampleChoiceFamily as "TextII.sampleChoiceFamily"
-/-- 各集合から一つの元を明示的に選ぶ写像です。 -/
+
+/--
+`TextII.sampleChoiceValue i = (if i then 3 else 1)`
+
+添字 `i` に対して選ぶ自然数を指定した関数です。`TextII.sampleChoiceFamily i` と同じ添字で比べて、選んだ数が候補に入るかを調べます。
+-/
 DefinitionDoc TextII.sampleChoiceValue as "TextII.sampleChoiceValue"
-/-- 存在命題から Classical.choose で証人を選ぶ非計算的な写像です。 -/
+
+/--
+`TextII.chooseFrom A h i = Classical.choose (h i)`
+
+`h i : (A i).Nonempty` から一つ選ぶ非計算的な定義です。`Classical.choose_spec (h i)` が、選んだ値の所属を保証します。
+-/
 DefinitionDoc TextII.chooseFrom as "TextII.chooseFrom"
-/-- 選択関数の終域を集合族の和集合に狭めます。 -/
+
+/--
+`TextII.intoChoiceUnion A c hc i = ⟨c i, Set.mem_iUnion.mpr ⟨i, hc i⟩⟩`
+
+値の型は `↥(⋃ j, A j)` です。`.val` で元の値 `c i` を、`.property` で和集合への所属証明を取り出せます。
+-/
 DefinitionDoc TextII.intoChoiceUnion as "TextII.intoChoiceUnion"
-/-- 非空部分集合すべてに最小元が存在する条件です。全順序の条件は別途必要です。 -/
+
+/--
+`TextII.HasLeastMembers r = (∀ S : Set α, S.Nonempty → ∃ m ∈ S, ∀ x ∈ S, r m x)`
+
+`hw S hS` は、空でない `S` の各元 `x` に対して `r m x` を満たす `m ∈ S` を与えます。ここでは最小元の存在だけを要求します。整列順序と呼ぶには `r` が全順序であることも必要です。
+-/
 DefinitionDoc TextII.HasLeastMembers as "TextII.HasLeastMembers"
-/-- 自然数 n と n+1 からなる集合族です。 -/
+
+/--
+`TextII.adjacentFamily n = {n, n + 1}`
+
+`Set.mem_insert_iff` と `Set.mem_singleton_iff` で、所属を隣り合う二つの自然数のどちらかに等しいという条件に直せます。
+-/
 DefinitionDoc TextII.adjacentFamily as "TextII.adjacentFamily"
-/-- 三元集合 Fin 3 の真部分集合全体です。 -/
+
+/--
+`TextII.properThree = {S : Set (Fin 3) | S ≠ Set.univ}`
+
+`Fin 3` の三つの元を全部は含まない集合の族です。`S ∈ TextII.properThree` を示すには、`S = Set.univ` と仮定して、欠けている元を調べられます。
+-/
 DefinitionDoc TextII.properThree as "TextII.properThree"
-/-- 最小元の存在を使って選択関数を作ります。Lean の選択原理を利用します。 -/
+
+/--
+`TextII.leastChoice r hw A hA i = Classical.choose (hw (A i) (hA i))`
+
+`hw : TextII.HasLeastMembers r` と `hA i : (A i).Nonempty` を使います。`TextII.leastChoiceSpec` で所属と最小性を一緒に取り出せます。
+-/
 DefinitionDoc TextII.leastChoice as "TextII.leastChoice"
-/-- 可換環の真のイデアルの条件。0、加法、環の元による乗法、1の非所属を表します。 -/
+
+/--
+`TextII.ProperIdeal I = (0 ∈ I ∧ (∀ a b, a ∈ I → b ∈ I → a + b ∈ I) ∧ (∀ r a, a ∈ I → r * a ∈ I) ∧ 1 ∉ I)`
+
+`[CommRing R]` のもとで `h.1` は零の所属、`h.2.1` は加法、`h.2.2.1` は環の元による乗法、`h.2.2.2` は単位元が入らないことを表します。
+-/
 DefinitionDoc TextII.ProperIdeal as "TextII.ProperIdeal"
-/-- 真のイデアル全体を集めた集合です。 -/
+
+/--
+`TextII.properIdeals = {I : Set R | TextII.ProperIdeal I}`
+
+可換環 `R` の真のイデアル全体です。`C ⊆ TextII.properIdeals` は `C` の各元が四つの条件を満たすという仮定に使えます。
+-/
 DefinitionDoc TextII.properIdeals as "TextII.properIdeals"
-/-- 整数 k の倍数全体です。 -/
+
+/--
+`TextII.choiceMultiples k = {n : ℤ | k ∣ n}`
+
+`a ∈ TextII.choiceMultiples k` は `k ∣ a` と読めます。和集合への所属を調べるときは、二つの整除条件を選言でつなぎます。
+-/
 DefinitionDoc TextII.choiceMultiples as "TextII.choiceMultiples"
-/-- 選択関数の条件。 -/
+
+/--
+`TextII.choiceMem A c : TextII.IsChoiceFunction A c → ∀ i, c i ∈ A i`
+
+`TextII.choiceMem A c hc i` は `hc i` と同じ所属を示します。族と選択関数には同じ添字を渡します。
+-/
 TheoremDoc TextII.choiceMem as "TextII.choiceMem"
-/-- 有限集合族から具体的に選ぶ。 -/
+
+/--
+`TextII.sampleChoiceValid : TextII.IsChoiceFunction TextII.sampleChoiceFamily TextII.sampleChoiceValue`
+
+`TextII.sampleChoiceValid false` と `TextII.sampleChoiceValid true` で、具体的な選び方が満たす二つの所属条件を得られます。
+-/
 TheoremDoc TextII.sampleChoiceValid as "TextII.sampleChoiceValid"
-/-- 空集合を含む族には選択関数がない。 -/
+
+/--
+`TextII.noChoiceWithEmpty A i : A i = ∅ → ¬ ∃ c : ι → α, TextII.IsChoiceFunction A c`
+
+`TextII.noChoiceWithEmpty A i h` には、一つの添字での等式 `h : A i = ∅` があれば十分です。
+-/
 TheoremDoc TextII.noChoiceWithEmpty as "TextII.noChoiceWithEmpty"
-/-- 空の添字集合なら選択関数は存在する。 -/
+
+/--
+`TextII.emptyFamilyChoice A : ∃ c : Empty → α, TextII.IsChoiceFunction A c`
+
+添字を与えることができないので、`Empty.elim` で関数を作れます。終域が空でも通用します。
+-/
 TheoremDoc TextII.emptyFamilyChoice as "TextII.emptyFamilyChoice"
-/-- 一般の選択：選んだ元が条件を満たす。 -/
+
+/--
+`TextII.chooseFromValid A h : TextII.IsChoiceFunction A (TextII.chooseFrom A h)`
+
+`h : ∀ i, (A i).Nonempty` を渡します。`TextII.chooseFromValid A h i` で、指定した添字における選択の正しさが得られます。
+-/
 TheoremDoc TextII.chooseFromValid as "TextII.chooseFromValid"
-/-- 一般の選択関数の存在。 -/
+
+/--
+`TextII.choiceExists A : (∀ i, (A i).Nonempty) → ∃ c : ι → α, TextII.IsChoiceFunction A c`
+
+`rcases TextII.choiceExists A h with ⟨c, hc⟩` で関数とその性質を分けられます。この存在証明は `Classical.choose` を使います。
+-/
 TheoremDoc TextII.choiceExists as "TextII.choiceExists"
-/-- 選んだ元は集合族の和集合に属する。 -/
+
+/--
+`TextII.choiceInUnion A c : TextII.IsChoiceFunction A c → ∀ i, c i ∈ ⋃ j, A j`
+
+`TextII.choiceInUnion A c hc i` は、和集合への所属の証人に添字 `i` 自身を使います。
+-/
 TheoremDoc TextII.choiceInUnion as "TextII.choiceInUnion"
-/-- 有限選択：帰納法の基底段階。 -/
+
+/--
+`TextII.finiteChoiceZero (α := α) : ∀ A : Fin 0 → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin 0 → α, TextII.IsChoiceFunction A c`
+
+有限選択の帰納法で集合が 0 個のときに使います。`Fin.elim0` から空の関数が得られます。
+-/
 TheoremDoc TextII.finiteChoiceZero as "TextII.finiteChoiceZero"
-/-- 有限選択：先頭と残りを組み合わせる。 -/
+
+/--
+`TextII.choiceConsValid n A x c : x ∈ A 0 → TextII.IsChoiceFunction (fun i => A i.succ) c → TextII.IsChoiceFunction A (Fin.cases x c)`
+
+`TextII.choiceConsValid n A x c hx hc` に先頭の所属と残りの選択条件を渡します。`Fin.cases x c` は 0 で `x`、`i.succ` で `c i` を返します。
+-/
 TheoremDoc TextII.choiceConsValid as "TextII.choiceConsValid"
-/-- 有限選択：帰納段階。 -/
+
+/--
+`TextII.finiteChoiceStep (α := α) n : (∀ A : Fin n → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin n → α, TextII.IsChoiceFunction A c) → ∀ B : Fin (n + 1) → Set α, (∀ i, (B i).Nonempty) → ∃ d : Fin (n + 1) → α, TextII.IsChoiceFunction B d`
+
+帰納法の仮定 `ih` を `TextII.finiteChoiceStep n ih` に渡すと、任意の `n + 1` 個の族に使える形になります。
+-/
 TheoremDoc TextII.finiteChoiceStep as "TextII.finiteChoiceStep"
-/-- 有限個の選択関数の存在：数学的帰納法。 -/
+
+/--
+`TextII.finiteChoice (α := α) n : ∀ A : Fin n → Set α, (∀ i, (A i).Nonempty) → ∃ c : Fin n → α, TextII.IsChoiceFunction A c`
+
+`TextII.finiteChoice n A hA` は非空集合が有限個のときの選択です。関数の存在を個数についての帰納法で示します。
+-/
 TheoremDoc TextII.finiteChoice as "TextII.finiteChoice"
-/-- 自然数の非空部分集合には最小元がある。 -/
+
+/--
+`TextII.natHasLeast : TextII.HasLeastMembers (fun a b : ℕ => a ≤ b)`
+
+`TextII.natHasLeast S hS` は空でない自然数の集合に最小元を与えます。証明では `Nat.find` に必要な所属の判定に古典論理を使います。
+-/
 TheoremDoc TextII.natHasLeast as "TextII.natHasLeast"
-/-- 明示的な選択：閉区間の中点。 -/
+
+/--
+`TextII.midpointMem a b : a ≤ b → (a + b) / 2 ∈ Set.Icc a b`
+
+`TextII.midpointMem a b h` は中点が閉区間に入ることを示します。`a = b` の場合も使えます。
+-/
 TheoremDoc TextII.midpointMem as "TextII.midpointMem"
-/-- 一般の選択を可算族に特殊化する。 -/
+
+/--
+`TextII.countableChoice A : (∀ n, (A n).Nonempty) → ∃ c : ℕ → α, TextII.IsChoiceFunction A c`
+
+`TextII.countableChoice A hA` で自然数全体にわたる関数を一度に得ます。一般の `TextII.choiceExists` を自然数添字に特殊化しています。
+-/
 TheoremDoc TextII.countableChoice as "TextII.countableChoice"
-/-- 隣接する自然数から小さい方を選ぶ。 -/
+
+/--
+`TextII.adjacentChoice : TextII.IsChoiceFunction TextII.adjacentFamily (fun n => n)`
+
+`TextII.adjacentChoice n` は `n ∈ TextII.adjacentFamily n` を与えます。添字をそのまま返す規則です。
+-/
 TheoremDoc TextII.adjacentChoice as "TextII.adjacentChoice"
-/-- 集合から添字が一意に決まる。 -/
+
+/--
+`TextII.adjacentInj : Function.Injective TextII.adjacentFamily`
+
+`TextII.adjacentInj h` は、二つの候補集合の等号 `h` から添字の等号を導きます。
+-/
 TheoremDoc TextII.adjacentInj as "TextII.adjacentInj"
-/-- 整数の通常の順序は整列順序でない。 -/
+
+/--
+`TextII.intNotWellOrdered : ¬ TextII.HasLeastMembers (fun a b : ℤ => a ≤ b)`
+
+整数全体には最小元がありません。`TextII.intNotWellOrdered hw` は、通常の順序に最小元の存在条件 `hw` を仮定したときの矛盾です。
+-/
 TheoremDoc TextII.intNotWellOrdered as "TextII.intNotWellOrdered"
-/-- 最小元の候補を半分にする。 -/
+
+/--
+`TextII.positiveHalfMem m : m ∈ Set.Ioc (0 : ℝ) 1 → m / 2 ∈ Set.Ioc (0 : ℝ) 1`
+
+`TextII.positiveHalfMem m hm` が与える二つの不等式のうち、`.1` は正であること、`.2` は上端以下であることです。
+-/
 TheoremDoc TextII.positiveHalfMem as "TextII.positiveHalfMem"
-/-- 半開区間には最小元がない。 -/
+
+/--
+`TextII.positiveIntervalNoLeast : ¬ ∃ m ∈ Set.Ioc (0 : ℝ) 1, ∀ x ∈ Set.Ioc (0 : ℝ) 1, m ≤ x`
+
+`TextII.positiveIntervalNoLeast ⟨m, hm, hmin⟩` で、半開区間の元に最小性を仮定したときの矛盾を得ます。
+-/
 TheoremDoc TextII.positiveIntervalNoLeast as "TextII.positiveIntervalNoLeast"
-/-- 閉区間の中で正の元を半分にする。 -/
+
+/--
+`TextII.unitIntervalHalfMem m : 0 < m.val → m.val / 2 ∈ Set.Icc (0 : ℝ) 1`
+
+`⟨m.val / 2, TextII.unitIntervalHalfMem m hm⟩` は `TextII.ClosedInterval` の元です。正であることは別に示します。
+-/
 TheoremDoc TextII.unitIntervalHalfMem as "TextII.unitIntervalHalfMem"
-/-- 閉区間の通常の順序は整列順序でない。 -/
+
+/--
+`TextII.unitIntervalNotWellOrdered : ¬ TextII.HasLeastMembers (fun a b : TextII.ClosedInterval => a.val ≤ b.val)`
+
+`TextII.unitIntervalNotWellOrdered` は、閉区間の正の元だけを集めた部分集合を使います。閉区間全体の最小元は 0 です。
+-/
 TheoremDoc TextII.unitIntervalNotWellOrdered as "TextII.unitIntervalNotWellOrdered"
-/-- 三元集合の真部分集合に空集合が含まれる。 -/
+
+/--
+`TextII.properThreeEmpty : (∅ : Set (Fin 3)) ∈ TextII.properThree`
+
+`TextII.properThreeEmpty` は、真部分集合を一つ指定したいときに使えます。空の鎖に対する上界にもなります。
+-/
 TheoremDoc TextII.properThreeEmpty as "TextII.properThreeEmpty"
-/-- 鎖の二つの元は比較可能。 -/
+
+/--
+`TextII.choiceChainComparable C : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C → ∀ X Y : Set (Fin 3), X ∈ C → Y ∈ C → X ⊆ Y ∨ Y ⊆ X`
+
+`TextII.choiceChainComparable C hC X Y hX hY` は包含の向きを選言で返します。`X = Y` の場合も含めて使えます。
+-/
 TheoremDoc TextII.choiceChainComparable as "TextII.choiceChainComparable"
-/-- 鎖の極大元は鎖の上界になる。 -/
+
+/--
+`TextII.chainMaximalUpper C : IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C → ∀ M : Set (Fin 3), Maximal (fun X => X ∈ C) M → ∀ X ∈ C, X ⊆ M`
+
+`TextII.chainMaximalUpper C hC M hM X hX` は `X ⊆ M` を与えます。鎖の中では極大元とすべての元が比較できます。
+-/
 TheoremDoc TextII.chainMaximalUpper as "TextII.chainMaximalUpper"
-/-- 有限非空の鎖は極大元を持つ。 -/
+
+/--
+`TextII.finiteChainMaximal C : C.Nonempty → ∃ M : Set (Fin 3), Maximal (fun X => X ∈ C) M`
+
+`TextII.finiteChainMaximal C hne` に鎖の仮定は要りません。`Fin 3` の部分集合からなる族は有限なので、非空性だけで極大元が得られます。
+-/
 TheoremDoc TextII.finiteChainMaximal as "TextII.finiteChainMaximal"
-/-- 全ての鎖が上界を持つ。 -/
+
+/--
+`TextII.properChainBound C : C ⊆ TextII.properThree → IsChain (fun X Y : Set (Fin 3) => X ≤ Y) C → ∃ M ∈ TextII.properThree, ∀ X ∈ C, X ⊆ M`
+
+`TextII.properChainBound` を `zorn_le₀` に渡せます。上界は真部分集合の族に属すればよく、鎖自体が空のときも扱います。
+-/
 TheoremDoc TextII.properChainBound as "TextII.properChainBound"
-/-- Zornの補題：三元集合の真部分集合の極大元。 -/
+
+/--
+`TextII.properThreeMaximal : ∃ M : Set (Fin 3), Maximal (fun X => X ∈ TextII.properThree) M`
+
+`⟨M, hM⟩` と分けると `hM.1` は真部分集合であること、`hM.2` は真部分集合のまま厳密には広げられないことを示します。
+-/
 TheoremDoc TextII.properThreeMaximal as "TextII.properThreeMaximal"
-/-- 整列順序の最小元による選択：証人の性質。 -/
+
+/--
+`TextII.leastChoiceSpec r hw A hA i : TextII.leastChoice r hw A hA i ∈ A i ∧ ∀ x ∈ A i, r (TextII.leastChoice r hw A hA i) x`
+
+`hw : TextII.HasLeastMembers r` と `hA : ∀ i, (A i).Nonempty` を渡すと、`.1` で所属、`.2` で最小性が得られます。
+-/
 TheoremDoc TextII.leastChoiceSpec as "TextII.leastChoiceSpec"
-/-- 最小元を選ぶと選択関数になる。 -/
+
+/--
+`TextII.leastChoiceValid r hw A hA : TextII.IsChoiceFunction A (TextII.leastChoice r hw A hA)`
+
+`hw : TextII.HasLeastMembers r` と各集合の非空性 `hA` のもとで、`TextII.leastChoiceValid r hw A hA i` は選んだ元が `A i` に入ることを示します。
+-/
 TheoremDoc TextII.leastChoiceValid as "TextII.leastChoiceValid"
-/-- 反対称性から最小元は一意。 -/
+
+/--
+`TextII.choiceLeastUnique r : TextII.RelAntisymm r → ∀ (S : Set α) (a b : α), a ∈ S → b ∈ S → (∀ x ∈ S, r a x) → (∀ x ∈ S, r b x) → a = b`
+
+`TextII.choiceLeastUnique r hanti S a b ha hb hminA hminB` で二つの最小元の一致を示せます。二方向の比較を等号にするのが反対称性 `hanti` です。
+-/
 TheoremDoc TextII.choiceLeastUnique as "TextII.choiceLeastUnique"
-/-- 最小元の存在条件から選択関数の存在。 -/
+
+/--
+`TextII.choiceFromLeast r : TextII.HasLeastMembers r → ∀ A : ι → Set α, (∀ i, (A i).Nonempty) → ∃ c : ι → α, TextII.IsChoiceFunction A c`
+
+`TextII.choiceFromLeast r hw A hA` は最小元の存在を使います。反対称性の仮定がないため、`Classical.choose` で候補の一つを取ります。
+-/
 TheoremDoc TextII.choiceFromLeast as "TextII.choiceFromLeast"
-/-- 発展：零イデアルは真のイデアル。 -/
+
+/--
+`TextII.zeroProperIdeal (R := R) : TextII.ProperIdeal ({0} : Set R)`
+
+`[CommRing R]` と `[Nontrivial R]` のもとで使えます。`one_ne_zero` によって単位元が零イデアルに入らないことが分かります。
+-/
 TheoremDoc TextII.zeroProperIdeal as "TextII.zeroProperIdeal"
-/-- 鎖の合併：0を含む。 -/
+
+/--
+`TextII.idealUnionZero C : (∀ I ∈ C, TextII.ProperIdeal I) → C.Nonempty → (0 : R) ∈ ⋃₀ C`
+
+可換環 `R` で族から一つ `J` を取り出すために非空性を使います。`TextII.idealUnionZero C hP hne` に鎖の仮定は不要です。
+-/
 TheoremDoc TextII.idealUnionZero as "TextII.idealUnionZero"
-/-- 鎖の合併：加法の閉性。 -/
+
+/--
+`TextII.idealUnionAdd C : (∀ I ∈ C, TextII.ProperIdeal I) → IsChain (fun I J : Set R => I ≤ J) C → ∀ a b : R, a ∈ ⋃₀ C → b ∈ ⋃₀ C → a + b ∈ ⋃₀ C`
+
+`TextII.idealUnionAdd C hP hC a b ha hb` は、`hC.total` で両方の元が入るイデアルを見つけ、そこで加法の閉性を使います。
+-/
 TheoremDoc TextII.idealUnionAdd as "TextII.idealUnionAdd"
-/-- 鎖の合併：環の元による乗法の閉性。 -/
+
+/--
+`TextII.idealUnionMul C : (∀ I ∈ C, TextII.ProperIdeal I) → ∀ r a : R, a ∈ ⋃₀ C → r * a ∈ ⋃₀ C`
+
+`TextII.idealUnionMul C hP r a ha` には `a` の所属先が一つ分かれば十分です。`r` は可換環の任意の元です。
+-/
 TheoremDoc TextII.idealUnionMul as "TextII.idealUnionMul"
-/-- 鎖の合併：1を含まない。 -/
+
+/--
+`TextII.idealUnionNotOne C : (∀ I ∈ C, TextII.ProperIdeal I) → (1 : R) ∉ ⋃₀ C`
+
+`TextII.idealUnionNotOne C hP` に単位元の所属を渡すと矛盾を得ます。どのイデアルにも `1` が入らないことを使います。
+-/
 TheoremDoc TextII.idealUnionNotOne as "TextII.idealUnionNotOne"
-/-- 非空の鎖の合併は真のイデアル。 -/
+
+/--
+`TextII.chainUnionProper C : (∀ I ∈ C, TextII.ProperIdeal I) → IsChain (fun I J : Set R => I ≤ J) C → C.Nonempty → TextII.ProperIdeal (⋃₀ C)`
+
+`TextII.chainUnionProper C hP hC hne` は、零の所属に `hne` を、加法の閉性に `hC` を使います。各イデアルが真であることは `hP` が保証します。
+-/
 TheoremDoc TextII.chainUnionProper as "TextII.chainUnionProper"
-/-- 合併は族の各元を含む。 -/
+
+/--
+`TextII.idealUnionBound C J : J ∈ C → J ⊆ ⋃₀ C`
+
+`TextII.idealUnionBound C J hJ` は可換環 `R` 上の任意の集合族で使えます。`J` を合併への所属の証人にします。
+-/
 TheoremDoc TextII.idealUnionBound as "TextII.idealUnionBound"
-/-- 反例：2の倍数と3の倍数の和集合はイデアルでない。 -/
+
+/--
+`TextII.nonChainUnionNotIdeal : ¬ TextII.ProperIdeal (TextII.choiceMultiples 2 ∪ TextII.choiceMultiples 3)`
+
+`TextII.nonChainUnionNotIdeal` は、包含で比較できない二つのイデアルの和集合を調べる例です。和集合とイデアルの和の違いに注意します。
+-/
 TheoremDoc TextII.nonChainUnionNotIdeal as "TextII.nonChainUnionNotIdeal"
-/-- 任意の真のイデアルの鎖は上界を持つ。 -/
+
+/--
+`TextII.idealChainBound C : C ⊆ TextII.properIdeals → IsChain (fun I J : Set R => I ≤ J) C → ∃ M ∈ TextII.properIdeals, ∀ J ∈ C, J ⊆ M`
+
+`[CommRing R]` と `[Nontrivial R]` のもとで `TextII.idealChainBound` を `zorn_le₀` に渡します。非空の鎖には合併を、空の鎖には零イデアルを使います。
+-/
 TheoremDoc TextII.idealChainBound as "TextII.idealChainBound"
-/-- Zornの補題による極大イデアルの存在。 -/
+
+/--
+`TextII.maximalProperIdeal (R := R) : ∃ M : Set R, Maximal TextII.ProperIdeal M`
+
+`[CommRing R]` と `[Nontrivial R]` を仮定します。得られた `hM` について、`hM.1` で真のイデアルであること、`hM.2` で極大性を使えます。
+-/
 TheoremDoc TextII.maximalProperIdeal as "TextII.maximalProperIdeal"
-/-- 鎖を表す条件。異なる二元の比較可能性を要求します。 -/
+
+/--
+`IsChain r C = (∀ ⦃x⦄, x ∈ C → ∀ ⦃y⦄, y ∈ C → x ≠ y → r x y ∨ r y x)`
+
+`hC hx hy hne` は異なる二元を比較します。`r` が反射的なら `hC.total hx hy` を使って等しい場合も含められます。
+-/
 DefinitionDoc IsChain as "IsChain"
-/-- 指定された述語を満たし、それより真に大きい同じ述語の元がないことを表します。 -/
+
+/--
+`Maximal P m = (P m ∧ ∀ ⦃x⦄, P x → m ≤ x → x ≤ m)`
+
+`hM.1` は `P m`、`hM.2 hx hmx` は `x ≤ m` を与えます。比較できない元があっても構いません。
+-/
 DefinitionDoc Maximal as "Maximal"
-/-- 反射的な関係では鎖の任意の二元が比較可能です。 -/
+
+/--
+`IsChain.total hC : x ∈ C → y ∈ C → r x y ∨ r y x`
+
+`[Std.Refl r]` があれば `hC.total hx hy` で比較できます。二元が一致する場合は反射性で補えます。
+-/
 TheoremDoc IsChain.total as "IsChain.total"
-/-- 有限非空集合に極大元が存在します。 -/
+
+/--
+`Set.Finite.exists_maximal hfin : S.Nonempty → ∃ m, Maximal (fun x => x ∈ S) m`
+
+前順序上の有限集合に `Set.Finite.exists_maximal hfin hne` を使います。`hfin : S.Finite` と非空性で十分で、すべての元を比較する必要はありません。
+-/
 TheoremDoc Set.Finite.exists_maximal as "Set.Finite.exists_maximal"
-/-- 集合内のすべての鎖が集合内の上界を持つならば極大元が存在します。空の鎖も含みます。 -/
+
+/--
+`zorn_le₀ S : (∀ C ⊆ S, IsChain (fun x y => x ≤ y) C → ∃ u ∈ S, ∀ x ∈ C, x ≤ u) → ∃ m, Maximal (fun x => x ∈ S) m`
+
+前順序のもとで `apply zorn_le₀ S` とすると、空の鎖を含むすべての鎖に `S` 内の上界を与える目標が残ります。
+-/
 TheoremDoc zorn_le₀ as "zorn_le₀"
-/-- 集合族の合併への所属は、ある族の元への所属と同値です。 -/
+
+/--
+`Set.mem_sUnion : x ∈ ⋃₀ C ↔ ∃ J ∈ C, x ∈ J`
+
+`Set.mem_sUnion.mp hx` は所属先と二つの所属証明を取り出します。逆向きでは `Set.mem_sUnion.mpr ⟨J, hJ, hxJ⟩` とまとめます。
+-/
 TheoremDoc Set.mem_sUnion as "Set.mem_sUnion"

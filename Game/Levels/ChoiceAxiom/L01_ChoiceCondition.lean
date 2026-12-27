@@ -7,18 +7,22 @@ Level 1
 Title "選択関数の条件"
 
 Introduction "
-集合族 A は添字 i に集合 A i を対応させます。選択関数は各集合に属する元を一つ返します。
+添字 `i` ごとに候補の集合 `A i` があります。関数 `c` がどの添字でも候補の中から一つ選んでいることを、どんな式で書けますか。
+
+`A : ι → Set α` に対して、`c : ι → α` が `∀ i, c i ∈ A i` を満たすとき、`c` をこの族の選択関数と呼びます。
 "
 
 /-- 選択関数の条件。 -/
 Statement {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : c i ∈ A i := by
-  Hint "選択関数の条件を添字 {i} に適用します。"
+  Hint "すべての添字についての仮定 `{hc}` に、調べたい添字を渡しましょう。"
   Hint (hidden := true) "入力例　`exact {hc} {i}`"
   exact hc i
 
 NewDefinition TextII.IsChoiceFunction
+NewTheorem TextII.choiceMem
+DisabledTheorem TextII.choiceMem
 
 Conclusion "
 ### 証明を振り返る
-選択関数 c は、どの添字 i に対しても、その場所の集合 A i の元を一つ返す関数です。選んだ値どうしが異なる必要はありません。
+`TextII.IsChoiceFunction A c` は各添字での所属を一つにまとめた命題です。`hc i` とすると、指定した集合での条件だけを取り出せます。異なる添字で同じ値を選んでも構いません。
 "

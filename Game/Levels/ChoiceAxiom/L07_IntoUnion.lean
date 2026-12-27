@@ -4,26 +4,25 @@ open Set
 
 World "ChoiceAxiom"
 Level 7
-Title "選んだ元は集合族の和集合に属する"
+Title "選んだ元を含む和集合"
 
 Introduction "
-集合族 A に対する選択関数 c の条件は、すべての添字 i で c(i) ∈ A(i) となることです。空の集合が含まれる場合と、添字が一つもない場合を比べます。
-
-和集合への所属を添字の存在に帰着します。
+`c i` の所属先を `A i` から `⋃ j, A j` に広げるとき、選ばれた値がどの集合から来たかという情報をどう使いますか。
 "
 
-/-- 選んだ元は集合族の和集合に属する。 -/
+/-- 選んだ元を含む和集合。 -/
 Statement {ι α : Type*} (A : ι → Set α) (c : ι → α) (hc : TextII.IsChoiceFunction A c) (i : ι) : c i ∈ ⋃ j, A j := by
-  Hint "和集合への所属を添字の存在に帰着します。"
+  Hint "`Set.mem_iUnion` のどちらの向きで、和集合への所属を存在の目標に直せますか。"
   Hint (hidden := true) "入力例　`apply Set.mem_iUnion.mpr`"
   apply Set.mem_iUnion.mpr
-  Hint "元を選んだ添字 {i} を証人にします。"
+  Hint "値 `{c} {i}` がどこから来たかは、選択条件 `{hc}` から分かります。"
   Hint (hidden := true) "入力例　`exact ⟨{i}, {hc} {i}⟩`"
   exact ⟨i, hc i⟩
 
-NewTheorem TextII.choiceExists
+NewTheorem TextII.choiceInUnion
+DisabledTheorem TextII.choiceInUnion
 
 Conclusion "
 ### 証明を振り返る
-c i は A i の元なので、和集合への所属を示す添字として i 自身が使えます。選んだすべての元は同じ和集合に収まります。
+`Set.mem_iUnion` が要求するのは、その値を含む集合の添字です。もとの添字 `i` と所属 `hc i` がそのまま証人と証明になります。別の集合にも入っていて構いません。
 "

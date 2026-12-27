@@ -5,28 +5,31 @@ open Set
 
 World "ChoiceAxiom"
 Level 4
-Title "空の添字集合なら選択関数は存在する"
+Title "添字が一つもない族の選択関数"
 
 Introduction "
-空集合が族の中にある場合と、族自体が空の場合は異なります。後者では選択する添字が一つもありません。
+第3問では、選ぶべき集合が一つ空でした。添字の型そのものが `Empty` なら、選ぶべき場面は何回あるでしょうか。
+
+`Empty.elim` は空の型から任意の型への関数です。
 "
 
-/-- 空の添字集合なら選択関数は存在する。 -/
+/-- 添字が一つもない族の選択関数。 -/
 Statement {α : Type*} (A : Empty → Set α) : ∃ c : Empty → α, TextII.IsChoiceFunction A c := by
-  Hint "空の型からの写像を証人に選びます。"
-  Hint (hidden := true) "入力例　`refine ⟨fun i => Empty.elim i, ?_⟩`"
-  refine ⟨fun i => Empty.elim i, ?_⟩
-  Hint "任意の添字について選択条件を証明します。"
+  Hint "入力が `Empty` 型で出力が任意の型となる関数を、そのまま証人にできます。"
+  Hint (hidden := true) "入力例　`refine ⟨Empty.elim, ?_⟩`"
+  refine ⟨Empty.elim, ?_⟩
+  Hint "選択条件を調べるために、添字を受け取ってみましょう。"
   Hint (hidden := true) "入力例　`intro i`"
   intro i
-  Hint "添字そのものが存在しないので任意の結論が従います。"
+  Hint "`{i}` が空の型の元になっています。ここでも `Empty.elim` が使えます。"
   Hint (hidden := true) "入力例　`exact Empty.elim {i}`"
   exact Empty.elim i
 
 NewDefinition Empty Empty.elim
-NewTheorem TextII.noChoiceWithEmpty
+NewTheorem TextII.emptyFamilyChoice
+DisabledTheorem TextII.emptyFamilyChoice
 
 Conclusion "
 ### 証明を振り返る
-添字が空なら、値を指定すべき場所が一つもありません。空の定義域からの関数は存在し、全添字での所属条件も自動的に成り立ちます。
+空の族では、一つも値を指定せずに空の関数が作れます。所属を確かめる添字もないので、選択条件が破れることはありません。これは `α` が空でも同じです。
 "
