@@ -8,17 +8,15 @@ Level 47
 Title "有理数の切断：下方閉性"
 
 Introduction "
-有理数 r より小さい数の集合を考えます。切断の四条件は、空でないこと、全体でないこと、下に閉じること、最大元を持たないことです。
-
-二つの元と仮定を取ります。
+一度境界の左側に入ったら、さらに左へ進んで集合の外に出ることはあるでしょうか。この性質を下方閉性と呼びます。
 "
 
 /-- 有理数の切断：下方閉性。 -/
 Statement (r : ℚ) : ∀ x ∈ TextII.rationalCut r, ∀ y : ℚ, y < x → y ∈ TextII.rationalCut r := by
-  Hint "二つの元と仮定を取ります。"
+  Hint "集合の元と、その元より小さい有理数を、それぞれの条件と一緒に取ります。"
   Hint (hidden := true) "入力例　`intro x hx y hy`"
   intro x hx y hy
-  Hint "目標は `{y} ∈ TextII.rationalCut {r}` です。不等式の推移性です。"
+  Hint "小さいほうから順に二つの不等式をつなぎ、境界との大小に直します。"
   Hint (hidden := true) "入力例　`exact lt_trans {hy} {hx}`"
   exact lt_trans hy hx
 
@@ -26,5 +24,5 @@ NewTheorem TextII.rationalCutProper lt_trans
 
 Conclusion "
 ### 証明を振り返る
-x < r かつ y < x なら y < r です。切断の中の点からさらに小さい有理数へ移っても、切断の中に残ります。
+y < x かつ x < r なら、不等号の推移性から y < r です。したがって y も同じ集合に入ります。
 "

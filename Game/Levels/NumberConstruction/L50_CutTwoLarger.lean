@@ -4,17 +4,15 @@ open Set
 
 World "NumberConstruction"
 Level 50
-Title "2未満の集合に最大元がない"
+Title "2 未満の有理数の集合に最大元はない"
 
 Introduction "
-有理数 r より小さい数の集合を考えます。切断の四条件は、空でないこと、全体でないこと、下に閉じること、最大元を持たないことです。
-
-一般の有理数の切断の結果を使います。
+2 は有理数です。それでも 2 未満の有理数のうち、2 に最も近いものを選べないのはなぜでしょうか。
 "
 
-/-- 2未満の集合に最大元がない。 -/
+/-- 2 未満の有理数の集合に最大元はない。 -/
 Statement : ∀ x ∈ TextII.rationalCut 2, ∃ y ∈ TextII.rationalCut 2, x < y := by
-  Hint "一般の有理数の切断の結果を使います。"
+  Hint "第48問は境界を自由に選べます。一般の r にどの値を入れると今の主張になりますか。"
   Hint (hidden := true) "入力例　`exact TextII.rationalCutLarger 2`"
   exact TextII.rationalCutLarger 2
 
@@ -22,5 +20,5 @@ NewTheorem TextII.rationalCutIsCut
 
 Conclusion "
 ### 紙の証明
-2 より小さい有理数 x を一つ取る。x と 2 の中点 (x+2)/2 も有理数であり、x より大きく 2 より小さい。どの候補もこのように更新できるから最大元はない。
+任意の x < 2 に対して x と 2 の中点は x より大きく 2 未満です。したがって 2 は上限ですが、集合の最大元はありません。
 "

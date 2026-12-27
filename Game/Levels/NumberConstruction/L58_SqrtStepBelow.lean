@@ -4,23 +4,21 @@ open Set
 
 World "NumberConstruction"
 Level 58
-Title "更新式の平方も2未満"
+Title "更新後の平方も 2 未満"
 
 Introduction "
-平方と 2 の大小によって、有理数の候補を少しだけ動かします。移動の向きと、移動後も境界の同じ側にとどまることを別々に確認しましょう。
-
-途中で `TextII.sqrtStep q ^ 2 - 2 = 2 * (q ^ 2 - 2) / (q + 2) ^ 2` が分かると、どの条件に使えるでしょうか。
+第57問で大きくなった値はまだ切断の中でしょうか。第56問で求めた差の符号を読みましょう。
 "
 
-/-- 更新式の平方も2未満。 -/
+/-- 更新後の平方も 2 未満。 -/
 Statement (q : ℚ) (h : 0 < q) (hs : q ^ 2 < 2) : (TextII.sqrtStep q) ^ 2 < 2 := by
-  Hint (strict := true) "平方の差の等式です。"
+  Hint (strict := true) "第56問から更新後の平方と 2 の差を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have he := TextII.sqrtStepSquare {q} {h}`"
   have he := TextII.sqrtStepSquare q h
-  Hint (strict := true) "分子は負、分母は正です。"
+  Hint (strict := true) "分子が負で分母が正なので、`div_neg_of_neg_of_pos` で商の符号を判定します。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : 2 * ({q} ^ 2 - 2) / ({q} + 2) ^ 2 < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)`"
   have hn : 2 * (q ^ 2 - 2) / (q + 2) ^ 2 < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)
-  Hint "平方が2未満であることを得ます。"
+  Hint "差が負であることを平方の上限に読み替えます。"
   Hint (hidden := true) "入力例　`linarith`"
   linarith
 
@@ -28,5 +26,5 @@ NewTheorem TextII.sqrtStepLarger div_neg_of_neg_of_pos
 
 Conclusion "
 ### 証明を振り返る
-更新前に q² − 2 が負なら、正の係数を掛けた更新後の差も負です。値を大きくしても平方は 2 未満にとどまります。
+q² − 2 が負なら更新後の平方から 2 を引いた値も負です。更新後も平方は 2 未満で、切断の中に残ります。
 "

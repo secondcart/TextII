@@ -4,20 +4,18 @@ open Set
 
 World "NumberConstruction"
 Level 7
-Title "整数2の二つの表現"
+Title "整数 2 の二つの表現"
 
 Introduction "
-一つの整数を表す組は何通りもあります。組を取り替えても同じ結果になることを交差和で確かめてから、商型の等号に移ります。
-
-代表元の同値性に帰着します。
+第1問で比べた二つの組を、今度は `TextII.mkInt` で整数に移します。第1問の計算結果をどこで使えますか。
 "
 
-/-- 整数2の二つの表現。 -/
+/-- 整数 2 の二つの表現。 -/
 Statement : TextII.mkInt (3, 1) = TextII.mkInt (5, 3) := by
-  Hint "代表元の同値性に帰着します。"
+  Hint "第5問の定理を使い、類の等号から組についての目標に戻りましょう。"
   Hint (hidden := true) "入力例　`apply TextII.intMkEqOfRel`"
   apply TextII.intMkEqOfRel
-  Hint "既に証明した具体例を使います。"
+  Hint "今の二組を引数に持つ第1問の定理を探します。"
   Hint (hidden := true) "入力例　`exact TextII.intPairExample`"
   exact TextII.intPairExample
 
@@ -25,5 +23,5 @@ NewTheorem TextII.intRelOfMkEq
 
 Conclusion "
 ### 紙の証明
-3−1 と 5−3 はともに 2 を表す。定義に戻ると、第一の左成分と第二の右成分の和は 3+3、残る二成分の和は 1+5 で等しい。よって商型で同じ元となる。
+第1問で (3, 1) と (5, 3) の交差和が等しいことを確かめました。第5問より同値な代表元の類は等しいので、両方が同じ整数 2 を表します。
 "

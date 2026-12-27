@@ -4,29 +4,29 @@ open Set
 
 World "NumberConstruction"
 Level 49
-Title "四条件を組み合わせる"
+Title "有理数の切断の四条件をまとめる"
 
 Introduction "
-有理数 r より小さい数の集合を考えます。切断の四条件は、空でないこと、全体でないこと、下に閉じること、最大元を持たないことです。
+第45〜48問で得た四つの結果は、`TextII.IsCut` のどの条件に対応しますか。
 
-ここで示すのは `TextII.IsCut (TextII.rationalCut r)` です。
+この教材では、空でなく、全体でもなく、下に閉じ、どの元にもそれより大きい元がある集合を Dedekind 切断と呼びます。
 "
 
-/-- 四条件を組み合わせる。 -/
+/-- 有理数の切断の四条件をまとめる。 -/
 Statement (r : ℚ) : TextII.IsCut (TextII.rationalCut r) := by
-  Hint "切断の四条件に分けます。"
+  Hint "四つの条件を別々の目標に分けます。"
   Hint (hidden := true) "入力例　`refine ⟨?_, ?_, ?_, ?_⟩`"
   refine ⟨?_, ?_, ?_, ?_⟩
-  Hint "目標は `(TextII.rationalCut {r}).Nonempty` です。空でないことを示します。"
+  Hint "最初は集合の中に元があることです。第45問を使います。"
   Hint (hidden := true) "入力例　`exact TextII.rationalCutNonempty {r}`"
   exact TextII.rationalCutNonempty r
-  Hint "全体ではないことを示します。"
+  Hint "次は集合の外に元があることです。第46問を使います。"
   Hint (hidden := true) "入力例　`exact TextII.rationalCutProper {r}`"
   exact TextII.rationalCutProper r
-  Hint "下方に閉じていることを使います。"
+  Hint "より小さい元の所属は第47問で示しました。"
   Hint (hidden := true) "入力例　`exact TextII.rationalCutDownward {r}`"
   exact TextII.rationalCutDownward r
-  Hint "どの元にもそれより大きい元があり、最大元を持ちません。"
+  Hint "最後は集合の中でさらに大きい元が取れることです。"
   Hint (hidden := true) "入力例　`exact TextII.rationalCutLarger {r}`"
   exact TextII.rationalCutLarger r
 
@@ -35,5 +35,5 @@ NewTheorem TextII.rationalCutLarger
 
 Conclusion "
 ### 紙の証明
-r 未満の有理数の集合は r−1 を含むが r は含まない。より小さい元もやはり r 未満であり、任意の元と r の中点を取ればさらに大きい元が得られる。以上で切断の四条件がそろう。
+r − 1 は集合に入り、r は入りません。不等号の推移性から下方閉性が成り立ちます。また x < r なら x と r の中点は x より大きく、集合に残ります。四条件がそろうので、有理数 r はこの切断で表せます。
 "

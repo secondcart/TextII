@@ -4,26 +4,26 @@ open Set
 
 World "NumberConstruction"
 Level 52
-Title "平方根の切断：非空"
+Title "√2 の切断は空でない"
 
 Introduction "
-平方根を有理数として仮定せず、非正の数と平方が 2 より小さい数を集めます。`TextII.mem_sqrtCut` で所属をこの二つの場合に分けられます。
+境界を有理数で書かずに、√2 より小さい側をどう指定できるでしょうか。
 
-式を整理して `0 ≤ 0 ∨ 0 ^ 2 < 2` という形で考えてみましょう。
+`TextII.sqrtCut` は `q ≤ 0 ∨ q ^ 2 < 2` を満たす有理数の集合です。例えば −3 も入れたいので、平方だけで決めずに非正の数をすべて含めます。まず中の元を一つ探します。
 "
 
-/-- 平方根の切断：非空。 -/
+/-- √2 の切断は空でない。 -/
 Statement : TextII.sqrtCut.Nonempty := by
-  Hint "0を元として選びます。"
+  Hint "平方を計算せず、左の条件だけで所属を示せる数はありますか。"
   Hint (hidden := true) "入力例　`refine ⟨0, ?_⟩`"
   refine ⟨0, ?_⟩
-  Hint "所属条件を展開します。"
+  Hint "`TextII.mem_sqrtCut` を使い、選んだ数の所属を二つの条件に分けます。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut]`"
   rw [TextII.mem_sqrtCut]
-  Hint "第一の条件で十分です。"
+  Hint "非正であることを使うので、左側を選びます。"
   Hint (hidden := true) "入力例　`left`"
   left
-  Hint "目標は `0 ≤ 0` です。0以下です。"
+  Hint "等号を許す不等式の反射性で終わります。"
   Hint (hidden := true) "入力例　`exact le_refl 0`"
   exact le_refl 0
 
@@ -32,5 +32,5 @@ NewTheorem TextII.closedRayNotCut TextII.mem_sqrtCut
 
 Conclusion "
 ### 紙の証明
-0 は非正なので、平方根の切断を定める二条件のうち第一の条件を満たす。したがって 0 が集合の元である。非空性にはこの一つの例で十分である。
+0 は 0 以下なので、選言の左側を満たします。したがってこの集合は空ではありません。
 "

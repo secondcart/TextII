@@ -4,53 +4,51 @@ open Set
 
 World "NumberConstruction"
 Level 59
-Title "平方根の切断には最大元がない"
+Title "√2 の切断には最大元がない"
 
 Introduction "
-平方と 2 の大小によって、有理数の候補を少しだけ動かします。移動の向きと、移動後も境界の同じ側にとどまることを別々に確認しましょう。
-
-式を整理して `1 ≤ 0 ∨ 1 ^ 2 < 2` という形で考えてみましょう。
+第57・58問の更新式は、正の元に使えます。切断の元が 0 以下のときは、どのようにしてそれより大きな元を探せばよいでしょうか。
 "
 
-/-- 平方根の切断には最大元がない。 -/
+/-- √2 の切断には最大元がない。 -/
 Statement : ∀ q ∈ TextII.sqrtCut, ∃ r ∈ TextII.sqrtCut, q < r := by
-  Hint "任意の元を取ります。"
+  Hint "任意の有理数と、それが切断に入るという仮定を取ります。"
   Hint (hidden := true) "入力例　`intro q hq`"
   intro q hq
-  Hint "所属条件を展開します。"
+  Hint "所属を、符号と平方についての選言に直します。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut] at {hq}`"
   rw [TextII.mem_sqrtCut] at hq
-  Hint (strict := true) "非正か正かで場合分けします。"
+  Hint (strict := true) "もとの値が非正かどうかで、使う方法を分けます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases h : {q} ≤ 0`"
   by_cases h : q ≤ 0
-  Hint "非正なら1を選びます。"
+  Hint "非正の元より大きく、平方が 2 未満の正の有理数を一つ挙げられますか。"
   Hint (hidden := true) "入力例　`refine ⟨1, ?_, ?_⟩`"
   refine ⟨1, ?_, ?_⟩
-  Hint "1の平方は2未満です。"
+  Hint "選んだ数について切断の所属条件を開きます。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut]`"
   rw [TextII.mem_sqrtCut]
-  Hint "具体的な数が入った式を計算して、両辺を比べます。"
+  Hint "その数の平方を調べ、選言が成り立つことを計算します。"
   Hint (hidden := true) "入力例　`norm_num`"
   norm_num
-  Hint "1は {q} より大きいです。"
+  Hint "もとの元が非正であることから、選んだ数のほうが大きいと示します。"
   Hint (hidden := true) "入力例　`linarith`"
   linarith
-  Hint (strict := true) "正の場合は更新式を選びます。"
+  Hint (strict := true) "もう一方の枝では、場合分けの仮定から正値性を引き出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < {q} := lt_of_not_ge {h}`"
   have hp : 0 < q := lt_of_not_ge h
-  Hint (strict := true) "平方の条件を取り出します。"
+  Hint (strict := true) "所属条件から非正の可能性を取り除きます。"
   Hint (hidden := true) (strict := true) "入力例　`have hs := {hq}.resolve_left {h}`"
   have hs := hq.resolve_left h
-  Hint "更新式を証人にします。"
+  Hint "第57・58問の両方が使える候補を指定します。"
   Hint (hidden := true) "入力例　`refine ⟨TextII.sqrtStep {q}, ?_, ?_⟩`"
   refine ⟨TextII.sqrtStep q, ?_, ?_⟩
-  Hint "所属条件を展開します。"
+  Hint "候補が切断に残るための条件を書き出します。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut]`"
   rw [TextII.mem_sqrtCut]
-  Hint "平方の評価を使います。"
+  Hint "第58問は選言のどちら側を与えますか。"
   Hint (hidden := true) "入力例　`exact Or.inr (TextII.sqrtStepBelow {q} {hp} {hs})`"
   exact Or.inr (TextII.sqrtStepBelow q hp hs)
-  Hint "目標は `{q} < TextII.sqrtStep {q}` です。更新式は元より大きいです。"
+  Hint "第57問を使って、候補がもとの元より大きいと確かめます。"
   Hint (hidden := true) "入力例　`exact TextII.sqrtStepLarger {q} {hp} {hs}`"
   exact TextII.sqrtStepLarger q hp hs
 
@@ -58,5 +56,5 @@ NewTheorem TextII.sqrtStepBelow
 
 Conclusion "
 ### 証明を振り返る
-非正の元には 1 を、正の元には更新式の値を選べます。どちらも切断内で元より大きいので、この切断に最大元はありません。
+非正の元からは、例えば 1 に進めます。正の元からは第57・58問によって、より大きく、しかも切断に残る有理数に進めます。したがって、切断全体に最大元はありません。
 "

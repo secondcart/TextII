@@ -4,17 +4,15 @@ open Set
 
 World "NumberConstruction"
 Level 43
-Title "異なるCauchy列が同じ実数を表す"
+Title "異なる Cauchy 列が同じ実数を表す"
 
 Introduction "
-数列の初めの数項が違っていても、同じ番号の項の差が 0 に近づけば、ここで作る商型では同じ実数を表します。
-
-同値関係から商型の等号を得ます。
+第42問の二列はどの番号でも値が違います。それでも第39問で同じ実数を表すことを示せますか。
 "
 
-/-- 異なるCauchy列が同じ実数を表す。 -/
+/-- 異なる Cauchy 列が同じ実数を表す。 -/
 Statement : TextII.mkReal (TextII.constSeq 1) = TextII.mkReal TextII.nearOneSeq := by
-  Hint "同値関係から商型の等号を得ます。"
+  Hint "第39問の定理に、第42問で示した二列の関係を渡します。"
   Hint (hidden := true) "入力例　`exact TextII.seqMkEq _ _ TextII.nearOneRel`"
   exact TextII.seqMkEq _ _ TextII.nearOneRel
 
@@ -22,5 +20,5 @@ NewTheorem TextII.nearOneRel
 
 Conclusion "
 ### 証明を振り返る
-どの有限の添字でも近似列の値は 1 より大きいままです。それでも差が 0 に近づくため、二列は商型で同じ実数を表します。
+各項の値は違っても、差が 0 に近づくため、二列は同じ類に入ります。等しいのは `TextII.MyReal` の二つの元です。
 "

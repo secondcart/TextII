@@ -4,23 +4,21 @@ open Set
 
 World "NumberConstruction"
 Level 53
-Title "平方根の切断：真部分集合"
+Title "√2 の切断に属さない有理数"
 
 Introduction "
-平方根を有理数として仮定せず、非正の数と平方が 2 より小さい数を集めます。`TextII.mem_sqrtCut` で所属をこの二つの場合に分けられます。
-
-最初に選ぶ対象と、その選び方が条件を満たすことの証明を分けて考えます。
+第52問の集合に入らない有理数を一つ探します。所属の二つの条件を両方とも満たさない数はどこにありますか。
 "
 
-/-- 平方根の切断：真部分集合。 -/
+/-- √2 の切断に属さない有理数。 -/
 Statement : ∃ x : ℚ, x ∉ TextII.sqrtCut := by
-  Hint "2は切断に属しません。"
+  Hint "正の整数の中で、平方が 2 より大きいものを探します。"
   Hint (hidden := true) "入力例　`refine ⟨2, ?_⟩`"
   refine ⟨2, ?_⟩
-  Hint "所属条件を展開します。"
+  Hint "この数について、所属の否定の内側を二つの不等式に直します。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut]`"
   rw [TextII.mem_sqrtCut]
-  Hint "どちらも偽です。"
+  Hint "左右の不等式を計算し、どちらも成立しないことを確認します。"
   Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
@@ -28,5 +26,5 @@ NewTheorem TextII.sqrtCutNonempty
 
 Conclusion "
 ### 証明を振り返る
-2 は正であり、平方が 4 なので 2 未満という条件も満たしません。したがって平方根を表す切断には入らず、切断は有理数全体とは異なります。
+例えば 2 は正で、平方は 4 です。非正でも平方が 2 未満でもないので、この集合は有理数全体とは異なります。
 "

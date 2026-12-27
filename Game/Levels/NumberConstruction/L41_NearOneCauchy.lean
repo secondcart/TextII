@@ -5,47 +5,45 @@ open Set
 
 World "NumberConstruction"
 Level 41
-Title "1に近づく列はCauchy列"
+Title "1 に近づく列は Cauchy 列"
 
 Introduction "
-数列の初めの数項が違っていても、同じ番号の項の差が 0 に近づけば、ここで作る商型では同じ実数を表します。
-
-誤差を半分にして逆数の評価を得ます。
+第40問の逆数を 1 に足した列 `TextII.nearOne` を考えます。二項がどちらも 1 に近いとき、二項どうしの距離も小さくなるでしょうか。
 "
 
-/-- 1に近づく列はCauchy列。 -/
+/-- 1 に近づく列は Cauchy 列。 -/
 Statement : TextII.RatCauchy TextII.nearOne := by
-  Hint "任意の正の誤差を取ります。"
+  Hint "任意の正の誤差に対して、開始番号を探します。"
   Hint (hidden := true) "入力例　`intro ε hε`"
   intro ε hε
-  Hint (strict := true) "誤差を半分にして逆数の評価を得ます。"
+  Hint (strict := true) "二項の誤差の合計を抑えるため、第40問に半分の誤差を渡します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.recipSmall ({ε} / 2) (by linarith) with ⟨N, hN⟩`"
   rcases TextII.recipSmall (ε / 2) (by linarith) with ⟨N, hN⟩
-  Hint "その添字を使います。"
+  Hint "一つの評価がどの項にも使えます。取り出した番号をそのまま使います。"
   Hint (hidden := true) "入力例　`refine ⟨{N}, ?_⟩`"
   refine ⟨N, ?_⟩
-  Hint "二つの十分先の添字を取ります。"
+  Hint "その番号以降で二つの添字を自由に選びます。"
   Hint (hidden := true) "入力例　`intro m n hm hn`"
   intro m n hm hn
-  Hint (strict := true) "第一の逆数の評価です。"
+  Hint (strict := true) "最初の添字で、逆数の絶対値を抑えます。"
   Hint (hidden := true) (strict := true) "入力例　`have ha := {hN} {m} {hm}`"
   have ha := hN m hm
-  Hint (strict := true) "第二の逆数の評価です。"
+  Hint (strict := true) "もう一方の添字でも同じ評価を使います。"
   Hint (hidden := true) (strict := true) "入力例　`have hb := {hN} {n} {hn}`"
   have hb := hN n hn
-  Hint (strict := true) "定数1が打ち消し合います。"
+  Hint (strict := true) "二項の差を取ると、両方に加えた 1 はどうなりますか。逆数の差との等式を作ります。"
   Hint (hidden := true) (strict := true) "入力例　`have he : TextII.nearOne {m} - TextII.nearOne {n} = TextII.recip {m} - TextII.recip {n} := by unfold TextII.nearOne; ring`"
   have he : TextII.nearOne m - TextII.nearOne n = TextII.recip m - TextII.recip n := by unfold TextII.nearOne; ring
-  Hint "差を書き換えます。"
+  Hint "目標を二つの逆数の差についての不等式に書き換えます。"
   Hint (hidden := true) "入力例　`rw [{he}]`"
   rw [he]
-  Hint (strict := true) "0を経由する三角不等式です。"
+  Hint (strict := true) "逆数どうしの距離を 0 を経由して評価する三角不等式を用意します。"
   Hint (hidden := true) (strict := true) "入力例　`have ht := abs_sub_le (TextII.recip {m}) 0 (TextII.recip {n})`"
   have ht := abs_sub_le (TextII.recip m) 0 (TextII.recip n)
-  Hint "0との差と絶対値の符号を整理します。"
+  Hint "0 との差と負号を整理し、二つの逆数の絶対値だけを残します。"
   Hint (hidden := true) "入力例　`rw [sub_zero, zero_sub, abs_neg] at {ht}`"
   rw [sub_zero, zero_sub, abs_neg] at ht
-  Hint "二つの評価を組み合わせます。"
+  Hint "それぞれが誤差の半分未満であることを、三角不等式と合わせます。"
   Hint (hidden := true) "入力例　`linarith`"
   linarith
 
@@ -54,5 +52,5 @@ NewTheorem TextII.recipSmall abs_neg sub_zero zero_sub
 
 Conclusion "
 ### 証明を振り返る
-1 + 1/(n + 1) の二項を引くと定数項 1 が消えます。二つの逆数をともに ε/2 未満にすれば、差の絶対値を ε 未満に抑えられます。
+1 + 1/(n + 1) の二項を引くと、共通の 1 は消えます。第40問で二つの逆数の絶対値をそれぞれ ε/2 未満にすれば、三角不等式によって二項の距離は ε 未満です。
 "

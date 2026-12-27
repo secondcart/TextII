@@ -7,23 +7,21 @@ Level 11
 Title "加法の結果を整数5として表す"
 
 Introduction "
-一つの整数を表す組は何通りもあります。組を取り替えても同じ結果になることを交差和で確かめてから、商型の等号に移ります。
-
-式を整理して `TextII.mkInt (7, 2) = TextII.mkInt (5, 0)` という形で考えてみましょう。
+第10問の結果 (7, 2) を、引く分が 0 の組で表し直せますか。和を計算する段階と、同じ類だと確かめる段階を区別しましょう。
 "
 
 /-- 加法の結果を整数5として表す。 -/
 Statement : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkInt (5, 0) := by
-  Hint "代表元に対する計算結果を使います。"
+  Hint "第10問の等式で左辺の和を置き換えます。"
   Hint (hidden := true) "入力例　`rw [TextII.intAddMk]`"
   rw [TextII.intAddMk]
-  Hint "同値関係を証明します。"
+  Hint "二つの類を比較するには第5問が使えます。"
   Hint (hidden := true) "入力例　`apply TextII.intMkEqOfRel`"
   apply TextII.intMkEqOfRel
-  Hint "交差和を展開します。"
+  Hint "(7, 2) と (5, 0) の交差和を書きます。"
   Hint (hidden := true) "入力例　`rw [TextII.intRel_iff]`"
   rw [TextII.intRel_iff]
-  Hint "計算して終了します。"
+  Hint "7 + 0 と 2 + 5 が一致するか計算しましょう。"
   Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
@@ -31,5 +29,5 @@ NewTheorem TextII.intAddMk
 
 Conclusion "
 ### 証明を振り返る
-成分ごとに足すと (7, 2) になります。7 + 0 = 2 + 5 なので (5, 0) と同じ類です。結果を標準的な組に直さずに等号を示せます。
+(7, 2) と (5, 0) は 7 + 0 = 2 + 5 を満たします。代表元を替えて、2 と 3 の和を 5 と読めました。
 "

@@ -106,6 +106,8 @@
 
 [第25回の改訂](REVIEW_CHANGES.md#第25回の改訂) では、最小の帰納的集合から帰納法を導く過程と、再帰で加法を定める過程を追います。[第7・20・44問の紙の課題](docs/world25.md)、[出発点の異なる二つの例の図](docs/world25-omega.svg)、[Lean での検算](Test/World25Supplement.lean) もあります。
 
+[第26回の改訂](REVIEW_CHANGES.md#第26回の改訂) では、組・数列・切断で数を表します。[第8・25・44・63問の紙の課題と解答例](docs/world26.md)、[同じ差を表す格子点の図](docs/world26-lattice.svg)、[Lean での検算](Test/World26Supplement.lean) を用意しました。
+
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
 Lean 4.36.0、GameServer v4.36.0 と `lake-manifest.json` の依存関係を使います。WSL2 では Linux 側のホームディレクトリで作業できます。初回は mathlib のキャッシュを取得します。

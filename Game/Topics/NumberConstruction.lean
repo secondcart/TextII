@@ -235,14 +235,20 @@ def RatCauchy (q : ℕ → ℚ) : Prop := ∀ ε : ℚ, 0 < ε → ∃ N : ℕ, 
 
 abbrev CauchySeq := {q : ℕ → ℚ // RatCauchy q}
 
-theorem constCauchy (a : ℚ) : TextII.RatCauchy (fun _ => a) := by
+-- 第34問ではこの部分型の値について、Cauchy 条件を定義から確かめる。
+def constSeq (a : ℚ) : CauchySeq :=
+  ⟨fun _ => a, by
+    intro ε hε
+    refine ⟨0, ?_⟩
+    intro m n _ _
+    simpa only [sub_self, abs_zero] using hε⟩
+
+theorem constCauchy (a : ℚ) : TextII.RatCauchy (TextII.constSeq a) := by
   intro ε hε
   refine ⟨0, ?_⟩
   intro m n hm hn
-  simp only [sub_self, abs_zero]
+  simp only [TextII.constSeq, sub_self, abs_zero]
   exact hε
-
-def constSeq (a : ℚ) : CauchySeq := ⟨fun _ => a, constCauchy a⟩
 
 def seqRel (q r : CauchySeq) : Prop := ∀ ε : ℚ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |q.val n - r.val n| < ε
 
@@ -511,241 +517,821 @@ theorem ratToMyRealInj : Function.Injective TextII.ratToMyReal := by
 
 end TextII
 
-/-- 形式的な差を表す自然数の組。 -/
-DefinitionDoc TextII.IntPair as "TextII.IntPair"
-/-- 交差和が等しいことを表す整数の同値関係。 -/
-DefinitionDoc TextII.intRel as "TextII.intRel"
-/-- 整数の同値関係を備えた Setoid。 -/
-DefinitionDoc TextII.intSetoid as "TextII.intSetoid"
-/-- 自然数の組の同値類からなる型。 -/
-DefinitionDoc TextII.MyInt as "TextII.MyInt"
-/-- 代表元から整数の同値類を作る。 -/
-DefinitionDoc TextII.mkInt as "TextII.mkInt"
-/-- 代表元の成分ごとの加法。 -/
-DefinitionDoc TextII.intAddPair as "TextII.intAddPair"
-/-- 代表元によらない整数の加法。Quotient.liftOn₂ を使用。 -/
-DefinitionDoc TextII.intAdd as "TextII.intAdd"
-/-- 形式的な差の積を自然数だけで表現する。 -/
-DefinitionDoc TextII.intMulPair as "TextII.intMulPair"
-/-- 商型上の整数の乗法。 -/
-DefinitionDoc TextII.intMul as "TextII.intMul"
-/-- 商型上の符号反転。 -/
-DefinitionDoc TextII.intNeg as "TextII.intNeg"
-/-- 分母が非零の整数の組。 -/
-DefinitionDoc TextII.RatPair as "TextII.RatPair"
-/-- 非零の証明とともに分数の代表元を作る。 -/
-DefinitionDoc TextII.frac as "TextII.frac"
-/-- 交差積の等しさ。 -/
-DefinitionDoc TextII.ratRel as "TextII.ratRel"
-/-- 非零分母を持つ分数の Setoid。 -/
-DefinitionDoc TextII.ratSetoid as "TextII.ratSetoid"
-/-- 形式的な分数の同値類。 -/
-DefinitionDoc TextII.MyRat as "TextII.MyRat"
-/-- 分数の同値類を作る。 -/
-DefinitionDoc TextII.mkRat as "TextII.mkRat"
-/-- 分母零を許してしまった関係。 -/
-DefinitionDoc TextII.rawRatRel as "TextII.rawRatRel"
-/-- 分数の加法の代表元。分母の積も非零。 -/
-DefinitionDoc TextII.ratAddPair as "TextII.ratAddPair"
-/-- 分数の乗法の代表元。 -/
-DefinitionDoc TextII.ratMulPair as "TextII.ratMulPair"
-/-- 商型上の有理数の加法。 -/
-DefinitionDoc TextII.ratAdd as "TextII.ratAdd"
-/-- 商型上の有理数の乗法。 -/
-DefinitionDoc TextII.ratMul as "TextII.ratMul"
-/-- 極限を指定せず十分先の二項の差を評価する。 -/
-DefinitionDoc TextII.RatCauchy as "TextII.RatCauchy"
-/-- 有理Cauchy列の部分型。 -/
-DefinitionDoc TextII.CauchySeq as "TextII.CauchySeq"
-/-- 定数列をCauchy列の部分型に入れる。 -/
-DefinitionDoc TextII.constSeq as "TextII.constSeq"
-/-- 二つの列の同じ添字の差が0に近づくこと。 -/
-DefinitionDoc TextII.seqRel as "TextII.seqRel"
-/-- Cauchy列の同値関係をまとめる。 -/
-DefinitionDoc TextII.seqSetoid as "TextII.seqSetoid"
-/-- 有理Cauchy列の同値類からなる型。 -/
-DefinitionDoc TextII.MyReal as "TextII.MyReal"
-/-- Cauchy列から同値類を作る。 -/
-DefinitionDoc TextII.mkReal as "TextII.mkReal"
-/-- 0始まりに合わせた逆数列。 -/
-DefinitionDoc TextII.recip as "TextII.recip"
-/-- 1に近づく有理数列。 -/
-DefinitionDoc TextII.nearOne as "TextII.nearOne"
-/-- 1に近づくCauchy列。 -/
-DefinitionDoc TextII.nearOneSeq as "TextII.nearOneSeq"
-/-- 非空・真部分集合・下方閉性・最大元なしの四条件。 -/
-DefinitionDoc TextII.IsCut as "TextII.IsCut"
-/-- 有理数 r より小さい有理数の集合。 -/
-DefinitionDoc TextII.rationalCut as "TextII.rationalCut"
-/-- 平方根2に対応する切断。実数の平方根を使わない。 -/
-DefinitionDoc TextII.sqrtCut as "TextII.sqrtCut"
-/-- 平方根の切断の内部でより大きい元を作る有理式。 -/
-DefinitionDoc TextII.sqrtStep as "TextII.sqrtStep"
-/-- 自然数を形式的な差に送る。 -/
-DefinitionDoc TextII.natToMyInt as "TextII.natToMyInt"
-/-- 整数を分母1の分数に送る。 -/
-DefinitionDoc TextII.intToMyRat as "TextII.intToMyRat"
-/-- 有理数を定数列の同値類に送る。 -/
-DefinitionDoc TextII.ratToMyReal as "TextII.ratToMyReal"
-/-- 二つの商型の代表元を取り、代表元によらない証明を添えて演算を定義する。 -/
-DefinitionDoc Quotient.liftOn₂ as "Quotient.liftOn₂"
-/-- 代表元に依存しない単項写像を商型に移す。 -/
-DefinitionDoc Quotient.liftOn as "Quotient.liftOn"
-/-- 上界のうち最小であること。 -/
-DefinitionDoc IsLUB as "IsLUB"
-/-- 形式的な差の同値性。 -/
-TheoremDoc TextII.intPairExample as "TextII.intPairExample"
-/-- 整数の関係：反射性。 -/
-TheoremDoc TextII.intRelRefl as "TextII.intRelRefl"
-/-- 整数の関係：対称性。 -/
-TheoremDoc TextII.intRelSymm as "TextII.intRelSymm"
-/-- 整数の関係：推移性。 -/
-TheoremDoc TextII.intRelTrans as "TextII.intRelTrans"
-/-- 同値関係から商型の等号。 -/
-TheoremDoc TextII.intMkEqOfRel as "TextII.intMkEqOfRel"
-/-- 商型の等号から同値関係。 -/
-TheoremDoc TextII.intRelOfMkEq as "TextII.intRelOfMkEq"
-/-- 整数2の二つの表現。 -/
-TheoremDoc TextII.intExampleOne as "TextII.intExampleOne"
-/-- 整数−3の二つの表現。 -/
-TheoremDoc TextII.intExampleTwo as "TextII.intExampleTwo"
-/-- 整数加法は代表元によらない。 -/
-TheoremDoc TextII.intAddRespect as "TextII.intAddRespect"
-/-- 商型上の加法の計算。 -/
-TheoremDoc TextII.intAddMk as "TextII.intAddMk"
-/-- 加法の結果を整数5として表す。 -/
-TheoremDoc TextII.intAddFive as "TextII.intAddFive"
-/-- 第一代表元の取り替え。 -/
-TheoremDoc TextII.intMulLeft as "TextII.intMulLeft"
-/-- 代表元の乗法は可換。 -/
-TheoremDoc TextII.intMulPairComm as "TextII.intMulPairComm"
-/-- 両方の代表元を取り替える。 -/
-TheoremDoc TextII.intMulRespect as "TextII.intMulRespect"
-/-- 商型上の乗法の計算。 -/
-TheoremDoc TextII.intMulMk as "TextII.intMulMk"
-/-- 符号の反転も代表元によらない。 -/
-TheoremDoc TextII.intNegRespect as "TextII.intNegRespect"
-/-- 整数の符号を反転する。 -/
-TheoremDoc TextII.intNegMk as "TextII.intNegMk"
-/-- 分母の非零条件。 -/
-TheoremDoc TextII.fracDen as "TextII.fracDen"
-/-- 有理数の関係：反射性。 -/
-TheoremDoc TextII.ratRelRefl as "TextII.ratRelRefl"
-/-- 有理数の関係：対称性。 -/
-TheoremDoc TextII.ratRelSymm as "TextII.ratRelSymm"
-/-- 有理数の関係：非零分母による消去。 -/
-TheoremDoc TextII.ratRelTrans as "TextII.ratRelTrans"
-/-- 1/2と2/4の一致。 -/
-TheoremDoc TextII.halfEq as "TextII.halfEq"
-/-- 反例の準備：第一の関係。 -/
-TheoremDoc TextII.rawRatFirst as "TextII.rawRatFirst"
-/-- 反例の準備：第二の関係。 -/
-TheoremDoc TextII.rawRatSecond as "TextII.rawRatSecond"
-/-- 分母零を許すと推移性が壊れる。 -/
-TheoremDoc TextII.rawRatNotTrans as "TextII.rawRatNotTrans"
-/-- 発展：有理数の加法と第一代表元。 -/
-TheoremDoc TextII.ratAddLeft as "TextII.ratAddLeft"
-/-- 発展：有理数の加法と第二代表元。 -/
-TheoremDoc TextII.ratAddRight as "TextII.ratAddRight"
-/-- 有理数の加法は代表元によらない。 -/
-TheoremDoc TextII.ratAddRespect as "TextII.ratAddRespect"
-/-- 発展：有理数の乗法と第一代表元。 -/
-TheoremDoc TextII.ratMulLeft as "TextII.ratMulLeft"
-/-- 発展：有理数の乗法と第二代表元。 -/
-TheoremDoc TextII.ratMulRight as "TextII.ratMulRight"
-/-- 有理数の乗法は代表元によらない。 -/
-TheoremDoc TextII.ratMulRespect as "TextII.ratMulRespect"
-/-- 商型上の有理数：1/2+1/2。 -/
-TheoremDoc TextII.ratAddHalf as "TextII.ratAddHalf"
-/-- 商型上の有理数：1/2×2/1。 -/
-TheoremDoc TextII.ratMulHalf as "TextII.ratMulHalf"
-/-- 定数列はCauchy列。 -/
-TheoremDoc TextII.constCauchy as "TextII.constCauchy"
-/-- Cauchy列の関係：反射性。 -/
-TheoremDoc TextII.seqRelRefl as "TextII.seqRelRefl"
-/-- Cauchy列の関係：対称性。 -/
-TheoremDoc TextII.seqRelSymm as "TextII.seqRelSymm"
-/-- 誤差を半分ずつに分ける。 -/
-TheoremDoc TextII.halfErrorBound as "TextII.halfErrorBound"
-/-- Cauchy列の関係：推移性。 -/
-TheoremDoc TextII.seqRelTrans as "TextII.seqRelTrans"
-/-- Cauchy列の同値性から商型の等号。 -/
-TheoremDoc TextII.seqMkEq as "TextII.seqMkEq"
-/-- 逆数は任意の正の誤差より小さくなる。 -/
-TheoremDoc TextII.recipSmall as "TextII.recipSmall"
-/-- 1に近づく列はCauchy列。 -/
-TheoremDoc TextII.nearOneCauchy as "TextII.nearOneCauchy"
-/-- 定数列1と近似列は同値。 -/
-TheoremDoc TextII.nearOneRel as "TextII.nearOneRel"
-/-- 異なるCauchy列が同じ実数を表す。 -/
-TheoremDoc TextII.nearOneSame as "TextII.nearOneSame"
-/-- 異なる定数列は同値でない。 -/
-TheoremDoc TextII.constNotRel as "TextII.constNotRel"
-/-- 有理数の切断：非空。 -/
-TheoremDoc TextII.rationalCutNonempty as "TextII.rationalCutNonempty"
-/-- 有理数の切断：全体ではない。 -/
-TheoremDoc TextII.rationalCutProper as "TextII.rationalCutProper"
-/-- 有理数の切断：下方閉性。 -/
-TheoremDoc TextII.rationalCutDownward as "TextII.rationalCutDownward"
-/-- 有理数の切断：さらに大きい元。 -/
-TheoremDoc TextII.rationalCutLarger as "TextII.rationalCutLarger"
-/-- 四条件を組み合わせる。 -/
-TheoremDoc TextII.rationalCutIsCut as "TextII.rationalCutIsCut"
-/-- 2未満の集合に最大元がない。 -/
-TheoremDoc TextII.cutTwoLarger as "TextII.cutTwoLarger"
-/-- 閉じた下方集合は切断でない。 -/
-TheoremDoc TextII.closedRayNotCut as "TextII.closedRayNotCut"
-/-- 平方根の切断：非空。 -/
-TheoremDoc TextII.sqrtCutNonempty as "TextII.sqrtCutNonempty"
-/-- 平方根の切断：真部分集合。 -/
-TheoremDoc TextII.sqrtCutProper as "TextII.sqrtCutProper"
-/-- 平方根の切断は下に閉じている。 -/
-TheoremDoc TextII.sqrtCutDownward as "TextII.sqrtCutDownward"
-/-- 発展：更新式と元の差。 -/
-TheoremDoc TextII.sqrtStepDiff as "TextII.sqrtStepDiff"
-/-- 発展：更新式の平方。 -/
-TheoremDoc TextII.sqrtStepSquare as "TextII.sqrtStepSquare"
-/-- 更新式は元より大きい。 -/
-TheoremDoc TextII.sqrtStepLarger as "TextII.sqrtStepLarger"
-/-- 更新式の平方も2未満。 -/
-TheoremDoc TextII.sqrtStepBelow as "TextII.sqrtStepBelow"
-/-- 平方根の切断には最大元がない。 -/
-TheoremDoc TextII.sqrtCutLarger as "TextII.sqrtCutLarger"
-/-- 平方根2に対応するDedekind切断。 -/
-TheoremDoc TextII.sqrtCutIsCut as "TextII.sqrtCutIsCut"
-/-- 有理数の切断：上界の条件。 -/
-TheoremDoc TextII.sqrtCutUpper as "TextII.sqrtCutUpper"
-/-- 平方が2より大きいときの更新式。 -/
-TheoremDoc TextII.sqrtStepAbove as "TextII.sqrtStepAbove"
-/-- 発展：有理数には上限が存在しない。 -/
-TheoremDoc TextII.sqrtCutNoSup as "TextII.sqrtCutNoSup"
-/-- 自然数から自作整数への単射。 -/
-TheoremDoc TextII.natToMyIntInj as "TextII.natToMyIntInj"
-/-- 整数から自作有理数への単射。 -/
-TheoremDoc TextII.intToMyRatInj as "TextII.intToMyRatInj"
-/-- 有理数から自作実数への単射。 -/
-TheoremDoc TextII.ratToMyRealInj as "TextII.ratToMyRealInj"
-/-- 非零の右因子を消去する。 -/
-TheoremDoc mul_right_cancel₀ as "mul_right_cancel₀"
-/-- 差の絶対値の三角不等式。 -/
-TheoremDoc abs_sub_le as "abs_sub_le"
-/-- 差の絶対値は順序を交換しても等しい。 -/
-TheoremDoc abs_sub_comm as "abs_sub_comm"
-/-- 負の数を正の数で割ると負。 -/
-TheoremDoc div_neg_of_neg_of_pos as "div_neg_of_neg_of_pos"
-/-- 仮定の等式を指定された係数倍して足し、多項式として目標の等式と一致することを確認する。 -/
-TacticDoc «linear_combination»
-/-- 非零分母の証明を用いて分母を払う。 -/
-TacticDoc «field_simp»
+/--
+`TextII.IntPair = (ℕ × ℕ)`
 
-/-- 自然数の組が表す形式的な差が等しい条件です。`rw [TextII.intRel_iff] at h` で仮定を交差和の等式に直せます。 -/
+自然数二つで形式的な差を表します。`p.1` を足す分、`p.2` を引く分と読み、負の整数も扱えます。
+-/
+DefinitionDoc TextII.IntPair as "TextII.IntPair"
+
+/--
+`TextII.intRel (a, b) (c, d) ↔ a + d = b + c`
+
+差を計算せずに交差和を比較します。`(0, 3)` と `(2, 5)` は両方の和が 5 になり、負の数も区別できます。
+-/
+DefinitionDoc TextII.intRel as "TextII.intRel"
+
+/--
+`TextII.intSetoid : Setoid TextII.IntPair`
+
+関係 `TextII.intSetoid.r p q` は `TextII.intRel p q` です。反射性・対称性・推移性の証明と一緒に商型に渡します。
+-/
+DefinitionDoc TextII.intSetoid as "TextII.intSetoid"
+
+/--
+`TextII.MyInt = Quotient TextII.intSetoid`
+
+組を交差和の条件でまとめた型です。`TextII.mkInt (0, 1)` はこの型での −1 を表します。
+-/
+DefinitionDoc TextII.MyInt as "TextII.MyInt"
+
+/--
+`TextII.mkInt p = Quotient.mk TextII.intSetoid p`
+
+`p` をその同値類に送ります。代表元の一致まで示さなくても、`TextII.intMkEqOfRel` で類の等号を示せます。
+-/
+DefinitionDoc TextII.mkInt as "TextII.mkInt"
+
+/--
+`TextII.intAddPair (a, b) (c, d) = (a + c, b + d)`
+
+足す分どうし、引く分どうしをまとめます。`TextII.intAddPair (3, 1) (4, 1)` は `(7, 2)` です。
+-/
+DefinitionDoc TextII.intAddPair as "TextII.intAddPair"
+
+/--
+`TextII.intAdd (TextII.mkInt p) (TextII.mkInt q) = TextII.mkInt (TextII.intAddPair p q)`
+
+代表元での加法を `Quotient.liftOn₂` で類の上に移しました。代表元を替えてもよい根拠は `TextII.intAddRespect` です。
+-/
+DefinitionDoc TextII.intAdd as "TextII.intAdd"
+
+/--
+`TextII.intMulPair (a, b) (c, d) = (a * c + b * d, a * d + b * c)`
+
+二つの差の積を展開し、加える項を第一成分、引く項を第二成分に集めます。`simp only [TextII.intMulPair]` で成分を確認できます。
+-/
+DefinitionDoc TextII.intMulPair as "TextII.intMulPair"
+
+/--
+`TextII.intMul (TextII.mkInt p) (TextII.mkInt q) = TextII.mkInt (TextII.intMulPair p q)`
+
+`TextII.intMulRespect` によって二つの類の積が決まります。結果を別の組で表したいときは `TextII.intMkEqOfRel` で比較します。
+-/
+DefinitionDoc TextII.intMul as "TextII.intMul"
+
+/--
+`TextII.intNeg (TextII.mkInt (a, b)) = TextII.mkInt (b, a)`
+
+符号を反転するには成分を入れ替えます。入力は一つなので `Quotient.liftOn` を使います。
+-/
+DefinitionDoc TextII.intNeg as "TextII.intNeg"
+
+/--
+`TextII.RatPair = (ℤ × {b : ℤ // b ≠ 0})`
+
+`p.1` が分子、`p.2.val` が分母です。`p.2.property` は分母を掛けた等式からその因子を消すときに使います。
+-/
+DefinitionDoc TextII.RatPair as "TextII.RatPair"
+
+/--
+`TextII.frac a b hb = (a, ⟨b, hb⟩)`
+
+例は `TextII.frac 1 2 (by norm_num)` です。`hb` は分母の条件を保証し、値の比較には分子と分母だけを使います。
+-/
+DefinitionDoc TextII.frac as "TextII.frac"
+
+/--
+`TextII.ratRel p q ↔ p.1 * q.2.val = p.2.val * q.1`
+
+分子と相手の分母を掛けて比較します。`rw [TextII.ratRel_iff] at h` で仮定を整数の等式に直します。
+-/
+DefinitionDoc TextII.ratRel as "TextII.ratRel"
+
+/--
+`TextII.ratSetoid : Setoid TextII.RatPair`
+
+`TextII.ratSetoid.r p q` は交差積による関係 `TextII.ratRel p q` です。推移性の証明では途中の分母が 0 でないことを使います。
+-/
+DefinitionDoc TextII.ratSetoid as "TextII.ratSetoid"
+
+/--
+`TextII.MyRat = Quotient TextII.ratSetoid`
+
+同じ比を表す組をまとめます。`TextII.mkRat` を通すと、約分前後の組が同じ元になります。
+-/
+DefinitionDoc TextII.MyRat as "TextII.MyRat"
+
+/--
+`TextII.mkRat p = Quotient.mk TextII.ratSetoid p`
+
+`apply Quotient.sound` で類の等号を交差積の比較に移せます。逆向きは `Quotient.exact` です。
+-/
+DefinitionDoc TextII.mkRat as "TextII.mkRat"
+
+/--
+`TextII.rawRatRel (a, b) (c, d) = (a * d = b * c)`
+
+`TextII.ratRel` と違い、分母を制限しない実験用の関係です。`(0, 0)` を途中に置くと推移性の問題が見えます。
+-/
+DefinitionDoc TextII.rawRatRel as "TextII.rawRatRel"
+
+/--
+`TextII.ratAddPair p q = TextII.frac (p.1 * q.2.val + p.2.val * q.1) (p.2.val * q.2.val) (mul_ne_zero p.2.property q.2.property)`
+
+共通分母を積にして通分します。`mul_ne_zero` に二つの分母の条件を渡すと新しい分母の条件が得られます。
+-/
+DefinitionDoc TextII.ratAddPair as "TextII.ratAddPair"
+
+/--
+`TextII.ratMulPair p q = TextII.frac (p.1 * q.1) (p.2.val * q.2.val) (mul_ne_zero p.2.property q.2.property)`
+
+分子どうしと分母どうしを掛けます。`simp only [TextII.ratMulPair]` で積の成分を取り出せます。
+-/
+DefinitionDoc TextII.ratMulPair as "TextII.ratMulPair"
+
+/--
+`TextII.ratAdd (TextII.mkRat p) (TextII.mkRat q) = TextII.mkRat (TextII.ratAddPair p q)`
+
+`TextII.ratAddRespect` によって通分の結果の類は代表元に依存しません。結果を簡単な分数と比較するには `Quotient.sound` が使えます。
+-/
+DefinitionDoc TextII.ratAdd as "TextII.ratAdd"
+
+/--
+`TextII.ratMul (TextII.mkRat p) (TextII.mkRat q) = TextII.mkRat (TextII.ratMulPair p q)`
+
+`TextII.ratMulRespect` によって積を商型に移します。計算した組を約分しなくても、交差積を比較すれば類の等号が分かります。
+-/
+DefinitionDoc TextII.ratMul as "TextII.ratMul"
+
+/--
+`TextII.RatCauchy q = (∀ ε : ℚ, 0 < ε → ∃ N : ℕ, ∀ m n : ℕ, N ≤ m → N ≤ n → |q m - q n| < ε)`
+
+`h ε hε` から、以後のどの二項にも使える一つの番号 `N` を取り出します。極限の値は条件に現れません。
+-/
+DefinitionDoc TextII.RatCauchy as "TextII.RatCauchy"
+
+/--
+`TextII.CauchySeq = {q : ℕ → ℚ // TextII.RatCauchy q}`
+
+`q.val n` は第 n 項、`q.property` は Cauchy 条件の証明です。画面では `q.val` を `↑q` と表示することがあります。
+-/
+DefinitionDoc TextII.CauchySeq as "TextII.CauchySeq"
+
+/--
+`TextII.constSeq a : TextII.CauchySeq`
+
+`(TextII.constSeq a).val n = a` がどの番号でも成り立ちます。数列の比較では `↑(TextII.constSeq a)` がその数列を表します。
+-/
+DefinitionDoc TextII.constSeq as "TextII.constSeq"
+
+/--
+`TextII.seqRel q r = (∀ ε : ℚ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |q.val n - r.val n| < ε)`
+
+`TextII.RatCauchy` は一列の二項を比べます。こちらは二列の同じ番号の項を比べ、差が 0 に近づくことを要求します。
+-/
+DefinitionDoc TextII.seqRel as "TextII.seqRel"
+
+/--
+`TextII.seqSetoid : Setoid TextII.CauchySeq`
+
+`TextII.seqSetoid.r q r` は `TextII.seqRel q r` です。推移性には三角不等式と、二つの条件が同時に成立する開始番号を使います。
+-/
+DefinitionDoc TextII.seqSetoid as "TextII.seqSetoid"
+
+/--
+`TextII.MyReal = Quotient TextII.seqSetoid`
+
+有理 Cauchy 列の同値類の型です。`TextII.mkReal` に渡す列が違っていても、項の差が 0 に近づけば同じ元になります。
+-/
+DefinitionDoc TextII.MyReal as "TextII.MyReal"
+
+/--
+`TextII.mkReal q = Quotient.mk TextII.seqSetoid q`
+
+`TextII.seqMkEq q r h` で、二列の差についての証明 `h` を実数の等式に移せます。
+-/
+DefinitionDoc TextII.mkReal as "TextII.mkReal"
+
+/--
+`TextII.recip n = 1 / ((n : ℚ) + 1)`
+
+最初の項は `TextII.recip 0 = 1` です。分母が正なので、`div_lt_iff₀` で誤差との比較から分母を払えます。
+-/
+DefinitionDoc TextII.recip as "TextII.recip"
+
+/--
+`TextII.nearOne n = 1 + TextII.recip n`
+
+`unfold TextII.nearOne` で、二項を引くと 1 が消え、逆数の差だけが残ることが分かります。
+-/
+DefinitionDoc TextII.nearOne as "TextII.nearOne"
+
+/--
+`TextII.nearOneSeq = ⟨TextII.nearOne, TextII.nearOneCauchy⟩`
+
+数列と `TextII.nearOneCauchy` の証明を一組にしたので、`TextII.mkReal` に渡せます。
+-/
+DefinitionDoc TextII.nearOneSeq as "TextII.nearOneSeq"
+
+/--
+`TextII.IsCut A = (A.Nonempty ∧ (∃ x : ℚ, x ∉ A) ∧ (∀ x ∈ A, ∀ y : ℚ, y < x → y ∈ A) ∧ (∀ x ∈ A, ∃ y ∈ A, x < y))`
+
+`h.1` は非空、`h.2.1` は外の元の存在、`h.2.2.1` は下方閉性、`h.2.2.2` は各元より大きい元があることです。
+-/
+DefinitionDoc TextII.IsCut as "TextII.IsCut"
+
+/--
+`TextII.rationalCut r = {q : ℚ | q < r}`
+
+`hx : x ∈ TextII.rationalCut r` は `change x < r at hx` で端点との比較に直せます。端点自身は含みません。
+-/
+DefinitionDoc TextII.rationalCut as "TextII.rationalCut"
+
+/--
+`TextII.sqrtCut = {q : ℚ | q ≤ 0 ∨ q ^ 2 < 2}`
+
+`rw [TextII.mem_sqrtCut]` で所属を二つの場合に分けられます。絶対値が大きい負の有理数も含めるため、左の条件が必要です。
+-/
+DefinitionDoc TextII.sqrtCut as "TextII.sqrtCut"
+
+/--
+`TextII.sqrtStep q = (2 * q + 2) / (q + 2)`
+
+`0 < q` のとき、`TextII.sqrtStepDiff` は動く向きを、`TextII.sqrtStepSquare` は平方が 2 のどちら側にあるかを教えます。
+-/
+DefinitionDoc TextII.sqrtStep as "TextII.sqrtStep"
+
+/--
+`TextII.natToMyInt n = TextII.mkInt (n, 0)`
+
+引く数を 0 に固定します。像が等しければ `TextII.intRelOfMkEq` で自然数の等式に戻せます。
+-/
+DefinitionDoc TextII.natToMyInt as "TextII.natToMyInt"
+
+/--
+`TextII.intToMyRat a = TextII.mkRat (TextII.frac a 1 (by norm_num))`
+
+分母を 1 に固定します。`unfold TextII.intToMyRat at h` の後、`Quotient.exact h` で交差積を比較できます。
+-/
+DefinitionDoc TextII.intToMyRat as "TextII.intToMyRat"
+
+/--
+`TextII.ratToMyReal a = TextII.mkReal (TextII.constSeq a)`
+
+同じ値を繰り返す列の類に送ります。`TextII.constNotRel` によって異なる値を区別できます。
+-/
+DefinitionDoc TextII.ratToMyReal as "TextII.ratToMyReal"
+
+/--
+`Quotient.liftOn₂ x y f h : γ`
+
+`x = ⟦a⟧`、`y = ⟦b⟧` なら結果は `f a b` です。`h` では `a ≈ a′` と `b ≈ b′` から `f a b = f a′ b′` を示し、二つの代表元の取り替えを正当化します。
+-/
+DefinitionDoc Quotient.liftOn₂ as "Quotient.liftOn₂"
+
+/--
+`Quotient.liftOn x f h : β`
+
+代表元が `a` なら値は `f a` です。`h : ∀ a b, a ≈ b → f a = f b` が必要です。符号の反転のような一変数の演算で使います。
+-/
+DefinitionDoc Quotient.liftOn as "Quotient.liftOn"
+
+/--
+`IsLUB A s = (s ∈ upperBounds A ∧ ∀ u ∈ upperBounds A, s ≤ u)`
+
+`hs : IsLUB A s` のもとで `hs.1 hx` は元が上限以下であること、`hs.2 hu` は上限がどの上界以下でもあることを示します。
+-/
+DefinitionDoc IsLUB as "IsLUB"
+
+/--
+`TextII.intPairExample : TextII.intRel (3, 1) (5, 3)`
+
+`TextII.intPairExample` は、交差和を計算済みの具体例です。`TextII.intMkEqOfRel` に渡すと商型での等式になります。
+-/
+TheoremDoc TextII.intPairExample as "TextII.intPairExample"
+
+/--
+`TextII.intRelRefl p : TextII.intRel p p`
+
+`TextII.intRelRefl p` は同じ組を二度使う場合の証明です。交差和の二項の順序を交換しています。
+-/
+TheoremDoc TextII.intRelRefl as "TextII.intRelRefl"
+
+/--
+`TextII.intRelSymm p q : TextII.intRel p q → TextII.intRel q p`
+
+`TextII.intRelSymm p q h` で、与えられた同値関係の向きを反転できます。
+-/
+TheoremDoc TextII.intRelSymm as "TextII.intRelSymm"
+
+/--
+`TextII.intRelTrans p q r : TextII.intRel p q → TextII.intRel q r → TextII.intRel p r`
+
+`TextII.intRelTrans p q r hpq hqr` で中間の組 `q` を消します。`apply` で使うときは中間の組を指定します。
+-/
+TheoremDoc TextII.intRelTrans as "TextII.intRelTrans"
+
+/--
+`TextII.intMkEqOfRel p q : TextII.intRel p q → TextII.mkInt p = TextII.mkInt q`
+
+`apply TextII.intMkEqOfRel` で二つの類が等しいという目標を代表元の交差和の問題に移します。
+-/
+TheoremDoc TextII.intMkEqOfRel as "TextII.intMkEqOfRel"
+
+/--
+`TextII.intRelOfMkEq p q : TextII.mkInt p = TextII.mkInt q → TextII.intRel p q`
+
+`TextII.intRelOfMkEq p q h` は、類の等式 `h` から代表元の関係を復元します。代表元そのものは異なっていても構いません。
+-/
+TheoremDoc TextII.intRelOfMkEq as "TextII.intRelOfMkEq"
+
+/--
+`TextII.intExampleOne : TextII.mkInt (3, 1) = TextII.mkInt (5, 3)`
+
+`rw [TextII.intExampleOne]` で整数 2 を表す組を取り替えられます。各成分が同じだけ増えています。
+-/
+TheoremDoc TextII.intExampleOne as "TextII.intExampleOne"
+
+/--
+`TextII.intExampleTwo : TextII.mkInt (0, 3) = TextII.mkInt (2, 5)`
+
+`TextII.intExampleTwo` は `(0, 3)` と `(2, 5)` が同じ負の整数を表す例です。自然数での引き算は使いません。
+-/
+TheoremDoc TextII.intExampleTwo as "TextII.intExampleTwo"
+
+/--
+`TextII.intAddRespect p q p' q' : TextII.intRel p p' → TextII.intRel q q' → TextII.intRel (TextII.intAddPair p q) (TextII.intAddPair p' q')`
+
+`TextII.intAddRespect p q p' q' hp hq` で二つの交差和の等式から和の同値性を得ます。加法を商型に移すときに使います。
+-/
+TheoremDoc TextII.intAddRespect as "TextII.intAddRespect"
+
+/--
+`TextII.intAddMk : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkInt (7, 2)`
+
+`rw [TextII.intAddMk]` で二つの類の和を計算した組に置き換えます。この段階では成分に共通する分を残します。
+-/
+TheoremDoc TextII.intAddMk as "TextII.intAddMk"
+
+/--
+`TextII.intAddFive : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkInt (5, 0)`
+
+`TextII.intAddFive` は和を引く分が 0 の組で表した結果です。成分ごとの和の結果 `(7, 2)` と同じ類です。
+-/
+TheoremDoc TextII.intAddFive as "TextII.intAddFive"
+
+/--
+`TextII.intMulLeft p p' q : TextII.intRel p p' → TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q)`
+
+`TextII.intMulLeft p p' q h` は第二因子を固定して第一因子を取り替えます。第二因子を替えるには先に可換性を使えます。
+-/
+TheoremDoc TextII.intMulLeft as "TextII.intMulLeft"
+
+/--
+`TextII.intMulPairComm p q : TextII.intMulPair p q = TextII.intMulPair q p`
+
+`rw [TextII.intMulPairComm p q]` で因子を交換します。類に移す前に、組の二成分がそれぞれ一致します。
+-/
+TheoremDoc TextII.intMulPairComm as "TextII.intMulPairComm"
+
+/--
+`TextII.intMulRespect p q p' q' : TextII.intRel p p' → TextII.intRel q q' → TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q')`
+
+`TextII.intMulRespect p q p' q' hp hq` は二つの因子を順に取り替えた結果です。`Quotient.sound` に渡すと積の類の等号になります。
+-/
+TheoremDoc TextII.intMulRespect as "TextII.intMulRespect"
+
+/--
+`TextII.intMulMk : TextII.intMul (TextII.mkInt (3, 1)) (TextII.mkInt (0, 3)) = TextII.mkInt (3, 9)`
+
+`TextII.intMulMk` は 2 と −3 の積を `(3, 9)` で表します。各成分は自然数のままです。
+-/
+TheoremDoc TextII.intMulMk as "TextII.intMulMk"
+
+/--
+`TextII.intNegRespect p q : TextII.intRel p q → TextII.intRel (p.2, p.1) (q.2, q.1)`
+
+`TextII.intNegRespect p q h` は成分の交換後も同値だと保証します。交差和の等式を左右反転して使います。
+-/
+TheoremDoc TextII.intNegRespect as "TextII.intNegRespect"
+
+/--
+`TextII.intNegMk : TextII.intNeg (TextII.mkInt (3, 1)) = TextII.mkInt (1, 3)`
+
+`TextII.intNegMk` では `(3, 1)` の成分を交換し、2 の反数を表します。
+-/
+TheoremDoc TextII.intNegMk as "TextII.intNegMk"
+
+/--
+`TextII.fracDen p : p.2.val ≠ 0`
+
+`TextII.fracDen p` で分母が 0 でないことを取り出します。`mul_right_cancel₀` の最初の引数に使えます。
+-/
+TheoremDoc TextII.fracDen as "TextII.fracDen"
+
+/--
+`TextII.ratRelRefl p : TextII.ratRel p p`
+
+`TextII.ratRelRefl p` は分子と分母の積の順序を交換した等式から得られます。
+-/
+TheoremDoc TextII.ratRelRefl as "TextII.ratRelRefl"
+
+/--
+`TextII.ratRelSymm p q : TextII.ratRel p q → TextII.ratRel q p`
+
+`TextII.ratRelSymm p q h` は比の等しさを逆に読みます。分母の符号の制限は要りません。
+-/
+TheoremDoc TextII.ratRelSymm as "TextII.ratRelSymm"
+
+/--
+`TextII.ratRelTrans p q r : TextII.ratRel p q → TextII.ratRel q r → TextII.ratRel p r`
+
+`TextII.ratRelTrans p q r hp hq` は二つの交差積の等式から中間の分母 `q.2.val` を消し、両端の関係を与えます。
+-/
+TheoremDoc TextII.ratRelTrans as "TextII.ratRelTrans"
+
+/--
+`TextII.halfEq : TextII.mkRat (TextII.frac 1 2 (by norm_num)) = TextII.mkRat (TextII.frac 2 4 (by norm_num))`
+
+`TextII.halfEq` を使うと、分子と分母をともに 2 倍した代表元に置き換えられます。
+-/
+TheoremDoc TextII.halfEq as "TextII.halfEq"
+
+/--
+`TextII.rawRatFirst : TextII.rawRatRel (1, 1) (0, 0)`
+
+`TextII.rawRatFirst` は推移性への反例の前半です。`(0, 0)` の両成分がどちらの積も 0 にします。
+-/
+TheoremDoc TextII.rawRatFirst as "TextII.rawRatFirst"
+
+/--
+`TextII.rawRatSecond : TextII.rawRatRel (0, 0) (2, 1)`
+
+`TextII.rawRatSecond` は反例の後半です。`TextII.rawRatFirst` と共通の組を介して異なる比が結び付きます。
+-/
+TheoremDoc TextII.rawRatSecond as "TextII.rawRatSecond"
+
+/--
+`TextII.rawRatNotTrans : ¬ TextII.RelTrans TextII.rawRatRel`
+
+仮に `h : TextII.RelTrans TextII.rawRatRel` なら、`TextII.rawRatNotTrans h` は矛盾です。分母が 0 の組を許したことが原因です。
+-/
+TheoremDoc TextII.rawRatNotTrans as "TextII.rawRatNotTrans"
+
+/--
+`TextII.ratAddLeft p p' q : TextII.ratRel p p' → TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q)`
+
+`TextII.ratAddLeft p p' q hp` では `q` を固定します。通分後の等式には固定した分母の平方が掛かります。
+-/
+TheoremDoc TextII.ratAddLeft as "TextII.ratAddLeft"
+
+/--
+`TextII.ratAddRight p q q' : TextII.ratRel q q' → TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p q')`
+
+`TextII.ratAddRight p q q' hq` は第一項を固定して第二項だけを取り替えます。
+-/
+TheoremDoc TextII.ratAddRight as "TextII.ratAddRight"
+
+/--
+`TextII.ratAddRespect p q p' q' : TextII.ratRel p p' → TextII.ratRel q q' → TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q')`
+
+`TextII.ratAddRespect p q p' q' hp hq` で通分の結果が同値だと分かります。途中の組は `TextII.ratAddPair p' q` です。
+-/
+TheoremDoc TextII.ratAddRespect as "TextII.ratAddRespect"
+
+/--
+`TextII.ratMulLeft p p' q : TextII.ratRel p p' → TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p' q)`
+
+`TextII.ratMulLeft p p' q hp` では、交差積の等式の両辺に `q` の分子と分母の積を掛けます。
+-/
+TheoremDoc TextII.ratMulLeft as "TextII.ratMulLeft"
+
+/--
+`TextII.ratMulRight p q q' : TextII.ratRel q q' → TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p q')`
+
+`TextII.ratMulRight p q q' hq` は第一因子が 0 を表していても使えます。第一因子による割り算はありません。
+-/
+TheoremDoc TextII.ratMulRight as "TextII.ratMulRight"
+
+/--
+`TextII.ratMulRespect p q p' q' : TextII.ratRel p p' → TextII.ratRel q q' → TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p' q')`
+
+`TextII.ratMulRespect p q p' q' hp hq` は各因子を替える二つの関係を、`TextII.ratRelTrans` でつないだ結果です。
+-/
+TheoremDoc TextII.ratMulRespect as "TextII.ratMulRespect"
+
+/--
+`TextII.ratAddHalf : TextII.ratAdd (TextII.mkRat (TextII.frac 1 2 (by norm_num))) (TextII.mkRat (TextII.frac 1 2 (by norm_num))) = TextII.mkRat (TextII.frac 1 1 (by norm_num))`
+
+`TextII.ratAddHalf` は通分した結果 4/4 が 1/1 と同じ類になる計算です。`Quotient.sound` で交差積に帰着できます。
+-/
+TheoremDoc TextII.ratAddHalf as "TextII.ratAddHalf"
+
+/--
+`TextII.ratMulHalf : TextII.ratMul (TextII.mkRat (TextII.frac 1 2 (by norm_num))) (TextII.mkRat (TextII.frac 2 1 (by norm_num))) = TextII.mkRat (TextII.frac 1 1 (by norm_num))`
+
+`TextII.ratMulHalf` は積の代表元 2/2 と 1/1 の類を比較します。`TextII.ratMul` で割り算をせず積を作れます。
+-/
+TheoremDoc TextII.ratMulHalf as "TextII.ratMulHalf"
+
+/--
+`TextII.constCauchy a : TextII.RatCauchy (TextII.constSeq a)`
+
+`TextII.constCauchy a ε hε` で誤差に対応する開始番号が得られます。どの二項も等しいので `N = 0` で十分です。
+-/
+TheoremDoc TextII.constCauchy as "TextII.constCauchy"
+
+/--
+`TextII.seqRelRefl q : TextII.seqRel q q`
+
+`TextII.seqRelRefl q` は同じ列の同じ番号の項を比べます。異なる番号どうしを比較する Cauchy 条件は要りません。
+-/
+TheoremDoc TextII.seqRelRefl as "TextII.seqRelRefl"
+
+/--
+`TextII.seqRelSymm q r : TextII.seqRel q r → TextII.seqRel r q`
+
+`TextII.seqRelSymm q r h` は `abs_sub_comm` で差の順序を交換します。開始番号はそのまま使えます。
+-/
+TheoremDoc TextII.seqRelSymm as "TextII.seqRelSymm"
+
+/--
+`TextII.halfErrorBound a b c ε : |a - b| < ε / 2 → |b - c| < ε / 2 → |a - c| < ε`
+
+`TextII.halfErrorBound a b c ε ha hb` では中間の値 `b` を経由します。三角不等式で二つの誤差を合計します。
+-/
+TheoremDoc TextII.halfErrorBound as "TextII.halfErrorBound"
+
+/--
+`TextII.seqRelTrans q r s : TextII.seqRel q r → TextII.seqRel r s → TextII.seqRel q s`
+
+`TextII.seqRelTrans q r s hqr hrs` は、二つの条件に `ε / 2` を指定し、両方の開始番号以降の項を比較します。
+-/
+TheoremDoc TextII.seqRelTrans as "TextII.seqRelTrans"
+
+/--
+`TextII.seqMkEq q r : TextII.seqRel q r → TextII.mkReal q = TextII.mkReal r`
+
+`TextII.seqMkEq q r h` は差が 0 に近づくという証明 `h` を、二列が表す実数の等式に変えます。
+-/
+TheoremDoc TextII.seqMkEq as "TextII.seqMkEq"
+
+/--
+`TextII.recipSmall ε : 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |TextII.recip n| < ε`
+
+`rcases TextII.recipSmall ε hε with ⟨N, hN⟩` とすると、`hN n hn` で番号 `N` 以降の逆数の絶対値を評価できます。
+-/
+TheoremDoc TextII.recipSmall as "TextII.recipSmall"
+
+/--
+`TextII.nearOneCauchy : TextII.RatCauchy TextII.nearOne`
+
+`TextII.nearOneCauchy` は 1 からの距離を各項で `ε / 2` 未満に抑えた結果です。`TextII.nearOneSeq` を作るときに使います。
+-/
+TheoremDoc TextII.nearOneCauchy as "TextII.nearOneCauchy"
+
+/--
+`TextII.nearOneRel : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq`
+
+`TextII.nearOneRel` は定数列と近似列の差の絶対値が `TextII.recip n` になることを使っています。
+-/
+TheoremDoc TextII.nearOneRel as "TextII.nearOneRel"
+
+/--
+`TextII.nearOneSame : TextII.mkReal (TextII.constSeq 1) = TextII.mkReal TextII.nearOneSeq`
+
+`rw [TextII.nearOneSame]` で同じ実数 1 を表す列を取り替えられます。各項が等しいとは限りません。
+-/
+TheoremDoc TextII.nearOneSame as "TextII.nearOneSame"
+
+/--
+`TextII.constNotRel q r : q ≠ r → ¬ TextII.seqRel (TextII.constSeq q) (TextII.constSeq r)`
+
+`TextII.constNotRel q r hne h` で異なる定数列の同値性 `h` から矛盾を得ます。誤差には正の距離 `|q - r|` を使えます。
+-/
+TheoremDoc TextII.constNotRel as "TextII.constNotRel"
+
+/--
+`TextII.rationalCutNonempty r : (TextII.rationalCut r).Nonempty`
+
+`TextII.rationalCutNonempty r` は切断の中の元の存在を保証します。端点から 1 を引けば具体例になります。
+-/
+TheoremDoc TextII.rationalCutNonempty as "TextII.rationalCutNonempty"
+
+/--
+`TextII.rationalCutProper r : ∃ x : ℚ, x ∉ TextII.rationalCut r`
+
+`TextII.rationalCutProper r` は外の元を一つ与えます。境界 `r` 自身が候補です。
+-/
+TheoremDoc TextII.rationalCutProper as "TextII.rationalCutProper"
+
+/--
+`TextII.rationalCutDownward r : ∀ x ∈ TextII.rationalCut r, ∀ y : ℚ, y < x → y ∈ TextII.rationalCut r`
+
+`TextII.rationalCutDownward r x hx y hy` は `y < x` と `x < r` をつないで所属を示します。
+-/
+TheoremDoc TextII.rationalCutDownward as "TextII.rationalCutDownward"
+
+/--
+`TextII.rationalCutLarger r : ∀ x ∈ TextII.rationalCut r, ∃ y ∈ TextII.rationalCut r, x < y`
+
+`TextII.rationalCutLarger r x hx` で `x` より大きい切断の元を得ます。中点を取れば境界にも届きません。
+-/
+TheoremDoc TextII.rationalCutLarger as "TextII.rationalCutLarger"
+
+/--
+`TextII.rationalCutIsCut r : TextII.IsCut (TextII.rationalCut r)`
+
+`TextII.rationalCutIsCut r` で四条件を一度に得ます。例えば `.2.2.2` が最大元を持たないことを表します。
+-/
+TheoremDoc TextII.rationalCutIsCut as "TextII.rationalCutIsCut"
+
+/--
+`TextII.cutTwoLarger : ∀ x ∈ TextII.rationalCut 2, ∃ y ∈ TextII.rationalCut 2, x < y`
+
+`TextII.cutTwoLarger x hx` は `TextII.rationalCutLarger` で端点を 2 に固定した場合です。
+-/
+TheoremDoc TextII.cutTwoLarger as "TextII.cutTwoLarger"
+
+/--
+`TextII.closedRayNotCut r : ¬ TextII.IsCut {q : ℚ | q ≤ r}`
+
+`TextII.closedRayNotCut r h` は、`r` 自身を含む半直線が切断だという仮定から矛盾を導きます。端点より大きい元を取れません。
+-/
+TheoremDoc TextII.closedRayNotCut as "TextII.closedRayNotCut"
+
+/--
+`TextII.sqrtCutNonempty : TextII.sqrtCut.Nonempty`
+
+`TextII.sqrtCutNonempty` で最初の条件を満たせます。`0 ≤ 0` だけで 0 の所属が分かります。
+-/
+TheoremDoc TextII.sqrtCutNonempty as "TextII.sqrtCutNonempty"
+
+/--
+`TextII.sqrtCutProper : ∃ x : ℚ, x ∉ TextII.sqrtCut`
+
+`TextII.sqrtCutProper` は外の元の存在です。例えば 2 は `0 < 2` かつ `2 < (2 : ℚ) ^ 2` です。
+-/
+TheoremDoc TextII.sqrtCutProper as "TextII.sqrtCutProper"
+
+/--
+`TextII.sqrtCutDownward : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCut`
+
+`TextII.sqrtCutDownward x hx y hy` でより小さい有理数の所属を示します。`y ≤ 0` なら平方の比較は不要です。
+-/
+TheoremDoc TextII.sqrtCutDownward as "TextII.sqrtCutDownward"
+
+/--
+`TextII.sqrtStepDiff q : 0 < q → TextII.sqrtStep q - q = (2 - q ^ 2) / (q + 2)`
+
+`rw [TextII.sqrtStepDiff q h]` で増減を分子 `2 - q ^ 2` の符号から判定できます。分母は正です。
+-/
+TheoremDoc TextII.sqrtStepDiff as "TextII.sqrtStepDiff"
+
+/--
+`TextII.sqrtStepSquare q : 0 < q → (TextII.sqrtStep q) ^ 2 - 2 = 2 * (q ^ 2 - 2) / (q + 2) ^ 2`
+
+`TextII.sqrtStepSquare q h` の右辺は `q ^ 2 - 2` の正の数倍です。更新前後の平方が境界の同じ側にあると分かります。
+-/
+TheoremDoc TextII.sqrtStepSquare as "TextII.sqrtStepSquare"
+
+/--
+`TextII.sqrtStepLarger q : 0 < q → q ^ 2 < 2 → q < TextII.sqrtStep q`
+
+`TextII.sqrtStepLarger q h hs` で正の元 `q` より大きな候補を得ます。切断への所属は別に調べます。
+-/
+TheoremDoc TextII.sqrtStepLarger as "TextII.sqrtStepLarger"
+
+/--
+`TextII.sqrtStepBelow q : 0 < q → q ^ 2 < 2 → (TextII.sqrtStep q) ^ 2 < 2`
+
+`Or.inr (TextII.sqrtStepBelow q h hs)` で、更新後の値が `TextII.sqrtCut` に属することを示せます。
+-/
+TheoremDoc TextII.sqrtStepBelow as "TextII.sqrtStepBelow"
+
+/--
+`TextII.sqrtCutLarger : ∀ q ∈ TextII.sqrtCut, ∃ r ∈ TextII.sqrtCut, q < r`
+
+`TextII.sqrtCutLarger q hq` はどの元にも使えます。`q ≤ 0` なら 1、正なら更新式の値を取れます。
+-/
+TheoremDoc TextII.sqrtCutLarger as "TextII.sqrtCutLarger"
+
+/--
+`TextII.sqrtCutIsCut : TextII.IsCut TextII.sqrtCut`
+
+`TextII.sqrtCutIsCut` で四条件がそろいます。`TextII.sqrtCutIsCut.2.2.1` は下方閉性です。
+-/
+TheoremDoc TextII.sqrtCutIsCut as "TextII.sqrtCutIsCut"
+
+/--
+`TextII.sqrtCutUpper s : 0 < s → 2 < s ^ 2 → ∀ x ∈ TextII.sqrtCut, x ≤ s`
+
+`TextII.sqrtCutUpper s hs hsq` は `s ∈ upperBounds TextII.sqrtCut` の証明として使えます。平方が 2 より大きいことに加え、正であることも必要です。
+-/
+TheoremDoc TextII.sqrtCutUpper as "TextII.sqrtCutUpper"
+
+/--
+`TextII.sqrtStepAbove s : 0 < s → 2 < s ^ 2 → 0 < TextII.sqrtStep s ∧ TextII.sqrtStep s < s ∧ 2 < (TextII.sqrtStep s) ^ 2`
+
+`rcases TextII.sqrtStepAbove s hs hsq with ⟨hp, hlt, hsq'⟩` で新しい正の候補、狭義の減少、平方が 2 を超えることを同時に得ます。
+-/
+TheoremDoc TextII.sqrtStepAbove as "TextII.sqrtStepAbove"
+
+/--
+`TextII.sqrtCutNoSup : (∀ s : ℚ, s ^ 2 ≠ 2) → ¬ ∃ s : ℚ, IsLUB TextII.sqrtCut s`
+
+`TextII.sqrtCutNoSup hNoSquare` は有理数の範囲での結論です。平方が 2 になる有理数がないことを `hNoSquare` として渡します。
+-/
+TheoremDoc TextII.sqrtCutNoSup as "TextII.sqrtCutNoSup"
+
+/--
+`TextII.natToMyIntInj : Function.Injective TextII.natToMyInt`
+
+`TextII.natToMyIntInj h` で像の等式を自然数の等式に戻せます。第二成分が両方とも 0 です。
+-/
+TheoremDoc TextII.natToMyIntInj as "TextII.natToMyIntInj"
+
+/--
+`TextII.intToMyRatInj : Function.Injective TextII.intToMyRat`
+
+`TextII.intToMyRatInj h` は分母 1 の組の交差積から、分子の等号を取り出します。
+-/
+TheoremDoc TextII.intToMyRatInj as "TextII.intToMyRatInj"
+
+/--
+`TextII.ratToMyRealInj : Function.Injective TextII.ratToMyReal`
+
+`TextII.ratToMyRealInj h` で定数列の類の等号から、もとの有理数の等号が分かります。
+-/
+TheoremDoc TextII.ratToMyRealInj as "TextII.ratToMyRealInj"
+
+/--
+`mul_right_cancel₀ : b ≠ 0 → a * b = c * b → a = c`
+
+`apply mul_right_cancel₀ hb` で等号の両辺に非零の `b` を掛けた等式に帰着します。分母をそろえるときに使えます。
+-/
+TheoremDoc mul_right_cancel₀ as "mul_right_cancel₀"
+
+/--
+`abs_sub_le a b c : |a - c| ≤ |a - b| + |b - c|`
+
+`have ht := abs_sub_le a b c` で中間の値 `b` を経由する三角不等式を得ます。
+-/
+TheoremDoc abs_sub_le as "abs_sub_le"
+
+/--
+`abs_sub_comm a b : |a - b| = |b - a|`
+
+`rw [abs_sub_comm a b]` で絶対値の中の差を逆向きにします。
+-/
+TheoremDoc abs_sub_comm as "abs_sub_comm"
+
+/--
+`div_neg_of_neg_of_pos : a < 0 → 0 < b → a / b < 0`
+
+分子が負、分母が正なら、`div_neg_of_neg_of_pos ha hb` で商が負だと分かります。
+-/
+TheoremDoc div_neg_of_neg_of_pos as "div_neg_of_neg_of_pos"
+
+/--
+`TextII.intRel_iff : TextII.intRel p q ↔ p.1 + q.2 = p.2 + q.1`
+
+`rw [TextII.intRel_iff]` で目標を、`rw [TextII.intRel_iff] at h` で仮定を交差和に直します。
+-/
 TheoremDoc TextII.intRel_iff as "TextII.intRel_iff"
 
-/-- 分母の非零性を持つ組の同値性を交差積の等式に直します。 -/
+/--
+`TextII.ratRel_iff : TextII.ratRel p q ↔ p.1 * q.2.val = p.2.val * q.1`
+
+`rw [TextII.ratRel_iff]` で代表元の関係を整数の等式に直します。`.2.val` は分母の値です。
+-/
 TheoremDoc TextII.ratRel_iff as "TextII.ratRel_iff"
 
-/-- 整数の積の定義を展開し、分配法則で q の二つの成分ごとにまとめた式です。左右で交差和が入れ替わります。 -/
+/--
+`TextII.intMul_balance p p' q : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q) ↔ (p.1 + p'.2) * q.1 + (p.2 + p'.1) * q.2 = (p.2 + p'.1) * q.1 + (p.1 + p'.2) * q.2`
+
+`rw [TextII.intMul_balance]` で `q.1` と `q.2` の係数に交差和が現れます。仮定で係数をそろえると両辺が一致します。
+-/
 TheoremDoc TextII.intMul_balance as "TextII.intMul_balance"
 
-/-- 平方根を表す切断への所属を、非正か平方が 2 未満かという選言に直します。 -/
+/--
+`TextII.mem_sqrtCut : x ∈ TextII.sqrtCut ↔ x ≤ 0 ∨ x ^ 2 < 2`
+
+`rw [TextII.mem_sqrtCut] at hx` として、非正の場合と平方が 2 未満の場合を分けて扱います。
+-/
 TheoremDoc TextII.mem_sqrtCut as "TextII.mem_sqrtCut"
+
+/--
+`linear_combination r * hp + s * hq`
+
+等式 `hp` と `hq` を指定した倍数だけ足し、整理すると目標の等式になることを確認します。左右を反転するだけなら `linear_combination -h` が使えます。
+-/
+TacticDoc «linear_combination»
+
+/--
+`field_simp [hd]`
+
+`hd : q + 2 ≠ 0` を使って分母を払います。残った多項式の等式は `ring` で整理できます。
+-/
+TacticDoc «field_simp»

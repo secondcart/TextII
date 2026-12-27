@@ -6099,12 +6099,12 @@ example (p q : TextII.IntPair) (h : TextII.intRel p q) : TextII.mkInt p = TextII
 example (p q : TextII.IntPair) (h : TextII.mkInt p = TextII.mkInt q) : TextII.intRel p q := by
   exact Quotient.exact h
 
--- 26.7 整数2の二つの表現
+-- 26.7 整数 2 の二つの表現
 example : TextII.mkInt (3, 1) = TextII.mkInt (5, 3) := by
   apply TextII.intMkEqOfRel
   exact TextII.intPairExample
 
--- 26.8 整数−3の二つの表現
+-- 26.8 整数 −3 の二つの表現
 example : TextII.mkInt (0, 3) = TextII.mkInt (2, 5) := by
   apply TextII.intMkEqOfRel
   rw [TextII.intRel_iff]
@@ -6128,7 +6128,7 @@ example : TextII.intAdd (TextII.mkInt (3, 1)) (TextII.mkInt (4, 1)) = TextII.mkI
   rw [TextII.intRel_iff]
   norm_num
 
--- 26.12 第一代表元の取り替え
+-- 26.12 整数の乗法で第一因子を取り替える
 example (p p' q : TextII.IntPair) (h : TextII.intRel p p') : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q) := by
   rw [TextII.intRel_iff] at h
   rw [TextII.intMul_balance]
@@ -6142,7 +6142,7 @@ example (p q : TextII.IntPair) : TextII.intMulPair p q = TextII.intMulPair q p :
   simp only [TextII.intMulPair]
   ring
 
--- 26.14 両方の代表元を取り替える
+-- 26.14 整数の乗法で両方の因子を取り替える
 example (p q p' q' : TextII.IntPair) (hp : TextII.intRel p p') (hq : TextII.intRel q q') : TextII.intRel (TextII.intMulPair p q) (TextII.intMulPair p' q') := by
   apply TextII.intRelTrans _ (TextII.intMulPair p' q) _
   exact TextII.intMulLeft p p' q hp
@@ -6186,36 +6186,36 @@ example (p q r : TextII.RatPair) (hp : TextII.ratRel p q) (hq : TextII.ratRel q 
   apply mul_right_cancel₀ q.2.property
   linear_combination r.2.val * hp + p.2.val * hq
 
--- 26.22 1/2と2/4の一致
+-- 26.22 分数 1/2 と 2/4 は同じ類に入る
 example : TextII.mkRat (TextII.frac 1 2 (by norm_num)) = TextII.mkRat (TextII.frac 2 4 (by norm_num)) := by
   apply Quotient.sound
   change (1 : ℤ) * 4 = 2 * 2
   norm_num
 
--- 26.23 分母が 0 の組を介する関係 (1, 1) から (0, 0) へ
+-- 26.23 分母 0 を許すときの (1, 1) と (0, 0)
 example : TextII.rawRatRel (1, 1) (0, 0) := by
   change (1 : ℤ) * 0 = 1 * 0
   norm_num
 
--- 26.24 分母が 0 の組を介する関係 (0, 0) から (2, 1) へ
+-- 26.24 分母 0 を許すときの (0, 0) と (2, 1)
 example : TextII.rawRatRel (0, 0) (2, 1) := by
   change (0 : ℤ) * 1 = 0 * 2
   norm_num
 
--- 26.25 分母零を許すと推移性が壊れる
+-- 26.25 分母 0 を許すと推移性が壊れる
 example : ¬ TextII.RelTrans TextII.rawRatRel := by
   intro h
   have he := h (1, 1) (0, 0) (2, 1) TextII.rawRatFirst TextII.rawRatSecond
   change (1 : ℤ) * 1 = 1 * 2 at he
   norm_num at he
 
--- 26.26 発展：有理数の加法と第一代表元
+-- 26.26 有理数の加法と第一代表元
 example (p p' q : TextII.RatPair) (hp : TextII.ratRel p p') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p' q) := by
   rw [TextII.ratRel_iff] at hp
   simp only [TextII.ratRel_iff, TextII.ratAddPair]
   linear_combination (q.2.val ^ 2) * hp
 
--- 26.27 発展：有理数の加法と第二代表元
+-- 26.27 有理数の加法と第二代表元
 example (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratAddPair p q) (TextII.ratAddPair p q') := by
   rw [TextII.ratRel_iff] at hq
   simp only [TextII.ratRel_iff, TextII.ratAddPair]
@@ -6227,13 +6227,13 @@ example (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratR
   exact TextII.ratAddLeft p p' q hp
   exact TextII.ratAddRight p' q q' hq
 
--- 26.29 発展：有理数の乗法と第一代表元
+-- 26.29 有理数の乗法と第一代表元
 example (p p' q : TextII.RatPair) (hp : TextII.ratRel p p') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p' q) := by
   rw [TextII.ratRel_iff] at hp
   simp only [TextII.ratRel_iff, TextII.ratMulPair]
   linear_combination (q.1 * q.2.val) * hp
 
--- 26.30 発展：有理数の乗法と第二代表元
+-- 26.30 有理数の乗法と第二代表元
 example (p q q' : TextII.RatPair) (hq : TextII.ratRel q q') : TextII.ratRel (TextII.ratMulPair p q) (TextII.ratMulPair p q') := by
   rw [TextII.ratRel_iff] at hq
   simp only [TextII.ratRel_iff, TextII.ratMulPair]
@@ -6245,27 +6245,27 @@ example (p q p' q' : TextII.RatPair) (hp : TextII.ratRel p p') (hq : TextII.ratR
   exact TextII.ratMulLeft p p' q hp
   exact TextII.ratMulRight p' q q' hq
 
--- 26.32 商型上の有理数：1/2+1/2
+-- 26.32 商型上の加法で 1/2 + 1/2 を計算する
 example : TextII.ratAdd (TextII.mkRat (TextII.frac 1 2 (by norm_num))) (TextII.mkRat (TextII.frac 1 2 (by norm_num))) = TextII.mkRat (TextII.frac 1 1 (by norm_num)) := by
   apply Quotient.sound
   change (4 : ℤ) * 1 = 4 * 1
   norm_num
 
--- 26.33 商型上の有理数：1/2×2/1
+-- 26.33 商型上の乗法で 1/2 × 2/1 を計算する
 example : TextII.ratMul (TextII.mkRat (TextII.frac 1 2 (by norm_num))) (TextII.mkRat (TextII.frac 2 1 (by norm_num))) = TextII.mkRat (TextII.frac 1 1 (by norm_num)) := by
   apply Quotient.sound
   change (2 : ℤ) * 1 = 2 * 1
   norm_num
 
--- 26.34 定数列はCauchy列
-example (a : ℚ) : TextII.RatCauchy (fun _ => a) := by
+-- 26.34 定数列は Cauchy 列
+example (a : ℚ) : TextII.RatCauchy (TextII.constSeq a) := by
   intro ε hε
   refine ⟨0, ?_⟩
   intro m n hm hn
-  simp only [sub_self, abs_zero]
+  simp only [TextII.constSeq, sub_self, abs_zero]
   exact hε
 
--- 26.35 Cauchy列の関係：反射性
+-- 26.35 Cauchy 列の関係：反射性
 example (q : TextII.CauchySeq) : TextII.seqRel q q := by
   intro ε hε
   refine ⟨0, ?_⟩
@@ -6273,7 +6273,7 @@ example (q : TextII.CauchySeq) : TextII.seqRel q q := by
   simp only [sub_self, abs_zero]
   exact hε
 
--- 26.36 Cauchy列の関係：対称性
+-- 26.36 Cauchy 列の関係：対称性
 example (q r : TextII.CauchySeq) (h : TextII.seqRel q r) : TextII.seqRel r q := by
   intro ε hε
   rcases h ε hε with ⟨N, hN⟩
@@ -6287,7 +6287,7 @@ example (a b c ε : ℚ) (ha : |a - b| < ε / 2) (hb : |b - c| < ε / 2) : |a - 
   have ht := abs_sub_le a b c
   linarith
 
--- 26.38 Cauchy列の関係：推移性
+-- 26.38 Cauchy 列の関係：推移性
 example (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seqRel r s) : TextII.seqRel q s := by
   intro ε hε
   have hh : 0 < ε / 2 := by linarith
@@ -6299,7 +6299,7 @@ example (q r s : TextII.CauchySeq) (hqr : TextII.seqRel q r) (hrs : TextII.seqRe
   have hb := h₂ n (le_trans (le_max_right N₁ N₂) hn)
   exact TextII.halfErrorBound (q.val n) (r.val n) (s.val n) ε ha hb
 
--- 26.39 Cauchy列の同値性から商型の等号
+-- 26.39 Cauchy 列の同値性から商型の等号へ
 example (q r : TextII.CauchySeq) (h : TextII.seqRel q r) : TextII.mkReal q = TextII.mkReal r := by
   exact Quotient.sound h
 
@@ -6317,7 +6317,7 @@ example (ε : ℚ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |TextI
   have he := (div_lt_iff₀ hε).mp hN
   nlinarith [mul_nonneg hε.le (show 0 ≤ (n : ℚ) - (N : ℚ) by linarith)]
 
--- 26.41 1に近づく列はCauchy列
+-- 26.41 1 に近づく列は Cauchy 列
 example : TextII.RatCauchy TextII.nearOne := by
   intro ε hε
   rcases TextII.recipSmall (ε / 2) (by linarith) with ⟨N, hN⟩
@@ -6331,7 +6331,7 @@ example : TextII.RatCauchy TextII.nearOne := by
   rw [sub_zero, zero_sub, abs_neg] at ht
   linarith
 
--- 26.42 定数列1と近似列は同値
+-- 26.42 定数列 1 と近似列は同値
 example : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
   intro ε hε
   rcases TextII.recipSmall ε hε with ⟨N, hN⟩
@@ -6342,7 +6342,7 @@ example : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
   rw [he, abs_neg]
   exact hN n hn
 
--- 26.43 異なるCauchy列が同じ実数を表す
+-- 26.43 異なる Cauchy 列が同じ実数を表す
 example : TextII.mkReal (TextII.constSeq 1) = TextII.mkReal TextII.nearOneSeq := by
   exact TextII.seqMkEq _ _ TextII.nearOneRel
 
@@ -6380,7 +6380,7 @@ example (r : ℚ) : ∀ x ∈ TextII.rationalCut r, ∃ y ∈ TextII.rationalCut
   linarith
   linarith
 
--- 26.49 四条件を組み合わせる
+-- 26.49 有理数の切断の四条件をまとめる
 example (r : ℚ) : TextII.IsCut (TextII.rationalCut r) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   exact TextII.rationalCutNonempty r
@@ -6388,7 +6388,7 @@ example (r : ℚ) : TextII.IsCut (TextII.rationalCut r) := by
   exact TextII.rationalCutDownward r
   exact TextII.rationalCutLarger r
 
--- 26.50 2未満の集合に最大元がない
+-- 26.50 2 未満の有理数の集合に最大元はない
 example : ∀ x ∈ TextII.rationalCut 2, ∃ y ∈ TextII.rationalCut 2, x < y := by
   exact TextII.rationalCutLarger 2
 
@@ -6399,20 +6399,20 @@ example (r : ℚ) : ¬ TextII.IsCut {q : ℚ | q ≤ r} := by
   rcases h.2.2.2 r hr with ⟨y, hy, hlt⟩
   exact (not_lt_of_ge hy) hlt
 
--- 26.52 平方根の切断：非空
+-- 26.52 √2 の切断は空でない
 example : TextII.sqrtCut.Nonempty := by
   refine ⟨0, ?_⟩
   rw [TextII.mem_sqrtCut]
   left
   exact le_refl 0
 
--- 26.53 平方根の切断：真部分集合
+-- 26.53 √2 の切断に属さない有理数
 example : ∃ x : ℚ, x ∉ TextII.sqrtCut := by
   refine ⟨2, ?_⟩
   rw [TextII.mem_sqrtCut]
   norm_num
 
--- 26.54 平方根の切断は下に閉じている
+-- 26.54 √2 の切断の下方閉性
 example : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCut := by
   intro x hx y hy
   rw [TextII.mem_sqrtCut] at hx
@@ -6424,13 +6424,13 @@ example : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCut 
   have hs := hx.resolve_left (not_le_of_gt hx0)
   nlinarith [mul_pos (show 0 < x - y by linarith) (show 0 < x + y by linarith)]
 
--- 26.55 発展：更新式と元の差
+-- 26.55 更新式と元の値の差
 example (q : ℚ) (h : 0 < q) : TextII.sqrtStep q - q = (2 - q ^ 2) / (q + 2) := by
   have hd : q + 2 ≠ 0 := by linarith
   unfold TextII.sqrtStep
   field_simp [hd] <;> ring
 
--- 26.56 発展：更新式の平方
+-- 26.56 更新式の平方と 2 の差
 example (q : ℚ) (h : 0 < q) : (TextII.sqrtStep q) ^ 2 - 2 = 2 * (q ^ 2 - 2) / (q + 2) ^ 2 := by
   have hd : q + 2 ≠ 0 := by linarith
   unfold TextII.sqrtStep
@@ -6442,13 +6442,13 @@ example (q : ℚ) (h : 0 < q) (hs : q ^ 2 < 2) : q < TextII.sqrtStep q := by
   have hp : 0 < (2 - q ^ 2) / (q + 2) := div_pos (by linarith) (by linarith)
   linarith
 
--- 26.58 更新式の平方も2未満
+-- 26.58 更新後の平方も 2 未満
 example (q : ℚ) (h : 0 < q) (hs : q ^ 2 < 2) : (TextII.sqrtStep q) ^ 2 < 2 := by
   have he := TextII.sqrtStepSquare q h
   have hn : 2 * (q ^ 2 - 2) / (q + 2) ^ 2 < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)
   linarith
 
--- 26.59 平方根の切断には最大元がない
+-- 26.59 √2 の切断には最大元がない
 example : ∀ q ∈ TextII.sqrtCut, ∃ r ∈ TextII.sqrtCut, q < r := by
   intro q hq
   rw [TextII.mem_sqrtCut] at hq
@@ -6464,7 +6464,7 @@ example : ∀ q ∈ TextII.sqrtCut, ∃ r ∈ TextII.sqrtCut, q < r := by
   exact Or.inr (TextII.sqrtStepBelow q hp hs)
   exact TextII.sqrtStepLarger q hp hs
 
--- 26.60 平方根2に対応するDedekind切断
+-- 26.60 √2 に対応する Dedekind 切断
 example : TextII.IsCut TextII.sqrtCut := by
   refine ⟨?_, ?_, ?_, ?_⟩
   exact TextII.sqrtCutNonempty
@@ -6472,7 +6472,7 @@ example : TextII.IsCut TextII.sqrtCut := by
   exact TextII.sqrtCutDownward
   exact TextII.sqrtCutLarger
 
--- 26.61 有理数の切断：上界の条件
+-- 26.61 √2 の切断の上界を見つける
 example (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : ∀ x ∈ TextII.sqrtCut, x ≤ s := by
   intro x hx
   rw [TextII.mem_sqrtCut] at hx
@@ -6482,7 +6482,7 @@ example (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : ∀ x ∈ TextII.sqrtCut, x �
   have hlt : s < x := lt_of_not_ge hn
   nlinarith [mul_pos (show 0 < x - s by linarith) (show 0 < x + s by linarith)]
 
--- 26.62 平方が2より大きいときの更新式
+-- 26.62 より小さな上界を作る
 example (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : 0 < TextII.sqrtStep s ∧ TextII.sqrtStep s < s ∧ 2 < (TextII.sqrtStep s) ^ 2 := by
   have hp : 0 < TextII.sqrtStep s := by unfold TextII.sqrtStep; positivity
   have hd := TextII.sqrtStepDiff s hs
@@ -6491,7 +6491,7 @@ example (s : ℚ) (hs : 0 < s) (hsq : 2 < s ^ 2) : 0 < TextII.sqrtStep s ∧ Tex
   have hpos : 0 < 2 * (s ^ 2 - 2) / (s + 2) ^ 2 := div_pos (by linarith) (by positivity)
   exact ⟨hp, by linarith, by linarith⟩
 
--- 26.63 発展：有理数には上限が存在しない
+-- 26.63 √2 の切断には有理数の上限がない
 example (hNoSquare : ∀ s : ℚ, s ^ 2 ≠ 2) : ¬ ∃ s : ℚ, IsLUB TextII.sqrtCut s := by
   intro h
   rcases h with ⟨s, hs⟩

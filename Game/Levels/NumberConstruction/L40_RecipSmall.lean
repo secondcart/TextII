@@ -8,44 +8,44 @@ Level 40
 Title "逆数は任意の正の誤差より小さくなる"
 
 Introduction "
-数列の初めの数項が違っていても、同じ番号の項の差が 0 に近づけば、ここで作る商型では同じ実数を表します。
+1/(n + 1) を正の誤差 ε より小さくするには、分母をどれだけ大きくすればよいでしょうか。
 
-途中で `↑N ≤ ↑n` が分かると、どの条件に使えるでしょうか。
+`TextII.recip n` の分母の `↑n` は自然数を有理数に移した値です。`show P by …` は途中で示す命題を P と指定する書き方です。
 "
 
 /-- 逆数は任意の正の誤差より小さくなる。 -/
 Statement (ε : ℚ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |TextII.recip n| < ε := by
-  Hint (strict := true) "有理数のArchimedes性から逆数より大きい自然数を取ります。"
+  Hint (strict := true) "`exists_nat_gt` で、誤差の逆数を超える自然数があることを使います。"
   Hint (hidden := true) (strict := true) "入力例　`rcases exists_nat_gt (1 / {ε}) with ⟨N, hN⟩`"
   rcases exists_nat_gt (1 / ε) with ⟨N, hN⟩
-  Hint "この {N} を証人にします。"
+  Hint "得られた自然数を、評価を始める番号にします。"
   Hint (hidden := true) "入力例　`refine ⟨{N}, ?_⟩`"
   refine ⟨N, ?_⟩
-  Hint "十分先の添字を取ります。"
+  Hint "それ以降の任意の番号と、下限を表す仮定を取ります。"
   Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
-  Hint (strict := true) "自然数の大小を有理数の大小に移します。"
+  Hint (strict := true) "下限の不等式を `exact_mod_cast` で有理数の大小に移します。"
   Hint (hidden := true) (strict := true) "入力例　`have hc : ({N} : ℚ) ≤ ({n} : ℚ) := by exact_mod_cast {hn}`"
   have hc : (N : ℚ) ≤ (n : ℚ) := by exact_mod_cast hn
-  Hint (strict := true) "逆数の不等式で分母を払うので、自然数 {n} に 1 を加えた分母が正であることを確認します。"
+  Hint (strict := true) "分母を払う前に、自然数に 1 を足した分母の正値性を示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hd : 0 < ({n} : ℚ) + 1 := by positivity`"
   have hd : 0 < (n : ℚ) + 1 := by positivity
-  Hint (strict := true) "逆数の非負性を示します。"
+  Hint (strict := true) "逆数の絶対値を外すために `TextII.recip` の非負性を用意します。"
   Hint (hidden := true) (strict := true) "入力例　`have hpos : 0 ≤ TextII.recip {n} := by unfold TextII.recip; positivity`"
   have hpos : 0 ≤ TextII.recip n := by unfold TextII.recip; positivity
-  Hint "絶対値を外します。"
+  Hint "`abs_of_nonneg` を非負性の証明とともに使います。"
   Hint (hidden := true) "入力例　`rw [abs_of_nonneg {hpos}]`"
   rw [abs_of_nonneg hpos]
-  Hint "逆数を展開します。"
+  Hint "`TextII.recip` を分数に戻し、分母を見える形にします。"
   Hint (hidden := true) "入力例　`unfold TextII.recip`"
   unfold TextII.recip
-  Hint "正の分母を払います。"
+  Hint "`div_lt_iff₀` の逆向きで、正の分母を両辺に掛けた目標に移ります。"
   Hint (hidden := true) "入力例　`apply (div_lt_iff₀ {hd}).mpr`"
   apply (div_lt_iff₀ hd).mpr
-  Hint (strict := true) "Archimedes性で得た不等式も正の分母を払います。"
+  Hint (strict := true) "開始番号を決めた仮定にも `div_lt_iff₀` を順向きに使い、誤差を掛けます。"
   Hint (hidden := true) (strict := true) "入力例　`have he := (div_lt_iff₀ {hε}).mp {hN}`"
   have he := (div_lt_iff₀ hε).mp hN
-  Hint "積の大小を導きます。"
+  Hint "開始番号から先へ進んだ分と正の誤差との積が非負であることを添えて計算します。"
   Hint (hidden := true) "入力例　`nlinarith [mul_nonneg {hε}.le (show 0 ≤ ({n} : ℚ) - ({N} : ℚ) by linarith)]`"
   nlinarith [mul_nonneg hε.le (show 0 ≤ (n : ℚ) - (N : ℚ) by linarith)]
 
@@ -55,5 +55,5 @@ NewTactic «show»
 
 Conclusion "
 ### 証明を振り返る
-正の誤差の逆数を超える自然数を選ぶと、それ以後の n について 1/(n + 1) は指定した誤差より小さくなります。
+Archimedes 性から 1/ε より大きい自然数 N を取れます。n ≥ N なら n + 1 > 1/ε なので、0 < 1/(n + 1) < ε です。分母に 1 を加えることで n = 0 の項も定義できます。
 "

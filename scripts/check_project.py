@@ -6,7 +6,9 @@ import sys
 import json
 import re
 from functools import lru_cache
+from fractions import Fraction
 from itertools import product
+from xml.etree import ElementTree
 
 from hint_paths import parse_steps
 
@@ -119,11 +121,11 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
-        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md').replace('../zfcaxioms', 'world23.md').replace('../choiceaxiom', 'world24.md').replace('../naturalconstruction', 'world25.md').replace('../countablesets', 'world19.md').replace('../numberconstruction', 'world26.md') in final_solution, (world, 'summary')
-    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction'):
+        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md').replace('../zfcaxioms', 'world23.md').replace('../choiceaxiom', 'world24.md').replace('../naturalconstruction', 'world25.md').replace('../countablesets', 'world19.md').replace('../numberconstruction', 'world26.md').replace('../structureisomorphisms', 'world27.md').replace('../basicexercises', 'world28.md') in final_solution, (world, 'summary')
+    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction'):
         starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
         assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
     counts[name] = len(files)
@@ -208,7 +210,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'NaiveSetTheory' and i in (12, 21, 26))
                 or (name == 'ZFCAxioms' and i in (10, 23, 35))
                 or (name == 'ChoiceAxiom' and i in (12, 22, 32, 42))
-                or (name == 'NaturalConstruction' and i in (7, 20, 44))):
+                or (name == 'NaturalConstruction' and i in (7, 20, 44))
+                or (name == 'NumberConstruction' and i in (8, 25, 44, 63))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -241,6 +244,35 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'NumberConstruction':
+                key_points = {
+                    8: ('a+d=b+c', 'a-b=c-d', 'b=a-t', 'crossSumIffDifference'),
+                    25: ('(0, 0)', '(af)d', 'd\\ne0', 'cancelMiddle'),
+                    44: ('fromBelowCauchy', 'belowSame', '10^k-1', '0.999', '定数列'),
+                    63: ('incrementBound', 'upperBoundsAgree', 'approxNoSup', 'cutNoSupViaSeq', 'Archimedes'),
+                }
+                assert all(k in answer for k in key_points[i]), (file, 'paper answer')
+                if i == 8:
+                    figure = 'world26-lattice.svg'
+                    assert f']({figure})' in answer, file
+                    points = ElementTree.parse(root/'docs'/figure).findall('.//*[@data-a]')
+                    coords = [(int(pt.attrib['data-a']), int(pt.attrib['data-b'])) for pt in points]
+                    assert sorted(coords) == [(a, b) for a, b in product(range(8), repeat=2)
+                                              if a - b in (-3, 2)], (file, 'lattice')
+                    for t in (-3, 2):
+                        row = next(line for line in answer.splitlines() if line.startswith(f'| ${t}$ |'))
+                        assert [f'({a}, {b})' for a, b in sorted(coords) if a - b == t][:4] == (
+                            re.findall(r'\(\d+, \d+\)', row)), (file, 'representatives')
+                if i == 63:
+                    # Recompute each iterate, its square and the remaining gap using exact rationals.
+                    rows = [line.strip('|').split('|') for line in answer.splitlines()
+                            if re.match(r'^\| \d+ \|', line)]
+                    assert len(rows) == 3, (file, 'iteration count')
+                    value = Fraction(1)
+                    for n, row in enumerate(rows):
+                        actual = [v.strip(' $').split('=')[-1] for v in row]
+                        assert actual == list(map(str, [n, value, value**2, 2-value**2])), (file, 'sqrtStep table')
+                        value = (2*value + 2) / (value + 2)
             if name == 'NaturalConstruction':
                 key_points = {
                     7: ('{∅, {∅}, {∅, {∅}}}', r'm\in n\iff m<n', r'm\subseteq n\iff m\le n'),
@@ -566,7 +598,7 @@ for number, name in enumerate(worlds, 1):
                 assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         if (name, i) == ('CompositionQuotients', 11):
             assert '`s.r a b`' in intro and '`s a b`' in intro, file
-        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction'):
+        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction'):
             tactics = [t.strip() for _, _, t in groups]
             assert 'Exercise' not in file.stem and not re.search(r'exercise(?:19|20|21)_|cantorExercise', src), file
             assert not re.search(
@@ -586,6 +618,26 @@ for number, name in enumerate(worlds, 1):
                 assert not any('apply Set.ext' in t for t in tactics), file
             else:
                 assert not any('fun ' in t or t == 'apply Set.ext' for t in tactics), file
+        if name == 'NumberConstruction':
+            assert not re.search(r'発展：|既習の結果|あらかじめ古典|ここで示すのは', title + guidance), file
+            if i in (3, 4, 7, 8, 12, 14, 17, 22, 25, 31, 35, 44, 45, 49, 50, 51, 52, 54, 60):
+                assert recap.startswith('### 紙の証明\n'), file
+                assert not re.search(r'(?:である|となる|従う|得られる|分かる|成り立つ|できる|一致する|得る)。', recap), file
+            if i == 1:
+                assert 'at h' not in intro, file
+            if i == 3:
+                assert 'at h' in intro and 'rw [TextII.intRel_iff] at h' in tactics, file
+            if i == 34:
+                assert 'TextII.RatCauchy (TextII.constSeq a)' in goal, file
+                assert '↑(TextII.constSeq a)' in intro and 'TextII.constSeq' in active['Definition'], file
+            if i == 63:
+                assert '仮定' in intro and 'hNoSquare' in intro and '排中律' in recap, file
+                assert 'hNoSquare : ∀ s : ℚ, s ^ 2 ≠ 2' in goal, file
+            if i == 66:
+                assert 'DisabledTheorem TextII.ratToMyRealInj' in src, file
+                assert all(k in summary for k in ('交差和', '交差積', 'Quotient.liftOn₂', '分母', 'Cauchy',
+                                                   'Dedekind', '上界', '単射', 'Quot.sound', 'Classical.choice',
+                                                   '第27回', '第28回')), world
         if name == 'NaturalConstruction':
             assert not prepared and not re.search(r'前のワールド|前問|先ほど|あらかじめ古典', guidance), file
             if i in (5, 6, 7, 10, 18, 20, 25, 26, 27, 30, 34, 41, 44):
@@ -925,7 +977,7 @@ for folder in ('Topics', 'Doc'):
                     own_note = key in passage and any(
                         key in line.split()[1:] for line in level.read_text(encoding='utf-8').splitlines()
                         if line.startswith('NewDefinition '))
-                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction')
+                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction')
                             or (declaration not in source and not own_note)):
                         copies.add((topic.name, key, level.name))
                     else:
@@ -950,7 +1002,6 @@ legacy_limits = {
     'Topics/Connectives.lean': 3,
     'Topics/EquivalenceRelations.lean': 4,
     'Topics/Inference.lean': 2,
-    'Topics/NumberConstruction.lean': 115,
     'Topics/PowersetsProducts.lean': 3,
     'Topics/Propositions.lean': 3,
     'Topics/Quantifiers.lean': 1,
@@ -1175,7 +1226,8 @@ topics22 = (root/'Game/Topics/NaiveSetTheory.lean').read_text(encoding='utf-8')
 topics23 = (root/'Game/Topics/ZFCAxioms.lean').read_text(encoding='utf-8')
 topics24 = (root/'Game/Topics/ChoiceAxiom.lean').read_text(encoding='utf-8')
 topics25 = (root/'Game/Topics/NaturalConstruction.lean').read_text(encoding='utf-8')
-for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32), (topics22, 27), (topics23, 43), (topics24, 59), (topics25, 55)]:
+topics26 = (root/'Game/Topics/NumberConstruction.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32), (topics22, 27), (topics23, 43), (topics24, 59), (topics25, 55), (topics26, 115)]:
     entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
     assert len(entries) == len({key for _, key in entries}) == count
     for description, key in entries:
@@ -1367,11 +1419,14 @@ assert re.findall(r'^import (.+)$', topics25, re.M) == ['Game.Topics.ChoiceAxiom
 assert not re.search(r'^\s*axiom\s+', topics25, re.M), 'Do not add axioms to Lean'
 for p in (root/'Game/Levels/NaturalConstruction').glob('*_TwoPlusTwo.lean'):
     assert not any(re.search(r'\b(?:norm_num|omega|decide)\b', line) for line in p.read_text(encoding='utf-8').splitlines() if line.startswith('  ') and not line.startswith('  Hint ')), p
-topics26 = (root/'Game/Topics/NumberConstruction.lean').read_text(encoding='utf-8')
+levels26 = sorted((root/'Game/Levels/NumberConstruction').glob('L*.lean'))
 for i, lemma in [(1, 'intPairExample'), (2, 'intRelRefl'), (3, 'intRelSymm'), (4, 'intRelTrans'), (5, 'intMkEqOfRel'), (6, 'intRelOfMkEq'), (7, 'intExampleOne'), (8, 'intExampleTwo'), (9, 'intAddRespect'), (10, 'intAddMk'), (11, 'intAddFive'), (12, 'intMulLeft'), (13, 'intMulPairComm'), (14, 'intMulRespect'), (15, 'intMulMk'), (16, 'intNegRespect'), (17, 'intNegMk'), (18, 'fracDen'), (19, 'ratRelRefl'), (20, 'ratRelSymm'), (21, 'ratRelTrans'), (22, 'halfEq'), (23, 'rawRatFirst'), (24, 'rawRatSecond'), (25, 'rawRatNotTrans'), (26, 'ratAddLeft'), (27, 'ratAddRight'), (28, 'ratAddRespect'), (29, 'ratMulLeft'), (30, 'ratMulRight'), (31, 'ratMulRespect'), (32, 'ratAddHalf'), (33, 'ratMulHalf'), (34, 'constCauchy'), (35, 'seqRelRefl'), (36, 'seqRelSymm'), (37, 'halfErrorBound'), (38, 'seqRelTrans'), (39, 'seqMkEq'), (40, 'recipSmall'), (41, 'nearOneCauchy'), (42, 'nearOneRel'), (43, 'nearOneSame'), (44, 'constNotRel'), (45, 'rationalCutNonempty'), (46, 'rationalCutProper'), (47, 'rationalCutDownward'), (48, 'rationalCutLarger'), (49, 'rationalCutIsCut'), (50, 'cutTwoLarger'), (51, 'closedRayNotCut'), (52, 'sqrtCutNonempty'), (53, 'sqrtCutProper'), (54, 'sqrtCutDownward'), (55, 'sqrtStepDiff'), (56, 'sqrtStepSquare'), (57, 'sqrtStepLarger'), (58, 'sqrtStepBelow'), (59, 'sqrtCutLarger'), (60, 'sqrtCutIsCut'), (61, 'sqrtCutUpper'), (62, 'sqrtStepAbove'), (63, 'sqrtCutNoSup'), (64, 'natToMyIntInj'), (65, 'intToMyRatInj'), (66, 'ratToMyRealInj')]:
     example = expected[815+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics26, lemma
-assert len(list((root/'Game/Levels/NumberConstruction').glob('L*.lean'))) == 66
+    level26 = levels26[i-1].read_text(encoding='utf-8')
+    disabled26 = {key for line in re.findall(r'^DisabledTheorem (.+)$', level26, re.M) for key in line.split()}
+    assert disabled26 == ({'TextII.' + lemma} if i == 66 else set()), (i, 'per-level restrictions')
+assert len(levels26) == 66
 assert re.findall(r'^import (.+)$', topics26, re.M) == ['Game.Topics.NaturalConstruction', 'Mathlib.Tactic.LinearCombination', 'Mathlib.Tactic.FieldSimp']
 assert not re.search(r'^\s*axiom\s+', topics26, re.M)
 topics27 = (root/'Game/Topics/StructureIsomorphisms.lean').read_text(encoding='utf-8')

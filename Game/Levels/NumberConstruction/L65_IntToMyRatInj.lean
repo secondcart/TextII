@@ -8,29 +8,27 @@ Level 65
 Title "整数から自作有理数への単射"
 
 Introduction "
-数の範囲を広げるとき、元の二つの値が一つに潰れないことを調べます。商型の等号を代表元の同値性まで戻して比べます。
-
-二つの入力に対して出力が等しいと仮定します。出力のどの情報から元の入力を復元できるでしょうか。
+第64問で整数を表す組の第二成分を 0 に固定しました。整数を分数で表すなら、分母に何を置くのが自然でしょうか。
 "
 
 /-- 整数から自作有理数への単射。 -/
 Statement : Function.Injective TextII.intToMyRat := by
-  Hint "像が等しいと仮定します。"
+  Hint "二つの整数が同じ有理数に写ると仮定します。"
   Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
-  Hint "代表元の等号を明示します。"
+  Hint "仮定の写像を開き、どの分数の類が等しいのかを見ます。"
   Hint (hidden := true) "入力例　`unfold TextII.intToMyRat at {h}`"
   unfold TextII.intToMyRat at h
-  Hint (strict := true) "代表元の同値関係を得ます。"
+  Hint (strict := true) "`Quotient.exact` で代表元の関係を取り出します。分母が 1 の組を指定しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hr : TextII.ratRel (TextII.frac {a} 1 (by norm_num)) (TextII.frac {b} 1 (by norm_num)) := Quotient.exact {h}`"
   have hr : TextII.ratRel (TextII.frac a 1 (by norm_num)) (TextII.frac b 1 (by norm_num)) := Quotient.exact h
-  Hint "交差積を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint "分母に 1 を代入した交差積の等式に読み替えます。"
   Hint (hidden := true) "入力例　`change {a} * 1 = 1 * {b} at {hr}`"
   change a * 1 = 1 * b at hr
-  Hint "1との積を簡約します。"
+  Hint "左右で 1 を掛ける順序が違うので、`mul_one` と `one_mul` の両方で簡約します。"
   Hint (hidden := true) "入力例　`simp only [mul_one, one_mul] at {hr}`"
   simp only [mul_one, one_mul] at hr
-  Hint "仮定の中から、目標と同じ命題を探してください。"
+  Hint "残った仮定はもとの二つの整数の等号です。"
   Hint (hidden := true) "入力例　`exact {hr}`"
   exact hr
 
@@ -39,5 +37,5 @@ NewTheorem TextII.natToMyIntInj one_mul
 
 Conclusion "
 ### 証明を振り返る
-整数を分母 1 の分数に移すと、同じ有理数を表す条件は a × 1 = 1 × b になります。したがって元の整数は等しく、埋め込みは単射です。
+分母 1 の分数の類が等しければ、交差積の条件は a × 1 = 1 × b です。したがって a = b となり、整数の違いは有理数の中でも保たれます。
 "

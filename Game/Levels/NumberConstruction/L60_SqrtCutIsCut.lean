@@ -4,29 +4,27 @@ open Set
 
 World "NumberConstruction"
 Level 60
-Title "平方根2に対応するDedekind切断"
+Title "√2 に対応する Dedekind 切断"
 
 Introduction "
-平方と 2 の大小によって、有理数の候補を少しだけ動かします。移動の向きと、移動後も境界の同じ側にとどまることを別々に確認しましょう。
-
-ここで示すのは `TextII.IsCut TextII.sqrtCut` です。
+第49問の有理数の切断では境界 r を指定しました。今回は境界の値を先に用意せず、四つの条件をそろえられたでしょうか。
 "
 
-/-- 平方根2に対応するDedekind切断。 -/
+/-- √2 に対応する Dedekind 切断。 -/
 Statement : TextII.IsCut TextII.sqrtCut := by
-  Hint "切断の四条件に分けます。"
+  Hint "`TextII.IsCut` を四つの目標に分け、順番を確認します。"
   Hint (hidden := true) "入力例　`refine ⟨?_, ?_, ?_, ?_⟩`"
   refine ⟨?_, ?_, ?_, ?_⟩
-  Hint "目標は `TextII.sqrtCut.Nonempty` です。空でないことを示します。"
+  Hint "中の元の存在は第52問で示しました。"
   Hint (hidden := true) "入力例　`exact TextII.sqrtCutNonempty`"
   exact TextII.sqrtCutNonempty
-  Hint "全体ではないことを示します。"
+  Hint "外の元の存在は第53問で示しました。"
   Hint (hidden := true) "入力例　`exact TextII.sqrtCutProper`"
   exact TextII.sqrtCutProper
-  Hint "下方に閉じていることを使います。"
+  Hint "下方閉性は第54問の結果です。"
   Hint (hidden := true) "入力例　`exact TextII.sqrtCutDownward`"
   exact TextII.sqrtCutDownward
-  Hint "どの元にもそれより大きい元があり、最大元を持ちません。"
+  Hint "どの元からもさらに大きい元へ進めることは第59問にあります。"
   Hint (hidden := true) "入力例　`exact TextII.sqrtCutLarger`"
   exact TextII.sqrtCutLarger
 
@@ -34,5 +32,5 @@ NewTheorem TextII.sqrtCutLarger
 
 Conclusion "
 ### 紙の証明
-0 はこの集合に入り、2 は入らない。非正の数はすべて入り、正の範囲では平方の大小から下方閉性が従う。さらに先ほどの更新式で任意の元より大きい元を集合内に取れるから切断である。
+0 は集合に入り、2 は入りません。第54問から下方閉性が、第59問から各元より大きい元の存在が分かります。したがって有理数の符号と平方だけで定めたこの集合は Dedekind 切断です。
 "

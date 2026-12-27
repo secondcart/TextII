@@ -7,23 +7,21 @@ Level 64
 Title "自然数から自作整数への単射"
 
 Introduction "
-数の範囲を広げるとき、元の二つの値が一つに潰れないことを調べます。商型の等号を代表元の同値性まで戻して比べます。
-
-途中で `TextII.intRel (n, 0) (m, 0)` が分かると、どの条件に使えるでしょうか。
+数の範囲を広げたとき、もとの異なる数が一つになっていないでしょうか。まず自然数 n を (n, 0) の類に送り、入力を区別できるか確かめます。
 "
 
 /-- 自然数から自作整数への単射。 -/
 Statement : Function.Injective TextII.natToMyInt := by
-  Hint "二つの像の等号を仮定します。"
+  Hint "二つの自然数と、その像が等しいという仮定を取ります。"
   Hint (hidden := true) "入力例　`intro n m h`"
   intro n m h
-  Hint (strict := true) "同値関係に戻します。"
+  Hint (strict := true) "第6問で、二つの類の等式を組の関係に戻します。"
   Hint (hidden := true) (strict := true) "入力例　`have hr := TextII.intRelOfMkEq ({n}, 0) ({m}, 0) {h}`"
   have hr := TextII.intRelOfMkEq (n, 0) (m, 0) h
-  Hint "自然数の等式を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint "各組の第二成分が 0 であることを使い、仮定を自然数の等式に読み替えます。"
   Hint (hidden := true) "入力例　`change {n} + 0 = 0 + {m} at {hr}`"
   change n + 0 = 0 + m at hr
-  Hint "結論を得ます。"
+  Hint "交差和から 0 の分を取り除き、もとの二数を比べます。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 
@@ -32,5 +30,5 @@ NewTheorem TextII.sqrtCutNoSup
 
 Conclusion "
 ### 証明を振り返る
-n を (n, 0) の類に送ります。二つの類が等しいなら交差和は n + 0 = 0 + m となり、もとの自然数が一致します。
+(n, 0) と (m, 0) が同じ類なら n + 0 = 0 + m です。よって n = m で、自然数を自作の整数に送る写像は単射です。
 "

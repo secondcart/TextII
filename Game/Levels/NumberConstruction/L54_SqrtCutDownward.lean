@@ -4,41 +4,39 @@ open Set
 
 World "NumberConstruction"
 Level 54
-Title "平方根の切断は下に閉じている"
+Title "√2 の切断の下方閉性"
 
 Introduction "
-平方根を有理数として仮定せず、非正の数と平方が 2 より小さい数を集めます。`TextII.mem_sqrtCut` で所属をこの二つの場合に分けられます。
-
-式を整理して `y ≤ 0 ∨ y ^ 2 < 2` という形で考えてみましょう。
+第47問では不等式をつなぐだけで下方閉性が示せました。平方を使う今回、より小さい数 y の符号を先に調べるのはなぜでしょうか。
 "
 
-/-- 平方根の切断は下に閉じている。 -/
+/-- √2 の切断の下方閉性。 -/
 Statement : ∀ x ∈ TextII.sqrtCut, ∀ y : ℚ, y < x → y ∈ TextII.sqrtCut := by
-  Hint "任意の二つの元を取ります。"
+  Hint "集合の元と、それより小さい数を仮定とともに取ります。"
   Hint (hidden := true) "入力例　`intro x hx y hy`"
   intro x hx y hy
-  Hint "仮定を展開します。"
+  Hint "大きい数の所属を二つの条件の選言に直します。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut] at {hx}`"
   rw [TextII.mem_sqrtCut] at hx
-  Hint "目標を展開します。"
+  Hint "小さい数の所属も同じ形に直して比べます。"
   Hint (hidden := true) "入力例　`rw [TextII.mem_sqrtCut]`"
   rw [TextII.mem_sqrtCut]
-  Hint (strict := true) "{y} が非正かどうかで場合分けします。"
+  Hint (strict := true) "小さい数が非正なら平方の比較は不要です。この大小関係で場合を分けます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases h : {y} ≤ 0`"
   by_cases h : y ≤ 0
-  Hint "目標は `{y} ≤ 0 ∨ {y} ^ 2 < 2` です。非正なら左側の条件です。"
+  Hint "非正であるという仮定を、そのまま選言の左に入れます。"
   Hint (hidden := true) "入力例　`exact Or.inl {h}`"
   exact Or.inl h
-  Hint "正の場合には平方を比較します。"
+  Hint "残る場合には、平方が 2 未満であることを目指します。"
   Hint (hidden := true) "入力例　`right`"
   right
-  Hint (strict := true) "正の側で平方の大小を比べるため、上の数 {x} も正であることを確かめます。"
+  Hint (strict := true) "小さい数が正なら、それより大きい数も正です。"
   Hint (hidden := true) (strict := true) "入力例　`have hx0 : 0 < {x} := by linarith`"
   have hx0 : 0 < x := by linarith
-  Hint (strict := true) "{x} の平方は2未満です。"
+  Hint (strict := true) "大きい数について左の条件を除き、平方についての不等式を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hs := {hx}.resolve_left (not_le_of_gt {hx0})`"
   have hs := hx.resolve_left (not_le_of_gt hx0)
-  Hint "正の数の平方の比較から結論します。"
+  Hint "平方の差を二つの正の数の積として評価し、平方の大小をつなぎます。"
   Hint (hidden := true) "入力例　`nlinarith [mul_pos (show 0 < {x} - {y} by linarith) (show 0 < {x} + {y} by linarith)]`"
   nlinarith [mul_pos (show 0 < x - y by linarith) (show 0 < x + y by linarith)]
 
@@ -46,5 +44,5 @@ NewTheorem TextII.sqrtCutProper
 
 Conclusion "
 ### 紙の証明
-切断の元 x より小さい y を取る。y が非正なら定義から入る。y が正なら 0 < y < x であり、x は正だから x² < 2 を満たす。よって y² < x² < 2 となり、やはり切断に入る。
+x が切断に入り y < x とします。y ≤ 0 なら y は入ります。0 < y なら x も正なので x² < 2 です。(x − y)(x + y) > 0 より y² < x² < 2 となり、この場合も y は入ります。
 "
