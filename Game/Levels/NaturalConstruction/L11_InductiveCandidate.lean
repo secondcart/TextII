@@ -7,30 +7,31 @@ Level 11
 Title "出発点 I 自身も候補に含まれる"
 
 Introduction "
-帰納的な集合 I を一つ固定し、その中の帰納的な部分集合すべてに共通する元を集めて ω とします。ω 自身も帰納的で、余分な元を持たないことを確認します。
+帰納的集合 `I` から、余分な元を取り除きたいと考えます。`I` の中で帰納的な部分集合を集めた族には、少なくとも一つ候補があるでしょうか。
 
-ここで示すのは `I ∈ TextII.inductiveSubsets z s I` です。
+`TextII.inductiveSubsets z s I` の元は、`J ⊆ I` と帰納性をともに満たす集合 `J` です。
 "
 
 /-- 出発点 I 自身も候補に含まれる。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) : I ∈ TextII.inductiveSubsets z s I := by
-  Hint "部分集合の条件と帰納性に分けます。"
+  Hint "候補の条件を、包含と帰納性に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "{I} 自身への包含を示します。"
+  Hint "`{I} ⊆ {I}` を示すために元と所属を受け取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "目標は `{x} ∈ {I}` です。同じ集合への所属です。"
+  Hint "所属先は変わっていません。今の仮定を渡します。"
   Hint (hidden := true) "入力例　`exact {hx}`"
   exact hx
-  Hint "{I} は帰納的と仮定されています。"
+  Hint "残った帰納性はどの仮定ですか。"
   Hint (hidden := true) "入力例　`exact {hI}`"
   exact hI
 
 NewDefinition TextII.inductiveSubsets
-NewTheorem TextII.firstThreeNotInductive
+NewTheorem TextII.inductiveCandidate
+DisabledTheorem TextII.inductiveCandidate
 
 Conclusion "
 ### 証明を振り返る
-I は自分自身の部分集合であり、仮定から帰納的です。したがって共通部分を取る候補の族には I 自身が入っています。
+`I ⊆ I` はいつでも成り立ち、`I` は仮定により帰納的です。したがって `I` 自身が候補です。部分集合にはもとの集合も含めます。
 "

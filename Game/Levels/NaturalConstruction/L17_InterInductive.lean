@@ -4,32 +4,31 @@ open Set
 
 World "NaturalConstruction"
 Level 17
-Title "帰納的集合の共通部分も帰納的"
+Title "二つの帰納的集合の共通部分"
 
 Introduction "
-帰納的な集合 I を一つ固定し、その中の帰納的な部分集合すべてに共通する元を集めて ω とします。ω 自身も帰納的で、余分な元を持たないことを確認します。
-
-ここで示すのは `TextII.IsInductiveSet z s (I ∩ K)` です。
+二つの帰納的集合 `I` と `K` があり、どちらが大きいかは分かりません。重なった部分だけでも、0 から次々と後者へ進めますか。
 "
 
-/-- 帰納的集合の共通部分も帰納的。 -/
+/-- 二つの帰納的集合の共通部分。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.IsInductiveSet z s (I ∩ K) := by
-  Hint "帰納性の二条件に分けます。"
+  Hint "共通部分について、初期条件と後者に関する閉性を分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "0 は両方の集合に属します。"
+  Hint "二つの帰納性の第一成分を組にします。"
   Hint (hidden := true) "入力例　`exact ⟨{hI}.1, {hK}.1⟩`"
   exact ⟨hI.1, hK.1⟩
-  Hint "共通部分の元を取ります。"
+  Hint "共通部分の元と、両方に入る証明を受け取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "両方の集合で後者についての閉性を使います。"
+  Hint "所属の二つの成分に、それぞれの集合の閉性を使います。"
   Hint (hidden := true) "入力例　`exact ⟨{hI}.2 {x} {hx}.1, {hK}.2 {x} {hx}.2⟩`"
   exact ⟨hI.2 x hx.1, hK.2 x hx.2⟩
 
-NewTheorem TextII.omegaSubsetI
+NewTheorem TextII.interInductive
+DisabledTheorem TextII.interInductive
 
 Conclusion "
 ### 証明を振り返る
-二つの帰納的集合にはともに 0 があります。両方にある元の後者もそれぞれに入るので、共通部分は帰納的です。
+0 は両方の集合に入ります。また、共通部分の元の後者は、両方の集合の閉性によって共通部分に残ります。よって `I ∩ K` は帰納的です。
 "

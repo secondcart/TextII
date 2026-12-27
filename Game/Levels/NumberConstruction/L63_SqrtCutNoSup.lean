@@ -52,7 +52,7 @@ Statement (hNoSquare : ∀ s : ℚ, s ^ 2 ≠ 2) : ¬ ∃ s : ℚ, IsLUB TextII.
   exact (not_lt_of_ge (hs.2 hub)) hlt'
 
 NewDefinition IsLUB upperBounds
-NewTheorem TextII.sqrtStepAbove Ne.symm lt_of_le_of_ne
+NewTheorem TextII.sqrtStepAbove lt_of_le_of_ne
 
 Conclusion "
 ### 証明を振り返る

@@ -5,23 +5,22 @@ open Set
 
 World "NaturalConstruction"
 Level 42
-Title "自作の加法と通常の加法：基底段階"
+Title "再帰による加法と通常の加法の一致を 0 で確かめる"
 
 Introduction "
-第二引数が 0 なら第一引数を返し、第二引数が一つ増えると答えも一つ増えるように加法を定めます。通常の加法との一致は第二引数に関して帰納します。
-
-ここで示すのは `TextII.addRec n 0 = n + 0` です。
+第41問で調べた計算は、いつでも通常の加法と一致するでしょうか。まず、第一引数を任意の `n` にしたまま、第二引数を 0 とします。
 "
 
-/-- 自作の加法と通常の加法：基底段階。 -/
+/-- 再帰による加法と通常の加法の一致を 0 で確かめる。 -/
 Statement (n : ℕ) : TextII.addRec n 0 = n + 0 := by
-  Hint "双方の0に関する規則を利用します。"
+  Hint "左辺には第39問の規則を、右辺には `Nat.add_zero` を使いましょう。"
   Hint (hidden := true) "入力例　`rw [TextII.addRecZero, Nat.add_zero]`"
   rw [TextII.addRecZero, Nat.add_zero]
 
-NewTheorem TextII.twoPlusTwo Nat.add_zero
+NewTheorem Nat.add_zero TextII.addRecEqZero
+DisabledTheorem TextII.addRecEqZero
 
 Conclusion "
 ### 証明を振り返る
-右の引数が 0 のとき、自作の加法も通常の加法も n を返します。同じ初期値を持つことが帰納法の基底です。
+再帰の初期値と通常の加法の `Nat.add_zero` を使うと、どちらも同じ `n` になります。これで第二引数に関する帰納法の基底が得られました。
 "

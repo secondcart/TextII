@@ -1,39 +1,40 @@
+import Game.Doc.Support
 import Game.Topics.NaturalConstruction
 
 open Set
-open scoped Classical
 
 World "NaturalConstruction"
 Level 35
-Title "Peanoの性質：後者写像は単射"
+Title "Peano の性質を示す　後者写像は単射"
 
 Introduction "
-第17回の `succInjective` は `Nat.succ` の単射性でした。今回は抽象的な後者の単射性なので `setSuccInjective` と名付けます。
+第34問で `x` と `y` の役割を交換すると、二つの対象が互いに属し合います。このような二元循環を禁じれば、後者から元を一意に復元できるでしょうか。
 
-この問題ではあらかじめ古典論理による場合分けを使えるようにしています。
+`Ne.symm hn` は `hn : x ≠ y` の向きを反転して `y ≠ x` を与えます。
 "
 
-/-- Peanoの性質：後者写像は単射。 -/
+/-- Peano の性質を示す　後者写像は単射。 -/
 Statement {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hCycle : ∀ x y : U, ¬ (E x y ∧ E y x)) : Function.Injective s := by
-  Hint "二つの後者が等しいと仮定します。"
+  Hint "単射性の定義に従い、二つの対象と後者の等式を受け取ります。"
   Hint (hidden := true) "入力例　`intro x y h`"
   intro x y h
-  Hint "{x} と {y} が異なると仮定します。"
+  Hint "背理法のために、もとの対象が異なると仮定します。"
   Hint (hidden := true) "入力例　`by_contra hn`"
   by_contra hn
-  Hint (strict := true) "後者の等号から {x} は {y} に属します。"
+  Hint (strict := true) "第34問に後者の等式と不等の仮定を渡します。"
   Hint (hidden := true) (strict := true) "入力例　`have hxy : {E} {x} {y} := TextII.succEqualMem {E} {s} {hs} {x} {y} {h} {hn}`"
   have hxy : E x y := TextII.succEqualMem E s hs x y h hn
-  Hint (strict := true) "逆方向の所属も同じ補題から得ます。"
-  Hint (hidden := true) (strict := true) "入力例　`have hyx : {E} {y} {x} := TextII.succEqualMem {E} {s} {hs} {y} {x} {h}.symm (fun heq => {hn} heq.symm)`"
-  have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (fun heq => hn heq.symm)
-  Hint "二元の所属循環は禁止されているので矛盾します。"
+  Hint (strict := true) "等式と不等の両方を反転し、第34問を逆の順序でも使いましょう。"
+  Hint (hidden := true) (strict := true) "入力例　`have hyx : {E} {y} {x} := TextII.succEqualMem {E} {s} {hs} {y} {x} {h}.symm (Ne.symm {hn})`"
+  have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (Ne.symm hn)
+  Hint "二方向の所属を組にすると `{hCycle}` を適用できます。"
   Hint (hidden := true) "入力例　`exact {hCycle} {x} {y} ⟨{hxy}, {hyx}⟩`"
   exact hCycle x y ⟨hxy, hyx⟩
 
-NewTheorem TextII.succEqualMem
+NewTheorem Ne.symm TextII.setSuccInjective
+DisabledTheorem TextII.setSuccInjective
 
 Conclusion "
 ### 証明を振り返る
-異なる二元の後者が等しければ、後者の所属条件から元の二元が互いに属し合います。二元循環を禁止する仮定に反するので元は一致します。
+一般の型 `U` で `x = y` を得るため、`by_contra` で排中律を使いました。異なると仮定すると、第34問を二方向に使って `E x y` と `E y x` を得ます。これは `hCycle` に反するので、後者が等しければもとの対象も等しくなります。
 "

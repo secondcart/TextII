@@ -4,29 +4,28 @@ open Set
 
 World "NaturalConstruction"
 Level 13
-Title "ω は0を含む"
+Title "ω は 0 を含む"
 
 Introduction "
-帰納的な集合 I を一つ固定し、その中の帰納的な部分集合すべてに共通する元を集めて ω とします。ω 自身も帰納的で、余分な元を持たないことを確認します。
-
-ここで示すのは `z ∈ TextII.omegaOf z s I` です。
+第12問の共通部分を取るとき、0 を含まない候補が一つでもあるでしょうか。各候補について何を仮定できるかに注目します。
 "
 
-/-- ω は0を含む。 -/
+/-- ω は 0 を含む。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) : z ∈ TextII.omegaOf z s I := by
-  Hint "全候補への所属を示します。"
+  Hint "第12問の同値で、0 がすべての候補に入ることを示す形にします。"
   Hint (hidden := true) "入力例　`apply (TextII.memOmega {z} {s} {I} {z}).mpr`"
   apply (TextII.memOmega z s I z).mpr
-  Hint "任意の帰納的部分集合を取ります。"
+  Hint "集合、その包含、帰納性を順に受け取ります。"
   Hint (hidden := true) "入力例　`intro J hJI hJ`"
   intro J hJI hJ
-  Hint "すべての帰納的集合は0を含みます。"
+  Hint "帰納性を表す仮定のどちらの成分が 0 の所属ですか。"
   Hint (hidden := true) "入力例　`exact {hJ}.1`"
   exact hJ.1
 
-NewTheorem TextII.memOmega
+NewTheorem TextII.omegaZero
+DisabledTheorem TextII.omegaZero
 
 Conclusion "
 ### 証明を振り返る
-帰納的な候補はどれも 0 を含みます。すべてに共通する元である 0 は、それらの共通部分 ω にも属します。
+候補はすべて帰納的なので、必ず `z` を含みます。よってその共通部分 ω にも `z` が入ります。この段階では `I` 自身の帰納性は使いません。
 "

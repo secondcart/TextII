@@ -4,30 +4,29 @@ open Set
 
 World "NaturalConstruction"
 Level 5
-Title "3 の元は0、1、2"
+Title "3 の元は 0、1、2"
 
 Introduction "
-空集合を 0 とし、集合 n に n 自身を新しい元として加えたものを後者 s(n) とします。所属と包含では、証明する条件がどう変わるでしょうか。
-
-左側から右側を導くときと、右側から左側を導くときで、使える仮定はどう変わるでしょうか。
+第4問の 2 をもう一度後者に進めると、3 の所属条件の括弧はどこに付きますか。
 "
 
-/-- 3 の元は0、1、2。 -/
+/-- 3 の元は 0、1、2。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.threeOf z s) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s := by
-  Hint "3 を2の後者に直します。目標を定義の中身で読み替えます。"
+  Hint "`TextII.threeOf` の最後の一回だけを見て、2 の後者に直します。"
   Hint (hidden := true) "入力例　`change {E} {x} ({s} (TextII.twoOf {z} {s})) ↔ _`"
   change E x (s (TextII.twoOf z s)) ↔ _
-  Hint "後者の所属条件を利用します。"
+  Hint "`{hs}` で新しく加わる 2 を切り分けます。"
   Hint (hidden := true) "入力例　`rw [{hs} (TextII.twoOf {z} {s}) {x}]`"
   rw [hs (TextII.twoOf z s) x]
-  Hint "2 の所属条件を代入します。"
+  Hint "選言の左側に残る 2 への所属に、第4問の定理を使います。"
   Hint (hidden := true) "入力例　`rw [TextII.memTwo {E} {z} {s} {hz} {hs} {x}]`"
   rw [TextII.memTwo E z s hz hs x]
 
 NewDefinition TextII.threeOf
-NewTheorem TextII.memTwo
+NewTheorem TextII.memThree
+DisabledTheorem TextII.memThree
 
 Conclusion "
 ### 紙の証明
-3 は 2 に 2 自身を加えた後者である。したがって 3 の元であるための必要十分条件は、2 の元であるか 2 そのものに等しいことである。2 の元は 0 と 1 なので三つの候補を得る。
+3 は 2 の後者です。したがって `x` が 3 に入るのは、2 に入るか、2 自身に等しいときです。第4問により前者は「0 または 1 に等しい」と言い換えられます。合わせて `3 = {0, 1, 2}` です。
 "

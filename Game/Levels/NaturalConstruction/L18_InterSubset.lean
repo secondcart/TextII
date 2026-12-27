@@ -4,24 +4,25 @@ open Set
 
 World "NaturalConstruction"
 Level 18
-Title "共通部分は左側の集合の部分集合"
+Title "共通部分を I の中で見る"
 
 Introduction "
-I と K の共通部分が I に含まれることを確認します。共通部分に入るという仮定から何が二つ分かるでしょうか。
+第17問の `I ∩ K` を ω の候補にするには、帰納性のほかに何を示す必要がありますか。ここでは帰納性をいったん外して考えます。
 "
 
-/-- 共通部分は左側の集合の部分集合。 -/
+/-- 共通部分を I の中で見る。 -/
 Statement {U : Type*} (I K : Set U) : I ∩ K ⊆ I := by
-  Hint "共通部分の元を取ります。"
+  Hint "包含を示すために、共通部分の元とその所属を受け取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "共通部分の所属条件の第一成分を使います。"
+  Hint "二つの所属のどちらが `{I}` への所属ですか。"
   Hint (hidden := true) "入力例　`exact {hx}.1`"
   exact hx.1
 
-NewTheorem TextII.interInductive
+NewTheorem TextII.natInterSubset
+DisabledTheorem TextII.natInterSubset
 
 Conclusion "
 ### 紙の証明
-共通部分に属する任意の元は I にも K にも属する。その第一の条件を取り出せば I に入ることが分かる。したがって共通部分は I に含まれる。
+`x ∈ I ∩ K` とすると、`x ∈ I` と `x ∈ K` がともに成り立ちます。最初の条件を取り出せば `x ∈ I` です。したがって `I ∩ K ⊆ I` です。
 "

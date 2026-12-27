@@ -7,39 +7,40 @@ Level 12
 Title "共通部分 ω への所属条件"
 
 Introduction "
-帰納的な集合 I を一つ固定し、その中の帰納的な部分集合すべてに共通する元を集めて ω とします。ω 自身も帰納的で、余分な元を持たないことを確認します。
+どの候補を選んでも残る元だけを集めると、何ができるでしょうか。第11問の族の共通部分 `⋂₀ TextII.inductiveSubsets z s I` を `TextII.omegaOf z s I` と定め、ω と書きます。
 
-ω は I の帰納的部分集合全体の共通部分です。I が帰納的なら候補は非空です。
+`Set.mem_sInter` は「共通部分に入る」を「族の全メンバーに入る」と読み替える定理です。
 "
 
 /-- 共通部分 ω への所属条件。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (x : U) : x ∈ TextII.omegaOf z s I ↔ ∀ J : Set U, J ⊆ I → TextII.IsInductiveSet z s J → x ∈ J := by
-  Hint "所属条件を両方向に証明します。"
+  Hint "共通部分から個々の候補へ進む向きと、逆向きに分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "共通部分の元と帰納的部分集合 J を取ります。"
+  Hint "ω への所属と、一つの候補を指定する集合・包含・帰納性を受け取ります。"
   Hint (hidden := true) "入力例　`intro hx J hJI hJ`"
   intro hx J hJI hJ
-  Hint "共通部分は各候補の部分集合です。"
+  Hint "`Set.mem_sInter.mp` に、包含と帰納性を組にした証明を渡します。"
   Hint (hidden := true) "入力例　`exact Set.mem_sInter.mp {hx} {J} ⟨{hJI}, {hJ}⟩`"
   exact Set.mem_sInter.mp hx J ⟨hJI, hJ⟩
-  Hint "逆に全候補への所属を仮定します。"
+  Hint "逆向きでは、どの候補にも入るという仮定を受け取ります。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "集合族の共通部分への所属条件を使います。"
+  Hint "共通部分に入るために必要な全称命題に戻しましょう。"
   Hint (hidden := true) "入力例　`apply Set.mem_sInter.mpr`"
   apply Set.mem_sInter.mpr
-  Hint "任意の候補 J を取ります。"
+  Hint "族の一員と、そのことの証明を受け取ります。"
   Hint (hidden := true) "入力例　`intro J hJ`"
   intro J hJ
-  Hint "目標は `{x} ∈ {J}` です。候補の二条件を使います。"
+  Hint "所属の証明を二つの条件に分けて、仮定に渡します。"
   Hint (hidden := true) "入力例　`exact {hx} {J} {hJ}.1 {hJ}.2`"
   exact hx J hJ.1 hJ.2
 
 NewDefinition TextII.omegaOf
-NewTheorem TextII.inductiveCandidate Set.mem_sInter
+NewTheorem Set.mem_sInter TextII.memOmega
+DisabledTheorem TextII.memOmega
 
 Conclusion "
 ### 証明を振り返る
-ω は I の帰納的部分集合すべての共通部分です。x がそこに入るには、どの候補 J を選んでも x ∈ J となることが必要十分です。
+ω に入ることは、`I` の部分集合で帰納的なものすべてに入ることと同値です。この所属条件を、ω の元を取り出すときにも、元が入ることを示すときにも使います。
 "

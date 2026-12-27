@@ -7,29 +7,28 @@ Level 15
 Title "ω 自身は帰納的集合"
 
 Introduction "
-帰納的な集合 I を一つ固定し、その中の帰納的な部分集合すべてに共通する元を集めて ω とします。ω 自身も帰納的で、余分な元を持たないことを確認します。
-
-ここで示すのは `TextII.IsInductiveSet z s (TextII.omegaOf z s I)` です。
+第13・14問の結論を並べると、第8問で定義したどの性質がそろいますか。
 "
 
 /-- ω 自身は帰納的集合。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) : TextII.IsInductiveSet z s (TextII.omegaOf z s I) := by
-  Hint "0の所属と後者への閉性を示します。"
+  Hint "`TextII.IsInductiveSet` の二つの条件に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "目標は `{z} ∈ TextII.omegaOf {z} {s} {I}` です。0の所属は証明済みです。"
+  Hint "0 については第13問を使います。"
   Hint (hidden := true) "入力例　`exact TextII.omegaZero {z} {s} {I}`"
   exact TextII.omegaZero z s I
-  Hint "任意の ω の元を取ります。"
+  Hint "閉性を示すために、元と ω への所属を仮定します。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint "後者についての閉性を適用します。"
+  Hint "この元を一つ先へ進めるには、第14問が使えます。"
   Hint (hidden := true) "入力例　`exact TextII.omegaSucc {z} {s} {I} {x} {hx}`"
   exact TextII.omegaSucc z s I x hx
 
-NewTheorem TextII.omegaSucc
+NewTheorem TextII.omegaInductive
+DisabledTheorem TextII.omegaInductive
 
 Conclusion "
 ### 証明を振り返る
-0 が入ることと、後者を取っても外に出ないことを示せたので、共通部分として作った ω 自身が帰納的です。
+0 が ω に入り、ω の元の後者も ω に入ります。この二条件をまとめたものが、ω 自身の帰納性です。
 "

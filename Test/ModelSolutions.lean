@@ -5784,48 +5784,48 @@ example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpe
   right
   rfl
 
--- 25.2 元の集合の元は後者にも属する
+-- 25.2 もとの元は後者にも属する
 example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x y : U) (hy : E y x) : E y (s x) := by
   apply (hs x y).mpr
   left
   exact hy
 
--- 25.3 1 の唯一の元は0
+-- 25.3 1 の唯一の元は 0
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.oneOf z s) ↔ x = z := by
   change E x (s z) ↔ x = z
   rw [hs z x]
   have hn : ¬ E x z := hz x
   simp [hn]
 
--- 25.4 2 の元は0と1
+-- 25.4 2 の元は 0 と 1
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.twoOf z s) ↔ x = z ∨ x = TextII.oneOf z s := by
   change E x (s (TextII.oneOf z s)) ↔ _
   rw [hs (TextII.oneOf z s) x]
   rw [TextII.memOne E z s hz hs x]
 
--- 25.5 3 の元は0、1、2
+-- 25.5 3 の元は 0、1、2
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : E x (TextII.threeOf z s) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s := by
   change E x (s (TextII.twoOf z s)) ↔ _
   rw [hs (TextII.twoOf z s) x]
   rw [TextII.memTwo E z s hz hs x]
 
--- 25.6 1 は2の元
+-- 25.6 1 は 2 の元
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : E (TextII.oneOf z s) (TextII.twoOf z s) := by
   exact TextII.selfMemSucc E s hs (TextII.oneOf z s)
 
--- 25.7 1 は2の部分集合
+-- 25.7 1 は 2 の部分集合
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hs : TextII.SuccMapSpec E s) : TextII.ObjectSubset E (TextII.oneOf z s) (TextII.twoOf z s) := by
   intro x hx
   exact TextII.memSuccOfMem E s hs (TextII.oneOf z s) x hx
 
--- 25.8 帰納的集合は1と2を含む
+-- 25.8 帰納的集合は 1 と 2 を含む
 example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) : s z ∈ I ∧ s (s z) ∈ I := by
   have h0 : z ∈ I := hI.1
   have h1 : s z ∈ I := hI.2 z h0
   have h2 : s (s z) ∈ I := hI.2 (s z) h1
   exact ⟨h1, h2⟩
 
--- 25.9 3 は0、1、2のどれでもない
+-- 25.9 3 は 0、1、2 のどれでもない
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (hNo : ∀ x : U, ¬ E x x) : TextII.threeOf z s ∉ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by
   intro h
   rw [Set.mem_insert_iff, Set.mem_insert_iff, Set.mem_singleton_iff] at h
@@ -5836,7 +5836,7 @@ example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.Em
   exact Or.inl (Or.inr h1)
   exact Or.inr h2
 
--- 25.10 0、1、2だけの集合は帰納的でない
+-- 25.10 0、1、2 だけの集合は帰納的でない
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (hNo : ∀ x : U, ¬ E x x) : ¬ TextII.IsInductiveSet z s ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by
   intro hI
   have h2 : TextII.twoOf z s ∈ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U) := by simp
@@ -5860,7 +5860,7 @@ example {U : Type*} (z : U) (s : U → U) (I : Set U) (x : U) : x ∈ TextII.ome
   intro J hJ
   exact hx J hJ.1 hJ.2
 
--- 25.13 ω は0を含む
+-- 25.13 ω は 0 を含む
 example {U : Type*} (z : U) (s : U → U) (I : Set U) : z ∈ TextII.omegaOf z s I := by
   apply (TextII.memOmega z s I z).mpr
   intro J hJI hJ
@@ -5885,19 +5885,19 @@ example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSe
   intro x hx
   exact Set.mem_sInter.mp hx I (TextII.inductiveCandidate z s I hI)
 
--- 25.17 帰納的集合の共通部分も帰納的
+-- 25.17 二つの帰納的集合の共通部分
 example {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.IsInductiveSet z s (I ∩ K) := by
   constructor
   exact ⟨hI.1, hK.1⟩
   intro x hx
   exact ⟨hI.2 x hx.1, hK.2 x hx.2⟩
 
--- 25.18 共通部分は左側の集合の部分集合
+-- 25.18 共通部分を I の中で見る
 example {U : Type*} (I K : Set U) : I ∩ K ⊆ I := by
   intro x hx
   exact hx.1
 
--- 25.19 ω は任意の帰納的集合の部分集合
+-- 25.19 ω はどの帰納的集合にも含まれる
 example {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.omegaOf z s I ⊆ K := by
   intro x hx
   have hSub : I ∩ K ⊆ I := TextII.natInterSubset I K
@@ -5905,7 +5905,7 @@ example {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductive
   have h : x ∈ I ∩ K := (TextII.memOmega z s I x).mp hx (I ∩ K) hSub hInd
   exact h.2
 
--- 25.20 ω は最初の帰納的集合の選び方に依存しない
+-- 25.20 ω は出発点の選び方に依存しない
 example {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductiveSet z s I) (hK : TextII.IsInductiveSet z s K) : TextII.omegaOf z s I = TextII.omegaOf z s K := by
   apply Set.Subset.antisymm
   apply TextII.omegaSubsetAny z s I _ hI
@@ -5913,7 +5913,7 @@ example {U : Type*} (z : U) (s : U → U) (I K : Set U) (hI : TextII.IsInductive
   apply TextII.omegaSubsetAny z s K _ hK
   exact TextII.omegaInductive z s I
 
--- 25.21 最小性から集合の形の数学的帰納法
+-- 25.21 ω の帰納的部分集合は ω に等しい
 example {U : Type*} (z : U) (s : U → U) (I : Set U) (A : Set U) (hI : TextII.IsInductiveSet z s I) (hSub : A ⊆ TextII.omegaOf z s I) (hA : TextII.IsInductiveSet z s A) : A = TextII.omegaOf z s I := by
   apply Set.Subset.antisymm
   exact hSub
@@ -5924,14 +5924,14 @@ example {U : Type*} (z : U) (s : U → U) (I : Set U) (P : U → Prop) : TextII.
   intro n hn
   exact hn.1
 
--- 25.23 基底段階と帰納段階から帰納的集合を作る
+-- 25.23 基底と帰納段階から集合の帰納性へ
 example {U : Type*} (z : U) (s : U → U) (I : Set U) (P : U → Prop) (h0 : P z) (hStep : ∀ n ∈ TextII.omegaOf z s I, P n → P (s n)) : TextII.IsInductiveSet z s (TextII.omegaPredicate z s I P) := by
   constructor
   exact ⟨TextII.omegaZero z s I, h0⟩
   intro n hn
   exact ⟨TextII.omegaSucc z s I n hn.1, hStep n hn.1 hn.2⟩
 
--- 25.24 数学的帰納法を最小性から導く
+-- 25.24 ω の最小性から数学的帰納法を導く
 example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) (P : U → Prop) (h0 : P z) (hStep : ∀ n ∈ TextII.omegaOf z s I, P n → P (s n)) : ∀ n ∈ TextII.omegaOf z s I, P n := by
   have hsub := TextII.omegaPredicateSubset z s I P
   have hind := TextII.omegaPredicateInductive z s I P h0 hStep
@@ -5940,12 +5940,12 @@ example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSe
   rw [← heq] at hn
   exact hn.2
 
--- 25.25 0 の元はすべて ω に属する
+-- 25.25 帰納法の基底で 0 の元を調べる
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hz : TextII.EmptySpec E z) : ∀ x : U, E x z → x ∈ TextII.omegaOf z s I := by
   intro x hx
   exact False.elim (hz x hx)
 
--- 25.26 後者の元も ω に属する
+-- 25.26 帰納段階で後者の元を調べる
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hs : TextII.SuccMapSpec E s) (n : U) (hn : n ∈ TextII.omegaOf z s I) (ih : ∀ x : U, E x n → x ∈ TextII.omegaOf z s I) : ∀ x : U, E x (s n) → x ∈ TextII.omegaOf z s I := by
   intro x hx
   rcases (hs n x).mp hx with hm | heq
@@ -5959,7 +5959,7 @@ example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hI
   exact TextII.omegaMembersBase E z s I hz
   exact TextII.omegaMembersStep E z s I hs
 
--- 25.28 1からの帰納法：0を追加しても ω の部分集合
+-- 25.28 1 からの帰納法に向けて 0 を補う
 example {U : Type*} (z : U) (s : U → U) (I : Set U) (A : Set U) (hSub : A ⊆ TextII.positivePart z s I) : TextII.adjoinZero z A ⊆ TextII.omegaOf z s I := by
   intro x hx
   rcases hx with ha | heq
@@ -5967,7 +5967,7 @@ example {U : Type*} (z : U) (s : U → U) (I : Set U) (A : Set U) (hSub : A ⊆ 
   rw [heq]
   exact TextII.omegaZero z s I
 
--- 25.29 1からの帰納法：0を追加した集合は帰納的
+-- 25.29 0 を補った集合の帰納性
 example {U : Type*} (z : U) (s : U → U) (A : Set U) (h1 : s z ∈ A) (hStep : ∀ n ∈ A, s n ∈ A) : TextII.IsInductiveSet z s (TextII.adjoinZero z A) := by
   constructor
   exact Or.inr rfl
@@ -5977,7 +5977,7 @@ example {U : Type*} (z : U) (s : U → U) (A : Set U) (h1 : s z ∈ A) (hStep : 
   rw [heq]
   exact Or.inl h1
 
--- 25.30 1から始まる数学的帰納法
+-- 25.30 1 から始まる数学的帰納法
 example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSet z s I) (A : Set U) (hSub : A ⊆ TextII.positivePart z s I) (h1 : s z ∈ A) (hStep : ∀ n ∈ A, s n ∈ A) : A = TextII.positivePart z s I := by
   have hsub := TextII.adjoinZeroSubset z s I A hSub
   have hind := TextII.adjoinZeroInductive z s A h1 hStep
@@ -5991,26 +5991,26 @@ example {U : Type*} (z : U) (s : U → U) (I : Set U) (hI : TextII.IsInductiveSe
   exact ha
   exact False.elim (hx.2 hz)
 
--- 25.31 教材用モデル：0には元がない
+-- 25.31 自然数のモデルで 0 の空性を確かめる
 example : TextII.EmptySpec TextII.natMem 0 := by
   intro x hx
   change x < 0 at hx
   omega
 
--- 25.32 教材用モデル：後者の所属条件
+-- 25.32 自然数のモデルで後者の所属条件を確かめる
 example : TextII.SuccMapSpec TextII.natMem Nat.succ := by
   intro x y
   change y < Nat.succ x ↔ y < x ∨ y = x
   omega
 
--- 25.33 Peanoの性質：後者は0にならない
+-- 25.33 Peano の性質を示す　後者は 0 にならない
 example {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (hz : TextII.EmptySpec E z) (hs : TextII.SuccMapSpec E s) (x : U) : s x ≠ z := by
   intro h
   have hx : E x (s x) := TextII.selfMemSucc E s hs x
   rw [h] at hx
   exact hz x hx
 
--- 25.34 後者が等しく元が異なるなら所属が成立する
+-- 25.34 後者が等しく元が異なるときの所属
 example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (x y : U) (h : s x = s y) (hne : x ≠ y) : E x y := by
   have hx : E x (s x) := TextII.selfMemSucc E s hs x
   rw [h] at hx
@@ -6018,50 +6018,50 @@ example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpe
   exact hm
   exact False.elim (hne heq)
 
--- 25.35 Peanoの性質：後者写像は単射
+-- 25.35 Peano の性質を示す　後者写像は単射
 example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hCycle : ∀ x y : U, ¬ (E x y ∧ E y x)) : Function.Injective s := by
-  classical
   intro x y h
   by_contra hn
   have hxy : E x y := TextII.succEqualMem E s hs x y h hn
-  have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (fun heq => hn heq.symm)
+  have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (Ne.symm hn)
   exact hCycle x y ⟨hxy, hyx⟩
 
--- 25.36 正則性公理から後者の単射性を得る
+-- 25.36 対の公理と正則性から後者の単射性へ
 example {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : Function.Injective s := by
   apply TextII.setSuccInjective E s hs
   intro x y
   exact TextII.noTwoCycle E hPair hFound x y
 
--- 25.37 通常の自然数：後者は0にならない
+-- 25.37 自然数のモデルで後者が 0 にならないことを示す
 example (n : ℕ) : Nat.succ n ≠ 0 := by
   exact TextII.succNotZero TextII.natMem 0 Nat.succ TextII.natEmpty TextII.natSuccessor n
 
--- 25.38 通常の自然数：後者の等号から元の等号
+-- 25.38 自然数のモデルで後者の等号から元の等号へ
 example (m n : ℕ) (h : Nat.succ m = Nat.succ n) : m = n := by
-  exact TextII.succInjective h
+  have hc : ∀ x y : ℕ, ¬ (TextII.natMem x y ∧ TextII.natMem y x) := by intro x y hxy; change x < y ∧ y < x at hxy; omega
+  exact TextII.setSuccInjective TextII.natMem Nat.succ TextII.natSuccessor hc h
 
--- 25.39 再帰による加法：0を加える
+-- 25.39 再帰による加法で 0 を加える
 example (n : ℕ) : TextII.addRec n 0 = n := by
   rfl
 
--- 25.40 再帰による加法：後者を加える
+-- 25.40 再帰による加法で後者を加える
 example (n k : ℕ) : TextII.addRec n (Nat.succ k) = Nat.succ (TextII.addRec n k) := by
   rfl
 
--- 25.41 再帰規則だけで2+2=4
+-- 25.41 再帰規則だけで 2 + 2 = 4 を計算する
 example : TextII.addRec 2 2 = 4 := by
   rw [TextII.addRecSucc, TextII.addRecSucc, TextII.addRecZero]
 
--- 25.42 自作の加法と通常の加法：基底段階
+-- 25.42 再帰による加法と通常の加法の一致を 0 で確かめる
 example (n : ℕ) : TextII.addRec n 0 = n + 0 := by
   rw [TextII.addRecZero, Nat.add_zero]
 
--- 25.43 自作の加法と通常の加法：帰納段階
+-- 25.43 加法の一致を一つ先に進める
 example (n k : ℕ) (ih : TextII.addRec n k = n + k) : TextII.addRec n (Nat.succ k) = n + Nat.succ k := by
   rw [TextII.addRecSucc, Nat.add_succ, ih]
 
--- 25.44 総仕上げ：自作の加法は通常の加法と一致する
+-- 25.44 再帰で定めた加法は通常の加法と一致する
 example (n k : ℕ) : TextII.addRec n k = n + k := by
   revert k
   apply TextII.natInduction

@@ -7,29 +7,28 @@ Level 14
 Title "ω は後者について閉じている"
 
 Introduction "
-帰納的な集合 I を一つ固定し、その中の帰納的な部分集合すべてに共通する元を集めて ω とします。ω 自身も帰納的で、余分な元を持たないことを確認します。
-
-全候補に後者が属することを示します。
+`x` がすべての候補に残るとします。その後者 `s x` も、一つも漏れずに同じ候補に入るでしょうか。
 "
 
 /-- ω は後者について閉じている。 -/
 Statement {U : Type*} (z : U) (s : U → U) (I : Set U) (x : U) (hx : x ∈ TextII.omegaOf z s I) : s x ∈ TextII.omegaOf z s I := by
-  Hint "全候補に後者が属することを示します。"
+  Hint "`{s} {x}` について第12問の所属条件を逆向きに使います。"
   Hint (hidden := true) "入力例　`apply (TextII.memOmega {z} {s} {I} ({s} {x})).mpr`"
   apply (TextII.memOmega z s I (s x)).mpr
-  Hint "任意の帰納的部分集合を取ります。"
+  Hint "候補を一つ固定し、包含と帰納性を仮定します。"
   Hint (hidden := true) "入力例　`intro J hJI hJ`"
   intro J hJI hJ
-  Hint (strict := true) "共通部分の元は {J} にも属します。"
+  Hint (strict := true) "今度は第12問の順方向で、`{hx}` から `{x} ∈ {J}` を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hxJ : {x} ∈ {J} := (TextII.memOmega {z} {s} {I} {x}).mp {hx} {J} {hJI} {hJ}`"
   have hxJ : x ∈ J := (TextII.memOmega z s I x).mp hx J hJI hJ
-  Hint "目標は `{s} {x} ∈ {J}` です。{J} の帰納性を利用します。"
+  Hint "`{J}` の中で、もとの元から後者に進む規則を使いましょう。"
   Hint (hidden := true) "入力例　`exact {hJ}.2 {x} {hxJ}`"
   exact hJ.2 x hxJ
 
-NewTheorem TextII.omegaZero
+NewTheorem TextII.omegaSucc
+DisabledTheorem TextII.omegaSucc
 
 Conclusion "
 ### 証明を振り返る
-x が ω に入ればすべての候補に属します。各候補が後者を含むため、x の後者もすべてに共通し ω に入ります。
+候補 `J` を固定すると、`x ∈ ω` から `x ∈ J` が得られます。`J` は帰納的なので `s x ∈ J` です。これがどの候補でも成り立つため、`s x ∈ ω` です。
 "

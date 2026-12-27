@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80), ('CantorTheorem', 32), ('NaiveSetTheory', 27), ('ZFCAxioms', 43), ('ChoiceAxiom', 59)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80), ('CantorTheorem', 32), ('NaiveSetTheory', 27), ('ZFCAxioms', 43), ('ChoiceAxiom', 59), ('NaturalConstruction', 55)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -177,6 +177,15 @@ def main():
             assert description.strip() in doc['content'], path
             if name == 'TextII.omitTwoNotSubset':
                 assert doc['introducedIn'] == [{'world': world, 'level': 16}], path
+    # Ne.symm moved from world 26 to the abstract successor proof in world 25.
+    ne_doc = json.loads((DATA / 'doc__theorem__Ne.symm.json').read_text(encoding='utf-8'))
+    assert ne_doc['introducedIn'] == [{'world': 'NaturalConstruction', 'level': 35}]
+    assert 'Ne.symm (h : a ≠ b) : b ≠ a' in ne_doc['content']
+    for world, number, locked in [('NaturalConstruction', 34, True), ('NaturalConstruction', 35, False),
+                                  ('NumberConstruction', 63, False)]:
+        path = DATA / f'level__{world}__{number}.json'
+        entries_ne = [t for t in json.loads(path.read_text(encoding='utf-8'))['theorems'] if t['name'] == 'Ne.symm']
+        assert len(entries_ne) == 1 and entries_ne[0]['locked'] == locked and not entries_ne[0]['disabled'], path
     # Verify the published text and the actual unlock points of the new map tools.
     tactic = json.loads((DATA / 'doc__tactic__funext.json').read_text(encoding='utf-8'))
     assert all(x in tactic['content'] for x in ('`funext x`', '`f x = g x`', '`ext x`', '`x ∈ S ↔ x ∈ T`'))
@@ -374,6 +383,21 @@ def main():
         37: ('h1J', 'oneIn'), 38: ('hb', 'second'), 39: ('ha', 'member'), 40: ('h2', 'first'),
         41: ('hne', 'inhabited')
     }
+    introduced25 = {}
+    natural_keys = set(re.findall(r'^(?:Definition|Theorem)Doc (\S+) as ',
+                                  (ROOT / 'Game/Topics/NaturalConstruction.lean').read_text(encoding='utf-8'), re.M))
+    renames25 = {
+        3: ('hn', 'emptyAt'), 7: ('hx', 'oneMem'), 8: ('h1', 'oneIn'),
+        9: ('h', 'candidate'), 10: ('h2', 'inTriple'), 11: ('hx', 'member'),
+        12: ('hJI', 'inside'), 14: ('hxJ', 'inCandidate'), 15: ('hx', 'inOmega'),
+        16: ('hx', 'member'), 17: ('hx', 'inBoth'), 18: ('hx', 'inBoth'),
+        19: ('hSub', 'inside'), 22: ('hn', 'member'), 23: ('hn', 'satisfies'),
+        24: ('heq', 'allOfOmega'), 25: ('hx', 'inZero'), 26: ('heq', 'newElement'),
+        28: ('ha', 'inA'), 29: ('heq', 'fromZero'), 30: ('hxO', 'inOmega'),
+        31: ('hx', 'below'), 32: ('x', 'index'), 33: ('hx', 'selfMem'),
+        34: ('hx', 'member'), 35: ('hn', 'distinct'), 36: ('x', 'leftObj'),
+        38: ('hc', 'noCycle')
+    }
     levels = steps = flexible = detours = with_saved = 0
     for world in re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M):
         files = sorted((ROOT / 'Game/Levels' / world).glob('L*.lean'))
@@ -382,7 +406,7 @@ def main():
             src = file.read_text(encoding='utf-8')
             data = json.loads((DATA / f'level__{world}__{index}.json').read_text(encoding='utf-8'))
             assert data['module'] == f'Game.Levels.{world}.{file.stem}', file
-            if world in ('CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom'):
+            if world in ('CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction'):
                 for field in ('introduction', 'conclusion'):
                     passage = src.split('\n' + field.capitalize() + ' "\n', 1)[1].split('\n"', 1)[0]
                     assert data[field].strip() == passage, (file, field, 'exported text')
@@ -390,12 +414,14 @@ def main():
                     # This last result has no following level on which to unlock it.
                     last = [t for t in data['theorems'] if t['name'] == 'TextII.cantorNoReverseEmbedding']
                     assert len(last) == 1 and last[0]['disabled'], (file, 'using the goal itself')
-            if world in ('NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom'):
+            if world in ('NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction'):
                 current = {'NaiveSetTheory': introduced22, 'ZFCAxioms': introduced23,
-                           'ChoiceAxiom': introduced24}[world]
+                           'ChoiceAxiom': introduced24, 'NaturalConstruction': introduced25}[world]
                 for kind, fields in [('Definition', 'definitions'), ('Theorem', 'theorems')]:
                     for new in re.findall(r'^New' + kind + r' (.+)$', src, re.M):
                         for key in new.split():
+                            if world == 'NaturalConstruction' and key not in natural_keys:
+                                continue
                             if world == 'ChoiceAxiom' and key not in choice_keys:
                                 continue
                             assert key not in current, (file, 'duplicate unlock', key)
@@ -412,6 +438,20 @@ def main():
                     assert not item['locked'] and not item['hidden'], (file, key)
                     if kind == 'theorems' and first == index and key.startswith('TextII.'):
                         assert item['disabled'], (file, 'using the goal itself', key)
+                if world == 'NaturalConstruction':
+                    for key, (kind, first) in current.items():
+                        if kind == 'theorems' and first < index:
+                            assert not items[kind][key]['disabled'], (file, 'previous theorem still disabled', key)
+                    blocked = {v['name'] for v in data['tactics'] if v['disabled']}
+                    assert blocked == ({'rfl', 'decide', 'norm_num', 'omega', 'simp'} if index == 41 else set()), file
+                    assert ('TextII.succInjective' in disabled) == (index == 38), file
+                    needed = {35: ('Ne.symm',), 38: ('TextII.natSuccessor', 'TextII.setSuccInjective'),
+                              41: ('TextII.addRecZero', 'TextII.addRecSucc'), 44: ('TextII.natInduction',)}
+                    for key in needed.get(index, ()):
+                        usable = items['theorems'][key]
+                        assert not usable['disabled'] and not usable['locked'], (file, key)
+                    if index == 41:
+                        assert any(t['name'] == 'rw' and not t['locked'] for t in data['tactics']), file
                 if world == 'NaiveSetTheory' and index == 27:
                     assert set(disabled) == {'TextII.' + k for k in ('russellSelf', 'russellContradiction',
                                              'noRussellObject', 'cantorNotIffNot', 'russellDirect')}, file
@@ -525,7 +565,8 @@ def main():
             if world == 'NaiveSetTheory' and index in renames22:
                 old, new = renames22[index]
                 replay([re.sub(r'\b' + old + r'\b', new, t) for t in proof], check_from=1)
-            renamed_vars = {'ZFCAxioms': renames23, 'ChoiceAxiom': renames24}.get(world, {})
+            renamed_vars = {'ZFCAxioms': renames23, 'ChoiceAxiom': renames24,
+                            'NaturalConstruction': renames25}.get(world, {})
             if index in renamed_vars:
                 old, new = renamed_vars[index]
                 pattern = re.compile(r'\b' + old + r'\b')
@@ -547,6 +588,7 @@ def main():
                 with_saved += 1
             levels += 1
             steps += len(proof)
+    assert len(natural_keys) == 55 and introduced25.keys() == natural_keys
     assert len(choice_keys) == 59 and introduced24.keys() == choice_keys
     assert len(introduced22) == 27 and len(introduced23) == 43
     assert levels == game['tile']['levels'] == len(list(DATA.glob('level__*.json')))
@@ -575,10 +617,12 @@ def main():
     print('PASS: 32 world 21 inventory descriptions, 33 exported levels, 17 unlock checks and 7 renamed proofs.')
     print(f'PASS: {len(introduced22)} world 22 inventory descriptions and unlocks, 27 exported levels, '
           f'local restrictions and {len(renames22)} renamed proofs.')
-    print(f'PASS: {len(introduced24)} world 24 inventory descriptions and unlocks, 42 exported levels, '
-          f'local restrictions and {len(renames24)} renamed proofs.')
     print(f'PASS: {len(introduced23)} world 23 inventory descriptions and unlocks, 35 exported levels, '
           f'local restrictions and {len(renames23)} renamed proofs.')
+    print(f'PASS: {len(introduced24)} world 24 inventory descriptions and unlocks, 42 exported levels, '
+          f'local restrictions and {len(renames24)} renamed proofs.')
+    print(f'PASS: {len(introduced25)} world 25 inventory descriptions and unlocks, 44 exported levels, '
+          f'local restrictions and {len(renames25)} renamed proofs.')
 
 
 if __name__ == '__main__':

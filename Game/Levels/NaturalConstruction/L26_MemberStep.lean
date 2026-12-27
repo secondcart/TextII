@@ -4,35 +4,34 @@ open Set
 
 World "NaturalConstruction"
 Level 26
-Title "後者の元も ω に属する"
+Title "帰納段階で後者の元を調べる"
 
 Introduction "
-自然数を集合として作ったので、その中の元がどこに属するかを考えられます。後者の元を、前からあった元と今回加えた元に分けて考えてください。
-
-元の集合の元か元の集合自身かに分けます。
+`n ∈ ω` とし、`n` の元はすべて ω に属すると仮定します。`s n` に加わる元には、この帰納法の仮定をそのまま使えるでしょうか。
 "
 
-/-- 後者の元も ω に属する。 -/
+/-- 帰納段階で後者の元を調べる。 -/
 Statement {U : Type*} (E : U → U → Prop) (z : U) (s : U → U) (I : Set U) (hs : TextII.SuccMapSpec E s) (n : U) (hn : n ∈ TextII.omegaOf z s I) (ih : ∀ x : U, E x n → x ∈ TextII.omegaOf z s I) : ∀ x : U, E x (s n) → x ∈ TextII.omegaOf z s I := by
-  Hint "後者の任意の元を取ります。"
+  Hint "後者に入る対象を一つ受け取ります。"
   Hint (hidden := true) "入力例　`intro x hx`"
   intro x hx
-  Hint (strict := true) "元の集合の元か元の集合自身かに分けます。"
+  Hint (strict := true) "`{hs}` の順方向で、古い元と新しく加えた元に場合分けします。"
   Hint (hidden := true) (strict := true) "入力例　`rcases ({hs} {n} {x}).mp {hx} with hm | heq`"
   rcases (hs n x).mp hx with hm | heq
-  Hint "元の集合の元の場合は帰納法の仮定を使います。"
+  Hint "もともと `{n}` に入っていた元には帰納法の仮定が使えます。"
   Hint (hidden := true) "入力例　`exact {ih} {x} {hm}`"
   exact ih x hm
-  Hint "集合自身に等しい場合は {n} に置き換えます。"
+  Hint "新しく加えた元なら、等式で `{x}` を `{n}` に替えます。"
   Hint (hidden := true) "入力例　`rw [{heq}]`"
   rw [heq]
-  Hint "{n} は ω に属すると仮定されています。"
+  Hint "`{n}` 自身の ω への所属はどの仮定ですか。"
   Hint (hidden := true) "入力例　`exact {hn}`"
   exact hn
 
-NewTheorem TextII.omegaMembersBase
+NewTheorem TextII.omegaMembersStep
+DisabledTheorem TextII.omegaMembersStep
 
 Conclusion "
 ### 紙の証明
-s(n) の元 x は、もともと n に入っていた元か、後から加えた n 自身のいずれかである。前者なら帰納法の仮定から x は ω に入る。後者なら n 自身が ω に入るという前提を使う。
+`x` が `s n` に属するとします。`x` がもともと `n` の元なら、帰納法の仮定で ω に入ります。`x = n` なら、`n ∈ ω` から同じ結論が得られます。これで後者の元をすべて調べました。
 "

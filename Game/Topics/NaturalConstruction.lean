@@ -234,11 +234,10 @@ theorem succEqualMem {U : Type*} (E : U → U → Prop) (s : U → U) (hs : Text
   exact False.elim (hne heq)
 
 theorem setSuccInjective {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hCycle : ∀ x y : U, ¬ (E x y ∧ E y x)) : Function.Injective s := by
-  classical
   intro x y h
   by_contra hn
   have hxy : E x y := TextII.succEqualMem E s hs x y h hn
-  have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (fun heq => hn heq.symm)
+  have hyx : E y x := TextII.succEqualMem E s hs y x h.symm (Ne.symm hn)
   exact hCycle x y ⟨hxy, hyx⟩
 
 theorem succInjectiveOfFoundation {U : Type*} (E : U → U → Prop) (s : U → U) (hs : TextII.SuccMapSpec E s) (hPair : TextII.PairAxiom E) (hFound : TextII.FoundationAxiom E) : Function.Injective s := by
@@ -269,113 +268,387 @@ theorem addRecEq (n k : ℕ) : TextII.addRec n k = n + k := by
 
 end TextII
 
-/-- 任意の集合 x について s x が第23回の後者の条件を満たすことを表します。 -/
+/--
+`TextII.SuccMapSpec E s = (∀ x y, E y (s x) ↔ E y x ∨ y = x)`
+
+`hs x y` は後者 `s x` に `y` が入る条件です。`(hs x y).mp` で二つの場合に分け、`.mpr` でどちらか一方から所属を示します。
+-/
 DefinitionDoc TextII.SuccMapSpec as "TextII.SuccMapSpec"
-/-- 0の後者です。 -/
+
+/--
+`TextII.oneOf z s = s z`
+
+`z` を空集合、`s` を後者とすれば、1 の元は 0 だけです。`change E x (s z) ↔ x = z` とすると後者の条件を使えます。
+-/
 DefinitionDoc TextII.oneOf as "TextII.oneOf"
-/-- 1の後者です。 -/
+
+/--
+`TextII.twoOf z s = s (s z)`
+
+2 を 1 の後者として読みます。`E x (TextII.twoOf z s)` の末尾は `E x (s (TextII.oneOf z s))` と書けます。
+-/
 DefinitionDoc TextII.twoOf as "TextII.twoOf"
-/-- 2の後者です。 -/
+
+/--
+`TextII.threeOf z s = s (s (s z))`
+
+`s (TextII.twoOf z s)` と見れば、3 の元を調べるときに 2 の所属条件を再利用できます。
+-/
 DefinitionDoc TextII.threeOf as "TextII.threeOf"
-/-- 0を含み後者について閉じている集合です。 -/
+
+/--
+`TextII.IsInductiveSet z s I = (z ∈ I ∧ ∀ x ∈ I, s x ∈ I)`
+
+`hI.1` が出発点の所属を、`hI.2 x hx` が `x ∈ I` から次の `s x ∈ I` を与えます。
+-/
 DefinitionDoc TextII.IsInductiveSet as "TextII.IsInductiveSet"
-/-- I の帰納的部分集合全体です。 -/
+
+/--
+`TextII.inductiveSubsets z s I = {J | J ⊆ I ∧ TextII.IsInductiveSet z s J}`
+
+`J` は集合族の一員です。所属の証明 `hJ` から `hJ.1` で包含を、`hJ.2` で帰納性を取り出します。
+-/
 DefinitionDoc TextII.inductiveSubsets as "TextII.inductiveSubsets"
-/-- 帰納的部分集合全体の共通部分です。 -/
+
+/--
+`TextII.omegaOf z s I = ⋂₀ TextII.inductiveSubsets z s I`
+
+`I` の中のすべての帰納的部分集合に共通する元を集めます。`TextII.memOmega` を使うと、一つ一つの候補への所属に言い換えられます。
+-/
 DefinitionDoc TextII.omegaOf as "TextII.omegaOf"
-/-- ω のうち述語 P を満たす元を集めた集合です。 -/
+
+/--
+`TextII.omegaPredicate z s I P = {n | n ∈ TextII.omegaOf z s I ∧ P n}`
+
+`hn` がこの集合への所属なら、`hn.1` で ω への所属、`hn.2` で `P n` が得られます。性質に関する帰納法を集合の問題に移せます。
+-/
 DefinitionDoc TextII.omegaPredicate as "TextII.omegaPredicate"
-/-- 既存の自然数の大小関係を所属関係に見立てた教材用モデルです。 -/
+
+/--
+`TextII.natMem m n = (m < n)`
+
+自然数を小さい数すべての集合と見るモデルです。`h : TextII.natMem m n` は `change m < n at h` で不等式に戻せます。
+-/
 DefinitionDoc TextII.natMem as "TextII.natMem"
-/-- ω から0だけを除いた部分集合です。 -/
+
+/--
+`TextII.positivePart z s I = TextII.omegaOf z s I \ {z}`
+
+`hx` がこの差集合への所属なら、`hx.1` は ω への所属、`hx.2` は `x ∉ {z}` を表します。
+-/
 DefinitionDoc TextII.positivePart as "TextII.positivePart"
-/-- A に0を追加した集合。A と一元集合の和集合です。 -/
+
+/--
+`TextII.adjoinZero z A = {x | x ∈ A ∨ x = z}`
+
+`rcases hx with ha | heq` で、もとの `A` に入る場合と `z` に等しい場合に分けます。
+-/
 DefinitionDoc TextII.adjoinZero as "TextII.adjoinZero"
-/-- 第二引数について再帰的に定義した加法です。 -/
+
+/--
+`TextII.addRec n (k + 1) = Nat.succ (TextII.addRec n k)`
+
+初期値は `TextII.addRec n 0 = n` です。第一引数を固定し、第二引数を一つ減らすたびに結果に `Nat.succ` を一つ付けます。
+-/
 DefinitionDoc TextII.addRec as "TextII.addRec"
-/-- 集合自身は後者に属する。 -/
+
+/--
+`TextII.selfMemSucc E s : TextII.SuccMapSpec E s → ∀ x : U, E x (s x)`
+
+`TextII.selfMemSucc E s hs x` は後者の条件の右側に `x = x` を入れた結果です。`x` の元が一つもなくても使えます。
+-/
 TheoremDoc TextII.selfMemSucc as "TextII.selfMemSucc"
-/-- 元の集合の元は後者にも属する。 -/
+
+/--
+`TextII.memSuccOfMem E s : TextII.SuccMapSpec E s → ∀ x y : U, E y x → E y (s x)`
+
+`TextII.memSuccOfMem E s hs x y hy` は `hy : E y x` を後者への所属に移します。後者の条件の左側を使います。
+-/
 TheoremDoc TextII.memSuccOfMem as "TextII.memSuccOfMem"
-/-- 1 の唯一の元は0。 -/
+
+/--
+`TextII.memOne E z s : TextII.EmptySpec E z → TextII.SuccMapSpec E s → ∀ x : U, (E x (TextII.oneOf z s) ↔ x = z)`
+
+`rw [TextII.memOne E z s hz hs x]` で、1 への所属を 0 との等号に直します。空性 `hz` で古い元の可能性が消えます。
+-/
 TheoremDoc TextII.memOne as "TextII.memOne"
-/-- 2 の元は0と1。 -/
+
+/--
+`TextII.memTwo E z s : TextII.EmptySpec E z → TextII.SuccMapSpec E s → ∀ x : U, (E x (TextII.twoOf z s) ↔ x = z ∨ x = TextII.oneOf z s)`
+
+`(TextII.memTwo E z s hz hs x).mp hx` で、2 の元 `x` が 0 か 1 のどちらかだと分かります。
+-/
 TheoremDoc TextII.memTwo as "TextII.memTwo"
-/-- 3 の元は0、1、2。 -/
+
+/--
+`TextII.memThree E z s : TextII.EmptySpec E z → TextII.SuccMapSpec E s → ∀ x : U, (E x (TextII.threeOf z s) ↔ (x = z ∨ x = TextII.oneOf z s) ∨ x = TextII.twoOf z s)`
+
+`(TextII.memThree E z s hz hs x).mpr` に、`x` が 0、1、2 のどれかに等しいという証明を渡します。最初の二つが括弧の中です。
+-/
 TheoremDoc TextII.memThree as "TextII.memThree"
-/-- 1 は2の元。 -/
+
+/--
+`TextII.oneMemTwo E z s : TextII.SuccMapSpec E s → E (TextII.oneOf z s) (TextII.twoOf z s)`
+
+`TextII.oneMemTwo E z s hs` は 1 自身が 2 に属することを表します。`x` がその後者に入る事実を 1 に使います。
+-/
 TheoremDoc TextII.oneMemTwo as "TextII.oneMemTwo"
-/-- 1 は2の部分集合。 -/
+
+/--
+`TextII.oneSubsetTwo E z s : TextII.SuccMapSpec E s → TextII.ObjectSubset E (TextII.oneOf z s) (TextII.twoOf z s)`
+
+`TextII.oneSubsetTwo E z s hs x hx` は、1 の任意の元 `x` が 2 にも属することを示します。`ObjectSubset` は元を一つずつ比べる関係です。
+-/
 TheoremDoc TextII.oneSubsetTwo as "TextII.oneSubsetTwo"
-/-- 帰納的集合は1と2を含む。 -/
+
+/--
+`TextII.firstTwoMem z s I : TextII.IsInductiveSet z s I → s z ∈ I ∧ s (s z) ∈ I`
+
+`(TextII.firstTwoMem z s I hI).2` で 2 の所属が得られます。帰納的集合の条件を `z` から二度使います。
+-/
 TheoremDoc TextII.firstTwoMem as "TextII.firstTwoMem"
-/-- 3 は0、1、2のどれでもない。 -/
+
+/--
+`TextII.threeNotMember E z s : TextII.EmptySpec E z → TextII.SuccMapSpec E s → (∀ x : U, ¬ E x x) → TextII.threeOf z s ∉ ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U)`
+
+`hNo` はすべての自己所属を禁じます。`TextII.threeNotMember E z s hz hs hNo` は 3 が候補のどれかなら自分に属してしまうことを使います。
+-/
 TheoremDoc TextII.threeNotMember as "TextII.threeNotMember"
-/-- 0、1、2だけの集合は帰納的でない。 -/
+
+/--
+`TextII.firstThreeNotInductive E z s : TextII.EmptySpec E z → TextII.SuccMapSpec E s → (∀ x : U, ¬ E x x) → ¬ TextII.IsInductiveSet z s ({z, TextII.oneOf z s, TextII.twoOf z s} : Set U)`
+
+`TextII.firstThreeNotInductive E z s hz hs hNo` は、2 は含むのにその後者が抜けていることから帰納性を否定します。
+-/
 TheoremDoc TextII.firstThreeNotInductive as "TextII.firstThreeNotInductive"
-/-- 出発点 I 自身も候補に含まれる。 -/
+
+/--
+`TextII.inductiveCandidate z s I : TextII.IsInductiveSet z s I → I ∈ TextII.inductiveSubsets z s I`
+
+`TextII.inductiveCandidate z s I hI` は族の一員として `I` 自身を指定する証明です。包含には `I ⊆ I` を使います。
+-/
 TheoremDoc TextII.inductiveCandidate as "TextII.inductiveCandidate"
-/-- 共通部分 ω への所属条件。 -/
+
+/--
+`TextII.memOmega z s I x : x ∈ TextII.omegaOf z s I ↔ ∀ J : Set U, J ⊆ I → TextII.IsInductiveSet z s J → x ∈ J`
+
+`(TextII.memOmega z s I x).mp hx J hJI hJ` で `x ∈ J` を取り出します。逆向きでは任意の候補 `J` への所属を示します。
+-/
 TheoremDoc TextII.memOmega as "TextII.memOmega"
-/-- ω は0を含む。 -/
+
+/--
+`TextII.omegaZero z s I : z ∈ TextII.omegaOf z s I`
+
+`TextII.omegaZero z s I` はどの候補にも `z` が属することから従います。ここでは `I` の帰納性を仮定しません。
+-/
 TheoremDoc TextII.omegaZero as "TextII.omegaZero"
-/-- ω は後者について閉じている。 -/
+
+/--
+`TextII.omegaSucc z s I x : x ∈ TextII.omegaOf z s I → s x ∈ TextII.omegaOf z s I`
+
+`TextII.omegaSucc z s I x hx` は、すべての候補で `x` から `s x` へ進みます。
+-/
 TheoremDoc TextII.omegaSucc as "TextII.omegaSucc"
-/-- ω 自身は帰納的集合。 -/
+
+/--
+`TextII.omegaInductive z s I : TextII.IsInductiveSet z s (TextII.omegaOf z s I)`
+
+`TextII.omegaInductive z s I` は、共通部分そのものを帰納的集合として使うための証明です。
+-/
 TheoremDoc TextII.omegaInductive as "TextII.omegaInductive"
-/-- ω は出発点 I の部分集合。 -/
+
+/--
+`TextII.omegaSubsetI z s I : TextII.IsInductiveSet z s I → TextII.omegaOf z s I ⊆ I`
+
+`TextII.omegaSubsetI z s I hI hx` は `x ∈ ω` を `x ∈ I` に移します。`hI` があるので `I` 自身も共通部分を取る族に入ります。
+-/
 TheoremDoc TextII.omegaSubsetI as "TextII.omegaSubsetI"
-/-- 帰納的集合の共通部分も帰納的。 -/
+
+/--
+`TextII.interInductive z s I K : TextII.IsInductiveSet z s I → TextII.IsInductiveSet z s K → TextII.IsInductiveSet z s (I ∩ K)`
+
+`TextII.interInductive z s I K hI hK` では、`I` と `K` の両方で同じ後者を取ります。二つの集合の間の包含は不要です。
+-/
 TheoremDoc TextII.interInductive as "TextII.interInductive"
-/-- 共通部分は左側の集合の部分集合。 -/
+
+/--
+`TextII.natInterSubset I K : I ∩ K ⊆ I`
+
+`TextII.natInterSubset I K hx` は共通部分への所属 `hx` の左成分です。`I ∩ K` を `I` の部分集合として使えます。
+-/
 TheoremDoc TextII.natInterSubset as "TextII.natInterSubset"
-/-- ω は任意の帰納的集合の部分集合。 -/
+
+/--
+`TextII.omegaSubsetAny z s I K : TextII.IsInductiveSet z s I → TextII.IsInductiveSet z s K → TextII.omegaOf z s I ⊆ K`
+
+`TextII.omegaSubsetAny z s I K hI hK` は ω の最小性です。`K ⊆ I` が分からなくても、候補として `I ∩ K` を使えます。
+-/
 TheoremDoc TextII.omegaSubsetAny as "TextII.omegaSubsetAny"
-/-- ω は最初の帰納的集合の選び方に依存しない。 -/
+
+/--
+`TextII.omegaIndependent z s I K : TextII.IsInductiveSet z s I → TextII.IsInductiveSet z s K → TextII.omegaOf z s I = TextII.omegaOf z s K`
+
+`rw [TextII.omegaIndependent z s I K hI hK]` で、出発点だけを `I` から `K` に替えられます。`z` と `s` は固定します。
+-/
 TheoremDoc TextII.omegaIndependent as "TextII.omegaIndependent"
-/-- 最小性から集合の形の数学的帰納法。 -/
+
+/--
+`TextII.omegaInductionSet z s I A : TextII.IsInductiveSet z s I → A ⊆ TextII.omegaOf z s I → TextII.IsInductiveSet z s A → A = TextII.omegaOf z s I`
+
+`TextII.omegaInductionSet z s I A hI hSub hA` で、帰納的な部分集合 `A` が ω を尽くすと分かります。
+-/
 TheoremDoc TextII.omegaInductionSet as "TextII.omegaInductionSet"
-/-- 性質 P を満たす ω の元を集める。 -/
+
+/--
+`TextII.omegaPredicateSubset z s I P : TextII.omegaPredicate z s I P ⊆ TextII.omegaOf z s I`
+
+`TextII.omegaPredicateSubset z s I P` は性質を満たす元を集めた集合から ω への包含です。逆向きの包含が帰納法の目標になります。
+-/
 TheoremDoc TextII.omegaPredicateSubset as "TextII.omegaPredicateSubset"
-/-- 基底段階と帰納段階から帰納的集合を作る。 -/
+
+/--
+`TextII.omegaPredicateInductive z s I P : P z → (∀ n ∈ TextII.omegaOf z s I, P n → P (s n)) → TextII.IsInductiveSet z s (TextII.omegaPredicate z s I P)`
+
+`TextII.omegaPredicateInductive z s I P h0 hStep` は、基底と帰納段階を集合の帰納性にまとめます。帰納段階では `n ∈ ω` と `P n` の両方を使えます。
+-/
 TheoremDoc TextII.omegaPredicateInductive as "TextII.omegaPredicateInductive"
-/-- 数学的帰納法を最小性から導く。 -/
+
+/--
+`TextII.omegaInduction z s I : TextII.IsInductiveSet z s I → ∀ P : U → Prop, P z → (∀ n ∈ TextII.omegaOf z s I, P n → P (s n)) → ∀ n ∈ TextII.omegaOf z s I, P n`
+
+`apply TextII.omegaInduction z s I hI P` で ω 上の全称命題を基底と帰納段階に分けます。`U` と所属の条件はそのままです。
+-/
 TheoremDoc TextII.omegaInduction as "TextII.omegaInduction"
-/-- 0 の元はすべて ω に属する。 -/
+
+/--
+`TextII.omegaMembersBase E z s I : TextII.EmptySpec E z → ∀ x : U, E x z → x ∈ TextII.omegaOf z s I`
+
+`TextII.omegaMembersBase E z s I hz` は基底に使えます。`hz x` が `E x z` を否定するので、どの `x` についても含意が成り立ちます。
+-/
 TheoremDoc TextII.omegaMembersBase as "TextII.omegaMembersBase"
-/-- 後者の元も ω に属する。 -/
+
+/--
+`TextII.omegaMembersStep E z s I : TextII.SuccMapSpec E s → ∀ n : U, n ∈ TextII.omegaOf z s I → (∀ x : U, E x n → x ∈ TextII.omegaOf z s I) → ∀ x : U, E x (s n) → x ∈ TextII.omegaOf z s I`
+
+`TextII.omegaMembersStep E z s I hs n hn ih` が帰納段階です。古い元には `ih`、追加した元には `hn` を使います。
+-/
 TheoremDoc TextII.omegaMembersStep as "TextII.omegaMembersStep"
-/-- 自然数の元は自然数。 -/
+
+/--
+`TextII.omegaMembers E z s I : TextII.IsInductiveSet z s I → TextII.EmptySpec E z → TextII.SuccMapSpec E s → ∀ n ∈ TextII.omegaOf z s I, ∀ x : U, E x n → x ∈ TextII.omegaOf z s I`
+
+`TextII.omegaMembers E z s I hI hz hs n hn x hx` を使うと、`hn : n ∈ ω` と `hx : E x n` から `x ∈ ω` を取り出せます。
+-/
 TheoremDoc TextII.omegaMembers as "TextII.omegaMembers"
-/-- 1からの帰納法：0を追加しても ω の部分集合。 -/
+
+/--
+`TextII.adjoinZeroSubset z s I A : A ⊆ TextII.positivePart z s I → TextII.adjoinZero z A ⊆ TextII.omegaOf z s I`
+
+`TextII.adjoinZeroSubset z s I A hSub` は、正の部分の中にある `A` に 0 を補っても ω から出ないことを示します。
+-/
 TheoremDoc TextII.adjoinZeroSubset as "TextII.adjoinZeroSubset"
-/-- 1からの帰納法：0を追加した集合は帰納的。 -/
+
+/--
+`TextII.adjoinZeroInductive z s A : s z ∈ A → (∀ n ∈ A, s n ∈ A) → TextII.IsInductiveSet z s (TextII.adjoinZero z A)`
+
+`TextII.adjoinZeroInductive z s A h1 hStep` は、`z` の後者だけを `h1` で処理し、`A` の元には `hStep` を使います。
+-/
 TheoremDoc TextII.adjoinZeroInductive as "TextII.adjoinZeroInductive"
-/-- 1から始まる数学的帰納法。 -/
+
+/--
+`TextII.positiveInductionSet z s I : TextII.IsInductiveSet z s I → ∀ A : Set U, A ⊆ TextII.positivePart z s I → s z ∈ A → (∀ n ∈ A, s n ∈ A) → A = TextII.positivePart z s I`
+
+`TextII.positiveInductionSet z s I hI A hSub h1 hStep` は 1 からの帰納法です。`A` に 0 を補って ω に一致させ、最後に 0 を除きます。
+-/
 TheoremDoc TextII.positiveInductionSet as "TextII.positiveInductionSet"
-/-- 教材用モデル：0には元がない。 -/
+
+/--
+`TextII.natEmpty : TextII.EmptySpec TextII.natMem 0`
+
+`TextII.natEmpty x` は `¬ (x < 0)` を意味します。所属を自然数の狭義不等号と読んだときの空性です。
+-/
 TheoremDoc TextII.natEmpty as "TextII.natEmpty"
-/-- 教材用モデル：後者の所属条件。 -/
+
+/--
+`TextII.natSuccessor : TextII.SuccMapSpec TextII.natMem Nat.succ`
+
+`TextII.natSuccessor x y` は `y < Nat.succ x ↔ y < x ∨ y = x` を与えます。後者の一般論を自然数に適用するときに使います。
+-/
 TheoremDoc TextII.natSuccessor as "TextII.natSuccessor"
-/-- Peanoの性質：後者は0にならない。 -/
+
+/--
+`TextII.succNotZero E z s : TextII.EmptySpec E z → TextII.SuccMapSpec E s → ∀ x : U, s x ≠ z`
+
+`TextII.succNotZero E z s hz hs x` は `s x` が `x` を含むことと `z` が空であることだけを使います。
+-/
 TheoremDoc TextII.succNotZero as "TextII.succNotZero"
-/-- 後者が等しく元が異なるなら所属が成立する。 -/
+
+/--
+`TextII.succEqualMem E s : TextII.SuccMapSpec E s → ∀ x y : U, s x = s y → x ≠ y → E x y`
+
+`TextII.succEqualMem E s hs x y h hne` は、`s x = s y` を使って `x` を `s y` に移し、`x = y` の可能性を除きます。
+-/
 TheoremDoc TextII.succEqualMem as "TextII.succEqualMem"
-/-- Peanoの性質：後者写像は単射。 -/
+
+/--
+`TextII.setSuccInjective E s : TextII.SuccMapSpec E s → (∀ x y : U, ¬ (E x y ∧ E y x)) → Function.Injective s`
+
+`TextII.setSuccInjective E s hs hCycle h` を使うと、後者の等式 `h` から二元循環の禁止を通じて元の等式が得られます。
+-/
 TheoremDoc TextII.setSuccInjective as "TextII.setSuccInjective"
-/-- 正則性公理から後者の単射性を得る。 -/
+
+/--
+`TextII.succInjectiveOfFoundation E s : TextII.SuccMapSpec E s → TextII.PairAxiom E → TextII.FoundationAxiom E → Function.Injective s`
+
+`TextII.succInjectiveOfFoundation E s hs hPair hFound` は、対と正則性の仮定から二元循環を排除して後者の単射性を導きます。
+-/
 TheoremDoc TextII.succInjectiveOfFoundation as "TextII.succInjectiveOfFoundation"
-/-- 再帰による加法：0を加える。 -/
+
+/--
+`TextII.addRecZero n : TextII.addRec n 0 = n`
+
+`rw [TextII.addRecZero]` で、第二引数が 0 になった再帰を終えます。
+-/
 TheoremDoc TextII.addRecZero as "TextII.addRecZero"
-/-- 再帰による加法：後者を加える。 -/
+
+/--
+`TextII.addRecSucc n k : TextII.addRec n (Nat.succ k) = Nat.succ (TextII.addRec n k)`
+
+`rw [TextII.addRecSucc]` で第二引数の後者を結果の外側に移します。小さい引数の式に帰納法の仮定を使えるようになります。
+-/
 TheoremDoc TextII.addRecSucc as "TextII.addRecSucc"
-/-- 再帰規則だけで2+2=4。 -/
+
+/--
+`TextII.twoPlusTwo : TextII.addRec 2 2 = 4`
+
+`TextII.twoPlusTwo` は後者の規則を二度、0 の規則を一度使う計算例です。
+-/
 TheoremDoc TextII.twoPlusTwo as "TextII.twoPlusTwo"
-/-- 自作の加法と通常の加法：基底段階。 -/
+
+/--
+`TextII.addRecEqZero n : TextII.addRec n 0 = n + 0`
+
+`TextII.addRecEqZero n` は通常の加法と再帰による加法を比較する基底です。両辺が `n` に戻ります。
+-/
 TheoremDoc TextII.addRecEqZero as "TextII.addRecEqZero"
-/-- 自作の加法と通常の加法：帰納段階。 -/
+
+/--
+`TextII.addRecEqStep n k : TextII.addRec n k = n + k → TextII.addRec n (Nat.succ k) = n + Nat.succ k`
+
+`TextII.addRecEqStep n k ih` は両辺の後者を外側に出し、内側の式に `ih` を使う帰納段階です。
+-/
 TheoremDoc TextII.addRecEqStep as "TextII.addRecEqStep"
-/-- 総仕上げ：自作の加法は通常の加法と一致する。 -/
+
+/--
+`TextII.addRecEq n k : TextII.addRec n k = n + k`
+
+`rw [TextII.addRecEq n k]` で第二引数に沿って定めた加法を、Lean の自然数の加法に置き換えます。
+-/
 TheoremDoc TextII.addRecEq as "TextII.addRecEq"
-/-- 集合族の共通部分への所属は、その族のすべての集合への所属と同値です。 -/
+
+/--
+`Set.mem_sInter : x ∈ ⋂₀ C ↔ ∀ J ∈ C, x ∈ J`
+
+`Set.mem_sInter.mp hx J hJ` は共通部分から一つの集合への所属を取り出します。`apply Set.mem_sInter.mpr` で逆向きも使えます。
+-/
 TheoremDoc Set.mem_sInter as "Set.mem_sInter"
