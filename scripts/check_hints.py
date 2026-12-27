@@ -166,7 +166,7 @@ def main():
         assert description.strip() in doc['content'], path
         relation_items.append(name)
     assert len(relation_items) == 26
-    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80), ('CantorTheorem', 32), ('NaiveSetTheory', 27), ('ZFCAxioms', 43), ('ChoiceAxiom', 59), ('NaturalConstruction', 55), ('NumberConstruction', 115)]:
+    for world, count in [('EquivalenceRelations', 44), ('OrderRelations', 64), ('Maps', 34), ('Bijections', 43), ('ImagesPreimages', 35), ('CompositionQuotients', 36), ('FiniteInfinite', 50), ('CardinalityBijections', 70), ('CountableSets', 79), ('UncountableSets', 80), ('CantorTheorem', 32), ('NaiveSetTheory', 27), ('ZFCAxioms', 43), ('ChoiceAxiom', 59), ('NaturalConstruction', 55), ('NumberConstruction', 116), ('StructureIsomorphisms', 53)]:
         topic = (ROOT / 'Game/Topics' / f'{world}.lean').read_text(encoding='utf-8')
         topic_entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(Definition|Theorem)Doc (\S+) as ', topic)
         assert len(topic_entries) == count, world
@@ -398,6 +398,19 @@ def main():
         34: ('hx', 'member'), 35: ('hn', 'distinct'), 36: ('x', 'leftObj'),
         38: ('hc', 'noCycle')
     }
+    introduced27 = {}
+    structure_keys = set(re.findall(r'^(?:Definition|Theorem)Doc (\S+) as ',
+                                    (ROOT / 'Game/Topics/StructureIsomorphisms.lean').read_text(encoding='utf-8'), re.M))
+    renames27 = {
+        5: ('h0', 'sumTest'), 6: ('x', 'leftArg'), 9: ('hyz', 'comparison'),
+        11: ('hbad', 'contradictionEq'), 12: ('hyz', 'lastStep'), 13: ('hxy', 'sameValue'),
+        14: ('hft', 'chainStep'), 15: ('hyx', 'reverseLt'), 16: ('huv', 'ordered'),
+        18: ('hm', 'firstEven'), 19: ('hv', 'equalValues'), 20: ('hn', 'factorEq'),
+        22: ('m', 'firstInt'), 23: ('v', 'secondValue'), 26: ('he', 'prodTest'),
+        27: ('h', 'evenOne'), 28: ('hn', 'preimageEq'), 29: ('hone', 'unitEq'),
+        30: ('hm', 'preservesMul'), 32: ('hfx', 'imageLe'), 34: ('hf', 'bijection'),
+        37: ('e', 'iso'), 38: ('f', 'secondIso'),
+    }
     introduced26 = {}
     number_keys = set(re.findall(r'^(?:Definition|Theorem)Doc (\S+) as ',
                                  (ROOT / 'Game/Topics/NumberConstruction.lean').read_text(encoding='utf-8'), re.M))
@@ -419,7 +432,7 @@ def main():
             src = file.read_text(encoding='utf-8')
             data = json.loads((DATA / f'level__{world}__{index}.json').read_text(encoding='utf-8'))
             assert data['module'] == f'Game.Levels.{world}.{file.stem}', file
-            if world in ('CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction'):
+            if world in ('CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms'):
                 for field in ('introduction', 'conclusion'):
                     passage = src.split('\n' + field.capitalize() + ' "\n', 1)[1].split('\n"', 1)[0]
                     assert data[field].strip() == passage, (file, field, 'exported text')
@@ -427,13 +440,15 @@ def main():
                     # This last result has no following level on which to unlock it.
                     last = [t for t in data['theorems'] if t['name'] == 'TextII.cantorNoReverseEmbedding']
                     assert len(last) == 1 and last[0]['disabled'], (file, 'using the goal itself')
-            if world in ('NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction'):
+            if world in ('NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms'):
                 current = {'NaiveSetTheory': introduced22, 'ZFCAxioms': introduced23,
                            'ChoiceAxiom': introduced24, 'NaturalConstruction': introduced25,
-                           'NumberConstruction': introduced26}[world]
+                           'NumberConstruction': introduced26, 'StructureIsomorphisms': introduced27}[world]
                 for kind, fields in [('Definition', 'definitions'), ('Theorem', 'theorems')]:
                     for new in re.findall(r'^New' + kind + r' (.+)$', src, re.M):
                         for key in new.split():
+                            if world == 'StructureIsomorphisms' and key not in structure_keys:
+                                continue
                             if world == 'NumberConstruction' and key not in number_keys:
                                 continue
                             if world == 'NaturalConstruction' and key not in natural_keys:
@@ -452,16 +467,20 @@ def main():
                 for key, (kind, first) in current.items():
                     item = items[kind][key]
                     assert not item['locked'] and not item['hidden'], (file, key)
-                    # World 26 normally unlocks a theorem one level after its proof.
-                    if world == 'NumberConstruction':
-                        own = key == 'TextII.ratToMyRealInj' and index == 66
+                    # In worlds 26 and 27 the last theorem is introduced on its proof level.
+                    if world in ('NumberConstruction', 'StructureIsomorphisms'):
+                        own = ((key == 'TextII.ratToMyRealInj' and index == 66)
+                               or (key == 'TextII.intEvenAddIso' and index == 39))
                         assert bool(item['disabled']) == own, (file, 'local restriction', key)
                     elif kind == 'theorems' and first == index and key.startswith('TextII.'):
                         assert item['disabled'], (file, 'using the goal itself', key)
                 if world == 'NumberConstruction':
-                    assert disabled == ({'TextII.ratToMyRealInj'} if index == 66 else set()), file
-                    for key in ('TextII.constSeq', 'TextII.CauchySeq'):
-                        assert bool(items['definitions'][key]['locked']) == (index < 34), (file, key)
+                    banned = {34: {'TextII.constCauchy'}, 66: {'TextII.ratToMyRealInj'}}
+                    assert disabled == banned.get(index, set()), file
+                    for key, start in [('TextII.constRawSeq', 34), ('TextII.constSeq', 35), ('TextII.CauchySeq', 35)]:
+                        assert bool(items['definitions'][key]['locked']) == (index < start), (file, key)
+                if world == 'StructureIsomorphisms':
+                    assert disabled == ({'TextII.intEvenAddIso'} if index == 39 else set()), file
                 if world == 'NaturalConstruction':
                     for key, (kind, first) in current.items():
                         if kind == 'theorems' and first < index:
@@ -590,7 +609,8 @@ def main():
                 old, new = renames22[index]
                 replay([re.sub(r'\b' + old + r'\b', new, t) for t in proof], check_from=1)
             renamed_vars = {'ZFCAxioms': renames23, 'ChoiceAxiom': renames24,
-                            'NaturalConstruction': renames25, 'NumberConstruction': renames26}.get(world, {})
+                            'NaturalConstruction': renames25, 'NumberConstruction': renames26,
+                            'StructureIsomorphisms': renames27}.get(world, {})
             if index in renamed_vars:
                 old, new = renamed_vars[index]
                 pattern = re.compile(r'\b' + old + r'\b')
@@ -612,7 +632,8 @@ def main():
                 with_saved += 1
             levels += 1
             steps += len(proof)
-    assert len(number_keys) == 115 and introduced26.keys() == number_keys
+    assert len(structure_keys) == 53 and introduced27.keys() == structure_keys
+    assert len(number_keys) == 116 and introduced26.keys() == number_keys
     assert len(natural_keys) == 55 and introduced25.keys() == natural_keys
     assert len(choice_keys) == 59 and introduced24.keys() == choice_keys
     assert len(introduced22) == 27 and len(introduced23) == 43
@@ -650,6 +671,8 @@ def main():
           f'local restrictions and {len(renames25)} renamed proofs.')
     print(f'PASS: {len(introduced26)} world 26 inventory descriptions and unlocks, 66 exported levels, '
           f'local restrictions and {len(renames26)} renamed proofs.')
+    print(f'PASS: {len(introduced27)} world 27 inventory descriptions and unlocks, 39 exported levels, '
+          f'local restrictions and {len(renames27)} renamed proofs.')
 
 
 if __name__ == '__main__':

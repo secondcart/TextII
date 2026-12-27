@@ -4,24 +4,26 @@ open Set
 
 World "StructureIsomorphisms"
 Level 26
-Title "2倍する写像は乗法を保たない"
+Title "2 倍する写像は乗法を保たない"
 
 Introduction "
-2 倍してから掛ける場合と、掛けてから 2 倍する場合とで、係数 2 は何回現れるでしょうか。
+同じ 2 倍の写像で、和を積に替えても第22問のような等式が成り立つでしょうか。
+
+ここでは偶数の値を `.val` で取り出し、乗法の保存を整数の等式で表しています。
 "
 
-/-- 2倍する写像は乗法を保たない。 -/
+/-- 2 倍する写像は乗法を保たない。 -/
 Statement : ¬ (∀ m n : ℤ, (TextII.evenDouble (m * n)).val = (TextII.evenDouble m).val * (TextII.evenDouble n).val) := by
-  Hint "乗法を保つと仮定します。"
+  Hint "すべての組で積を保つと仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "1と1を代入します。"
+  Hint (strict := true) "積を先に取る場合と後に取る場合の違いが分かる二数を選びましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have he := {h} 1 1`"
   have he := h 1 1
-  Hint "2倍の定義を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint "各出力の値を 2 倍の式に直して比べます。"
   Hint (hidden := true) "入力例　`change (2 : ℤ) * (1 * 1) = (2 * 1) * (2 * 1) at {he}`"
   change (2 : ℤ) * (1 * 1) = (2 * 1) * (2 * 1) at he
-  Hint "2と4の等号は矛盾です。"
+  Hint "両辺を計算し、等式から矛盾を導きましょう。"
   Hint (hidden := true) "入力例　`norm_num at {he}`"
   norm_num at he
 
@@ -29,5 +31,5 @@ NewTheorem TextII.evenAddIsoMap
 
 Conclusion "
 ### 紙の証明
-入力をともに 1 に選ぶ。積を取ってから 2 倍すると 2 になるが、それぞれを 2 倍してから積を取ると 4 になる。この一組で等式が成立しないので乗法は保存されない。
+例えば両方の入力を 1 にします。積を 2 倍すると 2 ですが、各入力を 2 倍してから掛けると 4 です。これで 2 倍の写像は乗法を保たないと分かります。他の全単射の可能性はまだ残っています。
 "

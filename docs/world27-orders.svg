@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 334" width="760" height="334" role="img" aria-labelledby="title desc">
+  <title id="title">Bool の二つの順序のハッセ図</title>
+  <desc id="desc">等号だけの順序には、false と true を結ぶ線がありません。鎖では false が下、true が上にあり、一本の線で結ばれます。恒等写像で値は変わりません。</desc>
+  <rect x="1" y="1" width="758" height="332" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M380 22V312" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="'Noto Sans CJK JP', 'Yu Gothic', sans-serif" text-anchor="middle" fill="#152e44">
+    <g font-size="21" font-weight="bold"><text x="190" y="39">等号だけの順序</text><text x="570" y="39">二元の鎖</text></g>
+    <g font-size="16" font-family="monospace" fill="#536375"><text x="190" y="65">TextII.eqOrder</text><text x="570" y="65">TextII.chainOrder</text></g>
+    <path d="M570 114V244" stroke="#233d56" stroke-width="3"/>
+    <g stroke-width="3">
+      <g stroke="#075985" fill="#e0f2fe"><circle cx="111" cy="179" r="11"/><circle cx="570" cy="244" r="11"/></g>
+      <g stroke="#9a3412" fill="#ffedd5"><circle cx="269" cy="179" r="11"/><circle cx="570" cy="114" r="11"/></g>
+    </g>
+    <g font-size="19" font-weight="bold" font-family="monospace">
+      <text x="111" y="218" fill="#075985">false</text><text x="269" y="218" fill="#9a3412">true</text>
+      <text x="598" y="250" text-anchor="start" fill="#075985">false</text><text x="598" y="120" text-anchor="start" fill="#9a3412">true</text>
+    </g>
+    <g font-size="17"><text x="190" y="306">異なる二元は比較できません</text><text x="570" y="306">false は true より下にあります</text></g>
+  </g>
+</svg>

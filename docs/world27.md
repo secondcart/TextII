@@ -2,15 +2,30 @@
 
 [学習ルート](curriculum.md)　｜　[教材トップ](../README.md)
 
-全39問。同じ濃度の集合で、加法や順序まで保存できるかを調べることが目標です。各問の解答は必要なときだけ開いてください。
+整数全体と偶数全体を 1 対 1 に対応させるとき、足し算と掛け算はどちらも元のままできるでしょうか。全39問で「何を保つか」を変えながら、同型を作る方法と、どんな対応でも同型にならないことを示す方法を学びます。
 
-[通常の Lean で試す補充教材](../Test/World27Supplement.lean)
+| 問題 | 注目するもの | 調べること |
+| --- | --- | --- |
+| 第1〜8問 | 整数を 1 だけ移す全単射 | 和と大小関係の変化 |
+| 第9〜16問 | 同じ二元に入れた二つの順序 | 順序の保存・反映と全順序性 |
+| 第17〜30問 | 整数全体と偶数全体 | 加法同型と乗法の単位元 |
+| 第31〜35問 | 正の自然数全体と整数全体 | 最小元と順序同型 |
+| 第36〜39問 | 加法同型の存在 | 反射性・対称性・推移性 |
 
-## 第1問　1だけ移動する写像の左逆
+第8・16・30・35問には紙の課題があります。解答例は各問の模範解答と別に開けます。[補足教材](../Test/World27Supplement.lean) で、課題の議論も Lean で確かめられます。
 
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+通常の Lean で以下の証明を試すときは、最初に次の二行を置きます。
 
-ここで示すのは `n + 1 - 1 = n` です。
+```lean
+import Game.Topics.StructureIsomorphisms
+open Set
+```
+
+## 第1問　1 だけ移す写像の左逆
+
+整数を数直線上で右へ 1 だけ動かします。元の位置を取り戻すには、次にどちらへ動かせばよいでしょうか。
+
+`f n = n + 1`、`g n = n - 1` とすると、左逆の条件は `g (f n) = n` です。
 
 ```lean
 example (n : ℤ) : (n + 1) - 1 = n := by
@@ -21,7 +36,7 @@ example (n : ℤ) : (n + 1) - 1 = n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-整数を 1 だけ増やしてから 1 引くと、出発した整数に戻ります。この向きの復元式は平行移動の単射性を保証します。
+先に 1 を足し、次に 1 を引くと、どの整数から出発しても元に戻ります。これで `g` が `f` の左逆だと分かります。
 
 ### Lean での証明
 
@@ -32,11 +47,9 @@ example (n : ℤ) : (n + 1) - 1 = n := by
 
 </details>
 
-## 第2問　1だけ移動する写像の右逆
+## 第2問　1 だけ移す写像の右逆
 
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
-
-ここで示すのは `n - 1 + 1 = n` です。
+第1問と逆の順に動かしても元に戻るでしょうか。任意の出力 `n` から、それを与える入力までさかのぼってみましょう。
 
 ```lean
 example (n : ℤ) : (n - 1) + 1 = n := by
@@ -47,7 +60,7 @@ example (n : ℤ) : (n - 1) + 1 = n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-先に 1 を引き、その結果に 1 を足すと指定した整数が得られます。どの整数にも移動前の原像があるため、全射性も分かります。
+`f (g n) = n` なので `g` は右逆でもあります。任意の整数 `n` に対して `n - 1` が原像になります。
 
 ### Lean での証明
 
@@ -60,9 +73,9 @@ example (n : ℤ) : (n - 1) + 1 = n := by
 
 ## 第3問　全単射の情報を取り出す
 
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+左逆と右逆がそろうと、元の写像について何が分かりましたか。
 
-`Equiv` は写像・逆写像・二つの逆写像の性質をまとめた型です。
+`TextII.shiftEquiv : ℤ ≃ ℤ` は第1・2問の写像と逆写像、二つの合成の等式をまとめたものです。
 
 ```lean
 example : Function.Bijective TextII.shiftEquiv := by
@@ -73,7 +86,7 @@ example : Function.Bijective TextII.shiftEquiv := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-逆方向の対応まで備えた全単射から、順方向が単射かつ全射という情報を取り出せます。同じ対応を写像として利用できるわけです。
+左逆を作用させれば入力の一致が分かり、右逆を使えば原像が見つかります。`≃` のデータから、どちらの証明も取り出せます。
 
 ### Lean での証明
 
@@ -88,9 +101,9 @@ example : Function.Bijective TextII.shiftEquiv := by
 
 ## 第4問　逆写像との合成
 
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+第1・2問の計算は、全単射 `e` とその逆 `e.symm` を使うとどう書けるでしょうか。
 
-二つの合成を別々に確認します。
+二つの合成のうち、どちらが入力側の恒等写像に当たるかも確かめましょう。
 
 ```lean
 example (n : ℤ) : TextII.shiftEquiv.symm (TextII.shiftEquiv n) = n ∧ TextII.shiftEquiv (TextII.shiftEquiv.symm n) = n := by
@@ -101,7 +114,7 @@ example (n : ℤ) : TextII.shiftEquiv.symm (TextII.shiftEquiv n) = n ∧ TextII.
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-正逆どちらの順で合成しても出発点に戻ります。二つの復元式を持つので、平行移動は入力側でも出力側でも取り消せます。
+`e.symm (e n)` は入力を、`e (e.symm n)` は出力を取り戻します。定義域と終域が違うときも、この順で読めます。
 
 ### Lean での証明
 
@@ -116,7 +129,9 @@ example (n : ℤ) : TextII.shiftEquiv.symm (TextII.shiftEquiv n) = n ∧ TextII.
 
 ## 第5問　全単射でも加法を保たない
 
-記述式の全単射だけではなく指定された演算や関係の保存（逆方向も）を確認する必要があります。一つの写像の失敗は二対象の非同型を意味しません。
+第3問の全単射で、二数の和を移した結果と、二数を別々に移して足した結果は一致するでしょうか。
+
+`TextII.PreservesAdd f` は、この等式がすべての入力の組で成り立つという条件です。
 
 ```lean
 example : ¬ TextII.PreservesAdd TextII.shiftEquiv := by
@@ -127,7 +142,9 @@ example : ¬ TextII.PreservesAdd TextII.shiftEquiv := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-1 だけ移動する写像が加法を保つと仮定して、二つの入力をともに 0 とする。和を先に取ると出力は 1 であるが、出力どうしを加えると 2 になる。したがって加法を保たない。
+例えば二数をともに 0 とします。和を移すと 1 ですが、別々に移して足すと 2 です。この全単射は加法を保ちません。
+
+ここで調べたのは一つの写像です。整数から整数への別の写像、例えば恒等写像は加法を保ちます。
 
 ### Lean での証明
 
@@ -143,9 +160,9 @@ example : ¬ TextII.PreservesAdd TextII.shiftEquiv := by
 
 ## 第6問　同じ全単射は順序を保つ
 
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+加法を保たなかった第5問の写像は、二数の大小関係も変えてしまうでしょうか。
 
-式を整理して `x + 1 ≤ y + 1` という形で考えてみましょう。
+`Monotone f` は `x ≤ y` なら `f x ≤ f y` という条件です。
 
 ```lean
 example : Monotone TextII.shiftEquiv := by
@@ -156,7 +173,7 @@ example : Monotone TextII.shiftEquiv := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-x ≤ y の両辺に同じ 1 を足しても大小は変わりません。この平行移動は全単射であることに加えて順序も保ちます。
+すべての点を同じだけ動かすので、左右の順は保たれます。このように元の比較から像の比較が従うことを、順序の保存といいます。
 
 ### Lean での証明
 
@@ -171,9 +188,9 @@ example : Monotone TextII.shiftEquiv := by
 
 ## 第7問　順序の保存と反映
 
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+移した後の位置だけを見て、元の二数の大小を復元できるでしょうか。
 
-式を整理して `x + 1 ≤ y + 1 ↔ x ≤ y` という形で考えてみましょう。
+`f x ≤ f y` から `x ≤ y` が従うことを、順序の反映といいます。今回は保存と反映を一つの同値にまとめます。
 
 ```lean
 example (x y : ℤ) : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y := by
@@ -184,7 +201,7 @@ example (x y : ℤ) : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y :=
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-変換後の不等式から両辺の 1 を引けば、もとの不等式に戻ります。順方向の保存と逆方向の反映がそろいました。
+今回の同値では、左から右が反映、右から左が第6問の保存です。`.mp` と `.mpr` のどちらを使うかは、出発点の不等式で決まります。
 
 ### Lean での証明
 
@@ -196,11 +213,11 @@ example (x y : ℤ) : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y :=
 
 </details>
 
-## 第8問　OrderIsoは順序の同値を持つ
+## 第8問　1 だけ移す写像は順序同型
 
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+第7問の同値を全単射に添えると、何を記録できるでしょうか。
 
-`Equiv` は全単射のみ、`OrderIso` は順序の保存と反映まで含むデータです。
+`OrderIso` は順序同型を表し、`α ≃o β` と書きます。`TextII.shiftOrderIso` の写像は第3問と同じです。
 
 ```lean
 example (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x ≤ y := by
@@ -211,7 +228,7 @@ example (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x �
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-順序同型は、変換前後の比較が同値であることを持っています。平行移動で確かめた二方向の含意を一つの性質として使えます。
+整数を 1 だけ移す全単射は順序を保ち、反映します。第5問と合わせると、同じ写像でも注目する構造によって判定が変わることが分かります。
 
 ### Lean での証明
 
@@ -222,11 +239,30 @@ example (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x �
 
 </details>
 
+### 紙で考える課題
+
+整数の全単射 `n ↦ n + 1`、`n ↦ -n`、`n ↦ n` について、加法を保つか、通常の順序を保つかを表にしましょう。保つ場合は理由を、保たない場合は反例を書いてください。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+どの写像も整数全体からそれ自身への全単射です。逆写像は上から順に $n\mapsto n-1$、$n\mapsto -n$、恒等写像です。
+
+| 写像 $f(n)$ | 加法を保つか | 順序を保つか |
+| --- | --- | --- |
+| $n+1$ | ×　$f(0+0)=1$、$f(0)+f(0)=2$ | ○　$m\le n$ なら $m+1\le n+1$ |
+| $-n$ | ○　$-(m+n)=(-m)+(-n)$ | ×　$0<1$ ですが $0>-1$ です |
+| $n$ | ○　どちらも $m+n$ です | ○　元の不等式のままです |
+
+符号を変える写像では $m\le n$ と $-n\le -m$ が同値で、順序が逆転します。第5・6問の移動と比べると、加法の保存から順序の保存は導けず、その逆も成り立たないことが分かります。
+
+</details>
+
 ## 第9問　等号だけの関係は半順序
 
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
+順序を保つ全単射なら、いつでも順序を反映するでしょうか。まず `Bool` の二つの値を、等しいときだけ比較できるようにします。
 
-反射性・反対称性・推移性を示します。
+`TextII.eqOrder x y` は `x = y` です。第12回で学んだ半順序の三条件を調べましょう。
 
 ```lean
 example : TextII.RelRefl TextII.eqOrder ∧ TextII.RelAntisymm TextII.eqOrder ∧ TextII.RelTrans TextII.eqOrder := by
@@ -237,7 +273,7 @@ example : TextII.RelRefl TextII.eqOrder ∧ TextII.RelAntisymm TextII.eqOrder �
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-等号だけを比較として認めても、反射性・反対称性・推移性はすべて成立します。異なる二元を比較できなくても半順序です。
+等号の三つの性質から半順序が得られます。異なる二元 `false` と `true` はどちらの向きにも比較できないので、この順序は全順序ではありません。
 
 ### Lean での証明
 
@@ -256,9 +292,9 @@ example : TextII.RelRefl TextII.eqOrder ∧ TextII.RelAntisymm TextII.eqOrder �
 
 ## 第10問　二元の鎖の反射性
 
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
+第9問の順序に、`false` から `true` への比較を一つ加えたらどうなるでしょうか。
 
-ここで示すのは `TextII.RelRefl TextII.chainOrder` です。
+`TextII.chainOrder x y` は `x = y ∨ (x = false ∧ y = true)` です。まず各元をそれ自身と比較します。
 
 ```lean
 example : TextII.RelRefl TextII.chainOrder := by
@@ -269,7 +305,7 @@ example : TextII.RelRefl TextII.chainOrder := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二元の鎖では等しい場合も順序に含めています。したがって `false` も `true` も自分自身以下です。
+新しい比較を加えても、等号に当たる左側の条件が残るので反射性が成り立ちます。
 
 ### Lean での証明
 
@@ -284,9 +320,7 @@ example : TextII.RelRefl TextII.chainOrder := by
 
 ## 第11問　二元の鎖の反対称性
 
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
-
-途中で `false = true` が分かると、どの条件に使えるでしょうか。
+第10問で加えた比較を逆にもたどれるとしたら、反対称性はどうなるでしょうか。
 
 ```lean
 example : TextII.RelAntisymm TextII.chainOrder := by
@@ -297,7 +331,7 @@ example : TextII.RelAntisymm TextII.chainOrder := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-異なる二元の間で許されるのは `false` から `true` への向きだけです。両方向に比較できたなら、二元は等しいと分かります。
+追加した比較は一方向だけです。行きも帰りもこの比較なら `false = true` になってしまうので、両向きに比較できるときは二元が等しくなります。
 
 ### Lean での証明
 
@@ -316,9 +350,7 @@ example : TextII.RelAntisymm TextII.chainOrder := by
 
 ## 第12問　二元の鎖の推移性
 
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
-
-最初の関係を場合分けします。
+第11問では二元の往復を考えました。今度は二回続けて進むとき、中継点を省いても比較できるでしょうか。
 
 ```lean
 example : TextII.RelTrans TextII.chainOrder := by
@@ -329,7 +361,7 @@ example : TextII.RelTrans TextII.chainOrder := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二回続けて狭い意味で増えるには三つの異なる値が必要です。二元の鎖では少なくとも一方が等号となり、両端の比較が従います。
+どちらかが等号なら、他方の比較を使えます。二回とも `false` から `true` へ進むことはできません。これで第10〜12問の三条件がそろいました。
 
 ### Lean での証明
 
@@ -348,14 +380,14 @@ example : TextII.RelTrans TextII.chainOrder := by
 
 </details>
 
-## 第13問　半順序の反例：正方向は順序を保つ
+## 第13問　等号だけの順序から鎖への恒等写像
 
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
+等号だけの順序から二元の鎖へ、各元をそのまま送ります。出発側で比較できた組は移った先でも比較できますか。
 
-二元と元の関係を取ります。
+`TextII.RelPreserving r s f` は、`r x y` から `s (f x) (f y)` が従うという条件です。`id` は恒等写像です。
 
 ```lean
-example : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
+example : TextII.RelPreserving TextII.eqOrder TextII.chainOrder id := by
   -- ここから証明
 ```
 
@@ -363,26 +395,24 @@ example : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-等号だけの順序で比較できる二元は同じ値です。恒等写像で二元の鎖へ移した後にも等しいので、順序は保たれます。
+出発側の比較はすべて等号なので、鎖の中にもあります。恒等写像はこの向きに順序を保ちます。
 
 ### Lean での証明
 
 ```lean
-example : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
+example : TextII.RelPreserving TextII.eqOrder TextII.chainOrder id := by
   intro x y hxy
   exact Or.inl hxy
 ```
 
 </details>
 
-## 第14問　半順序の反例：逆方向は順序を保たない
+## 第14問　鎖から逆にたどると順序を保たない
 
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
-
-恒等写像は全単射ですが、比較不能な元がある半順序では逆方向まで保存するとは限りません。
+第13問の恒等写像を逆にたどると、鎖にある比較はすべて等号だけの順序に戻るでしょうか。
 
 ```lean
-example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) := by
+example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder id := by
   -- ここから証明
 ```
 
@@ -390,12 +420,12 @@ example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-鎖では `false ≤ true` ですが、等号だけの順序ではこの二元を比較できません。値を変えない全単射でも逆向きの順序保存は破れます。
+`false` から `true` への比較は等号だけの順序にはありません。第13問の全単射は順序を保ちますが、反映しません。
 
 ### Lean での証明
 
 ```lean
-example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) := by
+example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder id := by
   intro h
   have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩
   have hbad := h false true hft
@@ -404,11 +434,11 @@ example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) 
 
 </details>
 
-## 第15問　全順序を定義域とする単射は順序を反映する
+## 第15問　全順序からの順序を保つ単射は順序を反映する
 
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
+第14問の反例では、出発側に比較できない二元がありました。定義域が全順序なら、順序を保つ単射は順序も反映するでしょうか。
 
-全射性はまだ不要です。定義域の全順序性・終域の反対称性・単射性・順序保存が重要です。
+終域には半順序だけを仮定します。`hf` は単射性、`hm` は順序の保存です。
 
 ```lean
 example {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf : Function.Injective f) (hm : Monotone f) (x y : α) (hxy : f x ≤ f y) : x ≤ y := by
@@ -419,7 +449,9 @@ example {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf :
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-x ≤ y が偽なら全順序性から y < x です。単調性から f y ≤ f x も得られ、仮定と合わせると出力は等しくなります。これは単射性に反します。
+`x ≤ y` が成り立たなければ、全順序性から `y < x` です。保存と反対称性から `f x = f y`、単射性から `x = y` が従い、矛盾します。
+
+ここで `by_contra` が扱う `x ≤ y` は `LinearOrder` によって判定できます。任意の命題に対する古典論理の排中律を持ち込む必要はありません。
 
 ### Lean での証明
 
@@ -435,11 +467,11 @@ example {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf :
 
 </details>
 
-## 第16問　全順序からの順序を保つ全単射の逆も順序を保つ
+## 第16問　全順序からの単調な全単射とその逆写像
 
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
+第15問の単射がさらに全射であれば、逆写像が順序を保つことをどう示せるでしょうか。
 
-式を整理して `u ≤ v` という形で考えてみましょう。
+`e : α ≃ β` として、`β` の二元を `e.symm` で戻したときの比較を考えます。
 
 ```lean
 example {α β : Type*} [LinearOrder α] [PartialOrder β] (e : α ≃ β) (hm : Monotone e) : Monotone e.symm := by
@@ -450,7 +482,7 @@ example {α β : Type*} [LinearOrder α] [PartialOrder β] (e : α ≃ β) (hm :
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-全単射の逆で得た二元を元の写像に通すと、比較したかった出力に戻ります。順序の反映を使って逆写像の単調性が従います。
+終域で `u ≤ v` なら、`e (e.symm u) ≤ e (e.symm v)` です。第15問の反映により `e.symm u ≤ e.symm v` が得られます。
 
 ### Lean での証明
 
@@ -464,11 +496,31 @@ example {α β : Type*} [LinearOrder α] [PartialOrder β] (e : α ≃ β) (hm :
 
 </details>
 
-## 第17問　部分型の元を構成する
+### 紙で考える課題
 
-整数 n を偶数 2n に送ります。値を偶数の部分型に入れるには偶数である証明が必要です。二つの値を比べるときには整数の等式に戻せます。
+`Bool` に入れた `TextII.eqOrder` と `TextII.chainOrder` のハッセ図を描きましょう。第13・14問の恒等写像で、片方の向きだけが順序を保つのはなぜですか。第15問で定義域の全順序性をどこで使ったかも説明してください。
 
-ここで示すのは `Nonempty TextII.EvenInt` です。
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+ハッセ図では、自分自身との比較を省き、小さい元を下に置きます。二元しかないので、異なる二元を比較できるときだけ線が 1 本引かれます。
+
+![左は eqOrder で false と true が孤立しています。右は chainOrder で下の false と上の true が一本の線でつながります。](world27-orders.svg)
+
+- 第13問の向きでは、`eqOrder` で比較できる組は同じ値どうしです。`id` で移した先でも同じ値どうしは比較できます。
+- 第14問の向きでは、`chainOrder false true` は成り立ちます。ところが `id` で戻すと `eqOrder false true` は `false = true` を要求します。この比較は左の図にありません。
+
+第15問で全順序性が効くのは、$x\le y$ の否定から $y<x$ を得るところです。順序を保てば $f(y)\le f(x)$ です。仮定 $f(x)\le f(y)$ と終域の反対称性から $f(x)=f(y)$ となり、単射性から $x=y$ となって矛盾します。
+
+左の図のような半順序では、$x\le y$ でも $y\le x$ でもない場合があります。全順序性はこの議論を保証する十分条件です。半順序でも、例えば同じ半順序からそれ自身への恒等写像は順序を反映します。
+
+</details>
+
+## 第17問　偶数の部分型に元を作る
+
+整数の中から偶数だけを取り出すと、どんなデータが一つの元になるでしょうか。
+
+`TextII.EvenInt` は整数と、それがある整数の 2 倍だという証明の組です。`Nonempty` を示すには一組あれば十分です。
 
 ```lean
 example : Nonempty TextII.EvenInt := by
@@ -479,7 +531,7 @@ example : Nonempty TextII.EvenInt := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-6 = 2 × 3 なので、整数 6 とこの等式の証明を組にすれば偶数の型の元になります。これで型が空でないことも分かります。
+例えば 6 は 3 の 2 倍です。部分型の元 `x` からは、`x.val` で整数を、`x.property` で偶数であることの証明を取り出せます。
 
 ### Lean での証明
 
@@ -494,9 +546,7 @@ example : Nonempty TextII.EvenInt := by
 
 ## 第18問　偶数の加法についての閉性
 
-整数 n を偶数 2n に送ります。値を偶数の部分型に入れるには偶数である証明が必要です。二つの値を比べるときには整数の等式に戻せます。
-
-xが偶数であることを利用します。
+第17問で作った型に加法を入れたいとき、整数として足した結果が型の中に戻ることをどう確かめますか。
 
 ```lean
 example (x y : TextII.EvenInt) : ∃ n : ℤ, x.val + y.val = 2 * n := by
@@ -507,7 +557,7 @@ example (x y : TextII.EvenInt) : ∃ n : ℤ, x.val + y.val = 2 * n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二つの偶数を 2m、2n と書けば和は 2(m + n) です。和が再び偶数になるので、偶数の型の中で加法を定められます。
+`2m + 2n = 2(m + n)` なので、整数の加法を偶数全体に制限できます。和の値と今の証明を組にすれば、和も `TextII.EvenInt` の元です。
 
 ### Lean での証明
 
@@ -524,9 +574,9 @@ example (x y : TextII.EvenInt) : ∃ n : ℤ, x.val + y.val = 2 * n := by
 
 ## 第19問　整数から偶数全体への単射性
 
-整数 n を偶数 2n に送ります。値を偶数の部分型に入れるには偶数である証明が必要です。二つの値を比べるときには整数の等式に戻せます。
+整数 `n` を偶数 `2n` に送る `TextII.evenDouble` で、異なる入力の像が重なることはあるでしょうか。
 
-途中で `↑(TextII.evenDouble m) = ↑(TextII.evenDouble n)` が分かると、どの条件に使えるでしょうか。
+出力の型は `TextII.EvenInt` です。整数としての値に注目しましょう。
 
 ```lean
 example : Function.Injective TextII.evenDouble := by
@@ -537,14 +587,14 @@ example : Function.Injective TextII.evenDouble := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-整数を 2 倍した結果が等しければ、共通の因子 2 を消して元の整数の等号を得られます。この対応は単射です。
+部分型の元の等号から、その値の等号 `2 * m = 2 * n` が得られます。したがって `m = n` となり、この写像は単射です。
 
 ### Lean での証明
 
 ```lean
 example : Function.Injective TextII.evenDouble := by
   intro m n h
-  have hv := congrArg (fun z : TextII.EvenInt => z.val) h
+  have hv := congrArg Subtype.val h
   change 2 * m = 2 * n at hv
   omega
 ```
@@ -553,9 +603,7 @@ example : Function.Injective TextII.evenDouble := by
 
 ## 第20問　整数から偶数全体への全射性
 
-整数 n を偶数 2n に送ります。値を偶数の部分型に入れるには偶数である証明が必要です。二つの値を比べるときには整数の等式に戻せます。
-
-終域の元を先に固定します。それに写る入力を具体的にどう選ぶかがポイントです。
+第19問の写像は偶数を一つも取りこぼさないでしょうか。偶数だという証明の中に、入力を探す手掛かりがあります。
 
 ```lean
 example : Function.Surjective TextII.evenDouble := by
@@ -566,7 +614,7 @@ example : Function.Surjective TextII.evenDouble := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-偶数であることの証明には、ある整数 n の 2 倍であるという情報があります。そこから n を取り出せば原像が見つかります。
+`z.val = 2 * n` を満たす `n` が原像です。第19問では等号から値を取り出し、ここでは `Subtype.ext` で値の等号から部分型の等号に戻しました。
 
 ### Lean での証明
 
@@ -581,11 +629,9 @@ example : Function.Surjective TextII.evenDouble := by
 
 </details>
 
-## 第21問　整数と偶数全体は同じ濃度
+## 第21問　整数を 2 倍すると偶数全体への全単射になる
 
-整数 n を偶数 2n に送ります。値を偶数の部分型に入れるには偶数である証明が必要です。二つの値を比べるときには整数の等式に戻せます。
-
-入力が重ならないことと、出力に漏れがないことを分けて考えます。それぞれにどの補題を使えるでしょうか。
+第19・20問から、各偶数に対応する入力の個数についてどこまで言えるでしょうか。
 
 ```lean
 example : Function.Bijective TextII.evenDouble := by
@@ -596,7 +642,7 @@ example : Function.Bijective TextII.evenDouble := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-2 倍写像は整数ごとに異なる偶数を割り当て、すべての偶数を尽くします。したがって整数全体と偶数全体は等濃です。
+各偶数には原像がちょうど一つあります。この全単射から整数全体と偶数全体の濃度が等しいことが分かります。
 
 ### Lean での証明
 
@@ -609,9 +655,9 @@ example : Function.Bijective TextII.evenDouble := by
 
 </details>
 
-## 第22問　2倍する写像は加法を保つ
+## 第22問　2 倍する写像は加法を保つ
 
-偶数の加法は閉性を証明した後、`instance : Add EvenInt` で定義しました。`Add` だけでは結合性などは仮定されません。
+第5問で加法を保たなかった移動と、今回の 2 倍する写像では、和を先に取ったときにどんな違いが出ますか。
 
 ```lean
 example : TextII.PreservesAdd TextII.evenDouble := by
@@ -622,7 +668,7 @@ example : TextII.PreservesAdd TextII.evenDouble := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-2(m + n) = 2m + 2n なので、二数を足してから写しても、先に写してから足しても一致します。これが加法を保つという条件です。
+`2(m + n) = 2m + 2n` が加法の保存を表します。第18問と同じ等式を、今度は写像の性質として読みました。
 
 ### Lean での証明
 
@@ -638,9 +684,9 @@ example : TextII.PreservesAdd TextII.evenDouble := by
 
 ## 第23問　加法を保つ全単射の逆も加法を保つ
 
-整数 n を偶数 2n に送ります。値を偶数の部分型に入れるには偶数である証明が必要です。二つの値を比べるときには整数の等式に戻せます。
+加法を保つ全単射の逆も加法を保つでしょうか。第16問の順序の場合を思い出し、今度は加法のある任意の二つの型で考えます。
 
-二項演算の存在だけを仮定し、群や環の法則は使いません。
+`[Add α]` と `[Add β]` は加法が定義されているという仮定です。結合法則や交換法則は仮定していません。
 
 ```lean
 example {α β : Type*} [Add α] [Add β] (e : α ≃ β) (h : TextII.PreservesAdd e) : TextII.PreservesAdd e.symm := by
@@ -651,7 +697,7 @@ example {α β : Type*} [Add α] [Add β] (e : α ≃ β) (h : TextII.PreservesA
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-終域の二元を逆写像で戻して和を取る。この和を元の写像で送ると、加法の保存と逆写像の性質から初めの二元の和になる。両辺に逆写像を作用させれば求める等式が得られる。
+終域の二元を `u, v` とします。`e.symm (u + v)` を `e` で写すと `u + v` です。`e.symm u + e.symm v` を写しても、加法の保存から `u + v` になります。`e` は単射なので元の二式は等しくなります。
 
 ### Lean での証明
 
@@ -667,9 +713,9 @@ example {α β : Type*} [Add α] [Add β] (e : α ≃ β) (h : TextII.PreservesA
 
 ## 第24問　偶数から整数への逆写像も加法を保つ
 
-整数 n を偶数 2n に送ります。値を偶数の部分型に入れるには偶数である証明が必要です。二つの値を比べるときには整数の等式に戻せます。
+第21問の全単射で偶数を整数に戻すとき、逆写像の式を計算せずに加法の保存を示せるでしょうか。
 
-一般の逆写像の定理を適用します。
+`TextII.evenEquiv` は `Equiv.ofBijective` で作った全単射です。順方向の写像は `TextII.evenDouble` です。
 
 ```lean
 example : TextII.PreservesAdd TextII.evenEquiv.symm := by
@@ -680,7 +726,7 @@ example : TextII.PreservesAdd TextII.evenEquiv.symm := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-偶数の和を半分にした値は、それぞれを半分にして足した値と一致します。順方向の加法保存と単射性を使って逆方向にも等式を移せます。
+順方向で和を保つことが分かれば、逆向きは第23問から従います。ここでの `Equiv.ofBijective` は逆写像を得るために古典的選択を使います。偶数の場合は値を 2 で割るという規則も書けます。
 
 ### Lean での証明
 
@@ -692,9 +738,11 @@ example : TextII.PreservesAdd TextII.evenEquiv.symm := by
 
 </details>
 
-## 第25問　AddEquivから加法の保存を取り出す
+## 第25問　加法同型から和の等式を取り出す
 
-`AddEquiv` は加法を保つ `Equiv` です。構造を含む型を用意すれば同じ性質を毎回証明し直す必要はありません。
+第21問の全単射と第22問の等式を組にすると、どのように使えるでしょうか。
+
+`AddEquiv` は加法を保つ全単射をまとめた型で、`α ≃+ β` と書きます。`TextII.evenAddEquiv` はその一例です。
 
 ```lean
 example (m n : ℤ) : TextII.evenAddEquiv (m + n) = TextII.evenAddEquiv m + TextII.evenAddEquiv n := by
@@ -705,7 +753,7 @@ example (m n : ℤ) : TextII.evenAddEquiv (m + n) = TextII.evenAddEquiv m + Text
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-加法同型には加法を保つという証明が含まれています。したがって和の像と像の和の等式を、同型の性質として直接使えます。
+加法同型から、和を写す等式をそのまま取り出せます。逆向きの加法同型にも `.map_add` を使えます。
 
 ### Lean での証明
 
@@ -716,9 +764,11 @@ example (m n : ℤ) : TextII.evenAddEquiv (m + n) = TextII.evenAddEquiv m + Text
 
 </details>
 
-## 第26問　2倍する写像は乗法を保たない
+## 第26問　2 倍する写像は乗法を保たない
 
-2 倍してから掛ける場合と、掛けてから 2 倍する場合とで、係数 2 は何回現れるでしょうか。
+同じ 2 倍の写像で、和を積に替えても第22問のような等式が成り立つでしょうか。
+
+ここでは偶数の値を `.val` で取り出し、乗法の保存を整数の等式で表しています。
 
 ```lean
 example : ¬ (∀ m n : ℤ, (TextII.evenDouble (m * n)).val = (TextII.evenDouble m).val * (TextII.evenDouble n).val) := by
@@ -729,7 +779,7 @@ example : ¬ (∀ m n : ℤ, (TextII.evenDouble (m * n)).val = (TextII.evenDoubl
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-入力をともに 1 に選ぶ。積を取ってから 2 倍すると 2 になるが、それぞれを 2 倍してから積を取ると 4 になる。この一組で等式が成立しないので乗法は保存されない。
+例えば両方の入力を 1 にします。積を 2 倍すると 2 ですが、各入力を 2 倍してから掛けると 4 です。これで 2 倍の写像は乗法を保たないと分かります。他の全単射の可能性はまだ残っています。
 
 ### Lean での証明
 
@@ -743,9 +793,9 @@ example : ¬ (∀ m n : ℤ, (TextII.evenDouble (m * n)).val = (TextII.evenDoubl
 
 </details>
 
-## 第27問　1は偶数ではない
+## 第27問　1 は偶数ではない
 
-偶数の範囲に乗法の単位元の候補 1 が入るかを確かめます。もし 1 = 2n なら、左辺と右辺の偶奇は一致するでしょうか。
+第26問と異なる写像も調べたいところです。整数の乗法の単位元 1 は、偶数の中にもあるでしょうか。
 
 ```lean
 example : ¬ ∃ n : ℤ, (1 : ℤ) = 2 * n := by
@@ -756,7 +806,7 @@ example : ¬ ∃ n : ℤ, (1 : ℤ) = 2 * n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-整数 n が 0 以下なら 2n も 0 以下であり、n が 1 以上なら 2n は 2 以上になる。この二つの場合で整数を尽くすから、2n が 1 になることはない。
+ある整数 `n` について `1 = 2 * n` と仮定します。`n ≤ 0` なら右辺は 0 以下、`n ≥ 1` なら 2 以上です。どちらも 1 にはならないので、1 は偶数ではありません。
 
 ### Lean での証明
 
@@ -769,11 +819,9 @@ example : ¬ ∃ n : ℤ, (1 : ℤ) = 2 * n := by
 
 </details>
 
-## 第28問　乗法を保つ全射は1の像を左単位元に送る
+## 第28問　乗法を保つ全射では 1 の像が左単位元になる
 
-乗法を保つ全射なら 1 の行き先は、すべての出力に掛けても値を変えません。偶数だけからなる集合にそのような元があるでしょうか。
-
-途中で `↑(f (1 * n)) = ↑(f 1) * ↑(f n)` が分かると、どの条件に使えるでしょうか。
+乗法を保つ全射 `f` があるとすれば、`f 1` を左から掛けると任意の偶数 `y` はどう変わるでしょうか。
 
 ```lean
 example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val) (y : TextII.EvenInt) : (f 1).val * y.val = y.val := by
@@ -784,7 +832,7 @@ example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-任意の偶数 y を全射性により f n と書きます。積が保たれるなら f 1 と y の積は f (1 × n) = y となり、f 1 は左単位元です。
+`y = f n` と書けるので、`f 1` を掛けても `f (1 * n) = f n = y` です。すべての偶数について言えるのは、`f` が全射だからです。
 
 ### Lean での証明
 
@@ -800,9 +848,9 @@ example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n 
 
 ## 第29問　乗法を保つ全射は存在しない
 
-乗法を保つ全射なら 1 の行き先は、すべての出力に掛けても値を変えません。偶数だけからなる集合にそのような元があるでしょうか。
+第28問の等式が一つでも 0 でない偶数について成り立つと、`f 1` の値は何に限られるでしょうか。
 
-全射性だけで矛盾します。特定の写像の失敗ではなく、すべての候補を排除します。
+この条件は、乗法を保つ全射の候補すべてに共通です。
 
 ```lean
 example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val) : False := by
@@ -813,7 +861,7 @@ example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-y = 2 に左単位元の条件を使うと、f 1 の値は 1 でなければなりません。1 は偶数ではないため、そのような全射は存在しません。
+例えば 2 を変えずに保つには、`(f 1).val * 2 = 2` より `(f 1).val = 1` です。これは第27問に反します。写像の式を指定せずに、乗法を保つ全射の候補をすべて排除できました。
 
 ### Lean での証明
 
@@ -831,9 +879,7 @@ example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n 
 
 ## 第30問　整数と偶数全体は乗法について同型でない
 
-乗法を保つ全射なら 1 の行き先は、すべての出力に掛けても値を変えません。偶数だけからなる集合にそのような元があるでしょうか。
-
-否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
+第29問では単射性を使いませんでした。乗法を保つ全単射があるという仮定のうち、どの部分を使えば矛盾するでしょうか。
 
 ```lean
 example : ¬ ∃ f : ℤ → TextII.EvenInt, Function.Bijective f ∧ ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val := by
@@ -844,7 +890,7 @@ example : ¬ ∃ f : ℤ → TextII.EvenInt, Function.Bijective f ∧ ∀ m n : 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-乗法同型があれば、乗法を保つ全射が得られます。偶数の中に乗法単位元がないことからこの可能性は排除されます。
+整数全体と偶数全体は加法について同型です。一方、乗法を保つ全射が存在しないので、乗法については同型になりません。
 
 ### Lean での証明
 
@@ -857,11 +903,30 @@ example : ¬ ∃ f : ℤ → TextII.EvenInt, Function.Bijective f ∧ ∀ m n : 
 
 </details>
 
-## 第31問　正の自然数の最小元は1
+### 紙で考える課題
 
-最小元の存在は順序を保つ全射で引き継がれます。正の自然数には最小元があり、整数にはないという違いを使います。
+整数全体から偶数全体への加法同型を、`n ↦ 2n` のほかにもう一つ見つけましょう。さらに、`1` の行き先と全射性に注目して、加法同型がこの二つに限られることを示してください。
 
-途中で `0 < ↑n` が分かると、どの条件に使えるでしょうか。
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+もう一つは $f(n)=-2n$ です。和を保つことは分配法則から分かります。偶数 $2m$ に対して原像は $-m$ だけなので、全単射です。
+
+**なぜ二つで尽きるのでしょうか。** 任意の加法同型を $f$ とし、以下では $f(n)$ を整数として読みます。
+
+1. $f(0)=f(0)+f(0)$ より $f(0)=0$ です。さらに $f(n)+f(-n)=f(0)$ より $f(-n)=-f(n)$ です。
+2. $f(n+1)=f(n)+f(1)$ なので、帰納法で非負の整数について $f(n)=n f(1)$ が従います。負の整数についても 最初に示した符号の式から従います。
+3. $f(1)$ は偶数なので、ある整数 $k$ で $f(1)=2k$ と書けます。全射性から $f(n)=2$ となる整数 $n$ があり、$2nk=2$、すなわち $nk=1$ です。整数の積なので $k=1$ または $k=-1$ です。
+
+したがって $f(n)=2n$ または $f(n)=-2n$ です。どちらになるかは $f(1)$ だけで決まり、入力ごとに符号を選び直すことはできません。
+
+</details>
+
+## 第31問　正の自然数の最小元は 1
+
+第29問では単位元に注目しました。今度は順序から決まる特別な元を探します。正の自然数全体で、どの元も下回れない数は何でしょうか。
+
+`TextII.posOne` は正の自然数としての 1 です。`↑n` は自然数としての値 `n.val` を表します。
 
 ```lean
 example (n : TextII.PosNat) : TextII.posOne ≤ n := by
@@ -872,7 +937,7 @@ example (n : TextII.PosNat) : TextII.posOne ≤ n := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-正の自然数はすべて 1 以上で、1 自身も正の自然数です。これで 1 が台集合に属する最小元だと分かります。
+正の自然数はどれも 1 以上です。1 自身もこの型の元なので、`TextII.posOne` は最小元です。
 
 ### Lean での証明
 
@@ -887,9 +952,9 @@ example (n : TextII.PosNat) : TextII.posOne ≤ n := by
 
 ## 第32問　順序を保つ全射は最小元を最小元に送る
 
-最小元の存在は順序を保つ全射で引き継がれます。正の自然数には最小元があり、整数にはないという違いを使います。
+第31問の最小元を順序を保つ全射で送ると、行き先でも最小元になるでしょうか。
 
-途中で `a ≤ x` が分かると、どの条件に使えるでしょうか。
+一般の前順序で考えます。`ha` は、出発側の任意の元 `x` について `a ≤ x` を与えます。
 
 ```lean
 example {α β : Type*} [Preorder α] [Preorder β] (f : α → β) (hm : Monotone f) (hs : Function.Surjective f) (a : α) (ha : ∀ x : α, a ≤ x) (y : β) : f a ≤ y := by
@@ -900,7 +965,7 @@ example {α β : Type*} [Preorder α] [Preorder β] (f : α → β) (hm : Monoto
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-終域の任意の元を全射性で f x と書きます。最小元 a に対する a ≤ x を写せば f a ≤ f x なので、f a は終域の最小元です。
+終域の任意の `y` を `f x` と書けば、`a ≤ x` から `f a ≤ f x = y` です。全射性があるため、この比較は像の外に元を残さず、終域全体で成り立ちます。
 
 ### Lean での証明
 
@@ -917,9 +982,7 @@ example {α β : Type*} [Preorder α] [Preorder β] (f : α → β) (hm : Monoto
 
 ## 第33問　正の自然数から整数への順序保存全射はない
 
-最小元の存在は順序を保つ全射で引き継がれます。正の自然数には最小元があり、整数にはないという違いを使います。
-
-途中で `f TextII.posOne ≤ f TextII.posOne - 1` が分かると、どの条件に使えるでしょうか。
+第32問の行き先を整数全体にしてみましょう。最小元の像より小さい整数を作れますか。
 
 ```lean
 example (f : TextII.PosNat → ℤ) (hm : Monotone f) (hs : Function.Surjective f) : False := by
@@ -930,7 +993,7 @@ example (f : TextII.PosNat → ℤ) (hm : Monotone f) (hs : Function.Surjective 
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-正の自然数の最小元は 1 である。順序を保つ全射 f があれば、どの整数もある n の像なので f(1) が整数全体の最小元になるはずである。ところが f(1)−1 はそれより小さい。
+順序を保つ全射 `f` があれば、正の自然数の最小元 1 の像は整数全体の最小元です。ところが整数 `f 1 - 1` は `f 1` より小さいので、矛盾します。
 
 ### Lean での証明
 
@@ -942,11 +1005,9 @@ example (f : TextII.PosNat → ℤ) (hm : Monotone f) (hs : Function.Surjective 
 
 </details>
 
-## 第34問　自然数と整数は通常の順序について同型でない
+## 第34問　正の自然数と整数は通常の順序では同型でない
 
-最小元の存在は順序を保つ全射で引き継がれます。正の自然数には最小元があり、整数にはないという違いを使います。
-
-否定の中身を仮定したとき、どの事実と両立しなくなるかを探してください。
+正の自然数と整数を、順序を保つ全単射で対応させることはできるでしょうか。第30問で全単射の候補を退けた手順を振り返りましょう。
 
 ```lean
 example : ¬ ∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f := by
@@ -957,7 +1018,7 @@ example : ¬ ∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f 
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-正の自然数には最小元 1 があります。整数ではどの候補も 1 引けばさらに小さくなるため、最小元を保つ全射を作れません。
+正の自然数から整数への順序同型があれば、順序を保つ全射でもあるはずです。第33問により、そのような写像は存在しません。
 
 ### Lean での証明
 
@@ -972,7 +1033,7 @@ example : ¬ ∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f 
 
 ## 第35問　同じ濃度でも順序同型とは限らない
 
-正の自然数と整数は同じ濃度でした。それを証明した全単射に、順序を保つという条件も加えられるかを調べます。
+第18回第53問では正の自然数と整数の濃度を比べました。第34問の結論と両立するのはなぜでしょうか。
 
 ```lean
 example : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f) := by
@@ -983,7 +1044,7 @@ example : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → �
 <summary>解説と模範解答を開く</summary>
 
 ### 紙の証明
-正の自然数と整数の間には全単射がある。しかし最小元を持つ集合からの順序を保つ全射は、最小元を行き先の最小元に送る。整数には最小元がないので順序を保つ全単射は取れない。
+第18回第53問により、正の自然数全体と整数全体の間には全単射があります。しかし前者にある最小元が後者にはないので、第34問のとおり順序を保つ全単射はありません。濃度の一致だけから順序同型は導けません。
 
 ### Lean での証明
 
@@ -996,11 +1057,34 @@ example : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → �
 
 </details>
 
+### 紙で考える課題
+
+第19回を振り返り、整数全体と有理数全体の濃度を比べましょう。次に「すぐ次の元がある」という性質を使って、通常の順序では順序同型にならないことを説明してください。
+
+<details>
+<summary>紙の課題の解答例を開く</summary>
+
+第19回第17問と第45問で、整数全体と有理数全体はどちらも可算無限だと分かりました。整数を自然数で番号付けし、その番号の有理数を対応させれば全単射が得られます。
+
+**すぐ次の元** とは、ある元より大きく、その間に他の元がない元のことです。整数では 0 のすぐ次は 1 です。
+
+順序同型 $f:\mathbb Z\to\mathbb Q$ があれば、順序の保存と単射性から $f(0)<f(1)$ です。第19回第46問の稠密性により、その間に有理数があります。例えば
+
+$$
+q=\frac{f(0)+f(1)}{2}
+$$
+
+を取れます。全射性から $f(k)=q$ となる整数 $k$ があり、逆写像も順序を保ち単射なので $0<k<1$ となります。そのような整数はありません。
+
+一般に、像の間にある元を逆写像で戻せば元の二点の間に入ります。これが「すぐ次の元がある」という性質を順序同型が保つ理由です。整数にも有理数にも最小元はありませんが、今回はこの性質で区別できます。
+
+</details>
+
 ## 第36問　加法同型関係の反射性
 
-加法を保つ全単射が存在することを二つの型の間の関係とみます。恒等写像、逆写像、合成写像のどれが必要か考えます。
+二つの型の間に加法同型が存在することを、型どうしの関係として考えます。まず自分自身への加法同型には何を使えますか。
 
-ここで示すのは `TextII.AddIsoExists α α` です。
+`TextII.AddIsoExists α β` は、`α ≃+ β` に少なくとも一つ元があるという命題です。
 
 ```lean
 example (α : Type*) [Add α] : TextII.AddIsoExists α α := by
@@ -1011,7 +1095,7 @@ example (α : Type*) [Add α] : TextII.AddIsoExists α α := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-恒等写像は全単射であり、和の値も変えません。したがってどの加法構造も自分自身と加法同型です。
+恒等写像は全単射で、どの和もそのまま返します。したがって加法同型が存在するという関係には反射性があります。
 
 ### Lean での証明
 
@@ -1024,9 +1108,7 @@ example (α : Type*) [Add α] : TextII.AddIsoExists α α := by
 
 ## 第37問　加法同型関係の対称性
 
-加法を保つ全単射が存在することを二つの型の間の関係とみます。恒等写像、逆写像、合成写像のどれが必要か考えます。
-
-ここで示すのは `TextII.AddIsoExists β α` です。
+第36問の関係で、二つの型の順を入れ替えても同型の存在が言えるでしょうか。第23問で示した逆写像の性質を思い出しましょう。
 
 ```lean
 example {α β : Type*} [Add α] [Add β] (h : TextII.AddIsoExists α β) : TextII.AddIsoExists β α := by
@@ -1037,7 +1119,7 @@ example {α β : Type*} [Add α] [Add β] (h : TextII.AddIsoExists α β) : Text
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-加法同型を逆向きに使っても和が保たれます。よって一方向に加法同型が存在すれば、逆方向にも存在します。
+加法同型の逆写像も加法同型です。逆向きの同型を一つ与えられたので、関係の対称性が従います。
 
 ### Lean での証明
 
@@ -1051,9 +1133,7 @@ example {α β : Type*} [Add α] [Add β] (h : TextII.AddIsoExists α β) : Text
 
 ## 第38問　加法同型関係の推移性
 
-加法を保つ全単射が存在することを二つの型の間の関係とみます。恒等写像、逆写像、合成写像のどれが必要か考えます。
-
-ここで示すのは `TextII.AddIsoExists α γ` です。
+第37問では矢印を逆にしました。では、`α` から `β`、`β` から `γ` への加法同型をつなぐとどうなりますか。
 
 ```lean
 example {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExists α β) (h₂ : TextII.AddIsoExists β γ) : TextII.AddIsoExists α γ := by
@@ -1064,7 +1144,7 @@ example {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExist
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-二つの加法同型を順に使うと、双方の段階で和が保たれます。合成も全単射なので、両端の構造は加法同型になります。
+`e.trans f` は先に `e`、次に `f` を使う加法同型です。これで推移性も得られ、第36〜38問から加法同型が存在するという関係は同値関係になります。
 
 ### Lean での証明
 
@@ -1077,9 +1157,9 @@ example {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExist
 
 </details>
 
-## 第39問　総仕上げ：整数と偶数全体は加法同型
+## 第39問　整数全体と偶数全体は加法同型
 
-同じ台集合や濃度だけでなく、注目する構造を指定することが大切です。実数の二つの構成の完備順序体としての同型はここでは証明しません。
+第30問で乗法については同型にならなかった整数全体と偶数全体です。加法に注目すると、どの写像で同型の存在を示せますか。
 
 ```lean
 example : TextII.AddIsoExists ℤ TextII.EvenInt := by
@@ -1090,7 +1170,7 @@ example : TextII.AddIsoExists ℤ TextII.EvenInt := by
 <summary>解説と模範解答を開く</summary>
 
 ### 証明を振り返る
-整数を 2 倍する全単射は加法も保ちます。整数全体と偶数全体は加法について同型ですが、乗法まで保つことはできません。
+`n ↦ 2n` は整数全体と偶数全体の間の加法同型です。同じ二つの集合でも、加法と乗法では同型の有無が変わります。
 
 ### Lean での証明
 
@@ -1098,5 +1178,26 @@ example : TextII.AddIsoExists ℤ TextII.EvenInt := by
 example : TextII.AddIsoExists ℤ TextII.EvenInt := by
   exact ⟨TextII.evenAddEquiv⟩
 ```
+
+### 第27回のまとめ
+
+#### 全単射にどんな条件を加えるか
+正の自然数には最小元があり、整数にはありません。順序を保つ全射は最小元を最小元に送るので、冒頭の二つの集合は同じ濃度でも通常の順序では同型になりません。全単射で要素を対応させた上で、どの演算や関係を保ちたいのかが大切です。
+
+#### 順序の保存と反映
+`x ≤ y` から `f x ≤ f y` を導くのが保存、逆向きに導くのが反映です。整数を 1 だけ移す写像には両方が成り立ちます。第13・14問の二つの半順序では、比較できなかった二元が移った先で比較できました。定義域が全順序なら、反対向きの比較も使えるため、順序を保つ単射は必ず順序を反映します。
+
+#### 同型を作る方法と、存在を否定する方法
+整数を 2 倍する写像は偶数全体への加法同型です。恒等写像・逆写像・合成を使えば、加法同型が存在するという関係の反射性・対称性・推移性が分かります。
+
+一方、乗法を保つ全射なら 1 の像をどの偶数に掛けても、その偶数は変わらないはずです。2 に掛けてみると、その値は 1 に限られ、偶数にはなりません。単位元や最小元のように、どの候補でも保たれる性質を探すと、すべての候補を一度に退けられます。
+
+#### 比較の判定と古典的選択
+第15問の `by_contra` は `LinearOrder` が与える比較の判定を使います。第15問の証明に、任意の命題を対象とする排中律は要りません。第24・25・39問で使う同型は、`Equiv.ofBijective` で逆写像を作る際に `Classical.choice` に依存します。偶数を 2 で割る規則を直接書くこともできます。第35問の濃度の一致にも、第18回の定理を通じて古典的選択が含まれます。
+
+#### 数の構成とのつながり
+[第26回「整数・有理数・実数の構成」](world26.md) に登場する二通りの実数の構成を比べるときも、加法・乗法・順序を一緒に保つ対応が問題になります。二つの構成が完備順序体として同型であることの証明は、ここでは扱いません。
+
+第26回と第27回を終えると、[第28回「基本演習」](world28.md) に進めます。
 
 </details>

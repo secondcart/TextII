@@ -959,10 +959,10 @@ example : TextII.ratMul (TextII.mkRat (TextII.frac 1 2 (by norm_num))) (TextII.m
 
 これからは Lean の有理数 `ℚ` を使います。`TextII.RatCauchy` は、どんな正の誤差 ε に対しても、ある番号 N 以降の任意の二項の距離が ε 未満になるという条件です。
 
-`TextII.constSeq a` は数列とこの条件の証明を組にした `TextII.CauchySeq` の元です。画面の `↑(TextII.constSeq a)` は、その数列だけを取り出したものです。ここでは条件を定義から確かめ直しましょう。
+`TextII.constRawSeq a : ℕ → ℚ` は、どの番号にも有理数 a を返す数列です。二つの番号 m と n に対して各項を書き出し、Cauchy 条件を満たすことを示しましょう。
 
 ```lean
-example (a : ℚ) : TextII.RatCauchy (TextII.constSeq a) := by
+example (a : ℚ) : TextII.RatCauchy (TextII.constRawSeq a) := by
   -- ここから証明
 ```
 
@@ -972,14 +972,16 @@ example (a : ℚ) : TextII.RatCauchy (TextII.constSeq a) := by
 ### 証明を振り返る
 どの二項の距離も 0 で、正の ε より小さくなります。開始番号は ε によらず 0 で十分なので、定数列は Cauchy 列です。
 
+次の問題では、数列 `TextII.constRawSeq a` と今示した条件の証明 `TextII.constCauchy a` を組にします。
+
 ### Lean での証明
 
 ```lean
-example (a : ℚ) : TextII.RatCauchy (TextII.constSeq a) := by
+example (a : ℚ) : TextII.RatCauchy (TextII.constRawSeq a) := by
   intro ε hε
   refine ⟨0, ?_⟩
   intro m n hm hn
-  simp only [TextII.constSeq, sub_self, abs_zero]
+  simp only [TextII.constRawSeq, sub_self, abs_zero]
   exact hε
 ```
 
@@ -988,6 +990,8 @@ example (a : ℚ) : TextII.RatCauchy (TextII.constSeq a) := by
 ## 第35問　Cauchy 列の関係：反射性
 
 第34問では一つの列の二つの番号を比べました。二つの列が同じ実数を表すかどうかは、どの項を比べればよいでしょうか。
+
+`TextII.CauchySeq` の元は、数列と Cauchy 条件の証明の組です。例えば `TextII.constSeq a` は第34問を使って `⟨TextII.constRawSeq a, TextII.constCauchy a⟩` と作ります。画面の `↑(TextII.constSeq a)` は、この組から取り出した数列です。
 
 `TextII.seqRel q r` は、同じ番号の項の差の絶対値が 0 に近づくことです。まず左右を同じ列にします。
 
@@ -1222,6 +1226,7 @@ example : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
   rcases TextII.recipSmall ε hε with ⟨N, hN⟩
   refine ⟨N, ?_⟩
   intro n hn
+  unfold TextII.constSeq
   change |1 - (1 + TextII.recip n)| < ε
   have he : 1 - (1 + TextII.recip n) = -TextII.recip n := by ring
   rw [he, abs_neg]
@@ -1278,6 +1283,7 @@ example (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.constSeq q) (Text
   have hp : 0 < |q - r| := abs_pos.mpr hd
   rcases h |q - r| hp with ⟨N, hN⟩
   have he := hN N (le_refl N)
+  unfold TextII.constSeq at he
   exact (lt_irrefl _) he
 ```
 

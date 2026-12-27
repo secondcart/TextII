@@ -108,6 +108,8 @@
 
 [第26回の改訂](REVIEW_CHANGES.md#第26回の改訂) では、組・数列・切断で数を表します。[第8・25・44・63問の紙の課題と解答例](docs/world26.md)、[同じ差を表す格子点の図](docs/world26-lattice.svg)、[Lean での検算](Test/World26Supplement.lean) を用意しました。
 
+[第27回の改訂](REVIEW_CHANGES.md#第27回の改訂) では、順序や演算を保つ全単射を調べます。[第8・16・30・35問の紙の課題と解答例](docs/world27.md)、[二つの半順序のハッセ図](docs/world27-orders.svg)、[Lean での検算](Test/World27Supplement.lean) を用意しました。第26回第34問では、定数列について Cauchy 条件を示してから、次の問題でその証明と数列を組にします。
+
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
 Lean 4.36.0、GameServer v4.36.0 と `lake-manifest.json` の依存関係を使います。WSL2 では Linux 側のホームディレクトリで作業できます。初回は mathlib のキャッシュを取得します。

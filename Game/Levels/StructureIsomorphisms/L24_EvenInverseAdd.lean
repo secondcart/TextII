@@ -7,17 +7,17 @@ Level 24
 Title "偶数から整数への逆写像も加法を保つ"
 
 Introduction "
-整数 n を偶数 2n に送ります。値を偶数の部分型に入れるには偶数である証明が必要です。二つの値を比べるときには整数の等式に戻せます。
+第21問の全単射で偶数を整数に戻すとき、逆写像の式を計算せずに加法の保存を示せるでしょうか。
 
-一般の逆写像の定理を適用します。
+`TextII.evenEquiv` は `Equiv.ofBijective` で作った全単射です。順方向の写像は `TextII.evenDouble` です。
 "
 
 /-- 偶数から整数への逆写像も加法を保つ。 -/
 Statement : TextII.PreservesAdd TextII.evenEquiv.symm := by
-  Hint "一般の逆写像の定理を適用します。"
+  Hint "一般の全単射について示した第23問の定理を当てはめましょう。"
   Hint (hidden := true) "入力例　`apply TextII.inversePreservesAdd`"
   apply TextII.inversePreservesAdd
-  Hint "証明済みの加法保存を使います。"
+  Hint "順方向の写像が加法を保つことは第22問で分かっています。"
   Hint (hidden := true) "入力例　`exact TextII.evenDoubleAdd`"
   exact TextII.evenDoubleAdd
 
@@ -26,5 +26,5 @@ NewTheorem TextII.inversePreservesAdd
 
 Conclusion "
 ### 証明を振り返る
-偶数の和を半分にした値は、それぞれを半分にして足した値と一致します。順方向の加法保存と単射性を使って逆方向にも等式を移せます。
+順方向で和を保つことが分かれば、逆向きは第23問から従います。ここでの `Equiv.ofBijective` は逆写像を得るために古典的選択を使います。偶数の場合は値を 2 で割るという規則も書けます。
 "

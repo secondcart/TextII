@@ -4,26 +4,26 @@ open Set
 
 World "StructureIsomorphisms"
 Level 16
-Title "全順序からの順序を保つ全単射の逆も順序を保つ"
+Title "全順序からの単調な全単射とその逆写像"
 
 Introduction "
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
+第15問の単射がさらに全射であれば、逆写像が順序を保つことをどう示せるでしょうか。
 
-式を整理して `u ≤ v` という形で考えてみましょう。
+`e : α ≃ β` として、`β` の二元を `e.symm` で戻したときの比較を考えます。
 "
 
-/-- 全順序からの順序を保つ全単射の逆も順序を保つ。 -/
+/-- 全順序からの単調な全単射とその逆写像。 -/
 Statement {α β : Type*} [LinearOrder α] [PartialOrder β] (e : α ≃ β) (hm : Monotone e) : Monotone e.symm := by
-  Hint "終域の二元の大小関係を仮定します。"
+  Hint "終域の二元と、その間の比較を受け取ります。"
   Hint (hidden := true) "入力例　`intro u v huv`"
   intro u v huv
-  Hint "順序の反映を使います。"
+  Hint "戻した二元を比較するため、第15問の反映の定理を使いましょう。"
   Hint (hidden := true) "入力例　`apply TextII.reflectsOrder {e} {e}.injective {hm}`"
   apply TextII.reflectsOrder e e.injective hm
-  Hint "逆写像との合成を二箇所で書き換えます。"
+  Hint "行って戻る合成のうち、`e` が外側にある二つの式を簡約します。"
   Hint (hidden := true) "入力例　`rw [{e}.apply_symm_apply {u}, {e}.apply_symm_apply {v}]`"
   rw [e.apply_symm_apply u, e.apply_symm_apply v]
-  Hint "目標は `{u} ≤ {v}` です。残った不等式は仮定です。"
+  Hint "残った比較は最初に受け取ったものです。"
   Hint (hidden := true) "入力例　`exact {huv}`"
   exact huv
 
@@ -31,5 +31,8 @@ NewTheorem TextII.reflectsOrder
 
 Conclusion "
 ### 証明を振り返る
-全単射の逆で得た二元を元の写像に通すと、比較したかった出力に戻ります。順序の反映を使って逆写像の単調性が従います。
+終域で `u ≤ v` なら、`e (e.symm u) ≤ e (e.symm v)` です。第15問の反映により `e.symm u ≤ e.symm v` が得られます。
+
+### 紙で考える課題
+`Bool` に入れた `TextII.eqOrder` と `TextII.chainOrder` のハッセ図を描きましょう。第13・14問の恒等写像で、片方の向きだけが順序を保つのはなぜですか。第15問で定義域の全順序性をどこで使ったかも説明してください。
 "

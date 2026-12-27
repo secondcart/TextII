@@ -235,20 +235,18 @@ def RatCauchy (q : ℕ → ℚ) : Prop := ∀ ε : ℚ, 0 < ε → ∃ N : ℕ, 
 
 abbrev CauchySeq := {q : ℕ → ℚ // RatCauchy q}
 
--- 第34問ではこの部分型の値について、Cauchy 条件を定義から確かめる。
-def constSeq (a : ℚ) : CauchySeq :=
-  ⟨fun _ => a, by
-    intro ε hε
-    refine ⟨0, ?_⟩
-    intro m n _ _
-    simpa only [sub_self, abs_zero] using hε⟩
+def constRawSeq (a : ℚ) : ℕ → ℚ := fun _ => a
 
-theorem constCauchy (a : ℚ) : TextII.RatCauchy (TextII.constSeq a) := by
+theorem constCauchy (a : ℚ) : TextII.RatCauchy (TextII.constRawSeq a) := by
   intro ε hε
   refine ⟨0, ?_⟩
   intro m n hm hn
-  simp only [TextII.constSeq, sub_self, abs_zero]
+  simp only [TextII.constRawSeq, sub_self, abs_zero]
   exact hε
+
+-- 定数列を組にするのは Cauchy 条件を証明した後です。
+-- 自動展開すると、第34問の目標が完成後の組の .2 とそのまま一致します。
+@[irreducible] def constSeq (a : ℚ) : CauchySeq := ⟨constRawSeq a, constCauchy a⟩
 
 def seqRel (q r : CauchySeq) : Prop := ∀ ε : ℚ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |q.val n - r.val n| < ε
 
@@ -330,6 +328,7 @@ theorem nearOneRel : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
   rcases TextII.recipSmall ε hε with ⟨N, hN⟩
   refine ⟨N, ?_⟩
   intro n hn
+  unfold TextII.constSeq
   change |1 - (1 + TextII.recip n)| < ε
   have he : 1 - (1 + TextII.recip n) = -TextII.recip n := by ring
   rw [he, abs_neg]
@@ -344,6 +343,7 @@ theorem constNotRel (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.const
   have hp : 0 < |q - r| := abs_pos.mpr hd
   rcases h |q - r| hp with ⟨N, hN⟩
   have he := hN N (le_refl N)
+  unfold TextII.constSeq at he
   exact (lt_irrefl _) he
 
 def IsCut (A : Set ℚ) : Prop := A.Nonempty ∧ (∃ x : ℚ, x ∉ A) ∧
@@ -679,9 +679,16 @@ DefinitionDoc TextII.RatCauchy as "TextII.RatCauchy"
 DefinitionDoc TextII.CauchySeq as "TextII.CauchySeq"
 
 /--
-`TextII.constSeq a : TextII.CauchySeq`
+`TextII.constRawSeq a n = a`
 
-`(TextII.constSeq a).val n = a` がどの番号でも成り立ちます。数列の比較では `↑(TextII.constSeq a)` がその数列を表します。
+`TextII.constRawSeq a : ℕ → ℚ` はどの番号にも同じ有理数を返します。`simp only [TextII.constRawSeq]` で各項をその値に直せます。
+-/
+DefinitionDoc TextII.constRawSeq as "TextII.constRawSeq"
+
+/--
+`TextII.constSeq a = (⟨TextII.constRawSeq a, TextII.constCauchy a⟩ : TextII.CauchySeq)`
+
+`↑(TextII.constSeq a)` は組のうち数列の部分です。`unfold TextII.constSeq` で組を開くと、数列と Cauchy 条件の証明を確認できます。
 -/
 DefinitionDoc TextII.constSeq as "TextII.constSeq"
 
@@ -1036,9 +1043,9 @@ TheoremDoc TextII.ratAddHalf as "TextII.ratAddHalf"
 TheoremDoc TextII.ratMulHalf as "TextII.ratMulHalf"
 
 /--
-`TextII.constCauchy a : TextII.RatCauchy (TextII.constSeq a)`
+`TextII.constCauchy a : TextII.RatCauchy (TextII.constRawSeq a)`
 
-`TextII.constCauchy a ε hε` で誤差に対応する開始番号が得られます。どの二項も等しいので `N = 0` で十分です。
+どの二項の差も 0 なので、どんな正の誤差にも開始番号 `N = 0` が使えます。`TextII.constSeq a` はこの証明を数列と組にしたものです。
 -/
 TheoremDoc TextII.constCauchy as "TextII.constCauchy"
 

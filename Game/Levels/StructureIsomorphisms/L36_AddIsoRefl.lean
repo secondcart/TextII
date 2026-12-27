@@ -7,14 +7,14 @@ Level 36
 Title "加法同型関係の反射性"
 
 Introduction "
-加法を保つ全単射が存在することを二つの型の間の関係とみます。恒等写像、逆写像、合成写像のどれが必要か考えます。
+二つの型の間に加法同型が存在することを、型どうしの関係として考えます。まず自分自身への加法同型には何を使えますか。
 
-ここで示すのは `TextII.AddIsoExists α α` です。
+`TextII.AddIsoExists α β` は、`α ≃+ β` に少なくとも一つ元があるという命題です。
 "
 
 /-- 加法同型関係の反射性。 -/
 Statement (α : Type*) [Add α] : TextII.AddIsoExists α α := by
-  Hint "目標は `TextII.AddIsoExists {α} {α}` です。恒等写像は加法同型です。"
+  Hint "同じ型の元をそのまま返す加法同型を `AddEquiv.refl` で作りましょう。"
   Hint (hidden := true) "入力例　`exact ⟨AddEquiv.refl {α}⟩`"
   exact ⟨AddEquiv.refl α⟩
 
@@ -23,5 +23,5 @@ NewTheorem TextII.sameSizeNotOrder AddEquiv.refl
 
 Conclusion "
 ### 証明を振り返る
-恒等写像は全単射であり、和の値も変えません。したがってどの加法構造も自分自身と加法同型です。
+恒等写像は全単射で、どの和もそのまま返します。したがって加法同型が存在するという関係には反射性があります。
 "

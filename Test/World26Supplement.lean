@@ -60,6 +60,18 @@ theorem cancelMiddle (a b c d e f : ℤ) (hd : d ≠ 0)
   apply mul_right_cancel₀ hd
   linear_combination f * h₁ + b * h₂
 
+/-! ## 第34問　証明を組にする順序 -/
+
+-- 完成した組の射影をそのまま渡す旧解答が通らないことを確認します。
+example (a : ℚ) : RatCauchy (constRawSeq a) := by
+  fail_if_success exact (constSeq a).2
+  fail_if_success exact (constSeq a).property
+  exact constCauchy a
+
+example (a : ℚ) : constSeq a = (⟨constRawSeq a, constCauchy a⟩ : CauchySeq) := by
+  unfold constSeq
+  rfl
+
 /-! ## 第44問　1 に下から近づく列 -/
 
 def fromBelow (n : ℕ) : ℚ := 1 - recip n
@@ -84,6 +96,7 @@ theorem belowSame : mkReal belowSeq = mkReal (constSeq 1) := by
   rcases recipSmall ε hε with ⟨N, hN⟩
   refine ⟨N, ?_⟩
   intro n hn
+  unfold constSeq
   change |1 - recip n - 1| < ε
   rw [show 1 - recip n - 1 = -recip n by ring, abs_neg]
   exact hN n hn

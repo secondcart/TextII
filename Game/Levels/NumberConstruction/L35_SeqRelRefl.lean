@@ -9,6 +9,8 @@ Title "Cauchy 列の関係：反射性"
 Introduction "
 第34問では一つの列の二つの番号を比べました。二つの列が同じ実数を表すかどうかは、どの項を比べればよいでしょうか。
 
+`TextII.CauchySeq` の元は、数列と Cauchy 条件の証明の組です。例えば `TextII.constSeq a` は第34問を使って `⟨TextII.constRawSeq a, TextII.constCauchy a⟩` と作ります。画面の `↑(TextII.constSeq a)` は、この組から取り出した数列です。
+
 `TextII.seqRel q r` は、同じ番号の項の差の絶対値が 0 に近づくことです。まず左右を同じ列にします。
 "
 
@@ -30,7 +32,7 @@ Statement (q : TextII.CauchySeq) : TextII.seqRel q q := by
   Hint (hidden := true) "入力例　`exact {hε}`"
   exact hε
 
-NewDefinition TextII.seqRel
+NewDefinition TextII.CauchySeq TextII.constSeq TextII.seqRel
 NewTheorem TextII.constCauchy
 
 Conclusion "

@@ -4,17 +4,17 @@ open Set
 
 World "StructureIsomorphisms"
 Level 8
-Title "OrderIsoは順序の同値を持つ"
+Title "1 だけ移す写像は順序同型"
 
 Introduction "
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+第7問の同値を全単射に添えると、何を記録できるでしょうか。
 
-`Equiv` は全単射のみ、`OrderIso` は順序の保存と反映まで含むデータです。
+`OrderIso` は順序同型を表し、`α ≃o β` と書きます。`TextII.shiftOrderIso` の写像は第3問と同じです。
 "
 
-/-- OrderIsoは順序の同値を持つ。 -/
+/-- 1 だけ移す写像は順序同型。 -/
 Statement (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x ≤ y := by
-  Hint "証明済みの順序の同値を使います。"
+  Hint "同じ写像について、比較の両方向を一度に示した第7問の定理を使いましょう。"
   Hint (hidden := true) "入力例　`exact TextII.shiftOrderIff {x} {y}`"
   exact TextII.shiftOrderIff x y
 
@@ -23,5 +23,8 @@ NewTheorem TextII.shiftOrderIff
 
 Conclusion "
 ### 証明を振り返る
-順序同型は、変換前後の比較が同値であることを持っています。平行移動で確かめた二方向の含意を一つの性質として使えます。
+整数を 1 だけ移す全単射は順序を保ち、反映します。第5問と合わせると、同じ写像でも注目する構造によって判定が変わることが分かります。
+
+### 紙で考える課題
+整数の全単射 `n ↦ n + 1`、`n ↦ -n`、`n ↦ n` について、加法を保つか、通常の順序を保つかを表にしましょう。保つ場合は理由を、保たない場合は反例を書いてください。
 "

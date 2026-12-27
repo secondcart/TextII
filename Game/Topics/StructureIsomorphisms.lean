@@ -97,11 +97,11 @@ theorem chainOrderTrans : TextII.RelTrans TextII.chainOrder := by
 def RelPreserving {α β : Type*} (r : α → α → Prop) (s : β → β → Prop) (f : α → β) : Prop :=
   ∀ x y, r x y → s (f x) (f y)
 
-theorem idPreservesOrder : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
+theorem idPreservesOrder : TextII.RelPreserving TextII.eqOrder TextII.chainOrder id := by
   intro x y hxy
   exact Or.inl hxy
 
-theorem idReverseNotPreserving : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) := by
+theorem idReverseNotPreserving : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder id := by
   intro h
   have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩
   have hbad := h false true hft
@@ -142,7 +142,7 @@ def evenDouble (n : ℤ) : EvenInt := ⟨2 * n, ⟨n, rfl⟩⟩
 
 theorem evenDoubleInj : Function.Injective TextII.evenDouble := by
   intro m n h
-  have hv := congrArg (fun z : TextII.EvenInt => z.val) h
+  have hv := congrArg Subtype.val h
   change 2 * m = 2 * n at hv
   omega
 
@@ -258,109 +258,373 @@ theorem intEvenAddIso : TextII.AddIsoExists ℤ TextII.EvenInt := by
 
 end TextII
 
-/-- 整数に1を足す全単射。逆写像は1を引く。 -/
+/--
+`TextII.shiftEquiv n = n + 1`
+
+`TextII.shiftEquiv.symm n` は n から 1 を引きます。正逆どちらの合成でも元に戻るので、整数全体を一つずつ移しても重複や漏れがありません。
+-/
 DefinitionDoc TextII.shiftEquiv as "TextII.shiftEquiv"
-/-- 加法という二項演算を保つ条件。結合法則や交換法則は仮定しない。 -/
+
+/--
+`TextII.PreservesAdd f = (∀ x y, f (x + y) = f x + f y)`
+
+`h : TextII.PreservesAdd f` なら `rw [h x y]` で和の像を像の和に直せます。定義域と終域のそれぞれに加法があれば使えます。
+-/
 DefinitionDoc TextII.PreservesAdd as "TextII.PreservesAdd"
-/-- 整数を1だけ移動する順序同型。 -/
+
+/--
+`TextII.shiftOrderIso : ℤ ≃o ℤ`
+
+整数に 1 を足す全単射に、順序を両向きに移せる証明を添えました。`TextII.shiftOrderIso.symm` は 1 を引く順序同型です。
+-/
 DefinitionDoc TextII.shiftOrderIso as "TextII.shiftOrderIso"
-/-- 等号だけを認める二元集合の半順序。 -/
+
+/--
+`TextII.eqOrder x y = (x = y)`
+
+`Bool` の等しい二元だけを比較できる順序です。`false` と `true` はどちらの向きにも比較できません。
+-/
 DefinitionDoc TextII.eqOrder as "TextII.eqOrder"
-/-- 等号と false から true への関係を認める半順序。 -/
+
+/--
+`TextII.chainOrder x y = (x = y ∨ (x = false ∧ y = true))`
+
+等号に `false` から `true` への比較を加えた順序です。`rcases h with he | ⟨hx, hy⟩` で二つの場合を区別できます。
+-/
 DefinitionDoc TextII.chainOrder as "TextII.chainOrder"
-/-- 二項関係を正方向に保つ写像の条件。 -/
+
+/--
+`TextII.RelPreserving r s f = (∀ x y, r x y → s (f x) (f y))`
+
+`h x y hxy` は、入力側の関係 `hxy : r x y` を出力側の関係に移します。反対向きの推論には別の根拠が要ります。
+-/
 DefinitionDoc TextII.RelPreserving as "TextII.RelPreserving"
-/-- 偶数全体の部分型。値と偶数である証明を持つ。 -/
+
+/--
+`TextII.EvenInt = {z : ℤ // ∃ n : ℤ, z = 2 * n}`
+
+`z.val` は整数、`z.property` はその整数が偶数である証明です。`↑z` と表示されるのは整数の部分です。
+-/
 DefinitionDoc TextII.EvenInt as "TextII.EvenInt"
-/-- 整数を2倍して偶数全体に送る写像。 -/
+
+/--
+`TextII.evenDouble n = (⟨2 * n, ⟨n, rfl⟩⟩ : TextII.EvenInt)`
+
+入力 n は 2n の偶数性を示す証人にもなります。`(TextII.evenDouble n).val` の値は `2 * n` です。
+-/
 DefinitionDoc TextII.evenDouble as "TextII.evenDouble"
-/-- 2倍写像の全単射性から逆写像も備える Equiv を作る。 -/
+
+/--
+`TextII.evenEquiv : ℤ ≃ TextII.EvenInt`
+
+`Equiv.ofBijective` に倍写像とその全単射性を渡したものです。逆写像 `TextII.evenEquiv.symm` は偶数にその半分を対応させます。
+-/
 DefinitionDoc TextII.evenEquiv as "TextII.evenEquiv"
-/-- 全単射と加法保存をまとめた加法同型。 -/
+
+/--
+`TextII.evenAddEquiv : ℤ ≃+ TextII.EvenInt`
+
+整数をその 2 倍に送る加法同型です。`TextII.evenAddEquiv.map_add m n` で加法を保つ等式を取り出せます。
+-/
 DefinitionDoc TextII.evenAddEquiv as "TextII.evenAddEquiv"
-/-- 加法同型写像が少なくとも一つ存在するという命題。 -/
+
+/--
+`TextII.AddIsoExists α β = Nonempty (α ≃+ β)`
+
+加法同型が少なくとも一つあるという命題です。`rcases h with ⟨e⟩` で同型を取り出し、逆を取ったり合成したりできます。
+-/
 DefinitionDoc TextII.AddIsoExists as "TextII.AddIsoExists"
-/-- 全単射と順序の保存・反映をまとめる型。記法は ≃o。 -/
+
+/--
+`OrderIso α β = (α ≃o β)`
+
+順序同型 `e : α ≃o β` は全単射に `e x ≤ e y ↔ x ≤ y` という条件を添えたものです。`e.symm` も順序を保ちます。
+-/
 DefinitionDoc OrderIso as "OrderIso"
-/-- 全単射と加法の保存をまとめる型。記法は ≃+。 -/
+
+/--
+`AddEquiv α β = (α ≃+ β)`
+
+`e : α ≃+ β` は加法を保つ全単射です。`e.map_add x y` は和の像を計算し、`e.symm` は逆向きの加法同型を表します。
+-/
 DefinitionDoc AddEquiv as "AddEquiv"
-/-- 1だけ移動する写像の左逆。 -/
+
+/--
+`TextII.shiftLeftInv n : (n + 1) - 1 = n`
+
+`rw [TextII.shiftLeftInv n]` で、先に 1 を足してから 1 を引いた式を元の整数に戻せます。
+-/
 TheoremDoc TextII.shiftLeftInv as "TextII.shiftLeftInv"
-/-- 1だけ移動する写像の右逆。 -/
+
+/--
+`TextII.shiftRightInv n : (n - 1) + 1 = n`
+
+行き先 n から逆にたどると入力は `n - 1` です。`TextII.shiftRightInv n` は、その入力が確かに n に送られることを示します。
+-/
 TheoremDoc TextII.shiftRightInv as "TextII.shiftRightInv"
-/-- 全単射の情報を取り出す。 -/
+
+/--
+`TextII.shiftBijective : Function.Bijective TextII.shiftEquiv`
+
+整数を 1 だけ移す写像の単射性は `TextII.shiftBijective.1`、全射性は `TextII.shiftBijective.2` で使えます。
+-/
 TheoremDoc TextII.shiftBijective as "TextII.shiftBijective"
-/-- 逆写像との合成。 -/
+
+/--
+`TextII.shiftInverse n : TextII.shiftEquiv.symm (TextII.shiftEquiv n) = n ∧ TextII.shiftEquiv (TextII.shiftEquiv.symm n) = n`
+
+`(TextII.shiftInverse n).1` は写してから戻す等式、`(TextII.shiftInverse n).2` は戻してから写す等式です。
+-/
 TheoremDoc TextII.shiftInverse as "TextII.shiftInverse"
-/-- 全単射でも加法を保たない。 -/
+
+/--
+`TextII.shiftNotAdd : ¬ TextII.PreservesAdd TextII.shiftEquiv`
+
+和を移すと 1 を一度、各項を移すと 1 を二度足します。`TextII.shiftNotAdd h` は、この写像が加法を保つという仮定から矛盾を導きます。
+-/
 TheoremDoc TextII.shiftNotAdd as "TextII.shiftNotAdd"
-/-- 同じ全単射は順序を保つ。 -/
+
+/--
+`TextII.shiftMonotone : Monotone TextII.shiftEquiv`
+
+`h : x ≤ y` なら `TextII.shiftMonotone h` は両方を 1 ずつ移した後の不等式です。
+-/
 TheoremDoc TextII.shiftMonotone as "TextII.shiftMonotone"
-/-- 順序の保存と反映。 -/
+
+/--
+`TextII.shiftOrderIff x y : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y`
+
+`.mp` は出力の順序を入力に反映し、`.mpr` は入力の順序を出力に保存します。
+-/
 TheoremDoc TextII.shiftOrderIff as "TextII.shiftOrderIff"
-/-- OrderIsoは順序の同値を持つ。 -/
+
+/--
+`TextII.shiftOrderIsoApply x y : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x ≤ y`
+
+`rw [TextII.shiftOrderIsoApply]` で、整数を一つずつ移した後の比較を元の比較に戻せます。
+-/
 TheoremDoc TextII.shiftOrderIsoApply as "TextII.shiftOrderIsoApply"
-/-- 等号だけの関係は半順序。 -/
+
+/--
+`TextII.eqOrderPartial : TextII.RelRefl TextII.eqOrder ∧ TextII.RelAntisymm TextII.eqOrder ∧ TextII.RelTrans TextII.eqOrder`
+
+等号だけの順序の三条件です。`rcases TextII.eqOrderPartial with ⟨hr, ha, ht⟩` として反射性・反対称性・推移性を取り出せます。
+-/
 TheoremDoc TextII.eqOrderPartial as "TextII.eqOrderPartial"
-/-- 二元の鎖の反射性。 -/
+
+/--
+`TextII.chainOrderRefl : TextII.RelRefl TextII.chainOrder`
+
+`TextII.chainOrderRefl x` は、等号の側を使って x が自分自身と比較できることを示します。
+-/
 TheoremDoc TextII.chainOrderRefl as "TextII.chainOrderRefl"
-/-- 二元の鎖の反対称性。 -/
+
+/--
+`TextII.chainOrderAntisymm : TextII.RelAntisymm TextII.chainOrder`
+
+二元の鎖で両向きの比較があれば、`TextII.chainOrderAntisymm x y hxy hyx` から `x = y` が得られます。
+-/
 TheoremDoc TextII.chainOrderAntisymm as "TextII.chainOrderAntisymm"
-/-- 二元の鎖の推移性。 -/
+
+/--
+`TextII.chainOrderTrans : TextII.RelTrans TextII.chainOrder`
+
+`TextII.chainOrderTrans x y z hxy hyz` は二つの比較をつなぎます。真に上がる段は `false` から `true` への一段だけです。
+-/
 TheoremDoc TextII.chainOrderTrans as "TextII.chainOrderTrans"
-/-- 半順序の反例：正方向は順序を保つ。 -/
+
+/--
+`TextII.idPreservesOrder : TextII.RelPreserving TextII.eqOrder TextII.chainOrder id`
+
+入力で等しい二元は鎖の中でも比較できます。`TextII.idPreservesOrder x y h` は等号を選言の左側に入れます。
+-/
 TheoremDoc TextII.idPreservesOrder as "TextII.idPreservesOrder"
-/-- 半順序の反例：逆方向は順序を保たない。 -/
+
+/--
+`TextII.idReverseNotPreserving : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder id`
+
+鎖の中の比較 `TextII.chainOrder false true` は等号に戻せません。逆写像に順序保存を要求したときの反例です。
+-/
 TheoremDoc TextII.idReverseNotPreserving as "TextII.idReverseNotPreserving"
-/-- 全順序を定義域とする単射は順序を反映する。 -/
+
+/--
+`TextII.reflectsOrder f hf hm x y : f x ≤ f y → x ≤ y`
+
+定義域は全順序、終域は半順序です。`hf : Function.Injective f` と `hm : Monotone f` を渡せば出力の比較から入力の比較に戻れます。全射性は不要です。
+-/
 TheoremDoc TextII.reflectsOrder as "TextII.reflectsOrder"
-/-- 全順序からの順序を保つ全単射の逆も順序を保つ。 -/
+
+/--
+`TextII.inverseMonotone e : Monotone e → Monotone e.symm`
+
+`e : α ≃ β` の定義域が全順序、終域が半順序のときに使います。`TextII.inverseMonotone e hm huv` で出力側の比較を逆写像で戻します。
+-/
 TheoremDoc TextII.inverseMonotone as "TextII.inverseMonotone"
-/-- 部分型の元を構成する。 -/
+
+/--
+`TextII.evenSix : Nonempty TextII.EvenInt`
+
+6 を 3 の 2 倍と書いて偶数の型に元があると示しました。`rcases TextII.evenSix with ⟨x⟩` で存在証明から偶数を一つ取り出せます。
+-/
 TheoremDoc TextII.evenSix as "TextII.evenSix"
-/-- 偶数の加法についての閉性。 -/
+
+/--
+`TextII.evenAddClosed x y : ∃ n : ℤ, x.val + y.val = 2 * n`
+
+`x y : TextII.EvenInt` の和も偶数です。`⟨x.val + y.val, TextII.evenAddClosed x y⟩` で偶数の型の中に和を作れます。
+-/
 TheoremDoc TextII.evenAddClosed as "TextII.evenAddClosed"
-/-- 整数から偶数全体への単射性。 -/
+
+/--
+`TextII.evenDoubleInj : Function.Injective TextII.evenDouble`
+
+`h : TextII.evenDouble m = TextII.evenDouble n` に `TextII.evenDoubleInj h` を使うと `m = n` です。
+-/
 TheoremDoc TextII.evenDoubleInj as "TextII.evenDoubleInj"
-/-- 整数から偶数全体への全射性。 -/
+
+/--
+`TextII.evenDoubleSurj : Function.Surjective TextII.evenDouble`
+
+任意の偶数 z に対し、`rcases TextII.evenDoubleSurj z with ⟨n, hn⟩` で、2 倍すると z になる整数 n が得られます。
+-/
 TheoremDoc TextII.evenDoubleSurj as "TextII.evenDoubleSurj"
-/-- 整数と偶数全体は同じ濃度。 -/
+
+/--
+`TextII.evenDoubleBijective : Function.Bijective TextII.evenDouble`
+
+整数から偶数全体への単射性と全射性を組にした証明です。`Equiv.ofBijective TextII.evenDouble TextII.evenDoubleBijective` で逆写像も備えた対応にできます。
+-/
 TheoremDoc TextII.evenDoubleBijective as "TextII.evenDoubleBijective"
-/-- 2倍する写像は加法を保つ。 -/
+
+/--
+`TextII.evenDoubleAdd : TextII.PreservesAdd TextII.evenDouble`
+
+`TextII.evenDoubleAdd m n` は 2(m + n) と 2m + 2n が `TextII.EvenInt` の元として等しいことを示します。
+-/
 TheoremDoc TextII.evenDoubleAdd as "TextII.evenDoubleAdd"
-/-- 加法を保つ全単射の逆も加法を保つ。 -/
+
+/--
+`TextII.inversePreservesAdd e : TextII.PreservesAdd e → TextII.PreservesAdd e.symm`
+
+`e : α ≃ β` と加法保存の証明 h があれば、`TextII.inversePreservesAdd e h u v` で逆写像も和を保つと分かります。結合法則や交換法則は不要です。
+-/
 TheoremDoc TextII.inversePreservesAdd as "TextII.inversePreservesAdd"
-/-- 偶数から整数への逆写像も加法を保つ。 -/
+
+/--
+`TextII.evenInverseAdd : TextII.PreservesAdd TextII.evenEquiv.symm`
+
+偶数の和を半分にする操作は、各項を半分にして足す操作と一致します。`TextII.evenInverseAdd u v` がこの等式です。
+-/
 TheoremDoc TextII.evenInverseAdd as "TextII.evenInverseAdd"
-/-- AddEquivから加法の保存を取り出す。 -/
+
+/--
+`TextII.evenAddIsoMap m n : TextII.evenAddEquiv (m + n) = TextII.evenAddEquiv m + TextII.evenAddEquiv n`
+
+`rw [TextII.evenAddIsoMap]` で像の和に書き換えられます。右辺の加法は `TextII.EvenInt` 上の加法です。
+-/
 TheoremDoc TextII.evenAddIsoMap as "TextII.evenAddIsoMap"
-/-- 2倍する写像は乗法を保たない。 -/
+
+/--
+`TextII.doubleNotMul : ¬ (∀ m n : ℤ, (TextII.evenDouble (m * n)).val = (TextII.evenDouble m).val * (TextII.evenDouble n).val)`
+
+`TextII.evenDouble` による積の像は 2mn、像の積は 4mn です。この結論が直接扱う写像は 2 倍写像だけです。
+-/
 TheoremDoc TextII.doubleNotMul as "TextII.doubleNotMul"
-/-- 1は偶数ではない。 -/
+
+/--
+`TextII.oneNotEven : ¬ ∃ n : ℤ, (1 : ℤ) = 2 * n`
+
+整数 1 が偶数だとする仮定 `h` を `TextII.oneNotEven h` に渡すと矛盾を得ます。
+-/
 TheoremDoc TextII.oneNotEven as "TextII.oneNotEven"
-/-- 乗法を保つ全射は1の像を左単位元に送る。 -/
+
+/--
+`TextII.mulUnitImage f : Function.Surjective f → (∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val) → ∀ y : TextII.EvenInt, (f 1).val * y.val = y.val`
+
+`TextII.mulUnitImage f hs hm y` は全射性と乗法保存から得られます。y を像として書き、整数側で `1 * n = n` を使います。
+-/
 TheoremDoc TextII.mulUnitImage as "TextII.mulUnitImage"
-/-- 乗法を保つ全射は存在しない。 -/
+
+/--
+`TextII.noMulSurj f : Function.Surjective f → (∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val) → False`
+
+`TextII.noMulSurj f hs hm` で候補 f を退けられます。2 を固定する左単位元は整数として 1 に限られ、偶数にはなりません。
+-/
 TheoremDoc TextII.noMulSurj as "TextII.noMulSurj"
-/-- 整数と偶数全体は乗法について同型でない。 -/
+
+/--
+`TextII.noMultiplicativeBijection : ¬ ∃ f : ℤ → TextII.EvenInt, Function.Bijective f ∧ ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val`
+
+`⟨f, hf, hm⟩` をこの否定に渡すと矛盾します。倍写像以外も含めて、乗法を保つ全単射は存在しません。
+-/
 TheoremDoc TextII.noMultiplicativeBijection as "TextII.noMultiplicativeBijection"
-/-- 正の自然数の最小元は1。 -/
+
+/--
+`TextII.posOneLeast n : TextII.posOne ≤ n`
+
+`n : TextII.PosNat` なら `n.property` は値の正値性です。この条件から 1 が正の自然数全体の最小元だと分かります。
+-/
 TheoremDoc TextII.posOneLeast as "TextII.posOneLeast"
-/-- 順序を保つ全射は最小元を最小元に送る。 -/
+
+/--
+`TextII.monotoneImageLeast f : Monotone f → Function.Surjective f → ∀ a, (∀ x, a ≤ x) → ∀ y, f a ≤ y`
+
+二つの前順序の間で使えます。`TextII.monotoneImageLeast f hm hs a ha y` は、最小元 a の像と任意の y の比較です。全射性で y の原像を取ります。
+-/
 TheoremDoc TextII.monotoneImageLeast as "TextII.monotoneImageLeast"
-/-- 正の自然数から整数への順序保存全射はない。 -/
+
+/--
+`TextII.noMonotoneSurj f : Monotone f → Function.Surjective f → False`
+
+`f : TextII.PosNat → ℤ` が単調な全射なら、1 の像は整数の最小元になります。`f TextII.posOne - 1` を考えると矛盾します。
+-/
 TheoremDoc TextII.noMonotoneSurj as "TextII.noMonotoneSurj"
-/-- 自然数と整数は通常の順序について同型でない。 -/
+
+/--
+`TextII.noOrderBijection : ¬ ∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f`
+
+`TextII.noOrderBijection ⟨f, hf, hm⟩` で、通常の順序を保つ全単射の候補を排除できます。
+-/
 TheoremDoc TextII.noOrderBijection as "TextII.noOrderBijection"
-/-- 同じ濃度でも順序同型とは限らない。 -/
+
+/--
+`TextII.sameSizeNotOrder : TextII.SameSize TextII.PosNat ℤ ∧ ¬ (∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f)`
+
+`TextII.sameSizeNotOrder.1` は全単射が存在すること、`TextII.sameSizeNotOrder.2` はそのどれも通常の順序を保てないことです。
+-/
 TheoremDoc TextII.sameSizeNotOrder as "TextII.sameSizeNotOrder"
-/-- 加法同型関係の反射性。 -/
+
+/--
+`TextII.addIsoRefl α : TextII.AddIsoExists α α`
+
+`AddEquiv.refl α` が恒等写像を使った証人です。加法が定義された任意の型に適用できます。
+-/
 TheoremDoc TextII.addIsoRefl as "TextII.addIsoRefl"
-/-- 加法同型関係の対称性。 -/
+
+/--
+`TextII.addIsoSymm : TextII.AddIsoExists α β → TextII.AddIsoExists β α`
+
+`TextII.addIsoSymm h` は、h から取り出した加法同型の逆 `e.symm` を使って向きを反転します。
+-/
 TheoremDoc TextII.addIsoSymm as "TextII.addIsoSymm"
-/-- 加法同型関係の推移性。 -/
+
+/--
+`TextII.addIsoTrans : TextII.AddIsoExists α β → TextII.AddIsoExists β γ → TextII.AddIsoExists α γ`
+
+`TextII.addIsoTrans h₁ h₂` で同型の存在をつなぎます。`e.trans f` の適用順は e が先、f が後です。
+-/
 TheoremDoc TextII.addIsoTrans as "TextII.addIsoTrans"
-/-- 総仕上げ：整数と偶数全体は加法同型。 -/
+
+/--
+`TextII.intEvenAddIso : TextII.AddIsoExists ℤ TextII.EvenInt`
+
+`TextII.evenAddEquiv` がこの命題の証人です。`TextII.addIsoSymm TextII.intEvenAddIso` で偶数全体から整数への加法同型の存在も得られます。
+-/
 TheoremDoc TextII.intEvenAddIso as "TextII.intEvenAddIso"
-/-- 恒等写像は加法同型。 -/
+
+/--
+`AddEquiv.refl α : α ≃+ α`
+
+加法がある型で、各元をそのまま返す加法同型です。`⟨AddEquiv.refl α⟩` が `TextII.AddIsoExists α α` の証明になります。
+-/
 TheoremDoc AddEquiv.refl as "AddEquiv.refl"

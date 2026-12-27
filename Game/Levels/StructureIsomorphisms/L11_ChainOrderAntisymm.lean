@@ -7,32 +7,30 @@ Level 11
 Title "二元の鎖の反対称性"
 
 Introduction "
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
-
-途中で `false = true` が分かると、どの条件に使えるでしょうか。
+第10問で加えた比較を逆にもたどれるとしたら、反対称性はどうなるでしょうか。
 "
 
 /-- 二元の鎖の反対称性。 -/
 Statement : TextII.RelAntisymm TextII.chainOrder := by
-  Hint "両方向の関係を仮定します。"
+  Hint "二元と両向きの比較を仮定します。"
   Hint (hidden := true) "入力例　`intro x y hxy hyx`"
   intro x y hxy hyx
-  Hint "最初の関係を分けます。"
+  Hint "行きの比較を等号の場合と、追加した比較の場合に分けます。"
   Hint (hidden := true) "入力例　`rcases {hxy} with he | ⟨hx, hy⟩`"
   rcases hxy with he | ⟨hx, hy⟩
-  Hint "目標は `{x} = {y}` です。等号なら直ちに終わります。"
+  Hint "等号なら、そのまま結論が得られます。"
   Hint (hidden := true) "入力例　`exact {he}`"
   exact he
-  Hint "逆方向の関係を分けます。"
+  Hint "帰りの比較にも同じ二通りがあります。"
   Hint (hidden := true) "入力例　`rcases {hyx} with he | ⟨hyf, hxt⟩`"
   rcases hyx with he | ⟨hyf, hxt⟩
-  Hint "目標は `{x} = {y}` です。逆向きの等号を反転します。"
+  Hint "帰りの等号は、向きを直して使いましょう。"
   Hint (hidden := true) "入力例　`exact {he}.symm`"
   exact he.symm
-  Hint (strict := true) "xが`false`かつ`true`になることに矛盾します。"
+  Hint (strict := true) "両方が追加した比較なら、最初の元はどの二つの値に等しくなりますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad : false = true := {hx}.symm.trans {hxt}`"
   have hbad : false = true := hx.symm.trans hxt
-  Hint "異なる真理値の等号は不可能です。"
+  Hint "`Bool` の異なる値の等号を場合分けして矛盾を取り出します。"
   Hint (hidden := true) "入力例　`cases {hbad}`"
   cases hbad
 
@@ -40,5 +38,5 @@ NewTheorem TextII.chainOrderRefl
 
 Conclusion "
 ### 証明を振り返る
-異なる二元の間で許されるのは `false` から `true` への向きだけです。両方向に比較できたなら、二元は等しいと分かります。
+追加した比較は一方向だけです。行きも帰りもこの比較なら `false = true` になってしまうので、両向きに比較できるときは二元が等しくなります。
 "

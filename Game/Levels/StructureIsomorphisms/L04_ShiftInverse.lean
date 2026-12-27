@@ -7,20 +7,20 @@ Level 4
 Title "逆写像との合成"
 
 Introduction "
-全単射を一つ固定し、加法や順序と両立するかを個別に調べます。同じ写像でも、保存したい構造によって結果は変わります。
+第1・2問の計算は、全単射 `e` とその逆 `e.symm` を使うとどう書けるでしょうか。
 
-二つの合成を別々に確認します。
+二つの合成のうち、どちらが入力側の恒等写像に当たるかも確かめましょう。
 "
 
 /-- 逆写像との合成。 -/
 Statement (n : ℤ) : TextII.shiftEquiv.symm (TextII.shiftEquiv n) = n ∧ TextII.shiftEquiv (TextII.shiftEquiv.symm n) = n := by
-  Hint "二つの合成を別々に確認します。"
+  Hint "外側の写像が違う二つの等式に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "逆写像を後から適用します。"
+  Hint "先に `e`、後に `e.symm` を使う等式は `e.symm_apply_apply` です。"
   Hint (hidden := true) "入力例　`exact TextII.shiftEquiv.symm_apply_apply {n}`"
   exact TextII.shiftEquiv.symm_apply_apply n
-  Hint "逆写像を先に適用します。"
+  Hint "先に `e.symm`、後に `e` を使う等式は `e.apply_symm_apply` です。"
   Hint (hidden := true) "入力例　`exact TextII.shiftEquiv.apply_symm_apply {n}`"
   exact TextII.shiftEquiv.apply_symm_apply n
 
@@ -28,5 +28,5 @@ NewTheorem TextII.shiftBijective
 
 Conclusion "
 ### 証明を振り返る
-正逆どちらの順で合成しても出発点に戻ります。二つの復元式を持つので、平行移動は入力側でも出力側でも取り消せます。
+`e.symm (e n)` は入力を、`e (e.symm n)` は出力を取り戻します。定義域と終域が違うときも、この順で読めます。
 "

@@ -6258,11 +6258,11 @@ example : TextII.ratMul (TextII.mkRat (TextII.frac 1 2 (by norm_num))) (TextII.m
   norm_num
 
 -- 26.34 定数列は Cauchy 列
-example (a : ℚ) : TextII.RatCauchy (TextII.constSeq a) := by
+example (a : ℚ) : TextII.RatCauchy (TextII.constRawSeq a) := by
   intro ε hε
   refine ⟨0, ?_⟩
   intro m n hm hn
-  simp only [TextII.constSeq, sub_self, abs_zero]
+  simp only [TextII.constRawSeq, sub_self, abs_zero]
   exact hε
 
 -- 26.35 Cauchy 列の関係：反射性
@@ -6337,6 +6337,7 @@ example : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
   rcases TextII.recipSmall ε hε with ⟨N, hN⟩
   refine ⟨N, ?_⟩
   intro n hn
+  unfold TextII.constSeq
   change |1 - (1 + TextII.recip n)| < ε
   have he : 1 - (1 + TextII.recip n) = -TextII.recip n := by ring
   rw [he, abs_neg]
@@ -6353,6 +6354,7 @@ example (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.constSeq q) (Text
   have hp : 0 < |q - r| := abs_pos.mpr hd
   rcases h |q - r| hp with ⟨N, hN⟩
   have he := hN N (le_refl N)
+  unfold TextII.constSeq at he
   exact (lt_irrefl _) he
 
 -- 26.45 有理数の切断：非空
@@ -6529,11 +6531,11 @@ example : Function.Injective TextII.ratToMyReal := by
   have hr : TextII.seqRel (TextII.constSeq q) (TextII.constSeq r) := Quotient.exact h
   exact TextII.constNotRel q r hne hr
 
--- 27.1 1だけ移動する写像の左逆
+-- 27.1 1 だけ移す写像の左逆
 example (n : ℤ) : (n + 1) - 1 = n := by
   omega
 
--- 27.2 1だけ移動する写像の右逆
+-- 27.2 1 だけ移す写像の右逆
 example (n : ℤ) : (n - 1) + 1 = n := by
   omega
 
@@ -6567,7 +6569,7 @@ example (x y : ℤ) : TextII.shiftEquiv x ≤ TextII.shiftEquiv y ↔ x ≤ y :=
   change x + 1 ≤ y + 1 ↔ x ≤ y
   omega
 
--- 27.8 OrderIsoは順序の同値を持つ
+-- 27.8 1 だけ移す写像は順序同型
 example (x y : ℤ) : TextII.shiftOrderIso x ≤ TextII.shiftOrderIso y ↔ x ≤ y := by
   exact TextII.shiftOrderIff x y
 
@@ -6609,19 +6611,19 @@ example : TextII.RelTrans TextII.chainOrder := by
   have hbad : true = false := hy.symm.trans hyf
   cases hbad
 
--- 27.13 半順序の反例：正方向は順序を保つ
-example : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
+-- 27.13 等号だけの順序から鎖への恒等写像
+example : TextII.RelPreserving TextII.eqOrder TextII.chainOrder id := by
   intro x y hxy
   exact Or.inl hxy
 
--- 27.14 半順序の反例：逆方向は順序を保たない
-example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) := by
+-- 27.14 鎖から逆にたどると順序を保たない
+example : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder id := by
   intro h
   have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩
   have hbad := h false true hft
   cases hbad
 
--- 27.15 全順序を定義域とする単射は順序を反映する
+-- 27.15 全順序からの順序を保つ単射は順序を反映する
 example {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf : Function.Injective f) (hm : Monotone f) (x y : α) (hxy : f x ≤ f y) : x ≤ y := by
   by_contra hn
   have hyx : y < x := lt_of_not_ge hn
@@ -6630,14 +6632,14 @@ example {α β : Type*} [LinearOrder α] [PartialOrder β] (f : α → β) (hf :
   have heq : x = y := hf he
   exact hn (le_of_eq heq)
 
--- 27.16 全順序からの順序を保つ全単射の逆も順序を保つ
+-- 27.16 全順序からの単調な全単射とその逆写像
 example {α β : Type*} [LinearOrder α] [PartialOrder β] (e : α ≃ β) (hm : Monotone e) : Monotone e.symm := by
   intro u v huv
   apply TextII.reflectsOrder e e.injective hm
   rw [e.apply_symm_apply u, e.apply_symm_apply v]
   exact huv
 
--- 27.17 部分型の元を構成する
+-- 27.17 偶数の部分型に元を作る
 example : Nonempty TextII.EvenInt := by
   refine ⟨⟨6, ?_⟩⟩
   refine ⟨3, ?_⟩
@@ -6654,7 +6656,7 @@ example (x y : TextII.EvenInt) : ∃ n : ℤ, x.val + y.val = 2 * n := by
 -- 27.19 整数から偶数全体への単射性
 example : Function.Injective TextII.evenDouble := by
   intro m n h
-  have hv := congrArg (fun z : TextII.EvenInt => z.val) h
+  have hv := congrArg Subtype.val h
   change 2 * m = 2 * n at hv
   omega
 
@@ -6666,13 +6668,13 @@ example : Function.Surjective TextII.evenDouble := by
   apply Subtype.ext
   exact hn.symm
 
--- 27.21 整数と偶数全体は同じ濃度
+-- 27.21 整数を 2 倍すると偶数全体への全単射になる
 example : Function.Bijective TextII.evenDouble := by
   constructor
   exact TextII.evenDoubleInj
   exact TextII.evenDoubleSurj
 
--- 27.22 2倍する写像は加法を保つ
+-- 27.22 2 倍する写像は加法を保つ
 example : TextII.PreservesAdd TextII.evenDouble := by
   intro m n
   apply Subtype.ext
@@ -6691,24 +6693,24 @@ example : TextII.PreservesAdd TextII.evenEquiv.symm := by
   apply TextII.inversePreservesAdd
   exact TextII.evenDoubleAdd
 
--- 27.25 AddEquivから加法の保存を取り出す
+-- 27.25 加法同型から和の等式を取り出す
 example (m n : ℤ) : TextII.evenAddEquiv (m + n) = TextII.evenAddEquiv m + TextII.evenAddEquiv n := by
   exact TextII.evenAddEquiv.map_add m n
 
--- 27.26 2倍する写像は乗法を保たない
+-- 27.26 2 倍する写像は乗法を保たない
 example : ¬ (∀ m n : ℤ, (TextII.evenDouble (m * n)).val = (TextII.evenDouble m).val * (TextII.evenDouble n).val) := by
   intro h
   have he := h 1 1
   change (2 : ℤ) * (1 * 1) = (2 * 1) * (2 * 1) at he
   norm_num at he
 
--- 27.27 1は偶数ではない
+-- 27.27 1 は偶数ではない
 example : ¬ ∃ n : ℤ, (1 : ℤ) = 2 * n := by
   intro h
   rcases h with ⟨n, hn⟩
   omega
 
--- 27.28 乗法を保つ全射は1の像を左単位元に送る
+-- 27.28 乗法を保つ全射では 1 の像が左単位元になる
 example (f : ℤ → TextII.EvenInt) (hs : Function.Surjective f) (hm : ∀ m n : ℤ, (f (m * n)).val = (f m).val * (f n).val) (y : TextII.EvenInt) : (f 1).val * y.val = y.val := by
   rcases hs y with ⟨n, hn⟩
   have he := hm 1 n
@@ -6730,7 +6732,7 @@ example : ¬ ∃ f : ℤ → TextII.EvenInt, Function.Bijective f ∧ ∀ m n : 
   rcases h with ⟨f, hf, hm⟩
   exact TextII.noMulSurj f hf.2 hm
 
--- 27.31 正の自然数の最小元は1
+-- 27.31 正の自然数の最小元は 1
 example (n : TextII.PosNat) : TextII.posOne ≤ n := by
   have hn := n.property
   change 1 ≤ n.val
@@ -6749,7 +6751,7 @@ example (f : TextII.PosNat → ℤ) (hm : Monotone f) (hs : Function.Surjective 
   have h := TextII.monotoneImageLeast f hm hs TextII.posOne TextII.posOneLeast (f TextII.posOne - 1)
   omega
 
--- 27.34 自然数と整数は通常の順序について同型でない
+-- 27.34 正の自然数と整数は通常の順序では同型でない
 example : ¬ ∃ f : TextII.PosNat → ℤ, Function.Bijective f ∧ Monotone f := by
   intro h
   rcases h with ⟨f, hf, hm⟩
@@ -6776,7 +6778,7 @@ example {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExist
   rcases h₂ with ⟨f⟩
   exact ⟨e.trans f⟩
 
--- 27.39 総仕上げ：整数と偶数全体は加法同型
+-- 27.39 整数全体と偶数全体は加法同型
 example : TextII.AddIsoExists ℤ TextII.EvenInt := by
   exact ⟨TextII.evenAddEquiv⟩
 

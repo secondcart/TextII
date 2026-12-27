@@ -4,20 +4,20 @@ open Set
 
 World "StructureIsomorphisms"
 Level 13
-Title "半順序の反例：正方向は順序を保つ"
+Title "等号だけの順序から鎖への恒等写像"
 
 Introduction "
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
+等号だけの順序から二元の鎖へ、各元をそのまま送ります。出発側で比較できた組は移った先でも比較できますか。
 
-二元と元の関係を取ります。
+`TextII.RelPreserving r s f` は、`r x y` から `s (f x) (f y)` が従うという条件です。`id` は恒等写像です。
 "
 
-/-- 半順序の反例：正方向は順序を保つ。 -/
-Statement : TextII.RelPreserving TextII.eqOrder TextII.chainOrder (fun x => x) := by
-  Hint "二元と元の関係を取ります。"
+/-- 等号だけの順序から鎖への恒等写像。 -/
+Statement : TextII.RelPreserving TextII.eqOrder TextII.chainOrder id := by
+  Hint "二元と、等号だけの順序での比較を受け取りましょう。"
   Hint (hidden := true) "入力例　`intro x y hxy`"
   intro x y hxy
-  Hint "等号の場合です。"
+  Hint "`id` は値を変えません。元の等号は、鎖の定義のどちらに入りますか。"
   Hint (hidden := true) "入力例　`exact Or.inl {hxy}`"
   exact Or.inl hxy
 
@@ -26,5 +26,5 @@ NewTheorem TextII.chainOrderTrans
 
 Conclusion "
 ### 証明を振り返る
-等号だけの順序で比較できる二元は同じ値です。恒等写像で二元の鎖へ移した後にも等しいので、順序は保たれます。
+出発側の比較はすべて等号なので、鎖の中にもあります。恒等写像はこの向きに順序を保ちます。
 "

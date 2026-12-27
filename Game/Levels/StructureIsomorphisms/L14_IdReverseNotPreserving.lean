@@ -4,26 +4,24 @@ open Set
 
 World "StructureIsomorphisms"
 Level 14
-Title "半順序の反例：逆方向は順序を保たない"
+Title "鎖から逆にたどると順序を保たない"
 
 Introduction "
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
-
-恒等写像は全単射ですが、比較不能な元がある半順序では逆方向まで保存するとは限りません。
+第13問の恒等写像を逆にたどると、鎖にある比較はすべて等号だけの順序に戻るでしょうか。
 "
 
-/-- 半順序の反例：逆方向は順序を保たない。 -/
-Statement : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder (fun x => x) := by
-  Hint "逆方向も順序を保つと仮定します。"
+/-- 鎖から逆にたどると順序を保たない。 -/
+Statement : ¬ TextII.RelPreserving TextII.chainOrder TextII.eqOrder id := by
+  Hint "逆向きにも比較が保たれると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint (strict := true) "`false`から`true`への関係を作ります。"
+  Hint (strict := true) "鎖にだけある、異なる二元の比較を一つ取り出しましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩`"
   have hft : TextII.chainOrder false true := Or.inr ⟨rfl, rfl⟩
-  Hint (strict := true) "保存の仮定を適用します。"
+  Hint (strict := true) "その比較に仮定を適用すると、等号だけの順序で何が言えますか。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad := {h} false true {hft}`"
   have hbad := h false true hft
-  Hint "異なる真理値の等号は不可能です。"
+  Hint "異なる二元が等しいという結論から矛盾を導きましょう。"
   Hint (hidden := true) "入力例　`cases {hbad}`"
   cases hbad
 
@@ -31,5 +29,5 @@ NewTheorem TextII.idPreservesOrder
 
 Conclusion "
 ### 証明を振り返る
-鎖では `false ≤ true` ですが、等号だけの順序ではこの二元を比較できません。値を変えない全単射でも逆向きの順序保存は破れます。
+`false` から `true` への比較は等号だけの順序にはありません。第13問の全単射は順序を保ちますが、反映しません。
 "

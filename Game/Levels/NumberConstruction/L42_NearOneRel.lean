@@ -24,7 +24,10 @@ Statement : TextII.seqRel (TextII.constSeq 1) TextII.nearOneSeq := by
   Hint "選んだ番号以降の任意の項を比べます。"
   Hint (hidden := true) "入力例　`intro n hn`"
   intro n hn
-  Hint "定数列の値と近似列の値を、1 と逆数を使う式に読み替えます。"
+  Hint "第35問で作った定数列の組を開き、数列の部分を取り出せるようにしましょう。"
+  Hint (hidden := true) "入力例　`unfold TextII.constSeq`"
+  unfold TextII.constSeq
+  Hint "定数列と近似列の各項を、1 と逆数を使う式に読み替えます。"
   Hint (hidden := true) "入力例　`change |1 - (1 + TextII.recip {n})| < {ε}`"
   change |1 - (1 + TextII.recip n)| < ε
   Hint (strict := true) "1 から近似値を引いた式を、逆数一項だけの式に整理します。"

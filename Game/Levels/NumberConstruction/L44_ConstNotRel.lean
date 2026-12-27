@@ -28,7 +28,10 @@ Statement (q r : ℚ) (hne : q ≠ r) : ¬ TextII.seqRel (TextII.constSeq q) (Te
   Hint (strict := true) "開始番号自身も条件の範囲です。その項で不等式を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have he := {hN} {N} (le_refl {N})`"
   have he := hN N (le_refl N)
-  Hint "定数列なので、得られた不等式は同じ数どうしの厳密な不等式です。`lt_irrefl` と組み合わせます。"
+  Hint "二つの定数列の組を仮定の中で開き、各項をもとの定数で読めるようにします。"
+  Hint (hidden := true) "入力例　`unfold TextII.constSeq at {he}`"
+  unfold TextII.constSeq at he
+  Hint "得られた不等式は同じ数どうしの厳密な不等式です。`lt_irrefl` と組み合わせます。"
   Hint (hidden := true) "入力例　`exact (lt_irrefl _) {he}`"
   exact (lt_irrefl _) he
 

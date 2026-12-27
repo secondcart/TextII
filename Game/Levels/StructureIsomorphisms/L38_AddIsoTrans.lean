@@ -7,20 +7,18 @@ Level 38
 Title "加法同型関係の推移性"
 
 Introduction "
-加法を保つ全単射が存在することを二つの型の間の関係とみます。恒等写像、逆写像、合成写像のどれが必要か考えます。
-
-ここで示すのは `TextII.AddIsoExists α γ` です。
+第37問では矢印を逆にしました。では、`α` から `β`、`β` から `γ` への加法同型をつなぐとどうなりますか。
 "
 
 /-- 加法同型関係の推移性。 -/
 Statement {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExists α β) (h₂ : TextII.AddIsoExists β γ) : TextII.AddIsoExists α γ := by
-  Hint "第一の加法同型を取り出します。"
+  Hint "まず `α` から `β` への加法同型を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h₁} with ⟨e⟩`"
   rcases h₁ with ⟨e⟩
-  Hint "第二の加法同型を取り出します。"
+  Hint "次に `β` から `γ` への加法同型を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h₂} with ⟨f⟩`"
   rcases h₂ with ⟨f⟩
-  Hint "eを先に、fを後に適用する合成です。"
+  Hint "`.trans` で中間の型を通る合成を作りましょう。"
   Hint (hidden := true) "入力例　`exact ⟨{e}.trans {f}⟩`"
   exact ⟨e.trans f⟩
 
@@ -28,5 +26,5 @@ NewTheorem TextII.addIsoSymm
 
 Conclusion "
 ### 証明を振り返る
-二つの加法同型を順に使うと、双方の段階で和が保たれます。合成も全単射なので、両端の構造は加法同型になります。
+`e.trans f` は先に `e`、次に `f` を使う加法同型です。これで推移性も得られ、第36〜38問から加法同型が存在するという関係は同値関係になります。
 "

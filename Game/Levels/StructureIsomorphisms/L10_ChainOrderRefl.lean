@@ -7,20 +7,20 @@ Level 10
 Title "二元の鎖の反射性"
 
 Introduction "
-順序を保つことは、入力での比較から出力での比較を導くことです。逆に出力から入力へ戻るには何が必要か、半順序と全順序を比べます。
+第9問の順序に、`false` から `true` への比較を一つ加えたらどうなるでしょうか。
 
-ここで示すのは `TextII.RelRefl TextII.chainOrder` です。
+`TextII.chainOrder x y` は `x = y ∨ (x = false ∧ y = true)` です。まず各元をそれ自身と比較します。
 "
 
 /-- 二元の鎖の反射性。 -/
 Statement : TextII.RelRefl TextII.chainOrder := by
-  Hint "任意の元を取ります。"
+  Hint "反射性を確かめる元を受け取ります。"
   Hint (hidden := true) "入力例　`intro x`"
   intro x
-  Hint "等号の場合を選びます。"
+  Hint "同じ元どうしなら、選言のどちらが常に成り立ちますか。"
   Hint (hidden := true) "入力例　`left`"
   left
-  Hint "反射性です。"
+  Hint "両辺が同じ等式を閉じましょう。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 
@@ -29,5 +29,5 @@ NewTheorem TextII.eqOrderPartial
 
 Conclusion "
 ### 証明を振り返る
-二元の鎖では等しい場合も順序に含めています。したがって `false` も `true` も自分自身以下です。
+新しい比較を加えても、等号に当たる左側の条件が残るので反射性が成り立ちます。
 "
