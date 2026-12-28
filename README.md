@@ -112,6 +112,8 @@
 
 [第28回の改訂](REVIEW_CHANGES.md#第28回の改訂) では、どの集合を選べば写像の性質が分かるか、番号から入力をどう復元するかを練習します。[第11・20・29問の紙の課題と解答例](docs/world28.md)、[有限ビット列の復号の図](docs/world28-binary-code.svg)、[符号化の全射性の証明](Test/World28Supplement.lean) を用意しました。
 
+[第29回の改訂](REVIEW_CHANGES.md#第29回の改訂) では、商集合と像の全単射を一般の条件から導き直し、平面と直線の濃度を比べます。[第5・23・31・37問の紙の課題と解答例](docs/world29.md)、[比較列を交互に並べる図](docs/world29-plane.svg)、[有限部分集合を自然数に対応させる証明](Test/World29Supplement.lean) を用意しました。
+
 2026年12月17日に公開した [`380cdd0`](https://github.com/secondcart/TextII/commit/380cdd0b452fa2f77f6bcd393755061c5a6764a1) では、ローカルの `lake build`、`lake build GameServer`、全996問の模範解答と補助教材22ファイルの型検査が通りました。GameServer で全4,188手を照合し、仮定を一つ増やした3,588手も検査しました。公開後の表記修正、ブラウザで試した別解、[GitHub Actions 第34回](https://github.com/secondcart/TextII/actions/runs/49931328554) とサーバーへの公開記録は [改訂内容](REVIEW_CHANGES.md) にまとめています。
 
 Lean 4.36.0、GameServer v4.36.0 と `lake-manifest.json` の依存関係を使います。WSL2 では Linux 側のホームディレクトリで作業できます。初回は mathlib のキャッシュを取得します。
@@ -146,6 +148,10 @@ lake env lean Test/World22Supplement.lean
 lake env lean Test/World23Supplement.lean
 lake env lean Test/World24Supplement.lean
 lake env lean Test/World25Supplement.lean
+lake env lean Test/World26Supplement.lean
+lake env lean Test/World27Supplement.lean
+lake env lean Test/World28Supplement.lean
+lake env lean Test/World29Supplement.lean
 lake build GameServer
 python3 scripts/check_hints.py
 python3 scripts/patch_gamedata_compat.py

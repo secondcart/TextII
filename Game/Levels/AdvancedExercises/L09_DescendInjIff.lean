@@ -7,20 +7,18 @@ Level 9
 Title "商型上の単射性の必要十分条件"
 
 Introduction "
-同値な元で同じ値を取る関数は商型上に移せます。商型で入力が等しいことは、代表元どうしが同値であることに対応します。
-
-well-definedness と単射性の条件を区別しましょう。
+`f` の値が代表元によらないという条件 `h` に、どの向きの含意を加えると商型上で単射になりますか。
 "
 
 /-- 商型上の単射性の必要十分条件。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : Function.Injective (TextII.descend s f h) ↔ (∀ a b : α, f a = f b → s.r a b) := by
-  Hint "二方向の証明を組み合わせます。"
+  Hint "単射性が必要な向きと、単射性を結論とする向きに分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "単射性から同値関係を得る方向です。"
+  Hint "値の等号から代表元の同値性を導いた第7問を使います。"
   Hint (hidden := true) "入力例　`exact TextII.descendInjForward {s} {f} {h}`"
   exact TextII.descendInjForward s f h
-  Hint "同値関係から単射性を得る方向です。"
+  Hint "第8問では、代表元についての条件からどの性質を示しましたか。"
   Hint (hidden := true) "入力例　`exact TextII.descendInjBackward {s} {f} {h}`"
   exact TextII.descendInjBackward s f h
 
@@ -28,5 +26,5 @@ NewTheorem TextII.descendInjBackward
 
 Conclusion "
 ### 紙の証明
-商上の写像が単射なら、等しい値を持つ二元の同値類は等しいから代表元は同値である。逆に同じ値なら同値と仮定すると、像が等しい二つの類の代表元は同値なので類が一致し、単射性が従う。
+仮定 `h` は、同じ類の元が同じ値に移ることを保証します。第7・8問によれば、商型上で単射になる必要十分条件は、同じ値に移る元が必ず同じ類に入ることです。
 "

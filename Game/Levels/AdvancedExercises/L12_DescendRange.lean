@@ -7,41 +7,41 @@ Level 12
 Title "商型を経由しても像は変わらない"
 
 Introduction "
-同値な元で同じ値を取る関数は商型上に移せます。商型で入力が等しいことは、代表元どうしが同値であることに対応します。
+全射でない写像でも、商型を通す前後で到達できる値の集合は一致するでしょうか。
 
-全射性の同値より強い、像そのものの一致を確認します。
+第11問で原像を取り替えた議論を、像に入る値ごとに試します。
 "
 
 /-- 商型を経由しても像は変わらない。 -/
 Statement {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) : Set.range (TextII.descend s f h) = Set.range f := by
-  Hint "外延性で任意の値の所属を比較します。"
+  Hint "外延性で二つの像を任意の値で比べます。"
   Hint (hidden := true) "入力例　`ext y`"
   ext y
-  Hint "同値を二方向に分けます。最初は `{y} ∈ range (TextII.descend {s} {f} {h}) → {y} ∈ range {f}` です。"
+  Hint "所属の同値を両方向の含意に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "商型の原像を取り出します。"
+  Hint "まず商型上の写像の像に `{y}` が入ると仮定します。"
   Hint (hidden := true) "入力例　`intro hy`"
   intro hy
-  Hint "存在命題を分解します。"
+  Hint "`{hy}` から `{y}` に移る類と等式を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hy} with ⟨x,hx⟩`"
   rcases hy with ⟨x,hx⟩
-  Hint (strict := true) "代表元を取ります。"
+  Hint (strict := true) "`{x}` はどの元の類でしょうか。射影の全射性を使います。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.projectionSurjective {s} {x} with ⟨a,ha⟩`"
   rcases TextII.projectionSurjective s x with ⟨a,ha⟩
-  Hint "代表元で書き換えます。"
+  Hint "`{ha}` で `{hx}` の入力を代表元の類に直します。"
   Hint (hidden := true) "入力例　`rw [← {ha}] at {hx}`"
   rw [← ha] at hx
-  Hint "目標は `{y} ∈ range {f}` です。元の写像の像に属します。"
+  Hint "第6問の計算規則で `{hx}` を読み、元の型の原像を渡しましょう。"
   Hint (hidden := true) "入力例　`exact ⟨{a},{hx}⟩`"
   exact ⟨a,hx⟩
-  Hint "逆方向の所属を仮定します。"
+  Hint "逆に、`{y}` が元の写像の像に入ると仮定します。"
   Hint (hidden := true) "入力例　`intro hy`"
   intro hy
-  Hint "元の原像を取ります。"
+  Hint "`{hy}` から元の型の原像を取り出します。"
   Hint (hidden := true) "入力例　`rcases {hy} with ⟨a,ha⟩`"
   rcases hy with ⟨a,ha⟩
-  Hint "目標は `{y} ∈ range (TextII.descend {s} {f} {h})` です。その同値類を証人にします。"
+  Hint "`{a}` をその類に送り、`{ha}` を値の等式に使います。"
   Hint (hidden := true) "入力例　`exact ⟨TextII.projection {s} {a},{ha}⟩`"
   exact ⟨TextII.projection s a,ha⟩
 
@@ -49,5 +49,5 @@ NewTheorem TextII.descendSurjIff
 
 Conclusion "
 ### 証明を振り返る
-代表元を類に送っても値は同じで、逆に各類には代表元があります。したがって商を通す前後で実現できる出力の集合は変わりません。
+代表元から類へ、類から代表元へと原像を取り替えても、出力は変わりません。この議論は値ごとにできるので、終域全体を覆うという仮定は不要です。
 "

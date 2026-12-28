@@ -4,17 +4,17 @@ open Set
 
 World "AdvancedExercises"
 Level 2
-Title "対角二点の所属"
+Title "対角線上の二点を確かめる"
 
 Introduction "
-直積に二点が入っていれば、その第一成分と第二成分を取り替えた点も入ります。この性質を持たない集合を探すと全射性の反例が得られます。
+`Bool × Bool` の四点を正方形に並べると、二つの成分が等しい点はどこにありますか。
 
-`false` は0、`true` は1に対応します。
+その二点を集めた集合が `TextII.diagonalTwo` です。`false` を 0、`true` を 1 と読んで位置を確かめましょう。
 "
 
-/-- 対角二点の所属。 -/
+/-- 対角線上の二点を確かめる。 -/
 Statement : (false,false) ∈ TextII.diagonalTwo ∧ (true,true) ∈ TextII.diagonalTwo := by
-  Hint "対角集合の定義を展開して所属条件を確認します。"
+  Hint "`TextII.diagonalTwo` を開いて、それぞれの点が列挙した二点のどちらと一致するか調べましょう。"
   Hint (hidden := true) "入力例　`simp [TextII.diagonalTwo]`"
   simp [TextII.diagonalTwo]
 
@@ -23,5 +23,5 @@ NewTheorem TextII.productCross
 
 Conclusion "
 ### 証明を振り返る
-二つの成分が一致するという条件は `(false, false)` でも `(true, true)` でも満たされます。両方が対角集合に入ります。
+`(false, false)` と `(true, true)` は対角線上の二点です。どちらの所属も集合の定義から確かめられます。
 "

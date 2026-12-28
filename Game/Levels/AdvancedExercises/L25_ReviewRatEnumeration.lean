@@ -7,14 +7,14 @@ Level 25
 Title "有理数の列挙の存在"
 
 Introduction "
-有理数に番号を付け、実数と各有理数の大小を二値列に記録します。二つの異なる実数の間には有理数があるので、ある番号で二列に違いが現れます。
+平面から直線へ向かうために、一つの実数をたくさんの有理数と比べます。すべての有理数に順に出会える列はあるでしょうか。
 
-列挙には重複があっても構いません。必要なのはすべての有理数が現れることです。
+第19回第36問で、空でない型について可算性と列挙の存在を結び付けました。
 "
 
 /-- 有理数の列挙の存在。 -/
 Statement : ∃ e : ℕ → ℚ, Function.Surjective e := by
-  Hint "第19回で証明した可算性と列挙の同値を使います。"
+  Hint "第19回第43問の `TextII.rationalsCountable` を、可算性から列挙を得る向きに使いましょう。"
   Hint (hidden := true) "入力例　`exact (TextII.countableIffEnumeration ℚ).mp TextII.rationalsCountable`"
   exact (TextII.countableIffEnumeration ℚ).mp TextII.rationalsCountable
 
@@ -22,5 +22,5 @@ NewTheorem TextII.lineToPlaneInj
 
 Conclusion "
 ### 証明を振り返る
-有理数は空でない可算集合なので、自然数からの全射で列挙できます。同じ有理数が何度も現れても、後の比較には支障がありません。
+有理数全体は空でなく可算なので、自然数から有理数への全射が存在します。ここで必要なのは全射の存在です。具体的にどの列を使うかは次で決めます。
 "

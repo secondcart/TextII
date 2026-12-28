@@ -4,17 +4,17 @@ open Set
 
 World "AdvancedExercises"
 Level 21
-Title "有限集合への変換で元の集合を復元する"
+Title "Finset に変えてから元の部分集合に戻す"
 
 Introduction "
-有限部分集合は元を順に並べて有限列にできます。順番を忘れる写像が全射になることと、重複を除いた集合への対応が単射になることを使い分けます。
+`Set α` の元に有限性の証明を添えたものを `Finset α` に変えると、所属する元は変わるでしょうか。
 
-変換で所属情報が失われないことを確認します。
+`TextII.FiniteSubsets α` の元 `S` は集合 `S.val` と証明 `S.property` の組です。`TextII.finiteSubsetToFinset` はその証明を使って有限集合を作ります。
 "
 
-/-- 有限集合への変換で元の集合を復元する。 -/
+/-- Finset に変えてから元の部分集合に戻す。 -/
 Statement {α : Type*} (S : TextII.FiniteSubsets α) : (TextII.finiteSubsetToFinset S : Set α) = S.val := by
-  Hint "往復変換の既存定理を適用します。"
+  Hint "`Set.Finite.coe_toFinset` には、`{S}` のどの成分を渡せばよいでしょうか。"
   Hint (hidden := true) "入力例　`exact Set.Finite.coe_toFinset {S}.property`"
   exact Set.Finite.coe_toFinset S.property
 
@@ -23,5 +23,5 @@ NewTheorem TextII.reviewFinsetCountable Set.Finite.coe_toFinset
 
 Conclusion "
 ### 証明を振り返る
-有限部分集合を有限集合のデータに直し、再び集合として読んでも、各元の所属は変わりません。外延性からもとの集合が復元されます。
+`S.property.toFinset` を集合として読むと `S.val` が戻ります。有限であることの証明を使って表し方を変えても、所属条件は同じです。
 "

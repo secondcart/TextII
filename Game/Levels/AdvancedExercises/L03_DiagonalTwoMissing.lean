@@ -4,17 +4,15 @@ open Set
 
 World "AdvancedExercises"
 Level 3
-Title "対角集合に交差する点はない"
+Title "対角線から外れる点"
 
 Introduction "
-直積に二点が入っていれば、その第一成分と第二成分を取り替えた点も入ります。この性質を持たない集合を探すと全射性の反例が得られます。
-
-直積なら存在するはずの交差点を調べます。
+第2問の二点から、第1問のように成分を取り替えた点を作ると、対角線上に残りますか。
 "
 
-/-- 対角集合に交差する点はない。 -/
+/-- 対角線から外れる点。 -/
 Statement : (false,true) ∉ TextII.diagonalTwo := by
-  Hint "二点のどちらとも一致しないことを示します。"
+  Hint "`(false, true)` を `TextII.diagonalTwo` の二点と比べてみましょう。それぞれどの成分が違いますか。"
   Hint (hidden := true) "入力例　`simp [TextII.diagonalTwo]`"
   simp [TextII.diagonalTwo]
 
@@ -22,5 +20,5 @@ NewTheorem TextII.diagonalTwoMembers
 
 Conclusion "
 ### 証明を振り返る
-`(false, true)` では成分が一致しないので、対角集合に入りません。直積なら可能な成分の組み替えが、対角集合では失敗します。
+`(false, true)` は一方の点とは第二成分が、もう一方の点とは第一成分が異なるので、対角集合に入りません。
 "

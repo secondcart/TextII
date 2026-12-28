@@ -4,29 +4,30 @@ open Set
 
 World "AdvancedExercises"
 Level 14
-Title "単射条件を使って商型から像への単射を再構成"
+Title "単射の条件を商集合から像への写像に使う"
 
 Introduction "
-同値な元で同じ値を取る関数は商型上に移せます。商型で入力が等しいことは、代表元どうしが同値であることに対応します。
+第13問で得た条件を第9問に当てはめると、商集合から像への写像の何が分かるでしょうか。
 
-第16回の定理を今回の一般的な単射条件で再構成します。
+第16回の単射性の結論を直接使わず、関係に `TextII.fiberSetoid f`、写像に `TextII.toRange f` を指定して証明します。
 "
 
-/-- 単射条件を使って商型から像への単射を再構成。 -/
+/-- 単射の条件を商集合から像への写像に使う。 -/
 Statement {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
-  Hint "誘導写像の単射条件を適用します。"
+  Hint "`TextII.descendInjIff` のどちらの向きで単射性を結論にできますか。代表元によらないことは `TextII.toRangeRespect` が保証します。"
   Hint (hidden := true) "入力例　`apply (TextII.descendInjIff (TextII.fiberSetoid {f}) (TextII.toRange {f}) (TextII.toRangeRespect {f})).mpr`"
   apply (TextII.descendInjIff (TextII.fiberSetoid f) (TextII.toRange f) (TextII.toRangeRespect f)).mpr
-  Hint "同じ値を持つ代表元を取ります。"
+  Hint "二つの代表元と、像の中での値の等号を受け取ります。"
   Hint (hidden := true) "入力例　`intro a b h`"
   intro a b h
-  Hint "目標は `(TextII.fiberSetoid {f}) {a} {b}` です。直前の補助定理を使います。"
+  Hint "等号 `{h}` から `{a}` と `{b}` の同値性を示すのは第13問です。"
   Hint (hidden := true) "入力例　`exact TextII.reviewRangeFiber {f} {a} {b} {h}`"
   exact TextII.reviewRangeFiber f a b h
 
 NewTheorem TextII.reviewRangeFiber
+DisabledTheorem TextII.quotientToRangeInjective TextII.quotientToRangeBijective
 
 Conclusion "
 ### 証明を振り返る
-像で同じ値を取る入力は同じ類になります。したがって入力をファイバーごとにまとめた後には、異なる類が同じ像の元に写ることはありません。
+像で値が一致する二元は同じ類に入ります。第9問の条件を満たすので、異なる類が同じ値に移ることはありません。
 "

@@ -7,26 +7,27 @@ Level 16
 Title "商型から像への全単射"
 
 Introduction "
-同値な元で同じ値を取る関数は商型上に移せます。商型で入力が等しいことは、代表元どうしが同値であることに対応します。
+第14・15問のどちらが「一つの値に二つの類が対応しない」ことを、どちらが「すべての値に届く」ことを保証していますか。
 
-今後の商群や商環における同型定理の考え方につながります。
+第16回の結論を直接使わず、今回の二つの判定条件から得た結果を組み合わせましょう。
 "
 
 /-- 商型から像への全単射。 -/
 Statement {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToRange f) := by
-  Hint "単射性と全射性に分けます。"
+  Hint "`Function.Bijective` の二つの条件を別々のゴールにします。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "目標は `Function.Injective (TextII.quotientToRange {f})` です。単射性の結果を利用します。"
+  Hint "同じ値に移る類が一致することを第14問で示しました。"
   Hint (hidden := true) "入力例　`exact TextII.reviewQuotientRangeInj {f}`"
   exact TextII.reviewQuotientRangeInj f
-  Hint "目標は `Function.Surjective (TextII.quotientToRange {f})` です。全射性の結果を利用します。"
+  Hint "像の各元に届く類があることは第15問の結果です。"
   Hint (hidden := true) "入力例　`exact TextII.reviewQuotientRangeSurj {f}`"
   exact TextII.reviewQuotientRangeSurj f
 
 NewTheorem TextII.reviewQuotientRangeSurj
+DisabledTheorem TextII.quotientToRangeBijective TextII.quotientToRangeInjective TextII.quotientToRangeSurjective
 
 Conclusion "
 ### 紙の証明
-f の値が一致することを同値関係に用いたので、同じ出力を持つ二つの類は等しい。また終域を f の像に取ったので、各元には原像があり、その類が商上の原像になる。よって全単射である。
+第14問の単射性により、像の元に対応する類は高々一つです。第15問の全射性により、そのような類が少なくとも一つあります。したがって各値にはちょうど一つの類が対応します。
 "

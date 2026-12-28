@@ -7,14 +7,14 @@ Level 26
 Title "選んだ有理数の列挙は全射"
 
 Introduction "
-有理数に番号を付け、実数と各有理数の大小を二値列に記録します。二つの異なる実数の間には有理数があるので、ある番号で二列に違いが現れます。
+第25問の存在証明から一つの列を固定したら、どの有理数もそこに現れるという保証はどこにありますか。
 
-この選び方は一般に計算可能な列挙アルゴリズムを与えません。
+`TextII.ratEnum` を `Classical.choose TextII.reviewRatEnumeration` と定めます。列の順番を決める公式は与えていません。
 "
 
 /-- 選んだ有理数の列挙は全射。 -/
 Statement : Function.Surjective TextII.ratEnum := by
-  Hint "存在証明から選んだ写像の性質を取り出します。"
+  Hint "選び出した列が満たす条件を `Classical.choose_spec` で取り出しましょう。"
   Hint (hidden := true) "入力例　`exact Classical.choose_spec TextII.reviewRatEnumeration`"
   exact Classical.choose_spec TextII.reviewRatEnumeration
 
@@ -23,5 +23,5 @@ NewTheorem TextII.reviewRatEnumeration
 
 Conclusion "
 ### 証明を振り返る
-列挙の存在から選んだ写像は、すべての有理数を値に持つという性質を備えています。任意の有理数を指定してその番号を取り出せます。
+`Classical.choose` で全射を一つ選び、`Classical.choose_spec` でその全射性を得ました。以後はどの実数を調べるときも同じ列を使います。
 "

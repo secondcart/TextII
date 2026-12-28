@@ -34,9 +34,7 @@ theorem productMapNotSurj : ¬ Function.Surjective (TextII.productMap (α := Boo
 theorem productMapUnitSurj (β : Type*) : Function.Surjective (TextII.productMap (α := Unit) (β := β)) := by
   intro C
   refine ⟨(Set.univ, {b : β | ((), b) ∈ C}), ?_⟩
-  apply Set.ext
-  intro p
-  rcases p with ⟨a,b⟩
+  ext ⟨a, b⟩
   cases a
   simp only [TextII.productMap, Set.mem_prod, Set.mem_ofPred_eq]
   simp
@@ -88,7 +86,7 @@ theorem descendRange {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a 
   exact ⟨TextII.projection s a,ha⟩
 
 theorem reviewRangeFiber {α β : Type*} (f : α → β) (a b : α) (h : TextII.toRange f a = TextII.toRange f b) : (TextII.fiberSetoid f).r a b := by
-  exact congrArg (fun y : Set.range f => y.val) h
+  exact congrArg Subtype.val h
 
 theorem reviewQuotientRangeInj {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
   apply (TextII.descendInjIff (TextII.fiberSetoid f) (TextII.toRange f) (TextII.toRangeRespect f)).mpr
@@ -136,7 +134,7 @@ theorem finiteSubsetRoundtrip {α : Type*} (S : TextII.FiniteSubsets α) : (Text
 theorem finiteSubsetToFinsetInj (α : Type*) : Function.Injective (TextII.finiteSubsetToFinset (α := α)) := by
   intro S T h
   apply Subtype.ext
-  have he := congrArg (fun U : Finset α => (U : Set α)) h
+  have he := congrArg SetLike.coe h
   rw [TextII.finiteSubsetRoundtrip S, TextII.finiteSubsetRoundtrip T] at he
   exact he
 
@@ -148,7 +146,7 @@ def lineToPlane (x : ℝ) : ℝ × ℝ := (x, 0)
 
 theorem lineToPlaneInj : Function.Injective TextII.lineToPlane := by
   intro x y h
-  exact congrArg (fun p : ℝ × ℝ => p.1) h
+  exact congrArg Prod.fst h
 
 theorem reviewRatEnumeration : ∃ e : ℕ → ℚ, Function.Surjective e := by
   exact (TextII.countableIffEnumeration ℚ).mp TextII.rationalsCountable
@@ -178,7 +176,7 @@ theorem psiBitTrue (x : ℝ) (n : ℕ) (h : (TextII.ratEnum n : ℝ) < x) : Text
 theorem psiNeOfLt {x y : ℝ} (hxy : x < y) : TextII.psi x ≠ TextII.psi y := by
   intro h
   rcases TextII.ratIndexBetween hxy with ⟨n,hx,hy⟩
-  have hb : TextII.psi x n = TextII.psi y n := congrArg (fun s : TextII.BitSeq => s n) h
+  have hb : TextII.psi x n = TextII.psi y n := congrFun h n
   have h0 := TextII.psiBitFalse x n (not_lt_of_ge (le_of_lt hx))
   have h1 := TextII.psiBitTrue y n hy
   exact Bool.noConfusion (h0.symm.trans (hb.trans h1))
@@ -220,9 +218,9 @@ theorem psiPairInj : Function.Injective TextII.psiPair := by
   intro p q h
   apply Prod.ext
   apply TextII.psiInj
-  exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.1) h
+  exact congrArg Prod.fst h
   apply TextII.psiInj
-  exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.2) h
+  exact congrArg Prod.snd h
 
 noncomputable def planeToLine (p : ℝ × ℝ) : ℝ := ternary (interleave (psiPair p))
 
@@ -239,107 +237,373 @@ theorem planeLineSameSize : Nonempty ((ℝ × ℝ) ≃ ℝ) := by
 
 end TextII
 
-/-- 二つの部分集合から直積を作る写像。 -/
+/--
+`TextII.productMap (S, T) = S ×ˢ T`
+
+`(a, b) ∈ TextII.productMap (S, T)` は `a ∈ S ∧ b ∈ T` です。二つの成分を独立に選べるか調べると、直積で表せる集合を見分けられます。
+-/
 DefinitionDoc TextII.productMap as "TextII.productMap"
-/-- 二元集合の直積の対角二点。 -/
+
+/--
+`TextII.diagonalTwo = {(false, false), (true, true)}`
+
+`Bool × Bool` のうち二つの成分が一致する点を集めます。`simp [TextII.diagonalTwo]` で具体的な点の所属を確かめられます。
+-/
 DefinitionDoc TextII.diagonalTwo as "TextII.diagonalTwo"
-/-- 商型から像への全単射を Equiv にまとめる。 -/
+
+/--
+`TextII.quotientRangeEquiv f = Equiv.ofBijective (TextII.quotientToRange f) (TextII.reviewQuotientRangeBijective f)`
+
+`Quotient (TextII.fiberSetoid f) ≃ Set.range f` という対応です。逆向きには `(TextII.quotientRangeEquiv f).symm` を使えます。
+-/
 DefinitionDoc TextII.quotientRangeEquiv as "TextII.quotientRangeEquiv"
-/-- リストから順序と重複を忘れて有限集合を作る。 -/
+
+/--
+`TextII.listToFiniteSet l = l.toFinset`
+
+`List α` の順序と重複を忘れて `Finset α` を作ります。任意の型で重複を判定するために、ここでは古典論理で等号の判定を補っています。
+-/
 DefinitionDoc TextII.listToFiniteSet as "TextII.listToFiniteSet"
-/-- 有限であることを証明された部分集合の型。 -/
+
+/--
+`TextII.FiniteSubsets α = {S : Set α // S.Finite}`
+
+`S : TextII.FiniteSubsets α` なら、`S.val` が集合で、`S.property` がその有限性の証明です。
+-/
 DefinitionDoc TextII.FiniteSubsets as "TextII.FiniteSubsets"
-/-- 有限性の証明から Finset に変換する。 -/
+
+/--
+`TextII.finiteSubsetToFinset S = S.property.toFinset`
+
+`S : TextII.FiniteSubsets α` を `Finset α` に変えます。所属する元が変わらないことは `TextII.finiteSubsetRoundtrip S` で確認できます。
+-/
 DefinitionDoc TextII.finiteSubsetToFinset as "TextII.finiteSubsetToFinset"
-/-- 実数直線を平面の横軸へ送る。 -/
+
+/--
+`TextII.lineToPlane x = (x, 0)`
+
+実数を平面の横軸上に置きます。`(TextII.lineToPlane x).1` から元の `x` を読み取れます。
+-/
 DefinitionDoc TextII.lineToPlane as "TextII.lineToPlane"
-/-- 有理数の全射的な列挙を一つ選ぶ。 -/
+
+/--
+`TextII.ratEnum = Classical.choose TextII.reviewRatEnumeration`
+
+`ℕ → ℚ` という全射を一つ固定します。`TextII.ratEnumSurj q` から `q` が現れる番号を取り出せます。順番や重複の有無は指定していません。
+-/
 DefinitionDoc TextII.ratEnum as "TextII.ratEnum"
-/-- 各有理数との大小関係を無限0–1列として記録する。 -/
+
+/--
+`TextII.psi x n = if (TextII.ratEnum n : ℝ) < x then true else false`
+
+実数 `x` を有理数との比較を記録した列に変えます。比較する有理数が `x` と等しいときのビットは `false` です。
+-/
 DefinitionDoc TextII.psi as "TextII.psi"
-/-- 二つの無限列を交互に配置する。 -/
+
+/--
+`TextII.interleave p n = if n % 2 = 0 then p.1 (n / 2) else p.2 (n / 2)`
+
+二本の列の組 `p` を一本にまとめます。位置 `2 * k` と `2 * k + 1` を読むと、それぞれの列の位置 `k` の値が分かります。
+-/
 DefinitionDoc TextII.interleave as "TextII.interleave"
-/-- 実数の組を比較列の組へ送る。 -/
+
+/--
+`TextII.psiPair p = (TextII.psi p.1, TextII.psi p.2)`
+
+平面の点 `p` の座標を別々に二値列にします。`Prod.fst` と `Prod.snd` で各座標の比較列を取り出せます。
+-/
 DefinitionDoc TextII.psiPair as "TextII.psiPair"
-/-- 比較列・交互配置・三進級数を合成した写像。 -/
+
+/--
+`TextII.planeToLine = TextII.ternary ∘ TextII.interleave ∘ TextII.psiPair`
+
+二つの座標を比較列にし、交互に並べ、三進級数で一つの実数にします。`TextII.planeToLineInj` で異なる点が別々の値に移ることが分かります。
+-/
 DefinitionDoc TextII.planeToLine as "TextII.planeToLine"
-/-- 直積の成分を組み替える。 -/
+
+/--
+`TextII.productCross S T a a' b b' : (a, b) ∈ S ×ˢ T → (a', b') ∈ S ×ˢ T → (a, b') ∈ S ×ˢ T`
+
+二点の所属を `h` と `h'` で与えると、`h.1` と `h'.2` を組み合わせた点の所属が得られます。
+-/
 TheoremDoc TextII.productCross as "TextII.productCross"
-/-- 対角二点の所属。 -/
+
+/--
+`TextII.diagonalTwoMembers : (false, false) ∈ TextII.diagonalTwo ∧ (true, true) ∈ TextII.diagonalTwo`
+
+`rcases TextII.diagonalTwoMembers with ⟨h00, h11⟩` で、対角上の二点の所属を別々の仮定にできます。
+-/
 TheoremDoc TextII.diagonalTwoMembers as "TextII.diagonalTwoMembers"
-/-- 対角集合に交差する点はない。 -/
+
+/--
+`TextII.diagonalTwoMissing : (false, true) ∉ TextII.diagonalTwo`
+
+`h : (false, true) ∈ TextII.diagonalTwo` が得られたら、`TextII.diagonalTwoMissing h` で矛盾します。
+-/
 TheoremDoc TextII.diagonalTwoMissing as "TextII.diagonalTwoMissing"
-/-- 直積を作る写像は一般には全射でない。 -/
+
+/--
+`TextII.productMapNotSurj : ¬ Function.Surjective (TextII.productMap (α := Bool) (β := Bool))`
+
+`TextII.diagonalTwo` が直積の形に書けないことから、全射性の仮定 `hf` を `TextII.productMapNotSurj hf` で否定できます。
+-/
 TheoremDoc TextII.productMapNotSurj as "TextII.productMapNotSurj"
-/-- 片方が一元集合なら全射になる。 -/
+
+/--
+`TextII.productMapUnitSurj β : Function.Surjective (TextII.productMap (α := Unit) (β := β))`
+
+`TextII.productMapUnitSurj β C` は `C : Set (Unit × β)` と一致する直積の存在を与えます。
+-/
 TheoremDoc TextII.productMapUnitSurj as "TextII.productMapUnitSurj"
-/-- 商型の代表元に対する計算規則。 -/
+
+/--
+`TextII.reviewDescendMk s f h a : TextII.descend s f h (TextII.projection s a) = f a`
+
+`h : ∀ a b, s.r a b → f a = f b` があれば、`rw [TextII.reviewDescendMk s f h a]` で商型上の値を代表元での値に戻せます。
+-/
 TheoremDoc TextII.reviewDescendMk as "TextII.reviewDescendMk"
-/-- 商型上の単射性から同値関係を得る。 -/
+
+/--
+`TextII.descendInjForward s f h : Function.Injective (TextII.descend s f h) → ∀ a b, f a = f b → s.r a b`
+
+商型上の単射性 `hi` と `hab : f a = f b` から、`TextII.descendInjForward s f h hi a b hab` で代表元の同値性を得ます。
+-/
 TheoremDoc TextII.descendInjForward as "TextII.descendInjForward"
-/-- 同じ値なら同値という条件から単射性。 -/
+
+/--
+`TextII.descendInjBackward s f h : (∀ a b, f a = f b → s.r a b) → Function.Injective (TextII.descend s f h)`
+
+`apply TextII.descendInjBackward s f h` で、同じ値を取る二元が同値であることを示す問題に変わります。
+-/
 TheoremDoc TextII.descendInjBackward as "TextII.descendInjBackward"
-/-- 商型上の単射性の必要十分条件。 -/
+
+/--
+`TextII.descendInjIff s f h : Function.Injective (TextII.descend s f h) ↔ (∀ a b, f a = f b → s.r a b)`
+
+`h` は同値な元が同じ値を取るという条件です。`(TextII.descendInjIff s f h).mpr` を使うと、その逆を示して商型上の単射性を得られます。
+-/
 TheoremDoc TextII.descendInjIff as "TextII.descendInjIff"
-/-- 商型上の全射性から元の全射性。 -/
+
+/--
+`TextII.descendSurjForward s f h : Function.Surjective (TextII.descend s f h) → Function.Surjective f`
+
+商型上の全射性 `hs` を使って `TextII.descendSurjForward s f h hs y` とすると、`f a = y` となる代表元 `a` の存在が分かります。
+-/
 TheoremDoc TextII.descendSurjForward as "TextII.descendSurjForward"
-/-- 商型上の全射性の必要十分条件。 -/
+
+/--
+`TextII.descendSurjIff s f h : Function.Surjective (TextII.descend s f h) ↔ Function.Surjective f`
+
+`.mp` は同値類から代表元へ、`.mpr` は代表元から同値類へと原像を取り替える向きです。
+-/
 TheoremDoc TextII.descendSurjIff as "TextII.descendSurjIff"
-/-- 商型を経由しても像は変わらない。 -/
+
+/--
+`TextII.descendRange s f h : Set.range (TextII.descend s f h) = Set.range f`
+
+`rw [TextII.descendRange s f h]` で、商型上の写像の像を元の写像の像に書き換えられます。
+-/
 TheoremDoc TextII.descendRange as "TextII.descendRange"
-/-- 像の元の等号からファイバーの同値関係。 -/
+
+/--
+`TextII.reviewRangeFiber f a b : TextII.toRange f a = TextII.toRange f b → (TextII.fiberSetoid f).r a b`
+
+像の部分型で得た等号 `h` を `TextII.reviewRangeFiber f a b h` に渡せば、`f a = f b` という同値条件が得られます。
+-/
 TheoremDoc TextII.reviewRangeFiber as "TextII.reviewRangeFiber"
-/-- 単射条件を使って商型から像への単射を再構成。 -/
+
+/--
+`TextII.reviewQuotientRangeInj f : Function.Injective (TextII.quotientToRange f)`
+
+商型の二元の行き先が等しいという仮定 `h` を `TextII.reviewQuotientRangeInj f h` に渡すと、二つの同値類が一致します。
+-/
 TheoremDoc TextII.reviewQuotientRangeInj as "TextII.reviewQuotientRangeInj"
-/-- 全射条件を使って商型から像への全射を再構成。 -/
+
+/--
+`TextII.reviewQuotientRangeSurj f : Function.Surjective (TextII.quotientToRange f)`
+
+`y : Set.range f` に対し、`TextII.reviewQuotientRangeSurj f y` で `y` に移る同値類の存在が分かります。
+-/
 TheoremDoc TextII.reviewQuotientRangeSurj as "TextII.reviewQuotientRangeSurj"
-/-- 商型から像への全単射。 -/
+
+/--
+`TextII.reviewQuotientRangeBijective f : Function.Bijective (TextII.quotientToRange f)`
+
+`.1` が単射性、`.2` が全射性です。`Equiv.ofBijective` に渡すと逆写像を備えた対応が得られます。
+-/
 TheoremDoc TextII.reviewQuotientRangeBijective as "TextII.reviewQuotientRangeBijective"
-/-- 商型と像の全単射は代表元の値を保つ。 -/
+
+/--
+`TextII.quotientRangeEquivValue f a : (TextII.quotientRangeEquiv f (TextII.projection (TextII.fiberSetoid f) a)).val = f a`
+
+`a` の同値類を像に送ってから値だけを読む式を、`rw [TextII.quotientRangeEquivValue]` で簡単にできます。
+-/
 TheoremDoc TextII.quotientRangeEquivValue as "TextII.quotientRangeEquivValue"
-/-- 有限列から有限集合への写像は全射。 -/
+
+/--
+`TextII.listToFiniteSetSurj α : Function.Surjective (TextII.listToFiniteSet (α := α))`
+
+`TextII.listToFiniteSetSurj α S` は有限集合 `S` を作るリストの存在を与えます。リストの順番は一意でなくても構いません。
+-/
 TheoremDoc TextII.listToFiniteSetSurj as "TextII.listToFiniteSetSurj"
-/-- 可算型の有限列全体は可算。 -/
+
+/--
+`TextII.reviewListCountable α : Countable (List α)`
+
+`[Countable α]` のもとで使います。`letI : Countable (List α) := TextII.reviewListCountable α` として、リストを定義域とする全射に利用できます。
+-/
 TheoremDoc TextII.reviewListCountable as "TextII.reviewListCountable"
-/-- 可算型の有限集合全体は可算。 -/
+
+/--
+`TextII.reviewFinsetCountable α : Countable (Finset α)`
+
+`[Countable α]` のもとで、可算な `List α` から全射を作れば、順序や重複を忘れても可算性が保たれます。
+-/
 TheoremDoc TextII.reviewFinsetCountable as "TextII.reviewFinsetCountable"
-/-- 有限集合への変換で元の集合を復元する。 -/
+
+/--
+`TextII.finiteSubsetRoundtrip S : (TextII.finiteSubsetToFinset S : Set α) = S.val`
+
+`S : TextII.FiniteSubsets α` の変換を取り消します。等式の仮定 `h` では `rw [TextII.finiteSubsetRoundtrip S] at h` と書けます。
+-/
 TheoremDoc TextII.finiteSubsetRoundtrip as "TextII.finiteSubsetRoundtrip"
-/-- 有限部分集合から有限集合への変換は単射。 -/
+
+/--
+`TextII.finiteSubsetToFinsetInj α : Function.Injective (TextII.finiteSubsetToFinset (α := α))`
+
+`(TextII.finiteSubsetToFinsetInj α).countable` を使えば、`Finset α` の可算性から有限部分集合全体の可算性を得られます。
+-/
 TheoremDoc TextII.finiteSubsetToFinsetInj as "TextII.finiteSubsetToFinsetInj"
-/-- 有限部分集合全体は可算。 -/
+
+/--
+`TextII.finiteSubsetsCountable α : Countable (TextII.FiniteSubsets α)`
+
+`[Countable α]` のもとで使います。`TextII.finiteSubsetsCountable ℕ` は自然数の有限部分集合だけを数えるときの結果です。
+-/
 TheoremDoc TextII.finiteSubsetsCountable as "TextII.finiteSubsetsCountable"
-/-- 実数直線から実数平面への単射。 -/
+
+/--
+`TextII.lineToPlaneInj : Function.Injective TextII.lineToPlane`
+
+`h : TextII.lineToPlane x = TextII.lineToPlane y` なら `TextII.lineToPlaneInj h` で `x = y` を得ます。
+-/
 TheoremDoc TextII.lineToPlaneInj as "TextII.lineToPlaneInj"
-/-- 有理数の列挙の存在。 -/
+
+/--
+`TextII.reviewRatEnumeration : ∃ e : ℕ → ℚ, Function.Surjective e`
+
+`rcases TextII.reviewRatEnumeration with ⟨e, he⟩` で、有理数をすべて含む列と全射性の証明を取り出せます。
+-/
 TheoremDoc TextII.reviewRatEnumeration as "TextII.reviewRatEnumeration"
-/-- 選んだ有理数の列挙は全射。 -/
+
+/--
+`TextII.ratEnumSurj : Function.Surjective TextII.ratEnum`
+
+`rcases TextII.ratEnumSurj q with ⟨n, hn⟩` とすれば、`hn : TextII.ratEnum n = q` が得られます。
+-/
 TheoremDoc TextII.ratEnumSurj as "TextII.ratEnumSurj"
-/-- 異なる実数の間に現れる列挙の添字。 -/
+
+/--
+`TextII.ratIndexBetween : x < y → ∃ n : ℕ, x < (TextII.ratEnum n : ℝ) ∧ (TextII.ratEnum n : ℝ) < y`
+
+`x y : ℝ` と `hxy : x < y` に対し、`TextII.ratIndexBetween hxy` は二つの比較列を区別できる位置を与えます。
+-/
 TheoremDoc TextII.ratIndexBetween as "TextII.ratIndexBetween"
-/-- 比較条件が偽ならビットは0。 -/
+
+/--
+`TextII.psiBitFalse x n : ¬ (TextII.ratEnum n : ℝ) < x → TextII.psi x n = false`
+
+`x ≤ (TextII.ratEnum n : ℝ)` の証明 `h` があれば `TextII.psiBitFalse x n (not_lt_of_ge h)` が使えます。
+-/
 TheoremDoc TextII.psiBitFalse as "TextII.psiBitFalse"
-/-- 比較条件が真ならビットは1。 -/
+
+/--
+`TextII.psiBitTrue x n : (TextII.ratEnum n : ℝ) < x → TextII.psi x n = true`
+
+`TextII.psiBitTrue x n h` で、厳密な不等式 `h` を位置 `n` のビットの等式に変えます。
+-/
 TheoremDoc TextII.psiBitTrue as "TextII.psiBitTrue"
-/-- 異なる実数は比較列で区別できる。 -/
+
+/--
+`TextII.psiNeOfLt : x < y → TextII.psi x ≠ TextII.psi y`
+
+`x y : ℝ` で `hxy : x < y` なら、列の等号 `he` は `TextII.psiNeOfLt hxy he` として矛盾を与えます。
+-/
 TheoremDoc TextII.psiNeOfLt as "TextII.psiNeOfLt"
-/-- 実数から無限0–1列への単射。 -/
+
+/--
+`TextII.psiInj : Function.Injective TextII.psi`
+
+`h : TextII.psi x = TextII.psi y` から `TextII.psiInj h` で `x = y` を得ます。
+-/
 TheoremDoc TextII.psiInj as "TextII.psiInj"
-/-- 偶数添字から第一の列を復元する。 -/
+
+/--
+`TextII.interleaveEven p n : TextII.interleave p (2 * n) = p.1 n`
+
+`rw [TextII.interleaveEven]` で偶数位置を第一の列の成分に戻せます。位置の番号は `0` から数えます。
+-/
 TheoremDoc TextII.interleaveEven as "TextII.interleaveEven"
-/-- 奇数添字から第二の列を復元する。 -/
+
+/--
+`TextII.interleaveOdd p n : TextII.interleave p (2 * n + 1) = p.2 n`
+
+`rw [TextII.interleaveOdd]` で奇数位置を第二の列の成分に戻せます。位置 `1` には第二の列の先頭が入ります。
+-/
 TheoremDoc TextII.interleaveOdd as "TextII.interleaveOdd"
-/-- 無限列の交互配置は単射。 -/
+
+/--
+`TextII.interleaveInj : Function.Injective TextII.interleave`
+
+`h : TextII.interleave p = TextII.interleave q` のとき `TextII.interleaveInj h` は元の列の組の等号です。
+-/
 TheoremDoc TextII.interleaveInj as "TextII.interleaveInj"
-/-- 二つの実数を比較列の組へ送る単射。 -/
+
+/--
+`TextII.psiPairInj : Function.Injective TextII.psiPair`
+
+平面の点 `p q` の等号が目標なら、`apply TextII.psiPairInj` で二組の比較列を比べられます。
+-/
 TheoremDoc TextII.psiPairInj as "TextII.psiPairInj"
-/-- 実数平面から実数直線への単射。 -/
+
+/--
+`TextII.planeToLineInj : Function.Injective TextII.planeToLine`
+
+`TextII.lineToPlaneInj` と組み合わせて、`TextII.schroederBernstein` に両方向の単射を与えます。
+-/
 TheoremDoc TextII.planeToLineInj as "TextII.planeToLineInj"
-/-- 実数平面と実数直線の濃度は等しい。 -/
+
+/--
+`TextII.planeLineSameSize : Nonempty ((ℝ × ℝ) ≃ ℝ)`
+
+`rcases TextII.planeLineSameSize with ⟨e⟩` で平面から直線への全単射を取り出せます。`e.symm` はその逆写像です。
+-/
 TheoremDoc TextII.planeLineSameSize as "TextII.planeLineSameSize"
-/-- 有限集合の元をリストに並べ、再び有限集合に戻すと元の集合になります。 -/
+
+/--
+`Finset.toList_toFinset S : S.toList.toFinset = S`
+
+`S : Finset α` と `[DecidableEq α]` のもとで、リスト化してから重複を除くと元の有限集合に戻ることを示せます。
+-/
 TheoremDoc Finset.toList_toFinset as "Finset.toList_toFinset"
-/-- 有限性の証明による Finset への変換は、通常の集合に戻すと元の集合に一致します。 -/
+
+/--
+`Set.Finite.coe_toFinset hS : (hS.toFinset : Set α) = S`
+
+`hS : S.Finite` があれば、`rw [Set.Finite.coe_toFinset hS]` で有限集合を通常の集合として読む式を元に戻せます。
+-/
 TheoremDoc Set.Finite.coe_toFinset as "Set.Finite.coe_toFinset"
-/-- 異なる二つの実数の間に有理数が存在します。 -/
+
+/--
+`exists_rat_btwn : x < y → ∃ q : ℚ, x < (q : ℝ) ∧ (q : ℝ) < y`
+
+実数の不等式 `hxy : x < y` に対し、`rcases exists_rat_btwn hxy with ⟨q, hx, hy⟩` で間の有理数と二つの不等式を得ます。
+-/
 TheoremDoc exists_rat_btwn as "exists_rat_btwn"
+
+/--
+`SetLike.coe (S : Finset α) = (S : Set α)`
+
+有限集合をその元からなる集合として読みます。`h : S = T` なら、`congrArg SetLike.coe h` の型は `(S : Set α) = (T : Set α)` です。
+-/
+DefinitionDoc SetLike.coe as "SetLike.coe"

@@ -7088,11 +7088,11 @@ example : ¬ Monotone TextII.negEquiv := by
 example {α β : Type*} (S : Set α) (T : Set β) (a a' : α) (b b' : β) (h : (a,b) ∈ S ×ˢ T) (h' : (a',b') ∈ S ×ˢ T) : (a,b') ∈ S ×ˢ T := by
   exact ⟨h.1, h'.2⟩
 
--- 29.2 対角二点の所属
+-- 29.2 対角線上の二点を確かめる
 example : (false,false) ∈ TextII.diagonalTwo ∧ (true,true) ∈ TextII.diagonalTwo := by
   simp [TextII.diagonalTwo]
 
--- 29.3 対角集合に交差する点はない
+-- 29.3 対角線から外れる点
 example : (false,true) ∉ TextII.diagonalTwo := by
   simp [TextII.diagonalTwo]
 
@@ -7107,13 +7107,11 @@ example : ¬ Function.Surjective (TextII.productMap (α := Bool) (β := Bool)) :
   rw [h] at h01
   exact TextII.diagonalTwoMissing h01
 
--- 29.5 片方が一元集合なら全射になる
+-- 29.5 第一成分が一通りならどの集合も直積になる
 example (β : Type*) : Function.Surjective (TextII.productMap (α := Unit) (β := β)) := by
   intro C
   refine ⟨(Set.univ, {b : β | ((), b) ∈ C}), ?_⟩
-  apply Set.ext
-  intro p
-  rcases p with ⟨a,b⟩
+  ext ⟨a, b⟩
   cases a
   simp only [TextII.productMap, Set.mem_prod, Set.mem_ofPred_eq]
   simp
@@ -7129,7 +7127,7 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
   have hq := hf he
   exact Quotient.exact hq
 
--- 29.8 同じ値なら同値という条件から単射性
+-- 29.8 代表元の同値性から商型上の単射性を導く
 example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a b → f a = f b) (hf : ∀ a b : α, f a = f b → s.r a b) : Function.Injective (TextII.descend s f h) := by
   intro x y hxy
   rcases TextII.projectionSurjective s x with ⟨a,ha⟩
@@ -7171,17 +7169,17 @@ example {α β : Type*} (s : Setoid α) (f : α → β) (h : ∀ a b : α, s.r a
   rcases hy with ⟨a,ha⟩
   exact ⟨TextII.projection s a,ha⟩
 
--- 29.13 像の元の等号からファイバーの同値関係
+-- 29.13 像での等号を代表元の同値性に戻す
 example {α β : Type*} (f : α → β) (a b : α) (h : TextII.toRange f a = TextII.toRange f b) : (TextII.fiberSetoid f).r a b := by
-  exact congrArg (fun y : Set.range f => y.val) h
+  exact congrArg Subtype.val h
 
--- 29.14 単射条件を使って商型から像への単射を再構成
+-- 29.14 単射の条件を商集合から像への写像に使う
 example {α β : Type*} (f : α → β) : Function.Injective (TextII.quotientToRange f) := by
   apply (TextII.descendInjIff (TextII.fiberSetoid f) (TextII.toRange f) (TextII.toRangeRespect f)).mpr
   intro a b h
   exact TextII.reviewRangeFiber f a b h
 
--- 29.15 全射条件を使って商型から像への全射を再構成
+-- 29.15 全射の条件を商集合から像への写像に使う
 example {α β : Type*} (f : α → β) : Function.Surjective (TextII.quotientToRange f) := by
   apply (TextII.descendSurjIff (TextII.fiberSetoid f) (TextII.toRange f) (TextII.toRangeRespect f)).mpr
   exact TextII.toRangeSurjective f
@@ -7196,7 +7194,7 @@ example {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientToR
 example {α β : Type*} (f : α → β) (a : α) : (TextII.quotientRangeEquiv f (TextII.projection (TextII.fiberSetoid f) a)).val = f a := by
   rfl
 
--- 29.18 有限列から有限集合への写像は全射
+-- 29.18 リストから有限集合への全射
 example (α : Type*) : Function.Surjective (TextII.listToFiniteSet (α := α)) := by
   classical
   intro S
@@ -7207,20 +7205,20 @@ example (α : Type*) : Function.Surjective (TextII.listToFiniteSet (α := α)) :
 example (α : Type*) [Countable α] : Countable (List α) := by
   infer_instance
 
--- 29.20 可算型の有限集合全体は可算
+-- 29.20 可算型から作る Finset 全体は可算
 example (α : Type*) [Countable α] : Countable (Finset α) := by
   letI : Countable (List α) := TextII.reviewListCountable α
   exact (TextII.listToFiniteSetSurj α).countable
 
--- 29.21 有限集合への変換で元の集合を復元する
+-- 29.21 Finset に変えてから元の部分集合に戻す
 example {α : Type*} (S : TextII.FiniteSubsets α) : (TextII.finiteSubsetToFinset S : Set α) = S.val := by
   exact Set.Finite.coe_toFinset S.property
 
--- 29.22 有限部分集合から有限集合への変換は単射
+-- 29.22 有限部分集合から Finset への単射
 example (α : Type*) : Function.Injective (TextII.finiteSubsetToFinset (α := α)) := by
   intro S T h
   apply Subtype.ext
-  have he := congrArg (fun U : Finset α => (U : Set α)) h
+  have he := congrArg SetLike.coe h
   rw [TextII.finiteSubsetRoundtrip S, TextII.finiteSubsetRoundtrip T] at he
   exact he
 
@@ -7232,7 +7230,7 @@ example (α : Type*) [Countable α] : Countable (TextII.FiniteSubsets α) := by
 -- 29.24 実数直線から実数平面への単射
 example : Function.Injective TextII.lineToPlane := by
   intro x y h
-  exact congrArg (fun p : ℝ × ℝ => p.1) h
+  exact congrArg Prod.fst h
 
 -- 29.25 有理数の列挙の存在
 example : ∃ e : ℕ → ℚ, Function.Surjective e := by
@@ -7250,11 +7248,11 @@ example {x y : ℝ} (hxy : x < y) : ∃ n : ℕ, x < (TextII.ratEnum n : ℝ) �
   rw [hn]
   exact ⟨hx,hy⟩
 
--- 29.28 比較条件が偽ならビットは0
+-- 29.28 比較列で false になる位置
 example (x : ℝ) (n : ℕ) (h : ¬ (TextII.ratEnum n : ℝ) < x) : TextII.psi x n = false := by
   simp [TextII.psi, h]
 
--- 29.29 比較条件が真ならビットは1
+-- 29.29 比較列で true になる位置
 example (x : ℝ) (n : ℕ) (h : (TextII.ratEnum n : ℝ) < x) : TextII.psi x n = true := by
   simp [TextII.psi, h]
 
@@ -7262,12 +7260,12 @@ example (x : ℝ) (n : ℕ) (h : (TextII.ratEnum n : ℝ) < x) : TextII.psi x n 
 example {x y : ℝ} (hxy : x < y) : TextII.psi x ≠ TextII.psi y := by
   intro h
   rcases TextII.ratIndexBetween hxy with ⟨n,hx,hy⟩
-  have hb : TextII.psi x n = TextII.psi y n := congrArg (fun s : TextII.BitSeq => s n) h
+  have hb : TextII.psi x n = TextII.psi y n := congrFun h n
   have h0 := TextII.psiBitFalse x n (not_lt_of_ge (le_of_lt hx))
   have h1 := TextII.psiBitTrue y n hy
   exact Bool.noConfusion (h0.symm.trans (hb.trans h1))
 
--- 29.31 実数から無限0–1列への単射
+-- 29.31 有理数との比較列は実数を区別する
 example : Function.Injective TextII.psi := by
   intro x y h
   rcases lt_trichotomy x y with hlt | heq | hgt
@@ -7305,9 +7303,9 @@ example : Function.Injective TextII.psiPair := by
   intro p q h
   apply Prod.ext
   apply TextII.psiInj
-  exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.1) h
+  exact congrArg Prod.fst h
   apply TextII.psiInj
-  exact congrArg (fun r : TextII.BitSeq × TextII.BitSeq => r.2) h
+  exact congrArg Prod.snd h
 
 -- 29.36 実数平面から実数直線への単射
 example : Function.Injective TextII.planeToLine := by

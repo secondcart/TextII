@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="478" viewBox="0 0 1000 478" role="img" aria-labelledby="title desc">
+<title id="title">平面の点を一つの実数に送る三段階</title>
+<desc id="desc">点 (1/3, 1/2) の二本の比較列の先頭は 101000 と 101011 です。偶数位置と奇数位置に交互に並べると 110011000101 となり、三進の桁は 220022000202 で始まります。図では先頭だけを示し、実際には無限に続きます。</desc>
+<rect width="1000" height="478" rx="16" fill="#f4f7fb"/>
+<g font-family="'Noto Sans CJK JP','Yu Gothic',sans-serif" fill="#182e48">
+<text x="36" y="43" font-size="24" font-weight="700">平面の点から直線上の一点へ</text>
+<text x="962" y="43" font-size="17" text-anchor="end">第31問の紙の課題と同じ順序で比べます</text>
+<path d="M36 62H964" stroke="#c5d2df"/>
+<text x="36" y="98" font-size="19" font-weight="700">1　座標を別々に記録</text>
+<text x="335" y="98" font-size="17" text-anchor="end">有理数</text>
+<text x="75" y="139" font-size="19" fill="#005e74">x = 1/3</text>
+<text x="75" y="194" font-size="19" fill="#954117">y = 1/2</text>
+<text x="335" y="139" font-size="18" text-anchor="end" fill="#005e74">ψ(x)</text>
+<text x="335" y="194" font-size="18" text-anchor="end" fill="#954117">ψ(y)</text>
+<text x="36" y="270" font-size="19" font-weight="700">2　交互に並べる</text>
+<text x="75" y="304" font-size="17" fill="#005e74">偶数位置に x の列</text>
+<text x="75" y="333" font-size="17" fill="#954117">奇数位置に y の列</text>
+<text x="36" y="409" font-size="19" font-weight="700">3　三進の桁に直す</text>
+<text x="75" y="443" font-size="17">0 → 0　　 1 → 2</text>
+<text x="343" y="415" font-weight="600" text-anchor="end" font-size="23">0.</text>
+<text x="398" y="98" font-size="17" text-anchor="middle">0</text>
+<path d="M376 150V278 M376 319V382" stroke="#00677a" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M371 269l5 9 5-9M371 373l5 9 5-9" fill="#00677a"/>
+<text x="376" y="354" font-size="15" text-anchor="middle" fill="#00677a" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">0</text>
+<rect x="358" y="114" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="376" y="139" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="358" y="282" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="376" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="358" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="376" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">2</text>
+<path d="M420 205V278 M420 319V382" stroke="#a04519" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M415 269l5 9 5-9M415 373l5 9 5-9" fill="#a04519"/>
+<text x="420" y="354" font-size="15" text-anchor="middle" fill="#a04519" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">1</text>
+<rect x="402" y="169" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="420" y="194" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="402" y="282" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="420" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="402" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="420" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">2</text>
+<text x="492" y="98" font-size="17" text-anchor="middle">1</text>
+<path d="M470 150V278 M470 319V382" stroke="#00677a" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M465 269l5 9 5-9M465 373l5 9 5-9" fill="#00677a"/>
+<text x="470" y="354" font-size="15" text-anchor="middle" fill="#00677a" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">2</text>
+<rect x="452" y="114" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="470" y="139" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="452" y="282" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="470" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="452" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="470" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<path d="M514 205V278 M514 319V382" stroke="#a04519" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M509 269l5 9 5-9M509 373l5 9 5-9" fill="#a04519"/>
+<text x="514" y="354" font-size="15" text-anchor="middle" fill="#a04519" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">3</text>
+<rect x="496" y="169" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="514" y="194" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="496" y="282" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="514" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="496" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="514" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<text x="586" y="98" font-size="17" text-anchor="middle">−1</text>
+<path d="M564 150V278 M564 319V382" stroke="#00677a" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M559 269l5 9 5-9M559 373l5 9 5-9" fill="#00677a"/>
+<text x="564" y="354" font-size="15" text-anchor="middle" fill="#00677a" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">4</text>
+<rect x="546" y="114" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="564" y="139" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="546" y="282" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="564" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="546" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="564" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">2</text>
+<path d="M608 205V278 M608 319V382" stroke="#a04519" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M603 269l5 9 5-9M603 373l5 9 5-9" fill="#a04519"/>
+<text x="608" y="354" font-size="15" text-anchor="middle" fill="#a04519" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">5</text>
+<rect x="590" y="169" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="608" y="194" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="590" y="282" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="608" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="590" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="608" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">2</text>
+<text x="680" y="98" font-size="17" text-anchor="middle">1/2</text>
+<path d="M658 150V278 M658 319V382" stroke="#00677a" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M653 269l5 9 5-9M653 373l5 9 5-9" fill="#00677a"/>
+<text x="658" y="354" font-size="15" text-anchor="middle" fill="#00677a" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">6</text>
+<rect x="640" y="114" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="658" y="139" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="640" y="282" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="658" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="640" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="658" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<path d="M702 205V278 M702 319V382" stroke="#a04519" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M697 269l5 9 5-9M697 373l5 9 5-9" fill="#a04519"/>
+<text x="702" y="354" font-size="15" text-anchor="middle" fill="#a04519" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">7</text>
+<rect x="684" y="169" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="702" y="194" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="684" y="282" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="702" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="684" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="702" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<text x="774" y="98" font-size="17" text-anchor="middle">2/5</text>
+<path d="M752 150V278 M752 319V382" stroke="#00677a" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M747 269l5 9 5-9M747 373l5 9 5-9" fill="#00677a"/>
+<text x="752" y="354" font-size="15" text-anchor="middle" fill="#00677a" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">8</text>
+<rect x="734" y="114" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="752" y="139" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="734" y="282" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="752" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="734" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="752" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<path d="M796 205V278 M796 319V382" stroke="#a04519" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M791 269l5 9 5-9M791 373l5 9 5-9" fill="#a04519"/>
+<text x="796" y="354" font-size="15" text-anchor="middle" fill="#a04519" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">9</text>
+<rect x="778" y="169" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="796" y="194" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="778" y="282" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="796" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="778" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="796" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">2</text>
+<text x="868" y="98" font-size="17" text-anchor="middle">1/3</text>
+<path d="M846 150V278 M846 319V382" stroke="#00677a" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M841 269l5 9 5-9M841 373l5 9 5-9" fill="#00677a"/>
+<text x="846" y="354" font-size="15" text-anchor="middle" fill="#00677a" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">10</text>
+<rect x="828" y="114" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="846" y="139" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="828" y="282" width="36" height="36" rx="7" fill="#00677a"/>
+<text x="846" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<rect x="828" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="846" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">0</text>
+<path d="M890 205V278 M890 319V382" stroke="#a04519" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M885 269l5 9 5-9M885 373l5 9 5-9" fill="#a04519"/>
+<text x="890" y="354" font-size="15" text-anchor="middle" fill="#a04519" stroke="#f4f7fb" stroke-width="6" paint-order="stroke">11</text>
+<rect x="872" y="169" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="890" y="194" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="872" y="282" width="36" height="36" rx="7" fill="#a04519"/>
+<text x="890" y="307" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">1</text>
+<rect x="872" y="389" width="36" height="36" rx="7" fill="#183452"/>
+<text x="890" y="414" fill="#fff" font-family="monospace" font-size="21" text-anchor="middle">2</text>
+<text x="944" y="138" font-size="22" text-anchor="middle">…</text>
+<text x="944" y="193" font-size="22" text-anchor="middle">…</text>
+<text x="944" y="306" font-size="22" text-anchor="middle">…</text>
+<text x="944" y="413" font-size="22" text-anchor="middle">…</text>
+<text x="335" y="353" font-size="15" text-anchor="end">位置</text>
+<text x="948" y="454" text-anchor="end" font-size="16">図は先頭の 12 桁です。実際には無限に続きます。</text>
+</g>
+</svg>

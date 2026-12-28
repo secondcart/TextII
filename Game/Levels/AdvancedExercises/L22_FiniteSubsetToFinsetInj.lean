@@ -4,35 +4,36 @@ open Set
 
 World "AdvancedExercises"
 Level 22
-Title "有限部分集合から有限集合への変換は単射"
+Title "有限部分集合から Finset への単射"
 
 Introduction "
-有限部分集合は元を順に並べて有限列にできます。順番を忘れる写像が全射になることと、重複を除いた集合への対応が単射になることを使い分けます。
+第21問で元の集合を復元できたことから、変換の単射性をどう示せるでしょうか。
 
-変換の単射性は元の情報が復元できることから従います。
+`SetLike.coe` は、ここでは `Finset α` を `Set α` として読む操作です。画面の `↑S` のような型変換を、等式の両辺に適用できます。
 "
 
-/-- 有限部分集合から有限集合への変換は単射。 -/
+/-- 有限部分集合から Finset への単射。 -/
 Statement (α : Type*) : Function.Injective (TextII.finiteSubsetToFinset (α := α)) := by
-  Hint "二つの変換結果が等しいと仮定します。"
+  Hint "二つの有限部分集合を変換した結果が等しいと仮定します。"
   Hint (hidden := true) "入力例　`intro S T h`"
   intro S T h
-  Hint "部分型の等号を集合の等号に帰着します。"
+  Hint "`Subtype.ext` で、証明を除いた集合どうしの等号に帰着します。"
   Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint (strict := true) "両辺を通常の集合に変換します。"
-  Hint (hidden := true) (strict := true) "入力例　`have he := congrArg (fun U : Finset {α} => (U : Set {α})) {h}`"
-  have he := congrArg (fun U : Finset α => (U : Set α)) h
-  Hint "往復変換によって元の集合の等号を得ます。"
+  Hint (strict := true) "`{h}` の両辺を `SetLike.coe` で通常の集合に戻します。"
+  Hint (hidden := true) (strict := true) "入力例　`have he := congrArg SetLike.coe {h}`"
+  have he := congrArg SetLike.coe h
+  Hint "第21問の往復の等式を `{he}` の左右に使いましょう。"
   Hint (hidden := true) "入力例　`rw [TextII.finiteSubsetRoundtrip {S}, TextII.finiteSubsetRoundtrip {T}] at {he}`"
   rw [TextII.finiteSubsetRoundtrip S, TextII.finiteSubsetRoundtrip T] at he
-  Hint "目標は `↑{S} = ↑{T}` です。その等号が目標です。"
+  Hint "復元後の等式 `{he}` をゴールと見比べましょう。"
   Hint (hidden := true) "入力例　`exact {he}`"
   exact he
 
+NewDefinition SetLike.coe
 NewTheorem TextII.finiteSubsetRoundtrip
 
 Conclusion "
 ### 証明を振り返る
-変換後の有限集合が等しければ、集合に戻した結果も一致します。復元できることから、変換の途中で異なる有限部分集合が混ざらないと分かります。
+変換結果が等しければ、集合に戻した結果も等しくなります。有限部分集合の等号には、元の集合が一致することを示せば十分です。
 "

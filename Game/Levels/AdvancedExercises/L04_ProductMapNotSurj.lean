@@ -7,35 +7,35 @@ Level 4
 Title "直積を作る写像は一般には全射でない"
 
 Introduction "
-直積に二点が入っていれば、その第一成分と第二成分を取り替えた点も入ります。この性質を持たない集合を探すと全射性の反例が得られます。
+どんな点の集まりも、第一成分の集合と第二成分の集合の直積で表せるでしょうか。
 
-全射でないことを示すには、一つ到達できない集合を見つければ十分です。
+`TextII.productMap` は組 `(S, T)` に `S ×ˢ T` を対応させます。`Bool × Bool` で第1〜3問の結果をつなぎましょう。
 "
 
 /-- 直積を作る写像は一般には全射でない。 -/
 Statement : ¬ Function.Surjective (TextII.productMap (α := Bool) (β := Bool)) := by
-  Hint "全射性を仮定します。"
+  Hint "どの部分集合にも原像があると仮定しましょう。"
   Hint (hidden := true) "入力例　`intro hf`"
   intro hf
-  Hint (strict := true) "対角集合の原像となる二つの集合を取り出します。"
+  Hint (strict := true) "成分を取り替えると点が外に出てしまう集合に、全射性 `{hf}` を使いましょう。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hf} TextII.diagonalTwo with ⟨⟨S,T⟩, h⟩`"
   rcases hf TextII.diagonalTwo with ⟨⟨S,T⟩, h⟩
-  Hint "直積写像の定義を展開します。仮定の型を定義の中身で読み替えます。"
+  Hint "`{h}` の左辺を、取り出した二つの集合の直積として書きましょう。"
   Hint (hidden := true) "入力例　`change {S} ×ˢ {T} = TextII.diagonalTwo at {h}`"
   change S ×ˢ T = TextII.diagonalTwo at h
-  Hint (strict := true) "対角二点の所属を取り出します。"
+  Hint (strict := true) "第2問から対角線上の二点の所属を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.diagonalTwoMembers with ⟨h00,h11⟩`"
   rcases TextII.diagonalTwoMembers with ⟨h00,h11⟩
-  Hint "直積側の所属に書き換えます。"
+  Hint "`{h}` を逆向きに使って、二点の所属先を直積に直しましょう。"
   Hint (hidden := true) "入力例　`rw [← {h}] at {h00} {h11}`"
   rw [← h] at h00 h11
-  Hint (strict := true) "成分を組み替える補助定理を使います。"
+  Hint (strict := true) "第1問の組み替えを行うと、どの点が直積に入りますか。"
   Hint (hidden := true) (strict := true) "入力例　`have h01 := TextII.productCross {S} {T} false true false true {h00} {h11}`"
   have h01 := TextII.productCross S T false true false true h00 h11
-  Hint "対角集合側に書き換えます。"
+  Hint "`{h01}` の所属先を対角集合に戻します。"
   Hint (hidden := true) "入力例　`rw [{h}] at {h01}`"
   rw [h] at h01
-  Hint "交差点は対角集合に属さないので矛盾です。"
+  Hint "第3問で示した非所属に `{h01}` を渡しましょう。"
   Hint (hidden := true) "入力例　`exact TextII.diagonalTwoMissing {h01}`"
   exact TextII.diagonalTwoMissing h01
 
@@ -44,5 +44,5 @@ NewTheorem TextII.diagonalTwoMissing
 
 Conclusion "
 ### 紙の証明
-対角上にある二点だけの集合を取る。これが直積なら、二点の第一成分と第二成分を入れ替えて得られる点も入る。しかし交差した点は対角上にない。よってこの集合は像に入らない。
+全射だとすると、対角集合はある `S ×ˢ T` と一致します。`(false, false)` と `(true, true)` が入るので、第1問から `(false, true)` も入ります。これは第3問と矛盾します。
 "

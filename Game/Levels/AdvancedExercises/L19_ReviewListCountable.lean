@@ -7,14 +7,12 @@ Level 19
 Title "可算型の有限列全体は可算"
 
 Introduction "
-有限部分集合は元を順に並べて有限列にできます。順番を忘れる写像が全射になることと、重複を除いた集合への対応が単射になることを使い分けます。
-
-各長さに分ける可算和の議論を思い出しましょう。
+元に自然数で番号を振れるなら、長さの違うリストをまとめても番号を振れるでしょうか。
 "
 
 /-- 可算型の有限列全体は可算。 -/
 Statement (α : Type*) [Countable α] : Countable (List α) := by
-  Hint "有限列全体の可算性を表す既存の型クラスを利用します。"
+  Hint "`[Countable {α}]` をもとに、リストの可算性の証明を Lean に探してもらいましょう。"
   Hint (hidden := true) "入力例　`infer_instance`"
   infer_instance
 
@@ -22,5 +20,5 @@ NewTheorem TextII.listToFiniteSetSurj
 
 Conclusion "
 ### 証明を振り返る
-長さを一つ固定した有限列は、可算型の有限個の直積で表せます。長さは自然数で尽くせるため、すべての有限列を合わせても可算です。
+長さを固定すると、リストは可算集合の有限個の直積と対応します。長さは自然数なので、これらを合わせても可算です。Lean では `infer_instance` が `Countable (List α)` の既存の証明を見つけます。
 "
