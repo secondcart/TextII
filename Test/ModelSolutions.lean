@@ -593,7 +593,7 @@ example : (¬ (∃ n : TextII.PosNat, ∀ m : TextII.PosNat, m.val ≤ n.val)) �
   rw [TextII.notExists]
   simp only [TextII.notAll, not_le]
 
--- 4.23 発展：正の自然数には最大元がない
+-- 4.23 正の自然数には最大元がない
 example : ∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val := by
   intro n
   have hm : 0 < n.val + 1 := Nat.zero_lt_succ n.val
@@ -685,7 +685,7 @@ example (P Q : Prop) : (¬ P ∨ ¬ Q) → ¬ (P ∧ Q) := by
   apply hnq
   exact hq
 
--- 5.7 De Morganの法則：選言の否定
+-- 5.7 De Morganの法則：選言の否定（復習）
 example (P Q : Prop) : (¬ (P ∨ Q)) ↔ (¬ P ∧ ¬ Q) := by
   constructor
   intro h
@@ -1456,7 +1456,7 @@ example : (⋂ n, TextII.rayFamily n) = (∅ : Set ℝ) := by
   intro hf
   exact False.elim hf
 
--- 8.27 補充演習：共通部分の定理とDe Morganを再利用する
+-- 8.27 共通部分の定理とDe Morganを再利用する
 example : (⋃ n, (TextII.centeredOpen n)ᶜ) = ({0} : Set ℝ)ᶜ := by
   rw [← TextII.complIInter TextII.centeredOpen]
   rw [TextII.centeredOpenInter]
@@ -1624,7 +1624,7 @@ example {α : Type*} (A : Finset α) (hA : A.card = 3) : A.powerset.card = 8 := 
   rw [hA]
   norm_num
 
--- 9.23 発展：相異なる三元の冪集合の要素数
+-- 9.23 相異なる三元の冪集合の要素数
 example {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).powerset.card = 8 := by
   have hcard : ({a, b, c} : Finset α).card = 3 := Finset.card_triple_eq_three_iff.mpr ⟨hab, hac, hbc⟩
   norm_num [TextII.powersetCard, hcard]
@@ -1859,7 +1859,7 @@ example : TextII.RelTrans TextII.evenDiff := by
   refine ⟨k + l, ?_⟩
   omega
 
--- 10.27 補充演習：厳密な大小関係は反射的でない
+-- 10.27 厳密な大小関係は反射的でない
 example : ¬ TextII.RelRefl TextII.lessRel := by
   intro h
   unfold TextII.RelRefl at h
@@ -1867,7 +1867,7 @@ example : ¬ TextII.RelRefl TextII.lessRel := by
   change (0 : ℤ) < 0 at h0
   norm_num at h0
 
--- 10.28 補充演習：厳密な大小関係の反対称性
+-- 10.28 厳密な大小関係の反対称性
 example : TextII.RelAntisymm TextII.lessRel := by
   unfold TextII.RelAntisymm
   intro a b hab hba

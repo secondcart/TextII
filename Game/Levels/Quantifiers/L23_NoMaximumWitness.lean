@@ -2,7 +2,7 @@ import Game.Topics.Quantifiers
 
 World "Quantifiers"
 Level 23
-Title "発展：正の自然数には最大元がない"
+Title "正の自然数には最大元がない"
 
 Introduction "
 第22問の右辺を実際に証明しましょう。画面の `↑m > ↑n` は、正の自然数の値どうしの比較 `m.val > n.val` です。
@@ -10,7 +10,7 @@ Introduction "
 証人 `m` を作るには、自然数の値と、それが正である証明が必要です。さらに、その値がもとの数より大きいことを示しましょう。
 "
 
-/-- 発展：正の自然数には最大元がない。 -/
+/-- 正の自然数には最大元がない。 -/
 Statement : ∀ n : TextII.PosNat, ∃ m : TextII.PosNat, m.val > n.val := by
   Hint "より大きい数を作るため、任意の正の自然数を一つ取ります。"
   Hint (hidden := true) "入力例　`intro n`"

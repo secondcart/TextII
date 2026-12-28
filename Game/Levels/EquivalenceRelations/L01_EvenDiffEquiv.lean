@@ -15,19 +15,19 @@ Statement : Equivalence TextII.evenDiff := by
   Hint "三つの性質に対応するゴールを作ります。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "前回証明した反射性を使います。"
+  Hint "第10回第23問の `TextII.evenDiffRefl` が反射性を与えます。"
   Hint (hidden := true) "入力例　`exact TextII.evenDiffRefl`"
   exact TextII.evenDiffRefl
   Hint "対称性のゴールです。波括弧の中の二つの整数と、一方向の関係を受け取りましょう。"
   Hint (hidden := true) "入力例　`intro a b hab`"
   intro a b hab
-  Hint "第10回の対称性の定理に {a}、{b} と仮定 {hab} を渡し、順序を入れ替えます。"
+  Hint "第10回第24問の `TextII.evenDiffSymm` に {a}、{b} と仮定 {hab} を渡し、順序を入れ替えます。"
   Hint (hidden := true) "入力例　`exact TextII.evenDiffSymm {a} {b} {hab}`"
   exact TextII.evenDiffSymm a b hab
   Hint "推移性では三つの整数と、隣り合う二つの関係を仮定します。"
   Hint (hidden := true) "入力例　`intro a b c hab hbc`"
   intro a b c hab hbc
-  Hint "第10回の推移性の定理で、中間の {b} を介して二つの関係をつなぎましょう。"
+  Hint "第10回第26問の `TextII.evenDiffTrans` で、中間の {b} を介して二つの関係をつなぎましょう。"
   Hint (hidden := true) "入力例　`exact TextII.evenDiffTrans {a} {b} {c} {hab} {hbc}`"
   exact TextII.evenDiffTrans a b c hab hbc
 

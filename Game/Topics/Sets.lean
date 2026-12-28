@@ -54,17 +54,17 @@ end TextII
 平方が4未満の実数全体です。`x ∈ TextII.squareBelowFour` は `x ^ 2 < 4` と同じ条件なので、`change x ^ 2 < 4` で所属を不等式に直せます。
 -/
 DefinitionDoc TextII.squareBelowFour as "squareBelowFour"
-/--
+/-- `TextII.Obj : Type`
+
 数・一点集合・空集合の符号をまとめた帰納型です。次の3種類のコンストラクタがあります。
 
 - `TextII.Obj.num (n : ℤ)` は整数の符号です。
 - `TextII.Obj.single (x : TextII.Obj)` は一点集合の符号です。
 - `TextII.Obj.empty` は空集合の符号です。
 
-このゲームでは包む順序が分かるように、`TextII.Obj.single x` を前置の形で表示します。通常の Lean では `x.single` と表示されることもあります。`(TextII.Obj.num 1).single.single` は `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` と同じ符号で、数 1 の符号を内側から二重に包んだものです。
+`TextII.Obj.single x` は一点集合の符号を作ります。`(TextII.Obj.num 1).single.single` は `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` と同じ符号です。内側の `single` が `{1}`、外側の `single` が `{{1}}` を表します。
 
-異なるコンストラクタから作った符号は等しくなく、`single` 同士の等号からは中身の等号が従います。例えば `h : TextII.Obj.num 1 = TextII.Obj.empty` のような仮定は `cases h` で矛盾として処理できます。この型は数と集合を区別する練習用です。任意の集合を表現する型ではありません。
--/
+異なるコンストラクタから作った符号は等しくなく、`single` 同士の等号からは中身の等号が従います。例えば `h : TextII.Obj.num 1 = TextII.Obj.empty` のような仮定は `cases h` で矛盾として処理できます。この型は数と集合を区別する練習用です。任意の集合を表現する型ではありません。 -/
 DefinitionDoc TextII.Obj as "Obj"
 /--
 `TextII.mixedC = {TextII.Obj.num 1, TextII.Obj.single (TextII.Obj.num 1)}`

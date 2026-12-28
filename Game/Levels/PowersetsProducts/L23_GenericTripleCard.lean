@@ -2,13 +2,13 @@ import Game.Topics.PowersetsProducts
 
 World "PowersetsProducts"
 Level 23
-Title "発展：相異なる三元の冪集合の要素数"
+Title "相異なる三元の冪集合の要素数"
 
 Introduction "
-前問では要素数 3 を仮定しました。今回は任意の型 α で、列挙した三元が相異なるという仮定から要素数 3 自体を導きます。等号を判定できる `[DecidableEq α]` と三元集合の要素数に関する Mathlib の定理を利用します。
+第22問では要素数 3 を仮定しました。今回は任意の型 α で、列挙した三元が相異なるという仮定から要素数 3 自体を導きます。等号を判定できる `[DecidableEq α]` と三元集合の要素数に関する Mathlib の定理を利用します。
 "
 
-/-- 発展：相異なる三元の冪集合の要素数。 -/
+/-- 相異なる三元の冪集合の要素数。 -/
 Statement {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : ({a, b, c} : Finset α).powerset.card = 8 := by
   Hint (strict := true) "三つの非等号を連言に組み立て、元の有限集合の要素数が 3 だと示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hcard : (\{{a}, {b}, {c}} : Finset {α}).card = 3 := Finset.card_triple_eq_three_iff.mpr ⟨{hab}, {hac}, {hbc}⟩`"

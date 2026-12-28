@@ -22,7 +22,7 @@ Statement {α : Type*} [DecidableEq α] (a b c : α) (hab : a ≠ b) (hac : a �
   Hint "有限型の要素数を `Finset.card` へ変換します。"
   Hint (hidden := true) "入力例　`simp only [Fintype.card_coe] at {heq}`"
   simp only [Fintype.card_coe] at heq
-  Hint (strict := true) "前問の要素数を取得します。"
+  Hint (strict := true) "第38問の `TextII.triplePairCards` で、両方の集合の要素数を確かめましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hc := TextII.triplePairCards {a} {b} {c} {hab} {hac} {hbc}`"
   have hc := TextII.triplePairCards a b c hab hac hbc
   Hint "二つの要素数の等号に分けます。"

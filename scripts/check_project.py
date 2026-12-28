@@ -33,6 +33,9 @@ for src, dest in edges:
     assert worlds.index(src) < worlds.index(dest), (src, dest)
     parents[dest].add(src)
 assert all(parents[w] for w in worlds[1:]), 'Unexpected detached world'
+assert parents['Relations'] == parents['Maps'] == {'PowersetsProducts'}
+assert parents['ImagesPreimages'] == {'Bijections', 'OrderRelations'}
+assert parents['CompositionQuotients'] == {'Bijections', 'EquivalenceRelations'}
 assert parents['CantorTheorem'] == {'CardinalityBijections'}
 assert parents['BasicExercises'] == {'NumberConstruction', 'StructureIsomorphisms'}
 assert parents['AdvancedExercises'] == {'UncountableSets'}
@@ -107,6 +110,19 @@ changes = 0
 # Compare an entry to the exercise proving it, independently of its unlock level.
 introductions = {}
 counts = {}
+titles = {}
+first_lines = {}
+paper_exercises = 0
+# The game uses world slugs, the companion chapters use numbered Markdown files.
+chapter_links = {w.lower(): f'world{n:02}.md' for n, w in enumerate(worlds, 1)}
+world_titles = {w: re.search(r'^Title "(.+?)"$',
+                (root / 'Game/Levels' / (w + '.lean')).read_text(encoding='utf-8'), re.M)[1]
+                for w in worlds}
+generic_intro = re.compile(
+    r'ここで示すのは|式を整理して|途中で.*どの条件に|終域の元を先に固定|二つの入力に対して出力が等しいと仮定'
+    r'|等号の両辺を定義どおりに|左側から右側を導くとき|否定の中身を|最初に選ぶ対象と|まず手で候補を'
+    r'|任意の元を一つ選び|任意演習|あらかじめ古典|各段階で仮定とゴールの対応'
+    r'|左側から任意の元を一つ取り|本来説明問題|この問題は説明問題')
 for number, name in enumerate(worlds, 1):
     chapter = f'world{number:02}.md'
     assert f'[{number}](https://adam.math.hhu.de/g/secondcart/textii/{name.lower()})' in curriculum, name
@@ -121,13 +137,30 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms', 'BasicExercises', 'AdvancedExercises'):
-        summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
-        final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
-        assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md').replace('../zfcaxioms', 'world23.md').replace('../choiceaxiom', 'world24.md').replace('../naturalconstruction', 'world25.md').replace('../countablesets', 'world19.md').replace('../numberconstruction', 'world26.md').replace('../structureisomorphisms', 'world27.md').replace('../basicexercises', 'world28.md') in final_solution, (world, 'summary')
-    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms', 'BasicExercises', 'AdvancedExercises'):
-        starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
-        assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
+    opening = world_text.split('Introduction "', 1)[1].strip().splitlines()[0]
+    assert re.search(r'か。|？', opening), (name, 'world opening question')
+    summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
+    assert summary.count('### ') >= 2, (name, 'world recap sections')
+    if number <= 10:
+        assert opening in notes.split('## 第1問', 1)[0], (chapter, 'opening question')
+        assert '排中律' in summary, (name, 'reason for case splits')
+    if name in ('PowersetsProducts', 'Bijections'):
+        for target in worlds:
+            if name not in parents[target]:
+                continue
+            index, topic = world_titles[target].split('　', 1)
+            assert f'[{index}「{topic}」](../{target.lower()})' in summary, (name, target)
+            for other in parents[target] - {name}:
+                assert world_titles[other].split('　', 1)[0] in summary, (target, other)
+    final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
+    recap_text = summary.replace('### ', '#### ').replace('\\\\', '\\').replace(r'\"', '"')
+    recap_text = re.sub(r'\]\(\.\./([a-z]+)\)', lambda m: '](' + chapter_links[m[1]] + ')', recap_text)
+    assert f'### 第{number}回のまとめ\n\n' + recap_text in final_solution, (world, 'summary')
+    exercises = sum(
+        '### 紙で考える課題' in f.read_text(encoding='utf-8') for f in files)
+    answers = notes.count('<summary>紙の課題の解答例を開く</summary>')
+    assert exercises == answers > 0, (chapter, 'paper exercises / answers', exercises, answers)
+    paper_exercises += exercises
     counts[name] = len(files)
     active = {kind: set().union(*(unlocked[parent][kind] for parent in parents[name]))
               for kind in registered}
@@ -181,6 +214,16 @@ for number, name in enumerate(worlds, 1):
         section = sections[i - 1]
         assert section.startswith(f'{i}問　{title}\n'), (file, chapter, 'title')
         intro = re.search(r'^Introduction "((?:[^"\\]|\\.)*)"', src, re.M)[1].strip()
+        # The title and opening must also be distinguishable across worlds.
+        first = normalize_prose(intro.splitlines()[0])
+        assert first not in first_lines, (file, 'repeated opening', first_lines.get(first))
+        first_lines[first] = file
+        assert title not in titles, (file, 'duplicate title', titles.get(title))
+        titles[title] = file
+        assert not re.search(r'前問|前回', src), (file, 'use an explicit level reference')
+        assert not generic_intro.search(intro), (file, 'generic introduction')
+        assert normalize_prose(prompts[0].rstrip('"')) not in normalize_prose(intro), (
+            file, 'introduction repeats first hint')
         for passage in {intro, *intro.split('\n\n'), *intro.splitlines()}:
             if passage.strip():
                 introductions.setdefault(normalize_prose(passage), []).append((file, goal))
@@ -540,7 +583,7 @@ for number, name in enumerate(worlds, 1):
             if i in (25, 27):
                 assert '`Set ℕ` 全体' in intro, file
         guidance = '\n'.join([title, intro, *prompts])
-        forbidden = re.search(r'途中で使う|第\d+ワールド|(?:補充|補充演習[A-ZＡ-Ｚ]|準備|補足)：|\bcalc\b', guidance)
+        forbidden = re.search(r'途中で使う|第\d+ワールド|(?:補充|補充演習[A-ZＡ-Ｚ]?|準備|補足|発展)：|\bcalc\b', guidance)
         assert not forbidden, (file, 'review visible wording', forbidden[0])
         if name == 'Bijections':
             tactics = [t.strip() for _, _, t in groups]
@@ -653,12 +696,6 @@ for number, name in enumerate(worlds, 1):
             # BasicExercises has descriptive names ending in Exercise, without a textbook number.
             label = file.stem.removesuffix('Exercise') if name == 'BasicExercises' else file.stem
             assert 'Exercise' not in label and not re.search(r'exercise(?:19|20|21)_|cantorExercise', src), file
-            assert not re.search(
-                r'ここで示すのは|式を整理して|途中で.*どの条件に|終域の元を先に固定|二つの入力に対して出力が等しいと仮定'
-                r'|等号の両辺を定義どおりに|左側から右側を導くとき|否定の中身を|最初に選ぶ対象と|まず手で候補を'
-                r'|任意の元を一つ選び|任意演習|あらかじめ古典|各段階で仮定とゴールの対応'
-                r'|左側から任意の元を一つ取り|本来説明問題|この問題は説明問題', intro), (file, 'generic introduction')
-            assert prompts[0].rstrip('"').strip() not in intro, (file, 'introduction repeats first hint')
             # Levels 13 and 15 pass a predicate to Unrestricted.
             if name == 'NaiveSetTheory' and i in (13, 15):
                 assert any('h (fun x =>' in t for t in tactics), file
@@ -1057,7 +1094,7 @@ for passage in introductions:
 copies = set()
 same_statement = {}
 # A name or a prose sentence in backticks is not a signature. Audit every world,
-# including the legacy entries that do not yet follow the formula-first format.
+# including definitions and theorems shared across branches.
 signature = re.compile(r'^`[^`\n]*[:=][^`\n]+`')
 missing_formulas = {}
 doc_count = 0
@@ -1097,39 +1134,15 @@ for topic, keys in sorted(same_statement.items()):
     if '--list-reuse' in sys.argv[1:]:
         print('  ' + ', '.join(sorted(keys)))
 print('PASS: no inventory descriptions copied from unrelated level introductions.')
-# Track the remaining older documents per file. New modules have no allowance.
-legacy_limits = {
-    'Doc/Connectives.lean': 4,
-    'Doc/CoreObjects.lean': 22,
-    'Doc/FinsetInsert.lean': 1,
-    'Doc/Implications.lean': 5,
-    'Doc/Inference.lean': 1,
-    'Doc/Propositions.lean': 9,
-    'Doc/Quantifiers.lean': 6,
-    'Topics/Connectives.lean': 3,
-    'Topics/EquivalenceRelations.lean': 4,
-    'Topics/Inference.lean': 2,
-    'Topics/PowersetsProducts.lean': 3,
-    'Topics/Propositions.lean': 3,
-    'Topics/Quantifiers.lean': 1,
-    'Topics/Relations.lean': 10,
-    'Topics/Sets.lean': 1,
-}
-if '--strict-formulas' in sys.argv[1:]:
-    legacy_limits = {}
-over_limit = {}
-for path, keys in sorted(missing_formulas.items()):
-    if '--list-missing-formulas' in sys.argv[1:]:
+# --strict-formulas is now the default. Keep --list-missing-formulas for diagnostics.
+if '--list-missing-formulas' in sys.argv[1:]:
+    for path, keys in sorted(missing_formulas.items()):
         print(f'REVIEW: {path} ({len(keys)}): ' + ', '.join(keys))
-    if len(keys) > legacy_limits.get(path, 0):
-        over_limit[path] = len(keys)
-assert not over_limit, ('missing first-line inventory formula (use --list-missing-formulas)', over_limit)
-if missing_formulas:
-    missing = sum(map(len, missing_formulas.values()))
-    print(f'REVIEW: {missing}/{doc_count} older definition/theorem docs lack a first-line formula. '
-          'Use --list-missing-formulas for names.')
-else:
-    print(f'PASS: all {doc_count} definition/theorem docs start with a formula.')
+assert not missing_formulas, ('missing first-line inventory formula (use --list-missing-formulas)',
+                              {path: len(keys) for path, keys in missing_formulas.items()})
+print(f'PASS: all {doc_count} definition/theorem docs start with a formula.')
+print(f'PASS: {len(titles)} distinct titles and openings, {paper_exercises} paper exercises '
+      f'with answers, {len(counts)} matching world recaps.')
 assert {(20, 7), (20, 8), (21, 8), (29, 37)} <= detours
 assert flexible_pairs, 'All hints are strict'
 print(f'PASS: {flexible_pairs} flexible hint pairs and {len(detours)} levels with have/rcases detours.')

@@ -15,7 +15,7 @@ Statement {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set
   Hint "双方向の包含を示します。"
   Hint (hidden := true) "入力例　`apply Set.Subset.antisymm`"
   apply Set.Subset.antisymm
-  Hint "前問で証明済みの包含を使います。"
+  Hint "こちらの向きは、第23問の `TextII.imageInterSubset` で示せます。単射性を使うのは逆向きです。"
   Hint (hidden := true) "入力例　`exact TextII.imageInterSubset {f} {S} {T}`"
   exact TextII.imageInterSubset f S T
   Hint "逆方向：二つの像の共通部分に属する y を取ります。"

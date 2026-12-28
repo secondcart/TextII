@@ -2,13 +2,13 @@ import Game.Topics.SetFamilies
 
 World "SetFamilies"
 Level 27
-Title "補充演習：共通部分の定理とDe Morganを再利用する"
+Title "共通部分の定理とDe Morganを再利用する"
 
 Introduction "
 第19問の区間の共通部分と第22問の共通部分の補集合の法則を組み合わせます。左辺を共通部分の補集合に書き換え、その共通部分が一点集合であることを使います。
 "
 
-/-- 補充演習：共通部分の定理とDe Morganを再利用する。 -/
+/-- 共通部分の定理とDe Morganを再利用する。 -/
 Statement : (⋃ n, (TextII.centeredOpen n)ᶜ) = ({0} : Set ℝ)ᶜ := by
   Hint "各区間の補集合の和を、共通部分全体の補集合にまとめましょう。De Morgan の法則を逆向きに使います。"
   Hint (hidden := true) "入力例　`rw [← TextII.complIInter TextII.centeredOpen]`"

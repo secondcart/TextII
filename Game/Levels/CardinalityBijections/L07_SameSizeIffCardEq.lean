@@ -27,7 +27,7 @@ Statement {α β : Type*} [Fintype α] [Fintype β] : TextII.SameSize α β ↔ 
   Hint "要素数の等号を仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "前問で証明した定理を適用します。"
+  Hint "第6問の `TextII.cardEqToSize` で、要素数の一致から全単射の存在を導きます。"
   Hint (hidden := true) "入力例　`exact TextII.cardEqToSize {h}`"
   exact TextII.cardEqToSize h
 

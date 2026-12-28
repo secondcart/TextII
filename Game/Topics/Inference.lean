@@ -57,7 +57,11 @@ theorem decidableExcludedMiddle (P : Prop) [Decidable P] : P ∨ ¬ P := by
 
 end TextII
 
-/-- `TextII.implicationBool p q` は `!p || q` を計算します。`p` が `true` で `q` が `false` のときだけ `false` になります。 -/
+/-- `TextII.implicationBool p q = (!p || q)`
+
+`TextII.implicationBool p q` が `false` になるのは、前件 p が `true` で後件 q が `false` のときだけです。`unfold TextII.implicationBool` で否定と論理和の計算に戻せます。 -/
 DefinitionDoc TextII.implicationBool as "Bool の含意（TextII.implicationBool）"
-/-- `TextII.implicationTable p q` は `if p then q else true` です。前件 `p` が `true` なら後件 `q` を、`false` なら `true` を返します。 -/
+/-- `TextII.implicationTable p q = (if p then q else true)`
+
+`TextII.implicationTable p q` を `cases p` で調べると、前件が `true` なら後件 q、`false` なら `true` が返ります。 -/
 DefinitionDoc TextII.implicationTable as "含意の真理値表（TextII.implicationTable）"

@@ -13,10 +13,10 @@ Statement {α β : Type*} (f : α → β) : Function.Bijective (TextII.quotientT
   Hint "単射性と全射性を分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "前問までに証明した単射性を利用します。"
+  Hint "単射性は第32問の `TextII.quotientToRangeInjective` で示しました。"
   Hint (hidden := true) "入力例　`exact TextII.quotientToRangeInjective {f}`"
   exact TextII.quotientToRangeInjective f
-  Hint "目標は `Function.Surjective (TextII.quotientToRange {f})` です。前問の全射性を利用します。"
+  Hint "全射性を示すには、第33問の `TextII.quotientToRangeSurjective` を {f} に使いましょう。"
   Hint (hidden := true) "入力例　`exact TextII.quotientToRangeSurjective {f}`"
   exact TextII.quotientToRangeSurjective f
 

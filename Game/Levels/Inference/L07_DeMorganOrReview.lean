@@ -2,13 +2,13 @@ import Game.Topics.Inference
 
 World "Inference"
 Level 7
-Title "De Morganの法則：選言の否定"
+Title "De Morganの法則：選言の否定（復習）"
 
 Introduction "
 第2回第8問で示した、選言の否定についての De Morgan の法則を復習します。両方向の証明を自分で組み立て、どこで仮定から選言を作り、どこで選言を分けるかを見てみましょう。
 "
 
-/-- De Morganの法則：選言の否定。 -/
+/-- De Morganの法則：選言の否定（復習）。 -/
 Statement (P Q : Prop) : (¬ (P ∨ Q)) ↔ (¬ P ∧ ¬ Q) := by
   Hint "選言を否定することと二つの否定を同時に示すことの関係を、両方向から確かめます。"
   Hint (hidden := true) "入力例　`constructor`"

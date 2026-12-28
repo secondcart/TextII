@@ -13,7 +13,7 @@ Statement (a b : ℤ) (h : (TextII.modSetoid 4).r a b) : TextII.qmod 2 a = TextI
   Hint "同値性から商型の等号を得る `Quotient.sound` を適用します。"
   Hint (hidden := true) "入力例　`apply Quotient.sound`"
   apply Quotient.sound
-  Hint "前問の定理に法4の合同を渡します。"
+  Hint "第20問の `TextII.mod4To2Rel` に、法 4 で合同であるという仮定を渡します。"
   Hint (hidden := true) "入力例　`exact TextII.mod4To2Rel {a} {b} {h}`"
   exact TextII.mod4To2Rel a b h
 

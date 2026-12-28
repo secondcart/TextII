@@ -2,13 +2,13 @@ import Game.Topics.Relations
 
 World "Relations"
 Level 28
-Title "補充演習：厳密な大小関係の反対称性"
+Title "厳密な大小関係の反対称性"
 
 Introduction "
 第27問の関係が反対称かどうかを調べます。`a < b` と `b < a` が同時に成り立つと仮定すると、何が起こるでしょうか。
 "
 
-/-- 補充演習：厳密な大小関係の反対称性。 -/
+/-- 厳密な大小関係の反対称性。 -/
 Statement : TextII.RelAntisymm TextII.lessRel := by
   Hint "反対称性の定義を展開します。"
   Hint (hidden := true) "入力例　`unfold TextII.RelAntisymm`"

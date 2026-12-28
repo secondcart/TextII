@@ -9,7 +9,7 @@ C は数 1 と一点集合 {1} を元に持ちます。Lean では元の型を�
 
 - `TextII.Obj.num n` は整数 n の符号です。
 - `TextII.Obj.single x` は符号 x を一つだけ含む一点集合の符号です。
-- `TextII.Obj.empty` は空集合の符号です。
+- 空集合は `TextII.Obj.empty` と書きます。数 0 の符号 `TextII.Obj.num 0` と区別しましょう。
 
 このゲームでは包む順序が分かるように、`TextII.Obj.single x` を前置の形で表示します。通常の Lean では `x.single` と表示されることもあります。`(TextII.Obj.num 1).single.single` は `TextII.Obj.single (TextII.Obj.single (TextII.Obj.num 1))` と同じ符号で、数 1 の符号を内側から二重に包んだものです。
 

@@ -21,7 +21,7 @@ Statement (s : TextII.BitSeq) : TextII.ternary s = (2 / 3 : ℝ) * TextII.digit 
   Hint "収束しているので、第 0 項と第 1 項以降の和に分けられます。"
   Hint (hidden := true) "入力例　`rw [TextII.firstTerm (TextII.termSummable {s})]`"
   rw [TextII.firstTerm (TextII.termSummable s)]
-  Hint "第 1 項以降の和に、前問の尾部の公式を使いましょう。"
+  Hint "添字 1 以降の和を、第21問の尾部の公式 `TextII.tailSum` で書き換えましょう。"
   Hint (hidden := true) "入力例　`rw [TextII.tailSum {s}]`"
   rw [TextII.tailSum s]
   Hint "第 0 項の重みでは公比が 0 乗されるので、係数は 2/3 です。"

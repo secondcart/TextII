@@ -13,7 +13,7 @@ Statement : ¬ Function.Injective TextII.squareMap := by
   Hint "平方写像が単射だと仮定します。"
   Hint (hidden := true) "入力例　`intro hf`"
   intro hf
-  Hint (strict := true) "前問の出力の等号を {hf} に渡して入力の等号を得ます。"
+  Hint (strict := true) "第6問で示した出力の等号 `TextII.squareEqualValues` を {hf} に渡して入力の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad := {hf} TextII.squareEqualValues`"
   have hbad := hf TextII.squareEqualValues
   Hint "得られた入力の等式 {hbad} を数値計算で確かめましょう。"

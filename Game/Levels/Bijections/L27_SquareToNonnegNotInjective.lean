@@ -13,7 +13,7 @@ Statement : ¬ Function.Injective TextII.squareToNonneg := by
   Hint "単射性を仮定します。"
   Hint (hidden := true) "入力例　`intro hf`"
   intro hf
-  Hint (strict := true) "前問の出力の等号から入力の等号を得ます。"
+  Hint (strict := true) "第26問の `TextII.nonnegCodomainEqual` が表す出力の等号に、単射性を使いましょう。"
   Hint (hidden := true) (strict := true) "入力例　`have hbad := {hf} TextII.nonnegCodomainEqual`"
   have hbad := hf TextII.nonnegCodomainEqual
   Hint "単射性から得た等式 {hbad} は成り立つでしょうか。"

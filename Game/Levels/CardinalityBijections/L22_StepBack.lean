@@ -21,7 +21,7 @@ Statement {α β : Type*} (f : α → β) (g : β → α) (hg : Function.Injecti
   Hint "{g} {b} は {b} を証人として像に属するので矛盾します。"
   Hint (hidden := true) "入力例　`exact False.elim ({hn} ⟨{b}, rfl⟩)`"
   exact False.elim (hn ⟨b, rfl⟩)
-  Hint "後続の場合には前問の定理を利用します。"
+  Hint "後続の場合は第21問の `TextII.sbStepBackSucc` で一段戻れます。"
   Hint (hidden := true) "入力例　`exact TextII.sbStepBackSucc {f} {g} {hg} {b} _ {hn}`"
   exact TextII.sbStepBackSucc f g hg b _ hn
 

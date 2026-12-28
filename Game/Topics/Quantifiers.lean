@@ -42,7 +42,9 @@ theorem notExists {α : Type*} (P : α → Prop) : (¬ (∃ x : α, P x)) ↔ (�
 
 end TextII
 
-/-- `TextII.PosNat` は正の自然数の型です。`n : TextII.PosNat` は自然数の値と、正である証明の組です。
+/-- `TextII.PosNat = {n : ℕ // 0 < n}`
+
+`TextII.PosNat` は正の自然数の型です。`n : TextII.PosNat` は自然数の値と、正である証明の組です。
 値を取り出す `n.val` は、画面では `↑n` と表示されます。例えば `↑m ≤ ↑n` は `m.val ≤ n.val` と入力できます。 -/
 DefinitionDoc TextII.PosNat as "正の自然数（TextII.PosNat）"
 

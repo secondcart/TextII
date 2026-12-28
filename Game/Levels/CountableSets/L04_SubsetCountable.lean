@@ -12,7 +12,7 @@ Introduction "
 
 /-- 可算集合の部分集合。 -/
 Statement {α : Type*} [Countable α] (S : Set α) : S.Countable := by
-  Hint "第17回の包含写像と前問の単射による可算性を利用します。"
+  Hint "第3問の `TextII.countableOfInj` に包含写像とその単射性を渡します。単射性は第17回第19問の `TextII.inclusionInjective` です。"
   Hint (hidden := true) "入力例　`exact TextII.countableOfInj (TextII.inclusion {S}) (TextII.inclusionInjective {S})`"
   exact TextII.countableOfInj (TextII.inclusion S) (TextII.inclusionInjective S)
 

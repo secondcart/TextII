@@ -13,7 +13,7 @@ Statement {α β : Type*} (f : α → β) (hi : Function.Injective f) (hs : Func
   Hint "単射性を使い、入力の等号を出力の等号に帰着します。"
   Hint (hidden := true) "入力例　`apply {hi}`"
   apply hi
-  Hint "前問の右逆の等式を出力 {f} {x} に適用します。"
+  Hint "第14問の右逆の等式 `TextII.inverseRight` を、出力 `{f} {x}` に適用します。"
   Hint (hidden := true) "入力例　`exact TextII.inverseRight {f} {hs} ({f} {x})`"
   exact TextII.inverseRight f hs (f x)
 

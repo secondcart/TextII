@@ -321,25 +321,31 @@ DefinitionDoc TextII.eqClass as "TextII.eqClass"
 /-- `TextII.classes R = {S | ∃ a, S = TextII.eqClass R a}` です。ここでの元 S は集合です。`rcases hS with ⟨a, heq⟩` で代表元 a と等式 heq を取り出せます。 -/
 DefinitionDoc TextII.classes as "TextII.classes"
 
-/-- `TextII.IsPartition P` は、型全体を次の三条件で分割するという命題です。
+/-- `TextII.IsPartition P = ((∀ S ∈ P, ∃ x, x ∈ S) ∧ (∀ S ∈ P, ∀ T ∈ P, ∀ x, x ∈ S → x ∈ T → S = T) ∧ (∀ x, ∃ S ∈ P, x ∈ S))`
 
-- 非空性 `∀ S ∈ P, ∃ x, x ∈ S`
-- 共通の元があれば一致すること `∀ S ∈ P, ∀ T ∈ P, ∀ x, x ∈ S → x ∈ T → S = T`
-- 全体を覆うこと `∀ x, ∃ S ∈ P, x ∈ S`
+`hP : TextII.IsPartition P` には三つの条件が入っています。
 
-`hP : TextII.IsPartition P` から順に `hP.1`、`hP.2.1`、`hP.2.2` で取り出します。例えば `hP.2.2 a` を使うと a を含むブロックが得られます。 -/
+- `hP.1` は各ブロックが空でないことを保証します。
+- `hP.2.1` は元を一つでも共有するブロックどうしが一致することを表します。
+- `hP.2.2 a` から、元 a を含むブロックを取り出せます。 -/
 DefinitionDoc TextII.IsPartition as "TextII.IsPartition"
 
-/-- `TextII.sameBlock P a b ↔ ∃ S ∈ P, a ∈ S ∧ b ∈ S` です。`rcases hab with ⟨S, hS, ha, hb⟩` で二つの元に共通するブロックと三つの所属条件を取り出します。P が分割でなくてもこの関係は定義できます。 -/
+/-- `TextII.sameBlock P a b = (∃ S ∈ P, a ∈ S ∧ b ∈ S)`
+
+`rcases hab with ⟨S, hS, ha, hb⟩` で二つの元に共通するブロックと三つの所属条件を取り出します。P が分割でなくてもこの関係は定義できます。 -/
 DefinitionDoc TextII.sameBlock as "TextII.sameBlock"
 
 /-- `s : Setoid α` には、関係 `s.r : α → α → Prop` と証明 `s.iseqv : Equivalence s.r` が入ります。s が使われているとき、画面の `a ≈ b` は `s.r a b` と読みます。 -/
 DefinitionDoc Setoid as "Setoid"
 
-/-- `Quotient s` は `s : Setoid α` で定めた商型です。`Quotient.mk s a : Quotient s` は代表元 a から作る商の元で、画面では `⟦a⟧` と表示されます。`apply Quotient.sound` で商の等号を代表元の関係に帰着できます。 -/
+/-- `Quotient s : Type*`
+
+`Quotient s` は `s : Setoid α` で定めた商型です。`Quotient.mk s a : Quotient s` は代表元 a から作る商の元で、画面では `⟦a⟧` と表示されます。`apply Quotient.sound` で商の等号を代表元の関係に帰着できます。 -/
 DefinitionDoc Quotient as "Quotient"
 
-/-- `(TextII.modSetoid d).r a b ↔ TextII.modRel d a b` です。整数上の合同関係とその同値性の証明 `TextII.modRelEquiv d` をまとめます。`Quotient (TextII.modSetoid d)` が対応する商型です。 -/
+/-- `(TextII.modSetoid d).r a b = TextII.modRel d a b`
+
+整数上の合同関係とその同値性の証明 `TextII.modRelEquiv d` をまとめます。`Quotient (TextII.modSetoid d)` が対応する商型です。 -/
 DefinitionDoc TextII.modSetoid as "TextII.modSetoid"
 
 /-- `TextII.ModThree = Quotient (TextII.modSetoid 3)` です。法 3 で合同な整数を同じ元として扱う型です。`TextII.q3 a : TextII.ModThree` で整数をこの型の元に移します。 -/

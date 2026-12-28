@@ -50,9 +50,15 @@ theorem deMorganOr (P Q : Prop) : ¬ (P ∨ Q) ↔ (¬ P ∧ ¬ Q) := by
 
 end TextII
 
-/-- `TextII.inside x` は `x > 0 ∧ x < 1` を表す命題関数です。 -/
+/-- `TextII.inside x = (x > 0 ∧ x < 1)`
+
+実数 x が 0 と 1 の間にあるという条件です。`h : TextII.inside x` があれば `h.1` から下側、`h.2` から上側の不等式が得られます。 -/
 DefinitionDoc TextII.inside as "開区間の条件（TextII.inside）"
-/-- `TextII.deMorganAnd P Q` は `¬ (P ∧ Q) ↔ (¬ P ∨ ¬ Q)` を示します。 -/
+/-- `TextII.deMorganAnd P Q : ¬ (P ∧ Q) ↔ ¬ P ∨ ¬ Q`
+
+`h : ¬ (P ∧ Q)` に `(TextII.deMorganAnd P Q).mp h` を使うと、どちらか一方が成り立たないという選言を得ます。この向きで排中律を使います。逆向きは選言の各場合で矛盾を導けます。 -/
 TheoremDoc TextII.deMorganAnd as "連言の否定（TextII.deMorganAnd）"
-/-- `TextII.deMorganOr P Q` は `¬ (P ∨ Q) ↔ (¬ P ∧ ¬ Q)` を示します。 -/
+/-- `TextII.deMorganOr P Q : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q`
+
+`rw [TextII.deMorganOr] at h` で選言の否定を二つの否定に分けると、`h.1` と `h.2` を別々に使えます。どちらの向きも排中律を使わずに示せます。 -/
 TheoremDoc TextII.deMorganOr as "選言の否定（TextII.deMorganOr）"

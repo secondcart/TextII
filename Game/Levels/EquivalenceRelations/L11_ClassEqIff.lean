@@ -16,7 +16,7 @@ Statement {α : Type*} {R : α → α → Prop} (h : Equivalence R) (a b : α) :
   Hint "{a} と {b} が同値と仮定します。"
   Hint (hidden := true) "入力例　`intro hab`"
   intro hab
-  Hint "前問の定理に帰着します。"
+  Hint "第10問の `TextII.classEqOfCommon` を使い、二つの同値類に共通する元を探しましょう。"
   Hint (hidden := true) "入力例　`apply TextII.classEqOfCommon {h} {a} {b}`"
   apply TextII.classEqOfCommon h a b
   Hint "反射性と仮定を組み合わせると、どの元が両方の類に入ると分かりますか。"

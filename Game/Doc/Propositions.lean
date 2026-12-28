@@ -32,27 +32,45 @@ TacticDoc nlinarith
 /-- `refine ⟨t, ?_⟩` は存在の証人 t を与え、条件の証明をゴールとして残します。`?_` は未完成の証明部分です。 -/
 TacticDoc refine
 
-/-- `Nat.prime_two` は自然数2が素数であるという定理です。`exact Nat.prime_two` のように使います。 -/
+/-- `Nat.prime_two : Nat.Prime 2`
+
+`Nat.prime_two` は自然数2が素数であるという定理です。`exact Nat.prime_two` のように使います。 -/
 TheoremDoc Nat.prime_two as "素数の例"
-/-- `Iff.rfl` は `P ↔ P` の証明です。左右が定義上同じ命題なら、`exact Iff.rfl` と入力できます。 -/
+/-- `Iff.rfl : P ↔ P`
+
+`Iff.rfl` は `P ↔ P` の証明です。左右が定義上同じ命題なら、`exact Iff.rfl` と入力できます。 -/
 TheoremDoc Iff.rfl as "同値の反射律（Iff.rfl）"
-/-- `sq_nonneg x` は実数 x に対し `0 ≤ x ^ 2` を証明します。 -/
+/-- `sq_nonneg x : 0 ≤ x ^ 2`
+
+実数 x の符号が分からなくても、平方は 0 以上です。`exact sq_nonneg x` で示すほか、`nlinarith [sq_nonneg x]` で補助の不等式として使えます。 -/
 TheoremDoc sq_nonneg as "平方は非負（sq_nonneg）"
-/-- `Even n` はある k が存在して n = k + k となる命題です。 -/
+/-- `Even n = (∃ k, n = k + k)`
+
+`h : Even n` を `rcases h with ⟨k, hk⟩` で分けると、`hk : n = k + k` が得られます。逆に k とこの等式を与えれば偶数だと示せます。 -/
 DefinitionDoc Even as "偶数（Even）"
-/-- `Odd n` は自然数 n についてある k が存在して n = 2 * k + 1 となる命題です。 -/
+/-- `Odd n = (∃ k, n = 2 * k + 1)`
+
+自然数や整数 n が奇数だと示すには、`refine ⟨k, ?_⟩` で k を選び、残った等式を証明します。 -/
 DefinitionDoc Odd as "奇数（Odd）"
-/-- `Nat.Prime n` は自然数 n が素数であるという命題です。 -/
+/-- `Nat.Prime n : Prop`
+
+自然数 n が 2 以上で、正の約数が 1 と n に限られるという命題です。例えば `Nat.Prime 2` の証明は `Nat.prime_two` です。 -/
 DefinitionDoc Nat.Prime as "素数（Nat.Prime）"
 
 /-- 同じものの等号など、反射律で閉じるゴールを証明します。 -/
 TacticDoc rfl
 
-/-- True は常に成り立つ命題です。True.intro はその証明です。 -/
+/-- `True : Prop`
+
+常に成り立つ命題です。`exact True.intro` で証明できます。小文字の `true` は `Bool` の値です。 -/
 DefinitionDoc True as "真な命題（True）"
 
-/-- False は矛盾を表す命題です。Bool の false とは異なります。 -/
+/-- `False : Prop`
+
+矛盾を表す命題です。`hn : ¬ P` と `hp : P` がそろうと `hn hp` が `False` の証明になります。小文字の `false` は `Bool` の値です。 -/
 DefinitionDoc False as "偽な命題（False）"
 
-/-- ¬ P は定義上 P → False です。 -/
+/-- `Not P = (P → False)`
+
+`¬ P` を示すには `intro hp` で P を仮定し、矛盾を導きます。`hn : ¬ P` があれば、`hn hp` で矛盾が得られます。 -/
 DefinitionDoc Not as "否定（Not）"

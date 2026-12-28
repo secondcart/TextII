@@ -70,7 +70,9 @@ DefinitionDoc Set.prod as "Set.prod"
 /-- `Finset.product A B = A ×ˢ B` です。型は `Finset (α × β)` で、`(A ×ˢ B).card = A.card * B.card` は `Finset.card_product` で書き換えます。 -/
 DefinitionDoc Finset.product as "Finset.product"
 
-/-- `TextII.Letter` は三つの異なる構成子 `TextII.Letter.a`、`TextII.Letter.b`、`TextII.Letter.c` を持ちます。等号の判定ができ、`DecidableEq TextII.Letter` が用意されています。 -/
+/-- `TextII.Letter : Type`
+
+`TextII.Letter` は三つの異なる構成子 `TextII.Letter.a`、`TextII.Letter.b`、`TextII.Letter.c` を持ちます。等号の判定ができ、`DecidableEq TextII.Letter` が用意されています。例えば `x : TextII.Letter` に `cases x` を使うと、三つの場合に分かれます。 -/
 DefinitionDoc TextII.Letter as "TextII.Letter"
 
 /-- `TextII.letters = ({TextII.Letter.a, TextII.Letter.b, TextII.Letter.c} : Finset TextII.Letter)` です。所属条件は定義を `unfold` してから `Finset.mem_insert` などで展開できます。 -/
@@ -121,8 +123,12 @@ TheoremDoc Finset.card_triple_eq_three_iff as "Finset.card_triple_eq_three_iff"
 /-- `TextII.powersetCard A : A.powerset.card = 2 ^ A.card` です。第10問の公式をこの名前で再利用します。`rw [TextII.powersetCard, hA]` で既知の要素数に書き換えられます。 -/
 TheoremDoc TextII.powersetCard as "TextII.powersetCard"
 
-/-- 部分型について `Subtype.ext : x.val = y.val → x = y` です。元の値が等しいことから部分型の元の等号が従います。`apply Subtype.ext` で値の等号に帰着できます。 -/
+/-- `Subtype.ext : x.val = y.val → x = y`
+
+同じ部分型の元 x と y の等しさは、`apply Subtype.ext` で値の等しさに帰着できます。条件の証明どうしを比較する必要はありません。 -/
 TheoremDoc Subtype.ext as "Subtype.ext"
 
-/-- 順序対について `Prod.ext : p.1 = q.1 → p.2 = q.2 → p = q` です。`apply Prod.ext` で組全体の等号を二成分の等号に分けます。 -/
+/-- `Prod.ext : p.1 = q.1 → p.2 = q.2 → p = q`
+
+`apply Prod.ext` で順序対の等号を二つのゴールに分け、第一成分の等号、第二成分の等号の順に示します。 -/
 TheoremDoc Prod.ext as "Prod.ext"

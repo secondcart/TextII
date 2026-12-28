@@ -114,43 +114,63 @@ DefinitionDoc TextII.smallSet as "TextII.smallSet"
 /-- `TextII.smallLess = {p | p.1 ∈ TextII.smallSet ∧ p.2 ∈ TextII.smallSet ∧ p.1 < p.2}` です。`rcases h with ⟨ha, hb, hab⟩` で両成分の所属と大小関係を取り出せます。 -/
 DefinitionDoc TextII.smallLess as "TextII.smallLess"
 
-/-- 整数について `TextII.lessRel a b ↔ a < b` です。`unfold TextII.lessRel at h` で仮定 h を厳密な不等式に戻せます。 -/
+/-- `TextII.lessRel a b = (a < b)`
+
+整数の狭義の順序です。`unfold TextII.lessRel at h` で仮定 h を厳密な不等式に戻せます。 -/
 DefinitionDoc TextII.lessRel as "TextII.lessRel"
 
-/-- `TextII.relationOfSet S a b ↔ (a, b) ∈ S` です。順序対の集合 S から二項関係を作ります。`change (a, b) ∈ S` で所属の問題として扱えます。 -/
+/-- `TextII.relationOfSet S a b = ((a, b) ∈ S)`
+
+順序対の集合 S から二項関係を作ります。`change (a, b) ∈ S` で所属の問題として扱えます。 -/
 DefinitionDoc TextII.relationOfSet as "TextII.relationOfSet"
 
 /-- `TextII.setOfRelation R = {p | R p.1 p.2}` です。`(a, b) ∈ TextII.setOfRelation R` がゴールなら、`change R a b` で関係の証明に移れます。 -/
 DefinitionDoc TextII.setOfRelation as "TextII.setOfRelation"
 
-/-- `TextII.RelRefl R ↔ ∀ a, R a a` です。反射性を示すときは `intro a` で任意の元を取り、同じ元を両方の引数に入れます。 -/
+/-- `TextII.RelRefl R = (∀ a, R a a)`
+
+反射性を示すときは `intro a` で任意の元を取り、同じ元を両方の引数に入れます。 -/
 DefinitionDoc TextII.RelRefl as "TextII.RelRefl"
 
-/-- `TextII.RelReflOn A R ↔ ∀ a ∈ A, R a a` です。`intro a ha` で `ha : a ∈ A` を仮定できます。型全体での反射性 h があれば `exact h a` が使えます。 -/
+/-- `TextII.RelReflOn A R = (∀ a ∈ A, R a a)`
+
+`intro a ha` で `ha : a ∈ A` を仮定できます。型全体での反射性 h があれば `exact h a` が使えます。 -/
 DefinitionDoc TextII.RelReflOn as "TextII.RelReflOn"
 
-/-- `TextII.RelSymm R ↔ ∀ a b, R a b → R b a` です。対称性 h に片方向の証明 `hab : R a b` を渡すと、`h a b hab` が逆方向の証明になります。 -/
+/-- `TextII.RelSymm R = (∀ a b, R a b → R b a)`
+
+対称性 h に片方向の証明 `hab : R a b` を渡すと、`h a b hab` が逆方向の証明になります。 -/
 DefinitionDoc TextII.RelSymm as "TextII.RelSymm"
 
 /-- `TextII.RelAntisymm R ↔ ∀ a b, R a b → R b a → a = b` です。反対称性 h に両方向の証明を渡すと、`h a b hab hba` で等号が得られます。 -/
 DefinitionDoc TextII.RelAntisymm as "TextII.RelAntisymm"
 
-/-- `TextII.RelTrans R ↔ ∀ a b c, R a b → R b c → R a c` です。推移性 h を使い、`h a b c hab hbc` で b を介した二つの関係をつなげます。 -/
+/-- `TextII.RelTrans R = (∀ a b c, R a b → R b c → R a c)`
+
+推移性 h を使い、`h a b c hab hbc` で b を介した二つの関係をつなげます。 -/
 DefinitionDoc TextII.RelTrans as "TextII.RelTrans"
 
-/-- 自然数について `TextII.leRel a b ↔ a ≤ b` です。`unfold TextII.leRel` で等号を許す不等式に戻し、順序の定理を使えます。 -/
+/-- `TextII.leRel a b = (a ≤ b)`
+
+自然数の順序です。`unfold TextII.leRel` で等号を許す不等式に戻し、順序の定理を使えます。 -/
 DefinitionDoc TextII.leRel as "TextII.leRel"
 
-/-- 整数について `TextII.dvdRel a b ↔ ∃ k : ℤ, b = a * k` です。a が b を割り切るという条件です。`rcases hab with ⟨k, hk⟩` で倍率 k と等式 hk を取り出します。 -/
+/-- `TextII.dvdRel a b = (∃ k : ℤ, b = a * k)`
+
+整数で a が b を割り切るという条件です。`rcases hab with ⟨k, hk⟩` で倍率 k と等式 hk を取り出します。 -/
 DefinitionDoc TextII.dvdRel as "TextII.dvdRel"
 
-/-- 整数について `TextII.evenDiff a b ↔ ∃ k : ℤ, a - b = 2 * k` です。差が偶数であることを示すには、倍率 k を選び、`refine ⟨k, ?_⟩` で等式を残します。 -/
+/-- `TextII.evenDiff a b = (∃ k : ℤ, a - b = 2 * k)`
+
+整数の 差が偶数であることを示すには、倍率 k を選び、`refine ⟨k, ?_⟩` で等式を残します。 -/
 DefinitionDoc TextII.evenDiff as "TextII.evenDiff"
 
 /-- `le_refl a : a ≤ a` です。`exact le_refl a` で、自分自身と比べたときに等号が成り立つ場合を示せます。 -/
 TheoremDoc le_refl as "le_refl"
 
-/-- 自然数について `Nat.le_succ n : n ≤ n + 1` です。`have h := Nat.le_succ n` で、次の自然数との大小関係を使えます。 -/
+/-- `Nat.le_succ n : n ≤ n + 1`
+
+`have h := Nat.le_succ n` で、次の自然数との大小関係を使えます。 -/
 TheoremDoc Nat.le_succ as "Nat.le_succ"
 
 /-- `le_antisymm : a ≤ b → b ≤ a → a = b` です。`exact le_antisymm hab hba` で両向きの不等式から等号を導きます。 -/

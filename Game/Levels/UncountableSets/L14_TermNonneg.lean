@@ -19,7 +19,7 @@ Statement (s : TextII.BitSeq) (n : ℕ) : 0 ≤ TextII.bitTerm s n := by
   Hint "積の非負性を示すには、重みと桁の値がともに非負なら十分です。"
   Hint (hidden := true) "入力例　`apply mul_nonneg`"
   apply mul_nonneg
-  Hint "一つ目の因子は、前問で扱った第 n 桁の重みです。"
+  Hint "一つ目の因子は第 {n} 桁の重みです。第13問の `TextII.weightNonneg` を使えます。"
   Hint (hidden := true) "入力例　`exact TextII.weightNonneg {n}`"
   exact TextII.weightNonneg n
   Hint "二つ目の因子には、桁の上下の評価のうち下側を使いましょう。"

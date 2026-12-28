@@ -44,12 +44,54 @@ universe cantorU
 '''
 
 
+def check_exported_text(path, source, data):
+    """Check the text the server will show, including Lean string escapes."""
+    for field in ('title', 'introduction', 'conclusion'):
+        match = re.search(r'^' + field.capitalize() + r' "((?:[^"\\]|\\.)*)"', source, re.M)
+        assert match, (path, field)
+        expected = match[1].strip().replace('\\\\', '\\').replace(r'\"', '"')
+        assert data[field].strip() == expected, (path, field, 'exported text')
+
+
+def check_inventory():
+    entries = 0
+    pattern = re.compile(r'/--((?:(?!-/)[\s\S])*?)-/\s*(Definition|Theorem)Doc\s+(\S+)')
+    for folder in ('Doc', 'Topics'):
+        for source in (ROOT / 'Game' / folder).rglob('*.lean'):
+            for description, kind, raw in pattern.findall(source.read_text(encoding='utf-8')):
+                name = raw.strip('«»')
+                path = DATA / f'doc__{kind.lower()}__{name}.json'
+                entry = json.loads(path.read_text(encoding='utf-8'))
+                assert entry['name'] == name and description.strip() in entry['content'], (source, name)
+                entries += 1
+    return entries
+
+
+def check_unlocks(path, src, data, available):
+    """Check inherited and newly unlocked items independently of local bans."""
+    for kind, names in available.items():
+        items = data[kind.lower() + 's']
+        declared = {key.strip('«»') for line in re.findall(r'^New' + kind + r' (.+)$', src, re.M)
+                    for key in line.split()}
+        # Maps 15 also registers the hidden short name accepted in (…).symm.
+        if kind == 'Theorem' and path.stem == 'L15_AbsSqrt':
+            declared.add('symm')
+        new = {item['name'] for item in items if item['new']}
+        assert new == declared, (path, kind, 'new items', new ^ declared)
+        names.update(declared)
+        actual = {item['name'] for item in items if not item['locked']}
+        assert actual == names, (path, kind, 'unlocks along prerequisites', actual ^ names)
+
+
 def main():
     game = json.loads((DATA / 'game.json').read_text(encoding='utf-8'))
     root_text = (ROOT / 'Game.lean').read_text(encoding='utf-8')
     edges = set(re.findall(r'^Dependency (\w+) → (\w+)$', root_text, re.M))
     assert set(map(tuple, game['worlds']['edges'])) == edges, 'Unexpected automatic world dependency'
     assert game['tile']['languages'] == ['ja'], 'Language mismatch'
+    caption = re.search(r'^CaptionLong "(.+)"$', root_text, re.M)[1]
+    assert game['tile']['long'] == caption, 'CaptionLong'
+    entries_checked = check_inventory()
     # Cross-check the new glossary against the entries GameServer actually exports.
     glossary = (ROOT / 'Game/Doc/CoreObjects.lean').read_text(encoding='utf-8')
     entries = re.findall(r'^(Definition|Theorem)Doc (\S+)', glossary, re.M)
@@ -446,21 +488,34 @@ def main():
         65: ('hr', 'related'), 66: ('hne', 'different')
     }
     levels = steps = flexible = detours = with_saved = 0
+    unlocked = {}
     for world in re.findall(r'^import Game\.Levels\.(\w+)$', root_text, re.M):
+        parents = {a for a, b in edges if b == world}
+        unlocked[world] = {
+            kind: set().union(*(unlocked[parent][kind] for parent in parents))
+            for kind in ('Definition', 'Theorem', 'Tactic')
+        }
         files = sorted((ROOT / 'Game/Levels' / world).glob('L*.lean'))
+        overview = ROOT / 'Game/Levels' / (world + '.lean')
+        check_exported_text(overview, overview.read_text(encoding='utf-8'), game['worlds']['nodes'][world])
         assert len(files) == game['worldSize'][world]
         for index, file in enumerate(files, 1):
             src = file.read_text(encoding='utf-8')
             data = json.loads((DATA / f'level__{world}__{index}.json').read_text(encoding='utf-8'))
             assert data['module'] == f'Game.Levels.{world}.{file.stem}', file
-            if world in ('CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms', 'BasicExercises', 'AdvancedExercises'):
-                for field in ('introduction', 'conclusion'):
-                    passage = src.split('\n' + field.capitalize() + ' "\n', 1)[1].split('\n"', 1)[0]
-                    assert data[field].strip() == passage, (file, field, 'exported text')
-                if world == 'CantorTheorem' and index == 33:
-                    # This last result has no following level on which to unlock it.
-                    last = [t for t in data['theorems'] if t['name'] == 'TextII.cantorNoReverseEmbedding']
-                    assert len(last) == 1 and last[0]['disabled'], (file, 'using the goal itself')
+            check_exported_text(file, src, data)
+            check_unlocks(file, src, data, unlocked[world])
+            restrictions = {}
+            for kind in ('Theorem', 'Tactic'):
+                restrictions[kind] = {k.strip('«»') for line in re.findall(r'^Disabled' + kind + r' (.+)$', src, re.M)
+                            for k in line.split()}
+                actual = {t['name'] for t in data[kind.lower() + 's'] if t['disabled']}
+                assert actual == restrictions[kind], (file, kind, 'disabled entries', actual, restrictions[kind])
+            disabled = restrictions['Theorem']
+            if world == 'CantorTheorem' and index == 33:
+                # This last result has no following level on which to unlock it.
+                last = [t for t in data['theorems'] if t['name'] == 'TextII.cantorNoReverseEmbedding']
+                assert len(last) == 1 and last[0]['disabled'], (file, 'using the goal itself')
             if world in ('NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms', 'BasicExercises', 'AdvancedExercises'):
                 current = {'NaiveSetTheory': introduced22, 'ZFCAxioms': introduced23,
                            'ChoiceAxiom': introduced24, 'NaturalConstruction': introduced25,
@@ -486,9 +541,6 @@ def main():
                             path = DATA / f'doc__{kind.lower()}__{key}.json'
                             assert json.loads(path.read_text(encoding='utf-8'))['introducedIn'] == [
                                 {'world': world, 'level': index}], path
-                disabled = {k for line in re.findall(r'^DisabledTheorem (.+)$', src, re.M)
-                            for k in line.split()}
-                assert {t['name'] for t in data['theorems'] if t['disabled']} == disabled, file
                 items = {kind: {v['name']: v for v in data[kind]} for kind in ('theorems', 'definitions')}
                 for key, (kind, first) in current.items():
                     item = items[kind][key]
@@ -701,6 +753,8 @@ def main():
         subprocess.run(['lake', 'env', 'lean', str(target)], cwd=ROOT, check=True)
     print(f'PASS: {len(entries)} glossary items with descriptions and introductions.')
     print(f'PASS: {levels} levels, {steps} model steps with one strategy and one matching hidden input.')
+    print(f'PASS: {entries_checked} exported inventory descriptions, caption, all world and level texts, '
+          'prerequisite unlocks, theorem and tactic restrictions.')
     print(f'PASS: {flexible} extra-fact probes, {detours} renamed detours, {with_saved} saved results.')
     print(f'PASS: {len(set_items)} revised world 6 inventory entries and {renamed} proofs with renamed locals.')
     print(f'PASS: {len(operation_items)} revised world 7 and shared inventory descriptions.')

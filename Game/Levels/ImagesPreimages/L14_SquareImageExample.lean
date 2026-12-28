@@ -12,7 +12,7 @@ Introduction "
 
 /-- 区間 [-2,1] の像。 -/
 Statement : TextII.squareMap '' Set.Icc (-2 : ℝ) 1 = Set.Icc 0 4 := by
-  Hint (strict := true) "前問の一般定理に r=2、s=1 を代入します。"
+  Hint (strict := true) "第13問の `TextII.squareImageInterval` に r = 2、s = 1 を代入します。"
   Hint (hidden := true) (strict := true) "入力例　`have h := TextII.squareImageInterval 2 1 (by norm_num) (by norm_num) (by norm_num)`"
   have h := TextII.squareImageInterval 2 1 (by norm_num) (by norm_num) (by norm_num)
   Hint "数値の二乗を計算します。"

@@ -21,7 +21,7 @@ Statement : {p : ℕ × ℕ | TextII.sameBlock TextII.blocks p.1 p.2} = ({(1,1),
   Hint "左辺だけを、順序対の二成分が同じブロックに入るという条件に戻します。右辺の列挙はそのままで構いません。"
   Hint (hidden := true) "入力例　`rw [Set.mem_ofPred_eq]`"
   rw [Set.mem_ofPred_eq]
-  Hint "同じブロックに属する条件を前問の定理で展開します。"
+  Hint "第32問の `TextII.blockRelIff` で、同じブロックに属する条件を展開します。"
   Hint (hidden := true) "入力例　`rw [TextII.blockRelIff]`"
   rw [TextII.blockRelIff]
   Hint "二つのブロックを、それぞれ二つの自然数からなる集合に戻します。"

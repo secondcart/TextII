@@ -19,7 +19,7 @@ Statement (m : ℕ) (ih : ∀ n : ℕ, (Fin m ≃ Fin n) → m = n) : ∀ n : �
   Hint "左側から番号を一つ選んで {e} で送ると、行き先の型に元はありますか。"
   Hint (hidden := true) "入力例　`exact Fin.elim0 ({e} 0)`"
   exact Fin.elim0 (e 0)
-  Hint "後続の場合は前問の帰納段階を使います。二番目の引数は {e} から推論できます。"
+  Hint "後続の場合には、第14問の `TextII.finSizeSuccSucc` で帰納法の仮定を使えます。二番目の引数は {e} から推論できます。"
   Hint (hidden := true) "入力例　`exact TextII.finSizeSuccSucc {m} _ {ih} {e}`"
   exact TextII.finSizeSuccSucc m _ ih e
 

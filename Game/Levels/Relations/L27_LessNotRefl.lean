@@ -2,13 +2,13 @@ import Game.Topics.Relations
 
 World "Relations"
 Level 27
-Title "補充演習：厳密な大小関係は反射的でない"
+Title "厳密な大小関係は反射的でない"
 
 Introduction "
 第12問で扱った `≤` と、整数上の `<` を比べます。どの整数も自分自身より小さい、という主張を否定するには何を示せばよいでしょうか。
 "
 
-/-- 補充演習：厳密な大小関係は反射的でない。 -/
+/-- 厳密な大小関係は反射的でない。 -/
 Statement : ¬ TextII.RelRefl TextII.lessRel := by
   Hint "反射性が成立すると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"

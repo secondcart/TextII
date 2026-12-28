@@ -13,7 +13,7 @@ Statement : ∃ g : TextII.NonnegReal → TextII.NonnegReal, g ∘ TextII.square
   Hint "全単射と逆写像の対応の順方向を使って、逆写像の存在を全単射性に帰着します。"
   Hint (hidden := true) "入力例　`apply (TextII.bijectiveIffInverse TextII.squareOnNonneg).mp`"
   apply (TextII.bijectiveIffInverse TextII.squareOnNonneg).mp
-  Hint "前問で証明した全単射性を使います。"
+  Hint "第31問の `TextII.squareOnNonnegBijective` が、必要な全単射性を与えます。"
   Hint (hidden := true) "入力例　`exact TextII.squareOnNonnegBijective`"
   exact TextII.squareOnNonnegBijective
 

@@ -48,7 +48,7 @@ Conclusion "全29回を学び終えました。集合の等号を元で調べる
 Info "Chat で方針を読み、Next hint で入力例を確認できます。Tactics と Theorems には使える操作や定理が表示されます。"
 Languages "ja"
 CaptionShort "命題・論理・集合をLean 4で学ぶ"
-CaptionLong "集合と写像の基礎から Cantor の定理まで、証明を一手ずつ組み立てる日本語のゲームです。"
+CaptionLong "命題の読み方から始めて、集合と写像、無限集合の濃度、ZFC と選択公理、数の構成を学びます。最後に、実数平面と直線の濃度が等しいことを Lean 4 で証明します。"
 
 Dependency Propositions → Connectives
 Dependency Connectives → Implications

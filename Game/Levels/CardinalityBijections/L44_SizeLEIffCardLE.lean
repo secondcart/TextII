@@ -27,7 +27,7 @@ Statement {α β : Type*} [Fintype α] [Fintype β] : TextII.SizeLE α β ↔ Fi
   Hint "要素数の大小を仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "前問の番号の包含写像を利用した定理を使います。"
+  Hint "第43問の `TextII.cardLEToSize` で、要素数の不等式から単射の存在を導きます。"
   Hint (hidden := true) "入力例　`exact TextII.cardLEToSize {h}`"
   exact TextII.cardLEToSize h
 
