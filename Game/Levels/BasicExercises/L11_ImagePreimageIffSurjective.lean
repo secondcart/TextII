@@ -4,26 +4,24 @@ open Set
 
 World "BasicExercises"
 Level 11
-Title "像と逆像の等式と全射性の必要十分条件"
+Title "逆像の像で全射を特徴づける"
 
 Introduction "
-集合への作用から写像の性質を読み取ります。「すべての集合について」と言われたとき、特に一点集合に適用すると、元についての情報を取り出せます。
-
-必要十分条件をまとめます。
+第7問では二つの一点集合を選びました。逆像の像が元に戻るという等式から全射性を読み取るとき、決め手になった集合は何でしたか。
 "
 
-/-- 像と逆像の等式と全射性の必要十分条件。 -/
+/-- 逆像の像で全射を特徴づける。 -/
 Statement {α β : Type*} (f : α → β) : (∀ T : Set β, f '' (f ⁻¹' T) = T) ↔ Function.Surjective f := by
-  Hint "二方向を示します。"
+  Hint "全射性を導く向きと、全射性を使う向きに分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "等式から全射性を得ます。"
+  Hint "全体集合への適用をまとめた第10問の定理を使います。"
   Hint (hidden := true) "入力例　`exact TextII.surjOfImagePreimage {f}`"
   exact TextII.surjOfImagePreimage f
-  Hint "全射性と任意の集合を取ります。"
+  Hint "逆向きには、全射性と任意の終域の部分集合を受け取ります。"
   Hint (hidden := true) "入力例　`intro hf T`"
   intro hf T
-  Hint "目標は `{f} '' {f} ⁻¹' {T} = {T}` です。全射性から等式を得ます。"
+  Hint "全射ならどの集合でも往復できることを第9問から得ます。"
   Hint (hidden := true) "入力例　`exact TextII.reviewImagePreimageOfSurj {f} {hf} {T}`"
   exact TextII.reviewImagePreimageOfSurj f hf T
 
@@ -31,5 +29,8 @@ NewTheorem TextII.surjOfImagePreimage
 
 Conclusion "
 ### 紙の証明
-等式が常に成り立つなら、終域全体に適用してどの元の原像も取れる。逆に全射なら T の各元は逆像の元の像として表せる。像に余分な元は入らないので等式が成立する。
+すべての `T` で逆像の像が `T` に等しければ、第10問のように全体集合を代入して全射性が従います。逆に全射なら第9問の両方向の包含が成立します。第7問では入力を区別するために一点集合を、ここでは全出力を調べるために全体集合を使いました。
+
+### 紙で考える課題
+`f : {1, 2} → {a}` を考えます。`S = {1}`、`T = {2}` のとき、`f(S ∩ T)` と `f(S) ∩ f(T)` を計算してください。終域の任意の部分集合 `U` について `f(f⁻¹(U)) = U` は成り立ちますか。次に、単射でも全射でもない写像を一つ作り、第7問と第11問の等式がそれぞれ崩れる集合を挙げてください。
 "

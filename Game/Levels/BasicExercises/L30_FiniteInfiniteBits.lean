@@ -7,20 +7,18 @@ Level 30
 Title "有限列全体と無限列全体の違い"
 
 Introduction "
-有限列を長さごとに分類する方法と、空列に 0 を割り当てて一文字ずつ符号化する方法を比べます。空列と先頭がある列を区別しましょう。
-
-長さに上限がない有限列全体と、一つの列自体が無限に続く無限列全体は異なります。
+どれほど長い列も許すことと、終わりのない列を許すことには、どんな違いがあるでしょうか。`List Bool` と `TextII.BitSeq` の大きさを比べます。
 "
 
 /-- 有限列全体と無限列全体の違い。 -/
 Statement : Countable (List Bool) ∧ ¬ Countable TextII.BitSeq := by
-  Hint "有限列と無限列の二つの主張に分けます。"
+  Hint "有限列についての主張と無限列についての主張を分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "有限列の符号化を利用した定理です。"
+  Hint "長さを限定しない有限列には、第29問の番号付けが使えます。"
   Hint (hidden := true) "入力例　`exact TextII.binaryListsCountable`"
   exact TextII.binaryListsCountable
-  Hint "第20回の対角線論法の結果です。"
+  Hint "無限列の側では、第20回の対角線論法の結論を呼び出します。"
   Hint (hidden := true) "入力例　`exact TextII.bitSeqNotCountable`"
   exact TextII.bitSeqNotCountable
 
@@ -28,5 +26,5 @@ NewTheorem TextII.binaryListsCountable
 
 Conclusion "
 ### 証明を振り返る
-有限列は長さに上限がなくても、一列ごとに一つの自然数で符号化できます。無限列全体ではどんな列挙にも対角線で漏れが作れるため、非可算になります。
+各列に終わりがあれば、長さに共通の上限がなくても自然数で番号を付けられます。一方、`TextII.BitSeq` は `ℕ → Bool` です。無限列の列挙を与えても、対角成分を反転した列が漏れるため、こちらは非可算です。
 "

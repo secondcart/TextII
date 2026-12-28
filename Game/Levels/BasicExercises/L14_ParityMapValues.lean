@@ -7,20 +7,18 @@ Level 14
 Title "奇数と偶数への振り分け"
 
 Introduction "
-正の自然数 n とビットの組に、2n−1 か 2n という連続した二つの番号を割り当てます。出力の偶奇を見ればどちらの式を使ったか分かります。
-
-まず具体的な計算規則を確認します。
+第13問で番号が正だと分かったので、番号とその証明を組にして `TextII.PosNat` の元を作れます。`TextII.parityMap` の出力から `.val` を取り出すと、ビットごとにどの式が現れますか。
 "
 
 /-- 奇数と偶数への振り分け。 -/
 Statement (n : TextII.PosNat) : (TextII.parityMap (n, false)).val = 2 * n.val - 1 ∧ (TextII.parityMap (n, true)).val = 2 * n.val := by
-  Hint "二つの値を確認します。"
+  Hint "ビットごとの二つの計算に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "奇数への振り分けは定義通りです。"
+  Hint "`false` を渡すと、正である証明を除いた値は定義から決まります。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint "偶数への振り分けも定義通りです。"
+  Hint "`true` の場合も定義の計算だけで両辺が一致します。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
 
@@ -29,5 +27,5 @@ NewTheorem TextII.parityValuePos
 
 Conclusion "
 ### 証明を振り返る
-正の自然数 n に対して `false` には 2n − 1、`true` には 2n を割り当てます。真理値によって同じ番号から奇数と偶数を一つずつ作れます。
+`(n, false)` の番号は `2 * n.val - 1`、`(n, true)` の番号は `2 * n.val` です。`.val` で数の部分を見ると、第13問で扱った計算規則がそのまま現れます。
 "

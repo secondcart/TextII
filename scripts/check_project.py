@@ -121,11 +121,11 @@ for number, name in enumerate(worlds, 1):
     imports = re.findall(r'^import Game\.Levels\.'+name+r'\.(\w+)$', world_text, re.M)
     assert imports == [p.stem for p in files], name
     assert not re.search(r'(?:定理|補題|命題|演習|問題|例)\s*\d+\.\d+', world_text), world
-    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms'):
+    if name in ('Relations', 'EquivalenceRelations', 'OrderRelations', 'Maps', 'Bijections', 'ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms', 'BasicExercises'):
         summary = world_text.split('Conclusion "\n', 1)[1].split('\n"', 1)[0]
         final_solution = sections[-1].split('<details>', 1)[1].split('</details>', 1)[0]
         assert summary.replace('### ', '#### ').replace('../advancedexercises', 'world29.md').replace('../naivesettheory', 'world22.md').replace('../zfcaxioms', 'world23.md').replace('../choiceaxiom', 'world24.md').replace('../naturalconstruction', 'world25.md').replace('../countablesets', 'world19.md').replace('../numberconstruction', 'world26.md').replace('../structureisomorphisms', 'world27.md').replace('../basicexercises', 'world28.md') in final_solution, (world, 'summary')
-    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms'):
+    if name in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms', 'BasicExercises'):
         starts = [f.read_text(encoding='utf-8').split('Introduction "', 1)[1].strip().splitlines()[0] for f in files]
         assert len(set(starts)) == len(starts), f'Repeated opening in {name}'
     counts[name] = len(files)
@@ -212,7 +212,8 @@ for number, name in enumerate(worlds, 1):
                 or (name == 'ChoiceAxiom' and i in (12, 22, 32, 42))
                 or (name == 'NaturalConstruction' and i in (7, 20, 44))
                 or (name == 'NumberConstruction' and i in (8, 25, 44, 63))
-                or (name == 'StructureIsomorphisms' and i in (8, 16, 30, 35))):
+                or (name == 'StructureIsomorphisms' and i in (8, 16, 30, 35))
+                or (name == 'BasicExercises' and i in (11, 20, 29))):
             # The exercise stays visible while both solutions can be opened independently.
             recap_md, question = recap_md.split('\n\n### 紙で考える課題\n')
             lesson, exercise = section.split('\n\n### 紙で考える課題\n\n')
@@ -245,6 +246,24 @@ for number, name in enumerate(worlds, 1):
                             values = (p, q, implication, not p, not q, premises, not premises or not q)
                     truth_table.append(['真' if v else '偽' for v in values])
                 assert rows == truth_table, (file, 'truth table')
+            if name == 'BasicExercises':
+                if i == 11:
+                    assert all(part in answer for part in ('f(S ∩ T) = ∅', 'f(S) ∩ f(T) = {a}', 'g⁻¹(U) = ∅')), file
+                if i == 20:
+                    for n in range(1, 5):
+                        assert f'| {n} | {2*n-1} | {n-1} | {2*n} | −{n} |' in answer, file
+                    assert 'TextII.intCode' in answer, file
+                if i == 29:
+                    # Reconstruct each word by decoding the leading bit, including both orders.
+                    assert '| 0 | なし | — | `[]` |' in answer, file
+                    words = [[]]
+                    for m in range(1, 7):
+                        bit, k = ('false' if m % 2 else 'true'), (m-1)//2
+                        words.append([bit, *words[k]])
+                        word = ', '.join(words[m])
+                        assert f'| {m} | `{bit}` | {k} | `[{word}]` |' in answer, file
+                    assert '強い帰納法' in answer and '全射' in answer, file
+                    assert '(world28-binary-code.svg)' in answer and (root/'docs/world28-binary-code.svg').is_file()
             if name == 'StructureIsomorphisms':
                 concepts = {
                     8: ('n+1', '-n', '順序', '加法'),
@@ -609,9 +628,11 @@ for number, name in enumerate(worlds, 1):
                 assert n in active[kind], (file, n, 'new declaration in statement not yet unlocked')
         if (name, i) == ('CompositionQuotients', 11):
             assert '`s.r a b`' in intro and '`s a b`' in intro, file
-        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms'):
+        if name in ('CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms', 'BasicExercises'):
             tactics = [t.strip() for _, _, t in groups]
-            assert 'Exercise' not in file.stem and not re.search(r'exercise(?:19|20|21)_|cantorExercise', src), file
+            # BasicExercises has descriptive names ending in Exercise, without a textbook number.
+            label = file.stem.removesuffix('Exercise') if name == 'BasicExercises' else file.stem
+            assert 'Exercise' not in label and not re.search(r'exercise(?:19|20|21)_|cantorExercise', src), file
             assert not re.search(
                 r'ここで示すのは|式を整理して|途中で.*どの条件に|終域の元を先に固定|二つの入力に対して出力が等しいと仮定'
                 r'|等号の両辺を定義どおりに|左側から右側を導くとき|否定の中身を|最初に選ぶ対象と|まず手で候補を'
@@ -629,6 +650,25 @@ for number, name in enumerate(worlds, 1):
                 assert not any('apply Set.ext' in t for t in tactics), file
             else:
                 assert not any('fun ' in t or t == 'apply Set.ext' for t in tactics), file
+        if name == 'BasicExercises':
+            assert not re.search(r'記述式の翻訳|補充演習|一つ前の問題|自然数は1から始まります', intro), file
+            assert not re.search(r'(?:である|となる|従う|得られる|分かる|成り立つ|できる|一致する|得る|とする)。', recap), file
+            restrictions = {5: 'imageInterOfInjective', 8: 'imagePreimageSubset', 9: 'imagePreimageOfSurjective',
+                            31: 'cantorNoEquiv', 32: 'noRussellObject', 39: 'negNotMonotone'}
+            expected_bans = ['TextII.' + restrictions[i]] if i in restrictions else []
+            assert re.findall(r'^DisabledTheorem (.+)$', src, re.M) == expected_bans, file
+            if i == 16:
+                assert 'have hv := congrArg Subtype.val h' in tactics, file
+            if i in (21, 22):
+                assert 'infer_instance' in recap and ('有限' if i == 21 else '可算') in recap, file
+            if i == 31:
+                assert 'exact TextII.cantorNoSurj e e.surjective' in tactics, file
+            if i == 32:
+                assert 'by_cases hmem : E R R' in tactics and '共通のヒント' not in src, file
+                assert '第22回第27問' in recap and '排中律' in recap, file
+            if i == 39:
+                assert '¬ Monotone TextII.negEquiv' in goal, file
+                assert '第29回「発展演習」' in summary and '排中律' in summary, world
         if name == 'StructureIsomorphisms':
             if i in (5, 23, 26, 27, 33, 35):
                 assert recap.startswith('### 紙の証明\n'), file
@@ -1008,7 +1048,7 @@ for folder in ('Topics', 'Doc'):
                     own_note = key in passage and any(
                         key in line.split()[1:] for line in level.read_text(encoding='utf-8').splitlines()
                         if line.startswith('NewDefinition '))
-                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms')
+                    if (topic.stem != level.parent.name or topic.stem in ('ImagesPreimages', 'CompositionQuotients', 'FiniteInfinite', 'CardinalityBijections', 'CountableSets', 'UncountableSets', 'CantorTheorem', 'NaiveSetTheory', 'ZFCAxioms', 'ChoiceAxiom', 'NaturalConstruction', 'NumberConstruction', 'StructureIsomorphisms', 'BasicExercises')
                             or (declaration not in source and not own_note)):
                         copies.add((topic.name, key, level.name))
                     else:
@@ -1029,7 +1069,6 @@ legacy_limits = {
     'Doc/Propositions.lean': 9,
     'Doc/Quantifiers.lean': 6,
     'Topics/AdvancedExercises.lean': 52,
-    'Topics/BasicExercises.lean': 46,
     'Topics/Connectives.lean': 3,
     'Topics/EquivalenceRelations.lean': 4,
     'Topics/Inference.lean': 2,
@@ -1258,7 +1297,8 @@ topics24 = (root/'Game/Topics/ChoiceAxiom.lean').read_text(encoding='utf-8')
 topics25 = (root/'Game/Topics/NaturalConstruction.lean').read_text(encoding='utf-8')
 topics26 = (root/'Game/Topics/NumberConstruction.lean').read_text(encoding='utf-8')
 topics27 = (root/'Game/Topics/StructureIsomorphisms.lean').read_text(encoding='utf-8')
-for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32), (topics22, 27), (topics23, 43), (topics24, 59), (topics25, 55), (topics26, 116), (topics27, 53)]:
+topics28 = (root/'Game/Topics/BasicExercises.lean').read_text(encoding='utf-8')
+for topic, count in [(topics13, 34), (topics14, 43), (topics15, 35), (topics16, 36), (topics17, 50), (topics18, 70), (topics19, 79), (topics20, 80), (topics21, 32), (topics22, 27), (topics23, 43), (topics24, 59), (topics25, 55), (topics26, 116), (topics27, 53), (topics28, 46)]:
     entries = re.findall(r'/--((?:(?!-/)[\s\S])*?)-/\n(?:Definition|Theorem)Doc (\S+) as ', topic)
     assert len(entries) == len({key for _, key in entries}) == count
     for description, key in entries:
@@ -1466,7 +1506,6 @@ for i, lemma in [(1, 'shiftLeftInv'), (2, 'shiftRightInv'), (3, 'shiftBijective'
 assert len(list((root/'Game/Levels/StructureIsomorphisms').glob('L*.lean'))) == 39
 assert re.findall(r'^import (.+)$', topics27, re.M) == ['Game.Topics.NumberConstruction', 'Mathlib.Algebra.Group.Equiv.Defs', 'Mathlib.Order.Hom.Basic']
 assert not re.search(r'^\s*axiom\s+', topics27, re.M)
-topics28 = (root/'Game/Topics/BasicExercises.lean').read_text(encoding='utf-8')
 for i, lemma in [(1, 'reviewInterDiff'), (2, 'reviewRealNoMaximum'), (3, 'reviewSmallerPositive'), (4, 'reviewRationalSquareLogical'), (5, 'reviewImageInterOfInj'), (6, 'injOfImageInter'), (7, 'imageInterIffInjective'), (8, 'reviewImagePreimageSubset'), (9, 'reviewImagePreimageOfSurj'), (10, 'surjOfImagePreimage'), (11, 'imagePreimageIffSurjective'), (12, 'reviewClassEqIff'), (13, 'parityValuePos'), (14, 'parityMapValues'), (15, 'parityValueInj'), (16, 'parityInj'), (17, 'parityEvenPreimage'), (18, 'parityOddPreimage'), (19, 'paritySurj'), (20, 'parityBijective'), (21, 'fixedLengthFinite'), (22, 'binaryWordsCountable'), (23, 'binaryCodeExample'), (24, 'binaryCodeConsPos'), (25, 'binaryCodeConsEq'), (26, 'binaryCodeNil'), (27, 'binaryCodeStep'), (28, 'binaryCodeInj'), (29, 'binaryListsCountable'), (30, 'finiteInfiniteBits'), (31, 'noPowerBijection'), (32, 'russellImpossible'), (33, 'intAddExercise'), (34, 'intMulExercise'), (35, 'negInv'), (36, 'negEquivBijective'), (37, 'negPreservesAdd'), (38, 'negAddIso'), (39, 'negNotMonotone')]:
     example = expected[920+i-1]
     assert example.replace('example ', 'theorem '+lemma+' ', 1)+'\n' in topics28, lemma

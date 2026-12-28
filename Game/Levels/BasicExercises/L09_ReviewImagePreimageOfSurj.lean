@@ -4,44 +4,43 @@ open Set
 
 World "BasicExercises"
 Level 9
-Title "全射なら等式が成立"
+Title "全射なら逆像の像は元の集合に等しい"
 
 Introduction "
-集合への作用から写像の性質を読み取ります。「すべての集合について」と言われたとき、特に一点集合に適用すると、元についての情報を取り出せます。
-
-全射性は逆方向の包含に必要です。
+第8問の包含を逆向きにも示すには、`T` の各元に何があればよいでしょうか。結論を直接与える定理を使わず、全射性から入力を探しましょう。
 "
 
-/-- 全射なら等式が成立。 -/
+/-- 全射なら逆像の像は元の集合に等しい。 -/
 Statement {α β : Type*} (f : α → β) (hf : Function.Surjective f) (T : Set β) : f '' (f ⁻¹' T) = T := by
-  Hint "相互包含に分けます。"
+  Hint "等号を二つの包含から示します。"
   Hint (hidden := true) "入力例　`apply Set.Subset.antisymm`"
   apply Set.Subset.antisymm
-  Hint "目標は `{f} '' {f} ⁻¹' {T} ⊆ {T}` です。先ほどの包含を使います。"
+  Hint "写し直した値が外には出ないことは、第8問で確かめました。"
   Hint (hidden := true) "入力例　`exact TextII.reviewImagePreimageSubset {f} {T}`"
   exact TextII.reviewImagePreimageSubset f T
-  Hint "逆方向の元を取ります。"
+  Hint "今度は元の集合から任意の出力を取ります。"
   Hint (hidden := true) "入力例　`intro y hy`"
   intro y hy
-  Hint (strict := true) "全射性で原像を選びます。"
+  Hint (strict := true) "全射性にその出力を渡し、入力を一つ取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`rcases {hf} {y} with ⟨x, hxy⟩`"
   rcases hf y with ⟨x, hxy⟩
-  Hint "像の所属を示す証人にします。"
+  Hint "取り出した入力と等式を像の所属に使い、逆像への所属だけを残します。"
   Hint (hidden := true) "入力例　`refine ⟨{x}, ?_, {hxy}⟩`"
   refine ⟨x, ?_, hxy⟩
-  Hint "逆像の所属を展開します。目標を定義の中身で読み替えます。"
+  Hint "逆像の条件を出力についての所属に直します。"
   Hint (hidden := true) "入力例　`change {f} {x} ∈ {T}`"
   change f x ∈ T
-  Hint "原像の値を書き換えます。"
+  Hint "全射性から得た等式で出力を書き換えます。"
   Hint (hidden := true) "入力例　`rw [{hxy}]`"
   rw [hxy]
-  Hint "目標は `{y} ∈ {T}` です。元の所属条件です。"
+  Hint "最初に選んだ出力の所属を使います。"
   Hint (hidden := true) "入力例　`exact {hy}`"
   exact hy
 
 NewTheorem TextII.reviewImagePreimageSubset
+DisabledTheorem TextII.imagePreimageOfSurjective
 
 Conclusion "
 ### 紙の証明
-逆像を再び写した集合は常に T に含まれる。逆に T の元 y を一つ取ると、全射性より f(x) = y となる x がある。この x は T の逆像に属するから、y はその像に含まれる。
+逆像の像は第8問より `T` に含まれます。逆に `y ∈ T` なら、全射性から `f x = y` となる `x` を選べます。`f x ∈ T` なので `x` は逆像に入り、`y` はその像に戻ります。
 "

@@ -4,29 +4,27 @@ open Set
 
 World "BasicExercises"
 Level 13
-Title "番号が正である"
+Title "ビットに割り当てる番号の正値性"
 
 Introduction "
-正の自然数 n とビットの組に、2n−1 か 2n という連続した二つの番号を割り当てます。出力の偶奇を見ればどちらの式を使ったか分かります。
-
-自然数は1から始まります。`false`を0、`true`を1とみなします。
+正の自然数 `n` に対し、`false` に `2n − 1`、`true` に `2n` を割り当てます。どちらの番号も正になるでしょうか。Lean の `ℕ` には `0` も含まれるので、ここでは `0 < n` を仮定します。
 "
 
-/-- 番号が正である。 -/
+/-- ビットに割り当てる番号の正値性。 -/
 Statement (n : ℕ) (hn : 0 < n) (b : Bool) : 0 < TextII.parityValue n b := by
-  Hint "ビットの二通りを考えます。"
+  Hint "ビットを二通りに分けて、引き算がある方から調べます。"
   Hint (hidden := true) "入力例　`cases {b}`"
   cases b
-  Hint "`false`の場合の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint "`false` の規則で、正であることを示す式を書き出します。"
   Hint (hidden := true) "入力例　`change 0 < 2 * {n} - 1`"
   change 0 < 2 * n - 1
-  Hint "nの正値性から従います。"
+  Hint "自然数の引き算でも 0 で止まらない理由に、入力が正という仮定を使います。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint "`true`の場合の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint "`true` の規則は二倍だけです。"
   Hint (hidden := true) "入力例　`change 0 < 2 * {n}`"
   change 0 < 2 * n
-  Hint "nの正値性から従います。"
+  Hint "正の数を二倍した結果の正値性を示します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 
@@ -35,5 +33,5 @@ NewTheorem TextII.reviewClassEqIff
 
 Conclusion "
 ### 紙の証明
-n は正の自然数だから 1 以上である。ビットが `false` なら番号は 2n−1 で 1 以上、`true` なら 2n で 2 以上となる。どちらも正の番号である。
+`n ≥ 1` なので `2n ≥ 2` です。したがって `2n − 1 ≥ 1` であり、`2n` も正です。`n = 0` を許すと、自然数の引き算では両方の番号が 0 になってしまいます。
 "

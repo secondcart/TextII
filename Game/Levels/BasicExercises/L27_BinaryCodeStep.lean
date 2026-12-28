@@ -7,35 +7,33 @@ Level 27
 Title "有限列の符号化：帰納段階"
 
 Introduction "
-有限列を長さごとに分類する方法と、空列に 0 を割り当てて一文字ずつ符号化する方法を比べます。空列と先頭がある列を区別しましょう。
-
-帰納法の仮定は任意の比較対象 r に使える形です。二つの列の残りが一致することを示します。
+左の列が `b :: l` のとき、右の列からも先頭を外すと、比較相手が変わります。第26問で `∀ r` を性質に含めたことが、どの時点で役に立つでしょうか。
 "
 
 /-- 有限列の符号化：帰納段階。 -/
 Statement (b : Bool) (l : List Bool) (ih : ∀ r : List Bool, TextII.binaryCode l = TextII.binaryCode r → l = r) : ∀ r : List Bool, TextII.binaryCode (b :: l) = TextII.binaryCode r → b :: l = r := by
-  Hint "任意の比較対象と符号の等号を取ります。"
+  Hint "新しい比較相手と符号の等号を受け取ります。"
   Hint (hidden := true) "入力例　`intro r h`"
   intro r h
-  Hint "比較対象が空かどうかを分けます。"
+  Hint "右の列が空か、先頭を持つかで分けます。"
   Hint (hidden := true) "入力例　`rcases {r} with _ | ⟨c, {r}⟩`"
   rcases r with _ | ⟨c, r⟩
-  Hint (strict := true) "空でない列の符号が正であることを使います。"
+  Hint (strict := true) "空の場合、左の符号について第24問の不等式を用意します。"
   Hint (hidden := true) (strict := true) "入力例　`have hp := TextII.binaryCodeConsPos {b} {l}`"
   have hp := TextII.binaryCodeConsPos b l
-  Hint "右側の空列の符号を0にします。仮定の型を定義の中身で読み替えます。"
+  Hint "仮定の右辺を空列の符号に直します。"
   Hint (hidden := true) "入力例　`change TextII.binaryCode ({b} :: {l}) = 0 at {h}`"
   change TextII.binaryCode (b :: l) = 0 at h
-  Hint "整数の等式や不等式をまとめ、両立するかを計算で調べましょう。"
+  Hint "正の符号と 0 が一致する矛盾を示します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint (strict := true) "先頭と残りの符号が等しいことを取り出します。"
+  Hint (strict := true) "両方に先頭があるので、第25問から先頭の等号と残りの符号の等号を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`rcases TextII.binaryCodeConsEq {b} {c} {l} {r} {h} with ⟨hbc, ht⟩`"
   rcases TextII.binaryCodeConsEq b c l r h with ⟨hbc, ht⟩
-  Hint (strict := true) "残りの列について帰納法の仮定を適用します。"
+  Hint (strict := true) "右の列の残りを新たな比較相手として、帰納法の仮定を使います。"
   Hint (hidden := true) (strict := true) "入力例　`have hl := {ih} {r} {ht}`"
   have hl := ih r ht
-  Hint "先頭と残りが一致するので列が等しいです。"
+  Hint "先頭と残りの列の等号で書き換え、列全体の一致を示します。"
   Hint (hidden := true) "入力例　`rw [{hbc}, {hl}]`"
   rw [hbc, hl]
 
@@ -43,5 +41,5 @@ NewTheorem TextII.binaryCodeNil
 
 Conclusion "
 ### 証明を振り返る
-同じ符号から先頭の一致と残りの符号の一致を得ます。残りの列に帰納仮定を使えば、先頭を戻した列全体も一致します。
+右が空なら符号の正値性に反します。右が `c :: r` なら、第25問により `b = c` で、`l` と `r` の符号も一致します。帰納法の仮定は任意の比較相手に使えるので、`c :: r` から先頭を外した `r` にも適用でき、`l = r` が得られます。
 "

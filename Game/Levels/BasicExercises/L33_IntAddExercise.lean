@@ -7,23 +7,21 @@ Level 33
 Title "商型上の整数の加法"
 
 Introduction "
-整数の演算を代表元の組で計算します。右辺と成分ごとに一致しなくても、同じ差を表していれば商型では等しくなります。
-
-第26回の `MyInt` と `intAdd` を再利用します。結果は整数0です。
+第26回で作った整数に戻りましょう。`(1, 4)` と `(5, 2)` の表す整数を足したとき、得られる組が `(0, 0)` と違っても、同じ整数になるのはなぜでしょうか。
 "
 
 /-- 商型上の整数の加法。 -/
 Statement : TextII.intAdd (TextII.mkInt (1, 4)) (TextII.mkInt (5, 2)) = TextII.mkInt (0, 0) := by
-  Hint "代表元上の加法を計算します。目標を定義の中身で読み替えます。"
+  Hint "加法の定義に従って各成分を足し、左辺を一つの組の類に直します。"
   Hint (hidden := true) "入力例　`change TextII.mkInt (6, 6) = TextII.mkInt (0, 0)`"
   change TextII.mkInt (6, 6) = TextII.mkInt (0, 0)
-  Hint "同値類の等号を代表元の関係に帰着します。"
+  Hint "商の元の等号を `Quotient.sound` で代表元の関係に戻します。"
   Hint (hidden := true) "入力例　`apply Quotient.sound`"
   apply Quotient.sound
-  Hint "整数の同値関係を自然数の等号に展開します。"
+  Hint "`TextII.intRel` を交差和の等式で書きます。"
   Hint (hidden := true) "入力例　`change 6 + 0 = 6 + 0`"
   change 6 + 0 = 6 + 0
-  Hint "数値を確認します。"
+  Hint "両辺の自然数の和を計算します。"
   Hint (hidden := true) "入力例　`norm_num`"
   norm_num
 
@@ -31,5 +29,5 @@ NewTheorem TextII.russellImpossible
 
 Conclusion "
 ### 紙の証明
-代表元の対応する成分どうしを加えると (1+5,4+2) = (6,6) を得る。両成分が等しいので差は 0 である。実際に (0,0) との交差和はともに 6 なので同じ整数を表す。
+成分ごとに足して `(6, 6)` を得ます。`(0, 0)` と比べると交差和はともに `6 + 0` です。したがって二つの組は同値で、求める和は零の類です。
 "

@@ -4,26 +4,24 @@ open Set
 
 World "BasicExercises"
 Level 7
-Title "像の共通部分と単射性の必要十分条件"
+Title "共通部分の像で単射を特徴づける"
 
 Introduction "
-集合への作用から写像の性質を読み取ります。「すべての集合について」と言われたとき、特に一点集合に適用すると、元についての情報を取り出せます。
-
-二方向で何を仮定し何を示すのかを確認します。
+第5問と第6問を組み合わせると、集合の像だけを使って単射をどう特徴づけられますか。両辺のどちらを仮定するかで、使う定理が変わります。
 "
 
-/-- 像の共通部分と単射性の必要十分条件。 -/
+/-- 共通部分の像で単射を特徴づける。 -/
 Statement {α β : Type*} (f : α → β) : (∀ S T : Set α, f '' (S ∩ T) = f '' S ∩ f '' T) ↔ Function.Injective f := by
-  Hint "二方向の含意に分けます。"
+  Hint "同値を順方向と逆方向に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "集合の等式から単射性を得る補助定理を使います。"
+  Hint "任意の二集合についての等式から単射性を導いたのはどちらの問題でしょうか。"
   Hint (hidden := true) "入力例　`exact TextII.injOfImageInter {f}`"
   exact TextII.injOfImageInter f
-  Hint "単射性と任意の二集合を取ります。"
+  Hint "逆方向では単射性を仮定してから、二集合を受け取ります。"
   Hint (hidden := true) "入力例　`intro hf S T`"
   intro hf S T
-  Hint "単射性から等号を得る補助定理を使います。"
+  Hint "単射のもとでの等式を第5問から得ます。"
   Hint (hidden := true) "入力例　`exact TextII.reviewImageInterOfInj {f} {hf} {S} {T}`"
   exact TextII.reviewImageInterOfInj f hf S T
 
@@ -31,5 +29,5 @@ NewTheorem TextII.injOfImageInter
 
 Conclusion "
 ### 紙の証明
-すべての集合で等式が成り立つなら、二つの一点集合に適用して単射性を得る。逆に単射なら、両方の像から得た同じ値の原像は一致し、共通部分の像に入る。反対の包含は常に成り立つ。
+任意の二集合で共通部分の像が像の共通部分に等しければ、第6問の一点集合の議論により単射です。逆に単射なら、第5問によりすべての二集合で等式が成立します。
 "

@@ -4,27 +4,28 @@ open Set
 
 World "BasicExercises"
 Level 31
-Title "Cantorの定理と全単射の不存在"
+Title "冪集合への全射がなければ全単射もない"
 
 Introduction "
-第21回のCantorの定理を適切に再利用しましょう。今回は濃度の不等号ではなく等しくないことだけが目標です。
+第21回で、どんな型からもその冪集合への全射は作れないと分かりました。`α ≃ Set α` の元が一つあると、どこで矛盾するでしょうか。全単射の不存在を直接述べる定理は使わず、全射の不存在を使いましょう。
 "
 
-/-- Cantorの定理と全単射の不存在。 -/
+/-- 冪集合への全射がなければ全単射もない。 -/
 Statement (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
-  Hint "全単射の存在を仮定します。"
+  Hint "冪集合への全単射が存在すると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "全単射を取り出します。"
+  Hint "`Nonempty` の中から全単射を一つ取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨e⟩`"
   rcases h with ⟨e⟩
-  Hint "Cantorの定理は冪集合への全射を否定します。"
+  Hint "第21回第8問の `TextII.cantorNoSurj` に、取り出した写像とその全射性を渡します。"
   Hint (hidden := true) "入力例　`exact TextII.cantorNoSurj {e} {e}.surjective`"
   exact TextII.cantorNoSurj e e.surjective
 
 NewTheorem TextII.finiteInfiniteBits
+DisabledTheorem TextII.cantorNoEquiv
 
 Conclusion "
 ### 紙の証明
-仮に集合とその冪集合の間に全単射があるとすると、その写像は特に全射である。しかし Cantor の対角集合は必ずその像から漏れる。よって全単射は存在しない。
+`α` と `Set α` の間に全単射があれば、それは特に `α` から `Set α` への全射です。しかし、どの写像にもその像から漏れる対角集合があるので、全射は存在しません。したがって全単射も存在しません。
 "

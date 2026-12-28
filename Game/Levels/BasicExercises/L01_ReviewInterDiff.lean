@@ -4,40 +4,40 @@ open Set
 
 World "BasicExercises"
 Level 1
-Title "集合演算と要素追跡"
+Title "共通部分と差集合の括弧を移す"
 
 Introduction "
-要素追跡で証明しましょう。集合の等号と連言の組み立て方を思い出してください。まず自分で最初の一手を考えてみましょう。
+`B` から `C` を除いて `A` との共通部分を取るとき、`C` を除く操作を最後に回してもよいでしょうか。元を一つ固定して、三つの所属条件がどうまとまるか比べましょう。
 "
 
-/-- 集合演算と要素追跡。 -/
+/-- 共通部分と差集合の括弧を移す。 -/
 Statement {α : Type*} (A B C : Set α) : A ∩ (B \ C) = (A ∩ B) \ C := by
-  Hint "集合の等号を元の所属条件に帰着します。"
+  Hint "外延性を使い、二つの集合に同じ元が入るか比べます。"
   Hint (hidden := true) "入力例　`ext x`"
   ext x
-  Hint "同値を二方向に分けます。最初は `{x} ∈ {A} ∩ ({B} \\ {C}) → {x} ∈ ({A} ∩ {B}) \\ {C}` です。"
+  Hint "所属の同値を二つの含意に分けます。"
   Hint (hidden := true) "入力例　`constructor`"
   constructor
-  Hint "左側の所属を仮定します。"
+  Hint "左辺に属するという仮定を置きます。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "三つの所属条件に分解します。"
+  Hint "まず共通部分を、続いて差集合の条件を分解します。"
   Hint (hidden := true) "入力例　`rcases {hx} with ⟨ha, hb, hc⟩`"
   rcases hx with ⟨ha, hb, hc⟩
-  Hint "連言の組み立て方を変えます。"
+  Hint "二つの所属を先に組にし、最後に非所属を添えます。"
   Hint (hidden := true) "入力例　`exact ⟨⟨{ha}, {hb}⟩, {hc}⟩`"
   exact ⟨⟨ha, hb⟩, hc⟩
-  Hint "右側の所属を仮定します。"
+  Hint "今度は右辺から左辺へ戻ります。"
   Hint (hidden := true) "入力例　`intro hx`"
   intro hx
-  Hint "三つの条件を取り出します。"
+  Hint "差集合の左側にある共通部分をさらに分解します。"
   Hint (hidden := true) "入力例　`rcases {hx} with ⟨⟨ha, hb⟩, hc⟩`"
   rcases hx with ⟨⟨ha, hb⟩, hc⟩
-  Hint "左側の所属条件を組み立てます。"
+  Hint "後ろの二条件を一組にすれば、左辺の所属になります。"
   Hint (hidden := true) "入力例　`exact ⟨{ha}, {hb}, {hc}⟩`"
   exact ⟨ha, hb, hc⟩
 
 Conclusion "
 ### 紙の証明
-左辺に入るための条件は、A に属し、さらに B に属して C に属さないことである。右辺では A と B の両方に属し、C に属さないことを求める。連言の括り方を変えただけなので二つの集合は等しい。
+左辺の元は `A` と `B` に属し、`C` には属しません。最初の二条件をまとめると `A ∩ B` の元であり、そこから `C` を除いても残ります。逆に右辺の元は、`A` に属し、かつ `B` に属して `C` に属さないので、左辺にも入ります。
 "

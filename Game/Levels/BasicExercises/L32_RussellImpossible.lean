@@ -4,41 +4,45 @@ open Set
 
 World "BasicExercises"
 Level 32
-Title "Russellの逆理を二つの場合に分ける"
+Title "Russell の逆理を二つの場合に分ける"
 
 Introduction "
-抽象的な所属関係 E を使います。Cantorの定理では全射性を否定し、ここでは対象の存在を否定します。
+第31問の対角集合では「自分の行に自分が入るか」を調べました。`E x R` を「`x` は `R` に属する」と読むと、`R` 自身を代入したとき、どんな同値が現れるでしょうか。第22回の不存在定理を使わず、今回は `by_cases` で両方の枝をたどります。
 "
 
-/-- Russellの逆理を二つの場合に分ける。 -/
+/-- Russell の逆理を二つの場合に分ける。 -/
 Statement {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R ↔ ¬ E x x := by
-  Hint "そのような対象が存在すると仮定します。"
+  Hint "条件を満たす対象が存在すると仮定します。"
   Hint (hidden := true) "入力例　`intro h`"
   intro h
-  Hint "対象と所属条件を取り出します。"
+  Hint "その対象と、すべての対象に対する所属条件を取り出します。"
   Hint (hidden := true) "入力例　`rcases {h} with ⟨R, hR⟩`"
   rcases h with ⟨R, hR⟩
-  Hint (strict := true) "自身を代入します。"
+  Hint (strict := true) "所属条件の変数に、今取り出した対象自身を代入します。"
   Hint (hidden := true) (strict := true) "入力例　`have hself : {E} {R} {R} ↔ ¬ {E} {R} {R} := {hR} {R}`"
   have hself : E R R ↔ ¬ E R R := hR R
-  Hint (strict := true) "自己所属するかどうかで場合分けします。"
+  Hint (strict := true) "自己所属が成り立つかどうかで場合を分けます。"
   Hint (hidden := true) (strict := true) "入力例　`by_cases hmem : {E} {R} {R}`"
   by_cases hmem : E R R
-  Hint (strict := true) "順方向から非所属が得られます。"
+  Hint (strict := true) "自己所属する枝では、同値の順方向からその否定を導きます。"
   Hint (hidden := true) (strict := true) "入力例　`have hn : ¬ {E} {R} {R} := {hself}.mp {hmem}`"
   have hn : ¬ E R R := hself.mp hmem
-  Hint "所属と非所属が矛盾します。"
+  Hint "導いた否定に自己所属の証明を渡します。"
   Hint (hidden := true) "入力例　`exact {hn} {hmem}`"
   exact hn hmem
-  Hint (strict := true) "逆方向から所属が得られます。"
-  Hint (hidden := true) (strict := true) "入力例　`have hp : {E} {R} {R} := {hself}.mpr {hmem}`"
-  have hp : E R R := hself.mpr hmem
-  -- 第6手と共通のヒント（変数名はゴールに合わせて表示）
-  exact hmem hp
+  Hint (strict := true) "自己所属しない枝では、その否定をゴールに適用して、自己所属を示す問題に戻します。"
+  Hint (hidden := true) (strict := true) "入力例　`apply {hmem}`"
+  apply hmem
+  Hint "同値の逆方向に、この枝で仮定した非所属を渡します。"
+  Hint (hidden := true) "入力例　`exact {hself}.mpr {hmem}`"
+  exact hself.mpr hmem
 
 NewTheorem TextII.noPowerBijection
+DisabledTheorem TextII.noRussellObject
 
 Conclusion "
 ### 紙の証明
-条件を満たす R があるとし、自分自身に属するかで分ける。属すれば定義から属さない。属さなければ定義の逆向きから属する。両方の場合で矛盾するから R は存在しない。
+条件を `R` 自身に適用すると `E R R ↔ ¬ E R R` です。自己所属すると仮定すると、順方向から自己所属が否定されます。自己所属しないと仮定すると、逆方向から自己所属が従います。両方の枝で矛盾します。
+
+ここでの `by_cases` は任意の命題に対する排中律を使います。第22回第27問の方法なら、順方向でまず非所属を証明してから逆方向を使えるので、排中律は要りません。
 "

@@ -7,20 +7,18 @@ Level 37
 Title "符号反転は加法を保つ"
 
 Introduction "
-符号を反転すると、もう一度反転して元に戻せます。加法と順序については各々の定義に従って保存されるかを調べてください。
-
-加法を保つことを証明します。逆写像も同じ写像なので加法を保ちます。
+第36問の全単射について、和の符号を反転する操作と、それぞれの符号を反転して足す操作は一致するでしょうか。
 "
 
 /-- 符号反転は加法を保つ。 -/
 Statement : TextII.PreservesAdd TextII.negEquiv := by
-  Hint "二つの整数を取ります。"
+  Hint "加法を保つという条件に、二つの整数を入れます。"
   Hint (hidden := true) "入力例　`intro m n`"
   intro m n
-  Hint "符号反転の定義を展開します。目標を定義の中身で読み替えます。"
+  Hint "`TextII.negEquiv` を符号反転の式に戻します。"
   Hint (hidden := true) "入力例　`change -({m} + {n}) = -{m} + -{n}`"
   change -(m + n) = -m + -n
-  Hint "整数の演算の性質を使います。"
+  Hint "分配法則で確かめられる等式を `ring` で示します。"
   Hint (hidden := true) "入力例　`ring`"
   ring
 
@@ -28,5 +26,5 @@ NewTheorem TextII.negEquivBijective
 
 Conclusion "
 ### 紙の証明
-m+n と (−m)+(−n) の和を取る。整数の和の順序を入れ替えれば、m と −m、n と −n が相殺して 0 になる。したがって (−m)+(−n) は m+n の加法逆元である。
+任意の整数 `m, n` について、和の符号を反転すると `−(m + n) = (−m) + (−n)` です。これは各整数の符号を反転してから加えた値と一致するので、加法を保ちます。
 "

@@ -6782,7 +6782,7 @@ example {α β γ : Type*} [Add α] [Add β] [Add γ] (h₁ : TextII.AddIsoExist
 example : TextII.AddIsoExists ℤ TextII.EvenInt := by
   exact ⟨TextII.evenAddEquiv⟩
 
--- 28.1 集合演算と要素追跡
+-- 28.1 共通部分と差集合の括弧を移す
 example {α : Type*} (A B C : Set α) : A ∩ (B \ C) = (A ∩ B) \ C := by
   ext x
   constructor
@@ -6806,7 +6806,7 @@ example : ∀ ε : ℝ, 0 < ε → ∃ y : ℝ, 0 < y ∧ y < ε := by
   linarith
   linarith
 
--- 28.4 有理数解の不存在の二つの表現
+-- 28.4 有理数解がないことの二つの表し方
 example : (¬ ∃ x : ℚ, x ^ 2 = 2) ↔ (∀ x : ℚ, x ^ 2 ≠ 2) := by
   constructor
   intro h x hx
@@ -6815,7 +6815,7 @@ example : (¬ ∃ x : ℚ, x ^ 2 = 2) ↔ (∀ x : ℚ, x ^ 2 ≠ 2) := by
   rcases he with ⟨x, hx⟩
   exact h x hx
 
--- 28.5 単射なら像の共通部分の等式が成立
+-- 28.5 単射は共通部分を保つ
 example {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set α) : f '' (S ∩ T) = f '' S ∩ f '' T := by
   apply Set.Subset.antisymm
   exact TextII.imageInterSubset f S T
@@ -6826,7 +6826,7 @@ example {α β : Type*} (f : α → β) (hf : Function.Injective f) (S T : Set �
   rw [← hst] at ht
   exact ⟨s, ⟨hs, ht⟩, hsy⟩
 
--- 28.6 像の等式から単射性
+-- 28.6 二つの一点集合から単射性を導く
 example {α β : Type*} (f : α → β) (h : ∀ S T : Set α, f '' (S ∩ T) = f '' S ∩ f '' T) : Function.Injective f := by
   intro a b hab
   have ha : f a ∈ f '' ({a} : Set α) := ⟨a, Set.mem_singleton_iff.mpr rfl, rfl⟩
@@ -6838,14 +6838,14 @@ example {α β : Type*} (f : α → β) (h : ∀ S T : Set α, f '' (S ∩ T) = 
   have hxb : x = b := Set.mem_singleton_iff.mp hx.2
   exact hxa.symm.trans hxb
 
--- 28.7 像の共通部分と単射性の必要十分条件
+-- 28.7 共通部分の像で単射を特徴づける
 example {α β : Type*} (f : α → β) : (∀ S T : Set α, f '' (S ∩ T) = f '' S ∩ f '' T) ↔ Function.Injective f := by
   constructor
   exact TextII.injOfImageInter f
   intro hf S T
   exact TextII.reviewImageInterOfInj f hf S T
 
--- 28.8 像と逆像の包含
+-- 28.8 逆像を写し直すと元の集合に含まれる
 example {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) ⊆ T := by
   intro y hy
   rcases hy with ⟨x, hx, hxy⟩
@@ -6853,7 +6853,7 @@ example {α β : Type*} (f : α → β) (T : Set β) : f '' (f ⁻¹' T) ⊆ T :
   rw [hxy] at hx
   exact hx
 
--- 28.9 全射なら等式が成立
+-- 28.9 全射なら逆像の像は元の集合に等しい
 example {α β : Type*} (f : α → β) (hf : Function.Surjective f) (T : Set β) : f '' (f ⁻¹' T) = T := by
   apply Set.Subset.antisymm
   exact TextII.reviewImagePreimageSubset f T
@@ -6864,7 +6864,7 @@ example {α β : Type*} (f : α → β) (hf : Function.Surjective f) (T : Set β
   rw [hxy]
   exact hy
 
--- 28.10 像と逆像の等式から全射性
+-- 28.10 全体集合を使って全射性を導く
 example {α β : Type*} (f : α → β) (h : ∀ T : Set β, f '' (f ⁻¹' T) = T) : Function.Surjective f := by
   intro y
   have hy : y ∈ (Set.univ : Set β) := Set.mem_univ y
@@ -6872,7 +6872,7 @@ example {α β : Type*} (f : α → β) (h : ∀ T : Set β, f '' (f ⁻¹' T) =
   rcases hy with ⟨x, _, hxy⟩
   exact ⟨x, hxy⟩
 
--- 28.11 像と逆像の等式と全射性の必要十分条件
+-- 28.11 逆像の像で全射を特徴づける
 example {α β : Type*} (f : α → β) : (∀ T : Set β, f '' (f ⁻¹' T) = T) ↔ Function.Surjective f := by
   constructor
   exact TextII.surjOfImagePreimage f
@@ -6894,7 +6894,7 @@ example {α : Type*} (r : α → α → Prop) (hr : Equivalence r) (a b : α) : 
   intro hxb
   exact hr.trans hxb (hr.symm hab)
 
--- 28.13 番号が正である
+-- 28.13 ビットに割り当てる番号の正値性
 example (n : ℕ) (hn : 0 < n) (b : Bool) : 0 < TextII.parityValue n b := by
   cases b
   change 0 < 2 * n - 1
@@ -6920,10 +6920,10 @@ example (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (b c : Bool) (h : TextII.parityVal
   change 2 * n = 2 * m at h
   exact ⟨by omega, rfl⟩
 
--- 28.16 単射性
+-- 28.16 奇数と偶数への振り分けは単射
 example : Function.Injective TextII.parityMap := by
   intro p q h
-  have hv := congrArg (fun k : TextII.PosNat => k.val) h
+  have hv := congrArg Subtype.val h
   have he := TextII.parityValueInj p.1.val q.1.val p.1.property q.1.property p.2 q.2 hv
   exact Prod.ext (Subtype.ext he.1) he.2
 
@@ -6945,22 +6945,22 @@ example (y : TextII.PosNat) (h : y.val % 2 ≠ 0) : ∃ p : TextII.PosNat × Boo
   change 2 * ((y.val + 1) / 2) - 1 = y.val
   omega
 
--- 28.19 全射性
+-- 28.19 偶奇で原像を選んで全射性を示す
 example : Function.Surjective TextII.parityMap := by
   intro y
   by_cases h : y.val % 2 = 0
   exact TextII.parityEvenPreimage y h
   exact TextII.parityOddPreimage y h
 
--- 28.20 具体的な全単射
+-- 28.20 正の自然数とビットの組を正の自然数に対応させる
 example : Function.Bijective TextII.parityMap := by
   exact ⟨TextII.parityInj, TextII.paritySurj⟩
 
--- 28.21 長さを固定すると有限
+-- 28.21 長さを固定したビット列は有限
 example (n : ℕ) : Finite (Fin n → Bool) := by
   infer_instance
 
--- 28.22 有限0–1列全体は可算
+-- 28.22 長さとビット列の組は可算
 example : Countable TextII.BinaryWords := by
   infer_instance
 
@@ -7015,7 +7015,7 @@ example : Function.Injective TextII.binaryCode := by
   exact TextII.binaryCodeNil
   exact TextII.binaryCodeStep
 
--- 28.29 具体的な符号化による可算性
+-- 28.29 符号化を使って有限ビット列を数える
 example : Countable (List Bool) := by
   exact TextII.binaryCodeInj.countable
 
@@ -7025,13 +7025,13 @@ example : Countable (List Bool) ∧ ¬ Countable TextII.BitSeq := by
   exact TextII.binaryListsCountable
   exact TextII.bitSeqNotCountable
 
--- 28.31 Cantorの定理と全単射の不存在
+-- 28.31 冪集合への全射がなければ全単射もない
 example (α : Type*) : ¬ Nonempty (α ≃ Set α) := by
   intro h
   rcases h with ⟨e⟩
   exact TextII.cantorNoSurj e e.surjective
 
--- 28.32 Russellの逆理を二つの場合に分ける
+-- 28.32 Russell の逆理を二つの場合に分ける
 example {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R ↔ ¬ E x x := by
   intro h
   rcases h with ⟨R, hR⟩
@@ -7039,8 +7039,8 @@ example {U : Type*} (E : U → U → Prop) : ¬ ∃ R : U, ∀ x : U, E x R ↔ 
   by_cases hmem : E R R
   have hn : ¬ E R R := hself.mp hmem
   exact hn hmem
-  have hp : E R R := hself.mpr hmem
-  exact hmem hp
+  apply hmem
+  exact hself.mpr hmem
 
 -- 28.33 商型上の整数の加法
 example : TextII.intAdd (TextII.mkInt (1, 4)) (TextII.mkInt (5, 2)) = TextII.mkInt (0, 0) := by
@@ -7077,10 +7077,11 @@ example (m n : ℤ) : TextII.negAddEquiv (m + n) = TextII.negAddEquiv m + TextII
   exact TextII.negAddEquiv.map_add m n
 
 -- 28.39 符号反転は通常の順序を保たない
-example : ¬ Monotone (fun n : ℤ => -n) := by
+example : ¬ Monotone TextII.negEquiv := by
   intro h
   have h01 : (0 : ℤ) ≤ 1 := by norm_num
   have he := h h01
+  change -(0 : ℤ) ≤ -1 at he
   norm_num at he
 
 -- 29.1 直積の成分を組み替える

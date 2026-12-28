@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="414" viewBox="0 0 930 414" role="img" aria-labelledby="title desc">
+  <title id="title">先頭にビットを付けてできる符号の木</title>
+  <desc id="desc">左は false を先頭に付け、右は true を先頭に付けます。太い線を 5 から 2、0 の順に上がると false、true の順に復号できます。</desc>
+  <rect width="930" height="414" rx="14" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" fill="#183353">
+    <text x="26" y="37" font-weight="700" font-size="20">先頭にビットを付ける</text>
+    <text x="26" y="67" font-size="17">左　false　2k + 1</text>
+    <text x="26" y="93" font-size="17">右　true　 2k + 2</text>
+    <text x="900" y="37" text-anchor="end" font-weight="700" font-size="20" fill="#09645e">上にたどって復号</text>
+    <text x="900" y="67" text-anchor="end" font-size="18" fill="#09645e">5 → 2 → 0</text>
+  </g>
+  <path d="M465 87 L235 187" fill="none" stroke="#7b92aa" stroke-width="2"/>
+  <rect x="320.0" y="123.0" width="60" height="28" rx="7" fill="#e4ebf4"/>
+  <text x="350.0" y="142.0" text-anchor="middle" font-family="monospace" font-size="16" fill="#213e60">false</text>
+  <path d="M465 87 L695 187" fill="none" stroke="#06736b" stroke-width="5"/>
+  <rect x="550.0" y="123.0" width="60" height="28" rx="7" fill="#06736b"/>
+  <text x="580.0" y="142.0" text-anchor="middle" font-family="monospace" font-size="16" fill="#fff">true</text>
+  <path d="M235 243 L122 343" fill="none" stroke="#7b92aa" stroke-width="2"/>
+  <rect x="148.5" y="279.0" width="60" height="28" rx="7" fill="#e4ebf4"/>
+  <text x="178.5" y="298.0" text-anchor="middle" font-family="monospace" font-size="16" fill="#213e60">false</text>
+  <path d="M235 243 L348 343" fill="none" stroke="#7b92aa" stroke-width="2"/>
+  <rect x="261.5" y="279.0" width="60" height="28" rx="7" fill="#e4ebf4"/>
+  <text x="291.5" y="298.0" text-anchor="middle" font-family="monospace" font-size="16" fill="#213e60">true</text>
+  <path d="M695 243 L582 343" fill="none" stroke="#06736b" stroke-width="5"/>
+  <rect x="608.5" y="279.0" width="60" height="28" rx="7" fill="#06736b"/>
+  <text x="638.5" y="298.0" text-anchor="middle" font-family="monospace" font-size="16" fill="#fff">false</text>
+  <path d="M695 243 L808 343" fill="none" stroke="#7b92aa" stroke-width="2"/>
+  <rect x="721.5" y="279.0" width="60" height="28" rx="7" fill="#e4ebf4"/>
+  <text x="751.5" y="298.0" text-anchor="middle" font-family="monospace" font-size="16" fill="#213e60">true</text>
+  <g transform="translate(465 59)" text-anchor="middle">
+    <rect x="-101" y="-32" width="202" height="64" rx="10" fill="#ddf5ed" stroke="#06736b" stroke-width="2.5"/>
+    <text y="-4" font-size="24" font-weight="bold" font-family="system-ui, sans-serif" fill="#075750">0</text>
+    <text y="19" font-family="monospace" font-size="17" fill="#183353">[]</text>
+  </g>
+  <g transform="translate(235 215)" text-anchor="middle">
+    <rect x="-101" y="-32" width="202" height="64" rx="10" fill="#fff" stroke="#a1b2c8" stroke-width="1.5"/>
+    <text y="-4" font-size="24" font-weight="bold" font-family="system-ui, sans-serif" fill="#183353">1</text>
+    <text y="19" font-family="monospace" font-size="17" fill="#183353">[false]</text>
+  </g>
+  <g transform="translate(695 215)" text-anchor="middle">
+    <rect x="-101" y="-32" width="202" height="64" rx="10" fill="#ddf5ed" stroke="#06736b" stroke-width="2.5"/>
+    <text y="-4" font-size="24" font-weight="bold" font-family="system-ui, sans-serif" fill="#075750">2</text>
+    <text y="19" font-family="monospace" font-size="17" fill="#183353">[true]</text>
+  </g>
+  <g transform="translate(122 371)" text-anchor="middle">
+    <rect x="-101" y="-32" width="202" height="64" rx="10" fill="#fff" stroke="#a1b2c8" stroke-width="1.5"/>
+    <text y="-4" font-size="24" font-weight="bold" font-family="system-ui, sans-serif" fill="#183353">3</text>
+    <text y="19" font-family="monospace" font-size="17" fill="#183353">[false, false]</text>
+  </g>
+  <g transform="translate(348 371)" text-anchor="middle">
+    <rect x="-101" y="-32" width="202" height="64" rx="10" fill="#fff" stroke="#a1b2c8" stroke-width="1.5"/>
+    <text y="-4" font-size="24" font-weight="bold" font-family="system-ui, sans-serif" fill="#183353">4</text>
+    <text y="19" font-family="monospace" font-size="17" fill="#183353">[true, false]</text>
+  </g>
+  <g transform="translate(582 371)" text-anchor="middle">
+    <rect x="-101" y="-32" width="202" height="64" rx="10" fill="#ddf5ed" stroke="#06736b" stroke-width="2.5"/>
+    <text y="-4" font-size="24" font-weight="bold" font-family="system-ui, sans-serif" fill="#075750">5</text>
+    <text y="19" font-family="monospace" font-size="17" fill="#183353">[false, true]</text>
+  </g>
+  <g transform="translate(808 371)" text-anchor="middle">
+    <rect x="-101" y="-32" width="202" height="64" rx="10" fill="#fff" stroke="#a1b2c8" stroke-width="1.5"/>
+    <text y="-4" font-size="24" font-weight="bold" font-family="system-ui, sans-serif" fill="#183353">6</text>
+    <text y="19" font-family="monospace" font-size="17" fill="#183353">[true, true]</text>
+  </g>
+</svg>

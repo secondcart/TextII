@@ -7,29 +7,27 @@ Level 18
 Title "奇数の原像を構成する"
 
 Introduction "
-正の自然数 n とビットの組に、2n−1 か 2n という連続した二つの番号を割り当てます。出力の偶奇を見ればどちらの式を使ったか分かります。
-
-終域の正の奇数 y について、原像は `((y+1)/2, false)` です。
+第17問と違い、今度の番号は奇数です。`2n − 1` の計算をどの順に戻せば、最小の奇数にも使える方法になるでしょうか。
 "
 
 /-- 奇数の原像を構成する。 -/
 Statement (y : TextII.PosNat) (h : y.val % 2 ≠ 0) : ∃ p : TextII.PosNat × Bool, TextII.parityMap p = y := by
-  Hint (strict := true) "終域の値の正値性を取ります。"
+  Hint (strict := true) "入力の候補の正値性に使うため、番号の正値性を取り出します。"
   Hint (hidden := true) (strict := true) "入力例　`have hy := {y}.property`"
   have hy := y.property
-  Hint (strict := true) "奇数の原像の第一成分が正であることを示します。"
+  Hint (strict := true) "奇数を与える式を逆に解き、割り算の結果が正だと示します。"
   Hint (hidden := true) (strict := true) "入力例　`have hp : 0 < ({y}.val + 1) / 2 := by omega`"
   have hp : 0 < (y.val + 1) / 2 := by omega
-  Hint "奇数の原像を選びます。"
+  Hint "計算した値に正値性の証明を付け、奇数を作るビットと組にします。"
   Hint (hidden := true) "入力例　`refine ⟨(⟨({y}.val + 1) / 2, {hp}⟩, false), ?_⟩`"
   refine ⟨(⟨(y.val + 1) / 2, hp⟩, false), ?_⟩
-  Hint "部分型の値を比較します。"
+  Hint "部分型の元の値を比べれば十分です。"
   Hint (hidden := true) "入力例　`apply Subtype.ext`"
   apply Subtype.ext
-  Hint "奇数の場合の式を展開します。目標を定義の中身で読み替えます。"
+  Hint "奇数を作る規則に戻して、復元した数を代入します。"
   Hint (hidden := true) "入力例　`change 2 * (({y}.val + 1) / 2) - 1 = {y}.val`"
   change 2 * ((y.val + 1) / 2) - 1 = y.val
-  Hint "割り算と余りの関係を使います。"
+  Hint "余りが 0 ではないことを使って元の番号に戻します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 
@@ -37,5 +35,5 @@ NewTheorem TextII.parityEvenPreimage
 
 Conclusion "
 ### 証明を振り返る
-正の奇数 y に 1 を足して半分にすると正の自然数になります。この番号と `false` の組を写せば、2 倍してから 1 を引くので y に戻ります。
+奇数 `y` に 1 を足すと正の偶数になります。`(y + 1) / 2` と `false` を組にすれば、二倍してから 1 を引いて `y` に戻ります。`y = 1` の場合も第1成分は正です。
 "

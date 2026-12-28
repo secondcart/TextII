@@ -7,29 +7,27 @@ Level 26
 Title "有限列の符号化：帰納法の基底段階"
 
 Introduction "
-有限列を長さごとに分類する方法と、空列に 0 を割り当てて一文字ずつ符号化する方法を比べます。空列と先頭がある列を区別しましょう。
-
-比較対象を任意にしておくことが帰納法で重要です。
+左の列について帰納法を行います。左が空列のとき、符号が等しい右の列 `r` には何が残るでしょうか。帰納法で示す性質に `∀ r` を含めておきます。
 "
 
 /-- 有限列の符号化：帰納法の基底段階。 -/
 Statement : ∀ r : List Bool, TextII.binaryCode [] = TextII.binaryCode r → ([] : List Bool) = r := by
-  Hint "比較する任意の列と符号の等号を取ります。"
+  Hint "比較相手と、空列と同じ符号を持つという仮定を取ります。"
   Hint (hidden := true) "入力例　`intro r h`"
   intro r h
-  Hint "比較する列が空かどうかを分けます。"
+  Hint "比較相手に先頭があるかどうかで分けます。"
   Hint (hidden := true) "入力例　`rcases {r} with _ | ⟨b, {r}⟩`"
   rcases r with _ | ⟨b, r⟩
-  Hint "空列同士なら等しいです。"
+  Hint "空列どうしなら、すでに両辺が一致しています。"
   Hint (hidden := true) "入力例　`rfl`"
   rfl
-  Hint (strict := true) "空でない列の符号は正です。"
+  Hint (strict := true) "先頭がある枝では第24問から符号の正値性を得ます。"
   Hint (hidden := true) (strict := true) "入力例　`have hp := TextII.binaryCodeConsPos {b} {r}`"
   have hp := TextII.binaryCodeConsPos b r
-  Hint "空列の符号を0に展開します。仮定の型を定義の中身で読み替えます。"
+  Hint "仮定の左辺に空列の計算規則を使います。"
   Hint (hidden := true) "入力例　`change 0 = TextII.binaryCode ({b} :: {r}) at {h}`"
   change 0 = TextII.binaryCode (b :: r) at h
-  Hint "正の符号と0は等しくなりません。"
+  Hint "正の自然数が 0 に等しいという矛盾を示します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
 
@@ -37,5 +35,5 @@ NewTheorem TextII.binaryCodeConsEq
 
 Conclusion "
 ### 証明を振り返る
-空列と同じ符号を持つなら符号は 0 です。空でない列の符号は正なので、相手も空列に限られます。
+比較相手が空列なら結論は明らかです。先頭があるなら、第24問によりその符号は正で、空列の符号 0 とは一致しません。これで任意の `r` に対する基底段階を示しました。
 "

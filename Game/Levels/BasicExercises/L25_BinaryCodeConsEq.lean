@@ -7,38 +7,36 @@ Level 25
 Title "同じ符号なら先頭と残りの符号が一致"
 
 Introduction "
-有限列を長さごとに分類する方法と、空列に 0 を割り当てて一文字ずつ符号化する方法を比べます。空列と先頭がある列を区別しましょう。
-
-先頭が違う場合を排除し、先頭が同じ場合は残りの列の符号に帰着します。
+第15問では番号の偶奇からビットが決まりました。二つの空でない列の符号が等しいとき、先頭に加えて、残りの列についてどこまで言えるでしょうか。
 "
 
 /-- 同じ符号なら先頭と残りの符号が一致。 -/
 Statement (b c : Bool) (l r : List Bool) (h : TextII.binaryCode (b :: l) = TextII.binaryCode (c :: r)) : b = c ∧ TextII.binaryCode l = TextII.binaryCode r := by
-  Hint "先頭の四通りを調べます。"
+  Hint "二つの先頭のビットをそれぞれ場合分けします。"
   Hint (hidden := true) "入力例　`cases {b} <;> cases {c}`"
   cases b <;> cases c
-  Hint "両方`false`の再帰規則を展開します。"
+  Hint "`false` どうしなので、仮定の符号を二倍に 1 を加えた式にします。"
   Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
-  Hint "先頭の等号と残りの符号の等号です。"
+  Hint "先頭はすでに一致しています。残りの符号の等号を取り出します。"
   Hint (hidden := true) "入力例　`exact ⟨rfl, by omega⟩`"
   exact ⟨rfl, by omega⟩
-  Hint "`false`と`true`の再帰規則を展開します。"
+  Hint "先頭が異なる枝で、仮定の両辺をそれぞれの規則で計算します。"
   Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
-  Hint "奇数と偶数なので矛盾します。"
+  Hint "奇数と偶数の一致は不可能です。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint "`true`と`false`の再帰規則を展開します。"
+  Hint "左右を入れ替えた枝でも先頭に対応する規則を使います。"
   Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
-  Hint "偶数と奇数なので矛盾します。"
+  Hint "今度は偶数と奇数の一致が矛盾します。"
   Hint (hidden := true) "入力例　`omega`"
   omega
-  Hint "両方`true`の再帰規則を展開します。"
+  Hint "`true` どうしでは、どちらにも 2 を足す規則になります。"
   Hint (hidden := true) "入力例　`simp [TextII.binaryCode] at {h}`"
   simp [TextII.binaryCode] at h
-  Hint "先頭の等号と残りの符号の等号です。"
+  Hint "先頭の一致に、残りの符号の等号を添えます。"
   Hint (hidden := true) "入力例　`exact ⟨rfl, by omega⟩`"
   exact ⟨rfl, by omega⟩
 
@@ -46,5 +44,5 @@ NewTheorem TextII.binaryCodeConsPos
 
 Conclusion "
 ### 証明を振り返る
-符号の奇偶から先頭の値を判別できます。同じ加数を取り除き 2 で割れば残りの符号も一致し、復元を一段進められます。
+符号の偶奇が同じなら先頭は一致します。両辺から同じ加数を除いて二倍を消すと、残りの符号も一致します。ここで得たのは残りの**符号**の等号です。残りの**列**の等号へ進むところが帰納法の出番です。
 "
